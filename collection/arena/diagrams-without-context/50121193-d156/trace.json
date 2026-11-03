@@ -1,0 +1,97 @@
+{
+ "size": [
+  1200,
+  1200
+ ],
+ "frames": 1,
+ "fps_est": null,
+ "loop_est": null,
+ "onebit": false,
+ "dark_background": true,
+ "foreground_share": 0.0106,
+ "luma": {
+  "mean": 0.0099,
+  "std": 0.0857
+ },
+ "palette": [
+  {
+   "hex": "#000000",
+   "share": 0.94
+  },
+  {
+   "hex": "#1c1c1c",
+   "share": 0.019
+  },
+  {
+   "hex": "#2f2f2f",
+   "share": 0.018
+  },
+  {
+   "hex": "#4e4e4e",
+   "share": 0.013
+  },
+  {
+   "hex": "#0a0a0a",
+   "share": 0.009
+  }
+ ],
+ "detail": 0.0099,
+ "spectrum": {
+  "scale": 0.2449,
+  "grain": 0.0921
+ },
+ "centroid": [
+  600.3,
+  719.9
+ ],
+ "radial": {
+  "profile": [
+   0.0326,
+   0.0658,
+   0.1017,
+   0.0638,
+   0.017,
+   0.0036,
+   0.0023,
+   0.0004,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "arms_by_ring": [
+   3,
+   5,
+   1,
+   4,
+   4,
+   1,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "blobs": {
+  "count": 90,
+  "size_median": 83.5,
+  "size_p90": 128.40000000000003,
+  "single_pixel_share": 0.0
+ },
+ "motion": [],
+ "hints": [
+  "radial structure, ~3 arms"
+ ],
+ "id": "arena-50121193",
+ "family": "score-diagram",
+ "role": "trio"
+}

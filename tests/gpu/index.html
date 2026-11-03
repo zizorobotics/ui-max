@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>engine gpu tests</title>
+<style>body{margin:0;background:#111;color:#ddd;font:13px/1.5 Consolas,monospace;padding:12px} .ok{color:#7dff8a} .fail{color:#ff6b6b} canvas{display:block;margin:8px 0;border:1px solid #333}</style>
+</head>
+<body>
+<h3>engine gpu tests</h3>
+<div id="log"></div>
+<script type="module">
+import { tests } from './tests.js';
+const q = new URLSearchParams(location.search);
+const filter = q.get('filter') || '';
+const log = document.getElementById('log');
+window.__results = [];
+for (const [name, fn] of Object.entries(tests)) {
+  if (filter && !name.includes(filter)) continue;
+  const t0 = performance.now();
+  const r = { name };
+  try {
+    await Promise.race([fn(), new Promise((_, rej) => setTimeout(() => rej(new Error('test timed out (60 s)')), 60000))]);
+    r.ok = true;
+  } catch (e) { r.ok = false; r.error = (e && e.stack) || String(e); console.error(name, e); }
+  r.ms = performance.now() - t0;
+  window.__results.push(r);
+  const d = document.createElement('div');
+  d.className = r.ok ? 'ok' : 'fail';
+  d.textContent = `${r.ok ? 'PASS' : 'FAIL'} ${name} (${r.ms.toFixed(0)} ms)` + (r.ok ? '' : ` — ${r.error}`);
+  log.appendChild(d);
+}
+window.__done = true;
+</script>
+</body>
+</html>

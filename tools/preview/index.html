@@ -1,0 +1,139 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>preview</title>
+<style>
+  :root { --bg: #0b0b0b; --panel: #121212; --line: #2a2a2a; --ink: #e8e8e8; --dim: #8a8a8a; --acc: #7dff8a; --warn: #ffb347; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 12px/1.5 Consolas, "SF Mono", Menlo, monospace; }
+  body { display: grid; grid-template-columns: 1fr 300px; height: 100vh; }
+  #stage { position: relative; background: #000; overflow: hidden; }
+  #stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+  #hud { position: absolute; left: 10px; top: 8px; color: var(--acc); font-size: 11px; pointer-events: none; text-shadow: 0 1px 2px #000; white-space: pre; }
+  #panel { border-left: 1px solid var(--line); background: var(--panel); overflow-y: auto; padding: 12px 14px 24px; }
+  h1 { font-size: 12px; margin: 0 0 10px; color: var(--acc); letter-spacing: .08em; text-transform: uppercase; }
+  h2 { font-size: 10px; margin: 16px 0 6px; color: var(--dim); letter-spacing: .12em; text-transform: uppercase; }
+  .row { display: flex; gap: 6px; align-items: center; margin: 4px 0; }
+  .row label { flex: 1; color: var(--dim); }
+  select, input[type=number], input[type=text], button { background: #0b0b0b; color: var(--ink); border: 1px solid var(--line); font: inherit; padding: 3px 6px; border-radius: 2px; }
+  button { cursor: pointer; } button:hover { border-color: var(--acc); color: var(--acc); }
+  button.on { border-color: var(--acc); color: var(--acc); }
+  input[type=range] { width: 100%; accent-color: var(--acc); }
+  .param { margin: 8px 0; } .param .row { margin: 0; } .param input[type=number] { width: 84px; text-align: right; }
+  table { width: 100%; border-collapse: collapse; } td { padding: 1px 0; } td:last-child { text-align: right; color: var(--acc); }
+  #timeline { width: 100%; }
+  .muted { color: var(--dim); } .warn { color: var(--warn); }
+  #pieces { width: 100%; }
+  a { color: var(--acc); text-decoration: none; }
+</style>
+</head>
+<body>
+<div id="stage"><iframe id="frame" title="piece"></iframe><div id="hud"></div></div>
+<div id="panel">
+  <h1 id="title">preview</h1>
+  <select id="pieces"></select>
+  <div class="row" style="margin-top:8px">
+    <button id="play">pause</button><button id="prev">◀</button><button id="next">▶</button><button id="reset">reset</button>
+    <button id="fit" title="fit / 1:1">fit</button>
+  </div>
+  <input type="range" id="timeline" min="0" max="100" value="0">
+  <div class="row"><label>frame</label><input type="number" id="frameNo" value="0" style="width:84px"></div>
+  <div class="row"><label>tier</label><select id="tier"><option>master</option><option>web</option><option>mobile</option></select></div>
+  <div class="row"><label>seed</label><input type="number" id="seed" value="1" style="width:84px"></div>
+  <div class="row"><button id="shot">save PNG</button><button id="copy">copy URL</button><button id="reload">reload</button></div>
+  <h2>params</h2><div id="params"></div>
+  <h2>gpu</h2><table id="prof"></table>
+  <h2>stats</h2><table id="stats"></table>
+  <h2>keys</h2><div class="muted">space pause · ← → step · shift+arrows ×10 · r reset · s save · f fit</div>
+</div>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const q = new URLSearchParams(location.search);
+let pieceDir = q.get('piece') || '';
+const frame = $('#frame');
+let api = null, schema = {}, live = {};
+
+function pieceURL() {
+  const u = new URL(`/${pieceDir}/index.html`, location.origin);
+  u.searchParams.set('preview', '1');
+  if ($('#tier').value) u.searchParams.set('tier', $('#tier').value);
+  if ($('#seed').value) u.searchParams.set('seed', $('#seed').value);
+  for (const [k, v] of Object.entries(live)) u.searchParams.set('p.' + k, Array.isArray(v) ? v.join(',') : v);
+  return u.toString();
+}
+async function load({ keep = true } = {}) {
+  if (!pieceDir) return;
+  const state = keep && api ? { frame: api.frame, playing: !$('#play').classList.contains('paused') } : null;
+  api = null;
+  frame.src = pieceURL();
+  await new Promise((ok) => { frame.onload = ok; });
+  const w = frame.contentWindow;
+  for (let i = 0; i < 600 && !w.__piece; i++) await new Promise((r) => setTimeout(r, 50));
+  api = w.__piece;
+  if (!api) { $('#hud').textContent = 'piece did not start (see console)'; return; }
+  const info = api.info();
+  $('#title').textContent = info.name;
+  document.title = info.name + ' · preview';
+  $('#timeline').max = info.loop ? info.loop - 1 : 600;
+  $('#seed').value = info.seed; $('#tier').value = info.tier;
+  schema = api.schema(); live = { ...info.params };
+  buildParams();
+  if (state) { if (state.frame > 0) api.seek(state.frame); if (!state.playing) api.pause(); }
+  history.replaceState(null, '', `?piece=${pieceDir}`);
+}
+function buildParams() {
+  const box = $('#params'); box.innerHTML = '';
+  for (const [k, s] of Object.entries(schema)) {
+    const v = live[k] ?? s.value;
+    const d = document.createElement('div'); d.className = 'param';
+    if (Array.isArray(v)) {
+      d.innerHTML = `<div class="row"><label>${k}</label><input type="text" value="${v.join(', ')}"></div>`;
+      d.querySelector('input').onchange = (e) => { live[k] = e.target.value.split(',').map(Number); api.setParams({ [k]: live[k] }); };
+    } else {
+      const min = s.min ?? (v === 0 ? 0 : Math.min(0, v * 2)), max = s.max ?? (v === 0 ? 1 : v * 2), step = s.step ?? (max - min) / 200;
+      d.innerHTML = `<div class="row"><label>${k}</label><input type="number" value="${v}" step="${step}"></div><input type="range" min="${min}" max="${max}" step="${step}" value="${v}">`;
+      const num = d.querySelector('input[type=number]'), rng = d.querySelector('input[type=range]');
+      const set = (val) => { live[k] = +val; num.value = val; rng.value = val; api.setParams({ [k]: +val }); };
+      num.onchange = (e) => set(e.target.value); rng.oninput = (e) => set(e.target.value);
+    }
+    box.appendChild(d);
+  }
+}
+// controls
+$('#play').onclick = () => { if ($('#play').classList.toggle('paused')) { api.pause(); $('#play').textContent = 'play'; } else { api.play(); $('#play').textContent = 'pause'; } };
+$('#prev').onclick = () => { api.step(-1); $('#play').classList.add('paused'); $('#play').textContent = 'play'; };
+$('#next').onclick = () => { api.step(1); $('#play').classList.add('paused'); $('#play').textContent = 'play'; };
+$('#reset').onclick = () => { api.reset(); api.seek(0); };
+$('#fit').onclick = () => frame.contentWindow.dispatchEvent(new KeyboardEvent('keydown', { key: 'f' }));
+$('#timeline').oninput = (e) => { api.pause(); $('#play').classList.add('paused'); $('#play').textContent = 'play'; api.seek(+e.target.value); };
+$('#frameNo').onchange = (e) => { api.pause(); $('#play').classList.add('paused'); $('#play').textContent = 'play'; api.seek(+e.target.value); };
+$('#tier').onchange = () => load(); $('#seed').onchange = () => load(); $('#reload').onclick = () => load();
+$('#shot').onclick = async () => { const b64 = await api.renderFrame(api.frame); const a = document.createElement('a'); a.href = 'data:image/png;base64,' + b64; a.download = `${api.info().name}-${api.frame}.png`; a.click(); };
+$('#copy').onclick = () => navigator.clipboard.writeText(pieceURL().replace('&preview=1', ''));
+$('#pieces').onchange = (e) => { pieceDir = e.target.value; live = {}; load({ keep: false }); };
+// piece list
+fetch('/__list').then((r) => r.json()).then((list) => {
+  $('#pieces').innerHTML = list.map((p) => `<option value="${p}"${p === pieceDir ? ' selected' : ''}>${p.replace(/^sketches\//, '')}</option>`).join('');
+  if (!pieceDir && list.length) { pieceDir = list[0]; }
+  load({ keep: false });
+});
+// hud + profiler refresh
+setInterval(() => {
+  if (!api) return;
+  const info = api.info();
+  const f = api.frame;
+  if (document.activeElement !== $('#frameNo')) { $('#frameNo').value = f; $('#timeline').value = info.loop ? f % info.loop : Math.min(f, 600); }
+  const p = info.profiler || {};
+  $('#hud').textContent = `${info.name}  ${info.width}×${info.height}  tier ${info.tier}  frame ${f}${info.loop ? ' / ' + info.loop : ''}  gpu ${(p.gpuTotal ?? 0).toFixed(2)} ms`;
+  $('#prof').innerHTML = Object.entries(p).filter(([k]) => k !== 'gpuTotal').map(([k, v]) => `<tr><td>${k}</td><td>${v.toFixed(3)} ms</td></tr>`).join('') + `<tr><td><b>total</b></td><td>${(p.gpuTotal ?? 0).toFixed(3)} ms</td></tr>`;
+  const st = info.stats || {};
+  $('#stats').innerHTML = `<tr><td>gpu</td><td>${info.gpu?.vendor ?? '?'} ${info.gpu?.architecture ?? ''}</td></tr><tr><td>passes</td><td>${st.passes ?? 0} (+${st.culled ?? 0} culled)</td></tr><tr><td>draws</td><td>${st.draws ?? 0}</td></tr><tr><td>cpu frame</td><td>${(api.engine?.profiler?.cpu?.frame ?? 0).toFixed(2)} ms</td></tr><tr><td>pool</td><td>${((api.engine?.pool?.stats?.bytes ?? 0) / 1048576).toFixed(1)} MB</td></tr>`;
+}, 250);
+// live reload
+const es = new EventSource('/__events');
+es.addEventListener('change', (e) => { const { file } = JSON.parse(e.data); if (/^tools\/preview/.test(file)) location.reload(); else load(); });
+</script>
+</body>
+</html>

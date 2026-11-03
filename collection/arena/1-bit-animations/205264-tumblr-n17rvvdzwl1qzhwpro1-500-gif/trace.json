@@ -1,0 +1,183 @@
+{
+ "size": [
+  500,
+  500
+ ],
+ "frames": 14,
+ "fps_est": 10.0,
+ "loop_est": null,
+ "onebit": false,
+ "dark_background": true,
+ "foreground_share": 0.4062,
+ "luma": {
+  "mean": 0.4291,
+  "std": 0.1213
+ },
+ "palette": [
+  {
+   "hex": "#676767",
+   "share": 0.264
+  },
+  {
+   "hex": "#707070",
+   "share": 0.239
+  },
+  {
+   "hex": "#585858",
+   "share": 0.217
+  },
+  {
+   "hex": "#7b7b7b",
+   "share": 0.179
+  },
+  {
+   "hex": "#8c8c8c",
+   "share": 0.1
+  }
+ ],
+ "detail": 0.6913,
+ "spectrum": {
+  "scale": 0.6673,
+  "grain": 0.8241
+ },
+ "centroid": [
+  244.4,
+  247.9
+ ],
+ "radial": {
+  "profile": [
+   0.4374,
+   0.4117,
+   0.4193,
+   0.4186,
+   0.3992,
+   0.4067,
+   0.4041,
+   0.3982,
+   0.3946,
+   0.4055,
+   0.4058,
+   0.403,
+   0.3975,
+   0.3971,
+   0.3847,
+   0.4158
+  ],
+  "arms_by_ring": [
+   55,
+   1,
+   1,
+   3,
+   2,
+   5,
+   5,
+   3,
+   3,
+   1,
+   4,
+   4,
+   4,
+   4,
+   4
+  ]
+ },
+ "blobs": {
+  "count": 2101,
+  "size_median": 15.0,
+  "size_p90": 112.0,
+  "single_pixel_share": 0.05
+ },
+ "motion": [
+  {
+   "dx": -1,
+   "dy": -1,
+   "rot_deg": 0.5,
+   "change": 0.5969
+  },
+  {
+   "dx": -3,
+   "dy": -3,
+   "rot_deg": -0.0,
+   "change": 0.3714
+  },
+  {
+   "dx": -3,
+   "dy": -3,
+   "rot_deg": -0.0,
+   "change": 0.371
+  },
+  {
+   "dx": -4,
+   "dy": -4,
+   "rot_deg": -0.5,
+   "change": 0.5123
+  },
+  {
+   "dx": -1,
+   "dy": -1,
+   "rot_deg": 0.5,
+   "change": 0.5963
+  },
+  {
+   "dx": -4,
+   "dy": -4,
+   "rot_deg": -0.5,
+   "change": 0.508
+  },
+  {
+   "dx": -2,
+   "dy": -2,
+   "rot_deg": 1.0,
+   "change": 0.5882
+  },
+  {
+   "dx": -3,
+   "dy": -3,
+   "rot_deg": -0.0,
+   "change": 0.3692
+  },
+  {
+   "dx": -1,
+   "dy": -1,
+   "rot_deg": 0.5,
+   "change": 0.6008
+  },
+  {
+   "dx": -3,
+   "dy": -3,
+   "rot_deg": -0.0,
+   "change": 0.3669
+  },
+  {
+   "dx": -2,
+   "dy": -2,
+   "rot_deg": 1.0,
+   "change": 0.5874
+  },
+  {
+   "dx": -3,
+   "dy": -3,
+   "rot_deg": -0.0,
+   "change": 0.3659
+  },
+  {
+   "dx": -1,
+   "dy": -1,
+   "rot_deg": -0.5,
+   "change": 0.6011
+  }
+ ],
+ "motion_summary": {
+  "rot_deg_median": 0.0,
+  "dx_median": -3.0,
+  "dy_median": -3.0,
+  "change_mean": 0.495
+ },
+ "hints": [
+  "radial structure with arm count rising 1\u219255 outward: a spiral / rotating-spray process",
+  "strong high-frequency energy: grain / dither / stipple (post.silver, post.dither)"
+ ],
+ "id": "arena-205264",
+ "family": "dither-1bit",
+ "role": "easy"
+}

@@ -1,0 +1,338 @@
+{
+ "size": [
+  500,
+  500
+ ],
+ "frames": 90,
+ "fps_est": 33.33,
+ "loop_est": 89,
+ "onebit": false,
+ "dark_background": true,
+ "foreground_share": 0.2762,
+ "luma": {
+  "mean": 0.2739,
+  "std": 0.1646
+ },
+ "palette": [
+  {
+   "hex": "#4ac2bf",
+   "share": 0.361
+  },
+  {
+   "hex": "#020404",
+   "share": 0.209
+  },
+  {
+   "hex": "#020707",
+   "share": 0.199
+  },
+  {
+   "hex": "#051111",
+   "share": 0.153
+  },
+  {
+   "hex": "#2b7c7b",
+   "share": 0.079
+  }
+ ],
+ "detail": 0.1497,
+ "spectrum": {
+  "scale": 0.135,
+  "grain": 0.1519
+ },
+ "centroid": [
+  246.7,
+  293.5
+ ],
+ "radial": {
+  "profile": [
+   0.7075,
+   0.4491,
+   0.2473,
+   0.1802,
+   0.3321,
+   0.496,
+   0.4627,
+   0.3314,
+   0.2655,
+   0.1787,
+   0.1149,
+   0.0392,
+   0.042,
+   0.0201,
+   0.0,
+   0.0
+  ],
+  "arms_by_ring": [
+   2,
+   2,
+   2,
+   4,
+   6,
+   6,
+   8,
+   2,
+   6,
+   10,
+   1,
+   5,
+   9,
+   null,
+   null
+  ]
+ },
+ "blobs": {
+  "count": 1052,
+  "size_median": 7.0,
+  "size_p90": 21.0,
+  "single_pixel_share": 0.064
+ },
+ "motion": [
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.057
+  },
+  {
+   "dx": 6,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0575
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0567
+  },
+  {
+   "dx": 6,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0562
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0554
+  },
+  {
+   "dx": -5,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0562
+  },
+  {
+   "dx": 6,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0571
+  },
+  {
+   "dx": 1,
+   "dy": -4,
+   "rot_deg": -0.0,
+   "change": 0.0589
+  },
+  {
+   "dx": 0,
+   "dy": -4,
+   "rot_deg": -0.0,
+   "change": 0.0606
+  },
+  {
+   "dx": 0,
+   "dy": -4,
+   "rot_deg": -0.0,
+   "change": 0.0616
+  },
+  {
+   "dx": 1,
+   "dy": -4,
+   "rot_deg": -0.0,
+   "change": 0.0634
+  },
+  {
+   "dx": 0,
+   "dy": -4,
+   "rot_deg": -0.0,
+   "change": 0.0636
+  },
+  {
+   "dx": 1,
+   "dy": -4,
+   "rot_deg": -0.0,
+   "change": 0.065
+  },
+  {
+   "dx": 0,
+   "dy": -4,
+   "rot_deg": -0.0,
+   "change": 0.0664
+  },
+  {
+   "dx": -5,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0672
+  },
+  {
+   "dx": 0,
+   "dy": -4,
+   "rot_deg": -0.0,
+   "change": 0.067
+  },
+  {
+   "dx": 1,
+   "dy": -4,
+   "rot_deg": -0.0,
+   "change": 0.0666
+  },
+  {
+   "dx": 0,
+   "dy": -4,
+   "rot_deg": -0.0,
+   "change": 0.0668
+  },
+  {
+   "dx": 0,
+   "dy": -4,
+   "rot_deg": -0.0,
+   "change": 0.0663
+  },
+  {
+   "dx": 0,
+   "dy": -4,
+   "rot_deg": -0.0,
+   "change": 0.0664
+  },
+  {
+   "dx": 1,
+   "dy": -4,
+   "rot_deg": -0.0,
+   "change": 0.0658
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0652
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0642
+  },
+  {
+   "dx": -5,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0635
+  },
+  {
+   "dx": 6,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0634
+  },
+  {
+   "dx": 6,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0632
+  },
+  {
+   "dx": -5,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0636
+  },
+  {
+   "dx": 6,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0644
+  },
+  {
+   "dx": -5,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0654
+  },
+  {
+   "dx": 6,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0655
+  },
+  {
+   "dx": -5,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0647
+  },
+  {
+   "dx": 6,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0645
+  },
+  {
+   "dx": 6,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0632
+  },
+  {
+   "dx": -5,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0623
+  },
+  {
+   "dx": 6,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0613
+  },
+  {
+   "dx": 6,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0608
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0589
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0586
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.058
+  }
+ ],
+ "motion_summary": {
+  "rot_deg_median": 0.0,
+  "dx_median": 1.0,
+  "dy_median": 0.0,
+  "change_mean": 0.0624
+ },
+ "hints": [
+  "radial structure with arm count rising 1\u219210 outward: a spiral / rotating-spray process"
+ ],
+ "id": "arena-1513761",
+ "family": "glitch-signal",
+ "role": "easy"
+}

@@ -1,0 +1,95 @@
+{
+ "size": [
+  426,
+  640
+ ],
+ "frames": 1,
+ "fps_est": null,
+ "loop_est": null,
+ "onebit": false,
+ "dark_background": false,
+ "foreground_share": 0.0146,
+ "luma": {
+  "mean": 0.6834,
+  "std": 0.0854
+ },
+ "palette": [
+  {
+   "hex": "#ef9a71",
+   "share": 0.249
+  },
+  {
+   "hex": "#fd754d",
+   "share": 0.247
+  },
+  {
+   "hex": "#e0b087",
+   "share": 0.185
+  },
+  {
+   "hex": "#cbcca9",
+   "share": 0.168
+  },
+  {
+   "hex": "#d5c4ae",
+   "share": 0.15
+  }
+ ],
+ "detail": 0.0053,
+ "spectrum": {
+  "scale": 0.0405,
+  "grain": 0.0096
+ },
+ "centroid": [
+  330.1,
+  540.4
+ ],
+ "radial": {
+  "profile": [
+   0.6245,
+   0.0598,
+   0.0004,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "arms_by_ring": [
+   2,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "blobs": {
+  "count": 72,
+  "size_median": 2.5,
+  "size_p90": 7.0,
+  "single_pixel_share": 0.319
+ },
+ "motion": [],
+ "hints": [],
+ "id": "arena-6319978",
+ "family": "chroma-field",
+ "role": "trio"
+}

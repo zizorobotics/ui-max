@@ -1,0 +1,219 @@
+{
+ "size": [
+  500,
+  500
+ ],
+ "frames": 20,
+ "fps_est": 33.33,
+ "loop_est": null,
+ "onebit": false,
+ "dark_background": true,
+ "foreground_share": 0.1185,
+ "luma": {
+  "mean": 0.1155,
+  "std": 0.0098
+ },
+ "palette": [
+  {
+   "hex": "#000000",
+   "share": 0.535
+  },
+  {
+   "hex": "#424242",
+   "share": 0.184
+  },
+  {
+   "hex": "#252525",
+   "share": 0.111
+  },
+  {
+   "hex": "#0a0a0a",
+   "share": 0.102
+  },
+  {
+   "hex": "#878787",
+   "share": 0.068
+  }
+ ],
+ "detail": 0.1141,
+ "spectrum": {
+  "scale": 0.2729,
+  "grain": 0.1645
+ },
+ "centroid": [
+  248.3,
+  242.7
+ ],
+ "radial": {
+  "profile": [
+   0.0962,
+   0.1338,
+   0.1015,
+   0.0788,
+   0.1108,
+   0.0978,
+   0.1047,
+   0.1148,
+   0.1023,
+   0.1254,
+   0.1138,
+   0.1265,
+   0.1307,
+   0.1321,
+   0.1281,
+   0.1382
+  ],
+  "arms_by_ring": [
+   2,
+   2,
+   5,
+   5,
+   9,
+   9,
+   9,
+   11,
+   11,
+   11,
+   4,
+   4,
+   4,
+   4,
+   4
+  ]
+ },
+ "blobs": {
+  "count": 160,
+  "size_median": 51.5,
+  "size_p90": 346.3999999999988,
+  "single_pixel_share": 0.131
+ },
+ "motion": [
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.096
+  },
+  {
+   "dx": -2,
+   "dy": -1,
+   "rot_deg": -0.0,
+   "change": 0.0909
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0962
+  },
+  {
+   "dx": -1,
+   "dy": -2,
+   "rot_deg": -0.0,
+   "change": 0.0963
+  },
+  {
+   "dx": -1,
+   "dy": -2,
+   "rot_deg": -0.0,
+   "change": 0.0963
+  },
+  {
+   "dx": -1,
+   "dy": -2,
+   "rot_deg": -0.0,
+   "change": 0.0963
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0963
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0947
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0946
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0934
+  },
+  {
+   "dx": 0,
+   "dy": 1,
+   "rot_deg": -0.0,
+   "change": 0.0932
+  },
+  {
+   "dx": 0,
+   "dy": 1,
+   "rot_deg": -0.0,
+   "change": 0.0947
+  },
+  {
+   "dx": 0,
+   "dy": 1,
+   "rot_deg": -0.0,
+   "change": 0.0946
+  },
+  {
+   "dx": 0,
+   "dy": 1,
+   "rot_deg": -0.0,
+   "change": 0.0963
+  },
+  {
+   "dx": 0,
+   "dy": 1,
+   "rot_deg": -0.0,
+   "change": 0.0961
+  },
+  {
+   "dx": 0,
+   "dy": 1,
+   "rot_deg": -0.0,
+   "change": 0.0961
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.096
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0958
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.096
+  }
+ ],
+ "motion_summary": {
+  "rot_deg_median": 0.0,
+  "dx_median": 0.0,
+  "dy_median": 0.0,
+  "change_mean": 0.0953
+ },
+ "hints": [
+  "radial structure with arm count rising 2\u219211 outward: a spiral / rotating-spray process",
+  "low contrast, soft: gradients and blur (chroma-field kit)"
+ ],
+ "id": "arena-549724",
+ "family": "fourth-wall",
+ "role": "trio"
+}

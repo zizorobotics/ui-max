@@ -1,0 +1,97 @@
+{
+ "size": [
+  860,
+  627
+ ],
+ "frames": 1,
+ "fps_est": null,
+ "loop_est": null,
+ "onebit": false,
+ "dark_background": false,
+ "foreground_share": 0.1391,
+ "luma": {
+  "mean": 0.8506,
+  "std": 0.2907
+ },
+ "palette": [
+  {
+   "hex": "#fafbf7",
+   "share": 0.233
+  },
+  {
+   "hex": "#f8faf5",
+   "share": 0.216
+  },
+  {
+   "hex": "#7f8080",
+   "share": 0.198
+  },
+  {
+   "hex": "#ebebe7",
+   "share": 0.193
+  },
+  {
+   "hex": "#fcfdf9",
+   "share": 0.159
+  }
+ ],
+ "detail": 0.1107,
+ "spectrum": {
+  "scale": 0.1926,
+  "grain": 0.0919
+ },
+ "centroid": [
+  436.5,
+  309.7
+ ],
+ "radial": {
+  "profile": [
+   0.3819,
+   0.1685,
+   0.1627,
+   0.1493,
+   0.1596,
+   0.1179,
+   0.1385,
+   0.1606,
+   0.1848,
+   0.1727,
+   0.1943,
+   0.1158,
+   0.045,
+   0.0271,
+   0.0169,
+   0.0035
+  ],
+  "arms_by_ring": [
+   6,
+   12,
+   2,
+   11,
+   3,
+   6,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   4,
+   null,
+   null
+  ]
+ },
+ "blobs": {
+  "count": 493,
+  "size_median": 5.0,
+  "size_p90": 75.0,
+  "single_pixel_share": 0.223
+ },
+ "motion": [],
+ "hints": [
+  "radial structure with arm count rising 2\u219212 outward: a spiral / rotating-spray process"
+ ],
+ "id": "arena-4083587",
+ "family": "zine-flyer",
+ "role": "trio"
+}

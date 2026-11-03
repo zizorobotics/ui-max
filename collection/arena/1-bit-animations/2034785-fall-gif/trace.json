@@ -1,0 +1,339 @@
+{
+ "size": [
+  512,
+  512
+ ],
+ "frames": 223,
+ "fps_est": 20.0,
+ "loop_est": null,
+ "onebit": false,
+ "dark_background": false,
+ "foreground_share": 0.0889,
+ "luma": {
+  "mean": 0.8963,
+  "std": 0.1956
+ },
+ "palette": [
+  {
+   "hex": "#fefefe",
+   "share": 0.745
+  },
+  {
+   "hex": "#737373",
+   "share": 0.108
+  },
+  {
+   "hex": "#ababab",
+   "share": 0.102
+  },
+  {
+   "hex": "#e6e6e6",
+   "share": 0.028
+  },
+  {
+   "hex": "#ffffff",
+   "share": 0.017
+  }
+ ],
+ "detail": 0.1315,
+ "spectrum": {
+  "scale": 0.3375,
+  "grain": 0.2969
+ },
+ "centroid": [
+  266.6,
+  338.6
+ ],
+ "radial": {
+  "profile": [
+   0.122,
+   0.2686,
+   0.176,
+   0.2077,
+   0.2015,
+   0.1981,
+   0.1252,
+   0.0559,
+   0.0257,
+   0.0169,
+   0.0094,
+   0.0142,
+   0.0171,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "arms_by_ring": [
+   1,
+   2,
+   3,
+   1,
+   1,
+   3,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   null,
+   null,
+   null
+  ]
+ },
+ "blobs": {
+  "count": 4353,
+  "size_median": 1.0,
+  "size_p90": 4.0,
+  "single_pixel_share": 0.575
+ },
+ "motion": [
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.1195
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.1223
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.121
+  },
+  {
+   "dx": 0,
+   "dy": 2,
+   "rot_deg": null,
+   "change": 0.1088
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.1155
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.1137
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.1113
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.1116
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.1085
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.1017
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.0983
+  },
+  {
+   "dx": 0,
+   "dy": 2,
+   "rot_deg": null,
+   "change": 0.0901
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.0929
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.0896
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.0865
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.0828
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.0791
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.0757
+  },
+  {
+   "dx": 0,
+   "dy": 2,
+   "rot_deg": null,
+   "change": 0.0665
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.0714
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.0687
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.0641
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.0625
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.0609
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.0589
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.0576
+  },
+  {
+   "dx": 0,
+   "dy": 2,
+   "rot_deg": null,
+   "change": 0.0535
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.0558
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": null,
+   "change": 0.0541
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0512
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0486
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0474
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0462
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0427
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0449
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0432
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0422
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0414
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0405
+  }
+ ],
+ "motion_summary": {
+  "rot_deg_median": null,
+  "dx_median": 0.0,
+  "dy_median": 4.0,
+  "change_mean": 0.0757
+ },
+ "hints": [
+  "radial structure, ~1 arms",
+  "strong high-frequency energy: grain / dither / stipple (post.silver, post.dither)"
+ ],
+ "id": "arena-2034785",
+ "family": "dither-1bit",
+ "role": "hard"
+}

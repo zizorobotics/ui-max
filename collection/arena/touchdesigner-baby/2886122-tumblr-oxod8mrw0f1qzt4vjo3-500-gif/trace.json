@@ -1,0 +1,338 @@
+{
+ "size": [
+  500,
+  512
+ ],
+ "frames": 60,
+ "fps_est": 20.0,
+ "loop_est": null,
+ "onebit": false,
+ "dark_background": true,
+ "foreground_share": 0.1159,
+ "luma": {
+  "mean": 0.1021,
+  "std": 0.2004
+ },
+ "palette": [
+  {
+   "hex": "#000000",
+   "share": 0.792
+  },
+  {
+   "hex": "#8f8d8b",
+   "share": 0.068
+  },
+  {
+   "hex": "#787674",
+   "share": 0.057
+  },
+  {
+   "hex": "#a6a3a1",
+   "share": 0.051
+  },
+  {
+   "hex": "#363636",
+   "share": 0.032
+  }
+ ],
+ "detail": 0.0433,
+ "spectrum": {
+  "scale": 0.1674,
+  "grain": 0.1084
+ },
+ "centroid": [
+  261.3,
+  259.8
+ ],
+ "radial": {
+  "profile": [
+   0.4229,
+   0.5218,
+   0.6312,
+   0.7042,
+   0.4704,
+   0.2535,
+   0.0239,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "arms_by_ring": [
+   2,
+   2,
+   3,
+   2,
+   2,
+   2,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "blobs": {
+  "count": 585,
+  "size_median": 1.0,
+  "size_p90": 11.200000000000045,
+  "single_pixel_share": 0.506
+ },
+ "motion": [
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0242
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0247
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0249
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0256
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0259
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0259
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0253
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0256
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0256
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0259
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0265
+  },
+  {
+   "dx": 0,
+   "dy": 1,
+   "rot_deg": -0.0,
+   "change": 0.0276
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.027
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0271
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.027
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0273
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0267
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0263
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0258
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.027
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0284
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0297
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0298
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0303
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0301
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0305
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0305
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0312
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0299
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0287
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0277
+  },
+  {
+   "dx": 0,
+   "dy": -1,
+   "rot_deg": -0.0,
+   "change": 0.0271
+  },
+  {
+   "dx": 0,
+   "dy": -1,
+   "rot_deg": -0.0,
+   "change": 0.0271
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0273
+  },
+  {
+   "dx": 0,
+   "dy": -1,
+   "rot_deg": -0.0,
+   "change": 0.0272
+  },
+  {
+   "dx": 0,
+   "dy": -1,
+   "rot_deg": -0.0,
+   "change": 0.0264
+  },
+  {
+   "dx": -1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0262
+  },
+  {
+   "dx": -1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0253
+  },
+  {
+   "dx": 0,
+   "dy": -1,
+   "rot_deg": -0.0,
+   "change": 0.0246
+  }
+ ],
+ "motion_summary": {
+  "rot_deg_median": 0.0,
+  "dx_median": 0.0,
+  "dy_median": 0.0,
+  "change_mean": 0.0272
+ },
+ "hints": [
+  "radial structure, ~2 arms"
+ ],
+ "id": "arena-2886122",
+ "family": "fourth-wall",
+ "role": "medium"
+}

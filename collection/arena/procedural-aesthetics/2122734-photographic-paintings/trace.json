@@ -1,0 +1,97 @@
+{
+ "size": [
+  377,
+  475
+ ],
+ "frames": 1,
+ "fps_est": null,
+ "loop_est": null,
+ "onebit": false,
+ "dark_background": false,
+ "foreground_share": 0.231,
+ "luma": {
+  "mean": 0.712,
+  "std": 0.3426
+ },
+ "palette": [
+  {
+   "hex": "#eeebe8",
+   "share": 0.297
+  },
+  {
+   "hex": "#2c1e47",
+   "share": 0.225
+  },
+  {
+   "hex": "#ded1df",
+   "share": 0.176
+  },
+  {
+   "hex": "#f1f1f7",
+   "share": 0.174
+  },
+  {
+   "hex": "#efeff3",
+   "share": 0.129
+  }
+ ],
+ "detail": 0.0109,
+ "spectrum": {
+  "scale": 0.0292,
+  "grain": 0.0041
+ },
+ "centroid": [
+  185.4,
+  212.8
+ ],
+ "radial": {
+  "profile": [
+   1.0,
+   1.0,
+   1.0,
+   0.9249,
+   0.6028,
+   0.4548,
+   0.3272,
+   0.1207,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "arms_by_ring": [
+   88,
+   75,
+   2,
+   2,
+   2,
+   2,
+   2,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "blobs": {
+  "count": 2,
+  "size_median": 20679.0,
+  "size_p90": 37221.4,
+  "single_pixel_share": 0.5
+ },
+ "motion": [],
+ "hints": [
+  "radial structure with arm count rising 2\u219288 outward: a spiral / rotating-spray process"
+ ],
+ "id": "arena-2122734",
+ "family": "chroma-field",
+ "role": "medium"
+}

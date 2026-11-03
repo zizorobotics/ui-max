@@ -1,0 +1,97 @@
+{
+ "size": [
+  564,
+  376
+ ],
+ "frames": 1,
+ "fps_est": null,
+ "loop_est": null,
+ "onebit": false,
+ "dark_background": true,
+ "foreground_share": 0.0901,
+ "luma": {
+  "mean": 0.1237,
+  "std": 0.2045
+ },
+ "palette": [
+  {
+   "hex": "#000000",
+   "share": 0.415
+  },
+  {
+   "hex": "#13100e",
+   "share": 0.216
+  },
+  {
+   "hex": "#81674a",
+   "share": 0.196
+  },
+  {
+   "hex": "#010101",
+   "share": 0.17
+  },
+  {
+   "hex": "#000102",
+   "share": 0.002
+  }
+ ],
+ "detail": 0.057,
+ "spectrum": {
+  "scale": 0.1045,
+  "grain": 0.0775
+ },
+ "centroid": [
+  291.6,
+  151.9
+ ],
+ "radial": {
+  "profile": [
+   0.4633,
+   0.5015,
+   0.3905,
+   0.2664,
+   0.2101,
+   0.1696,
+   0.101,
+   0.0485,
+   0.0059,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "arms_by_ring": [
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "blobs": {
+  "count": 595,
+  "size_median": 1.0,
+  "size_p90": 4.0,
+  "single_pixel_share": 0.696
+ },
+ "motion": [],
+ "hints": [
+  "radial structure, ~2 arms"
+ ],
+ "id": "arena-5630819",
+ "family": "particle-matter",
+ "role": "trio"
+}

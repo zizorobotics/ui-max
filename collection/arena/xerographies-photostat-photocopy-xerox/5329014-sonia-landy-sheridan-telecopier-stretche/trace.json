@@ -1,0 +1,95 @@
+{
+ "size": [
+  1626,
+  2100
+ ],
+ "frames": 1,
+ "fps_est": null,
+ "loop_est": null,
+ "onebit": false,
+ "dark_background": true,
+ "foreground_share": 0.6047,
+ "luma": {
+  "mean": 0.5,
+  "std": 0.219
+ },
+ "palette": [
+  {
+   "hex": "#7d243e",
+   "share": 0.294
+  },
+  {
+   "hex": "#b89846",
+   "share": 0.264
+  },
+  {
+   "hex": "#beafad",
+   "share": 0.203
+  },
+  {
+   "hex": "#cfc5c8",
+   "share": 0.125
+  },
+  {
+   "hex": "#896953",
+   "share": 0.114
+  }
+ ],
+ "detail": 0.0276,
+ "spectrum": {
+  "scale": 0.0549,
+  "grain": 0.005
+ },
+ "centroid": [
+  726.9,
+  1070.5
+ ],
+ "radial": {
+  "profile": [
+   0.9057,
+   0.8121,
+   0.8071,
+   0.6347,
+   0.5508,
+   0.4843,
+   0.5101,
+   0.6761,
+   0.6926,
+   0.6994,
+   0.6441,
+   0.4835,
+   0.5134,
+   0.5073,
+   0.3402,
+   0.3778
+  ],
+  "arms_by_ring": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "blobs": {
+  "count": 1359,
+  "size_median": 3.0,
+  "size_p90": 33.0,
+  "single_pixel_share": 0.33
+ },
+ "motion": [],
+ "hints": [],
+ "id": "arena-5329014",
+ "family": "xerox-print",
+ "role": "trio"
+}

@@ -1,0 +1,98 @@
+{
+ "size": [
+  560,
+  500
+ ],
+ "frames": 1,
+ "fps_est": null,
+ "loop_est": null,
+ "onebit": true,
+ "dark_background": true,
+ "foreground_share": 0.4428,
+ "luma": {
+  "mean": 0.4428,
+  "std": 0.4967
+ },
+ "palette": [
+  {
+   "hex": "#000000",
+   "share": 0.418
+  },
+  {
+   "hex": "#ffffff",
+   "share": 0.231
+  },
+  {
+   "hex": "#b6b6b6",
+   "share": 0.153
+  },
+  {
+   "hex": "#1f1f1f",
+   "share": 0.103
+  },
+  {
+   "hex": "#fafafa",
+   "share": 0.095
+  }
+ ],
+ "detail": 0.0811,
+ "spectrum": {
+  "scale": 0.1432,
+  "grain": 0.0602
+ },
+ "centroid": [
+  270.4,
+  267.4
+ ],
+ "radial": {
+  "profile": [
+   0.9501,
+   0.8764,
+   0.7854,
+   0.5454,
+   0.5931,
+   0.6463,
+   0.6129,
+   0.5499,
+   0.4899,
+   0.406,
+   0.2691,
+   0.2042,
+   0.1693,
+   0.0524,
+   0.0,
+   0.0
+  ],
+  "arms_by_ring": [
+   2,
+   1,
+   2,
+   4,
+   2,
+   7,
+   5,
+   5,
+   3,
+   4,
+   4,
+   4,
+   4,
+   null,
+   null
+  ]
+ },
+ "blobs": {
+  "count": 49,
+  "size_median": 304.0,
+  "size_p90": 6422.400000000016,
+  "single_pixel_share": 0.0
+ },
+ "motion": [],
+ "hints": [
+  "1-bit: render hard two-tone, no anti-aliasing (post.onebit)",
+  "radial structure with arm count rising 1\u21927 outward: a spiral / rotating-spray process"
+ ],
+ "id": "arena-4351166",
+ "family": "pixel-1bit",
+ "role": "trio"
+}

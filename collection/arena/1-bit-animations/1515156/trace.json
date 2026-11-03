@@ -1,0 +1,338 @@
+{
+ "size": [
+  640,
+  640
+ ],
+ "frames": 120,
+ "fps_est": 33.33,
+ "loop_est": 2,
+ "onebit": false,
+ "dark_background": false,
+ "foreground_share": 0.3909,
+ "luma": {
+  "mean": 0.601,
+  "std": 0.3468
+ },
+ "palette": [
+  {
+   "hex": "#000000",
+   "share": 0.328
+  },
+  {
+   "hex": "#fcfcfd",
+   "share": 0.25
+  },
+  {
+   "hex": "#fffffe",
+   "share": 0.165
+  },
+  {
+   "hex": "#f7f7f8",
+   "share": 0.154
+  },
+  {
+   "hex": "#757575",
+   "share": 0.104
+  }
+ ],
+ "detail": 0.0712,
+ "spectrum": {
+  "scale": 0.0901,
+  "grain": 0.0169
+ },
+ "centroid": [
+  260.7,
+  277.3
+ ],
+ "radial": {
+  "profile": [
+   0.9341,
+   0.6601,
+   0.5109,
+   0.4472,
+   0.3844,
+   0.3863,
+   0.5075,
+   0.5237,
+   0.3966,
+   0.3109,
+   0.2409,
+   0.2204,
+   0.2181,
+   0.229,
+   0.2126,
+   0.2344
+  ],
+  "arms_by_ring": [
+   2,
+   2,
+   5,
+   3,
+   3,
+   3,
+   1,
+   4,
+   4,
+   3,
+   1,
+   4,
+   4,
+   1,
+   null
+  ]
+ },
+ "blobs": {
+  "count": 271,
+  "size_median": 214.0,
+  "size_p90": 231.0,
+  "single_pixel_share": 0.0
+ },
+ "motion": [
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0003
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0005
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0008
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0012
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.002
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0018
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0026
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0026
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0031
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0033
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0034
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0036
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.004
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0042
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0046
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.005
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0082
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0103
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0147
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0163
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0143
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0123
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0136
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0162
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0147
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.015
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0171
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0314
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0278
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0185
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0177
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0191
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0281
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0447
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0325
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0304
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0284
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0453
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0299
+  }
+ ],
+ "motion_summary": {
+  "rot_deg_median": null,
+  "dx_median": 0.0,
+  "dy_median": 0.0,
+  "change_mean": 0.0141
+ },
+ "hints": [
+  "radial structure, ~3 arms"
+ ],
+ "id": "arena-1515156",
+ "family": "type-ascii",
+ "role": "trio"
+}

@@ -1,0 +1,201 @@
+{
+ "size": [
+  717,
+  717
+ ],
+ "frames": 17,
+ "fps_est": 10.0,
+ "loop_est": null,
+ "onebit": false,
+ "dark_background": false,
+ "foreground_share": 0.2365,
+ "luma": {
+  "mean": 0.716,
+  "std": 0.3021
+ },
+ "palette": [
+  {
+   "hex": "#e8e8e8",
+   "share": 0.599
+  },
+  {
+   "hex": "#1c1c1c",
+   "share": 0.239
+  },
+  {
+   "hex": "#d5d5d5",
+   "share": 0.086
+  },
+  {
+   "hex": "#6e6e6e",
+   "share": 0.069
+  },
+  {
+   "hex": "#e9e9e9",
+   "share": 0.007
+  }
+ ],
+ "detail": 0.1138,
+ "spectrum": {
+  "scale": 0.4865,
+  "grain": 0.5389
+ },
+ "centroid": [
+  313.9,
+  272.3
+ ],
+ "radial": {
+  "profile": [
+   0.3255,
+   0.4985,
+   0.586,
+   0.6514,
+   0.5115,
+   0.3252,
+   0.156,
+   0.0389,
+   0.0022,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "arms_by_ring": [
+   1,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "blobs": {
+  "count": 7590,
+  "size_median": 1.0,
+  "size_p90": 4.0,
+  "single_pixel_share": 0.689
+ },
+ "motion": [
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0281
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0265
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0266
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0272
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0284
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0329
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0317
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0213
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0103
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0053
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0032
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0028
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0038
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0069
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0143
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0252
+  }
+ ],
+ "motion_summary": {
+  "rot_deg_median": null,
+  "dx_median": 0.0,
+  "dy_median": 0.0,
+  "change_mean": 0.0184
+ },
+ "hints": [
+  "radial structure, ~2 arms",
+  "strong high-frequency energy: grain / dither / stipple (post.silver, post.dither)"
+ ],
+ "id": "arena-5966399",
+ "family": "dither-1bit",
+ "role": "trio"
+}

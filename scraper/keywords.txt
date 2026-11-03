@@ -1,0 +1,36 @@
+# Search terms for `arena.py discover`, most distinctive first.
+#
+#   search term | a channel's title must contain one of these (default: the term itself)
+#
+# Keep every term specific to the practice. Broad words (design, art, inspo, aesthetic,
+# mood, ui, web, graphic) pull in generic moodboards and lower the quality of the set,
+# so they are left out on purpose. Add a term only if it names a technique or scene.
+
+creative coding        | creative cod, creative code
+generative art         | generative
+generative design      | generative
+computational design   | computational
+algorithmic art        | algorithm
+code art               | code art, code-art, code as art
+p5.js                  | p5
+touchdesigner          | touchdesigner, touch designer
+shader                 | shader, glsl
+webgl                  | webgl, three.js, threejs
+pen plotter            | plotter
+ascii                  | ascii
+dithering              | dither
+glitch                 | glitch
+particles              | particle
+procedural             | procedural
+generative typography  | typograph, generative type, kinetic type
+data visualization     | data vis, dataviz, data viz, information design
+creative technology    | creative tech
+demoscene              | demoscene
+pixel sorting          | pixel sort
+
+# the liminal / archival side: scanned scores, diagrams, 1-bit and photocopy textures
+graphic notation       | notation, graphic score
+graphic score          | score
+diagrams               | diagram
+1-bit                  | 1-bit, 1bit, one bit, bitmap
+xerox                  | xerox, photocopy, photocopie

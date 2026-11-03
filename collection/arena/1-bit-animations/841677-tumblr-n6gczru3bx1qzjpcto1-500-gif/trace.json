@@ -1,0 +1,279 @@
+{
+ "size": [
+  500,
+  500
+ ],
+ "frames": 30,
+ "fps_est": 33.33,
+ "loop_est": null,
+ "onebit": false,
+ "dark_background": true,
+ "foreground_share": 0.0691,
+ "luma": {
+  "mean": 0.0715,
+  "std": 0.1571
+ },
+ "palette": [
+  {
+   "hex": "#000000",
+   "share": 0.748
+  },
+  {
+   "hex": "#4d4d4d",
+   "share": 0.107
+  },
+  {
+   "hex": "#333333",
+   "share": 0.062
+  },
+  {
+   "hex": "#101010",
+   "share": 0.047
+  },
+  {
+   "hex": "#818181",
+   "share": 0.036
+  }
+ ],
+ "detail": 0.1078,
+ "spectrum": {
+  "scale": 0.3442,
+  "grain": 0.2748
+ },
+ "centroid": [
+  252.7,
+  249.5
+ ],
+ "radial": {
+  "profile": [
+   0.1031,
+   0.1009,
+   0.0948,
+   0.158,
+   0.1396,
+   0.2108,
+   0.4267,
+   0.0029,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "arms_by_ring": [
+   2,
+   1,
+   1,
+   2,
+   1,
+   2,
+   1,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "blobs": {
+  "count": 587,
+  "size_median": 9.0,
+  "size_p90": 48.799999999999955,
+  "single_pixel_share": 0.129
+ },
+ "motion": [
+  {
+   "dx": -1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.042
+  },
+  {
+   "dx": -1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0411
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0405
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0404
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0407
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0412
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.042
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0433
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0441
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0447
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0449
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0447
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0442
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0435
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0426
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0417
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0412
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0409
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0408
+  },
+  {
+   "dx": -1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0414
+  },
+  {
+   "dx": -1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0417
+  },
+  {
+   "dx": -1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.043
+  },
+  {
+   "dx": -1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0442
+  },
+  {
+   "dx": -1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0454
+  },
+  {
+   "dx": -1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0456
+  },
+  {
+   "dx": -1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0458
+  },
+  {
+   "dx": -1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0453
+  },
+  {
+   "dx": -1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0448
+  },
+  {
+   "dx": -1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0438
+  }
+ ],
+ "motion_summary": {
+  "rot_deg_median": 0.0,
+  "dx_median": 0.0,
+  "dy_median": 0.0,
+  "change_mean": 0.0429
+ },
+ "hints": [
+  "radial structure, ~1 arms",
+  "strong high-frequency energy: grain / dither / stipple (post.silver, post.dither)"
+ ],
+ "id": "arena-841677",
+ "family": "line-geometry",
+ "role": "trio"
+}

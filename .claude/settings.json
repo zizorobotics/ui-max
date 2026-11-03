@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(.claude/settings.json)",
+      "Edit(.claude/settings.local.json)",
+      "Edit(.claude/shell-guard-allow.txt)",
+      "Edit(.claude/shell-guard.log)",
+      "Edit(tools/hooks/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/hooks/shell-guard.mjs\"",
+            "timeout": 15,
+            "onFailure": "block",
+            "statusMessage": "shell-guard: checking the command stays inside the project"
+          }
+        ]
+      }
+    ]
+  }
+}

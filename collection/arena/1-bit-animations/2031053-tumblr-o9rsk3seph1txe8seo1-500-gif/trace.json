@@ -1,0 +1,339 @@
+{
+ "size": [
+  500,
+  500
+ ],
+ "frames": 60,
+ "fps_est": 33.33,
+ "loop_est": null,
+ "onebit": false,
+ "dark_background": true,
+ "foreground_share": 0.2103,
+ "luma": {
+  "mean": 0.2127,
+  "std": 0.2369
+ },
+ "palette": [
+  {
+   "hex": "#0d0d0d",
+   "share": 0.777
+  },
+  {
+   "hex": "#cfcfcf",
+   "share": 0.083
+  },
+  {
+   "hex": "#8c8c8c",
+   "share": 0.067
+  },
+  {
+   "hex": "#f3f3f3",
+   "share": 0.057
+  },
+  {
+   "hex": "#080808",
+   "share": 0.016
+  }
+ ],
+ "detail": 0.0654,
+ "spectrum": {
+  "scale": 0.0935,
+  "grain": 0.0486
+ },
+ "centroid": [
+  247.5,
+  250.1
+ ],
+ "radial": {
+  "profile": [
+   0.9587,
+   0.9127,
+   0.8742,
+   0.8103,
+   0.7099,
+   0.456,
+   0.2141,
+   0.0556,
+   0.0013,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "arms_by_ring": [
+   2,
+   3,
+   5,
+   2,
+   2,
+   2,
+   2,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "blobs": {
+  "count": 200,
+  "size_median": 1.0,
+  "size_p90": 1.0,
+  "single_pixel_share": 0.975
+ },
+ "motion": [
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0405
+  },
+  {
+   "dx": 0,
+   "dy": -1,
+   "rot_deg": -0.0,
+   "change": 0.0406
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0409
+  },
+  {
+   "dx": 0,
+   "dy": 2,
+   "rot_deg": -0.0,
+   "change": 0.0415
+  },
+  {
+   "dx": 0,
+   "dy": 2,
+   "rot_deg": -0.0,
+   "change": 0.044
+  },
+  {
+   "dx": 0,
+   "dy": 3,
+   "rot_deg": -0.0,
+   "change": 0.0458
+  },
+  {
+   "dx": 1,
+   "dy": -1,
+   "rot_deg": -0.0,
+   "change": 0.0482
+  },
+  {
+   "dx": 0,
+   "dy": 3,
+   "rot_deg": -0.0,
+   "change": 0.049
+  },
+  {
+   "dx": 0,
+   "dy": 3,
+   "rot_deg": -0.0,
+   "change": 0.0495
+  },
+  {
+   "dx": 1,
+   "dy": 1,
+   "rot_deg": -0.0,
+   "change": 0.0501
+  },
+  {
+   "dx": 0,
+   "dy": 5,
+   "rot_deg": -0.0,
+   "change": 0.0498
+  },
+  {
+   "dx": 0,
+   "dy": 5,
+   "rot_deg": -0.0,
+   "change": 0.0483
+  },
+  {
+   "dx": 0,
+   "dy": 6,
+   "rot_deg": -0.0,
+   "change": 0.0479
+  },
+  {
+   "dx": 0,
+   "dy": 6,
+   "rot_deg": -0.0,
+   "change": 0.0477
+  },
+  {
+   "dx": 0,
+   "dy": 6,
+   "rot_deg": -0.0,
+   "change": 0.0466
+  },
+  {
+   "dx": 0,
+   "dy": 7,
+   "rot_deg": -0.0,
+   "change": 0.0482
+  },
+  {
+   "dx": 0,
+   "dy": 7,
+   "rot_deg": -0.0,
+   "change": 0.0502
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": -0.0,
+   "change": 0.0524
+  },
+  {
+   "dx": 0,
+   "dy": 7,
+   "rot_deg": -0.0,
+   "change": 0.0546
+  },
+  {
+   "dx": -2,
+   "dy": 4,
+   "rot_deg": -0.0,
+   "change": 0.0561
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0558
+  },
+  {
+   "dx": 0,
+   "dy": 4,
+   "rot_deg": -0.0,
+   "change": 0.0565
+  },
+  {
+   "dx": -3,
+   "dy": 5,
+   "rot_deg": -0.0,
+   "change": 0.0529
+  },
+  {
+   "dx": -3,
+   "dy": 4,
+   "rot_deg": -0.0,
+   "change": 0.0503
+  },
+  {
+   "dx": -3,
+   "dy": 3,
+   "rot_deg": -0.0,
+   "change": 0.0503
+  },
+  {
+   "dx": -3,
+   "dy": 2,
+   "rot_deg": -0.0,
+   "change": 0.0546
+  },
+  {
+   "dx": -2,
+   "dy": 1,
+   "rot_deg": -0.0,
+   "change": 0.0545
+  },
+  {
+   "dx": 1,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.0498
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.0,
+   "change": 0.048
+  },
+  {
+   "dx": 1,
+   "dy": 2,
+   "rot_deg": -0.0,
+   "change": 0.051
+  },
+  {
+   "dx": 0,
+   "dy": 9,
+   "rot_deg": -0.0,
+   "change": 0.0561
+  },
+  {
+   "dx": 0,
+   "dy": 8,
+   "rot_deg": -0.0,
+   "change": 0.0583
+  },
+  {
+   "dx": 0,
+   "dy": 8,
+   "rot_deg": -0.0,
+   "change": 0.059
+  },
+  {
+   "dx": -1,
+   "dy": 9,
+   "rot_deg": -0.0,
+   "change": 0.058
+  },
+  {
+   "dx": -1,
+   "dy": 8,
+   "rot_deg": -0.0,
+   "change": 0.0579
+  },
+  {
+   "dx": -1,
+   "dy": 8,
+   "rot_deg": -0.0,
+   "change": 0.0561
+  },
+  {
+   "dx": -1,
+   "dy": 7,
+   "rot_deg": -0.0,
+   "change": 0.054
+  },
+  {
+   "dx": -1,
+   "dy": 6,
+   "rot_deg": -0.0,
+   "change": 0.0554
+  },
+  {
+   "dx": -1,
+   "dy": 5,
+   "rot_deg": -0.0,
+   "change": 0.0548
+  }
+ ],
+ "motion_summary": {
+  "rot_deg_median": 0.0,
+  "dx_median": 0.0,
+  "dy_median": 4.0,
+  "change_mean": 0.0509
+ },
+ "hints": [
+  "foreground is single pixels: a dot/point process, not strokes",
+  "radial structure, ~2 arms"
+ ],
+ "id": "arena-2031053",
+ "family": "fourth-wall",
+ "role": "hard"
+}

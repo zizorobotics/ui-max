@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+
+# outputs the tools regenerate (captures, compressor builds, logs)
+dist/
+renders/
+*.log
+
+# the collection's bulk lives in the backup folder (Documents\Backups), not in git:
+# originals, extracted frames, previews and contact sheets. The JSON (meta, trace, channel, manifest) is tracked.
+collection/**/original.*
+collection/**/frames/
+collection/**/preview.*
+collection/_sheets/
+
+# the shell guard's local approvals and personal settings; the project settings themselves are tracked
+.claude/shell-guard-allow.txt
+.claude/settings.local.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# os noise
+.DS_Store
+Thumbs.db

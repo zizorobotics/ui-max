@@ -1,0 +1,97 @@
+{
+ "size": [
+  512,
+  512
+ ],
+ "frames": 1,
+ "fps_est": null,
+ "loop_est": null,
+ "onebit": false,
+ "dark_background": false,
+ "foreground_share": 0.5935,
+ "luma": {
+  "mean": 0.5283,
+  "std": 0.0815
+ },
+ "palette": [
+  {
+   "hex": "#7f7f7f",
+   "share": 0.464
+  },
+  {
+   "hex": "#838383",
+   "share": 0.231
+  },
+  {
+   "hex": "#9c9c9d",
+   "share": 0.193
+  },
+  {
+   "hex": "#7e7f7e",
+   "share": 0.062
+  },
+  {
+   "hex": "#7b7b7b",
+   "share": 0.049
+  }
+ ],
+ "detail": 0.0773,
+ "spectrum": {
+  "scale": 0.4142,
+  "grain": 0.4319
+ },
+ "centroid": [
+  262.7,
+  246.8
+ ],
+ "radial": {
+  "profile": [
+   0.0047,
+   0.0133,
+   0.0964,
+   0.2822,
+   0.3369,
+   0.389,
+   0.454,
+   0.4943,
+   0.59,
+   0.7205,
+   0.8037,
+   0.8181,
+   0.8373,
+   0.9091,
+   0.8555,
+   0.8613
+  ],
+  "arms_by_ring": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "blobs": {
+  "count": 7383,
+  "size_median": 2.0,
+  "size_p90": 10.0,
+  "single_pixel_share": 0.482
+ },
+ "motion": [],
+ "hints": [
+  "strong high-frequency energy: grain / dither / stipple (post.silver, post.dither)"
+ ],
+ "id": "arena-8311285",
+ "family": "particle-matter",
+ "role": "hard"
+}

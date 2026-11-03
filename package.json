@@ -1,0 +1,17 @@
+{
+  "name": "ui-design-engine",
+  "private": true,
+  "type": "module",
+  "description": "GPU engine and tooling for the code-art collection",
+  "scripts": {
+    "test": "node --test \"tests/unit/**/*.test.mjs\"",
+    "test:gpu": "node tools/test-gpu.mjs",
+    "serve": "node tools/serve.mjs",
+    "capture": "node tools/capture.mjs",
+    "compress": "node tools/compress.mjs",
+    "probe": "node tools/gpu-probe.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^23.11.1"
+  }
+}

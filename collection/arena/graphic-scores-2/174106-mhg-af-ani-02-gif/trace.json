@@ -1,0 +1,188 @@
+{
+ "size": [
+  600,
+  792
+ ],
+ "frames": 15,
+ "fps_est": 10.0,
+ "loop_est": null,
+ "onebit": false,
+ "dark_background": false,
+ "foreground_share": 0.0697,
+ "luma": {
+  "mean": 0.8799,
+  "std": 0.1272
+ },
+ "palette": [
+  {
+   "hex": "#f0f0f0",
+   "share": 0.911
+  },
+  {
+   "hex": "#282929",
+   "share": 0.039
+  },
+  {
+   "hex": "#8d8e8e",
+   "share": 0.026
+  },
+  {
+   "hex": "#d4d4d4",
+   "share": 0.015
+  },
+  {
+   "hex": "#f7f7f7",
+   "share": 0.009
+  }
+ ],
+ "detail": 0.0151,
+ "spectrum": {
+  "scale": 0.1017,
+  "grain": 0.0222
+ },
+ "centroid": [
+  299.3,
+  410.5
+ ],
+ "radial": {
+  "profile": [
+   0.3543,
+   0.5445,
+   0.5165,
+   0.4555,
+   0.5052,
+   0.6031,
+   0.6474,
+   0.5981,
+   0.445,
+   0.4067,
+   0.485,
+   0.3875,
+   0.2474,
+   0.1141,
+   0.0139,
+   0.0
+  ],
+  "arms_by_ring": [
+   3,
+   2,
+   5,
+   1,
+   3,
+   4,
+   4,
+   2,
+   2,
+   2,
+   2,
+   6,
+   4,
+   null,
+   null
+  ]
+ },
+ "blobs": {
+  "count": 50,
+  "size_median": 87.5,
+  "size_p90": 5166.400000000004,
+  "single_pixel_share": 0.04
+ },
+ "motion": [
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.3938
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0438
+  },
+  {
+   "dx": 22,
+   "dy": -21,
+   "rot_deg": null,
+   "change": 0.0462
+  },
+  {
+   "dx": 24,
+   "dy": 18,
+   "rot_deg": null,
+   "change": 0.0434
+  },
+  {
+   "dx": -18,
+   "dy": 24,
+   "rot_deg": null,
+   "change": 0.0434
+  },
+  {
+   "dx": -28,
+   "dy": -21,
+   "rot_deg": null,
+   "change": 0.0414
+  },
+  {
+   "dx": 22,
+   "dy": -21,
+   "rot_deg": null,
+   "change": 0.0462
+  },
+  {
+   "dx": 24,
+   "dy": 18,
+   "rot_deg": null,
+   "change": 0.0434
+  },
+  {
+   "dx": -18,
+   "dy": 24,
+   "rot_deg": null,
+   "change": 0.0434
+  },
+  {
+   "dx": -28,
+   "dy": -21,
+   "rot_deg": null,
+   "change": 0.0414
+  },
+  {
+   "dx": 22,
+   "dy": -21,
+   "rot_deg": null,
+   "change": 0.0462
+  },
+  {
+   "dx": 24,
+   "dy": 18,
+   "rot_deg": null,
+   "change": 0.0434
+  },
+  {
+   "dx": -18,
+   "dy": 24,
+   "rot_deg": null,
+   "change": 0.0434
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": null,
+   "change": 0.0438
+  }
+ ],
+ "motion_summary": {
+  "rot_deg_median": null,
+  "dx_median": 0.0,
+  "dy_median": 0.0,
+  "change_mean": 0.0688
+ },
+ "hints": [
+  "radial structure, ~3 arms"
+ ],
+ "id": "arena-174106",
+ "family": "editorial-poster",
+ "role": "medium"
+}
