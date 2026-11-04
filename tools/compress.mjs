@@ -3,7 +3,7 @@
 // with a player that picks live-if-possible, else video.
 //   node tools/compress.mjs sketches/line-geometry/406-dot-swirl [--targets web,mobile] [--frames 0:300] [--bench 90]
 import { mkdirSync, writeFileSync, cpSync, existsSync, readFileSync, rmSync } from 'node:fs';
-import { join, resolve, relative, basename } from 'node:path';
+import { join, resolve, relative, basename, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 import { startServer, findBrowser, ROOT } from './browser.mjs';
@@ -72,6 +72,25 @@ const PLAYER = `// picks the live piece when this device can run it, else the ba
 `;
 
 // the whole compression holds the GPU lock once (measure and capture inside re-enter it)
+// the site-root files a piece names: a document's "images" and "file:" strings starting with "/", and "/collection/…" or
+// "/lib/…"-free string literals in a code piece's sketch.js (relative files are inside the piece folder and travel with it)
+export function rootAssets(sketch) {
+  const out = new Set();
+  const pj = join(sketch, 'piece.json');
+  if (existsSync(pj)) {
+    let doc = null;
+    try { doc = JSON.parse(readFileSync(pj, 'utf8')); } catch { doc = null; }
+    const walk = (v) => {
+      if (typeof v === 'string') { if (v.startsWith('file:/')) out.add(v.slice(5)); } else if (v && typeof v === 'object') Object.values(v).forEach(walk);
+    };
+    walk(doc);
+    for (const v of Object.values(doc?.images ?? {})) { const u = typeof v === 'string' ? v : v?.url; if (typeof u === 'string' && u.startsWith('/')) out.add(u); }
+  }
+  const sj = join(sketch, 'sketch.js');
+  if (existsSync(sj)) for (const m of readFileSync(sj, 'utf8').matchAll(/['"`](\/collection\/[^'"`]+)['"`]/g)) out.add(m[1]);
+  return [...out].map((u) => decodeURI(u).replace(/^\/+/, ''));
+}
+
 export async function compress(sketch, opts = {}) { return withGpuLock(`compress ${sketch}`, () => compressLocked(sketch, opts)); }
 async function compressLocked(sketch, { targets = ['web', 'mobile'], frames = null, bench = 90, out = null } = {}) {
   sketch = resolve(sketch);
@@ -96,6 +115,13 @@ async function compressLocked(sketch, { targets = ['web', 'mobile'], frames = nu
   if (Object.values(decisions).some((d) => d.mode === 'live')) {
     cpSync(join(ROOT, 'lib', 'engine'), join(outDir, 'lib', 'engine'), { recursive: true });
     cpSync(sketch, join(outDir, rel), { recursive: true, filter: (p) => !/[\\/]renders([\\/]|$)/.test(p) });
+    // files the piece names from the site root ("/collection/…" scans, "file:/…" shaders) travel with it
+    for (const url of rootAssets(sketch)) {
+      const from = join(ROOT, url);
+      if (!existsSync(from)) { console.warn(`  warning: the piece names ${url}, which does not exist`); continue; }
+      mkdirSync(dirname(join(outDir, url)), { recursive: true });
+      cpSync(from, join(outDir, url));
+    }
   }
   const manifest = { name, piece: rel, width: cap.info.baseWidth, height: cap.info.baseHeight, fps: cap.info.fps, loop: cap.info.loop, measured, targets: decisions, builtAt: new Date().toISOString() };
   writeFileSync(join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2));

@@ -13,9 +13,6 @@ import { withGpuLock } from './gpu-lock.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name, dflt) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : dflt; };
-const sketch = resolve(args.find((a) => !a.startsWith('--')) ?? '');
-if (!existsSync(join(sketch, 'index.html'))) { console.error('usage: node tools/capture.mjs <sketch dir> [--frames a:b] [--tier t] [--seed k] [--video]'); process.exit(1); }
-const piece = existsSync(join(sketch, 'piece.json')) ? JSON.parse(readFileSync(join(sketch, 'piece.json'), 'utf8')) : {};
 
 // "0:12" (a range, end excluded), "0:120:10" (with a step), "0,60,150", or mixed: "0:12,60,150"
 function parseFrames(s) {
@@ -94,6 +91,10 @@ async function captureLocked({ sketch, frames = null, tier = 'master', seed = nu
 
 const isMain = process.argv[1] && resolve(process.argv[1]).toLowerCase() === fileURLToPath(import.meta.url).toLowerCase();
 if (isMain) {
+  // the command line is read only when capture runs as a command (compress and recipes import it)
+  const sketch = resolve(args.find((a) => !a.startsWith('--')) ?? '');
+  if (!existsSync(join(sketch, 'index.html'))) { console.error('usage: node tools/capture.mjs <sketch dir> [--frames a:b] [--tier t] [--seed k] [--video]'); process.exit(1); }
+  const piece = existsSync(join(sketch, 'piece.json')) ? JSON.parse(readFileSync(join(sketch, 'piece.json'), 'utf8')) : {};
   const params = {}; args.forEach((a, i) => { if (a === '--param') { const [k, v] = args[i + 1].split('='); params[k] = v; } });
   const r = await capture({ sketch, frames: parseFrames(opt('frames', piece.frames)), tier: opt('tier', 'master'), seed: opt('seed', null), fps: opt('fps', null) && +opt('fps'), video: args.includes('--video'), headed: args.includes('--headed'), params, outDir: opt('out', null), probe: args.includes('--probe'), delay: +opt('delay', 0), offscreen: args.includes('--offscreen') });
   if (r.stats) { for (const st of r.stats) if (st.black > 0.08 || st.frame % 10 === 0) console.log(`  frame ${st.frame}: black ${st.black} mean ${st.mean}`); process.exit(0); }
