@@ -1,0 +1,63 @@
+{
+  "name": "systems-shapes",
+  "note": "The shape system's vocabulary in one document: a sunburst with sun and ring (flat editorial), feathered uneven capsules multiplied onto the paper like dye (colour bloom), blocks, rules, a dashed rule, a star and a dot grid with a palette, and a lace strip whose edge is scalloped with an eyelash fringe; its eyelets are a shader layer reading the strip's distance and arc-length field ('output: field').",
+  "width": 960, "height": 640, "fps": 30, "loop": 180, "seed": 3,
+  "background": "#efe7d8",
+  "systems": {
+    "sun": {
+      "type": "shape",
+      "shapes": [
+        { "shape": "rays", "at": [300, 330], "n": 18, "duty": 0.5, "r": 820, "fill": "#e4a23c",
+          "angle": { "driver": "keys", "keys": [[0, 0], [1, 20]], "interp": "linear" } },
+        { "shape": "circle", "at": [300, 330], "r": 118, "fill": "#d2462e" },
+        { "shape": "ring", "at": [300, 330], "r": 148, "width": 7, "fill": "#1b1712" }
+      ]
+    },
+    "bloom": {
+      "type": "shape",
+      "blend": "multiply",
+      "shapes": [
+        { "shape": "capsule", "from": [650, 150], "to": [745, 395], "r": [92, 26], "feather": 70,
+          "fill": { "radial": { "at": [650, 150], "r": 330 }, "stops": ["#3d2bd8", "#8f6be8", "#efe7d8"] } },
+        { "shape": "capsule", "from": [820, 170], "to": [770, 430], "r": [58, 18], "feather": 54, "fill": "#e0558a",
+          "opacity": { "driver": "lfo", "wave": "sine", "base": 0.85, "amp": 0.15, "cycles": 1 } },
+        { "shape": "circle", "at": [700, 250], "r": 34, "feather": 30, "fill": "#7458c4" }
+      ]
+    },
+    "editorial": {
+      "type": "shape",
+      "fill": "#1b1712",
+      "shapes": [
+        { "shape": "box", "rect": [560, 470, 360, 16] },
+        { "shape": "box", "rect": [560, 496, 230, 6] },
+        { "shape": "line", "from": [560, 528], "to": [920, 528], "stroke": "#1b1712", "strokeWidth": 2, "dash": [10, 7] },
+        { "shape": "star", "at": [880, 96], "r": 40, "n": 8, "inner": 0.55, "round": 1.5,
+          "rotate": { "driver": "keys", "keys": [[0, 0], [1, 45]], "interp": "linear" } },
+        { "shape": "circle", "at": [574, 566], "r": 4.5, "repeat": { "grid": [14, 2], "gap": [25, 22] }, "palette": ["#1b1712", "#d2462e"] },
+        { "shape": "arc", "at": [880, 96], "r": 58, "width": 3, "start": 200, "sweep": 250, "cap": "round",
+          "fill": "#d2462e" }
+      ]
+    },
+    "lace": {
+      "type": "shape",
+      "shapes": [
+        { "shape": "polygon", "points": [[-20, 556], [170, 536], [350, 572], [540, 548], [540, 660], [-20, 660]],
+          "fill": "#fbf7ee", "edge": { "scallop": [24, 7], "range": [0, 590] },
+          "fringe": { "period": 3, "length": 11, "width": 0.8, "jitter": 0.5, "taper": 0.6, "color": "#fbf7ee" } }
+      ]
+    },
+    "laceField": {
+      "type": "shape", "into": "laceField", "output": "field", "fieldPeriod": 24, "reach": 4,
+      "shapes": [
+        { "shape": "polygon", "points": [[-20, 556], [170, 536], [350, 572], [540, 548], [540, 660], [-20, 660]],
+          "edge": { "scallop": [24, 7], "range": [0, 590] } }
+      ]
+    },
+    "eyelets": {
+      "type": "shader", "inputs": { "field": "@laceField" },
+      "params": { "period": 24, "inset": 15, "hole": 4.2, "ink": [0.8632, 0.7991, 0.6867] },
+      "fs": "@fragment fn fs(i: VSOut) -> @location(0) vec4f {\n  let f = textureSampleLevel(field, nearest, i.uv, 0.0);\n  if (f.a < 0.5 || f.g > 590.0) { return vec4f(0.0); }\n  let along = (f.b - 0.5) * U.period;\n  let r = length(vec2f(along, f.r + U.inset)) - U.hole;\n  return vec4f(U.ink, saturate(0.5 - r));\n}"
+    }
+  },
+  "display": { "tonemap": "none", "dither": 0 }
+}

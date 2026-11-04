@@ -86,8 +86,9 @@ with today's comparer; "the cap" is what the engine cannot do for you.
   point is level 0.265 (it judges sRGB tone; blur mixes linear). The cap: the reference's own photographs.
 - **1-bit & stipple**: `dither-ring` (0.90), `lambeaux-shreds` (0.868, 55). `errorDiffuse` (every classic kernel, bit-exact),
   `onebit`, `stipple` on lit forms, `hatch`; a `finish` system dithers one layer; a new throw each frame = `u32(F.frame)`.
-- **pixel craft**: `house-props` (1.00 by transcription, 98). `python tools/pixelgrid.py arena-<id>` prints the art pixels
-  and sprites; draw them at art size and `pixelScale` them up exactly. The cap: the pixels are the drawing.
+- **pixel craft**: `house-props-doc` (1.000 as pure data: a `pixels` system, 0 pixels different), `house-props` (1.00 by
+  transcription, 98). `python tools/pixelgrid.py arena-<id>` prints the art pixels, grids and sprites; say the structure
+  (`where` rules for bonds, `mirror`, `copies`) instead of every pixel. The cap: irregular art is still transcription.
 - **signal & glitch**: `noise-smear` (0.782, 65: smear streaks with torn seams), `noise-drag` (0.76, 50). `drag` (random,
   mean, strands; tears), `gradientMap` palettes (thermal, ironbow, nightvision …), `vhs`, `glitch`, `crt`, `scanlines`.
   Pixel sorting is still missing (strands stretch pixels, they don't sort them).
@@ -96,14 +97,16 @@ with today's comparer; "the cap" is what the engine cannot do for you.
   `shade: "smoke"` and a `shadow`; `vortexRing`, `morph`, `contain`; `deposit` into trail fields. The cap: fibrous,
   veiled dust (a lit mass reads as folded sheets).
 - **colour bloom**: `orb-bleed` (0.92, a hand shader, 70), `chemigram-run` (0.846: one circle and one `paper` step). Per-ink
-  `run`, `front`, `spread`, `bleed`, `density`; solve the dye colours from three sampled points.
+  `run`, `front`, `spread`, `bleed`, `density`; solve the dye colours from three sampled points. Soft orbs and blurred
+  colour fields as data: `shape` with `feather`, radial or distance gradients in OKLab, `blend: "multiply"`.
 - **chrome & bevel**: `interference` (0.95), `letters-possessed` (0.858, 38), `possessed` (0.848, 25). `text3d` from a font,
   a mask, or a layer of brush strokes (`mask: "@ink"`, `grow`) so the letters are written; `env` `stops` for airbrushed
   bands with the horizon at the eye's height; `amiga` with the reference's palette on 2 px cells. The cap: a fluent hand
   (strokes are placed point by point; template letters in unit space help).
-- **flat editorial**: `talk-normal` (0.97). `glyphs` fitted to measured boxes, fragment by fragment; `display: flat`.
-- **op & warp**: `flow-lattice-cube` (0.86, 55). Lit capsules and SDFs combed by a flow; strokes `waves`, `hatch`, `flow`;
-  `ssao` separates a dense lattice into layers.
+- **flat editorial**: `talk-normal` (0.97). `glyphs` fitted to measured boxes, fragment by fragment; blocks, rays, rules,
+  stars, arcs and dotted grids as `shape` data with exact edges; `display: flat`.
+- **op & warp**: `glossy-lattice-cube` (0.840, 60: an `instances` lattice combed by a curl flow, with `ssao`),
+  `flow-lattice-cube` (0.86 on the older comparer, 55, a code piece). Strokes `waves`, `hatch`, `flow` for line fields.
 - **type as matter**: `letters-yep-okay` (0.826, 45), `yep-okay-warp` (0.834, 45). `glyphs` with `output: "distance"` into a
   layer and one `warp` step with an `echo` for contour stripes; or `text3d` `deform` (twist, bend, noise) with `side.stripes`
   for ribbons and sliced extrusions (`letters-twist`). A row that twists like a ribbon but keeps its block is still missing.
@@ -139,7 +142,7 @@ runDocumentAt(new URL('piece.json', import.meta.url));   // also loads "file:…
   `{ dolly: { from, to, ease } }` (any easing name), `{ keys: [{ t, position, target, fov }] }`, plus `fov`. `{ stage2d: true }`
   is a 2D stage in the piece's pixels: world x = pixel x, world y = **minus** pixel y, and a particle's `size` is its radius in pixels.
 - `systems`: `particles` (below), `trailField`, `fluid`, `reaction`, `automaton` (fields, below), and the drawing systems
-  `shader`, `strokes`, `glyphs`, `text3d`, `image`. A particle system's `resources: { trail: "trail" }` binds that field's
+  `shader`, `strokes`, `glyphs`, `text3d`, `image`, `shape`, `pixels`, `instances`, `finish`. A particle system's `resources: { trail: "trail" }` binds that field's
   current texture under the name `trail` for its rules. `deposit: "trail"` also draws the particles into that field.
   `"emit": N` on the system is a one-time population of its first emitter; `"emit": N` on an emitter fills that emitter;
   `rate` on an emitter is particles per second. `draw: { into: "none" }` keeps a system off the image (it only deposits).
@@ -422,6 +425,69 @@ lines.set({ trim: [0, t.phase], dashOffset: -t.frame, width: 2 });          // a
   (rect or polygon, `cross`), grid (a stave), flow (evenly spaced streamlines), handCircle, scribble; 3D: sphere, knot. Angles in degrees.
 - The hand: `tremor` { amp px, wavelength, jitter, weight, boil fps }, `taper`, per-point pressure, `smooth` corners | smooth | fit with
   `tension` (curves.js: draw a line by its turning points). Draw-on: `trim`, `stagger` 1 (one path after another), `pace` 'length' (a plotter).
+
+## Shapes: 2D shapes as data
+```json
+{ "type": "shape", "fill": "#1b1712", "shapes": [
+  { "shape": "circle", "at": [320, 200], "r": 80, "fill": "#d2462e", "stroke": "#000", "strokeWidth": 4, "align": "inside" },
+  { "shape": "box", "rect": [40, 300, 560, 12], "rotate": -8 },
+  { "shape": "capsule", "from": [100, 100], "to": [260, 180], "r": [40, 18], "feather": 40, "blend": "multiply", "fill": { "radial": {}, "stops": ["#3d2bd8", "#efe7d8"] } },
+  { "shape": "polygon", "points": [[0, 400], [300, 380], [640, 420], [640, 480], [0, 480]], "edge": { "scallop": [20, 6], "range": [0, 650] }, "fringe": { "period": 3, "length": 9 } } ] }
+```
+- Shapes: circle (`at`, `r`), ellipse (`r: [rx, ry]`), box (`rect: [x, y, w, h]` or `at` + `size`; `radius` or `[tl, tr, br, bl]`
+  rounds it), capsule (`from`, `to`, `r` or `r: [r1, r2]`), line, ring (`width`), arc (`start`, `sweep` in degrees clockwise from
+  12 o'clock, `cap: butt | round`), pie, ngon (`n`), star (`n`, `inner` 0..1), polygon (`points`, or a list of contours: holes by
+  even-odd; `smooth: smooth | corners`, `round`), polyline (open), path (`d`: SVG), rays (`n`, `duty`, `angle`, `r`, `inner`).
+  `listShapes()` (shapes.js) lists them with their keys; an unknown key fails with the list.
+- Paint: `fill`, `stroke` + `strokeWidth` + `align` (center | inside | outside), `opacity`; a colour or a gradient
+  `{ linear: [x0, y0, x1, y1] | { angle } (CSS), radial: { at, r }, conic: { at, angle }, distance: [d0, d1] (inside the edge),
+  stops: ['#..', [t, '#..'], …], space: oklab (default) | srgb | linear }`. `feather` px: a Gaussian edge (soft orbs; boxes blur
+  exactly). `blend`: over, add, multiply (ink, dye), screen, max, erase.
+- Edges as a place to work: `edge: { scallop | zigzag | wave: [period, depth], range: [s0, s1], phase }` moves the outline along
+  its arc length (closed edges fit whole bumps); `fringe: { period, length, width, jitter, taper, color }` grows hairs out of it;
+  `dash: [on, off]` cuts the stroke along it. `output: "field"` writes (signed distance px, arc length, its phase within
+  `fieldPeriod`, coverage) into a layer for a shader (eyelets along a lace edge: `sketches/demo/systems-shapes`).
+- Transforms per shape: `rotate` (deg, clockwise), `scale`, `skew`, `translate`, `origin`; `repeat: { count, step, rotate, scale }
+  | { grid: [cols, rows], gap }` with `jitter: { at, rotate, scale, opacity }` and `palette` (cycled, or `paletteBy: "random"`).
+- Exact: straight edges are the true pixel area at any angle, axis-aligned boxes exact at the corners, circles within 0.01.
+  10k shapes draw in about 0.16 ms at 1280×720. In code: `ctx.shapes({ shapes: [...] }).render(graph, { target })`.
+
+## Pixels: pixel art as data
+```json
+{ "type": "pixels", "ink": "#000", "paper": "#fff", "sprites": [
+  { "scale": 4, "origin": [55, 363], "rows": ["..####", ".#....#"], "legend": { "+": "#e43b44" } },
+  { "scale": 3, "draw": [{ "rect": [33, 2, 80, 67], "vars": { "u": "x + 2*y" }, "where": "u % 8 >= 6" },
+                         { "runs": { "75": [[33, 37], 49], "76-77": [33] }, "mirror": 83.5 }, { "rect": [82, 3, 85, 43], "color": "paper" }] } ] }
+```
+- Art pixels, x right, y down, from the sprite's `origin` (document px); `scale` px per art pixel; each sprite its own grid and
+  phase (`python tools/pixelgrid.py arena-<id>` reads both off a reference).
+- Elements, painted in order: `rows` + `legend` ('#' ink, 'o' paper, '.' nothing, palette digits 0-9a-z), `runs` { "y" | "y0-y1":
+  [x | [x0, x1]] }, `rect` / `rects` (inclusive corners), `pixels`, `line` / `lines` (Bresenham), `where` (a rule over `rect`, with
+  `vars`; x, y, w, h, frame) and `else`; per element `color` (ink, paper, clear, a palette index, '#hex'), `mirror` (column, may
+  be 83.5), `mirrorY`, `shift` / `copies`. Per sprite: `mirror` (the right half is the left one's image), `size`, `frames` +
+  `frame`, `flipX`, `flipY`, `tile`, `opacity`. Moving, flipping, fading and recolouring redraw nothing.
+- Say the structure, not the pixels: a brick bond is one `where` rule, a symmetric porch a half and a `mirror`, a balustrade a
+  `copies` list (`recipes/pixel-1bit/house-props-doc.json` renders its reference with 0 pixels different).
+- Flat output: `"display": { "flat": true }` (and `onebit` for a 1-bit sheet). A 2× tier is exact (2 × 2 per pixel).
+
+## Instances: lit meshes placed by a pattern, turned by a flow
+```json
+{ "type": "instances", "mesh": "capsule", "at": { "lattice": [16, 16, 16], "box": [-1, 1] },
+  "orient": { "flow": "curl", "scale": 0.45, "drift": 0.35, "planar": 0.35 }, "streamline": { "steps": 2, "length": 0.26 },
+  "radius": 0.023, "material": { "albedo": "#fff", "roughness": 0.18, "metallic": 0.35 }, "env": { "preset": "studio", "intensity": 0.35 },
+  "lights": [{ "key": [-3, 8, 0.5], "intensity": 75 }], "color": [0.42, 0.42, 0.42], "occlusion": { "depth": 0.25, "strength": 0.5 } }
+```
+- `at`: `{ lattice: [nx, ny, nz], box, jitter }`, `{ scatter: n, box | sphere: r | shell: r, center }`, `{ points: [[x, y, z], …] }`,
+  `{ image: "@layer", count, size: [w, h], threshold }` (points on a plane where the layer is bright).
+- `orient`: the mesh's +Y follows `flow`: curl (whorls, divergence-free), noise, vortex (`axis`, `center`, `pull`, `lift`), radial,
+  or a direction [x, y, z]; `scale` (frequency), `drift` (through the noise over the loop), `planar` (share of z kept: layered
+  whorls). `streamline: { steps, length, overlap }` chains `steps` elements along the flow (curved tubes).
+- `mesh`: capsule (round caps at any length), sphere, icosphere, box, cylinder, cone, torus; capsules take `radius` and `length`
+  (tip to tip), other meshes `size: [x, y, z]`. `material` (`preset`: chrome, plastic, …), `lights` ("studio" or `key | fill |
+  rim | point | sun | spot | hemi | ambient`), `env` (reflections), `color`, `colorJitter`, `occlusion` (darken by depth inside
+  the volume). Add `["ssao", {…}]` to `post` for contact creases. Placement runs on the GPU every frame it moves: 8k capsules
+  place in 0.02 ms and draw in 0.17 ms. In code: `ctx.meshField({…})` (`ctx.instances(n)` is the low-level instance buffer).
+- Light thin cylinders from above or the side: a key behind the camera flattens them.
 
 ## Paper: ink on a sheet
 ```js
