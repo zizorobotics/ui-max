@@ -341,12 +341,19 @@ ink). A dark drawing on light: `invert: true`. Three pens: `inks: ['#…', '#…
 `age` (+ foxing), `skew` degrees the sheet leans in the scan, `vignette`, `noise`, `seed`, `boil`. Document: `"background": [0, 0, 0]`,
 systems drawn white, `"post": [["paper", {…}]]`, `"display": { "flat": true }`.
 
-Wet dye (watercolour, chemigrams, colour bloom, ink that ran): `bleed` and `run` take one value per ink, `[r, g, b]` px, so each ink
-spreads as far as its own: `bleed: [1, 12, 30]` keeps the first ink crisp and blooms the third (up to 32). `run` px is how far wet dye
-drifts downstream before it fades to a third (up to 64), along `runDir` (`[0, 1]` = down the sheet, gravity; `[1, 0]` = to the right);
-`carry` 0..1 is how much strength travels with it. Long runs need ink to carry: a thick band runs farther than a hairline. Draw each ink
-as a mask in pure red, green or blue (a shader layer or three strokes systems), then one `["paper", { "inks": [...], "bleed": [...],
-"run": [...] }]` step.
+Wet dye (watercolour, chemigrams, colour bloom, ink that ran): `bleed`, `run`, `spread`, `front` and `density` take one value per
+ink, `[r, g, b]`, so each ink behaves on its own:
+- `bleed` px (up to 64): the ink wicks into the sheet and stops at a ragged tide line; `[1, 12, 30]` keeps the first ink crisp and
+  blooms the third.
+- `run` px (up to 256): wet dye drifts downstream along `runDir` (`[0, 1]` = down the sheet, gravity; `[1, 0]` = to the right) and
+  fades softly. `front` 0 leaves a tail that fades from the source; 1 carries the dye away as a band that pools a run's length
+  away (chromatography); between, a column with a rounded end. `spread` fans the run out (px sideways per px travelled).
+  `carry` scales the strength that travels (above 1, the run is as dark as its source). A thick shape runs farther than a hairline.
+- `density` per ink: how dark one layer of that ink is (Beer–Lambert exponent).
+Draw each ink as a mask in pure red, green or blue (a shader layer or strokes), then one `["paper", { "inks": [...], "run": [...],
+… }]` step. Colour prints are three subtractive dye layers: a near-black area is all three stacked, so pick a yellow, a blue and a
+magenta and solve their colours from three sampled points (all three, two, one); `recipes/chroma-field/chemigram-run.json` does
+this for a chemigram from one drawn circle.
 
 ## Print: scans, toner, collage and the 1-bit screen
 Scans in one line (in setup): `const scan = await ctx.image('/collection/<dir>/<file>', { mips: true })` (dir and file from

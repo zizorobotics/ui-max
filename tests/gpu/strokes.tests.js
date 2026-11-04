@@ -432,4 +432,24 @@ export const tests = {
     const per = await paperRun(e, two, { ...flat, inks: ['#1b1712', '#1b1712', '#1b1712'], run: [0, 8, 0] });
     assert(at(per, 24, 10, 12) < 0.02 && at(per, 24, 42, 12) > 0.25, `run [0, 8, 0], 4 px below: the first ink ${f3(at(per, 24, 10, 12))}, the second ${f3(at(per, 24, 42, 12))}`);
   },
+
+  async 'paper: front 1 carries the dye away as a band, spread fans a run out, density is per ink'() {
+    const e = await engine(64, 96);
+    const ink = lin('#1b1712')[0];
+    const flat = { fibre: 0, vignette: 0 };
+    const opts = { w: 64, h: 96 };
+    const at = (rb, y, x0, n) => { let s = 0; for (let x = x0; x < x0 + n; x++) s += inkAt(rb, x, y, ink); return s / n; };
+    const band = { paths: [[[4, 12], [60, 12]]], width: 8, cap: 'butt' };
+    const tail = await paperRun(e, band, { ...flat, run: 30, front: 0 }, opts), pool = await paperRun(e, band, { ...flat, run: 30, front: 1 }, opts);
+    console.warn(`[paper] run 30 from a band at y 8–16: tail ${f3(at(tail, 22, 16, 32))} at y 22, ${f3(at(tail, 46, 16, 32))} at y 46; front 1: ${f3(at(pool, 22, 16, 32))}, ${f3(at(pool, 46, 16, 32))}`);
+    assert(at(tail, 22, 16, 32) > at(tail, 46, 16, 32), `front 0: the tail fades from its source (${f3(at(tail, 22, 16, 32))} near, ${f3(at(tail, 46, 16, 32))} far)`);
+    assert(at(pool, 46, 16, 32) > 2 * at(pool, 22, 16, 32), `front 1: the dye pools a run's length away (${f3(at(pool, 22, 16, 32))} near, ${f3(at(pool, 46, 16, 32))} far)`);
+    const dot = { paths: [[[28, 8], [36, 8]]], width: 8, cap: 'butt' };
+    const straight = await paperRun(e, dot, { ...flat, run: 40 }, opts), fan = await paperRun(e, dot, { ...flat, run: 40, spread: 0.5 }, opts);
+    const side = (rb) => at(rb, 40, 12, 10) + at(rb, 40, 42, 10);
+    assert(side(straight) < 0.005 && side(fan) > 0.02, `30 px below an 8 px dot, 6–16 px to either side: straight ${f3(side(straight))}, spread 0.5 ${f3(side(fan))}`);
+    const two = [{ paths: [[[8, 40], [24, 40]]], width: 8, cap: 'butt', color: [1, 0, 0] }, { paths: [[[40, 40], [56, 40]]], width: 8, cap: 'butt', color: [0, 1, 0] }];
+    const dense = await paperRun(e, two, { ...flat, inks: ['#1b1712', '#1b1712', '#1b1712'], density: [1, 2, 1] }, opts);
+    assert(Math.abs(at(dense, 40, 12, 8) - 1) < 0.01 && Math.abs(at(dense, 40, 44, 8) - 2) < 0.02, `density [1, 2, 1]: ${f3(at(dense, 40, 12, 8))} and ${f3(at(dense, 40, 44, 8))} layers of ink`);
+  },
 };

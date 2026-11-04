@@ -1,0 +1,102 @@
+{
+ "name": "chemigram-run",
+ "ref": "arena-2122734",
+ "note": "vibe: colour bloom. Process: chromatography on wet paper. Three dyes start in one circle and run down the sheet by gravity, each as far as its own wetness: the near-black core a little, the indigo farther and wider, the magenta farthest and widest, pooling pale at the bottom. Everything drawn is the circle; the rest is paper's run and bleed. Refuses: grain, bloom, a hand-painted gradient.",
+ "width": 377,
+ "height": 475,
+ "fps": 1,
+ "loop": 1,
+ "seed": 7,
+ "background": [
+  0,
+  0,
+  0
+ ],
+ "systems": {
+  "dye": {
+   "type": "shader",
+   "params": {
+    "c": [
+     186.5,
+     128
+    ],
+    "r": 73
+   },
+   "fs": "@fragment fn fs(i: VSOut) -> @location(0) vec4f {\n  let p = i.uv * F.res;\n  let d = length(p - U.c) - U.r;\n  let cov = 1.0 - smoothstep(-0.7, 0.7, d);\n  return vec4f(vec3f(cov), 1.0);\n}"
+  }
+ },
+ "post": [
+  [
+   "paper",
+   {
+    "tone": "#f0ede8",
+    "inks": [
+     "#f0ed2b",
+     "#4e4e98",
+     "#9c5dbe"
+    ],
+    "run": [
+     95,
+     150,
+     200
+    ],
+    "bleed": [
+     0,
+     0,
+     0
+    ],
+    "carry": 1.5,
+    "fibre": 0.2,
+    "vignette": 0,
+    "edge": 27,
+    "bed": "#f0f0f7",
+    "spread": [
+     0,
+     0.1,
+     0.35
+    ],
+    "front": [
+     0.6,
+     0.8,
+     0.5
+    ],
+    "density": [
+     1,
+     1.4,
+     0.9
+    ],
+    "opaque": 0
+   }
+  ]
+ ],
+ "display": {
+  "flat": true
+ },
+ "recipe": {
+  "family": "chroma-field",
+  "vibe": [
+   "colour bloom"
+  ],
+  "reference": "arena-2122734",
+  "note": "A chemigram as process: three dye layers of a colour print (a yellow, a slate blue, a magenta: stacked they make the near-black disc, two make the blue, one the pink) start in one circle and run down the wet sheet, each by its own length and shape: the yellow a short tail, the blue farther with a rounded end (front 0.8), the magenta farthest, fanning out (spread 0.35). The document draws only the circle (white on black); paper does the rest with per-ink run, front, spread and density, and carry 1.5 to keep the run as strong as the source. Solve the ink colours from three sampled points (disc, two-dye column, one-dye pool) with Beer-Lambert. Known misses: the column sides read olive where the reference has blue rims (draw the yellow mask narrower, or bleed the blue), the pink pool is heavier and lower than the reference, no brushed lower edge. Integrator proof of the paper run (2026-11-04), 9 rounds; the hand-written shader (orb-bleed) scores 0.923 on the same comparer.",
+  "verified": "2026-11-04",
+  "metrics": {
+   "overall": 0.846,
+   "ink": 0.99,
+   "cover": 0.996,
+   "detail": 0.816,
+   "scale": 0.929,
+   "radial": 0.998,
+   "layout": 0.981,
+   "palette": 0.933,
+   "fg": 0.985,
+   "edges": 0.908,
+   "orientation": 0.897,
+   "colour": 0.888,
+   "grain": 0.77,
+   "region": 0.505
+  },
+  "rounds": 9,
+  "derivedFrom": null
+ }
+}
