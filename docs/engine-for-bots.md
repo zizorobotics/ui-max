@@ -75,12 +75,14 @@ compare.py numbers and what it was derived from: the library speeds bots up only
 Per vibe: the recipes to start from (compare.py, and the by-eye score where a calibration bot measured one), the
 foundation that carries it, and what cost calibration bots rounds. `node tools/recipes.mjs verify` re-measures a recipe
 with today's comparer; "the cap" is what the engine cannot do for you.
-- **noir line**: `ring-sway` (0.956, 93: twenty rings swaying with a lag). Strokes hairlines with `blend: "max"`; against
-  Processing or Canvas references start at 0.75 × the trace's width (linear coverage reads heavier); lfo `offset` for a lag.
-  Wire globes and knots: `generate: sphere | knot` in world space.
-- **paper & ink**: `four-elements` (0.93), `fan-score` (0.891, 60). Ink coverage drawn white on black, then `paper`
+- **noir line**: `ring-wave` (0.983, 94: twenty swaying rings as one strokes system and one formula), `ring-sway` (0.956,
+  93, twenty systems). Strokes hairlines with `blend: "max"`; against Processing or Canvas references keep the trace's width
+  and set `gamma: "srgb"`; `each` + `per` + a formula for a lag across many paths. Wire globes and knots: `generate: sphere |
+  knot` in world space.
+- **paper & ink**: `fan-notes` (0.913, 66: staves and notation as `notes`, the fan as `rays` from the trace's `convergence`,
+  ray ends as `dots`), `four-elements` (0.93), `fan-score` (0.891, 60). Ink coverage drawn white on black, then `paper`
   (Beer–Lambert, fibre, skew, `light` for a photographed sheet). A lone hairline in a scan is only 0.1–0.2 of full ink: set
-  opacity, not just width. The trace's `convergence` gives a fan's origin. The cap: notation and hand lettering.
+  opacity, not just width. The cap: hand lettering, clefs and annotations; rhythms are picked unless transcribed.
 - **toner & grit**: `telescope-copy` (0.648, 55: the copier texture in one `copyGeneration` step, labels on measured boxes),
   `toner-mailer` (0.865), `telescope-riso` (0.580, stand-in photos). `collage` (cut, torn, keyed, pattern-filled and text
   layers, shadows, misregistration) with `toner` / `xerox`; scans in one line from `/collection`. After a blur the 50 % point
@@ -194,6 +196,10 @@ driver, evaluated every frame on the CPU. Nothing recompiles, and seeking to a f
 - **Output**: `base` + `amp` × signal, or `range: [lo, hi]`; `clamp: [lo, hi]`; vectors and `'#hex'` colours work anywhere.
   LFO waves: sine, cosine, triangle, square (`duty`, `soft`), saw, sawDown, pulse; `offset` shifts the phase (in cycles:
   0.25 = a quarter later). `unipolar: true` runs 0..1.
+- **Per element**: in a strokes system every path is an element, and an `expr` sees `i` (its index) and `n` (the count), so
+  one expression lags or varies every path: `"7 * cos(TAU * (phase - 0.55 * i / n))"` is a wave running out through the
+  rings. Evaluated for the whole system, `i` is 0 and `n` is 1. Measured values per element go in `per` tables and `"=…"`
+  formulas (see Strokes).
 - **Keys** are `[t, v]` or `{ t, v, tension, bias, continuity, slope, weight, in, out }`. `interp`: `smooth` (default: one
   curve through every key, velocity continuous, flat at peaks, never overshooting), `natural` (C2, may overshoot),
   `monotone`, `corners` (keys are where the motion turns), `fit` (many measured keys, `tolerance`), `linear`, `step`,
@@ -414,20 +420,55 @@ const lines = ctx.strokes({                     // = strokes(ctx.engine, { stage
           { points: [[60, 60], [200, 40], [260, 160]], smooth: 'corners', tension: 0.4, width: 3, color: '#a02010', arrow: 'end' }],
   svg: ['M 120 80 C 200 40 260 120 330 90', { d: icon, viewBox: [0, 0, 24, 24], rect: [600, 100, 200, 200] }],
   generate: [{ shape: 'hatch', polygon: [[860, 140], [1160, 190], [1010, 420]], angle: 32, spacing: 5.5 }],
-  width: 1.4, join: 'round', cap: 'round', color: '#ffffff', blend: 'max',
+  dots: [[400, 500], { at: [420, 500], size: [5, 3.6], angle: -20 }, { points: [[440, 500], [460, 500]], size: 3 }],
+  width: 1.4, join: 'round', cap: 'round', color: '#ffffff', blend: 'max', gamma: 'linear',
   tremor: { amp: 0.4, wavelength: 80, weight: 0.2 }, taper: [0.1, 0.2], dash: [12, 6], trim: [0, 1], stagger: 1, pace: 'length' });
 lines.render(graph, { target: ink, load: 'clear', clear: [0, 0, 0, 1] });   // or lines.draw(pass, ctx) inside your pass
 lines.set({ trim: [0, t.phase], dashOffset: -t.frame, width: 2 });          // any number, every frame: nothing rebuilt
+lines.set({ each: { offset: (i, n, t) => [0, 6 * Math.sin(TAU * (t.phase - i / n))] } }).animate(t);   // each path its own move
 ```
-- In a document: `{ "type": "strokes", "paths": […], "svg": […], "generate": […], "width": "$weight", "trim": [0, { "driver": "keys", … }] }`
-  (`recipes/score-diagram/four-elements.json` is a complete one). Pixel space by default; `space: 'world'` takes [x, y, z(, pressure)],
-  projected every frame with the width still in pixels (noir wireframes); `transform` turns it; `occlude: true` hides it behind nearer surfaces.
+- In a document: `{ "type": "strokes", "paths": […], "svg": […], "generate": […], "dots": […], "width": "$weight", "trim": [0, { "driver": "keys", … }] }`
+  (`recipes/score-diagram/four-elements.json`, `recipes/line-geometry/ring-wave.json` and `recipes/score-diagram/fan-notes.json` are
+  complete ones). Pixel space by default; `space: 'world'` takes [x, y, z(, pressure)], projected every frame with the width still in
+  pixels (noir wireframes); `transform` turns it; `occlude: true` hides it behind nearer surfaces.
+- **Every path moves on its own, live** (one system for twenty rings, a fan, a row of letters): `offset` [dx, dy], `rotate` (deg),
+  `scale`, `origin`, `width`, `opacity`, `trim` [from, to], `color` on any item (`paths[k]`, `svg[k]`, `generate[k]`, `dots[k]`), or for
+  every path in `each`. A formula is evaluated once per path: `"each": { "offset": ["=7 * cos(TAU * (phase - 0.25 - 0.55 * i / n))", 0] }`.
+  i is the path's index and n the count (in `each`: every path of the system; in an item: the paths that item made), plus phase,
+  time, frame and the piece's params. Measured values per path go in `per` tables, read at i:
+  `"per": { "amp": [6.3, 6.3, 6.2, …], "lag": [0.25, 0.26, …] }, "each": { "offset": ["=amp * cos(TAU * (phase - lag))", 0] }`.
+  Driver objects work too and are evaluated per path with i and n among the parameters (an `expr` driver reading i and n), but in a
+  document only formulas can read `per` tables (the document resolves drivers once more for the whole system, without them).
+  An item's value beats `each`, key by key. Rotate and scale turn about `origin`, else the generator's `center` (rays: their
+  `origin`), else the path's own centre; the pen keeps its width. A generator option with a motion name keeps its meaning (hatch
+  `offset`, flow `scale`, rays `origin`, an SVG's `rotate` / `scale` / `origin` placement): move those with `"motion": { … }`.
+  Nothing is rebuilt; a code piece calls `lines.animate(t)` each frame when `each` holds functions of (i, n, t) or drivers.
+- **Dots**: filled discs or tilted ellipses with the exact area per pixel at any size (a 0.4 px dot lays 0.126 px² of ink):
+  `"dots": [[x, y], { "at": [x, y], "size": [5, 3.6], "angle": -20 }, { "points": [[x, y], …], "size": 3, "color": "#…" }]` or the
+  `dot` generator. A dot is the pen pressed once: no size → the pen's width, and a live `width` grows it. (A path of one point is
+  still a round-capped zero-length stroke.)
 - Coverage is the exact pixel area at any angle; under 1 px a line is drawn at 1 px and fainter (no beading, no gaps). A stroke never
-  darkens itself at a join; separate strokes pile up where they cross.
-- Generators (`listGenerators()`): line, circle (ellipse, arc), polygon, star, spiral, rose, lissajous, harmonograph, waves, rings, hatch
-  (rect or polygon, `cross`), grid (a stave), flow (evenly spaced streamlines), handCircle, scribble; 3D: sphere, knot. Angles in degrees.
+  darkens itself at a join; separate strokes pile up where they cross. **`gamma: 'srgb'`** lays coverage on as display-space alpha, as
+  Processing, p5, Java2D and Canvas2D do: their half-covered white pixel on black shows 128, linear light shows 188. Against such
+  references keep the trace's measured width and set `gamma: 'srgb'` (a light pen is taken over a dark ground, a dark pen over a light
+  one); leave it linear for coverage that goes into `paper`.
+- Generators (`listGenerators()`): line, circle (ellipse, arc), polygon, star, spiral, rose, lissajous, harmonograph, waves, rings
+  (`radii: [r…]` as measured), **rays** (a fan from `origin`: `angles: [deg | [deg, reach] | [deg, reach, start]]` or `count` over `span`;
+  `reach` px, [min, max] seeded or one per ray; `start`; `jitter`; the trace's `convergence` gives the origin), **dot**, hatch (rect or
+  polygon, `cross`), grid, **staff**, **notes**, flow (evenly spaced streamlines), handCircle, scribble; 3D: sphere, knot. Angles in
+  degrees, clockwise on screen. A path's own `cap` beats the system's.
+- **Scores.** `staff`: `rect: [x, y, w, h]` is one system (x and the first staff's top line; w the staff length; h down to the last
+  staff's bottom line), `lines` 5, `spacing` px, `staves` per system, `rows` systems `gap` px apart, bar lines through the system at
+  `bars: [x…]` (or one list per row) or every 1/`measures`, `end: 'final'`; engraving weights from the spacing (lines 0.13, bars 0.16 of a
+  space; `lineWidth`, `barWidth`). `notes` takes the same layout keys and `music`: one string per staff (or one for all), measures split
+  by `|`, tokens `w h q e s t` + `.` dotted + `r` rest + `@n` the staff step (0 the bottom line, 1 the space above, 8 the top line of five;
+  `@2,6` a chord), `[ … ]` beams a group (eighths and shorter beam per beat by default), `R` a whole-measure rest, `?` or a missing
+  measure one drawn from `pick` (seeded), `-` empty; `range: [lo, hi]` walks unpitched heads, `stem: 'up'`, `staff: true` draws the
+  staff too. Heads are tilted filled ellipses (open for h, w), with stems, beams, flags, rests, dots and ledger lines. Measure a scan's
+  staves on clean columns: the lines sit on pixel rows (a row profile shows every second row dark); put rect there.
 - The hand: `tremor` { amp px, wavelength, jitter, weight, boil fps }, `taper`, per-point pressure, `smooth` corners | smooth | fit with
-  `tension` (curves.js: draw a line by its turning points). Draw-on: `trim`, `stagger` 1 (one path after another), `pace` 'length' (a plotter).
+  `tension` (curves.js: draw a line by its turning points). Draw-on: `trim`, `stagger` 1 (one path after another), `pace` 'length' (a
+  plotter), or a `trim` formula per path for any order and timing.
 
 ## Shapes: 2D shapes as data
 ```json

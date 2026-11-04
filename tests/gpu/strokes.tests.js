@@ -35,6 +35,38 @@ async function paperRun(e, strokesOpts, params, { w = 64, h = 64, frame = 0, see
   list.forEach((s) => s.destroy());
   return rb;
 }
+// a document system (or any drawable with render(graph, io)) rendered with a frame clock t
+async function drawSys(e, sys, t = { frame: 0, phase: 0, time: 0, params: {} }, { w = 64, h = 64, clear = { r: 0, g: 0, b: 0, a: 1 } } = {}) {
+  const { Texture } = await lib();
+  const out = new Texture(e, { label: 'strokes-sys', width: w, height: h, format: 'rgba16float' });
+  const g = e.beginFrame({ frame: t.frame ?? 0, time: t.time ?? 0, seed: 1, phase: t.phase ?? 0 }, null, { width: w, height: h, offscreen: true });
+  sys.render(g, { target: g.import('out', out), load: 'clear', clear, depth: null, t, ref: () => null });
+  const rb = e.readback(out, { raw: true });
+  e.endFrame(g);
+  await e.shaders.check();
+  const r = await rb;
+  out.destroy();
+  return r;
+}
+// the exact share of pixel (px, py) inside an ellipse (centre c, radii rx, ry, tilt ang radians): the CPU twin of dot_cov
+function ellipseCover(px, py, c, rx, ry, ang) {
+  const arg = (p, q) => Math.atan2(p[0] * q[1] - p[1] * q[0], p[0] * q[0] + p[1] * q[1]);
+  const tri = (p, q) => {
+    const pp = p[0] ** 2 + p[1] ** 2, d = [q[0] - p[0], q[1] - p[1]], dd = d[0] ** 2 + d[1] ** 2;
+    if (pp < 1e-14 || q[0] ** 2 + q[1] ** 2 < 1e-14) return 0;
+    const a = (d[0] * p[0] + d[1] * p[1]) / dd, b = (pp - 1) / dd, det = a * a - b;
+    if (det <= 0) return 0.5 * arg(p, q);
+    const s = Math.max(0, -a - Math.sqrt(det)), t = Math.min(1, -a + Math.sqrt(det));
+    if (t < 0 || s >= 1) return 0.5 * arg(p, q);
+    const u = [p[0] + d[0] * s, p[1] + d[1] * s], v = [p[0] + d[0] * t, p[1] + d[1] * t];
+    return 0.5 * arg(p, u) + 0.5 * (u[0] * v[1] - u[1] * v[0]) + 0.5 * arg(v, q);
+  };
+  const cs = Math.cos(ang), sn = Math.sin(ang);
+  const k = [[px, py], [px + 1, py], [px + 1, py + 1], [px, py + 1]].map(([x, y]) => { const vx = x - c[0], vy = y - c[1]; return [(vx * cs + vy * sn) / rx, (vy * cs - vx * sn) / ry]; });
+  let s = 0; for (let i = 0; i < 4; i++) s += tri(k[i], k[(i + 1) % 4]);
+  return Math.min(1, Math.abs(s) * rx * ry);
+}
+const boxSum = (rb, x0, y0, x1, y1, c = 0) => { let s = 0; for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) s += v(rb, x, y, c); return s; };
 const lin = (hex) => [0, 2, 4].map((k) => { const s = parseInt(hex.slice(1 + k, 3 + k), 16) / 255; return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); });
 const lum = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 // ink coverage back out of paper's output: Beer–Lambert inverted on the red channel against a bare pixel of the same sheet
@@ -304,6 +336,195 @@ export const tests = {
     console.warn(`[strokes perf] 10k strokes / 1M points at 1280x720: ${med?.toFixed(3)} ms GPU (median of ${ms.length})`);
     assert(med != null && med < 6, `GPU time ${med?.toFixed(3)} ms (target ≈ 2 ms; fails above 6 ms)`);
     out.destroy(); s.destroy();
+  },
+
+  async 'strokes: each moves every path by its own value (i, n): functions in code, drivers in a document, no rebuild'() {
+    const e = await engine(64, 64);
+    const { strokes, strokesSystem } = await lib();
+    const { DriverSet } = await import('../../lib/engine/drivers.js');
+    // four rules 4 px apart; each.offset pushes path i down by 8·i/n more: centres land on rows 8, 14, 20, 26
+    const lines = [0, 1, 2, 3].map((k) => [[8, 8.5 + 4 * k], [56, 8.5 + 4 * k]]);
+    const s = strokes(e, { paths: lines, width: 1, cap: 'butt', each: { offset: (i, n) => [0, 8 * i / n] } });
+    const buf = s.pointsBuf, a = await draw(e, s, { keep: true });
+    for (const [k, row] of [[0, 8], [1, 14], [2, 20], [3, 26]]) assert(near(rowSum(a, row), 48, 0.05), `function offset: path ${k} on row ${row}: ${f3(rowSum(a, row))} (48)`);
+    assert(rowSum(a, 12) < 0.01 && rowSum(a, 16) < 0.01, 'nothing left where paths 1 and 2 were drawn');
+    s.set({ each: { offset: [3, 0] } });
+    const b = await draw(e, s, { keep: true });
+    assert(s.pointsBuf === buf && near(v(b, 10, 8), 0, 0.002) && near(v(b, 11, 8), 1, 0.01) && near(rowSum(b, 20), 48, 0.05), `a new each moves without a rebuild: column 10 ${f3(v(b, 10, 8))}, 11 ${f3(v(b, 11, 8))}`);
+    s.destroy();
+    // the document's way: the spec as written (raw) holds an expression per element; i, n and phase are read per path
+    const D = new DriverSet({ seed: 1 });
+    const spec = { generate: [{ shape: 'rings', center: [32, 32], radii: [5, 13, 21] }], width: 1, blend: 'max',
+      each: { offset: [{ driver: 'expr', expr: '9 * i / n + 4 * phase' }, 0] } };
+    const t0 = { frame: 0, time: 0, phase: 0, params: {} }, t1 = { frame: 15, time: 0.5, phase: 0.25, params: {} };
+    const sys = strokesSystem({ engine: e, baseWidth: 64, baseHeight: 64, drivers: D }, D.resolve(spec, t0), { name: 'rings', raw: spec });
+    const pbuf = sys.strokes.pointsBuf;
+    const still = await draw(e, { generate: spec.generate, width: 1, blend: 'max' });
+    for (const [t, shift] of [[t0, 0], [t1, 1]]) {
+      sys.set(D.live(spec, t));
+      const r = await drawSys(e, sys, t);
+      // the same rings drawn where the wave should have put them (ring k at x 32 + 3k + 4·phase)
+      const ref = await draw(e, { generate: [5, 13, 21].map((rad, k) => ({ shape: 'circle', center: [32 + 3 * k + shift, 32], radius: rad })), width: 1, blend: 'max' });
+      let diff = 0, moved = 0;
+      for (let i = 0; i < r.data.length; i++) { diff = Math.max(diff, Math.abs(r.data[i] - ref.data[i])); moved = Math.max(moved, Math.abs(r.data[i] - still.data[i])); }
+      assert(diff < 2e-3 && moved > 0.5, `phase ${t.phase}: the waved rings match rings drawn at x 32, 35, 38 (+${shift}) to ${diff.toExponential(2)} (and differ from the still ones by ${f3(moved)})`);
+    }
+    assert(sys.strokes.pointsBuf === pbuf && sys.strokes.describe().moving === true, 'a live each rebuilds nothing; the system reports it moves');
+    sys.destroy();
+  },
+
+  async 'strokes: "=formulas" read per tables, i, n, the clock and params once per element; a document passes them through'() {
+    const e = await engine(64, 64);
+    const { strokesSystem, strokes } = await lib();
+    const { DriverSet } = await import('../../lib/engine/drivers.js');
+    const D = new DriverSet({ seed: 1 });
+    // four rules 12 px apart; per.dy nudges each by its own amount, the clock and the param k move them all, per.w widens the last
+    const spec = { paths: [0, 1, 2, 3].map((k) => [[8, 8.5 + 12 * k], [56, 8.5 + 12 * k]]), width: 1, cap: 'butt',
+      per: { dy: [0, 1, 2, 3], w: [1, 1, 1, 3] }, each: { offset: [0, '=dy + 2 * phase * k'], width: '=w' } };
+    const t0 = { frame: 0, time: 0, phase: 0, params: { k: 1 } }, t1 = { frame: 15, time: 0.5, phase: 0.5, params: { k: 1 } };
+    const resolved = D.resolve(spec, t0);
+    assert(resolved.each.offset[1] === '=dy + 2 * phase * k' && D.live(spec, t1) === null, 'the document leaves formulas as they are and sees nothing live');
+    const sys = strokesSystem({ engine: e, baseWidth: 64, baseHeight: 64, drivers: D }, resolved, { name: 'per', raw: spec, t0 });
+    for (const [t, rows] of [[t0, [8, 21, 34]], [t1, [9, 22, 35]]]) {
+      const r = await drawSys(e, sys, t);
+      for (const row of rows) assert(near(rowSum(r, row), 48, 0.05), `phase ${t.phase}: a rule on row ${row}: ${f3(rowSum(r, row))} (48)`);
+      const w = rows[2] + 13;   // the last rule, 3 px wide, centred on row w
+      assert(near(rowSum(r, w - 1) + rowSum(r, w) + rowSum(r, w + 1), 3 * 48, 0.15), `phase ${t.phase}: per.w = 3 widens the last rule round row ${w}`);
+    }
+    sys.destroy();
+    let msg = ''; try { strokes(e, { paths: [[[0, 0], [9, 9]]], each: { width: '=wobble * 2' } }, { clock: t0 }); } catch (err) { msg = err.message; }
+    assert(/unknown name "wobble" \(i, n, phase/.test(msg) && /params k/.test(msg), `an unknown name lists what a formula can read: "${msg}"`);
+  },
+
+  async 'strokes: an item\'s own offset, rotate, scale, width, opacity, trim and colour win over each, about its own centre'() {
+    const e = await engine(64, 64);
+    const { strokes } = await lib();
+    const s = strokes(e, { width: 1, cap: 'butt', each: { width: 1, opacity: 1 }, paths: [
+      { points: [[8, 8.5], [56, 8.5]], trim: [0, 0.5] },                       // the first half: x 8..32
+      { points: [[8, 16.5], [56, 16.5]], scale: 0.5 },                         // about its centre: x 20..44
+      { points: [[8, 24.5], [56, 24.5]], opacity: 0.5, color: [1, 0, 0] },     // half-strength red
+      { points: [[8, 40.5], [56, 40.5]], width: 3 },                           // its own width beats each.width
+      { points: [[8, 52.5], [40, 52.5]], offset: [8, 4] },                     // x 16..48 on row 56
+    ] });
+    const r = await draw(e, s, { keep: true });
+    assert(near(rowSum(r, 8), 24, 0.05) && v(r, 32, 8) < 0.002 && near(v(r, 31, 8), 1, 0.01), `trim [0, 0.5]: ${f3(rowSum(r, 8))} px (24), ends at x 32`);
+    assert(near(rowSum(r, 16), 24, 0.05) && v(r, 19, 16) < 0.002 && near(v(r, 20, 16), 1, 0.01) && near(v(r, 43, 16), 1, 0.01) && v(r, 44, 16) < 0.002, `scale 0.5 about the centre: x 20..44, ${f3(rowSum(r, 16))} px`);
+    assert(near(v(r, 30, 24, 0), 0.5, 0.01) && v(r, 30, 24, 1) < 0.002, `colour [1, 0, 0] at opacity 0.5: r ${f3(v(r, 30, 24, 0))} g ${f3(v(r, 30, 24, 1))}`);
+    assert(near(colSum(r, 30) - (v(r, 30, 8) + v(r, 30, 16) + v(r, 30, 24)), 3 + 1, 0.05), `width 3 beats each.width 1: column ink ${f3(colSum(r, 30) - v(r, 30, 8) - v(r, 30, 16) - v(r, 30, 24))} (3 + the moved rule's 1)`);
+    assert(near(rowSum(r, 56), 32, 0.05) && rowSum(r, 52) < 0.01 && v(r, 15, 56) < 0.002 && near(v(r, 16, 56), 1, 0.01), `offset [8, 4]: ${f3(rowSum(r, 56))} px on row 56 from x 16`);
+    s.destroy();
+    // rotate turns an element about its own centre (or origin); a rotated dot's tilt turns with it
+    const t = strokes(e, { paths: [{ points: [[16, 32], [48, 32]], rotate: 90 }], width: 2, cap: 'butt' });
+    const q = await draw(e, t);
+    assert(near(colSum(q, 31), 32, 0.05) && near(colSum(q, 32), 32, 0.05) && rowSum(q, 20) < 2.01, `rotate 90 about the centre: a vertical rule, columns 31 / 32: ${f3(colSum(q, 31))} / ${f3(colSum(q, 32))}`);
+    const o = strokes(e, { paths: [{ points: [[16, 32], [48, 32]], rotate: 90, origin: [16, 32] }], width: 2, cap: 'butt' });
+    const p = await draw(e, o);
+    assert(near(colSum(p, 15), 32, 0.05) && near(colSum(p, 16), 32, 0.05), `rotate 90 about origin [16, 32]: x 16 from y 32 down: ${f3(colSum(p, 15))} / ${f3(colSum(p, 16))}`);
+    // errors name the element and the fix
+    let msg = ''; try { strokes(e, { paths: [{ points: [[0, 0], [1, 1]], offset: 5 }] }); } catch (err) { msg = err.message; }
+    assert(/paths\[0\]: offset must be \[x, y\]/.test(msg), `a bad offset names the path: "${msg}"`);
+    msg = ''; try { strokes(e, { paths: [[[0, 0], [1, 1]]], each: { wobble: 1 } }); } catch (err) { msg = err.message; }
+    assert(/each takes offset, rotate, scale, origin, width, opacity, trim, color/.test(msg), `an unknown each key is refused: "${msg}"`);
+  },
+
+  async 'strokes: dots are discs and tilted ellipses with the exact area per pixel, from a fraction of a pixel to many'() {
+    const e = await engine(64, 64);
+    const ell = { c: [32.27, 44.81], rx: 4.5, ry: 2.5, ang: -20 * Math.PI / 180 };
+    const rb = await draw(e, { blend: 'additive', dots: [
+      { at: [10.3, 10.7], size: 0.4 }, { at: [44.5, 18.5], size: 20 }, [20.25, 30.6],
+      { at: ell.c, size: [2 * ell.rx, 2 * ell.ry], angle: -20 } ], width: 1.6 });
+    const tiny = boxSum(rb, 8, 8, 12, 12), big = boxSum(rb, 32, 6, 57, 31), pen = boxSum(rb, 18, 28, 23, 33), oval = boxSum(rb, 24, 38, 40, 51);
+    assert(Math.abs(tiny / (Math.PI * 0.04) - 1) < 0.01, `0.4 px dot: ${tiny.toFixed(5)} px² of ink (π·0.2² = 0.12566)`);
+    assert(Math.abs(big / (Math.PI * 100) - 1) < 0.002, `20 px disc: ${big.toFixed(3)} px² (π·10² = 314.159)`);
+    assert(Math.abs(pen / (Math.PI * 0.64) - 1) < 0.005, `a bare [x, y] is a dot the pen's width (1.6 px): ${pen.toFixed(4)} px² (2.0106)`);
+    assert(Math.abs(oval / (Math.PI * ell.rx * ell.ry) - 1) < 0.003, `9 × 5 ellipse: ${oval.toFixed(3)} px² (${(Math.PI * ell.rx * ell.ry).toFixed(3)})`);
+    let worst = 0;
+    for (let y = 38; y <= 51; y++) for (let x = 24; x <= 40; x++) worst = Math.max(worst, Math.abs(v(rb, x, y) - ellipseCover(x, y, ell.c, ell.rx, ell.ry, ell.ang)));
+    assert(worst < 2e-3, `every pixel of the tilted ellipse within ${worst.toExponential(2)} of its exact area`);
+    // the tilt: −20° raises the right end (y down), so x and y fall together
+    let m = 0, mx = 0, my = 0, mxy = 0;
+    for (let y = 38; y <= 51; y++) for (let x = 24; x <= 40; x++) { const c = v(rb, x, y); m += c; mx += c * (x + 0.5); my += c * (y + 0.5); mxy += c * (x + 0.5) * (y + 0.5); }
+    const cov = mxy / m - (mx / m) * (my / m);
+    assert(cov < -0.5 && Math.abs(mx / m - ell.c[0]) < 0.01 && Math.abs(my / m - ell.c[1]) < 0.01, `centre ${f3(mx / m)}, ${f3(my / m)}; xy covariance ${f3(cov)} (< 0: tilted up to the right)`);
+    // the dot generator, a live width that grows a dot, a dot's colour and opacity
+    const { strokes } = await lib();
+    const s = strokes(e, { generate: [{ shape: 'dot', center: [16, 16], size: 4 }], dots: [{ points: [[40, 16], [48, 16]], color: [0, 1, 0], opacity: 0.5 }], width: 4, blend: 'additive' });
+    const a = await draw(e, s, { keep: true });
+    assert(Math.abs(boxSum(a, 12, 12, 20, 20) / (4 * Math.PI) - 1) < 0.003 && Math.abs(boxSum(a, 36, 12, 52, 20, 1) / (4 * Math.PI) - 1) < 0.003 && boxSum(a, 36, 12, 52, 20, 0) < 1e-3,
+      `dot generator ${f3(boxSum(a, 12, 12, 20, 20))} px² (12.566); two green dots at 0.5: ${f3(boxSum(a, 36, 12, 52, 20, 1))} (12.566)`);
+    s.set({ each: { width: (i) => 2 + 2 * i } });
+    const b = await draw(e, s, { keep: true });
+    assert(Math.abs(boxSum(b, 12, 12, 20, 20) / (4 * Math.PI) - 1) < 0.003 && Math.abs(boxSum(b, 36, 12, 52, 20, 1) / (0.5 * Math.PI * (4 + 9)) - 1) < 0.003,
+      `the dot generator's own size beats each; the group's dots take each.width 4 and 6: ${f3(boxSum(b, 36, 12, 52, 20, 1))} (${f3(0.5 * Math.PI * 13)})`);
+    s.destroy();
+  },
+
+  async 'strokes: rays fan from their origin at the asked angles, reach and start; counts over a span; seeded ranges'() {
+    const e = await engine(64, 64);
+    const { generateStrokes } = await lib();
+    const rb = await draw(e, { generate: [{ shape: 'rays', origin: [8, 32.5], angles: [0, [90, 24], [-90, 20, 6]], reach: 50 }], width: 1, cap: 'butt', blend: 'additive' });
+    assert(near(rowSum(rb, 32), 50 + 0.5, 0.06), `the 0° ray: x 8..58 on row 32: ${f3(rowSum(rb, 32))} (50, plus the down ray's first half pixel row)`);
+    assert(near(colSum(rb, 8) + colSum(rb, 7), 24 + 14 + 1, 0.1), `90° (down) reaches 24, −90° (up) runs 6..20: column ink ${f3(colSum(rb, 8) + colSum(rb, 7))} (39)`);
+    const fan = generateStrokes({ shape: 'rays', origin: [0, 0], count: 5, span: [-20, 20], reach: [30, 60], seed: 4 });
+    const ang = fan.map((p) => Math.atan2(p.points[1][1], p.points[1][0]) * 180 / Math.PI), len = fan.map((p) => Math.hypot(...p.points[1]));
+    assert(ang.every((a, k) => near(a, -20 + 10 * k, 1e-9)) && len.every((l) => l >= 30 && l <= 60) && new Set(len.map((l) => l.toFixed(3))).size === 5, `5 rays over [-20, 20]: ${ang.map((a) => a.toFixed(1))}, reach ${len.map((l) => l.toFixed(1))}`);
+    const ring = generateStrokes({ shape: 'rays', count: 4, reach: [10, 20, 30, 40] });
+    assert(ring.length === 4 && near(ring[1].points[1][1], 20, 1e-9) && near(ring[3].points[1][1], -40, 1e-9), 'a full circle: 4 rays 90° apart, a reach per ray');
+  },
+
+  async 'strokes: staff lines at their spacing in engraving weights, bar lines through each system, butt ends under a round-capped system'() {
+    const e = await engine(64, 64);
+    const { staffLayout } = await lib();
+    // spacing 4 px: lines 0.52 px (0.13 of a space), bars 0.64 (0.16); x 4..60, measures 2 → bars at 4, 32, 60
+    const rb = await draw(e, { generate: [{ shape: 'staff', rect: [4, 12.5, 56, 16], measures: 2 }, { shape: 'staff', rect: [4, 36.5, 56, 16], measures: 0 }], cap: 'round' });
+    for (const y of [12, 16, 20, 24, 28, 36, 44, 52]) assert(near(v(rb, 18, y), 0.52, 0.01), `staff line on row ${y}: ${f3(v(rb, 18, y))} (0.52)`);
+    assert(near(colSum(rb, 18), 10 * 0.52, 0.03), `ten lines' ink in a column: ${f3(colSum(rb, 18))} (5.2)`);
+    assert(near(rowSum(rb, 14), 3 * 0.64, 0.02) && near(v(rb, 32, 14), 0.32, 0.01) && v(rb, 2, 14) < 0.002, `three bars cross row 14: ${f3(rowSum(rb, 14))} (1.92)`);
+    assert(rowSum(rb, 38) < 0.002, 'measures 0: no bar lines');
+    assert(v(rb, 3, 44) < 0.002 && v(rb, 60, 44) < 0.002 && near(v(rb, 4, 44), 0.52, 0.01), `butt ends on staff lines under a round-capped system: ${f3(v(rb, 3, 44))} | ${f3(v(rb, 4, 44))} … ${f3(v(rb, 60, 44))}`);
+    const L = staffLayout({ shape: 'staff', rect: [250.5, 55, 177, 106], staves: 6, lines: 5, spacing: 2, rows: 2, gap: 14, measures: 6 });
+    assert(near(L.pitch, 19.6, 1e-9) && near(L.systems[1].top, 55 + 106 + 14, 1e-9) && L.systems[0].staffTops.length === 6 && L.systems[0].measures.length === 6,
+      `six staves over 106 px: pitch ${L.pitch} (19.6); the second system at ${L.systems[1].top}`);
+    let msg = ''; try { staffLayout({ shape: 'staff', rect: [0, 0, 100, 20], staves: 3, spacing: 2 }); } catch (err) { msg = err.message; }
+    assert(/overlap/.test(msg), `staves that cannot fit say so: "${msg}"`);
+  },
+
+  async 'strokes: notes engrave heads on their steps, stems, beams per beat, flags, rests and ledger lines from a rhythm string'() {
+    const e = await engine(64, 64);
+    const { generateStrokes, parseMeasure } = await lib();
+    const ev = parseMeasure('q. e [e e] qr s@-2 h@2,6 R');
+    assert(ev.length === 8 && ev[0].dur === 1.5 && ev[0].dots === 1 && ev[2].group === 1 && ev[3].group === 1 && ev[4].rest && ev[5].steps[0] === -2 && ev[6].steps.length === 2 && ev[7].kind === 'w' && ev[7].rest,
+      `parsed: ${ev.map((x) => `${x.kind}${x.rest ? 'r' : ''}${x.dots ? '.' : ''}`).join(' ')}`);
+    let msg = ''; try { parseMeasure('q x'); } catch (err) { msg = err.message; }
+    assert(/cannot read "x"/.test(msg), `an unknown token is named: "${msg}"`);
+    // one staff, spacing 4: steps 0 (bottom line, y 36) … 8 (top line, y 20)
+    const spec = { shape: 'notes', rect: [2, 20, 60, 16], measures: 1, music: 'q@4 q@1 e@6 e@7 e@-2 er' };
+    const ps = generateStrokes(spec), dots = ps.filter((p) => p.dot), stems = ps.filter((p) => !p.dot && near(p.style.width, 0.48, 1e-9)), beams = ps.filter((p) => !p.dot && near(p.style.width, 2, 1e-9));
+    assert(dots.length === 5 + 1 && stems.length === 5 && beams.length === 1, `5 heads and the rest's dot, 5 stems, 1 beam: ${dots.length}, ${stems.length}, ${beams.length}`);
+    const heads = dots.filter((p) => near(p.style.width, 5, 1e-9)).map((p) => p.points[0]);
+    assert(heads.length === 5 && near(heads[0][1], 28, 1e-9) && near(heads[1][1], 34, 1e-9) && near(heads[4][1], 40, 1e-9), `heads on steps 4, 1, −2: y ${heads.map((h) => h[1]).join(', ')}`);
+    assert(heads.every((h, k) => k === 0 || h[0] > heads[k - 1][0]), 'heads run left to right');
+    assert(ps.some((p) => !p.dot && near(p.style.width, 0.64, 1e-9) && near(p.points[0][1], 40, 1e-9)), 'a ledger line under the low e (step −2)');
+    // the e@-2 is alone in its beat → a flag (a curve off the stem); the e@6 e@7 pair shares a beat → one beam
+    assert(ps.some((p) => p.points.length > 4 && near(p.style.width, 0.88, 1e-9)), 'a flag on the lone eighth');
+    const rb = await draw(e, { generate: [spec], blend: 'max' });
+    const yOf = (st) => 36 - st * 2;
+    for (const [hx, st] of heads.map((h, k) => [h[0], [4, 1, 6, 7, -2][k]])) assert(v(rb, Math.floor(hx), Math.floor(yOf(st))) > 0.9, `a head drawn at (${hx.toFixed(1)}, ${yOf(st)})`);
+  },
+
+  async 'strokes: gamma srgb lays coverage on as display-space alpha, light pens on dark and dark pens on light'() {
+    const e = await engine(64, 64);
+    const lin1 = (s) => (s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4));
+    // a 1 px rule at x = 32.0 covers half of columns 31 and 32
+    const rule = { paths: [[[32, 4], [32, 60]]], width: 1, cap: 'butt' };
+    const flat = await draw(e, { ...rule, color: [1, 1, 1] }), srgb = await draw(e, { ...rule, color: [1, 1, 1], gamma: 'srgb' });
+    assert(near(v(flat, 31, 30), 0.5, 0.002) && near(v(srgb, 31, 30), lin1(0.5), 0.003) && near(v(srgb, 40, 30), 0, 1e-4), `white on black, half covered: linear ${f3(v(flat, 31, 30))}, srgb ${f3(v(srgb, 31, 30))} (${f3(lin1(0.5))}: shows as 128)`);
+    const dark = await draw(e, { ...rule, color: [0, 0, 0], gamma: 'srgb' }, { clear: [1, 1, 1, 1] });
+    assert(near(v(dark, 31, 30), lin1(0.5), 0.003) && near(v(dark, 40, 30), 1, 1e-4), `black on white, half covered: ${f3(v(dark, 31, 30))} (${f3(lin1(0.5))}: also 128)`);
+    const full = await draw(e, { paths: [[[32.5, 4], [32.5, 60]]], width: 1, cap: 'butt', gamma: 'srgb' });
+    assert(near(v(full, 32, 30), 1, 0.002), `a fully covered pixel stays 1: ${f3(v(full, 32, 30))}`);
+    const half = await draw(e, { paths: [[[32.5, 4], [32.5, 60]]], width: 1, cap: 'butt', gamma: 'srgb', color: [1, 1, 1], opacity: 0.5 });
+    assert(near(v(half, 32, 30), lin1(0.5), 0.003), `opacity acts in display space too: ${f3(v(half, 32, 30))}`);
   },
 
   async 'paper: bare paper equals tone within 1e-3 when fibre and vignette are 0; the default sheet has texture round that tone'() {

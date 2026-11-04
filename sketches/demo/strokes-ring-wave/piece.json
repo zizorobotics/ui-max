@@ -1,0 +1,185 @@
+{
+  "name": "strokes-ring-wave",
+  "width": 500,
+  "height": 500,
+  "fps": 33.33,
+  "loop": 30,
+  "seed": 1,
+  "params": {
+    "weight": {
+      "value": 1.33,
+      "min": 0.5,
+      "max": 4,
+      "step": 0.05
+    },
+    "rim": {
+      "value": 3.2,
+      "min": 0.5,
+      "max": 6,
+      "step": 0.05
+    },
+    "levels": {
+      "value": 8,
+      "min": 2,
+      "max": 32,
+      "step": 1
+    },
+    "sway": {
+      "value": 0.85,
+      "min": 0,
+      "max": 2,
+      "step": 0.01
+    }
+  },
+  "background": [
+    0,
+    0,
+    0
+  ],
+  "systems": {
+    "rings": {
+      "type": "strokes",
+      "generate": [
+        {
+          "shape": "rings",
+          "center": [
+            257.9,
+            249.5
+          ],
+          "radii": [
+            11.7,
+            23.7,
+            35.4,
+            46.8,
+            57.8,
+            68.4,
+            78.5,
+            88,
+            97,
+            105.3,
+            112.9,
+            119.8,
+            126,
+            131.4,
+            136.2,
+            139.8,
+            143,
+            145.8,
+            147.8,
+            150.2
+          ]
+        }
+      ],
+      "per": {
+        "dx": [
+          0,
+          0,
+          0,
+          0,
+          -0.1,
+          -0.2,
+          -0.3,
+          -0.4,
+          -0.6,
+          -0.7,
+          -0.9,
+          -1,
+          -1.2,
+          -1.3,
+          -1.5,
+          -1.7,
+          -1.9,
+          -2.1,
+          -2.3,
+          -2.5
+        ],
+        "amp": [
+          6.29,
+          6.29,
+          6.25,
+          6.31,
+          6.47,
+          6.63,
+          6.92,
+          7.28,
+          7.52,
+          7.94,
+          8.13,
+          8.26,
+          8.32,
+          8.21,
+          7.96,
+          7.5,
+          6.8,
+          6,
+          5.2,
+          4.5
+        ],
+        "lag": [
+          0.2533,
+          0.2628,
+          0.2808,
+          0.3022,
+          0.3275,
+          0.3578,
+          0.3881,
+          0.4206,
+          0.4514,
+          0.485,
+          0.5136,
+          0.5453,
+          0.5767,
+          0.6067,
+          0.6364,
+          0.6667,
+          0.6972,
+          0.7278,
+          0.7583,
+          0.7917
+        ]
+      },
+      "each": {
+        "offset": [
+          "=dx + sway * amp * cos(TAU * (phase - lag))",
+          0
+        ],
+        "width": "=i == n - 1 ? rim : weight"
+      },
+      "color": "#fafafa",
+      "blend": "max",
+      "gamma": "srgb"
+    }
+  },
+  "post": [
+    [
+      "posterize",
+      {
+        "levels": "$levels",
+        "mono": 1
+      }
+    ]
+  ],
+  "display": {
+    "tonemap": "none",
+    "exposure": 1,
+    "dither": 0
+  },
+  "recipe": {
+    "family": "line-geometry",
+    "vibe": [
+      "noir line"
+    ],
+    "reference": "arena-841677",
+    "note": "Concentric rings that sway with a lag. The latitude rings of a sphere seen from its pole (radius R·sin θ, θ every ~4.5°; the 20 radii read off the row through the centre), each its own strokes system with a circle generator, hung on springs: the pole is pushed sideways once per loop and each ring follows the one inside it later, so a sway runs from the pole out to the rim. Each ring's transform.translate is an lfo (wave cosine, cycles 1, amp 6.3–8.3 px, offset = −peak phase/360 from 0.25 at the pole to 0.79 at the rim). Fit the sway per ring off the reference (row through the centre: left and right crossings per frame → centre and half-width; a sinusoid per ring, rms < 0.2 px). Pen: 0.95 px white, blend max; the reference measures 1.33 px, but it was drawn with gamma-space antialiasing and the engine's linear coverage reads ~25% heavier at the same width. The outermost ring 2.6 px where the rim crowds. Finishing: posterize to the gif's 8 grey levels; display dither 0 (dither lifts pure black and the comparer's region term reads it as ΔE 0.03 everywhere). For any concentric or wireframe noir piece: one system per independently moving element, widths ×0.75–0.8 of what the trace measures, no grain, no glow, dither 0.",
+    "verified": null,
+    "metrics": null,
+    "rounds": 6,
+    "derivedFrom": "ring-sway"
+  },
+  "derivedFrom": {
+    "name": "ring-sway",
+    "edits": []
+  },
+  "ref": "arena-841677",
+  "note": "noir line / process: the latitude rings of a sphere seen from its pole (radius R sin θ, θ every ~4.5°), hung on springs: the pole is pushed sideways once per loop and each ring follows the one inside it a little later. One strokes system: a rings generator with the measured radii, and one expression for every ring through `each`, reading its measured amplitude, lag and centre drift from `per` tables. Pen: the trace's width with gamma srgb (the gif was antialiased in display space), the rim wider where it crowds. Finishing: posterize to the gif's 8 grey levels, no dither. Refuses: glow, grain, tremor, perspective."
+}

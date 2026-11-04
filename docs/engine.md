@@ -21,7 +21,7 @@ is the user's manual.
 | Distance fields | a WGSL SDF library (`#include <sdf>`), `sdfPass` raymarching from the frame camera with reversed-Z depth out, lights, AO, soft shadows; `bakeSDF` turns a mesh into a 3D distance texture particles can collide with | SDFs are the universal glue (Notch's lesson): collision, attraction, meshing, and the eye. |
 | Shading | `litPipeline`: GGX + Smith + Schlick with up to 4 lights, hemisphere sky, emissive; cofactor normals; no shadow maps; FXAA for geometry edges | Enough light for a glowing object in the dark; not a PBR renderer. |
 | Text | Canvas2D → texture (sRGB, straight alpha), glyph atlases for ASCII pieces, `asciiPass`, `textOverlay`; per-glyph layout from Canvas2D measurement (pair kerning), an instanced glyph layer with per-glyph transforms | Type is a family in the collection; rasterising glyphs inside WebGPU buys nothing, placing them per glyph does. |
-| Strokes | segments expanded to screen-space quads in the vertex shader (pulled from two storage buffers with guard headers, one instance per point); the fragment computes the exact box-filter area of the segment's band; at a join each segment leaves the far side of the mirror line to its neighbour; arc length as data | world wires keep pixel width; dashes, trim and tremor animate without re-tessellation; hairlines don't bead; translucent and additive strokes never double at joins; 1M points ≈ 0.7 ms at 1280×720 on the 5090 |
+| Strokes | segments expanded to screen-space quads in the vertex shader (pulled from two storage buffers with guard headers, one instance per point); the fragment computes the exact box-filter area of the segment's band; at a join each segment leaves the far side of the mirror line to its neighbour; arc length as data; every path is an element with a motion record (80 B: affine rows, width, alpha, trim, colour) in a third storage buffer, written only when something moved, so per-path offset / rotate / scale / width / opacity / trim / colour are live without a rebuild; dots are one quad each whose fragment computes the exact disc ∩ pixel area in the ellipse's frame (closed form) | world wires keep pixel width; dashes, trim and tremor animate without re-tessellation; hairlines don't bead; translucent and additive strokes never double at joins; 1M points ≈ 0.7 ms at 1280×720 on the 5090; twenty independently moving rings are one system and one formula; a dot is exact from 0.1 px to any size |
 | Paper | ink coverage in, the sheet out: a dye multiplies (Beer–Lambert), a pigment covers; bleed = an anisotropic blur per ink, then a stain level that follows the fibre; run = wet dye drifting downstream (a one-sided exponential along `runDir`, per ink); deterministic per seed, still unless `boil` | the process, not a filter over a picture: crossings darken like ink, the edge goes ragged along the grain, each ink wicks and runs as far as its own wetness |
 | Particle light | an opacity shadow map per particle system (Kim & Neumann 2001): the drawn particles splatted from a directional light into res² × slices cells as fixed-point integers (atomics: order-free, deterministic), summed per column into transmittance at every slab boundary (a 3D rgba16float texture), sampled per particle in the vertex shader; the light-space box fitted every frame by workgroup atomics on order-preserving float words, or a fixed sphere; light = ambient + key · T · HG | dust & smoke is lit matter: folds and holes must shadow each other; 0.26 ms at 1M and 0.82 ms at 3M particles on the 5090 |
 | Tone in print steps | blur averages linear light; print steps judge display-encoded tone by default (`space: 'linear'` switches); copyGeneration thresholds coverage | a blurred 50 % dither is linear 0.5 = sRGB 0.735; the step after a blur must know which it reads, and coverage has no space |
@@ -92,8 +92,9 @@ lib/engine/
   looks.js        relief (a heightfield under a raking lamp), gradientMap (luma through colour ramps: thermal, duotone, riso),
                   drag (feedback smears: random / mean / strands, flow layers, masks, tears), ssao (ground-truth AO from
                   the depth texture), pixelScale (exact integer upscaling)
-  strokes.js      polylines → antialiased ink: paths, SVG path data, generators, smoothing, arrows; joins, caps, dashes, trim, tremor,
-                  pressure, taper; pixel or world space; the document system "strokes"
+  strokes.js      polylines → antialiased ink: paths, SVG path data, generators (incl. rays, staff, notes), dots, smoothing,
+                  arrows; joins, caps, dashes, trim, tremor, pressure, taper; per-path live motion (each, per, formulas); gamma
+                  srgb; pixel or world space; the document system "strokes"
   paper.js        ink on a sheet in a scanner: wick along the grain, dry pen, Beer–Lambert ink or opaque pigment, fibre, age and
                   foxing, skew, vignette, scan noise
   print.js        errorDiffuse (exact on the GPU: wavefront or tiles; blue-noise / Bayer / white-noise screens), hatch, stipple,
@@ -171,8 +172,9 @@ search is one flat loop). Keep both. Never test device loss with `about:gpucrash
 ## Status
 
 Built and tested on the RTX 5090: 104 GPU tests and 74 unit tests green. Demos: `particle-field` (code piece), `sdf-eye`,
-`ink-fluid`, `lit-tube`, `physarum` (document), `_template` (document), and per system: `strokes-wire`, `paper-sheet`,
-`chrome-showcase`, `stipple-form`, `dither-kernels`, `collage-board`, plus the recreations behind each recipe (`*-doc` runs a
+`ink-fluid`, `lit-tube`, `physarum` (document), `_template` (document), and per system: `strokes-wire`, `strokes-motion`,
+`strokes-ring-wave`, `strokes-score`, `paper-sheet`, `chrome-showcase`, `letters-*`, `stipple-form`, `dither-kernels`,
+`collage-board`, `print-*`, `finish-*`, `smoke-*`, `systems-*`, plus the recreations behind each recipe (`*-doc` runs a
 recipe as pure data). Measured: 1M particles emit + simulate + draw
 ≈ 1 ms; the eye at 1280×720 ≈ 0.8 ms; 20k boids with three neighbour rules ≈ 0.8 ms per frame.
 
