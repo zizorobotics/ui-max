@@ -58,6 +58,37 @@ export const tests = {
     const rb = e.readback(); e.endFrame(g);
     const px = (await rb).data; let off = 0; for (let k = 0; k < px.length; k += 4) if (px[k] !== 255 || px[k + 1] !== 255 || px[k + 2] !== 255) off++;
     assert(off === 0, `display flat: every pixel pure white, ${off} were not`);
+    // the default dither leaves exact black and white alone and still dithers the grey between
+    const g2 = e.beginFrame({ frame: 0, time: 0 });
+    const bands = g2.texture('bands');
+    post.screenPass(g2, { name: 'bands', out: bands, fs: '@fragment fn fs(i: VSOut) -> @location(0) vec4f { let v = select(select(0.2, 1.0, i.uv.x > 0.66), 0.0, i.uv.x < 0.33); return vec4f(vec3f(v), 1.0); }' });
+    post.display(g2, bands, { tonemap: 'none', out: g2.canvas });
+    const rb2 = e.readback(); e.endFrame(g2);
+    const d2 = (await rb2).data, W = 32;
+    let lifted = 0, dimmed = 0; const greys = new Set();
+    for (let y = 0; y < 32; y++) for (let x = 0; x < W; x++) {
+      const k = (y * W + x) * 4;
+      if (x < 9 && d2[k] !== 0) lifted++;
+      if (x > 23 && d2[k] !== 255) dimmed++;
+      if (x > 12 && x < 19) greys.add(d2[k]);
+    }
+    assert(lifted === 0 && dimmed === 0, `dither: ${lifted} black pixels lifted, ${dimmed} white pixels dimmed (both must be 0)`);
+    assert(greys.size >= 2, `dither still works between: the grey band holds ${greys.size} levels`);
+  },
+
+  async 'document: a finish system runs a finishing chain on one layer, live, and draws it into another'() {
+    const api = await runDoc(base({
+      photo: { type: 'shader', into: 'photo', fs: '@fragment fn fs(i: VSOut) -> @location(0) vec4f { return vec4f(vec3f(i.uv.x), 1.0); }' },
+      sheet: { type: 'finish', src: '@photo', into: 'sheet', post: [['threshold', { level: { driver: 'keys', keys: [[0, 0.25], [1, 0.75]], interp: 'linear' }, soft: 0 }]] },
+      show: { type: 'shader', inputs: { s: '@sheet' }, fs: '@fragment fn fs(i: VSOut) -> @location(0) vec4f { return textureSample(s, nearest, i.uv); }' },
+    }));
+    const a = await api.passStats(0, ['layer: photo', 'hdr']);
+    const b = await api.passStats(30, ['hdr']);
+    assert(near(a['layer: photo'].mean, 0.5, 0.02), `the photo layer is a 0..1 ramp: mean ${a['layer: photo'].mean}`);
+    assert(a.hdr.mean > 0.6 && b.hdr.mean < a.hdr.mean - 0.15, `the threshold rises with its driver: ${a.hdr.mean.toFixed(3)} of the image is ink at level 0.25, ${b.hdr.mean.toFixed(3)} at 0.5`);
+    let threw = null;
+    try { await runDoc(base({ bad: { type: 'finish', src: '@photo', post: [] } })); } catch (e) { threw = e; }
+    assert(threw && /finish "bad" needs "post"/.test(threw.message), threw?.message);
   },
 
   async 'document: an unknown "@name" and an unknown system type fail with what exists'() {

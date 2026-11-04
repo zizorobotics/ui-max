@@ -113,11 +113,17 @@ runDocumentAt(new URL('piece.json', import.meta.url));   // also loads "file:…
   declared at the top: `"images": { "scan": "scan.jpg" }` (relative to the document).
 - `{ "type": "shader", "fs": "@fragment fn fs(i: VSOut) -> @location(0) vec4f { … }", "params": { "k": 1 }, "inputs": { "src": "@layer" }, "blend": "alpha" }`
   is a full-screen WGSL layer as data (`U.k` live and drivable, the textures by name, samplers `linear` / `nearest`): a
-  gradient, a pattern, a custom composite, without leaving the document. A long shader lives in its own file next to the
-  piece: `"fs": "file:lace.wgsl"` (any string `"file:…"` in a document loads that file, through `runDocumentAt(url)`, which
-  new pieces use).
+  gradient, a pattern, a custom composite, without leaving the document. `blend`: alpha, additive, opaque, max, multiply.
+  A long shader lives in its own file next to the piece: `"fs": "file:lace.wgsl"` (any string `"file:…"` in a document
+  loads that file, through `runDocumentAt(url)`, which new pieces use). A new throw every frame (flicker, a heap re-cut
+  each frame): seed the hashes with `u32(F.frame)`; a still piece seeds with `F.seed`.
+- `{ "type": "finish", "src": "@photo", "post": [["errorDiffuse", {…}], ["blur", {…}]], "into": "sheet" }` runs a finishing
+  chain on one layer or image and draws the result into another (or the image), in document order: dither a photo into a
+  sheet, then cut shreds from `@sheet`; toner one picture and not its neighbour. Params take drivers like `post`'s;
+  `blend` as for shader (multiply lays the result like ink over what is there).
 - `post`: a chain of `[name, params]` from the finishing kit; `display`: tone map and exposure, always last. Flat, pixel, 1-bit
-  and paper pieces want `"display": { "flat": true }` (no tone map, no dither): the default AgX maps paper white to 229.
+  and paper pieces want `"display": { "flat": true }` (no tone map, no dither): the default AgX maps paper white to 229. The
+  default dither never touches exact black or white.
 - Match the reference's timing: `fps` may be fractional (12.5 for an 80 ms gif), so motion numbers compare.
 - Derive: `node -e` or a bot script with `import { derive } from 'lib/engine/paths.js'`:
   `derive(doc, { 'systems.ink.emitters[0].shape': 'torus', 'systems.ink.rules[0].strength': 2 }, { name: 'ring-torus' })`
@@ -138,7 +144,8 @@ driver, evaluated every frame on the CPU. Nothing recompiles, and seeking to a f
 - **Time**: `over` is the loop phase 0..1 by default; `"time"` (seconds), `"frame"`, or `"$name"` (a slider, a scroll
   position: keys over `"$scroll"` are scroll-driven animation). LFO and noise: `cycles` per loop (seamless) or `rate` in Hz.
 - **Output**: `base` + `amp` × signal, or `range: [lo, hi]`; `clamp: [lo, hi]`; vectors and `'#hex'` colours work anywhere.
-  LFO waves: sine, triangle, square (`duty`, `soft`), saw, sawDown, pulse. `unipolar: true` runs 0..1.
+  LFO waves: sine, cosine, triangle, square (`duty`, `soft`), saw, sawDown, pulse; `offset` shifts the phase (in cycles:
+  0.25 = a quarter later). `unipolar: true` runs 0..1.
 - **Keys** are `[t, v]` or `{ t, v, tension, bias, continuity, slope, weight, in, out }`. `interp`: `smooth` (default: one
   curve through every key, velocity continuous, flat at peaks, never overshooting), `natural` (C2, may overshoot),
   `monotone`, `corners` (keys are where the motion turns), `fit` (many measured keys, `tolerance`), `linear`, `step`,

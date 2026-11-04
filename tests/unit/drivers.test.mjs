@@ -277,3 +277,14 @@ test('DriverSet: resolves documents, finds live fields, drives params, seeds by 
   assert.ok(near(f(clockAt(15)), 10, 1e-9), 'drive() for code pieces');
   assert.deepEqual(hexToLinear('#ffffff'), [1, 1, 1]);
 });
+
+test('drivers: i and n in expressions are an element index and count, 0 and 1 unless given', () => {
+  const s = new DriverSet();
+  const spec = { driver: 'expr', expr: '10 * i + n' };
+  const c = { phase: 0.25, time: 1, frame: 30, params: {} };
+  assert.equal(s.value(spec, c), 1, 'evaluated once for a whole system: i = 0, n = 1');
+  assert.equal(s.value(spec, c, { i: 3, n: 20 }), 50, 'per element: i = 3, n = 20');
+  const lag = { driver: 'expr', expr: '7 * cos(TAU * (phase - 0.55 * i / n))' };
+  const a = s.value(lag, c, { i: 0, n: 20 }), b = s.value(lag, c, { i: 19, n: 20 });
+  assert.ok(Math.abs(a - b) > 0.5, `one expression lags each element: ${a.toFixed(3)} vs ${b.toFixed(3)}`);
+});
