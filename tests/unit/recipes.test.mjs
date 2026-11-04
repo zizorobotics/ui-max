@@ -33,3 +33,19 @@ test('recipes new derives a runnable piece with lineage and edits', () => {
     assert.match(readFileSync(join(out, 'sketch.js'), 'utf8'), /runDocumentAt\(new URL\('piece\.json', import\.meta\.url\)\)/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('a recipe carries its own files: derivePiece copies them; check refuses paths that reach outside', async () => {
+  const { derivePiece, assetsOf } = await import('../../tools/recipes.mjs');
+  const all = loadRecipes(), r = all.find((x) => x.key === 'possessed');
+  assert.deepEqual(assetsOf(r.doc), ['possessed/logo-mask.png']);
+  const dir = mkdtempSync(join(tmpdir(), 'uimax-recipe-'));
+  try {
+    const { doc, copied } = derivePiece(r, join(dir, 'p'), { name: 'p' });
+    assert.deepEqual(copied, ['possessed/logo-mask.png']);
+    assert.ok(existsSync(join(dir, 'p', 'possessed', 'logo-mask.png')), 'the mask is next to the derived piece');
+    assert.equal(doc.images.logo, 'possessed/logo-mask.png');
+    assert.throws(() => derivePiece(r, join(dir, 'p'), { name: 'p' }), /exists/, 'no silent overwrite without force');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+  const bad = { ...r, doc: { ...r.doc, images: { logo: '../../elsewhere/mask.png' } } };
+  assert.ok(checkRecipe(bad).some((p) => /reaches outside the recipe/.test(p)), checkRecipe(bad).join('; '));
+});

@@ -5,11 +5,15 @@
 //   node tools/recipes.mjs new <name> <sketch dir> [--set path=value …] [--ref arena-…] [--as new-name]
 //                                                            a runnable piece folder (piece.json derived with lineage)
 //   node tools/recipes.mjs check                             every recipe: vibe tag from docs/vibes.md, family, note
-// No GPU. <name> is a recipe's file name without .json (or its document name).
+//   node tools/recipes.mjs verify [name …] [--frames 0:12] [--dry]
+//                                                            derive into sketches/_verify/, capture, compare with today's
+//                                                            comparer, write metrics + verified back (GPU, one at a time)
+// No GPU except verify. <name> is a recipe's file name without .json (or its document name).
 // A recipe's own files (a traced mask, a scan, a long shader) sit in a folder named after it, recipes/<family>/<name>/, and
 // the document names them relative to the recipe file ("images": { "logo": "<name>/logo-mask.png" }, "fs": "file:<name>/fs.wgsl");
 // new copies them into the piece folder at the same relative path, so the derived piece runs as it is.
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSync, copyFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { join, relative, resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { derive, listPaths } from '../lib/engine/paths.js';
@@ -65,6 +69,48 @@ export function checkRecipe(r, vibes = vibeNames()) {
   return p;
 }
 const score = (m) => (m && typeof m.overall === 'number' ? m.overall.toFixed(2) : '–');
+const lastLine = (s) => String(s ?? '').trim().split(/\r?\n/).filter(Boolean).pop() ?? '';
+
+// a runnable piece folder from a recipe: piece.json derived with lineage, the recipe's own files, sketch.js, index.html
+export function derivePiece(r, dir, { edits = {}, name = basename(dir), ref = null, force = false } = {}) {
+  const doc = derive(r.doc, edits, { name });
+  doc.recipe = { ...(r.doc.recipe ?? {}), derivedFrom: r.key, verified: null, metrics: null };
+  if (ref) doc.ref = ref;
+  else if (r.doc.recipe?.reference) doc.ref = r.doc.recipe.reference;
+  mkdirSync(dir, { recursive: true });
+  if (existsSync(join(dir, 'piece.json')) && !force) throw new Error(`${relative(ROOT, dir)}/piece.json exists (add --force to overwrite)`);
+  writeFileSync(join(dir, 'piece.json'), JSON.stringify(doc, null, 2) + '\n');
+  const copied = [];
+  for (const a of assetsOf(r.doc)) {
+    const from = join(dirname(r.file), a), to = join(dir, a);
+    if (a.split(/[\\/]/).includes('..') || !existsSync(from)) { console.warn(`  warning: "${a}" can't be copied (run: node tools/recipes.mjs check)`); continue; }
+    mkdirSync(dirname(to), { recursive: true });
+    copyFileSync(from, to);
+    copied.push(a);
+  }
+  const depth = relative(dir, join(ROOT, 'lib', 'engine', 'document.js')).split('\\').join('/');
+  writeFileSync(join(dir, 'sketch.js'), `// ${name}: derived from the recipe "${r.key}" (${r.rel}); "file:x.wgsl" strings in piece.json load from this folder\nimport { runDocumentAt } from '${depth}';\nrunDocumentAt(new URL('piece.json', import.meta.url));\n`);
+  if (!existsSync(join(dir, 'index.html'))) writeFileSync(join(dir, 'index.html'), readFileSync(join(ROOT, 'sketches', '_template', 'index.html'), 'utf8'));
+  return { doc, copied };
+}
+
+// the frames to capture for a reference: 12 consecutive for an animated one (motion numbers), frame 0 for a still
+function framesFor(ref) {
+  const id = String(ref).replace(/^arena-/, '');
+  const base = join(ROOT, 'collection', 'arena');
+  if (!existsSync(base)) return '0';
+  for (const fam of readdirSync(base)) {
+    const fd = join(base, fam);
+    if (!statSync(fd).isDirectory()) continue;
+    for (const item of readdirSync(fd)) {
+      if (item === id || item.startsWith(id + '-')) {
+        const t = join(fd, item, 'trace.json');
+        if (existsSync(t)) { try { return (JSON.parse(readFileSync(t, 'utf8')).frames ?? 1) > 1 ? '0:12' : '0'; } catch { return '0'; } }
+      }
+    }
+  }
+  return '0';
+}
 function find(name, all) {
   const hit = all.filter((r) => r.key === name || r.doc?.name === name);
   if (!hit.length) throw new Error(`no recipe "${name}" (have: ${all.map((r) => r.key).join(', ')})`);
@@ -100,31 +146,41 @@ if (isMain) {
     if (!args[2]) throw new Error('usage: node tools/recipes.mjs new <recipe> <sketch dir> [--set path=value …] [--ref arena-…] [--as name]');
     const edits = {};
     args.forEach((a, i) => { if (a === '--set') { const s = args[i + 1], k = s.indexOf('='); let v = s.slice(k + 1); try { v = JSON.parse(v); } catch { /* a bare string */ } edits[s.slice(0, k)] = v; } });
-    const name = opt('as') ?? basename(dir);
-    const doc = derive(r.doc, edits, { name });
-    doc.recipe = { ...(r.doc.recipe ?? {}), derivedFrom: r.key, verified: null, metrics: null };
-    if (opt('ref')) doc.ref = opt('ref');
-    else if (r.doc.recipe?.reference) doc.ref = r.doc.recipe.reference;
-    mkdirSync(dir, { recursive: true });
-    if (existsSync(join(dir, 'piece.json')) && !args.includes('--force')) throw new Error(`${relative(ROOT, dir)}/piece.json exists (add --force to overwrite)`);
-    writeFileSync(join(dir, 'piece.json'), JSON.stringify(doc, null, 2) + '\n');
-    const copied = [];
-    for (const a of assetsOf(r.doc)) {
-      const from = join(dirname(r.file), a), to = join(dir, a);
-      if (a.split(/[\\/]/).includes('..') || !existsSync(from)) { console.warn(`  warning: "${a}" can't be copied (run: node tools/recipes.mjs check)`); continue; }
-      mkdirSync(dirname(to), { recursive: true });
-      copyFileSync(from, to);
-      copied.push(a);
-    }
-    const depth = relative(dir, join(ROOT, 'lib', 'engine', 'document.js')).split('\\').join('/');
-    writeFileSync(join(dir, 'sketch.js'), `// ${name}: derived from the recipe "${r.key}" (${r.rel}); "file:x.wgsl" strings in piece.json load from this folder\nimport { runDocumentAt } from '${depth}';\nrunDocumentAt(new URL('piece.json', import.meta.url));\n`);
-    if (!existsSync(join(dir, 'index.html'))) writeFileSync(join(dir, 'index.html'), readFileSync(join(ROOT, 'sketches', '_template', 'index.html'), 'utf8'));
+    const { doc, copied } = derivePiece(r, dir, { edits, name: opt('as') ?? basename(dir), ref: opt('ref'), force: args.includes('--force') });
     console.log(`${relative(ROOT, dir).split('\\').join('/')}: piece.json from "${r.key}" with ${Object.keys(edits).length} edit(s)${copied.length ? `, ${copied.length} file(s) copied` : ''}${doc.ref ? `, ref ${doc.ref}` : ''}\n  next: node tools/capture.mjs ${relative(ROOT, dir).split('\\').join('/')} --frames 0,30,60`);
+  } else if (cmd === 'verify') {
+    // every recipe with a reference (or the named ones): derive, capture, compare with today's comparer, write the scores back
+    const names = args.slice(1).filter((a, i, l) => !a.startsWith('--') && l[i - 1] !== '--frames');
+    const pick = names.length ? names.map((n) => find(n, all)) : all.filter((r) => r.doc?.recipe?.reference);
+    const dry = args.includes('--dry'), today = new Date().toISOString().slice(0, 10), rows = [];
+    for (const r of pick) {
+      const ref = r.doc?.recipe?.reference;
+      if (!ref) { rows.push([r.key, null, null, 'no reference: nothing to verify against']); continue; }
+      if (!r.doc.systems && !r.doc.post) { rows.push([r.key, null, null, 'a code recipe: verify it by hand']); continue; }
+      const dir = join(ROOT, 'sketches', '_verify', r.key);
+      derivePiece(r, dir, { name: r.key, force: true });
+      const frames = opt('frames') ?? r.doc.recipe.capture?.frames ?? framesFor(ref);
+      const cap = spawnSync(process.execPath, [join(ROOT, 'tools', 'capture.mjs'), dir, '--frames', String(frames)], { encoding: 'utf8' });
+      if (cap.status !== 0) { rows.push([r.key, null, null, `capture failed: ${lastLine(cap.stderr || cap.stdout)}`]); continue; }
+      const cmp = spawnSync('python', [join(ROOT, 'tools', 'compare.py'), dir], { encoding: 'utf8' });
+      const mf = join(dir, 'renders', 'metrics.json');
+      if (cmp.status !== 0 || !existsSync(mf)) { rows.push([r.key, null, null, `compare failed: ${lastLine(cmp.stderr || cmp.stdout)}`]); continue; }
+      const raw = JSON.parse(readFileSync(mf, 'utf8')), sims = {};
+      for (const [k, v] of Object.entries(raw)) { const s = typeof v === 'number' ? v : v?.sim; if (typeof s === 'number' && Number.isFinite(s)) sims[k] = +s.toFixed(3); }
+      const was = r.doc.recipe.metrics?.overall ?? null;
+      if (!dry) {
+        r.doc.recipe = { ...r.doc.recipe, metrics: sims, verified: today, comparer: 'region map (day 3)', capture: { frames: String(frames) } };
+        writeFileSync(r.file, JSON.stringify(r.doc, null, 1) + '\n');
+      }
+      rows.push([r.key, was, sims.overall ?? null, (raw.deltas ?? [])[0] ?? '']);
+    }
+    for (const [k, was, now, note] of rows) console.log(`${k.padEnd(22)} ${was == null ? '  –  ' : was.toFixed(3)} → ${now == null ? '  –  ' : now.toFixed(3)}  ${String(note).slice(0, 90)}`);
+    if (dry) console.log('(--dry: nothing written)');
   } else if (cmd === 'check') {
     const vibes = vibeNames(); let bad = 0;
     if (vibes.length !== 13) { console.log(`docs/vibes.md lists ${vibes.length} vibes, expected 13`); bad++; }
     for (const r of all) { const p = checkRecipe(r, vibes); if (p.length) { bad++; console.log(`${r.rel}\n  ${p.join('\n  ')}`); } }
     console.log(bad ? `${bad} recipe(s) need attention` : `${all.length} recipes ok`);
     process.exitCode = bad ? 1 : 0;
-  } else { console.error(`unknown command "${cmd}" (list, show, new, check)`); process.exitCode = 1; }
+  } else { console.error(`unknown command "${cmd}" (list, show, new, verify, check)`); process.exitCode = 1; }
 }
