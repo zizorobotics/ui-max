@@ -1,0 +1,21 @@
+{
+  "name": "lambeaux",
+  "ref": "arena-5152581",
+  "note": "1-bit & stipple. Process: shreds cut from 1-bit pattern sheets (checker, ordered screens, rules, bricks, dot grids, grain, dithered gradients and clouds, 1-4 px per bit) thrown in a heap on black, splinters flying out, long strips flung sideways; translucent shreds give the greys. A new throw every frame (25 throws at 12.5 fps). Finishing: none. Refuses: blur, grain, bloom, colour, antialiased edges.",
+  "width": 593, "height": 474, "fps": 12.5, "loop": 25, "seed": 1,
+  "pixelated": true,
+  "background": [0, 0, 0],
+  "systems": {
+    "scraps": {
+      "type": "shader",
+      "fs": "file:scraps.wgsl",
+      "params": {
+        "centre": [310, 228], "radius": [162, 122], "zoom": 1.5, "count": 560, "throws": 25, "seed": 1,
+        "kinds": [0.62, 0.84, 0.87], "maxScale": 2.5, "wobble": 0.15, "inside": 0.55, "stencil": 0.3, "alpha": [0.5, 1.0], "white": [0.9, 1.0], "flat": 0.15,
+        "tone": [0.5, 1.0], "invert": 0.7,
+        "horizon": [20, 574, 268, 0.6]
+      }
+    }
+  },
+  "display": { "tonemap": "none", "dither": 0 }
+}

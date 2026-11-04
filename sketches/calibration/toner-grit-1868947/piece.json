@@ -1,0 +1,268 @@
+{
+ "name": "telescope-riso",
+ "ref": "arena-1868947",
+ "note": "toner & grit. Process: a zine spread printed on a blue riso and photographed on a grey table. The right page is a photo enlarged from a coarse error-diffused copy (floyd, 4 px cells), softened by the enlargement and re-thresholded by the drum: worm-shaped toner in blue. The left page is pasted over it: two small toner photos in thin blue frames, labels in a geometric bold, a faint show-through. Photo material: Andy Warhol, Self Portrait 1969 (arena-1371884) for the right page and the top inset; Sonia Landy Sheridan, Sonia in Time (arena-5328912) for the bottom inset and the ghost. Refuses: bloom, grain on the paper, colour other than the one ink.",
+ "width": 1080,
+ "height": 1080,
+ "fps": 1,
+ "loop": 1,
+ "seed": 3,
+ "images": {
+  "face": "/collection/arena/xerographies-photostat-photocopy-xerox/1371884-andy-warhol-self-portrait-1969/original.png",
+  "sonia": "/collection/arena/xerographies-photostat-photocopy-xerox/5328912-sonia-landy-sheridan-sonia-in-time-1970/original.jpg"
+ },
+ "background": [
+  1,
+  1,
+  1
+ ],
+ "systems": {
+  "rightPage": {
+   "type": "image",
+   "src": "@face",
+   "fit": "cover",
+   "rect": [
+    1336,
+    -300,
+    -1280,
+    1708
+   ]
+  }
+ },
+ "post": [
+  [
+   "errorDiffuse",
+   {
+    "kernel": "random",
+    "scale": 6,
+    "ink": "#000000",
+    "paper": "#ffffff",
+    "exposure": 0.5,
+    "curve": [0.02, 0.15, 0.45, 0.8, 0.98]
+   }
+  ],
+  [
+   "blur",
+   {
+    "radius": 2.2
+   }
+  ],
+  [
+   "xerox",
+   {
+    "level": 0.5,
+    "edge": 0.6,
+    "streaks": 0.6,
+    "speckle": 0.04,
+    "fibre": 0,
+    "ink": "#0a7fdc",
+    "paper": "#f7f9fb"
+   }
+  ],
+  [
+   "collage",
+   {
+    "canvas": [
+     1080,
+     1080
+    ],
+    "layers": [
+     {
+      "src": {
+       "text": "",
+       "background": "#b6b5b6",
+       "width": 8,
+       "height": 8
+      },
+      "rect": [
+       -20,
+       -20,
+       62,
+       1120
+      ],
+      "mask": "none"
+     },
+     {
+      "src": {
+       "text": "",
+       "background": "#f7f9fb",
+       "width": 8,
+       "height": 8
+      },
+      "rect": [
+       39,
+       -30,
+       405,
+       1140
+      ],
+      "rotate": 0.3,
+      "mask": "none",
+      "shadow": {
+       "offset": [
+        3,
+        0
+       ],
+       "blur": 4,
+       "opacity": 0.3
+      }
+     },
+     {
+      "src": "@sonia",
+      "rect": [
+       60,
+       240,
+       380,
+       520
+      ],
+      "ink": "#0a7fdc",
+      "opacity": 0.025,
+      "blend": "multiply",
+      "mask": "none"
+     },
+     {
+      "src": {
+       "text": "",
+       "background": "#0a7fdc",
+       "width": 8,
+       "height": 8
+      },
+      "rect": [
+       78,
+       33,
+       333,
+       153
+      ],
+      "mask": "none"
+     },
+     {
+      "src": "@face",
+      "rect": [
+       80,
+       35,
+       329,
+       149
+      ],
+      "crop": [
+       0.2,
+       0.22,
+       0.9,
+       0.46
+      ],
+      "mask": "none",
+      "tone": {
+       "level": 0.45,
+       "soft": 0.05,
+       "contrast": 1.4,
+       "speckle": 0.45,
+       "grain": 1.2,
+       "ink": "#0a7fdc",
+       "paper": "#f7f9fb",
+       "exposure": 0.6
+      }
+     },
+     {
+      "src": {
+       "text": "",
+       "background": "#0a7fdc",
+       "width": 8,
+       "height": 8
+      },
+      "rect": [
+       72,
+       827,
+       336,
+       124
+      ],
+      "mask": "none"
+     },
+     {
+      "src": "@sonia",
+      "rect": [
+       74,
+       829,
+       332,
+       120
+      ],
+      "crop": [
+       0.25,
+       0.0,
+       0.95,
+       0.26
+      ],
+      "mask": "none",
+      "tone": {
+       "level": 0.45,
+       "soft": 0.05,
+       "contrast": 1.4,
+       "speckle": 0.45,
+       "grain": 1.2,
+       "ink": "#0a7fdc",
+       "paper": "#f7f9fb"
+      }
+     },
+     {
+      "src": {
+       "text": "OF",
+       "font": "700 18px Bahnschrift",
+       "color": "#0a7fdc",
+       "align": "left",
+       "padding": 0,
+       "width": 60,
+       "height": 24
+      },
+      "rect": [
+       79,
+       203,
+       60,
+       24
+      ]
+     },
+     {
+      "src": {
+       "text": "THE",
+       "font": "700 19px Bahnschrift",
+       "color": "#0a7fdc",
+       "align": "left",
+       "padding": 0,
+       "width": 80,
+       "height": 26
+      },
+      "rect": [
+       70,
+       971,
+       80,
+       26
+      ]
+     },
+     {
+      "src": {
+       "text": "TELESCOPE",
+       "font": "700 19px Bahnschrift",
+       "color": "#0a7fdc",
+       "align": "right",
+       "padding": 0,
+       "width": 160,
+       "height": 26
+      },
+      "rect": [
+       246,
+       971,
+       160,
+       26
+      ]
+     }
+    ]
+   }
+  ],
+  [
+   "blur",
+   {
+    "radius": 0.25
+   }
+  ]
+ ],
+ "display": {
+  "tonemap": "none",
+  "dither": 0
+ }
+}

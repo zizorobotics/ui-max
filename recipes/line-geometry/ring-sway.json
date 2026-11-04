@@ -1,0 +1,639 @@
+{
+ "name": "ring-sway",
+ "width": 500,
+ "height": 500,
+ "fps": 33.33,
+ "loop": 30,
+ "seed": 1,
+ "params": {
+  "weight": {
+   "value": 0.95,
+   "min": 0.5,
+   "max": 4,
+   "step": 0.05
+  },
+  "rim": {
+   "value": 2.6,
+   "min": 0.5,
+   "max": 6,
+   "step": 0.05
+  },
+  "levels": {
+   "value": 8,
+   "min": 2,
+   "max": 32,
+   "step": 1
+  }
+ },
+ "background": [
+  0,
+  0,
+  0
+ ],
+ "systems": {
+  "ring01": {
+   "type": "strokes",
+   "generate": [
+    {
+     "shape": "circle",
+     "center": [
+      257.9,
+      249.5
+     ],
+     "radius": 11.7
+    }
+   ],
+   "width": "$weight",
+   "color": "#fafafa",
+   "blend": "max",
+   "transform": {
+    "translate": [
+     {
+      "driver": "lfo",
+      "wave": "cosine",
+      "amp": 6.29,
+      "cycles": 1,
+      "offset": -0.2533
+     },
+     0
+    ]
+   }
+  },
+  "ring02": {
+   "type": "strokes",
+   "generate": [
+    {
+     "shape": "circle",
+     "center": [
+      257.9,
+      249.5
+     ],
+     "radius": 23.7
+    }
+   ],
+   "width": "$weight",
+   "color": "#fafafa",
+   "blend": "max",
+   "transform": {
+    "translate": [
+     {
+      "driver": "lfo",
+      "wave": "cosine",
+      "amp": 6.29,
+      "cycles": 1,
+      "offset": -0.2628
+     },
+     0
+    ]
+   }
+  },
+  "ring03": {
+   "type": "strokes",
+   "generate": [
+    {
+     "shape": "circle",
+     "center": [
+      257.9,
+      249.5
+     ],
+     "radius": 35.4
+    }
+   ],
+   "width": "$weight",
+   "color": "#fafafa",
+   "blend": "max",
+   "transform": {
+    "translate": [
+     {
+      "driver": "lfo",
+      "wave": "cosine",
+      "amp": 6.25,
+      "cycles": 1,
+      "offset": -0.2808
+     },
+     0
+    ]
+   }
+  },
+  "ring04": {
+   "type": "strokes",
+   "generate": [
+    {
+     "shape": "circle",
+     "center": [
+      257.9,
+      249.5
+     ],
+     "radius": 46.8
+    }
+   ],
+   "width": "$weight",
+   "color": "#fafafa",
+   "blend": "max",
+   "transform": {
+    "translate": [
+     {
+      "driver": "lfo",
+      "wave": "cosine",
+      "amp": 6.31,
+      "cycles": 1,
+      "offset": -0.3022
+     },
+     0
+    ]
+   }
+  },
+  "ring05": {
+   "type": "strokes",
+   "generate": [
+    {
+     "shape": "circle",
+     "center": [
+      257.8,
+      249.5
+     ],
+     "radius": 57.8
+    }
+   ],
+   "width": "$weight",
+   "color": "#fafafa",
+   "blend": "max",
+   "transform": {
+    "translate": [
+     {
+      "driver": "lfo",
+      "wave": "cosine",
+      "amp": 6.47,
+      "cycles": 1,
+      "offset": -0.3275
+     },
+     0
+    ]
+   }
+  },
+  "ring06": {
+   "type": "strokes",
+   "generate": [
+    {
+     "shape": "circle",
+     "center": [
+      257.7,
+      249.5
+     ],
+     "radius": 68.4
+    }
+   ],
+   "width": "$weight",
+   "color": "#fafafa",
+   "blend": "max",
+   "transform": {
+    "translate": [
+     {
+      "driver": "lfo",
+      "wave": "cosine",
+      "amp": 6.63,
+      "cycles": 1,
+      "offset": -0.3578
+     },
+     0
+    ]
+   }
+  },
+  "ring07": {
+   "type": "strokes",
+   "generate": [
+    {
+     "shape": "circle",
+     "center": [
+      257.6,
+      249.5
+     ],
+     "radius": 78.5
+    }
+   ],
+   "width": "$weight",
+   "color": "#fafafa",
+   "blend": "max",
+   "transform": {
+    "translate": [
+     {
+      "driver": "lfo",
+      "wave": "cosine",
+      "amp": 6.92,
+      "cycles": 1,
+      "offset": -0.3881
+     },
+     0
+    ]
+   }
+  },
+  "ring08": {
+   "type": "strokes",
+   "generate": [
+    {
+     "shape": "circle",
+     "center": [
+      257.5,
+      249.5
+     ],
+     "radius": 88.0
+    }
+   ],
+   "width": "$weight",
+   "color": "#fafafa",
+   "blend": "max",
+   "transform": {
+    "translate": [
+     {
+      "driver": "lfo",
+      "wave": "cosine",
+      "amp": 7.28,
+      "cycles": 1,
+      "offset": -0.4206
+     },
+     0
+    ]
+   }
+  },
+  "ring09": {
+   "type": "strokes",
+   "generate": [
+    {
+     "shape": "circle",
+     "center": [
+      257.3,
+      249.5
+     ],
+     "radius": 97.0
+    }
+   ],
+   "width": "$weight",
+   "color": "#fafafa",
+   "blend": "max",
+   "transform": {
+    "translate": [
+     {
+      "driver": "lfo",
+      "wave": "cosine",
+      "amp": 7.52,
+      "cycles": 1,
+      "offset": -0.4514
+     },
+     0
+    ]
+   }
+  },
+  "ring10": {
+   "type": "strokes",
+   "generate": [
+    {
+     "shape": "circle",
+     "center": [
+      257.2,
+      249.5
+     ],
+     "radius": 105.3
+    }
+   ],
+   "width": "$weight",
+   "color": "#fafafa",
+   "blend": "max",
+   "transform": {
+    "translate": [
+     {
+      "driver": "lfo",
+      "wave": "cosine",
+      "amp": 7.94,
+      "cycles": 1,
+      "offset": -0.485
+     },
+     0
+    ]
+   }
+  },
+  "ring11": {
+   "type": "strokes",
+   "generate": [
+    {
+     "shape": "circle",
+     "center": [
+      257.0,
+      249.5
+     ],
+     "radius": 112.9
+    }
+   ],
+   "width": "$weight",
+   "color": "#fafafa",
+   "blend": "max",
+   "transform": {
+    "translate": [
+     {
+      "driver": "lfo",
+      "wave": "cosine",
+      "amp": 8.13,
+      "cycles": 1,
+      "offset": -0.5136
+     },
+     0
+    ]
+   }
+  },
+  "ring12": {
+   "type": "strokes",
+   "generate": [
+    {
+     "shape": "circle",
+     "center": [
+      256.9,
+      249.5
+     ],
+     "radius": 119.8
+    }
+   ],
+   "width": "$weight",
+   "color": "#fafafa",
+   "blend": "max",
+   "transform": {
+    "translate": [
+     {
+      "driver": "lfo",
+      "wave": "cosine",
+      "amp": 8.26,
+      "cycles": 1,
+      "offset": -0.5453
+     },
+     0
+    ]
+   }
+  },
+  "ring13": {
+   "type": "strokes",
+   "generate": [
+    {
+     "shape": "circle",
+     "center": [
+      256.7,
+      249.5
+     ],
+     "radius": 126.0
+    }
+   ],
+   "width": "$weight",
+   "color": "#fafafa",
+   "blend": "max",
+   "transform": {
+    "translate": [
+     {
+      "driver": "lfo",
+      "wave": "cosine",
+      "amp": 8.32,
+      "cycles": 1,
+      "offset": -0.5767
+     },
+     0
+    ]
+   }
+  },
+  "ring14": {
+   "type": "strokes",
+   "generate": [
+    {
+     "shape": "circle",
+     "center": [
+      256.6,
+      249.5
+     ],
+     "radius": 131.4
+    }
+   ],
+   "width": "$weight",
+   "color": "#fafafa",
+   "blend": "max",
+   "transform": {
+    "translate": [
+     {
+      "driver": "lfo",
+      "wave": "cosine",
+      "amp": 8.21,
+      "cycles": 1,
+      "offset": -0.6067
+     },
+     0
+    ]
+   }
+  },
+  "ring15": {
+   "type": "strokes",
+   "generate": [
+    {
+     "shape": "circle",
+     "center": [
+      256.4,
+      249.5
+     ],
+     "radius": 136.2
+    }
+   ],
+   "width": "$weight",
+   "color": "#fafafa",
+   "blend": "max",
+   "transform": {
+    "translate": [
+     {
+      "driver": "lfo",
+      "wave": "cosine",
+      "amp": 7.96,
+      "cycles": 1,
+      "offset": -0.6364
+     },
+     0
+    ]
+   }
+  },
+  "ring16": {
+   "type": "strokes",
+   "generate": [
+    {
+     "shape": "circle",
+     "center": [
+      256.2,
+      249.5
+     ],
+     "radius": 139.8
+    }
+   ],
+   "width": "$weight",
+   "color": "#fafafa",
+   "blend": "max",
+   "transform": {
+    "translate": [
+     {
+      "driver": "lfo",
+      "wave": "cosine",
+      "amp": 7.5,
+      "cycles": 1,
+      "offset": -0.6667
+     },
+     0
+    ]
+   }
+  },
+  "ring17": {
+   "type": "strokes",
+   "generate": [
+    {
+     "shape": "circle",
+     "center": [
+      256.0,
+      249.5
+     ],
+     "radius": 143.0
+    }
+   ],
+   "width": "$weight",
+   "color": "#fafafa",
+   "blend": "max",
+   "transform": {
+    "translate": [
+     {
+      "driver": "lfo",
+      "wave": "cosine",
+      "amp": 6.8,
+      "cycles": 1,
+      "offset": -0.6972
+     },
+     0
+    ]
+   }
+  },
+  "ring18": {
+   "type": "strokes",
+   "generate": [
+    {
+     "shape": "circle",
+     "center": [
+      255.8,
+      249.5
+     ],
+     "radius": 145.8
+    }
+   ],
+   "width": "$weight",
+   "color": "#fafafa",
+   "blend": "max",
+   "transform": {
+    "translate": [
+     {
+      "driver": "lfo",
+      "wave": "cosine",
+      "amp": 6.0,
+      "cycles": 1,
+      "offset": -0.7278
+     },
+     0
+    ]
+   }
+  },
+  "ring19": {
+   "type": "strokes",
+   "generate": [
+    {
+     "shape": "circle",
+     "center": [
+      255.6,
+      249.5
+     ],
+     "radius": 147.8
+    }
+   ],
+   "width": "$weight",
+   "color": "#fafafa",
+   "blend": "max",
+   "transform": {
+    "translate": [
+     {
+      "driver": "lfo",
+      "wave": "cosine",
+      "amp": 5.2,
+      "cycles": 1,
+      "offset": -0.7583
+     },
+     0
+    ]
+   }
+  },
+  "ring20": {
+   "type": "strokes",
+   "generate": [
+    {
+     "shape": "circle",
+     "center": [
+      255.4,
+      249.5
+     ],
+     "radius": 150.2
+    }
+   ],
+   "width": "$rim",
+   "color": "#fafafa",
+   "blend": "max",
+   "transform": {
+    "translate": [
+     {
+      "driver": "lfo",
+      "wave": "cosine",
+      "amp": 4.5,
+      "cycles": 1,
+      "offset": -0.7917
+     },
+     0
+    ]
+   }
+  }
+ },
+ "post": [
+  [
+   "posterize",
+   {
+    "levels": "$levels",
+    "mono": 1
+   }
+  ]
+ ],
+ "display": {
+  "tonemap": "none",
+  "exposure": 1,
+  "dither": 0
+ },
+ "recipe": {
+  "family": "line-geometry",
+  "vibe": [
+   "noir line"
+  ],
+  "reference": "arena-841677",
+  "note": "Concentric rings that sway with a lag. The latitude rings of a sphere seen from its pole (radius R·sin θ, θ every ~4.5°; the 20 radii read off the row through the centre), each its own strokes system with a circle generator, hung on springs: the pole is pushed sideways once per loop and each ring follows the one inside it later, so a sway runs from the pole out to the rim. Each ring's transform.translate is an lfo (wave cosine, cycles 1, amp 6.3–8.3 px, offset = −peak phase/360 from 0.25 at the pole to 0.79 at the rim). Fit the sway per ring off the reference (row through the centre: left and right crossings per frame → centre and half-width; a sinusoid per ring, rms < 0.2 px). Pen: 0.95 px white, blend max; the reference measures 1.33 px, but it was drawn with gamma-space antialiasing and the engine's linear coverage reads ~25% heavier at the same width. The outermost ring 2.6 px where the rim crowds. Finishing: posterize to the gif's 8 grey levels; display dither 0 (dither lifts pure black and the comparer's region term reads it as ΔE 0.03 everywhere). For any concentric or wireframe noir piece: one system per independently moving element, widths ×0.75–0.8 of what the trace measures, no grain, no glow, dither 0.",
+  "verified": "2026-11-04",
+  "metrics": {
+   "compare": "sketches/calibration/noir-line-841677, 2026-11-04",
+   "overall": 0.956,
+   "ink": 0.986,
+   "cover": 0.878,
+   "detail": 0.901,
+   "scale": 0.936,
+   "motion": 0.967,
+   "radial": 0.998,
+   "layout": 0.998,
+   "palette": 0.989,
+   "fg": 0.894,
+   "edges": 0.946,
+   "orientation": 0.995,
+   "colour": 0.869,
+   "strokes": 0.973,
+   "grain": 1.0,
+   "region": 0.952
+  },
+  "rounds": 6,
+  "derivedFrom": null
+ }
+}

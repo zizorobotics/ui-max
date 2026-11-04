@@ -1,0 +1,300 @@
+{
+  "name": "telescope-riso",
+  "width": 1080,
+  "height": 1080,
+  "fps": 1,
+  "loop": 1,
+  "seed": 3,
+  "images": {
+    "face": "/collection/arena/xerographies-photostat-photocopy-xerox/1371884-andy-warhol-self-portrait-1969/original.png",
+    "sonia": "/collection/arena/xerographies-photostat-photocopy-xerox/5328912-sonia-landy-sheridan-sonia-in-time-1970/original.jpg"
+  },
+  "background": [
+    1,
+    1,
+    1
+  ],
+  "systems": {
+    "rightPage": {
+      "type": "image",
+      "src": "@face",
+      "fit": "cover",
+      "rect": [
+        1336,
+        -300,
+        -1280,
+        1708
+      ]
+    }
+  },
+  "post": [
+    [
+      "errorDiffuse",
+      {
+        "kernel": "random",
+        "scale": 6,
+        "ink": "#000000",
+        "paper": "#ffffff",
+        "exposure": 0.5,
+        "curve": [
+          0.02,
+          0.15,
+          0.45,
+          0.8,
+          0.98
+        ]
+      }
+    ],
+    [
+      "blur",
+      {
+        "radius": 2.2
+      }
+    ],
+    [
+      "xerox",
+      {
+        "level": 0.5,
+        "edge": 0.6,
+        "streaks": 0.6,
+        "speckle": 0.04,
+        "fibre": 0,
+        "ink": "#0a7fdc",
+        "paper": "#f7f9fb"
+      }
+    ],
+    [
+      "collage",
+      {
+        "canvas": [
+          1080,
+          1080
+        ],
+        "layers": [
+          {
+            "src": {
+              "text": "",
+              "background": "#b6b5b6",
+              "width": 8,
+              "height": 8
+            },
+            "rect": [
+              -20,
+              -20,
+              62,
+              1120
+            ],
+            "mask": "none"
+          },
+          {
+            "src": {
+              "text": "",
+              "background": "#f7f9fb",
+              "width": 8,
+              "height": 8
+            },
+            "rect": [
+              39,
+              -30,
+              405,
+              1140
+            ],
+            "rotate": 0.3,
+            "mask": "none",
+            "shadow": {
+              "offset": [
+                3,
+                0
+              ],
+              "blur": 4,
+              "opacity": 0.3
+            }
+          },
+          {
+            "src": "@sonia",
+            "rect": [
+              60,
+              240,
+              380,
+              520
+            ],
+            "ink": "#0a7fdc",
+            "opacity": 0.025,
+            "blend": "multiply",
+            "mask": "none"
+          },
+          {
+            "src": {
+              "text": "",
+              "background": "#0a7fdc",
+              "width": 8,
+              "height": 8
+            },
+            "rect": [
+              78,
+              33,
+              333,
+              153
+            ],
+            "mask": "none"
+          },
+          {
+            "src": "@face",
+            "rect": [
+              80,
+              35,
+              329,
+              149
+            ],
+            "crop": [
+              0.2,
+              0.22,
+              0.9,
+              0.46
+            ],
+            "mask": "none",
+            "tone": {
+              "level": 0.45,
+              "soft": 0.05,
+              "contrast": 1.4,
+              "speckle": 0.45,
+              "grain": 1.2,
+              "ink": "#0a7fdc",
+              "paper": "#f7f9fb",
+              "exposure": 0.6
+            }
+          },
+          {
+            "src": {
+              "text": "",
+              "background": "#0a7fdc",
+              "width": 8,
+              "height": 8
+            },
+            "rect": [
+              72,
+              827,
+              336,
+              124
+            ],
+            "mask": "none"
+          },
+          {
+            "src": "@sonia",
+            "rect": [
+              74,
+              829,
+              332,
+              120
+            ],
+            "crop": [
+              0.25,
+              0,
+              0.95,
+              0.26
+            ],
+            "mask": "none",
+            "tone": {
+              "level": 0.45,
+              "soft": 0.05,
+              "contrast": 1.4,
+              "speckle": 0.45,
+              "grain": 1.2,
+              "ink": "#0a7fdc",
+              "paper": "#f7f9fb"
+            }
+          },
+          {
+            "src": {
+              "text": "OF",
+              "font": "700 18px Bahnschrift",
+              "color": "#0a7fdc",
+              "align": "left",
+              "padding": 0,
+              "width": 60,
+              "height": 24
+            },
+            "rect": [
+              79,
+              203,
+              60,
+              24
+            ]
+          },
+          {
+            "src": {
+              "text": "THE",
+              "font": "700 19px Bahnschrift",
+              "color": "#0a7fdc",
+              "align": "left",
+              "padding": 0,
+              "width": 80,
+              "height": 26
+            },
+            "rect": [
+              70,
+              971,
+              80,
+              26
+            ]
+          },
+          {
+            "src": {
+              "text": "TELESCOPE",
+              "font": "700 19px Bahnschrift",
+              "color": "#0a7fdc",
+              "align": "right",
+              "padding": 0,
+              "width": 160,
+              "height": 26
+            },
+            "rect": [
+              246,
+              971,
+              160,
+              26
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      "blur",
+      {
+        "radius": 0.25
+      }
+    ]
+  ],
+  "display": {
+    "tonemap": "none",
+    "dither": 0
+  },
+  "recipe": {
+    "family": "xerox-print",
+    "vibe": [
+      "toner & grit"
+    ],
+    "reference": "arena-1868947",
+    "note": "A zine spread printed in one blue riso ink (#0a7fdc on #f7f9fb) and photographed on a grey table. The right page is the photo itself, run through the copier chain in post: a white-noise threshold screen at 6 px cells (errorDiffuse kernel random, a steep S curve so forms survive) is the coarse master, blur 2.2 is the enlargement, and xerox re-thresholds it at the linear midpoint with drum streaks (streaks 0.6: the speckle smears into vertical runs) and edge charge. The left page is a collage over it: a grey board strip, the paper card (rotated 0.3 deg, shadow onto the gutter), a 2.5 % show-through, two blue cards as 2 px frames under two toner photos (tone: level, grain 1.2, speckle 0.45), three labels (Bahnschrift 700 stands in for a Futura-like bold). Photo material: Andy Warhol, Self Portrait 1969 (arena-1371884: right page, flipped by a negative rect width, and the top inset); Sonia Landy Sheridan, Sonia in Time (arena-5328912: bottom inset and the ghost). The reference's own photos are not in the collection, so the region term stays near 0; round 5 (random scale 5, blur 1.6, toner level 0.265) measured 0.606, this final version 0.57 with more legible forms.",
+    "verified": "2026-11-04",
+    "metrics": {
+      "overall": 0.57,
+      "ink": 0.939,
+      "cover": 0.887,
+      "detail": 0.431,
+      "scale": 0.642,
+      "radial": 0.434,
+      "layout": 0.491,
+      "palette": 0.847,
+      "fg": 0.842,
+      "edges": 0.756,
+      "orientation": 0.845,
+      "colour": 0.556,
+      "grain": 0.58,
+      "region": 0,
+      "measured": "tools/compare.py sketches/calibration/toner-grit-1868947, 1 frame, 2026-11-04"
+    },
+    "rounds": 8,
+    "derivedFrom": null
+  }
+}
