@@ -24,6 +24,8 @@ is the user's manual.
 | Pieces as data | `document.js`: systems, rules, emitters, camera moves, post chain and parameters as JSON with addressable paths; `derive(doc, edits)` records lineage | A bot's "template": the toroidal version of the circular-noise piece is one edit. Code pieces (`sketch.js`) remain the escape hatch. |
 | Drivers | any number in a piece is data that can move (`drivers.js`): keyframes, LFOs, seeded noise, ADSR envelopes and followers, safe expressions (no `eval`); stacks with Add / Mul / Replace and an amount; evaluated on the CPU each frame into rule and emitter uniforms, params, post params, camera, background and field steps; seeded by their path in the document; a follower integrates from frame 0, so seeking equals playback | Notch-style modifiers on every parameter with no recompile. Motion that a bot used to hand-code in `frame()` becomes one value. |
 | Curves | one evaluator (piecewise cubic Béziers, `curves.js`) behind easings, keyframes and drawn stroke paths: smooth through points (auto-clamped: velocity continuous, no overshoot), natural (C2, periodic when looping), monotone, corners (a shape by its turning points; per-bend tension, bias and flow; flowing bends meet straight runs with zero curvature), fit (Schneider), linear, step; per-key tension / continuity / bias (Kochanek–Bartels), slope, weight (After Effects influence) and free Bézier handles, kept inside their span so time never runs back | The user asked for curves "almost infinitely controllable" and smoother than After Effects': every common model in one place, and a plot (`tools/curve.mjs`) that shows the velocity so smoothness is checkable. |
+| Inputs | pointer, scroll (the canvas's progress through the viewport, the page, velocity, visible share), viewport, page visibility and audio (RMS level, bass / mid / treble, beat) as one snapshot per frame (`inputs.js`), from three sources: live DOM events, a script (every value a number or a driver), or a replayed recording; four vec4s at the end of the frame uniforms (`F.pointer`, `F.motion`, `F.scroll`, `F.audio`) and `input.*` names for drivers; captures default to the script; audio files are analysed offline per frame for captures with the same FFT bands as live | A bot cannot scroll a page or move a mouse: it writes the scroll as a keys curve and captures deterministically. Scroll-driven pieces on websites are keys `over: "input.scroll.progress"`. |
+| Runtime guard | per-tier budgets (particles, engine GPU memory, texture size, frame time) checked before anything is allocated, refusals as spec-sheet messages, `quality.heavy: "why"` doubles a master piece's caps; a frame watchdog throttles a live piece past 3× its GPU budget and pauses it past 200 ms (captures only report); three device losses within a minute stop the piece; WGSL with a `loop {}` / `while (true)` lacking a break or return is refused at compile time (`guard.js`) | Safety by the machine, freedom by the prompt: a bot is never told "be careful", it is told numbers when it asks for too much. |
 | Determinism | frame-based clock, fixed dt, seeded RNG; emission seeds derive from `(frame, emitter, k)`, never from the slot a particle lands in; a parameter edit restarts the run; the camera a piece sets in `frame()` is this frame's camera | Same seed and frame → identical pixels on the same GPU; captures are reproducible. Draw order within one depth bucket follows atomics, so alpha blending at identical depth can differ at the rounding level. |
 | Device loss | every GPU object is created through the registry with a `recreate()`; on `device.lost` the engine re-acquires a device, rebuilds, bumps a bind-group generation | Drivers reset, laptops switch GPUs, tabs get backgrounded. |
 | Errors | `getCompilationInfo()` reported with source lines; error scopes around each frame in debug mode; uncaptured-error handler | WGSL errors must point at the line. |
@@ -62,6 +64,8 @@ lib/engine/
   document.js     pieceFromDocument / runDocument: a piece from JSON; paths.js: getPath / setPath / derive / listPaths
   drivers.js      DriverSet (per piece), keys / lfo / noise / envelope / follow / expr, stacks, ease / easeFn / bezier, drive()
   curves.js       graphCurve (value curves), pathCurve (stroke paths), corners, fit, sample, easeCurve: pure, node-tested
+  inputs.js       Inputs (live / script / replay snapshots), inputUniforms, analyseAudio, analyseAudioFile
+  guard.js        Guard (budgets per tier, watchdog, device-loss limit), BudgetError, BUDGETS, checkLoops (WGSL)
 tools/
   serve.mjs       static server + live reload (SSE on file change)
   preview/        the preview tool page: load any piece, params, timeline, profiler overlay
@@ -110,10 +114,9 @@ search is one flat loop). Keep both. Never test device loss with `about:gpucrash
 
 ## Status
 
-Built and tested on the RTX 5090: 52 GPU tests and 40 unit tests green. Demos: `particle-field` (code piece), `sdf-eye`,
+Built and tested on the RTX 5090: 55 GPU tests and 46 unit tests green. Demos: `particle-field` (code piece), `sdf-eye`,
 `ink-fluid`, `lit-tube`, `physarum` (document), `_template` (document). Measured: 1M particles emit + simulate + draw
 ≈ 1 ms; the eye at 1280×720 ≈ 0.8 ms; 20k boids with three neighbour rules ≈ 0.8 ms per frame.
 
-Not yet (next layers): the inputs module (pointer, scroll, audio, video) with record/replay (drivers already run over
-any "$param", so an input becomes a driver's time base), the embed component and compressor v2, a runtime budget
-guard, glTF loading, mesh emission, SPH, shadow maps.
+Not yet (next layers): video input, the embed component and compressor v2, glTF loading, mesh emission, SPH, shadow
+maps.

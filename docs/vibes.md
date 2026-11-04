@@ -76,6 +76,10 @@ measures them.
 Day 2, as it lands:
 - **Drivers** (`drivers.js`, `curves.js`): pulsing, bursting and keyframed motion is now one value in the document
   instead of frame code, for every vibe; the drawn-curve shapes also serve stroke paths. About two points overall.
+- **Inputs and the runtime guard** (`inputs.js`, `guard.js`): pointer, scroll and audio as frame uniforms and driver
+  time bases, scriptable as data so a bot can capture scroll- and pointer-driven pieces; per-tier budgets, a frame
+  watchdog and a loop check, so bots can run unattended. No vibe moves by itself; the web delivery (scroll-driven
+  pieces) and unattended runs depend on it.
 
 ## Using this
 Pick the vibe first, then the process, then the finishing; the design note of a piece names all three and what the

@@ -1,5 +1,7 @@
 // Capture a piece on the real GPU: PNG frames through the engine's exact readback, then ffmpeg.
 //   node tools/capture.mjs sketches/line-geometry/406-dot-swirl [--frames 0:27] [--tier master] [--seed 3] [--fps 10] [--video] [--param name=value ...] [--out dir]
+//     [--inputs rec.json]   replay a recording made in the preview (a file next to the piece); without it a capture uses
+//                           the piece's scripted inputs (document "inputs"), so scroll- and pointer-driven pieces capture deterministically
 // Writes <sketch>/renders/frame_000.png … and render.gif (+ render.mp4 / render.webm with --video).
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, readdirSync, unlinkSync, existsSync, readFileSync } from 'node:fs';
@@ -29,7 +31,7 @@ export async function capture({ sketch, frames = null, tier = 'master', seed = n
   page.on('pageerror', (e) => console.log('  [page error]', e.message));
   const rel = relative(ROOT, sketch).replace(/\\/g, '/');
   const extra = Object.entries(params).map(([k, v]) => `&p.${k}=${encodeURIComponent(v)}`).join('');
-  const url = `${server.url}/${rel}/index.html?capture=1&tier=${tier}${seed != null ? `&seed=${seed}` : ''}${extra}${offscreen ? '&offscreen=1' : ''}${opt('flags', '') ? '&' + opt('flags', '') : ''}`;
+  const url = `${server.url}/${rel}/index.html?capture=1&tier=${tier}${seed != null ? `&seed=${seed}` : ''}${extra}${offscreen ? '&offscreen=1' : ''}${opt('inputs', null) ? `&inputs=${encodeURIComponent(opt('inputs'))}` : ''}${opt('flags', '') ? '&' + opt('flags', '') : ''}`;
   await page.goto(url);
   await page.waitForFunction(() => window.__piece != null, { timeout: 120000 });
   const info = await page.evaluate(() => window.__piece.info());

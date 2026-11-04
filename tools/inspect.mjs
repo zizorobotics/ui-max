@@ -33,7 +33,8 @@ await withGpuLock(`inspect ${relative(ROOT, sketch)}`, async () => {
   page.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) console.log('  [browser]', m.text().split('\n')[0]); });
   page.on('pageerror', (e) => console.log('  [page error]', e.message));
   const rel = relative(ROOT, sketch).split('\\').join('/');
-  await page.goto(`${server.url}/${rel}/index.html?capture=1&tier=${tier}`);
+  // --inputs rec.json (a recording next to the piece) or --inputs live | script; captures default to the piece's script
+  await page.goto(`${server.url}/${rel}/index.html?capture=1&tier=${tier}${opt('inputs', null) ? `&inputs=${encodeURIComponent(opt('inputs'))}` : ''}`);
   await page.waitForFunction(() => window.__piece != null, { timeout: 120000 });
   try {
     if (has('describe')) {

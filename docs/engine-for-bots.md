@@ -93,6 +93,34 @@ driver, evaluated every frame on the CPU. Nothing recompiles, and seeking to a f
   `ease.outBack(x)`, `easeFn('power2.out')`, `bezier(0.4, 0, 0.2, 1)`; from `curves.js`: `graphCurve(points, opts).at(x)`,
   `pathCurve(points, { mode: 'corners', tension: 0.5, closed })` (a drawn path as a polyline).
 
+## Inputs: pointer, scroll, audio
+A piece reads what the viewer does as numbers: in WGSL `F.pointer` (x, y, down, inside; 0..1 over the canvas, y down),
+`F.motion` (vx, vy, speed, clicks; per second), `F.scroll` (progress of the canvas through the viewport, page 0..1,
+velocity, visible share), `F.audio` (level, bass, mid, treble; 0..1); in drivers `input.pointer.x`, `input.scroll.progress`,
+`input.audio.bass` (in `over` or an expression); in code `t.inputs`. You cannot scroll or click, so script them as data;
+captures use the script, the preview uses the real page:
+```json
+"inputs": { "pointer": { "x": { "driver": "keys", "keys": [[0, 0.2], [1, 0.8]] }, "y": 0.5, "down": { "driver": "lfo", "wave": "square", "unipolar": true } },
+            "scroll": { "progress": { "driver": "keys", "keys": [[0, 0], [1, 1]], "interp": "linear" } },
+            "audio": { "src": "track.mp3" } }
+"spin": { "driver": "keys", "keys": [[0, 0], [1, 6.28]], "over": "input.scroll.progress" }
+```
+Audio from a file is analysed per frame offline in captures (deterministic) and live in the browser (after a click).
+Record a real session in the preview console (`__piece.inputs.record()` … `JSON.stringify(__piece.inputs.recording())`),
+save it next to the piece and replay it: `node tools/capture.mjs <piece> --inputs rec.json`.
+
+## Budgets
+Every tier has a spec sheet; a request past it is refused before anything is allocated, with the numbers:
+| tier | particles | engine GPU memory | texture side | GPU frame |
+|---|---|---|---|---|
+| master | 16M | 8 GB | 16384 | 13 ms |
+| web | 2M | 1.5 GB | 8192 | 12 ms |
+| mobile | 300k | 384 MB | 4096 | 24 ms |
+Size systems from `ctx.q.particles` with `quality.particles: { master, web, mobile }`; a master piece that truly needs
+more says why: `quality: { heavy: "30M grains of sand for a capture" }` (caps ×2). A live piece running past 3× its
+frame budget draws every other frame; a frame past 200 ms pauses it with a note (space resumes). A WGSL `loop {}` or
+`while (true)` without a break or return is refused at compile time. `__piece.guard()` reports usage and slow frames.
+
 ## A code piece
 
 ```js
@@ -114,8 +142,9 @@ runPiece(piece);
 (seeded, CPU), `camera`, and factories: `ctx.particles(spec)`, `ctx.history()`, `ctx.accumulator()`, `ctx.fluid()`,
 `ctx.reaction()`, `ctx.automaton()`, `ctx.trailField()`, `ctx.mesh(geom)`, `ctx.instances(n)`, `ctx.primitives`,
 `ctx.source2d()`, `ctx.sdf(graph, opts)`, `ctx.bakeSDF(opts)`, `ctx.lit(opts)`, `ctx.lights`, `ctx.text(opts)`, `ctx.glyphs(opts)`,
-`ctx.drive(spec)` (a driver as a function of `t`), `ctx.drivers`, `ctx.clock(frame)`.
-`t` (per frame): `frame, time, dt, phase` (0..1 through the loop), `fps, loop, seed, params` (driven), `q`.
+`ctx.drive(spec)` (a driver as a function of `t`), `ctx.drivers`, `ctx.clock(frame)`, `ctx.inputs`.
+`t` (per frame): `frame, time, dt, phase` (0..1 through the loop), `fps, loop, seed, params` (driven), `inputs`, `q`.
+`definePiece({ inputs: {...} })` scripts inputs the way a document does.
 
 ## Cameras
 `ctx.camera.orbit({ turns: t.phase, radius: 4, height: 1 })`, `.dolly(from, to, t.phase, { ease: 'smooth' })`,
