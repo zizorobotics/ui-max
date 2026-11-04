@@ -265,6 +265,39 @@ Environment reflections: `env: { preset: 'studio' | 'sunset' | 'chrome90s' | 'ni
 `ctx.lit({ material, env })` and `ctx.sdf(graph, { env, reflections: 0–2, background: 'env' })` (override any colour: `sky`, `zenith`,
 `ground`, `nadir`, `glow`, `box`, `sun`, `checkerColor`; or `image: envImage(engine, bitmap)` for an equirect). Off by default.
 
+## Strokes: drawn lines
+```js
+const lines = ctx.strokes({                     // = strokes(ctx.engine, { stage: [width, height], … }): the piece's pixels, y down
+  paths: [[[40, 300], [90, 280, 0.6], [160, 310]],                                  // [x, y(, pressure)]
+          { points: [[60, 60], [200, 40], [260, 160]], smooth: 'corners', tension: 0.4, width: 3, color: '#a02010', arrow: 'end' }],
+  svg: ['M 120 80 C 200 40 260 120 330 90', { d: icon, viewBox: [0, 0, 24, 24], rect: [600, 100, 200, 200] }],
+  generate: [{ shape: 'hatch', polygon: [[860, 140], [1160, 190], [1010, 420]], angle: 32, spacing: 5.5 }],
+  width: 1.4, join: 'round', cap: 'round', color: '#ffffff', blend: 'max',
+  tremor: { amp: 0.4, wavelength: 80, weight: 0.2 }, taper: [0.1, 0.2], dash: [12, 6], trim: [0, 1], stagger: 1, pace: 'length' });
+lines.render(graph, { target: ink, load: 'clear', clear: [0, 0, 0, 1] });   // or lines.draw(pass, ctx) inside your pass
+lines.set({ trim: [0, t.phase], dashOffset: -t.frame, width: 2 });          // any number, every frame: nothing rebuilt
+```
+- In a document: `{ "type": "strokes", "paths": […], "svg": […], "generate": […], "width": "$weight", "trim": [0, { "driver": "keys", … }] }`
+  (`recipes/score-diagram/four-elements.json` is a complete one). Pixel space by default; `space: 'world'` takes [x, y, z(, pressure)],
+  projected every frame with the width still in pixels (noir wireframes); `transform` turns it; `occlude: true` hides it behind nearer surfaces.
+- Coverage is the exact pixel area at any angle; under 1 px a line is drawn at 1 px and fainter (no beading, no gaps). A stroke never
+  darkens itself at a join; separate strokes pile up where they cross.
+- Generators (`listGenerators()`): line, circle (ellipse, arc), polygon, star, spiral, rose, lissajous, harmonograph, waves, rings, hatch
+  (rect or polygon, `cross`), grid (a stave), flow (evenly spaced streamlines), handCircle, scribble; 3D: sphere, knot. Angles in degrees.
+- The hand: `tremor` { amp px, wavelength, jitter, weight, boil fps }, `taper`, per-point pressure, `smooth` corners | smooth | fit with
+  `tension` (curves.js: draw a line by its turning points). Draw-on: `trim`, `stagger` 1 (one path after another), `pace` 'length' (a plotter).
+
+## Paper: ink on a sheet
+```js
+const page = post.paper(graph, ink, { tone: '#efe6d2', ink: '#1b1712', bleed: 1.2, fibre: 0.5, age: 0.4, dry: 0.2, skew: 0.4, vignette: 0.25 });
+post.display(graph, page, { tonemap: 'none' });      // paper is display-ready colour: no tone map after it
+```
+`ink` is coverage: draw everything white on black (strokes `blend: 'max'` = one pen's union; `'additive'` = crossings stack and darken like
+ink). A dark drawing on light: `invert: true`. Three pens: `inks: ['#…', '#…', '#…']` read from r, g, b. White ink on black paper: tone
+'#111111', ink '#eeeeee'. `bleed` px the ink wicks (ragged along the grain), `dry` thin ink skips on the tooth, `fibre` (+ angle, scale),
+`age` (+ foxing), `skew` degrees the sheet leans in the scan, `vignette`, `noise`, `seed`, `boil`. Document: `"background": [0, 0, 0]`,
+systems drawn white, `"post": [["paper", {…}]]`, `"display": { "tonemap": "none" }`.
+
 ## Type: per glyph, as distance fields, in chrome
 ```js
 const L = ctx.layoutText({ text: 'talk normal', font: '400 120px Impact', maxWidth: 400, align: 'center' }); // glyphs[i]: ch, x, y (baseline), advance, bbox

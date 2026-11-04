@@ -266,6 +266,8 @@ test('DriverSet: resolves documents, finds live fields, drives params, seeds by 
   assert.equal(r1.a, r2.a, 'same document, same seed → same values');
   assert.notEqual(r1.a, r1.b, 'two drivers at two paths get two seeds');
   assert.equal(r1.rules[0].strength, 3);
+  assert.equal(s1.value('#a0b0c0', c), '#a0b0c0', "strings pass through: a system converts its own '#hex' colours");
+  assert.deepEqual(s1.resolve({ color: '#fff', k: { driver: 'keys', keys: [[0, '#000000'], [1, '#ffffff']], interp: 'linear' } }, c).color, '#fff');
   assert.deepEqual(s1.live(doc.rules[0], c), { strength: 3 }); assert.equal(s1.live(doc.rules[1], c), null);
   assert.ok(isLive({ x: [0, { driver: 'lfo' }] }) && !isLive({ x: [0, 1], tex: 'trail' }));
   const defs = { spin: { value: 1, min: 0, max: 4, drivers: [{ driver: 'lfo', amp: 0.5, cycles: 1 }] }, k: { value: 2 } };

@@ -76,6 +76,11 @@ measures them.
 Day 2, as it lands:
 - **Drivers** (`drivers.js`, `curves.js`): pulsing, bursting and keyframed motion is now one value in the document
   instead of frame code, for every vibe; the drawn-curve shapes also serve stroke paths. About two points overall.
+- **Strokes & paper** (`strokes.js`, `paper.js`; builder A): exact-coverage lines from paths, SVG path data, 19 generators and
+  drawn-curve smoothing, with the hand (tremor, pressure, taper) and draw-on; ink on a sheet (wick, dry pen, Beer–Lambert crossings,
+  fibre, age, skew). The easy score-diagram reference (arena-670775) came back in about 25 minutes at 0.93 (0.90 under the comparer's
+  stricter regional term); by eye the lines are right and the labels too heavy (a font stands in for the old-style serif). Estimates:
+  paper & ink 30 → ~62, noir line 65 → ~75; side effects op & warp +3, 1-bit & stipple +2, flat editorial +2.
 - **Type & chrome** (`text.js` layout and glyph layer, `textsdf.js`, environment in `shading.js` / `sdf.js`, `glint`,
   `amiga`): builder D recreated the easy chrome-logo reference (INTERFERENCE, arena-32412084) at 0.951 and an editorial
   poster (arena-179933) at 0.975, both verified as pure documents. By eye the poster is near a facsimile; the logo holds
