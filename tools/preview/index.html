@@ -44,6 +44,9 @@
   <div class="row"><label>seed</label><input type="number" id="seed" value="1" style="width:84px"></div>
   <div class="row"><button id="shot">save PNG</button><button id="copy">copy URL</button><button id="reload">reload</button></div>
   <h2>params</h2><div id="params"></div>
+  <h2>inputs</h2>
+  <div class="row"><button id="rec" title="record pointer, scroll and audio frame by frame">record</button><button id="saveRec" title="save the recording; replay it with capture --inputs">save recording</button></div>
+  <table id="inputs"></table>
   <h2>gpu</h2><table id="prof"></table>
   <h2>stats</h2><table id="stats"></table>
   <h2>keys</h2><div class="muted">space pause · ← → step · shift+arrows ×10 · r reset · s save · f fit</div>
@@ -113,6 +116,12 @@ $('#tier').onchange = () => load(); $('#seed').onchange = () => load(); $('#relo
 $('#shot').onclick = async () => { const b64 = await api.renderFrame(api.frame); const a = document.createElement('a'); a.href = 'data:image/png;base64,' + b64; a.download = `${api.info().name}-${api.frame}.png`; a.click(); };
 $('#copy').onclick = () => navigator.clipboard.writeText(pieceURL().replace('&preview=1', ''));
 $('#pieces').onchange = (e) => { pieceDir = e.target.value; live = {}; load({ keep: false }); };
+// inputs: record a real session (pointer, scroll, audio) and save it next to the piece for `capture --inputs rec.json`
+$('#rec').onclick = () => { if (!api?.inputs) return; const on = $('#rec').classList.toggle('on'); api.inputs.record(on); $('#rec').textContent = on ? 'recording… (stop)' : 'record'; };
+$('#saveRec').onclick = () => {
+  const r = api?.inputs?.recording(); if (!r || !r.frames.length) { $('#hud').textContent = 'nothing recorded yet'; return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(r)], { type: 'application/json' })); a.download = `${api.info().name}-inputs.json`; a.click();
+};
 // piece list
 fetch('/__list').then((r) => r.json()).then((list) => {
   $('#pieces').innerHTML = list.map((p) => `<option value="${p}"${p === pieceDir ? ' selected' : ''}>${p.replace(/^sketches\//, '')}</option>`).join('');
@@ -129,7 +138,11 @@ setInterval(() => {
   $('#hud').textContent = `${info.name}  ${info.width}×${info.height}  tier ${info.tier}  frame ${f}${info.loop ? ' / ' + info.loop : ''}  gpu ${(p.gpuTotal ?? 0).toFixed(2)} ms`;
   $('#prof').innerHTML = Object.entries(p).filter(([k]) => k !== 'gpuTotal').map(([k, v]) => `<tr><td>${k}</td><td>${v.toFixed(3)} ms</td></tr>`).join('') + `<tr><td><b>total</b></td><td>${(p.gpuTotal ?? 0).toFixed(3)} ms</td></tr>`;
   const st = info.stats || {};
-  $('#stats').innerHTML = `<tr><td>gpu</td><td>${info.gpu?.vendor ?? '?'} ${info.gpu?.architecture ?? ''}</td></tr><tr><td>passes</td><td>${st.passes ?? 0} (+${st.culled ?? 0} culled)</td></tr><tr><td>draws</td><td>${st.draws ?? 0}</td></tr><tr><td>cpu frame</td><td>${(api.engine?.profiler?.cpu?.frame ?? 0).toFixed(2)} ms</td></tr><tr><td>pool</td><td>${((api.engine?.pool?.stats?.bytes ?? 0) / 1048576).toFixed(1)} MB</td></tr>`;
+  const g = api.guard?.(), mb = (b) => (b / 1048576).toFixed(0);
+  $('#stats').innerHTML = `<tr><td>gpu</td><td>${info.gpu?.vendor ?? '?'} ${info.gpu?.architecture ?? ''}</td></tr><tr><td>passes</td><td>${st.passes ?? 0} (+${st.culled ?? 0} culled)</td></tr><tr><td>draws</td><td>${st.draws ?? 0}</td></tr><tr><td>cpu frame</td><td>${(api.engine?.profiler?.cpu?.frame ?? 0).toFixed(2)} ms</td></tr><tr><td>pool</td><td>${((api.engine?.pool?.stats?.bytes ?? 0) / 1048576).toFixed(1)} MB</td></tr>` +
+    (g ? `<tr><td>budget</td><td>${g.tier}${g.heavy ? ' (heavy)' : ''} · ${g.state}</td></tr><tr><td>gpu memory</td><td>${mb(g.used.gpuBytes)} / ${mb(g.budgets.gpuBytes)} MB</td></tr><tr><td>particles</td><td>${g.used.particles.toLocaleString()} / ${g.budgets.particles.toLocaleString()}</td></tr><tr><td>slow frames</td><td>${g.slowFrames} (worst ${g.worstMs} ms, budget ${g.budgets.frameMs})</td></tr>` : '');
+  const s = api.inputs?.state;
+  if (s) $('#inputs').innerHTML = `<tr><td>source</td><td>${api.inputs.source}${api.inputs.recOn ? ' · recording ' + (api.inputs.rec?.frames.length ?? 0) : ''}</td></tr><tr><td>pointer</td><td>${s.pointer.x.toFixed(3)}, ${s.pointer.y.toFixed(3)} ${s.pointer.down ? 'down' : ''} v ${s.pointer.speed.toFixed(2)}/s</td></tr><tr><td>scroll</td><td>${s.scroll.progress.toFixed(3)} (page ${s.scroll.page.toFixed(3)})</td></tr><tr><td>audio</td><td>${s.audio.level.toFixed(2)} · ${s.audio.bass.toFixed(2)} ${s.audio.mid.toFixed(2)} ${s.audio.treble.toFixed(2)}</td></tr>`;
 }, 250);
 // live reload
 const es = new EventSource('/__events');

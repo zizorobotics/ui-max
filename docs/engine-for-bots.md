@@ -23,6 +23,27 @@ derive from; code is the escape hatch. Both run, capture, inspect and compress t
    radial profiles, metrics) and `compare.gif`. Look at the picture; the numbers find what is off.
 6. Change the process, not the numbers. Repeat. Keep the result as a recipe (`recipes/`) when it is right.
 
+## Choosing: the order of moves
+The engine is a pyramid. Work from the top and go one level lower only when the level above cannot say what the
+reference needs; each step down costs time and accuracy.
+1. **Reuse a recipe** (the templates in `recipes/`, each tagged by vibe and scored against its reference):
+   `node tools/recipes.mjs list --vibe "<vibe>"`, then `new`.
+2. **Mix two recipes**: take a system or a finishing step from another recipe; one document edit.
+3. **Change values**: `node tools/recipes.mjs show <name>` lists every editable path; drivers make any of them move.
+4. **Assemble the foundation**: rules and emitters (the particle atoms), field ops, shades, finishing passes, SDF
+   primitives, strokes and drawn curves, drivers, inputs, cameras. Everything built so far is the foundation.
+5. **Inline code inside one piece**: an inline rule `{ "rule": { "phase", "params", "wgsl" } }`, a `shader` system, a
+   custom `fs`, raw WGSL in a code piece. It stays in the piece.
+6. **Propose a plugin** (rare): new reusable code (a rule, an emitter, an op, a shade) only when the same gap shows up
+   across references. It needs a one-paragraph design note approved before you build it, then a test, a doc line, a demo
+   and a vibe tag. Try hard not to need one.
+Geometry from scratch (a mesh, a path, a mask) is a side door at every level.
+
+Pick the vibe first (`docs/vibes.md`), then the process, then the finishing; a piece's design note names all three and
+what the piece refuses to do (no bloom on a toner piece, no grain on a flat poster). Everything you add to the library
+names its vibe(s), one or more of the thirteen (between two is fine), and a recipe also records its reference, its
+compare.py numbers and what it was derived from: the library speeds bots up only if what enters it is proven.
+
 ## A document piece
 
 `sketch.js`:
