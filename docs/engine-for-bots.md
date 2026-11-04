@@ -1,25 +1,63 @@
 # The engine, for whoever builds a piece
 
 Read this, then `docs/engine.md` only if you need the internals. Pieces live in
-`sketches/<family>/<id>-<name>/` with `index.html`, `sketch.js`, `piece.json`.
+`sketches/<family>/<id>-<name>/` with `index.html`, `sketch.js`, `piece.json`. Two ways to make one:
+a **document** (`piece.json` holds everything as data; `sketch.js` is two lines) when the vocabulary below covers
+the look, or a **code piece** (`sketch.js` with `definePiece`) when you need raw WGSL. Documents are what you
+derive from; code is the escape hatch. Both run, capture, inspect and compress the same way.
 
 ## The loop you work in
 1. `python tools/analyze.py arena-<id>` → `trace.json` next to the reference: size, loop, 1-bit or not,
    palette, dot/blob statistics, rotation and translation per frame, arm counts by radius, grain, and
    `hints` naming the process the numbers suggest. Read it before writing a line.
 2. Write the piece as a **process** that produces the look (a sprinkler on a turntable, toner on a drum,
-   a CRT beam), not a formula that paints it. Keep irregularities. Messy art, clean engine.
-3. `node tools/capture.mjs sketches/<family>/<piece>` → `renders/frame_*.png` + `render.gif`, on the GPU.
-4. `python tools/compare.py sketches/<family>/<piece>` → `renders/compare.png` (reference over yours,
-   averages, radial profiles, metrics) and `compare.gif`. Look at the picture; the numbers find what is off.
-5. Change the process, not the numbers. Repeat.
+   slime mould on agar), not a formula that paints it. Keep irregularities. Messy art, clean engine.
+3. `node tools/capture.mjs sketches/<family>/<piece> --frames 0,60,150` → `renders/frame_*.png` + `render.gif`, on the GPU.
+4. `node tools/inspect.mjs sketches/<family>/<piece> --frame 60` → every pass of the frame as a PNG with statistics;
+   `--stats` for numbers only; `--describe` prints the piece as data; `--rules` lists the vocabulary.
+5. `python tools/compare.py sketches/<family>/<piece>` → `renders/compare.png` (reference over yours, averages,
+   radial profiles, metrics) and `compare.gif`. Look at the picture; the numbers find what is off.
+6. Change the process, not the numbers. Repeat. Keep the result as a recipe (`recipes/`) when it is right.
 
-## A piece
+## A document piece
+
+`sketch.js`:
+```js
+import { runDocument } from '../../../lib/engine/document.js';
+runDocument(await (await fetch(new URL('piece.json', import.meta.url))).json());
+```
+`piece.json` (the ring demo, abridged; `sketches/_template` and `sketches/demo/physarum` are complete ones):
+```json
+{ "name": "ring", "width": 1280, "height": 720, "fps": 30, "loop": 300, "seed": 7,
+  "params": { "spin": { "value": 1, "min": 0, "max": 4, "step": 0.05 } },
+  "camera": { "orbit": { "radius": 3.5, "height": 0.8, "turns": 1 } },
+  "systems": {
+    "ink": { "type": "particles", "capacity": 300000, "size": 0.012, "blend": "additive", "shade": "soft",
+             "emitters": [{ "id": "ring", "shape": "ring", "radius": 1, "radius2": 0.8, "axis": [0, 1, 0], "rate": 15000,
+                            "life": [2, 4], "velocity": "tangent", "speed": [0.2, 0.4], "color": [1, 0.72, 0.38, 1] }],
+             "rules": [{ "rule": "curlFlow", "scale": 1.3, "strength": "$spin" }, { "rule": "drag", "k": 0.2 }, { "rule": "fadeInOut" }],
+             "deposit": "trail" },
+    "trail": { "type": "trailField", "radius": 0.6, "decay": 0.9 } },
+  "post": [["bloom", { "threshold": 0.6, "strength": 0.4 }], ["silver", { "amount": 0.12 }]],
+  "display": { "tonemap": "agx", "exposure": 1.2 } }
+```
+- `"$name"` anywhere reads the parameter `name` every frame (sliders in the preview, `?p.name=` in the URL).
+- `camera`: `{ orbit: { radius, height, turns, tilt } }` (a circle over the loop), `{ preset: 'front'|'back'|'top'|'side'|'iso'|'low', distance }`,
+  `{ dolly: { from, to, ease } }`, `{ keys: [{ t, position, target, fov }] }`, `{ stage2d: true }` (pixels, 2D), plus `fov`.
+- `systems`: `particles` (below), `trailField`, `fluid`, `reaction`, `automaton` (fields, below). A particle system's
+  `resources: { trail: "trail" }` binds that field's current texture under the name `trail` for its rules.
+  `deposit: "trail"` also draws the particles into that field. `emit: N` is a one-time population; `rate` on an
+  emitter is particles per second. `draw: { into: "none" }` keeps a system off the HDR image (it only deposits).
+- `post`: a chain of `[name, params]` from the finishing kit; `display`: tone map and exposure, always last.
+- Derive: `node -e` or a bot script with `import { derive } from 'lib/engine/paths.js'`:
+  `derive(doc, { 'systems.ink.emitters[0].shape': 'torus', 'systems.ink.rules[0].strength': 2 }, { name: 'ring-torus' })`
+  returns a new document with `derivedFrom` recorded. `listPaths(doc)` lists every editable value.
+
+## A code piece
 
 ```js
 import { definePiece, runPiece } from '../../../lib/engine/sketch.js';
 import { post } from '../../../lib/engine/index.js';
-
 const piece = definePiece({
   name: '406-dot-swirl', width: 320, height: 256, fps: 10, loop: 27, seed: 406,
   seekable: true,                 // frame(f) depends only on f? then true (no particles / histories)
@@ -32,71 +70,104 @@ const piece = definePiece({
 export default piece;
 runPiece(piece);
 ```
-
-`ctx` (same object every frame): `engine, width, height, scale, q` (resolved quality: `ctx.q.particles`),
-`params` (current values), `rng` / `noise` (seeded, CPU), `camera` (a `Camera`; set `fov`, call `lookAt`),
-and factories: `ctx.particles(opts)`, `ctx.history(opts)`, `ctx.accumulator(opts)`, `ctx.mesh(geom)`,
-`ctx.instances(n)`, `ctx.source2d()`, `ctx.primitives`.
-
+`ctx` (same object every frame): `engine, width, height, scale, q` (resolved quality), `params`, `rng` / `noise`
+(seeded, CPU), `camera`, and factories: `ctx.particles(spec)`, `ctx.history()`, `ctx.accumulator()`, `ctx.fluid()`,
+`ctx.reaction()`, `ctx.automaton()`, `ctx.trailField()`, `ctx.mesh(geom)`, `ctx.instances(n)`, `ctx.primitives`,
+`ctx.source2d()`, `ctx.sdf(graph, opts)`, `ctx.bakeSDF(opts)`, `ctx.lit(opts)`, `ctx.lights`, `ctx.text(opts)`, `ctx.glyphs(opts)`.
 `t` (per frame): `frame, time, dt, phase` (0..1 through the loop), `seed, params, q`.
 
-## Passes (the frame graph)
+## Cameras
+`ctx.camera.orbit({ turns: t.phase, radius: 4, height: 1 })`, `.dolly(from, to, t.phase, { ease: 'smooth' })`,
+`.preset('iso', 5)`, `.stage2d(width, height)` (pixel coordinates, 2D pieces), `.keys([{ t, position, target, fov }], t.phase)`
+(Catmull-Rom through the positions), `.lookAt(eye, target)`, `.fov`. Set the camera inside `frame()`: it applies to that frame.
 
+## Passes (the frame graph)
 ```js
 const hdr = graph.texture('hdr');                                    // transient, rgba16float, frame size
 graph.pass('scene', { color: [{ handle: hdr, clear: { r: 0, g: 0, b: 0, a: 1 } }] }, (pass, ctx) => { /* draws */ });
 graph.pass('scene3d', { color: [{ handle: hdr }], depth: { handle: graph.depthTexture('z') } }, ...);
 post.display(graph, hdr, { tonemap: 'agx', exposure: 1.2 });        // → the canvas, always last
 ```
-Textures you declare are allocated only for the passes that use them; passes nobody reads are skipped.
-A custom full-screen effect is one call:
+Textures you declare are allocated only for the passes that use them; passes nobody reads are skipped. Any texture
+can be read back by name through the inspect tool. A custom full-screen effect is one call:
 ```js
-const out = graph.texture('mine');
 screenPass(graph, { name: 'mine', out, inputs: { src: hdr }, params: { amount: 0.5, tint: [1, 0, 0] },
   fs: `@fragment fn fs(i: VSOut) -> @location(0) vec4f {
     let c = textureSample(src, linear, i.uv).rgb;            // samplers: linear, nearest; F: frame uniforms; U: your params
     return vec4f(mix(c, U.tint, U.amount * snoise2(i.pos.xy * 0.01 + F.time)), 1.0); }` });
 ```
 WGSL has `#include <math>`, `<hash>` (pcg, rand1/2/3, ign), `<noise>` (snoise2/3, fbm2/3, curl3, worley2),
-`<color>` (luma, srgb, tonemap_agx/aces, oklab) — all already included in screenPass and particle shaders.
-
-## The finishing kit (`post.*`), each `(graph, src, params) → handle`
-`tone` · `onebit` (hard two-tone) · `silver` (film grain as developing crystals) · `blur` · `bloom`
-(downsample/upsample chain) · `dither` (Bayer / IGN, n levels) · `halftone` · `xerox` (toner on a drum:
-edges, streaks, speckle, paper) · `crt` (beam width follows brightness, phosphor mask, curvature) ·
-`lens` (chromatic aberration + cos⁴ vignette) · `display` (tone map + sRGB + dither, to the canvas).
+`<color>` (luma, srgb, tonemap_agx/aces, oklab), `<sdf>` (the distance-field library), all already included in
+screenPass and particle shaders.
 
 ## Particles
 ```js
-const ps = ctx.particles({ capacity: ctx.q.particles, size: 0.006, blend: 'additive', params: { swirl: 1 },
-  emit: `fn emit(k: u32, r: vec3f, r2: vec3f) -> Particle { var p: Particle; p.pos = sphere_dir(r.xy); p.life = 3.0; p.color = vec4f(1.0); p.misc = vec4f(1.0, 1.0, 0.0, r2.x); return p; }`,
-  update: `fn update(p: ptr<function, Particle>, dt: f32) { (*p).pos += curl3((*p).pos, 0.02) * U.swirl * dt; }`,
-  shade: `fn shade(p: Particle, uv: vec2f, depthFade: f32) -> vec4f { return p.color * smoothstep(1.0, 0.6, length(uv)); }` });
+const ps = ctx.particles({
+  capacity: ctx.q.particles, size: 0.006, blend: 'additive', shade: 'soft',   // shade: soft | disc | glow | ring | square | point | custom WGSL
+  kinds: ['spark', 'ash'],
+  emitters: [{ id: 'core', shape: 'sphere', radius: 0.5, rate: 20000, life: [2, 4], velocity: 'radial', speed: [0.2, 0.5],
+               spread: 0.3, color: [1, 0.7, 0.3, 1], color2: [1, 0.3, 0.1, 1], sizeRange: [0.5, 1.5], kind: 'spark', storeHome: true }],
+  rules: [{ rule: 'curl', scale: 1.3, strength: 1 }, { rule: 'drag', k: 0.4 }, { rule: 'colorOverLife', from: [1, 0.8, 0.5, 1], to: [0.3, 0, 0, 1] },
+          { rule: 'separate', radius: 0.05, strength: 2 }, { rule: 'spawnOnDeath', only: 'spark', kind: 'ash', count: 3 }],
+  resources: { img: texture },          // textures and buffers rules may read: `textureSampleLevel(img, linear, uv, 0.0)`
+  grid: { min: [-2, -2, -2], max: [2, 2, 2], cell: 0.1 },   // for neighbour rules (default: from the bounds rule or ±2)
+  sort: 'depth',                        // back-to-front for alpha blending
+});
 // per frame:
-ps.set({ swirl: t.params.swirl }); ps.emit(5000); ps.step(graph, { dt: t.dt, frame: t.frame });
-graph.pass('particles', { color: [{ handle: hdr }] }, (pass) => ps.draw(pass, { target: 'rgba16float' }));
+ps.rule('curl', { strength: t.params.swirl });   // any rule or emitter number, by id, no recompile
+ps.emit(500, 'core');                            // extra particles this frame (rate emits continuously)
+ps.step(graph, { dt: t.dt, frame: t.frame });
+graph.pass('particles', { color: [{ handle: hdr }], reads: [handleUsedAsResource] }, (pass) => ps.draw(pass));
 ```
-`Particle { pos, life, vel, age, color, misc }`; `misc.y` scales the sprite, `misc.x` the segment length
-in `mode: 'segment'`. Everything stays on the GPU; `await ps.counts()` only in tests and tools: it reports
-`dead`, `alive` and `nanKilled` (particles the engine killed because their state went non-finite; if it is not 0, your
-`update()` has a NaN source, or the driver does: either way the frame stays clean).
+**Shapes:** point, sphere, shell, disc, ring, box (`extent`), line (`a`, `b`), torus (`radius`, `radius2`), cone, texture
+(`tex`, `texMin`, `texMax`: particles where the image is bright, in its colours). **Velocity:** none, radial, direction
+(`dir`), normal (`axis`), tangent, random, with `speed: [min, max]` and `spread`.
+**Rules** (`node tools/inspect.mjs --rules` prints them with their numbers): forces `gravity drag wind curl curlFlow turbulence
+jitter attract repel gravityWell vortex orbit spring springHome limitSpeed noiseDisplace`; texture-driven `flowField2D imageForce2D
+physarum sdfCollide sdfAttract`; bounds `bounds planeCollide sphereCollide`; look `colorOverLife colorRamp colorBySpeed sizeOverLife
+fadeInOut brightness flicker`; control `kill age custom`; at birth `jitterBirth storeHome birthColor`; neighbours `separate align
+cohere interact collideParticles density`; death `spawnOnDeath`. `only: 'kind'` restricts a rule to a species;
+`enabled: false` switches one off; an inline rule is `{ rule: { phase, params, wgsl } }`.
+Raw WGSL still works: `emit`, `update` and `shade` strings (see `sketches/demo/particle-field`), `extraWGSL` for helpers.
+`Particle { pos, life, vel, age, color, misc, aux, kind, seed, flags, cell }`; `misc.y` scales the sprite, `aux.w` is
+brightness, `misc.x` the segment length in `mode: 'segment'`. `await ps.counts()` reports dead/alive/nanKilled/events
+(tests and tools only); `ps.describe()` is the system as data.
 
-## Feedback
-`const h = ctx.history(); const trailed = h.trail(graph, hdr, { decay: 0.9, flow: 'vec2f(0.002, 0.0)', blur: 1 });`
-`h.slitscan(graph, src, { axis: 'x', line: 0.5 })`; `ctx.accumulator()` → `add()` / `resolve()` for long exposures.
-The runner swaps and clears histories for you.
+## Fields
+```js
+const fluid = ctx.fluid({ pressureIters: 30, vorticity: 8, boundary: 'closed' });
+const { velocity, dye } = fluid.step(graph, { dt: t.dt, splats: [{ pos: [0.5, 0.5], radius: 20, velocity: [300, 0], dye: [1, 0.5, 0.2] }] });
+const rd = ctx.reaction({ preset: 'coral', seed: 'center' });  rd.step(graph);          // rd.texture: r = A, g = B
+const ca = ctx.automaton({ rule: 'life' | 'highlife' | 'cyclic' | 'rule30' | { wgsl }, seed: 'random' });  ca.step(graph);
+const trail = ctx.trailField({ kernel: 'box3', radius: 1, decay: 0.93 });
+const sense = trail.read(graph);                  // what agents sample this frame (bind it as a particle resource)
+trail.diffuse(graph, { deposit: depositHandle });   // next = blur(prev) * decay + deposit; the runner swaps and clears
+```
+Free ops on any handle: `advect, diffuse, decay, gradient, curlOf, divergenceOf, splat, flowField, fillField`; `readField`
+and `fieldStats` for tests and tools. Velocities are in texels per second; uv origin top-left.
 
-## Meshes and the camera
-`const m = ctx.mesh(ctx.primitives.torusKnot(2, 3))`, `const inst = ctx.instances(100)` (`inst.set(i, matrix, color); inst.upload()`),
-draw with a pipeline built on `MESH_VS` (`mesh_vertex(v)` gives clip, world, normal, uv, color).
-Reversed-Z: depth clears to 0, compare `greater`; `ReversedZ` is the depth state to use.
+## Distance fields, light, text
+```js
+ctx.sdf(graph, { out: hdr, depth: graph.depthTexture('z'), scene: `fn map(p: vec3f) -> vec2f { return vec2f(sd_sphere(p, 1.0), 1.0); }`,
+  material: `fn material(id: f32, p: vec3f, n: vec3f) -> Material { ... }`, lights: [{ pos: [2, 3, 3], color: [1, 0.9, 0.8], intensity: 30 }],
+  ambient: [0.02, 0.02, 0.03], shadows: 'soft', ao: true, params: { blink: 0.3 }, resources: { vol: baked.texture } });
+const baked = await ctx.bakeSDF({ positions, indices, resolution: 64 });   // sdf_tex(vol, linear, p, bmin, bmax) in map(); sdfCollide rule for particles
+const lit = ctx.lit({ material: { albedo: '#d8c9a8', roughness: 0.4 }, lights: ctx.lights.studio() });
+graph.pass('scene', { color: [{ handle: hdr }], depth: { handle: graph.depthTexture('z') } }, (pass) => lit.draw(pass, mesh, instances));
+const label = ctx.text({ text: 'HELLO', font: '600 120px sans-serif' });  // label.texture (sRGB), textOverlay / asciiPass in post
+```
+Meshes: `ctx.primitives.sphere|box|torus|torusKnot|cylinder|cone|icosphere|tube(path, radius)|plane|wireGrid`, instanced through
+`ctx.instances(n)` (`inst.set(i, matrix, color); inst.upload()`). Reversed-Z: depth clears to 0, compare `greater`.
+
+## The finishing kit (`post.*`), each `(graph, src, params) → handle`
+`tone` · `onebit` · `silver` (film grain as developing crystals) · `blur` · `bloom` · `dither` · `halftone` · `xerox`
+(toner on a drum) · `crt` · `lens` · `fxaa` · `grade` · `sharpen` · `pixelate` · `posterize` · `threshold` · `scanlines` ·
+`vhs` · `glitch` · `display` (tone map + sRGB + dither, to the canvas). `post.chain(graph, src, [['bloom', {...}], ['silver', {...}]])`
+threads them.
 
 ## Diagnosing
-`node tools/evalpiece.mjs <piece> --tier master --flags slow=150 "await __piece.seekTo(80); return await __piece.state.ps.counts()"`
-runs any snippet against a loaded piece (`__piece.readTexture(tex)` gives raw floats of any texture, `probeFrames(list)`
-per-frame black/mean without files). `node tools/capture.mjs <piece> --probe` does the same from the CLI.
-
-## Tools
-`node tools/serve.mjs` then `http://127.0.0.1:8417/tools/preview/?piece=sketches/<family>/<piece>`:
-params as sliders, timeline, tier and seed, per-pass GPU ms, live reload. `node tools/compress.mjs <piece>`
-measures every tier, bakes video, and emits `dist/<piece>/`. `npm test` and `npm run test:gpu` must stay green.
+`node tools/inspect.mjs <piece> --frame 40` dumps every pass; `--stats` numbers only. `node tools/evalpiece.mjs <piece> --tier master
+"await __piece.seekTo(80); return await __piece.state.ps.counts()"` runs any snippet against a loaded piece. The preview
+(`node tools/serve.mjs`, then `http://127.0.0.1:8417/tools/preview/?piece=sketches/<family>/<piece>`) has params as sliders,
+a timeline, tier and seed, per-pass GPU ms, live reload. `npm test` and `npm run test:gpu` must stay green; every GPU tool
+waits for the GPU lock, so run them one at a time.

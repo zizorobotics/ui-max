@@ -1,7 +1,8 @@
 # Engine design
 
 The engine (`lib/engine/`) renders the pieces. It is held to a different standard than the pieces:
-the art is allowed to be messy; the engine is not. This document is the contract.
+the art is allowed to be messy; the engine is not. This document is the contract. `docs/engine-for-bots.md`
+is the user's manual.
 
 ## Decisions
 
@@ -9,93 +10,104 @@ the art is allowed to be messy; the engine is not. This document is the contract
 |---|---|---|
 | API | **WebGPU only** (WGSL). No WebGL2 path. | Shipping in Chrome, Edge, Firefox and Safari 26. Compute shaders, storage buffers and indirect draws are what particles and feedback need; a second backend doubles every module. Machines without WebGPU get the compressor's baked output (see Tiers). |
 | Working colour space | linear light, `rgba16float`, scene-referred | Bloom, additive particles and accumulation are only correct in linear HDR. The final pass tone-maps, applies the sRGB OETF and dithers to 8 bit. |
-| Depth | `depth32float`, **reversed-Z**, infinite far plane, compare `greater` | Uniform precision across the whole range; the standard for any real-time renderer since ~2015. |
+| Depth | `depth32float`, **reversed-Z**, infinite far plane, compare `greater`; orthographic cameras reversed too | Uniform precision across the whole range; one depth convention for every camera, every pass. |
 | Conventions | right-handed, Y up, camera looks down −Z, column-major matrices (glTF / WebGPU clip space, Z in 0..1) | One convention everywhere; meshes and cameras from any tool drop in. |
-| Bindings | group 0 = frame (camera, clock), group 1 = pass / material, group 2 = object / instance | Frequency-based binding: the frame group is bound once per frame, materials once per pass, objects per draw. |
+| Bindings | group 0 = frame (camera, clock), group 1 = pass / system, group 2 = the piece's resources (textures, buffers, samplers `linear`/`nearest`) | Frequency-based binding: the frame group is bound once per frame, systems once per pass, resources are what a piece hands a system. |
 | Uniforms | one ring buffer, 256-byte aligned, dynamic offsets, one `writeBuffer` per frame | Thousands of small uniform buffers are the main WebGPU performance trap. |
-| Frame organisation | **frame graph**: passes declare reads/writes of named resources; transient textures come from a pool and live only between first write and last read | What Frostbite, Unreal and Unity HDRP do. Lets a piece chain scene → feedback → post without owning textures. |
+| Frame organisation | **frame graph**: passes declare reads/writes of named resources; transient textures come from a pool and live only between first write and last read; any texture can be pinned and read back by name | What Frostbite, Unreal and Unity HDRP do. Lets a piece chain scene → feedback → post without owning textures, and lets a bot look at any intermediate. |
 | Pipelines | cached by a key of shader hash + vertex layout + targets + state; bind group layouts explicit and cached | `layout: 'auto'` makes bind groups incompatible across pipelines; explicit layouts are reusable. |
-| Particles | SoA state in storage buffers, **dead list + double-buffered alive lists** with atomic counters, indirect dispatch and **indirect draw**, user WGSL `emit` / `update` snippets, optional GPU bitonic sort for depth order | The GPU-resident particle design (GPU Gems 3, Unity VFX Graph, Unreal Niagara GPU sims). Nothing crosses to the CPU per frame. |
-| Feedback | `History`: ping-pong texture pair, previous frame readable; `Accumulator`: float32 sum + count for temporal averaging | Trails, reaction–diffusion, slit-scan, long exposures. |
-| Determinism | frame-based clock, fixed dt, seeded RNG; emission seeds derive from `(frame, emitter, k)`, never from the slot a particle lands in | Same seed and frame → identical pixels on the same GPU; captures are reproducible. Atomics make slot assignment unordered, so state must not depend on slot. |
-| Device loss | every GPU object is created through the registry with a `recreate()`; on `device.lost` the engine re-acquires a device and rebuilds, then resumes the frame clock | Drivers reset, laptops switch GPUs, tabs get backgrounded. |
+| Particles | GPU-resident: 96-byte particles (pos, life, vel, age, color, misc, aux, kind, seed, flags, cell), **double-buffered state**, dead stack + two alive lists with atomic counters, indirect dispatch and draw; **emitters and rules as data** compiled into one shader with their numbers in a uniform array; **neighbour grid by counting sort** (prefix scan); species with an interaction matrix; death events spawning children; depth-sorted drawing; three shader roles with exact access rights (emit writes, bins read, simulate reads cur / writes next) | The GPU-resident design (GPU Gems 3, Unity VFX Graph, Unreal Niagara) plus the rule-composition idea of data-driven particle engines. Numbers in a uniform array mean a bot can change hundreds of values per frame with no recompile. |
+| Fields | textures as state, every operation one `screenPass`: stable fluids (Stam), Gray-Scott reaction–diffusion, cellular automata (Life-likes, cyclic, Wolfram 1D, custom WGSL), trail fields (physarum substrate), free ops (advect, diffuse, decay, gradient, curl, divergence, splat, flowField) | The "messy process" families of the collection are field processes. |
+| Distance fields | a WGSL SDF library (`#include <sdf>`), `sdfPass` raymarching from the frame camera with reversed-Z depth out, lights, AO, soft shadows; `bakeSDF` turns a mesh into a 3D distance texture particles can collide with | SDFs are the universal glue (Notch's lesson): collision, attraction, meshing, and the eye. |
+| Shading | `litPipeline`: GGX + Smith + Schlick with up to 4 lights, hemisphere sky, emissive; cofactor normals; no shadow maps; FXAA for geometry edges | Enough light for a glowing object in the dark; not a PBR renderer. |
+| Text | Canvas2D → texture (sRGB, straight alpha), glyph atlases for ASCII pieces, `asciiPass`, `textOverlay` | Type is a family in the collection; rendering it inside WebGPU buys nothing. |
+| Pieces as data | `document.js`: systems, rules, emitters, camera moves, post chain and parameters as JSON with addressable paths; `derive(doc, edits)` records lineage | A bot's "template": the toroidal version of the circular-noise piece is one edit. Code pieces (`sketch.js`) remain the escape hatch. |
+| Determinism | frame-based clock, fixed dt, seeded RNG; emission seeds derive from `(frame, emitter, k)`, never from the slot a particle lands in; a parameter edit restarts the run; the camera a piece sets in `frame()` is this frame's camera | Same seed and frame → identical pixels on the same GPU; captures are reproducible. Draw order within one depth bucket follows atomics, so alpha blending at identical depth can differ at the rounding level. |
+| Device loss | every GPU object is created through the registry with a `recreate()`; on `device.lost` the engine re-acquires a device, rebuilds, bumps a bind-group generation | Drivers reset, laptops switch GPUs, tabs get backgrounded. |
 | Errors | `getCompilationInfo()` reported with source lines; error scopes around each frame in debug mode; uncaptured-error handler | WGSL errors must point at the line. |
-| Profiling | `timestamp-query` per graph pass (when available), resolved asynchronously; CPU timings always | Frame budget per pass is what tells the compressor what to cut. |
-| Output | `engine.readback()` returns exact pixels of the final texture; capture never screenshots the window | Screenshots pick up scaling and colour management. |
+| Profiling | `timestamp-query` per graph pass (up to 256 per frame), resolved asynchronously; CPU timings always | Frame budget per pass is what tells the compressor what to cut. |
+| Output | `engine.readback()` returns exact pixels of the final texture or of any pinned texture, every format decoded; capture never screenshots the window | Screenshots pick up scaling and colour management. |
+| GPU hygiene | one browser on the GPU at a time (`tools/gpu-lock.mjs`); 256-byte guard headers on every particle buffer; kernels iterate counts captured by the args pass; a flat neighbour loop | See "This machine" below. |
 
 ## Modules
 
 ```
 lib/engine/
-  index.js        createEngine({canvas, debug, quality}) → Engine; re-exports
+  index.js        createEngine({canvas, debug}) → Engine; re-exports everything below
   device.js       adapter/device negotiation, canvas configure, loss recovery, error scopes
   registry.js     resource registry: create / track / recreate
-  resources.js    Buffer, Texture, TexturePool, UniformRing, samplers, bind-group layout cache
+  resources.js    Buffer, Texture, TexturePool, UniformRing, samplers, bind-group layout cache, explicit buffer init
   shader.js       WGSL preprocessor (#include), module + pipeline caches, compile diagnostics
-  wgsl/           shared WGSL: math, hash, noise (simplex, fbm, curl), colour, tonemap
-  graph.js        FrameGraph: texture(), pass(), compute(), execute(); transient lifetimes; profiler
+  wgsl/lib.js     shared WGSL: math, hash, noise (simplex, fbm, curl, worley), colour, tonemap, frame, fullscreen, sdf
+  wgsl/sdf.js     the distance-field library (primitives, operators, march, normal, AO, soft shadow, baked sampler)
+  graph.js        FrameGraph: texture(), pass(), compute(), transfer(), pin(), find(), execute(); lifetimes; Profiler
   math.js         vec3 / quat / mat4 (Float32Array, column-major), reversed-Z projection
-  camera.js       Camera (perspective/ortho, view/proj/inverse), Orbit and Fly controls, paths
-  mesh.js         vertex/index buffers, primitives, instancing, draw helpers
-  particles.js    ParticleSystem: emit → simulate → args → draw; sort; readback of counts
-  feedback.js     History (ping-pong), Accumulator, standard advect/decay/blur passes
-  post.js         Bloom (downsample/upsample chain), tone-map + OETF + dither, and the FX kit
-                  ported from lib/fx.js (silver grain, xerox, CRT, halftone, dither, onebit …)
-  clock.js        frame-based deterministic clock; playback control
-  sketch.js       definePiece(): the piece contract, quality ladder, params schema, capture hooks
-  capture.js      readback → PNG (in-browser), frame ranges, grids
-  quality.js      tiers (master / web / mobile), budgets, adapter-based auto selection
+  camera.js       Camera (perspective / reversed-Z ortho), orbit / dolly / preset / stage2d / keys helpers, OrbitControls, CameraPath
+  mesh.js         vertex/index buffers, instancing, primitives (plane, box, sphere, torus, torusKnot, cylinder, cone, icosphere, tube, wireGrid), MESH_VS
+  particles.js    ParticleSystem v2: emitters, rules, resources, grid, species, events, sorted draw
+  rules.js        the rule vocabulary and the composer (RULES, compileRules, listRules)
+  scan.js         GPU exclusive prefix sum (counting sorts)
+  fields.js       Fluid2D, ReactionDiffusion, Automaton, TrailField, field ops, readField / fieldStats
+  feedback.js     History (ping-pong), Accumulator, trail / slitscan passes
+  sdf.js          sdfPass (raymarch with camera, depth, lights), bakeSDF (mesh → 3D texture)
+  shading.js      litPipeline, lights, LIT_WGSL
+  text.js         textTexture, glyphAtlas, asciiPass, textOverlay
+  post.js         screenPass, display/blit/tone/onebit/silver/blur/bloom/dither/halftone/xerox/crt/lens, fxaa, chain, grade, sharpen, pixelate, posterize, threshold, scanlines, vhs, glitch
+  params.js       packParams: JS object → WGSL uniform struct
+  random.js       seeded CPU rng and noise
+  quality.js      tiers (master / web / mobile), budgets, auto selection (master on discrete GPUs)
+  sketch.js       definePiece(), runPiece(): the piece contract, ctx factories, capture API, renderPasses, describe
+  document.js     pieceFromDocument / runDocument: a piece from JSON; paths.js: getPath / setPath / derive / listPaths
 tools/
   serve.mjs       static server + live reload (SSE on file change)
   preview/        the preview tool page: load any piece, params, timeline, profiler overlay
   capture.mjs     headless capture on the real GPU (puppeteer-core) → PNG frames → ffmpeg
+  inspect.mjs     every pass of a frame as PNG + statistics; --describe (the piece as data); --rules (the vocabulary)
   compress.mjs    the compressor: measure tiers, pick live tier, bake video/poster, emit dist/
+  evalpiece.mjs   run a JS snippet against a loaded piece on the GPU
+  gpu-lock.mjs    one browser on the GPU at a time (every tool above runs under it)
   gpu-probe.mjs   what this machine's GPU stack supports
+  analyze.py, compare.py   reference analysis (trace.json) and comparison metrics
 tests/
-  unit/           node --test: math, graph ordering, pool reclaim, quality selection
-  gpu/            in-browser: every shader compiles; particle counts; determinism; feedback stability
+  unit/           node --test: math, graph ordering, pool reclaim, quality selection, paths, the shell guard
+  gpu/            in-browser, one module per system (all.js merges them): kernel, particles, fields, sdf, shading
 ```
 
 ## The piece contract (`definePiece`)
 
 ```js
 export default definePiece({
-  name, width, height, fps, loop, seed,
+  name, width, height, fps, loop, seed, seekable, pixelated,
   quality: { particles: { master: 4e6, web: 3e5, mobile: 4e4 }, scale: { master: 2, web: 1, mobile: 0.5 } },
-  params: { drag: { value: 0.016, min: 0, max: 0.05, step: 0.001 } },   // drives the preview UI
-  setup(engine, q)          // create resources once (meshes, particle systems, histories)
-  frame(graph, state, t)    // declare this frame's passes; t = { frame, time, phase, dt, seed, params }
+  params: { drag: { value: 0.016, min: 0, max: 0.05, step: 0.001 } },   // drives the preview UI and ?p.drag=
+  async setup(ctx) → state      // create resources once: ctx.particles(), ctx.fluid(), ctx.trailField(), ctx.mesh() …
+  frame(graph, ctx, t, state)   // declare this frame's passes; t = { frame, time, dt, phase, seed, params, q }
 })
 ```
-A 2D-process piece (canvas drawing) is a piece whose frame() uploads a canvas as a source texture.
+Or a document (`piece.json` + `runDocument`), see `docs/engine-for-bots.md`.
 
 ## Tiers and the compressor
 
-The RTX 5090 is the **master** tier: the piece runs as heavy as it wants (millions of particles,
-2× resolution, deep accumulation). **web** and **mobile** are budgets the same piece declares.
-`tools/compress.mjs` measures each tier's GPU time on this machine, scales it by a per-class cost
-factor (calibrated numbers in `quality.js`), and for each target decides: run live at that tier,
-or bake. Baking renders the master tier to video (ffmpeg, webm + mp4) and a poster, and the emit
-is `dist/<piece>/` with a small player that picks live-if-possible, else video. A site embeds one file.
+The RTX 5090 is the **master** tier: the piece runs as heavy as it wants. **web** and **mobile** are budgets the
+same piece declares. `tools/compress.mjs` measures each tier's GPU time on this machine, scales it by a per-class cost
+factor (`quality.js`), and for each target decides: run live at that tier, or bake. Baking renders the master tier to
+video (ffmpeg, webm + mp4) and a poster; `dist/<piece>/` holds a small player that picks live-if-possible, else video.
+The embed contract (web component, manifest, lazy start, reduced motion) is the delivery layer, not built yet.
 
-## Status (2026-11-03)
-Built and tested on the RTX 5090 (16 GPU tests + 6 unit tests green): device/registry/resources/shader/graph,
-math/camera/mesh, particles (dead + alive lists, indirect dispatch and draw), feedback (History, Accumulator),
-post kit, sketch runner with capture API, quality tiers, tools: serve + preview, capture, compress, analyze,
-gpu-probe, test-gpu. Measured: 1M particles emit+simulate+draw ≈ 1 ms; the demo (2M particles, trails, bloom,
-grain at 1920×1080) ≈ 1.2 ms GPU per frame.
+## This machine (2026-11-04)
 
-A lesson from the first day, kept as a rule: on this machine's driver, one particle slot in a 2M-particle sim came
-out of its first update with the canonical NaN (0x7fffffff) in position and velocity, deterministically, with
-clean bookkeeping and NaN-free math (every formula was scanned over 4M inputs). Adding two harmless statements to
-the shader made it vanish, so it is a compiler/driver miscompile, not logic. One NaN sprite poisons every
-feedback buffer it touches forever, so the engine defends itself: the simulation kills any particle whose state is
-non-finite in any field and counts it (`counts().nanKilled`), sprites with a non-finite state or behind the near
-plane are culled, a fragment whose colour is non-finite is discarded, and `History.trail` sanitises NaN and
-infinity on read. `tests/gpu` has a master-scale regression. Never remove these guards.
+Two faults were reproduced on the RTX 5090 under Chrome's D3D12 path and are worked around, each with a regression test:
+single stray words land at the start of freshly used buffers during a frame (so every particle buffer carries a
+256-byte guard header, bound as part of the binding, and kernels iterate counts captured by the args pass rather than
+live atomics); and pipeline creation fails with E_OUTOFMEMORY for nested loops around a small body (so the neighbour
+search is one flat loop). Keep both. Never test device loss with `about:gpucrash`.
 
-Not yet: particle depth sort (additive blending for now),
-glTF loading, a WebGPU-less fallback other than the compressor's video.
+## Status
 
-## Non-goals (for now)
-Rasterised text, physics beyond particles, scene formats (glTF loading can come later), audio.
+Built and tested on the RTX 5090: 50 GPU tests and 20 unit tests green. Demos: `particle-field` (code piece), `sdf-eye`,
+`ink-fluid`, `lit-tube`, `physarum` (document), `_template` (document). Measured: 1M particles emit + simulate + draw
+≈ 1 ms; the eye at 1280×720 ≈ 0.8 ms; 20k boids with three neighbour rules ≈ 0.8 ms per frame.
+
+Not yet (next layers): drivers on parameters (keyframes, LFO, envelopes, audio), the inputs module (pointer, scroll,
+audio, video) with record/replay, the embed component and compressor v2, a runtime budget guard, glTF loading, mesh
+emission, SPH, shadow maps, text to SDF.

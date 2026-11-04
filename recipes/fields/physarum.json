@@ -1,0 +1,179 @@
+{
+  "name": "physarum",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "loop": 600,
+  "seed": 3,
+  "params": {
+    "sensorAngle": {
+      "value": 0.6,
+      "min": 0.1,
+      "max": 1.5,
+      "step": 0.01
+    },
+    "sensorDist": {
+      "value": 0.045,
+      "min": 0.005,
+      "max": 0.2,
+      "step": 0.001
+    },
+    "turn": {
+      "value": 3,
+      "min": 0,
+      "max": 12,
+      "step": 0.1
+    },
+    "speed": {
+      "value": 0.35,
+      "min": 0.05,
+      "max": 1.5,
+      "step": 0.01
+    },
+    "decay": {
+      "value": 0.93,
+      "min": 0.8,
+      "max": 0.995,
+      "step": 0.001
+    }
+  },
+  "camera": {
+    "preset": "front",
+    "distance": 2.144,
+    "fov": 50
+  },
+  "background": [
+    0,
+    0,
+    0
+  ],
+  "systems": {
+    "trail": {
+      "type": "trailField",
+      "kernel": "box3",
+      "radius": 1,
+      "decay": "$decay"
+    },
+    "agents": {
+      "type": "particles",
+      "capacity": 400000,
+      "size": 0.004,
+      "blend": "additive",
+      "shade": "soft",
+      "integrate": true,
+      "resources": {
+        "trail": "trail"
+      },
+      "emitters": [
+        {
+          "id": "seed",
+          "shape": "box",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "extent": [
+            3.4,
+            1.9,
+            0
+          ],
+          "rate": 0,
+          "life": [
+            1000,
+            1000
+          ],
+          "velocity": "random",
+          "speed": [
+            0.3,
+            0.3
+          ],
+          "color": [
+            0.08,
+            0.075,
+            0.06,
+            1
+          ],
+          "sizeRange": [
+            1,
+            1
+          ]
+        }
+      ],
+      "emit": 1200,
+      "rules": [
+        {
+          "rule": "physarum",
+          "tex": "trail",
+          "min": [
+            -1.78,
+            -1,
+            0
+          ],
+          "max": [
+            1.78,
+            1,
+            0
+          ],
+          "sensorAngle": "$sensorAngle",
+          "sensorDist": "$sensorDist",
+          "turn": "$turn",
+          "speed": "$speed",
+          "jitter": 0.3
+        },
+        {
+          "rule": "bounds",
+          "min": [
+            -1.78,
+            -1,
+            -1
+          ],
+          "max": [
+            1.78,
+            1,
+            1
+          ],
+          "mode": 1
+        }
+      ],
+      "draw": {
+        "into": "none"
+      },
+      "deposit": "trail"
+    }
+  },
+  "post": [
+    [
+      "bloom",
+      {
+        "threshold": 0.5,
+        "strength": 0.25
+      }
+    ],
+    [
+      "grade",
+      {
+        "temperature": 0.15,
+        "saturation": 0.9
+      }
+    ],
+    [
+      "silver",
+      {
+        "amount": 0.08,
+        "size": 1.3,
+        "crystals": 6
+      }
+    ]
+  ],
+  "display": {
+    "tonemap": "agx",
+    "exposure": 1.6
+  },
+  "recipe": {
+    "family": "fields",
+    "note": "slime mould: agents sense their trail, deposit, the trail diffuses",
+    "verified": "2026-11-04",
+    "derivedFrom": null
+  }
+}
