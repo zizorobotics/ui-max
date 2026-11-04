@@ -109,7 +109,9 @@ the reference's whole length (`node tools/recipes.mjs verify` re-measures; a cod
   a mask, or a layer of brush strokes (`mask: "@ink"`, `grow`) so the letters are written; `env` `stops` for airbrushed
   bands with the horizon at the eye's height; `amiga` with the reference's palette on 2 px cells. The cap: a fluent hand
   (strokes are placed point by point; template letters in unit space help).
-- **flat editorial**: `talk-normal` (0.939). `glyphs` fitted to measured boxes, fragment by fragment; blocks, rays, rules,
+- **flat editorial**: `kunst-tunnels` (0.989, 88: blocks and nested tunnels as `shape` data, every letter a `glyphs` box,
+  the gif's hold, cut and quarter turns in one shader), `talk-normal` (0.939). Measure every edge off the reference; nested
+  outlines often step by a fixed ratio (a tunnel). `glyphs` fitted to measured boxes, fragment by fragment; blocks, rays, rules,
   stars, arcs and dotted grids as `shape` data with exact edges; `display: flat`.
 - **op & warp**: `glossy-lattice-cube` (0.833, 60: an `instances` lattice combed by a curl flow, with `ssao`),
   `flow-lattice-cube` (0.786, 55, a code piece). Strokes `waves`, `hatch`, `flow` for line fields.
