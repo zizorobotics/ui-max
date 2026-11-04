@@ -167,7 +167,8 @@ runDocumentAt(new URL('piece.json', import.meta.url));   // also loads "file:…
 - Systems draw in document order (later over earlier). `"into": "name"` (particles: `"draw": { "into": "name" }`) draws
   into a layer instead of the image; `"@name"` in post params or another system's options reads that layer, or an image
   declared at the top: `"images": { "scan": "scan.jpg" }` (relative to the document). A layer starts transparent and holds
-  premultiplied colour (composite it as `src + dst · (1 − src.a)`). `"visible"` (a number or a driver) on any system hides
+  premultiplied colour (composite it as `src + dst · (1 − src.a)`; an `image` system with `"src": "@layer"` does, and turns,
+  scales or moves it: see the image system under Print). `"visible"` (a number or a driver) on any system hides
   it for a frame while it keeps its state: a held poster, a cut, a blink. A `shader` system's array params arrive as
   vectors (`"centre": [440.5, 395.5]` is `U.centre`).
 - `{ "type": "shader", "fs": "@fragment fn fs(i: VSOut) -> @location(0) vec4f { … }", "params": { "k": 1 }, "inputs": { "src": "@layer" }, "blend": "alpha" }`
@@ -650,6 +651,12 @@ post.copyGeneration(graph, photo, { cell: 4.5, screen: 'random', soften: [0.8, 2
   within ±1; h 0 from the aspect; a negative w or h mirrors); `fit` cover | contain | stretch; `align` which part stays when cover
   crops; `crop` [u0, v0, u1, v1] the part of the image used (uv, or its px when any value is above 1): an enlarged detail is a crop
   in a big rect; `flip` 'x' | 'y' | 'xy'.
+- **A layer as a group, turned and moved**: draw the group into a layer, then `{ "type": "image", "src": "@hex", "rotate": 90,
+  "origin": [440.5, 395.5], "offset": [4, -3], "scale": 1 }` lays it on the image turned (degrees, clockwise) and scaled about
+  `origin` (document px; default the rect's centre), then moved by `offset`; every number takes a driver (quarter turns per frame:
+  `"rotate": { "driver": "expr", "expr": "90 * frame" }`). Quarter turns are exact (each pixel a texel moved, no blur) when the
+  origin sits on pixel centres (440.5) or corners (440) in both axes and the offset is whole px; other angles are bilinear with
+  anti-aliased edges. A layer composites as premultiplied colour, a loaded image with its straight alpha.
 
 **Scatter: a heap of shapes.**
 ```json

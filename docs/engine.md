@@ -108,7 +108,9 @@ lib/engine/
   scatter.js      many shapes thrown into a heap (rect, sliver, splinter, strip, rag), bitmap fills or cut from an image; a pure
                   layout per (seed, throw), one instanced draw, display-space composition; the document system "scatter"
   image.js        loadImage / loadImages (fetch → ImageBitmap → texture, sRGB or data, mips), imagePass (cover / contain /
-                  stretch, align, crop, flip), imageSystem (the document "image"), resolveImageRefs
+                  stretch, align, crop, flip; rotate / scale about an origin and offset, exact texel moves for quarter turns,
+                  anti-aliased edges; straight or premultiplied alpha), imageSystem (the document "image": an image or a layer,
+                  in document px), resolveImageRefs
   post.js         screenPass, display/blit/tone/onebit/silver/blur/bloom/dither/halftone/xerox/crt/lens, fxaa, chain, grade, sharpen, pixelate, posterize, threshold, scanlines, vhs, glitch
   params.js       packParams: JS object → WGSL uniform struct
   random.js       seeded CPU rng and noise (simplex; smooth noise3d with its gradient; curl3)
