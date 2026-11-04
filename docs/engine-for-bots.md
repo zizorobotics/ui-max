@@ -318,7 +318,14 @@ post.display(graph, page, { tonemap: 'none' });      // paper is display-ready c
 ink). A dark drawing on light: `invert: true`. Three pens: `inks: ['#…', '#…', '#…']` read from r, g, b. White ink on black paper: tone
 '#111111', ink '#eeeeee'. `bleed` px the ink wicks (ragged along the grain), `dry` thin ink skips on the tooth, `fibre` (+ angle, scale),
 `age` (+ foxing), `skew` degrees the sheet leans in the scan, `vignette`, `noise`, `seed`, `boil`. Document: `"background": [0, 0, 0]`,
-systems drawn white, `"post": [["paper", {…}]]`, `"display": { "tonemap": "none" }`.
+systems drawn white, `"post": [["paper", {…}]]`, `"display": { "flat": true }`.
+
+Wet dye (watercolour, chemigrams, colour bloom, ink that ran): `bleed` and `run` take one value per ink, `[r, g, b]` px, so each ink
+spreads as far as its own: `bleed: [1, 12, 30]` keeps the first ink crisp and blooms the third (up to 32). `run` px is how far wet dye
+drifts downstream before it fades to a third (up to 64), along `runDir` (`[0, 1]` = down the sheet, gravity; `[1, 0]` = to the right);
+`carry` 0..1 is how much strength travels with it. Long runs need ink to carry: a thick band runs farther than a hairline. Draw each ink
+as a mask in pure red, green or blue (a shader layer or three strokes systems), then one `["paper", { "inks": [...], "bleed": [...],
+"run": [...] }]` step.
 
 ## Print: scans, toner, collage and the 1-bit screen
 Scans in one line (in setup): `const scan = await ctx.image('/collection/<dir>/<file>', { mips: true })` (dir and file from

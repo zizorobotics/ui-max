@@ -399,4 +399,37 @@ export const tests = {
     assert(broken > n * 0.15 && broken < n * 0.95, `thin line: ${broken} of ${n} pixels lost most of their ink (skips, not erased)`);
     assert(solid === n, `the wide stroke's middle stays full ink: ${solid} of ${n}`);
   },
+
+  async 'paper: bleed per ink spreads each ink as far as its own bleed; an ink at 0 stays as drawn'() {
+    const e = await engine(96, 64);
+    const ink = lin('#1b1712')[0];
+    const same = ['#1b1712', '#1b1712', '#1b1712'];
+    const bands = [[16, [1, 0, 0]], [48, [0, 1, 0]], [80, [0, 0, 1]]].map(([x, color]) => ({ paths: [[[x, 2], [x, 62]]], width: 4, cap: 'butt', color }));
+    const rb = await paperRun(e, bands, { fibre: 0, vignette: 0, inks: same, bleed: [0, 2, 5] }, { w: 96, h: 64 });
+    const width = (x0) => { let s = 0; for (const y of [20, 32, 44]) for (let x = x0; x < x0 + 32; x++) s += inkAt(rb, x, y, ink); return s / 3; };
+    const w = [0, 32, 64].map(width);
+    console.warn(`[paper] ink width of three 4 px lines at bleed [0, 2, 5]: ${w.map((x) => x.toFixed(2)).join(' | ')} px`);
+    assert(Math.abs(w[0] - 4) < 0.05, `the ink at bleed 0 keeps its 4 px: ${f3(w[0])}`);
+    assert(w[1] > w[0] + 0.5 && w[2] > w[1] + 0.5, `ink width at bleed 0, 2, 5: ${w.map(f3).join(', ')} — each ink its own reach`);
+  },
+
+  async 'paper: run drifts wet ink downstream along runDir, each ink by its own length; carry 0 moves nothing'() {
+    const e = await engine(64, 64);
+    const ink = lin('#1b1712')[0];
+    const band = { paths: [[[4, 24], [60, 24]]], width: 8, cap: 'butt' };
+    const flat = { fibre: 0, vignette: 0 };
+    const at = (rb, y, x0 = 16, n = 32) => { let s = 0; for (let x = x0; x < x0 + n; x++) s += inkAt(rb, x, y, ink); return s / n; };
+    const down = await paperRun(e, band, { ...flat, run: 6 });
+    const up = await paperRun(e, band, { ...flat, run: 6, runDir: [0, -1] });
+    const still = await paperRun(e, band, flat);
+    const dry = await paperRun(e, band, { ...flat, run: 6, carry: 0 });
+    console.warn(`[paper] run 6, 4 px below / above an 8 px band: down ${f3(at(down, 32))} / ${f3(at(down, 15))}, up ${f3(at(up, 32))} / ${f3(at(up, 15))}`);
+    assert(at(down, 32) > 0.3 && at(down, 15) < 0.02, `run down: below ${f3(at(down, 32))}, above ${f3(at(down, 15))}`);
+    assert(at(up, 15) > 0.3 && at(up, 32) < 0.02, `run up: above ${f3(at(up, 15))}, below ${f3(at(up, 32))}`);
+    assert(at(down, 40) < at(down, 32) && at(down, 40) > 0.01, `the tail fades with distance: ${f3(at(down, 32))} at 4 px, ${f3(at(down, 40))} at 12 px`);
+    assert(at(still, 32) < 0.02 && at(dry, 32) < 0.02, `no run, or carry 0: nothing below (${f3(at(still, 32))}, ${f3(at(dry, 32))})`);
+    const two = [{ paths: [[[8, 16], [24, 16]]], width: 8, cap: 'butt', color: [1, 0, 0] }, { paths: [[[40, 16], [56, 16]]], width: 8, cap: 'butt', color: [0, 1, 0] }];
+    const per = await paperRun(e, two, { ...flat, inks: ['#1b1712', '#1b1712', '#1b1712'], run: [0, 8, 0] });
+    assert(at(per, 24, 10, 12) < 0.02 && at(per, 24, 42, 12) > 0.25, `run [0, 8, 0], 4 px below: the first ink ${f3(at(per, 24, 10, 12))}, the second ${f3(at(per, 24, 42, 12))}`);
+  },
 };
