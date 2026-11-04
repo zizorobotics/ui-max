@@ -134,7 +134,7 @@ search is one flat loop). Keep both. Never test device loss with `about:gpucrash
 
 ## Status
 
-Built and tested on the RTX 5090: 103 GPU tests and 73 unit tests green. Demos: `particle-field` (code piece), `sdf-eye`,
+Built and tested on the RTX 5090: 104 GPU tests and 74 unit tests green. Demos: `particle-field` (code piece), `sdf-eye`,
 `ink-fluid`, `lit-tube`, `physarum` (document), `_template` (document), and per system: `strokes-wire`, `paper-sheet`,
 `chrome-showcase`, `stipple-form`, `dither-kernels`, `collage-board`, plus the recreations behind each recipe (`*-doc` runs a
 recipe as pure data). Measured: 1M particles emit + simulate + draw

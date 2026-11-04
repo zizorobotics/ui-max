@@ -33,6 +33,33 @@ export const tests = {
     assert(typeof registerSystemType === 'function' && DRAWABLES.shader, 'the registry is exported');
   },
 
+  async 'document: loadDocument brings "file:" shaders in; screen passes see <sdf>; per-emitter emit; display flat keeps white'() {
+    const { loadDocument, pieceFromDocument } = await import('../../lib/engine/document.js');
+    const { runPiece } = await import('../../lib/engine/sketch.js');
+    const doc = await loadDocument('fixtures/doc-file/piece.json');
+    assert(/@fragment fn fs/.test(doc.systems.fill.fs) && /sd2_circle/.test(doc.systems.fill.fs), 'the fs string was replaced by the file');
+    const api = await runPiece(pieceFromDocument(doc), { canvas: canvas(32, 32), mode: 'capture' });
+    const s = await api.passStats(0, ['hdr']);
+    assert(s.hdr.mean > 0.25 && s.hdr.mean < 1, `a white disc (sd2_circle) on 0.25 grey: mean ${s.hdr.mean}`);
+    let threw = null; try { await loadDocument('fixtures/doc-file/missing.json'); } catch (e) { threw = e; }
+    assert(threw && /missing\.json.*HTTP 404/.test(threw.message), 'a missing document names itself: ' + threw?.message);
+    // two emitters, each with its own one-time population
+    const p = await runDoc(base({ dots: { type: 'particles', capacity: 2048, draw: { into: 'none' },
+      emitters: [{ id: 'a', shape: 'point', emit: 100, life: [10, 10] }, { id: 'b', shape: 'point', emit: 250, life: [10, 10] }] } }));
+    await p.passStats(0, ['hdr']);
+    const c = await p.state.systems.dots.sys.counts();
+    assert(c.alive === 350, `per-emitter emit fills each emitter: ${c.alive} alive (100 + 250)`);
+    // display flat: white stays 255 (agx would map it to ~229) and nothing is dithered
+    const e = api.engine, post = await import('../../lib/engine/post.js');
+    const g = e.beginFrame({ frame: 0, time: 0 });
+    const white = g.texture('white');
+    post.screenPass(g, { name: 'white', out: white, fs: '@fragment fn fs(i: VSOut) -> @location(0) vec4f { return vec4f(1.0, 1.0, 1.0, 1.0); }' });
+    post.display(g, white, { flat: true, out: g.canvas });
+    const rb = e.readback(); e.endFrame(g);
+    const px = (await rb).data; let off = 0; for (let k = 0; k < px.length; k += 4) if (px[k] !== 255 || px[k + 1] !== 255 || px[k + 2] !== 255) off++;
+    assert(off === 0, `display flat: every pixel pure white, ${off} were not`);
+  },
+
   async 'document: an unknown "@name" and an unknown system type fail with what exists'() {
     let threw = null;
     try { await runDoc(base({ x: { type: 'nope' } })); } catch (e) { threw = e; }

@@ -1,0 +1,8 @@
+{
+  "name": "doc-file",
+  "width": 32, "height": 32, "fps": 30, "loop": 0, "seed": 1,
+  "systems": {
+    "fill": { "type": "shader", "fs": "file:fill.wgsl", "params": { "v": 0.25 } }
+  },
+  "display": { "flat": true }
+}

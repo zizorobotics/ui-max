@@ -13,14 +13,19 @@ derive from; code is the escape hatch. Both run, capture, inspect and compress t
    (a runnable piece whose `piece.json` records what it was derived from).
 1. `python tools/analyze.py arena-<id>` → `trace.json` next to the reference: size, loop, 1-bit or not,
    palette, dot/blob statistics, rotation and translation per frame, arm counts by radius, grain, and
-   `hints` naming the process the numbers suggest. Read it before writing a line.
+   `hints` naming the process the numbers suggest. Read it before writing a line, and look at the reference
+   itself: hints and the vibe guess are suggestions (a centred still can trigger spiral or ring hints).
 2. Write the piece as a **process** that produces the look (a sprinkler on a turntable, toner on a drum,
    slime mould on agar), not a formula that paints it. Keep irregularities. Messy art, clean engine.
-3. `node tools/capture.mjs sketches/<family>/<piece> --frames 0,60,150` → `renders/frame_*.png` + `render.gif`, on the GPU.
+3. `node tools/capture.mjs sketches/<family>/<piece> --frames 0:12` → `renders/frame_*.png` + `render.gif`, on the GPU.
+   Consecutive frames give the comparer motion; add spot frames (`--frames 0:12,60,150`) for the rest of the loop.
+   A capture with shader or GPU errors fails (non-zero exit) instead of leaving blank frames.
 4. `node tools/inspect.mjs sketches/<family>/<piece> --frame 60` → every pass of the frame as a PNG with statistics;
    `--stats` for numbers only; `--describe` prints the piece as data; `--rules` lists the vocabulary.
 5. `python tools/compare.py sketches/<family>/<piece>` → `renders/compare.png` (reference over yours, averages,
-   radial profiles, metrics) and `compare.gif`. Look at the picture; the numbers find what is off.
+   radial profiles, the measures, a region map of where the two differ, metrics) and `compare.gif`. Look at the
+   picture: the numbers find what is off, and the eye decides. A higher overall can be a step back (two bots kept a
+   lower-scoring version because it was closer); the region map shows where shape and placement differ.
 6. Change the process, not the numbers. Repeat. Keep the result as a recipe (`recipes/`) when it is right.
 
 ## Choosing: the order of moves
@@ -68,18 +73,31 @@ runDocument(await (await fetch(new URL('piece.json', import.meta.url))).json());
 ```
 - `"$name"` anywhere reads the parameter `name` every frame (sliders in the preview, `?p.name=` in the URL).
 - `camera`: `{ orbit: { radius, height, turns, tilt } }` (a circle over the loop), `{ preset: 'front'|'back'|'top'|'side'|'iso'|'low', distance }`,
-  `{ dolly: { from, to, ease } }`, `{ keys: [{ t, position, target, fov }] }`, `{ stage2d: true }` (pixels, 2D), plus `fov`.
-- `systems`: `particles` (below), `trailField`, `fluid`, `reaction`, `automaton` (fields, below). A particle system's
-  `resources: { trail: "trail" }` binds that field's current texture under the name `trail` for its rules.
-  `deposit: "trail"` also draws the particles into that field. `emit: N` is a one-time population; `rate` on an
-  emitter is particles per second. `draw: { into: "none" }` keeps a system off the HDR image (it only deposits).
+  `{ dolly: { from, to, ease } }` (any easing name), `{ keys: [{ t, position, target, fov }] }`, plus `fov`. `{ stage2d: true }`
+  is a 2D stage in the piece's pixels: world x = pixel x, world y = **minus** pixel y, and a particle's `size` is its radius in pixels.
+- `systems`: `particles` (below), `trailField`, `fluid`, `reaction`, `automaton` (fields, below), and the drawing systems
+  `shader`, `strokes`, `glyphs`, `text3d`, `image`. A particle system's `resources: { trail: "trail" }` binds that field's
+  current texture under the name `trail` for its rules. `deposit: "trail"` also draws the particles into that field.
+  `"emit": N` on the system is a one-time population of its first emitter; `"emit": N` on an emitter fills that emitter;
+  `rate` on an emitter is particles per second. `draw: { into: "none" }` keeps a system off the image (it only deposits).
+- Particle options in a document, beyond the example: `shade` soft | disc | glow | ring | square | point, or a custom WGSL
+  `fn shade(…)` string; `size` in world units (`screenSpace: true`: a pixel half-width); `blend` additive | alpha | premultiplied
+  | max; `sort: "depth"` with `blend: "premultiplied"` is the smoke setup (back to front). The stock shades multiply alpha by
+  brightness (`aux.w`), so a darker particle is also more transparent. Emit-phase rules see the emitter's randoms `r`, which
+  correlate with position: hash the position for independent randoms.
+- An inline rule's top-level keys override its `params` and take drivers like any rule:
+  `{ "id": "hold", "rule": { "phase": "post", "params": { "radius": 1 }, "wgsl": "…" }, "radius": { "driver": "keys", … } }`.
 - Systems draw in document order (later over earlier). `"into": "name"` (particles: `"draw": { "into": "name" }`) draws
   into a layer instead of the image; `"@name"` in post params or another system's options reads that layer, or an image
-  declared at the top: `"images": { "scan": "scan.jpg" }` (a path relative to the piece).
+  declared at the top: `"images": { "scan": "scan.jpg" }` (relative to the document).
 - `{ "type": "shader", "fs": "@fragment fn fs(i: VSOut) -> @location(0) vec4f { … }", "params": { "k": 1 }, "inputs": { "src": "@layer" }, "blend": "alpha" }`
   is a full-screen WGSL layer as data (`U.k` live and drivable, the textures by name, samplers `linear` / `nearest`): a
-  gradient, a pattern, a custom composite, without leaving the document.
-- `post`: a chain of `[name, params]` from the finishing kit; `display`: tone map and exposure, always last.
+  gradient, a pattern, a custom composite, without leaving the document. A long shader lives in its own file next to the
+  piece: `"fs": "file:lace.wgsl"` (any string `"file:…"` in a document loads that file, through `runDocumentAt(url)`, which
+  new pieces use).
+- `post`: a chain of `[name, params]` from the finishing kit; `display`: tone map and exposure, always last. Flat, pixel, 1-bit
+  and paper pieces want `"display": { "flat": true }` (no tone map, no dither): the default AgX maps paper white to 229.
+- Match the reference's timing: `fps` may be fractional (12.5 for an 80 ms gif), so motion numbers compare.
 - Derive: `node -e` or a bot script with `import { derive } from 'lib/engine/paths.js'`:
   `derive(doc, { 'systems.ink.emitters[0].shape': 'torus', 'systems.ink.rules[0].strength': 2 }, { name: 'ring-torus' })`
   returns a new document with `derivedFrom` recorded. `listPaths(doc)` lists every editable value.
@@ -197,9 +215,13 @@ screenPass(graph, { name: 'mine', out, inputs: { src: hdr }, params: { amount: 0
     let c = textureSample(src, linear, i.uv).rgb;            // samplers: linear, nearest; F: frame uniforms; U: your params
     return vec4f(mix(c, U.tint, U.amount * snoise2(i.pos.xy * 0.01 + F.time)), 1.0); }` });
 ```
-WGSL has `#include <math>`, `<hash>` (pcg, rand1/2/3, ign), `<noise>` (snoise2/3, fbm2/3, curl3, worley2),
-`<color>` (luma, srgb, tonemap_agx/aces, oklab), `<sdf>` (the distance-field library), all already included in
-screenPass and particle shaders.
+WGSL has `#include <math>` (`PI`, `TAU`, `INV_PI`, rot2, sat3, remap, smootherstep, rotate_axis, basis), `<hash>` (pcg,
+rand1/2/3, hash12/13/22/33, ign), `<noise>` (snoise2/3, fbm2/3, curl3, worley2), `<color>` (luma, srgb, tonemap_agx/aces, oklab),
+`<sdf>` (the distance-field library: `sd_*` 3D, `sd2_*` 2D shapes such as sd2_circle, sd2_box, `op_*`). Screen passes, `shader`
+systems and SDF passes include all five; particle shaders include all but `<sdf>` (add `#include <sdf>` in `extraWGSL`).
+Don't redeclare their names (a second `PI` is a compile error). Two traps on this GPU: inside non-uniform control flow (an
+`if` that depends on the pixel) sample with `textureSampleLevel`, not `textureSample`; and don't index a uniform vector's
+components with a runtime value (`U.v[i]`): unroll it or use a `switch`.
 
 ## Particles
 ```js

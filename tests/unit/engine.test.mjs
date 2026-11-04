@@ -48,6 +48,17 @@ test('resolveQuality picks the tier and falls back web → master', () => {
   assert.equal(resolveQuality({}, 'web').scale, 1);
 });
 
+test('camera dolly takes any easing name (CSS, GSAP, drawn curves), not only the four built in', async () => {
+  const { Camera } = await import('../../lib/engine/camera.js');
+  const cam = new Camera();
+  cam.dolly([0, 0, 0], [10, 0, 0], 0.5, { ease: 'inOutCubic', target: [0, 0, -1] });
+  assert.ok(near(cam.position[0], 5), `inOutCubic at 0.5 is the midpoint, got ${cam.position[0]}`);
+  cam.dolly([0, 0, 0], [10, 0, 0], 0.25, { ease: 'power2.out', target: [0, 0, -1] });
+  assert.ok(near(cam.position[0], 10 * (1 - Math.pow(0.75, 3))), 'GSAP names');
+  cam.dolly([0, 0, 0], [10, 0, 0], 0.5, { ease: 'smooth', target: [0, 0, -1] });
+  assert.ok(near(cam.position[0], 5), 'the built-in names still work');
+});
+
 test('rng and noise are deterministic per seed', () => {
   const a = makeRng(42), b = makeRng(42), c = makeRng(43);
   const sa = [a(), a(), a.gauss()], sb = [b(), b(), b.gauss()];

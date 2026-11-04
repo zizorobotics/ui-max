@@ -30,6 +30,6 @@ test('recipes new derives a runnable piece with lineage and edits', () => {
     assert.equal(doc.name, 'ring-torus'); assert.equal(doc.seed, 11); assert.equal(doc.systems.ink.emitters[0].shape, 'torus');
     assert.equal(doc.recipe.derivedFrom, 'ring-ink'); assert.deepEqual(doc.derivedFrom.edits, ['systems.ink.emitters[0].shape', 'seed']);
     assert.ok(existsSync(join(out, 'sketch.js')) && existsSync(join(out, 'index.html')), 'sketch.js and index.html written');
-    assert.match(readFileSync(join(out, 'sketch.js'), 'utf8'), /runDocument/);
+    assert.match(readFileSync(join(out, 'sketch.js'), 'utf8'), /runDocumentAt\(new URL\('piece\.json', import\.meta\.url\)\)/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

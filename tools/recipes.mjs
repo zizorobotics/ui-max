@@ -88,7 +88,7 @@ if (isMain) {
     if (existsSync(join(dir, 'piece.json')) && !args.includes('--force')) throw new Error(`${relative(ROOT, dir)}/piece.json exists (add --force to overwrite)`);
     writeFileSync(join(dir, 'piece.json'), JSON.stringify(doc, null, 2) + '\n');
     const depth = relative(dir, join(ROOT, 'lib', 'engine', 'document.js')).split('\\').join('/');
-    writeFileSync(join(dir, 'sketch.js'), `// ${name}: derived from the recipe "${r.key}" (${r.rel})\nimport { runDocument } from '${depth}';\nrunDocument(await (await fetch(new URL('piece.json', import.meta.url))).json());\n`);
+    writeFileSync(join(dir, 'sketch.js'), `// ${name}: derived from the recipe "${r.key}" (${r.rel}); "file:x.wgsl" strings in piece.json load from this folder\nimport { runDocumentAt } from '${depth}';\nrunDocumentAt(new URL('piece.json', import.meta.url));\n`);
     if (!existsSync(join(dir, 'index.html'))) writeFileSync(join(dir, 'index.html'), readFileSync(join(ROOT, 'sketches', '_template', 'index.html'), 'utf8'));
     console.log(`${relative(ROOT, dir).split('\\').join('/')}: piece.json from "${r.key}" with ${Object.keys(edits).length} edit(s)${doc.ref ? `, ref ${doc.ref}` : ''}\n  next: node tools/capture.mjs ${relative(ROOT, dir).split('\\').join('/')} --frames 0,30,60`);
   } else if (cmd === 'check') {

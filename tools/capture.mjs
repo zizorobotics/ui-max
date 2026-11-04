@@ -17,10 +17,16 @@ const sketch = resolve(args.find((a) => !a.startsWith('--')) ?? '');
 if (!existsSync(join(sketch, 'index.html'))) { console.error('usage: node tools/capture.mjs <sketch dir> [--frames a:b] [--tier t] [--seed k] [--video]'); process.exit(1); }
 const piece = existsSync(join(sketch, 'piece.json')) ? JSON.parse(readFileSync(join(sketch, 'piece.json'), 'utf8')) : {};
 
+// "0:12" (a range, end excluded), "0:120:10" (with a step), "0,60,150", or mixed: "0:12,60,150"
 function parseFrames(s) {
-  if (!s) return null;
-  if (s.includes(':')) { const [a, b, st = 1] = s.split(':').map(Number); const out = []; for (let f = a; f < b; f += st) out.push(f); return out; }
-  return s.split(',').map(Number);
+  if (s == null || s === '') return null;
+  const out = [];
+  for (const part of String(s).split(',')) {
+    if (part.includes(':')) { const [a, b, st = 1] = part.split(':').map(Number); for (let f = a; f < b; f += st) out.push(f); }
+    else if (part.trim() !== '') out.push(Number(part));
+  }
+  if (out.some((f) => !Number.isFinite(f))) throw new Error(`--frames: cannot read "${s}" (use 0:12, 0,60,150 or 0:12,60,150)`);
+  return out;
 }
 
 // one browser on the GPU at a time: every capture waits for the GPU lock (re-entrant, so compress can call it)
@@ -32,8 +38,15 @@ async function captureLocked({ sketch, frames = null, tier = 'master', seed = nu
   const browser = await puppeteer.launch({ executablePath: findBrowser(), headless: headed ? false : 'new', protocolTimeout: 1800000,
     args: ['--enable-unsafe-webgpu', '--enable-features=Vulkan', '--ignore-gpu-blocklist', '--no-first-run', '--mute-audio'] });
   const page = await browser.newPage();
-  page.on('console', (m) => { if (m.type() === 'error') console.log('  [browser]', m.text().split('\n')[0]); });
-  page.on('pageerror', (e) => console.log('  [page error]', e.message));
+  // a shader that fails to compile or a GPU validation error must fail the capture, not leave a blank frame that looks fine
+  const gpuErrors = [];
+  page.on('console', (m) => {
+    if (m.type() !== 'error') return;
+    const text = m.text();
+    console.log('  [browser]', text.split('\n')[0]);
+    if (/\[wgsl error\]|uncaptured GPU error|Error while parsing WGSL|Invalid (ShaderModule|RenderPipeline|ComputePipeline|BindGroup)/.test(text)) gpuErrors.push(text.split('\n')[0]);
+  });
+  page.on('pageerror', (e) => { console.log('  [page error]', e.message); gpuErrors.push(`page error: ${e.message}`); });
   const rel = relative(ROOT, sketch).replace(/\\/g, '/');
   const extra = Object.entries(params).map(([k, v]) => `&p.${k}=${encodeURIComponent(v)}`).join('');
   const url = `${server.url}/${rel}/index.html?capture=1&tier=${tier}${seed != null ? `&seed=${seed}` : ''}${extra}${offscreen ? '&offscreen=1' : ''}${opt('inputs', null) ? `&inputs=${encodeURIComponent(opt('inputs'))}` : ''}${opt('flags', '') ? '&' + opt('flags', '') : ''}`;
@@ -72,7 +85,11 @@ async function captureLocked({ sketch, frames = null, tier = 'master', seed = nu
     run(join(outDir, 'render.mp4'), ['-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'slow', '-movflags', '+faststart', '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2']);
     run(join(outDir, 'render.webm'), ['-c:v', 'libvpx-vp9', '-pix_fmt', 'yuv420p', '-b:v', '0', '-crf', '24']);
   }
-  return { outDir, frames: frames.length, info };
+  if (gpuErrors.length) {
+    console.error(`\n  CAPTURE FAILED: ${gpuErrors.length} GPU / shader error(s); the frames may be blank or partial:\n    ${[...new Set(gpuErrors)].slice(0, 5).join('\n    ')}`);
+    process.exitCode = 1;
+  }
+  return { outDir, frames: frames.length, info, errors: gpuErrors };
 }
 
 const isMain = process.argv[1] && resolve(process.argv[1]).toLowerCase() === fileURLToPath(import.meta.url).toLowerCase();
