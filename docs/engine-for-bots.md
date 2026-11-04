@@ -345,8 +345,10 @@ post.display(graph, page, { tonemap: 'none' });      // paper is display-ready c
 `ink` is coverage: draw everything white on black (strokes `blend: 'max'` = one pen's union; `'additive'` = crossings stack and darken like
 ink). A dark drawing on light: `invert: true`. Three pens: `inks: ['#…', '#…', '#…']` read from r, g, b. White ink on black paper: tone
 '#111111', ink '#eeeeee'. `bleed` px the ink wicks (ragged along the grain), `dry` thin ink skips on the tooth, `fibre` (+ angle, scale),
-`age` (+ foxing), `skew` degrees the sheet leans in the scan, `vignette`, `noise`, `seed`, `boil`. Document: `"background": [0, 0, 0]`,
-systems drawn white, `"post": [["paper", {…}]]`, `"display": { "flat": true }`.
+`age` (+ foxing), `skew` degrees the sheet leans in the scan, `vignette`, `light: { angle, amount }` (a photographed sheet:
+the light falls off linearly toward `angle`, 0° darker to the right, 90° darker downward, 135° toward the bottom left),
+`noise`, `seed`, `boil`. Document: `"background": [0, 0, 0]`, systems drawn white, `"post": [["paper", {…}]]`,
+`"display": { "flat": true }`.
 
 Wet dye (watercolour, chemigrams, colour bloom, ink that ran): `bleed`, `run`, `spread`, `front` and `density` take one value per
 ink, `[r, g, b]`, so each ink behaves on its own:
