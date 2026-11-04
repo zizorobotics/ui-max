@@ -1,0 +1,470 @@
+{
+ "name": "smoke-fibres",
+ "width": 380,
+ "height": 380,
+ "fps": 12.5,
+ "loop": 100,
+ "seed": 7,
+ "camera": {
+  "dolly": {
+   "from": [
+    0,
+    0.15,
+    3.3
+   ],
+   "to": [
+    0,
+    0.1,
+    2.4
+   ],
+   "ease": "smooth"
+  },
+  "fov": 50
+ },
+ "background": [
+  0,
+  0,
+  0
+ ],
+ "systems": {
+  "dust": {
+   "type": "particles",
+   "capacity": 4000000,
+   "emit": 4000000,
+   "size": 0.35,
+   "screenSpace": true,
+   "blend": "premultiplied",
+   "sort": "depth",
+   "zrange": [
+    0.3,
+    8
+   ],
+   "shade": "smoke",
+   "mode": "streak",
+   "streak": {
+    "shutter": 1,
+    "min": 1,
+    "max": 8
+   },
+   "shadow": {
+    "light": [
+     0.6,
+     0.8,
+     -0.25
+    ],
+    "res": 256,
+    "slices": 32,
+    "bias": 1,
+    "absorb": 3,
+    "ambient": 0.035,
+    "intensity": 0.9,
+    "forward": 0.3,
+    "grain": 0.5,
+    "thin": 0.3
+   },
+   "emitters": [
+    {
+     "id": "ball",
+     "shape": "sphere",
+     "radius": 0.8,
+     "velocity": "none",
+     "life": [
+      30,
+      30
+     ],
+     "color": [
+      0.85,
+      0.85,
+      0.85,
+      0.022
+     ],
+     "color2": [
+      0.7,
+      0.7,
+      0.7,
+      0.022
+     ],
+     "palette": [
+      [
+       0.85,
+       0.85,
+       0.85,
+       0
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.15
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       1
+      ],
+      [
+       0.85,
+       0.85,
+       0.85,
+       1.4
+      ]
+     ],
+     "paletteBy": "noise",
+     "paletteScale": 2.2,
+     "paletteBlend": 1
+    }
+   ],
+   "rules": [
+    {
+     "rule": "curlFlow",
+     "scale": 1,
+     "speed": 0.6,
+     "mix": 0.25,
+     "strength": {
+      "driver": "keys",
+      "keys": [
+       [
+        0,
+        0.05
+       ],
+       [
+        0.1,
+        0.15
+       ],
+       [
+        1,
+        0.2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "ringA",
+     "rule": "vortexRing",
+     "axis": [
+      -0.35,
+      0.25,
+      1
+     ],
+     "radius": 0.62,
+     "core": 0.2,
+     "center": {
+      "driver": "keys",
+      "keys": [
+       [
+        0,
+        [
+         0.05,
+         0.05,
+         -0.4
+        ]
+       ],
+       [
+        0.15,
+        [
+         0.05,
+         0.05,
+         -0.4
+        ]
+       ],
+       [
+        0.32,
+        [
+         0,
+         0.1,
+         0.5
+        ]
+       ],
+       [
+        1,
+        [
+         0,
+         0.1,
+         0.5
+        ]
+       ]
+      ],
+      "interp": "linear"
+     },
+     "strength": {
+      "driver": "keys",
+      "keys": [
+       [
+        0,
+        0
+       ],
+       [
+        0.15,
+        0
+       ],
+       [
+        0.2,
+        2.6
+       ],
+       [
+        0.31,
+        2.6
+       ],
+       [
+        0.37,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "interp": "linear"
+     }
+    },
+    {
+     "id": "ringB",
+     "rule": "vortexRing",
+     "axis": [
+      0.3,
+      0.2,
+      1
+     ],
+     "radius": 0.6,
+     "core": 0.18,
+     "center": {
+      "driver": "keys",
+      "keys": [
+       [
+        0,
+        [
+         0.1,
+         0,
+         -0.4
+        ]
+       ],
+       [
+        0.56,
+        [
+         0.1,
+         0,
+         -0.4
+        ]
+       ],
+       [
+        0.73,
+        [
+         0.15,
+         0.05,
+         0.5
+        ]
+       ],
+       [
+        1,
+        [
+         0.15,
+         0.05,
+         0.5
+        ]
+       ]
+      ],
+      "interp": "linear"
+     },
+     "strength": {
+      "driver": "keys",
+      "keys": [
+       [
+        0,
+        0
+       ],
+       [
+        0.56,
+        0
+       ],
+       [
+        0.6,
+        2.6
+       ],
+       [
+        0.72,
+        2.6
+       ],
+       [
+        0.78,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "interp": "linear"
+     }
+    },
+    {
+     "id": "shape",
+     "rule": "morph",
+     "shapes": [
+      {
+       "sdf": "sphere",
+       "radius": 0.8
+      },
+      {
+       "sdf": "box",
+       "size": [
+        1.3,
+        1.25,
+        1.3
+       ],
+       "round": 0.06
+      }
+     ],
+     "band": [
+      -0.2,
+      0
+     ],
+     "blend": {
+      "driver": "keys",
+      "keys": [
+       [
+        0,
+        0
+       ],
+       [
+        0.03,
+        0
+       ],
+       [
+        0.08,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "interp": "linear"
+     },
+     "strength": {
+      "driver": "keys",
+      "keys": [
+       [
+        0,
+        10
+       ],
+       [
+        0.09,
+        10
+       ],
+       [
+        0.14,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "interp": "linear"
+     }
+    },
+    {
+     "rule": "contain",
+     "stiffness": 14,
+     "damping": 2,
+     "radius": {
+      "driver": "keys",
+      "keys": [
+       [
+        0,
+        0.85
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "rule": "jitter",
+     "strength": 0.12
+    },
+    {
+     "rule": "drag",
+     "k": 0.3
+    },
+    {
+     "id": "glow",
+     "rule": {
+      "phase": "update",
+      "params": {
+       "gain": 1
+      },
+      "wgsl": "p.aux.w = R.gain * (0.75 + 0.5 * p.misc.w);"
+     },
+     "gain": {
+      "driver": "keys",
+      "keys": [
+       [
+        0,
+        0
+       ],
+       [
+        0.02,
+        1
+       ],
+       [
+        0.88,
+        1
+       ],
+       [
+        0.95,
+        0.15
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "post": [],
+ "display": {
+  "tonemap": "aces",
+  "exposure": 1.3
+ },
+ "recipe": {
+  "family": "particle-matter",
+  "vibe": [
+   "dust & smoke"
+  ],
+  "reference": "arena-27848686",
+  "note": "smoke-rings-lit's dust drawn as fibrous matter instead of folded grey sheets. The same choreography (a 0.8 ball held to a thick skin by a morph, turned into a box over frames 3-8 and released at 14, churned by curl flow, rolled open by two vortex rings around frames 20-31 and 60-72, kept by a soft wall), with the material changed: 4M particles drawn as streaks (mode streak: each a 0.35 px fibre from where it was to where it is, 1 to 8 px long, exact sub-pixel coverage, so no post blur), a birth density laid by noise (palette alpha by noise: thin patches and holes carried by the material as it folds), and the shadow's grain (0.5: lit grains speckle the shade) and thin (0.3: veils thin away at their edges). Deeper shadow (absorb 3) from the upper right, a little ambient, ACES so unlit dust stays black; the camera a little closer. Reads as lit smoke and dust: a mottled ball, a ring with a dark hole at 24-33, fibrous veils. Misses: the box's hanging curtains, the swiss-cheese sheet of frames 9-17, and the late frames' big soft mass (ours is a tangle of veils); its mid-tone speckle is finer.",
+  "verified": "2026-11-04",
+  "metrics": {
+   "overall": 0.715,
+   "ink": 0.68,
+   "cover": 0.397,
+   "detail": 0.542,
+   "scale": 0.562,
+   "motion": 0.902,
+   "radial": 0.993,
+   "layout": 0.874,
+   "palette": 0.774,
+   "fg": 0.952,
+   "edges": 0.859,
+   "orientation": 0.918,
+   "colour": 0.961,
+   "grain": 1,
+   "region": 0.213
+  },
+  "metricsNote": "compare.py as of 2026-11-04 evening (region map); smoke-rings-lit scores 0.698 on the same version and machine",
+  "rounds": 18,
+  "eye": 55,
+  "derivedFrom": "smoke-rings-lit",
+  "comparer": "region map (day 3)",
+  "capture": {
+   "frames": "0:100"
+  }
+ }
+}

@@ -63,7 +63,7 @@ easy and hard pieces around them (end of the day-2-to-5 build, 2026-11-04).
 
 | vibe | share | before day 2 | measured: first try → after fixes | now | what caps it now |
 |---|---|---|---|---|---|
-| dust & smoke | 13% | 70 | 40 → 50 (lit smoke mass) | 60 | glowing additive dust is 70+; lit masses read as folded sheets, not fibrous veils |
+| dust & smoke | 13% | 70 | 40 → 50 → 55 (lit smoke mass; then as fibres) | 62 | glowing additive dust is 70+; lit masses now read as fibrous smoke (streaks, grain, veils); the cap is choreography: curtains, torn sheets, a mass that grows |
 | colour bloom | 6% | 75 | 70 (orb bleeding on paper) | 72 | marbled and liquid fields; the dye process is data now (paper run, shapes) |
 | signal & glitch | 8% | 70 | 50 → 65 (slit-scan smear) | 66 | pixel sorting and datamosh; the seams' folds and colour placement |
 | noir line | 8% | 65 | 93 → 94 (swaying rings) | 76 | the easy end measured; wireframe terrain and dense diagrams cost more |
@@ -77,13 +77,14 @@ easy and hard pieces around them (end of the day-2-to-5 build, 2026-11-04).
 | pixel craft | 3% | 15 | 98 by transcription → 1.000 as data (house sheet) | 62 | irregular art is still transcription |
 | chrome & bevel | 4% | 15 | 25 → 38 (Amiga chrome) | 45 | a fluent hand: letters are placed stroke by stroke |
 
-Weighted by share: **before day 2 52 %** (the estimate); **measured first try 57 %**, **after the fixes 62 %**
-(the same thirteen references); **now 62 %** for the vibes as a whole. The target was 70 %. The estimates were high
-wherever the content is authored (lettering, notation, photographs, fibrous material) and low where it is process (flat
-editorial, pixel craft as data, noir line). What would close most of the gap, by weight × distance: paper & ink (19 %:
-lettering drawn as strokes from a handwriting model, notation read off a scan), dust & smoke (13 %: a fibrous, veiled
-material for lit masses), toner & grit (11 %: a pack of public-domain photographs to stand in), 1-bit & stipple (10 %:
-shreds that look torn, not cut), type as matter (8 %: per-row ribbon twists).
+Weighted by share: **before day 2 52 %** (the estimate); **measured first try 57 %**, **after the fixes 63 %**
+(the same thirteen references; 62 % before the fibre round on dust & smoke); **now 62 %** for the vibes as a whole. The
+target was 70 %. The estimates were high wherever the content is authored (lettering, notation, photographs) and low
+where it is process (flat editorial, pixel craft as data, noir line). What would close most of the gap, by weight ×
+distance: paper & ink (19 %: lettering drawn as strokes from a handwriting model, notation read off a scan), dust &
+smoke (13 %: the material is in; lit masses now need their choreography as data: curtains, sheets torn into holes, a
+mass that grows), toner & grit (11 %: a pack of public-domain photographs to stand in), 1-bit & stipple (10 %: shreds
+that look torn, not cut), type as matter (8 %: per-row ribbon twists).
 
 Day 2, as it lands:
 - **Drivers** (`drivers.js`, `curves.js`): pulsing, bursting and keyframed motion is now one value in the document
@@ -115,7 +116,7 @@ it as a recreation. Pieces in `sketches/calibration/`, notes per bot in the run'
 
 | vibe | reference | score | compare | what capped it | fixed since |
 |---|---|---|---|---|---|
-| dust & smoke | arena-27848686 (grey smoke mass, lit) | 40 | 0.78 | no self-shadowing in particle clouds; no vortex rings or shape morphs | self-shadowing, smoke rings, morphs, soft walls: re-measured **50** (0.698 vs E's 0.666 on today's comparer, `smoke-rings-lit`); the cap is now the material (fibrous veils) |
+| dust & smoke | arena-27848686 (grey smoke mass, lit) | 40 | 0.78 | no self-shadowing in particle clouds; no vortex rings or shape morphs | self-shadowing, smoke rings, morphs, soft walls: re-measured **50** (0.698 vs E's 0.666 on today's comparer, `smoke-rings-lit`); then the material: fibres along the real motion with exact sub-pixel coverage (`mode: "streak"`), the shadow's `grain` and `thin`, a birth density by noise: re-measured **55** (0.715, `smoke-fibres`, 18 rounds in 12 minutes from `smoke-rings-lit`): it reads as lit fibrous smoke, not paper; the cap is now the choreography (curtains, swiss-cheese sheets, the late mass) |
 | colour bloom | arena-2122734 (dark orb bleeding on paper) | 70 | 0.965 | no dye/bleed process in documents (a hand-written shader did it) | `paper` runs, pools, fans and bleeds per ink: one drawn circle + one paper step scores 0.846 (the shader 0.923 on the same comparer), `chemigram-run` |
 | signal & glitch | arena-263741 (slit-scan colour drag) | 50 | 0.763 | no drag/smear pass: the texture was guesswork in WGSL | `drag` with tears: re-measured **65** (0.782, `noise-smear`) in a 13-minute box; still off: the seams' S-folds, colour placement |
 | op & warp | arena-2886122 (lattice of capsules combed by a flow) | 55 | 0.86 | no instanced meshes in documents; no shadows or ambient occlusion | `instances` as a document system plus `ssao`: re-measured **60** (0.840, `glossy-lattice-cube`, 28 rounds in 17 minutes) |

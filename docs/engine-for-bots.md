@@ -101,10 +101,12 @@ the reference's whole length (`node tools/recipes.mjs verify` re-measures; a cod
 - **signal & glitch**: `noise-smear` (0.784, 65: smear streaks with torn seams), `noise-drag` (0.757, 50). `drag` (random,
   mean, strands; tears), `gradientMap` palettes (thermal, ironbow, nightvision …), `vhs`, `glitch`, `crt`, `scanlines`.
   Pixel sorting is still missing (strands stretch pixels, they don't sort them).
-- **dust & smoke**: `smoke-rings-lit` (0.698, 50: a lit ball rolled open by smoke rings), `smoke-ball` (0.681, 40),
-  `ring-ink`, `physarum`. Particles with curl and drag; for smoke `sort: "depth"`, `blend: "premultiplied"`,
-  `shade: "smoke"` and a `shadow`; `vortexRing`, `morph`, `contain`; `deposit` into trail fields. The cap: fibrous,
-  veiled dust (a lit mass reads as folded sheets).
+- **dust & smoke**: `smoke-fibres` (0.715, 55: the rings piece as fibrous lit dust), `smoke-rings-lit` (0.698, 50: the
+  same choreography as folded grey sheets), `smoke-ball` (0.681, 40), `ring-ink`, `physarum`. Particles with curl and
+  drag; for smoke `sort: "depth"`, `blend: "premultiplied"`, `shade: "smoke"` and a `shadow`; for dust you can see grain
+  in, `mode: "streak"` with the shadow's `grain` and `thin` and a birth density by noise; `vortexRing`, `morph`,
+  `contain`; `deposit` into trail fields. The cap: choreography (curtains, sheets torn into holes, a mass that grows),
+  not the material.
 - **colour bloom**: `orb-bleed` (0.923, a hand shader, 70), `chemigram-run` (0.846: one circle and one `paper` step). Per-ink
   `run`, `front`, `spread`, `bleed`, `density`; solve the dye colours from three sampled points. Soft orbs and blurred
   colour fields as data: `shape` with `feather`, radial or distance gradients in OKLab, `blend: "multiply"`.
@@ -351,8 +353,9 @@ cohere interact collideParticles density`; death `spawnOnDeath`. `only: 'kind'` 
 so no step carries a particle through a wall), `death`, or `neighbor`.
 Raw WGSL still works: `emit`, `update` and `shade` strings (see `sketches/demo/particle-field`), `extraWGSL` for helpers.
 `Particle { pos, life, vel, age, color, misc, aux, kind, seed, flags, cell }`; `misc.y` scales the sprite, `aux.w` is
-brightness, `misc.x` the segment length in `mode: 'segment'`. `await ps.counts()` reports dead/alive/nanKilled/events
-(tests and tools only); `ps.describe()` is the system as data.
+brightness, `misc.x` the segment length in `mode: 'segment'`. **Draw modes:** `sprite` (default), `point`, `segment`
+(a quad along the velocity), `streak` (fibres along the real motion with exact sub-pixel coverage: see Smoke).
+`await ps.counts()` reports dead/alive/nanKilled/events (tests and tools only); `ps.describe()` is the system as data.
 
 ## Smoke: lit dust
 Dense dust is lit matter, not light: draw it as occluding smoke and let it shadow itself.
@@ -383,8 +386,50 @@ Dense dust is lit matter, not light: draw it as occluding smoke and let it shado
   Set `strength` to 0 to let the flow take over.
 - CPU: `ctx.noise.curl3(x, y, z)` is a divergence-free flow (no hand-written differences); `ctx.noise.noise3d`
   returns the value and gradient.
-- Recipe: `smoke-rings-lit` (dust & smoke): a lit dust ball that becomes a box and is rolled open by two rings. The
-  material is the cap: it reads as folded sheets where fibrous dust has soft veils.
+- Recipe: `smoke-rings-lit` (dust & smoke): a lit dust ball that becomes a box and is rolled open by two rings. Read
+  as folded grey sheets; `smoke-fibres` is the same piece drawn as fibrous dust (below).
+
+**Fibrous dust: fibres, grain, veils.** Sprites of 60 faint layers read as paper or plastic. Real dust is grains you can
+see: draw it as streaks, let the shadow speckle, let thin dust fade, and lay its density unevenly at birth.
+```json
+"dust": { "type": "particles", "capacity": 4000000, "emit": 4000000, "size": 0.35, "screenSpace": true,
+  "blend": "premultiplied", "sort": "depth", "shade": "smoke",
+  "mode": "streak", "streak": { "shutter": 1, "min": 1, "max": 8 },
+  "shadow": { "light": [0.6, 0.8, -0.25], "slices": 32, "bias": 1, "absorb": 3, "ambient": 0.035, "intensity": 0.9,
+              "forward": 0.3, "grain": 0.5, "thin": 0.3 },
+  "emitters": [{ "shape": "sphere", "radius": 0.8, "color": [0.85, 0.85, 0.85, 0.022],
+                 "palette": [[0.85, 0.85, 0.85, 0], [0.8, 0.8, 0.8, 0.15], [0.8, 0.8, 0.8, 1], [0.85, 0.85, 0.85, 1.4]],
+                 "paletteBy": "noise", "paletteScale": 2.2, "paletteBlend": 1 }], "rules": [ … ] },
+"post": [], "display": { "tonemap": "aces", "exposure": 1.3 }
+```
+- `mode: "streak"`: each particle is a fibre from where it was when the frame began to where it is: its real motion,
+  whatever moved it (flow, `vortexRing`, `morph`), not only its velocity. `streak`: `shutter` (the share of the frame's
+  motion, 1), `min` and `max` in pixels (min > 0 draws fibres where the dust barely moves, along its velocity; max caps
+  fast dust), `blur` (0 a fibre: ink grows with length; 1 motion blur: a dot's ink spread along), `soft` (edge
+  softness as a share of the half-width, 0.25). Live: drivers or `ps.rule('streak', {…})`.
+- Coverage is exact at any width: `size: 0.3` (the half-width) lays exactly 0.6 px of ink across a fibre and a 0.05 px
+  speck its πh², wherever it falls between pixels, so millions of sub-pixel grains add up smoothly with no dotted moiré
+  and no post `blur`. The shade's
+  colour at the centre is used (streaks are for fine dust; big soft sprites stay `sprite`). `max: 0` draws exact dots.
+- `shadow.grain` (0..1): a ray to the light finds a gap or it doesn't. Each particle (by a number fixed for its life)
+  is lit fully or dimmed to T·(1 − grain); the mean stays T, so shadows keep their depth and turn to speckle: lit
+  grains scattered through the dark, as in the reference's holes. 0.5–0.7 for dust, 1 for black-and-white salt.
+- `shadow.thin` (0 off): a particle keeps smoothstep(0, thin × the cloud's typical density, the density round it) of
+  itself (the map's own density, against the density the dust sits in). Veils thin away at their edges, stray grains
+  vanish, a crumpled sheet turns to wisps. 0.3–0.6.
+- A fibre carries 3–8× a sprite's ink (2hL + πh² px², h the half-width, L the length), so cut alpha when you switch:
+  aim for 5–8 layers, count × alpha × (2hL + πh²) ≈ 5–8 × the mass's area in pixels (`smoke-fibres`: 4M × 0.022 ×
+  0.64 of palette alpha × 3.9 px² over 38k px ≈ 6). Twelve or more turns it opaque and hides its holes and rings.
+  `absorb` 2–3 then gives the mass a terminator; at 1 the light runs through thin dust and the ball goes flat.
+- Unlit dust must stay black: `display.tonemap: "aces"` (AgX lifts 0.01 to mid-grey, so shadowed dust reads as grey
+  felt); then `ambient` 0.02–0.04 gives the shade dark greys, as a lit reference has.
+- Holes and mottling that travel with the dust: a birth `palette` whose alpha runs 0 → 1.4 by noise
+  (`paletteBy: "noise"`, `paletteBlend: 1`); `paletteScale` sets their size. A sheet then tears where it was thin.
+- Count and alpha set the grain: 1M × 0.12 opaque fibres read as fleece; 4M × 0.02–0.05 as lit veils with fine
+  speckle in the shade (at 380²). Fibres follow the flow, so `curlFlow` and rings comb them. Long, soft fibres
+  (`max` 12+, `soft` 0.5) read as motion blur rather than fibre.
+- A slab pattern on surfaces oblique to the light: `slices: 32`, `bias: 1`.
+- Cost at 380²: 1M streaks 1.6 ms a frame, 4M 5.7 ms (draw 2.9, shadow 1.3).
 
 ## Fields
 ```js
