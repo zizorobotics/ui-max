@@ -54,24 +54,36 @@ The yardstick: a bot, one reference, twenty to thirty minutes, a result that hol
 comparer and by eye. Shares are of the 389 on-target pieces. "Before day 2" is the estimate made from the repo on
 2026-11-04 (weighted 53%, rounded down to 50 because the comparer could not measure edge hardness, orientation or
 palette, and nothing could move without hand-written frame code). The honest ceiling is about 90: pixel craft, hand
-lettering and dense hand-drawn scores are authoring, not process. These are estimates until the calibration round
-measures them.
+lettering and dense hand-drawn scores are authoring, not process.
 
-| vibe | share | before day 2 | after day 2 | what caps it now |
-|---|---|---|---|---|
-| dust & smoke | 13% | 70 | | no 3D volume solver, no mesh or point-cloud emission |
-| colour bloom | 6% | 75 | | nothing structural; reflections for liquid sheen |
-| signal & glitch | 8% | 70 | | pixel sorting and datamosh missing; palette maps are hand-written |
-| noir line | 8% | 65 | | hairlines are one pixel and aliased; no stroke helper |
-| op & warp | 4% | 65 | | a line field bending around a solid is custom work |
-| flat editorial | 5% | 60 | | typographic layout is several textures composited by hand |
-| 1-bit & stipple | 10% | 55 | | ordered dither only: no error diffusion, hatching or form-following stipple |
-| type as matter | 8% | 55 | | no per-glyph layout, no letter geometry |
-| toner & grit | 11% | 45 | | no collage compositor, no one-line scan loading |
-| scan & relief | 2% | 40 | | heightfield lighting is custom WGSL |
-| paper & ink | 19% | 30 | | the content is drawing; no stroke helper, no paper compositor, no ink process |
-| pixel craft | 3% | 15 | | the pipeline exists; the pixels have to be drawn |
-| chrome & bevel | 4% | 15 | | no environment reflections, no text extrusion |
+"Measured" is one reference per vibe (the calibration set's medium piece unless it misfit), recreated by a fresh bot from
+the manual alone in a 30-minute box or 8 rounds, scored by eye: the first try, then the same reference after the fix round
+built for what the first try lacked. "Now" is the estimate for the vibe as a whole, from those measurements and the
+easy and hard pieces around them (end of the day-2-to-5 build, 2026-11-04).
+
+| vibe | share | before day 2 | measured: first try → after fixes | now | what caps it now |
+|---|---|---|---|---|---|
+| dust & smoke | 13% | 70 | 40 → 50 (lit smoke mass) | 60 | glowing additive dust is 70+; lit masses read as folded sheets, not fibrous veils |
+| colour bloom | 6% | 75 | 70 (orb bleeding on paper) | 72 | marbled and liquid fields; the dye process is data now (paper run, shapes) |
+| signal & glitch | 8% | 70 | 50 → 65 (slit-scan smear) | 66 | pixel sorting and datamosh; the seams' folds and colour placement |
+| noir line | 8% | 65 | 93 → 94 (swaying rings) | 76 | the easy end measured; wireframe terrain and dense diagrams cost more |
+| op & warp | 4% | 65 | 55 → 60 (capsule lattice) | 64 | the reference's exact flow can't be recovered; contact shadows only via ssao |
+| flat editorial | 5% | 60 | 88 (KUNST poster, after the shape system) | 85 | typefaces not on this machine; measuring many fragments |
+| 1-bit & stipple | 10% | 55 | 55 → 55 (heap of pattern shreds) | 66 | shreds read as swatches, not rags; lit forms through a screen are near 0.87 |
+| type as matter | 8% | 55 | 45 → 45 (warped type with an echo) | 58 | a row that twists like a ribbon but keeps its block |
+| toner & grit | 11% | 45 | 45 → 55 (blue riso zine) | 58 | the reference's own photographs (stand-ins hold the region map near 0) |
+| scan & relief | 2% | 40 | 30 (lace on a photo) | 40 | the photograph is the subject |
+| paper & ink | 19% | 30 | 60 → 66 (score with a fan) | 55 | hand lettering, clefs and annotations; rhythms picked unless transcribed |
+| pixel craft | 3% | 15 | 98 by transcription → 1.000 as data (house sheet) | 62 | irregular art is still transcription |
+| chrome & bevel | 4% | 15 | 25 → 38 (Amiga chrome) | 45 | a fluent hand: letters are placed stroke by stroke |
+
+Weighted by share: **before day 2 52 %** (the estimate); **measured first try 57 %**, **after the fixes 62 %**
+(the same thirteen references); **now 62 %** for the vibes as a whole. The target was 70 %. The estimates were high
+wherever the content is authored (lettering, notation, photographs, fibrous material) and low where it is process (flat
+editorial, pixel craft as data, noir line). What would close most of the gap, by weight × distance: paper & ink (19 %:
+lettering drawn as strokes from a handwriting model, notation read off a scan), dust & smoke (13 %: a fibrous, veiled
+material for lit masses), toner & grit (11 %: a pack of public-domain photographs to stand in), 1-bit & stipple (10 %:
+shreds that look torn, not cut), type as matter (8 %: per-row ribbon twists).
 
 Day 2, as it lands:
 - **Drivers** (`drivers.js`, `curves.js`): pulsing, bursting and keyframed motion is now one value in the document
