@@ -1,0 +1,19 @@
+{
+  "name": "scan-relief-34106289",
+  "ref": "arena-34106289",
+  "vibe": ["scan & relief"],
+  "note": "Barbara T. Smith, An Awakening (lace and face): lace laid on a printed photo on the copier glass. Process: a smooth photo tone field (the face under a hat brim), a lace heightfield (veil embroidery in rows round the crown, a Chantilly shawl with a scalloped eyelash edge, an embroidered strip), the copy (the photo's 2 px screen, white thread over it, dark eyelet holes), then the thread lit by a raking lamp (relief), the copier's tone ramp measured from the reference (gradientMap), fine grain and a slight softness. Refuses: hard black, any colour beyond the warm grey-green ramp, bloom.",
+  "width": 1200, "height": 1941, "fps": 1, "loop": 0, "seed": 3,
+  "systems": {
+    "photo": { "type": "shader", "fs": "file:photo.wgsl", "params": { "face": 0.72, "veil": 0.83 }, "into": "photo", "blend": "opaque" },
+    "lace": { "type": "shader", "fs": "file:lace.wgsl", "params": { "k": 1 }, "into": "lace", "blend": "opaque" },
+    "page": { "type": "shader", "fs": "file:page.wgsl", "inputs": { "photo": "@photo", "lace": "@lace" },
+              "params": { "paper": 0.875, "screen": 2.87, "screenAngle": 0.436, "screenAmp": 0.15, "white": 0.835, "hole": 0.45, "veilHole": 0.5 }, "blend": "opaque" }
+  },
+  "post": [
+    ["relief", { "height": "@lace", "strength": 2.0, "azimuth": 135, "elevation": 35, "ambient": 0.6, "sheen": 0.03, "cavity": 0.3, "radius": 1 }],
+    ["gradientMap", { "stops": [[0.39, "#6b6356"], [0.47, "#7f7869"], [0.59, "#9e9788"], [0.68, "#b4ad9d"], [0.76, "#cac2b2"], [0.82, "#d7d0c0"], [0.85, "#dfd7c9"], [0.875, "#e1ddd9"]] }],
+    ["silver", { "amount": 0.15, "size": 1, "crystals": 8, "mono": 1, "still": 1 }]
+  ],
+  "display": { "tonemap": "none", "exposure": 1 }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "dust-smoke-27848686",
+  "ref": "arena-27848686",
+  "width": 380, "height": 380, "fps": 12.5, "loop": 100, "seed": 7,
+  "camera": { "dolly": { "from": [0, 0.15, 3.6], "to": [0, 0.1, 2.8], "ease": "smooth" }, "fov": 50 },
+  "background": [0, 0, 0],
+  "systems": {
+    "dust": {
+      "type": "particles", "capacity": 3000000, "emit": 3000000,
+      "size": 0.8, "screenSpace": true, "blend": "premultiplied", "sort": "depth", "zrange": [0.3, 8],
+      "shade": "fn shade(p: Particle, uv: vec2f, depthFade: f32) -> vec4f { let a = smoothstep(1.0, 0.4, length(uv)) * p.color.a; return vec4f(p.color.rgb * p.aux.w * a, a); }",
+      "emitters": [
+        { "id": "ball", "shape": "sphere", "radius": 0.8, "velocity": "none", "life": [30, 30],
+          "color": [0.85, 0.85, 0.85, 1], "color2": [0.7, 0.7, 0.7, 1] }
+      ],
+      "rules": [
+        { "rule": "curlFlow", "scale": 1.2, "speed": 0.6, "mix": 0.25,
+          "strength": { "driver": "keys", "keys": [[0, 0.05], [0.1, 0.35], [1, 0.45]] } },
+        { "id": "hold", "rule": { "phase": "update", "params": { "r": 0.85, "k": 14.0 },
+            "wgsl": "let $r = length(p.pos); if ($r > R.r) { p.vel -= p.pos / $r * ($r - R.r) * R.k * dt; }" },
+          "r": { "driver": "keys", "keys": [[0, 0.8], [1, 1.0]] } },
+        { "rule": "drag", "k": 0.3 },
+        { "id": "light", "rule": { "phase": "update",
+            "params": { "light": [0.6, 0.8, -0.2], "radius": 0.9, "k": 9.0, "ambient": 0.003, "key": 0.27, "gain": 1, "alpha": 0.035 },
+            "wgsl": "let $l = normalize(R.light); let $b = dot(p.pos, $l); let $c = dot(p.pos, p.pos) - R.radius * R.radius; let $h = $b * $b - $c; var $path = 0.0; if ($h > 0.0) { let $s = sqrt($h); $path = max(-$b + $s - max(-$b - $s, 0.0), 0.0); } let $v = 0.75 + 0.5 * p.misc.w; p.aux.w = R.gain * (R.ambient + R.key * exp(-R.k * $path)) * $v; p.color.a = R.alpha;" },
+          "radius": { "driver": "keys", "keys": [[0, 0.85], [1, 1.05]] },
+          "gain": { "driver": "keys", "keys": [[0, 0], [0.02, 1], [0.88, 1], [0.95, 0.15], [1, 0]] } }
+      ]
+    }
+  },
+  "post": [["blur", { "radius": 0.7 }]],
+  "display": { "tonemap": "agx", "exposure": 1.0 }
+}
