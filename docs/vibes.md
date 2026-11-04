@@ -1,0 +1,83 @@
+# Vibes
+
+Families (`docs/families.md`) group the collection by medium and subject. Vibes group it by feel, and they cut
+across families: a dither ring and a xerox print share a vibe, a chrome logo and a Swiss poster do not. A bot
+picks a vibe before it picks a process, and the comparer should be able to tell which vibe a frame has.
+
+Read from every family sheet, the calibration set and the bonus pack on 2026-11-04. Tone and chroma are counted
+over all 389 on-target pieces (manifest); grain, detail and motion come from the 77 traces.
+
+## The thirteen vibes
+
+| vibe | the feel | what the eye sees (mechanics) | where it lives | today |
+|---|---|---|---|---|
+| **noir line** | precise, cosmic, instrument-like, quiet | thin bright lines on black; radial and concentric forms; wireframes; sparse (foreground 5–16 %); little or no grain; slow rotation | line-geometry (14 of 24 dark), the noir half of score-diagram (~16), fourth-wall wire sheet | straightforward |
+| **paper & ink** | hand-made, scholarly, warm, patient | black ink on cream or aged paper; uneven line weight, bleed, tremor, slight skew; handwriting and lettering; the scan's fibre | score-diagram (69 of 89 light), plotter drawings, notation | needs the stroke helper and a paper compositor |
+| **toner & grit** | punk, urgent, cut with a knife | high contrast, clumped toner, streaks, threshold edges, misregistration, collage seams, cut-and-paste layers, photocopy generations | xerox-print, zine-flyer (18 of 21 light), Sheridan colour xerox | mostly straightforward; collage compositor and scan sources missing |
+| **1-bit & stipple** | crisp, engraved, patient, digital-handmade | pure two tones; pattern carries the shading (ordered dither, error diffusion, hatching, stipple that follows form); pixel grid; pulsing or rotating forms | dither-1bit (25 of 33 are gifs), the dotted letters of type-ascii, bonus "EN", "dither.gif" | straightforward for ordered dither; error diffusion, hatching and form-following stipple need additions |
+| **pixel craft** | deliberate, game-like, drawn pixel by pixel | hand-placed pixels, 1-bit sprites and portraits, scenes with props, grid-locked outlines | pixel-1bit (13) | technically straightforward; the drawing itself is the work |
+| **signal & glitch** | electric, nervous, broken machine | scanlines, chroma bleed, horizontal tearing, slit-scan streaks, pixel sorting, datamosh smears, test cards, thermal palettes; phosphor colours on black (25 of 32 dark) | glitch-signal, bonus thermal crowd | straightforward; pixel sorting and datamosh are additions |
+| **dust & smoke** | soft, volumetric, slow, organic | granular matter: dust streams, sand, smoke, point clouds, bursting sculptures; dark ground (32 of 47), warm gold or grey; motion blur and scattering | particle-matter, the smoke letters of type-ascii | straightforward (this is the engine's current default accent) |
+| **colour bloom** | dreamy, smooth, saturated-but-soft | banding-free gradients, blurred colour, marbling, latex and liquid sheen, rainbow visualisers; grain that varies with tone | chroma-field (7 of 23 high-chroma, the most colourful family) | straightforward |
+| **chrome & bevel** | 90s render, shiny, loud, plastic | raytraced metal letters, bevels, environment reflections, airbrushed scenes, checkered planes in space; 14 of 16 dark | chrome-logo | needs environment reflections and text extrusion |
+| **flat editorial** | restrained, modern, cartoon-flat | solid colours, hard edges, white space, grids, scattered or kinetic type; rays and blocks (Kamekura); no texture at all | editorial-poster (10 of 15 light), parts of type-ascii | mostly straightforward; typographic layout is thin |
+| **op & warp** | dizzying, rhythmic, scaly | repeated bands and stripes, moiré, warped grids, contour mazes, sliced and banded tubes and knots, rotating-square spirals; black and white | line-geometry warps, fourth-wall (all six), "Os font", differential line | mostly straightforward; the line field bending around a solid needs a normal output from the SDF pass |
+| **type as matter** | letters as stuff, not words | letters built from dots, smoke, particles, newsprint columns; warped and kinetic type; ASCII portraits | type-ascii (41), bonus "THANKS2000", generative-type2 | straightforward for dots, smoke, ASCII and warps; per-glyph layout and letter geometry missing |
+| **scan & relief** | a whisper, tactile, faint | light on light, lace and relief under raking light, low contrast, paper grain, faded texture | the quiet half of xerox-print (Lai, Munari, Smith, Martin) | needs heightfield normals; otherwise straightforward |
+
+Motion vibes cut across all of these: **drift** (slow rotation, orbit), **pulse** (rings and dither that breathe),
+**tear** (glitch jitter, scrolling scan), **flow** (fields, smoke), **burst** (kinetic type, explosions). Space vibes too:
+flat 2D, deep 3D, and the fourth-wall ambiguity where a solid and its line field do not agree.
+
+## What each vibe asks of the engine
+
+- **noir line**: hairline quality. Hardware lines are one pixel and aliased; the stroke helper (even width, antialiased, joins) makes the plotter and diagram lines read as drawn.
+- **paper & ink**: a *paper compositor* (paper tone, fibre, vignette, slight skew, ink bleed as blur-then-threshold) and the stroke helper with pressure and tremor. The content itself is the bot's drawing.
+- **toner & grit**: a *collage compositor* (hard masks with torn or cut edges, offset layers, drop shadow, misregistration per channel) and a one-line way to load a scan as a texture.
+- **1-bit & stipple**: a blue-noise or error-diffusion approximation, a hatch and line-screen pass, and stipple driven by a lit source (lit material → dither) so dots follow form.
+- **pixel craft**: nearest sampling, palette quantisation and integer scaling exist; the pipeline is a low-resolution Canvas2D drawing upscaled.
+- **signal & glitch**: a per-row pixel-sort pass and a flow-driven smear for datamosh; palette maps for thermal looks.
+- **dust & smoke**: soft particles against depth, mesh and point-cloud emission.
+- **colour bloom**: nothing new.
+- **chrome & bevel**: an environment map (procedural or image) in the lit material, and glyph outlines as geometry (text → distance field → extrusion).
+- **flat editorial**: typographic layout (lines, kerning, columns) and 2D vector shapes with crisp edges (the 2D SDF functions exist).
+- **op & warp**: a normal/depth output from the SDF pass so a line field can bend around a form; everything else is bands, repetition and displacement.
+- **type as matter**: per-glyph positions from the atlas, letter outlines as geometry.
+- **scan & relief**: normals from a heightfield texture in the lit material.
+
+## What every vibe asks of the comparer
+Edge hardness (gradient histogram), structure orientation (linear versus swirling), palette count and saturation,
+grain spectrum, foreground share and motion type. With those, "too soft for a gritty reference" is a number.
+
+## How close a bot gets, per vibe
+The yardstick: a bot, one reference, twenty to thirty minutes, a result that holds up next to the original by the
+comparer and by eye. Shares are of the 389 on-target pieces. "Before day 2" is the estimate made from the repo on
+2026-11-04 (weighted 53%, rounded down to 50 because the comparer could not measure edge hardness, orientation or
+palette, and nothing could move without hand-written frame code). The honest ceiling is about 90: pixel craft, hand
+lettering and dense hand-drawn scores are authoring, not process. These are estimates until the calibration round
+measures them.
+
+| vibe | share | before day 2 | after day 2 | what caps it now |
+|---|---|---|---|---|
+| dust & smoke | 13% | 70 | | no 3D volume solver, no mesh or point-cloud emission |
+| colour bloom | 6% | 75 | | nothing structural; reflections for liquid sheen |
+| signal & glitch | 8% | 70 | | pixel sorting and datamosh missing; palette maps are hand-written |
+| noir line | 8% | 65 | | hairlines are one pixel and aliased; no stroke helper |
+| op & warp | 4% | 65 | | a line field bending around a solid is custom work |
+| flat editorial | 5% | 60 | | typographic layout is several textures composited by hand |
+| 1-bit & stipple | 10% | 55 | | ordered dither only: no error diffusion, hatching or form-following stipple |
+| type as matter | 8% | 55 | | no per-glyph layout, no letter geometry |
+| toner & grit | 11% | 45 | | no collage compositor, no one-line scan loading |
+| scan & relief | 2% | 40 | | heightfield lighting is custom WGSL |
+| paper & ink | 19% | 30 | | the content is drawing; no stroke helper, no paper compositor, no ink process |
+| pixel craft | 3% | 15 | | the pipeline exists; the pixels have to be drawn |
+| chrome & bevel | 4% | 15 | | no environment reflections, no text extrusion |
+
+Day 2, as it lands:
+- **Drivers** (`drivers.js`, `curves.js`): pulsing, bursting and keyframed motion is now one value in the document
+  instead of frame code, for every vibe; the drawn-curve shapes also serve stroke paths. About two points overall.
+
+## Using this
+Pick the vibe first, then the process, then the finishing; the design note of a piece names all three and what the
+piece refuses to do (no bloom on a toner piece; no grain on a flat poster). The first calibration round should take
+one reference from each vibe rather than six from one family, so the engine's accent, if it has one, shows up early.

@@ -53,6 +53,46 @@ runDocument(await (await fetch(new URL('piece.json', import.meta.url))).json());
   `derive(doc, { 'systems.ink.emitters[0].shape': 'torus', 'systems.ink.rules[0].strength': 2 }, { name: 'ring-torus' })`
   returns a new document with `derivedFrom` recorded. `listPaths(doc)` lists every editable value.
 
+## Drivers: anything can move
+Any number in a document (a rule's strength, an emitter's rate, a post param, the camera's radius, a colour) may be a
+driver, evaluated every frame on the CPU. Nothing recompiles, and seeking to a frame equals playing up to it.
+```json
+"strength": { "driver": "lfo", "wave": "sine", "base": 1, "amp": 0.5, "cycles": 2 }
+"exposure": { "driver": "keys", "keys": [[0, 0.2], [0.5, 1.4], [1, 0.2]] }
+"radius":   { "driver": "noise", "base": 3, "amp": 0.4, "cycles": 3, "octaves": 2 }
+"rate":     { "driver": "envelope", "attack": 0.05, "decay": 0.2, "sustain": 0.3, "release": 0.3, "gate": [0.1, 0.4], "amp": 20000 }
+"glow":     { "driver": "follow", "source": "$level", "attack": 0.02, "release": 0.4 }
+"angle":    { "driver": "expr", "expr": "TAU * phase + 0.2 * sin(TAU * phase * 3)" }
+"spin":     { "value": "$spin", "drivers": [{ "driver": "lfo", "amp": 0.3 }, { "driver": "keys", "keys": [[0, 0], [0.1, 1]], "op": "mul" }] }
+```
+- **Time**: `over` is the loop phase 0..1 by default; `"time"` (seconds), `"frame"`, or `"$name"` (a slider, a scroll
+  position: keys over `"$scroll"` are scroll-driven animation). LFO and noise: `cycles` per loop (seamless) or `rate` in Hz.
+- **Output**: `base` + `amp` × signal, or `range: [lo, hi]`; `clamp: [lo, hi]`; vectors and `'#hex'` colours work anywhere.
+  LFO waves: sine, triangle, square (`duty`, `soft`), saw, sawDown, pulse. `unipolar: true` runs 0..1.
+- **Keys** are `[t, v]` or `{ t, v, tension, bias, continuity, slope, weight, in, out }`. `interp`: `smooth` (default: one
+  curve through every key, velocity continuous, flat at peaks, never overshooting), `natural` (C2, may overshoot),
+  `monotone`, `corners` (keys are where the motion turns), `fit` (many measured keys, `tolerance`), `linear`, `step`,
+  `ease` (each segment shaped by its key's ease: `[t, v, "outBack"]`; the default when a key names one). `wrap: true`
+  loops the curve seamlessly. Per key: `tension` 0 loose … 1 a sharp turn, `bias` −1 … 1 leans the slope on the outgoing
+  or incoming side, `continuity` 0 … 1 breaks the tangent, `slope` (dy/dx, or `[in, out]`), `weight` (handle reach as a
+  share of the span, 1/3 = Hermite, like After Effects' influence; or `[in, out]`), `in` / `out` free Bézier handles `[dx, dy]`.
+- **Eases** anywhere an ease is asked for: linear, smooth, smoother, in, out, inOut, in/out/inOut + Cubic, Quart, Quint,
+  Sine, Expo, Circ, Back, Elastic, Bounce; step; CSS `ease-in-out`, `cubic-bezier(0.4, 0, 0.2, 1)`, `steps(4)`; GSAP
+  `power2.out`; or a **drawn shape**: `{ "curve": [[0.06, 0.88]], "tension": 0.8 }` (the points are where the line
+  turns, (0,0) and (1,1) implied; `tension` 0 loose … 1 sharp, `flow` 0 a round arc … 1 flowing into straight runs, per
+  point as `[x, y, tension]` or `{ x, y, tension, bias, flow }`; add points for any shape; `mode: "smooth"` passes
+  through them instead).
+- **Stacks** apply in order: `op` add (default for lfo and noise), mul (envelope), replace (keys, expr, follow), with `amount`.
+- **Params** take stacks: `"params": { "spin": { "value": 1, "min": 0, "max": 4, "drivers": [...] } }`. Every `"$spin"`
+  reads the driven value; the slider moves the base.
+- **Live**: rule and emitter numbers, piece params, post params, camera, background, field step params, display.
+  Set once: capacity, size, shade, blend, grid (drive a size through a rule: `{ "id": "pulse", "rule": { "phase": "update", "params": { "s": 1 }, "wgsl": "p.misc.y = R.s;" }, "s": { "driver": "lfo", "base": 1, "amp": 0.4 } }`).
+- **See it**: `node tools/curve.mjs '<driver, ease or {"curves": {…}}>' --out renders/curve.png` draws the value over the
+  loop with keys and handles, and the velocity underneath (smooth = no jumps).
+- **Code pieces**: `const wobble = ctx.drive({ driver: 'lfo', amp: 0.3, cycles: 2 }); … wobble(t)`; from `drivers.js`:
+  `ease.outBack(x)`, `easeFn('power2.out')`, `bezier(0.4, 0, 0.2, 1)`; from `curves.js`: `graphCurve(points, opts).at(x)`,
+  `pathCurve(points, { mode: 'corners', tension: 0.5, closed })` (a drawn path as a polyline).
+
 ## A code piece
 
 ```js
@@ -73,8 +113,9 @@ runPiece(piece);
 `ctx` (same object every frame): `engine, width, height, scale, q` (resolved quality), `params`, `rng` / `noise`
 (seeded, CPU), `camera`, and factories: `ctx.particles(spec)`, `ctx.history()`, `ctx.accumulator()`, `ctx.fluid()`,
 `ctx.reaction()`, `ctx.automaton()`, `ctx.trailField()`, `ctx.mesh(geom)`, `ctx.instances(n)`, `ctx.primitives`,
-`ctx.source2d()`, `ctx.sdf(graph, opts)`, `ctx.bakeSDF(opts)`, `ctx.lit(opts)`, `ctx.lights`, `ctx.text(opts)`, `ctx.glyphs(opts)`.
-`t` (per frame): `frame, time, dt, phase` (0..1 through the loop), `seed, params, q`.
+`ctx.source2d()`, `ctx.sdf(graph, opts)`, `ctx.bakeSDF(opts)`, `ctx.lit(opts)`, `ctx.lights`, `ctx.text(opts)`, `ctx.glyphs(opts)`,
+`ctx.drive(spec)` (a driver as a function of `t`), `ctx.drivers`, `ctx.clock(frame)`.
+`t` (per frame): `frame, time, dt, phase` (0..1 through the loop), `fps, loop, seed, params` (driven), `q`.
 
 ## Cameras
 `ctx.camera.orbit({ turns: t.phase, radius: 4, height: 1 })`, `.dolly(from, to, t.phase, { ease: 'smooth' })`,

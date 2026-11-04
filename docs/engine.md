@@ -22,6 +22,8 @@ is the user's manual.
 | Shading | `litPipeline`: GGX + Smith + Schlick with up to 4 lights, hemisphere sky, emissive; cofactor normals; no shadow maps; FXAA for geometry edges | Enough light for a glowing object in the dark; not a PBR renderer. |
 | Text | Canvas2D → texture (sRGB, straight alpha), glyph atlases for ASCII pieces, `asciiPass`, `textOverlay` | Type is a family in the collection; rendering it inside WebGPU buys nothing. |
 | Pieces as data | `document.js`: systems, rules, emitters, camera moves, post chain and parameters as JSON with addressable paths; `derive(doc, edits)` records lineage | A bot's "template": the toroidal version of the circular-noise piece is one edit. Code pieces (`sketch.js`) remain the escape hatch. |
+| Drivers | any number in a piece is data that can move (`drivers.js`): keyframes, LFOs, seeded noise, ADSR envelopes and followers, safe expressions (no `eval`); stacks with Add / Mul / Replace and an amount; evaluated on the CPU each frame into rule and emitter uniforms, params, post params, camera, background and field steps; seeded by their path in the document; a follower integrates from frame 0, so seeking equals playback | Notch-style modifiers on every parameter with no recompile. Motion that a bot used to hand-code in `frame()` becomes one value. |
+| Curves | one evaluator (piecewise cubic Béziers, `curves.js`) behind easings, keyframes and drawn stroke paths: smooth through points (auto-clamped: velocity continuous, no overshoot), natural (C2, periodic when looping), monotone, corners (a shape by its turning points; per-bend tension, bias and flow; flowing bends meet straight runs with zero curvature), fit (Schneider), linear, step; per-key tension / continuity / bias (Kochanek–Bartels), slope, weight (After Effects influence) and free Bézier handles, kept inside their span so time never runs back | The user asked for curves "almost infinitely controllable" and smoother than After Effects': every common model in one place, and a plot (`tools/curve.mjs`) that shows the velocity so smoothness is checkable. |
 | Determinism | frame-based clock, fixed dt, seeded RNG; emission seeds derive from `(frame, emitter, k)`, never from the slot a particle lands in; a parameter edit restarts the run; the camera a piece sets in `frame()` is this frame's camera | Same seed and frame → identical pixels on the same GPU; captures are reproducible. Draw order within one depth bucket follows atomics, so alpha blending at identical depth can differ at the rounding level. |
 | Device loss | every GPU object is created through the registry with a `recreate()`; on `device.lost` the engine re-acquires a device, rebuilds, bumps a bind-group generation | Drivers reset, laptops switch GPUs, tabs get backgrounded. |
 | Errors | `getCompilationInfo()` reported with source lines; error scopes around each frame in debug mode; uncaptured-error handler | WGSL errors must point at the line. |
@@ -58,6 +60,8 @@ lib/engine/
   quality.js      tiers (master / web / mobile), budgets, auto selection (master on discrete GPUs)
   sketch.js       definePiece(), runPiece(): the piece contract, ctx factories, capture API, renderPasses, describe
   document.js     pieceFromDocument / runDocument: a piece from JSON; paths.js: getPath / setPath / derive / listPaths
+  drivers.js      DriverSet (per piece), keys / lfo / noise / envelope / follow / expr, stacks, ease / easeFn / bezier, drive()
+  curves.js       graphCurve (value curves), pathCurve (stroke paths), corners, fit, sample, easeCurve: pure, node-tested
 tools/
   serve.mjs       static server + live reload (SSE on file change)
   preview/        the preview tool page: load any piece, params, timeline, profiler overlay
@@ -65,12 +69,14 @@ tools/
   inspect.mjs     every pass of a frame as PNG + statistics; --describe (the piece as data); --rules (the vocabulary)
   compress.mjs    the compressor: measure tiers, pick live tier, bake video/poster, emit dist/
   evalpiece.mjs   run a JS snippet against a loaded piece on the GPU
+  curve.mjs       a driver or an easing as a PNG: value over the loop, keys and handles, velocity (no GPU)
   gpu-lock.mjs    one browser on the GPU at a time (every tool above runs under it)
   gpu-probe.mjs   what this machine's GPU stack supports
   analyze.py, compare.py   reference analysis (trace.json) and comparison metrics
 tests/
-  unit/           node --test: math, graph ordering, pool reclaim, quality selection, paths, the shell guard
-  gpu/            in-browser, one module per system (all.js merges them): kernel, particles, fields, sdf, shading
+  unit/           node --test: math, graph ordering, pool reclaim, quality selection, paths, drivers and curves, the shell guard
+  gpu/            in-browser, one module per system (all.js merges them): kernel, particles, fields, sdf, shading, drivers;
+                  node tools/test-gpu.mjs --module <name> runs one module alone (also one not yet in all.js)
 ```
 
 ## The piece contract (`definePiece`)
@@ -104,10 +110,10 @@ search is one flat loop). Keep both. Never test device loss with `about:gpucrash
 
 ## Status
 
-Built and tested on the RTX 5090: 50 GPU tests and 20 unit tests green. Demos: `particle-field` (code piece), `sdf-eye`,
+Built and tested on the RTX 5090: 52 GPU tests and 40 unit tests green. Demos: `particle-field` (code piece), `sdf-eye`,
 `ink-fluid`, `lit-tube`, `physarum` (document), `_template` (document). Measured: 1M particles emit + simulate + draw
 ≈ 1 ms; the eye at 1280×720 ≈ 0.8 ms; 20k boids with three neighbour rules ≈ 0.8 ms per frame.
 
-Not yet (next layers): drivers on parameters (keyframes, LFO, envelopes, audio), the inputs module (pointer, scroll,
-audio, video) with record/replay, the embed component and compressor v2, a runtime budget guard, glTF loading, mesh
-emission, SPH, shadow maps, text to SDF.
+Not yet (next layers): the inputs module (pointer, scroll, audio, video) with record/replay (drivers already run over
+any "$param", so an input becomes a driver's time base), the embed component and compressor v2, a runtime budget
+guard, glTF loading, mesh emission, SPH, shadow maps.

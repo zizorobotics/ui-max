@@ -1,5 +1,7 @@
 // Run the in-browser GPU tests (tests/gpu/) on the real GPU through headless Chrome/Edge.
-//   node tools/test-gpu.mjs [--headed] [--filter name]
+//   node tools/test-gpu.mjs [--headed] [--filter text] [--module name]
+//   --filter keeps the tests whose names contain the text; --module strokes loads tests/gpu/strokes.tests.js
+//   alone (a module that is not registered in tests/gpu/all.js yet, or one you want to run by itself).
 import puppeteer from 'puppeteer-core';
 import { startServer, findBrowser } from './browser.mjs';
 import { withGpuLock } from './gpu-lock.mjs';
@@ -7,7 +9,10 @@ import { withGpuLock } from './gpu-lock.mjs';
 const headed = process.argv.includes('--headed');
 const fi = process.argv.indexOf('--filter');
 const filter = fi > 0 ? process.argv[fi + 1] : '';
-await withGpuLock(`gpu tests${filter ? ` (${filter})` : ''}`, async () => {
+const mi = process.argv.indexOf('--module');
+const only = mi > 0 ? process.argv[mi + 1] : '';
+if (only && !/^[\w.-]+$/.test(only)) { console.error(`--module takes a file name in tests/gpu (strokes or strokes.tests.js), got "${only}"`); process.exit(1); }
+await withGpuLock(`gpu tests${only ? ` [${only}]` : ''}${filter ? ` (${filter})` : ''}`, async () => {
 const server = await startServer();
 const browser = await puppeteer.launch({
   executablePath: findBrowser(), headless: headed ? false : 'new', protocolTimeout: 600000,
@@ -20,7 +25,7 @@ page.on('console', (m) => {
   if (t === 'error' || t === 'warn') console.log(`  [browser ${t}] ${text.split('\n')[0]}`);
 });
 page.on('pageerror', (e) => console.log('  [page error]', e.message));
-await page.goto(`${server.url}/tests/gpu/index.html?filter=${encodeURIComponent(filter)}`);
+await page.goto(`${server.url}/tests/gpu/index.html?filter=${encodeURIComponent(filter)}${only ? `&module=${encodeURIComponent(only)}` : ''}`);
 await page.waitForFunction(() => window.__done === true, { timeout: 300000 });
 const results = await page.evaluate(() => window.__results);
 let fail = 0;

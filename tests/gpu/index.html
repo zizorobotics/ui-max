@@ -9,9 +9,16 @@
 <h3>engine gpu tests</h3>
 <div id="log"></div>
 <script type="module">
-import { tests } from './all.js';
 const q = new URLSearchParams(location.search);
 const filter = q.get('filter') || '';
+// ?module=strokes runs tests/gpu/strokes.tests.js alone (a module not registered in all.js yet)
+const only = q.get('module');
+let tests;
+if (only && /^[\w.-]+$/.test(only)) {
+  const file = only.endsWith('.js') ? only : `${only}.tests.js`;
+  try { ({ tests } = await import(`./${file}`)); }
+  catch (err) { tests = { [`${file}: module failed to load`]: async () => { throw err; } }; }
+} else ({ tests } = await import('./all.js'));
 const log = document.getElementById('log');
 window.__results = [];
 for (const [name, fn] of Object.entries(tests)) {
