@@ -88,10 +88,208 @@
   "single_pixel_share": 0.0
  },
  "motion": [],
+ "edges": {
+  "hardness": 1.0,
+  "hist": [
+   0.0,
+   0.0,
+   0.002,
+   0.002,
+   0.997
+  ],
+  "width_px": 0.8,
+  "width_p90": 0.9,
+  "blur_px": 0.02,
+  "contrast": 1.0,
+  "edge_share": 0.0121,
+  "samples": 2823,
+  "soft_share": 0.0,
+  "ramp_share": 0.017
+ },
+ "orientation": {
+  "rose": [
+   0.1534,
+   0.0277,
+   0.0149,
+   0.0104,
+   0.0128,
+   0.0146,
+   0.011,
+   0.0125,
+   0.0283,
+   0.0447,
+   0.021,
+   0.0115,
+   0.0148,
+   0.0269,
+   0.0277,
+   0.0196,
+   0.0247,
+   0.0394,
+   0.1593,
+   0.0536,
+   0.0311,
+   0.0277,
+   0.0264,
+   0.0211,
+   0.0155,
+   0.0124,
+   0.0205,
+   0.0284,
+   0.0107,
+   0.0063,
+   0.0056,
+   0.0095,
+   0.0112,
+   0.0095,
+   0.0121,
+   0.0233
+  ],
+  "bin_deg": 5,
+  "dominant": [
+   {
+    "angle": 90.4,
+    "share": 0.308
+   },
+   {
+    "angle": 0.2,
+    "share": 0.231
+   }
+  ],
+  "angle": 90.4,
+  "coherence": 0.594,
+  "linearity": 0.371,
+  "parallel": 0.153,
+  "radial": 0.004,
+  "tangential": 0.0,
+  "spiral": -0.023,
+  "centre": [
+   311.7,
+   339.1
+  ],
+  "centre_from": "foreground"
+ },
+ "palette_stats": {
+  "count": 2,
+  "label": "1-bit",
+  "colours": [
+   {
+    "hex": "#ffffff",
+    "share": 0.942,
+    "L": 1.0,
+    "C": 0.0
+   },
+   {
+    "hex": "#000000",
+    "share": 0.058,
+    "L": 0.0,
+    "C": 0.0
+   }
+  ],
+  "ends": null,
+  "two_tone": 1.0,
+  "exact_colours": 2,
+  "chroma_mean": 0.0,
+  "chroma_median": 0.0,
+  "chroma_p95": 0.0,
+  "colourfulness": 0.0,
+  "flatness": 1.0,
+  "lightness": {
+   "mean": 0.942,
+   "p5": 0.0,
+   "p95": 1.0
+  }
+ },
+ "strokes": {
+  "line_likeness": 0.838,
+  "ink_share": 0.059,
+  "polarity": "dark on light",
+  "dots": 0,
+  "shading": 0.0,
+  "levels": [
+   1.0,
+   0.0
+  ],
+  "length": 3327.0,
+  "density": 8.124,
+  "endpoints": 71,
+  "junctions": 83,
+  "strokes": 141,
+  "width": {
+   "median": 10.05,
+   "p10": 4.0,
+   "p90": 26.74
+  },
+  "width_var": 2.26,
+  "curvature": {
+   "turn_deg_per_px": 0.79,
+   "turn_p90": 2.89,
+   "straight_share": 0.415,
+   "wobble": 0.36
+  },
+  "elongation": 1.38,
+  "aspect": 9.3,
+  "samples": 2406
+ },
+ "grain": {
+  "amplitude": 0.0,
+  "size_px": 1.0,
+  "flat_share": 0.4
+ },
+ "pixel_grid": {
+  "size": 4,
+  "phase": [
+   0,
+   0
+  ],
+  "share": 1.0,
+  "score": 1.0,
+  "regions": []
+ },
+ "screen": null,
+ "gradient_stops": [
+  [
+   0.0,
+   "#000000"
+  ],
+  [
+   1.0,
+   "#ffffff"
+  ]
+ ],
+ "motion_type": "still",
  "hints": [
   "1-bit: render hard two-tone, no anti-aliasing (post.onebit)",
-  "radial structure, ~1 arms"
+  "hard edges (1.00, 10\u201390 % over 0.8 px): threshold or onebit, no bloom or blur",
+  "swirling, curving structure (linearity 0.37): curl / flow field, not straight lines",
+  "2 colours (#ffffff / #000000): onebit or posterize 2",
+  "lines ~2.5 art px wide on the 4-px grid: draw them pixel by pixel, not as strokes",
+  "drawn on a 4-px grid starting at (0, 0): draw at 1/4 size and scale up nearest (post.pixelate size 4); python tools/pixelgrid.py prints the art pixels"
  ],
+ "vibe_guess": {
+  "top": [
+   [
+    "pixel craft",
+    1.0
+   ],
+   [
+    "flat editorial",
+    0.84
+   ],
+   [
+    "type as matter",
+    0.75
+   ]
+  ],
+  "confidence": "high",
+  "basis": [
+   "pixel 4",
+   "label 1-bit",
+   "hard 1",
+   "dots 0"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ },
  "id": "arena-4351120",
  "family": "pixel-1bit",
  "role": "easy"

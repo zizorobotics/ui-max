@@ -1,0 +1,362 @@
+{
+ "size": [
+  1200,
+  1941
+ ],
+ "frames": 1,
+ "fps_est": null,
+ "loop_est": null,
+ "onebit": false,
+ "dark_background": false,
+ "foreground_share": 0.0271,
+ "luma": {
+  "mean": 0.7524,
+  "std": 0.104
+ },
+ "palette": [
+  {
+   "hex": "#bfb7a8",
+   "share": 0.298
+  },
+  {
+   "hex": "#ccc3b4",
+   "share": 0.216
+  },
+  {
+   "hex": "#afa99a",
+   "share": 0.195
+  },
+  {
+   "hex": "#d7d0c1",
+   "share": 0.174
+  },
+  {
+   "hex": "#e1ddd7",
+   "share": 0.117
+  }
+ ],
+ "detail": 0.102,
+ "spectrum": {
+  "scale": 0.3686,
+  "grain": 0.2998
+ },
+ "centroid": [
+  387.9,
+  1230.5
+ ],
+ "radial": {
+  "profile": [
+   0.087,
+   0.0636,
+   0.0705,
+   0.0664,
+   0.0568,
+   0.0386,
+   0.0205,
+   0.0127,
+   0.0105,
+   0.0056,
+   0.0015,
+   0.0009,
+   0.0007,
+   0.003,
+   0.0,
+   0.0
+  ],
+  "arms_by_ring": [
+   2,
+   1,
+   1,
+   1,
+   2,
+   3,
+   5,
+   1,
+   5,
+   20,
+   1,
+   1,
+   1,
+   null,
+   null
+  ]
+ },
+ "blobs": {
+  "count": 31038,
+  "size_median": 1.0,
+  "size_p90": 3.0,
+  "single_pixel_share": 0.678
+ },
+ "motion": [],
+ "edges": {
+  "hardness": 0.587,
+  "hist": [
+   0.007,
+   0.133,
+   0.388,
+   0.315,
+   0.157
+  ],
+  "width_px": 2.76,
+  "width_p90": 7.47,
+  "blur_px": 1.03,
+  "contrast": 0.311,
+  "edge_share": 0.1283,
+  "samples": 2670,
+  "soft_share": 0.14,
+  "ramp_share": 0.593
+ },
+ "orientation": {
+  "rose": [
+   0.1114,
+   0.0364,
+   0.0301,
+   0.0309,
+   0.0314,
+   0.0308,
+   0.0285,
+   0.0246,
+   0.0231,
+   0.0246,
+   0.0246,
+   0.0249,
+   0.0262,
+   0.0233,
+   0.0251,
+   0.0264,
+   0.032,
+   0.0459,
+   0.0923,
+   0.0467,
+   0.0247,
+   0.0183,
+   0.0178,
+   0.0184,
+   0.0145,
+   0.0128,
+   0.0143,
+   0.0122,
+   0.0143,
+   0.0132,
+   0.0148,
+   0.0117,
+   0.0127,
+   0.0161,
+   0.0171,
+   0.028
+  ],
+  "bin_deg": 5,
+  "dominant": [
+   {
+    "angle": 0.8,
+    "share": 0.223
+   },
+   {
+    "angle": 89.7,
+    "share": 0.242
+   }
+  ],
+  "angle": 0.8,
+  "coherence": 0.544,
+  "linearity": 0.487,
+  "parallel": 0.131,
+  "radial": 0.0,
+  "tangential": 0.148,
+  "spiral": -0.069,
+  "centre": [
+   387.9,
+   1230.5
+  ],
+  "centre_from": "foreground"
+ },
+ "palette_stats": {
+  "count": 4,
+  "label": "monochrome",
+  "colours": [
+   {
+    "hex": "#d9d2c5",
+    "share": 0.587,
+    "L": 0.864,
+    "C": 0.019
+   },
+   {
+    "hex": "#bbb3a4",
+    "share": 0.257,
+    "L": 0.77,
+    "C": 0.023
+   },
+   {
+    "hex": "#9f9889",
+    "share": 0.112,
+    "L": 0.674,
+    "C": 0.023
+   },
+   {
+    "hex": "#837c6d",
+    "share": 0.039,
+    "L": 0.566,
+    "C": 0.023
+   }
+  ],
+  "ends": null,
+  "two_tone": 0.844,
+  "exact_colours": null,
+  "chroma_mean": 0.0209,
+  "chroma_median": 0.023,
+  "chroma_p95": 0.0268,
+  "colourfulness": 11.0,
+  "flatness": 0.694,
+  "lightness": {
+   "mean": 0.807,
+   "p5": 0.638,
+   "p95": 0.905
+  }
+ },
+ "strokes": {
+  "line_likeness": 0.2,
+  "ink_share": 0.3009,
+  "polarity": "dark on light",
+  "dots": 20812,
+  "shading": 0.313,
+  "levels": [
+   0.815,
+   0.507
+  ],
+  "length": 326637.0,
+  "density": 140.236,
+  "endpoints": 37451,
+  "junctions": 27641,
+  "strokes": 16424,
+  "width": {
+   "median": 3.65,
+   "p10": 1.67,
+   "p90": 6.04
+  },
+  "width_var": 1.2,
+  "curvature": {
+   "turn_deg_per_px": 1.18,
+   "turn_p90": 4.18,
+   "straight_share": 0.286,
+   "wobble": null
+  },
+  "elongation": 2.44,
+  "aspect": 4.8,
+  "samples": 3759
+ },
+ "grain": {
+  "amplitude": 0.0562,
+  "size_px": 1.0,
+  "flat_share": 0.4
+ },
+ "pixel_grid": {
+  "size": 1,
+  "phase": null,
+  "share": 0.253,
+  "score": 0.004,
+  "regions": []
+ },
+ "screen": {
+  "period": 2.03,
+  "angles": [
+   -70.6,
+   19.6
+  ],
+  "power": 0.05,
+  "peaks": [
+   {
+    "period": 2.03,
+    "angle": 19.6,
+    "power": 0.05
+   },
+   {
+    "period": 2.02,
+    "angle": -70.6,
+    "power": 0.036
+   },
+   {
+    "period": 2.52,
+    "angle": 24.6,
+    "power": 0.014
+   },
+   {
+    "period": 2.51,
+    "angle": -65.6,
+    "power": 0.01
+   }
+  ],
+  "cell": 2.03,
+  "cell_angle": 19.6,
+  "cell_from": "fundamental"
+ },
+ "gradient_stops": [
+  [
+   0.439,
+   "#777062"
+  ],
+  [
+   0.526,
+   "#8d8677"
+  ],
+  [
+   0.582,
+   "#9b9485"
+  ],
+  [
+   0.636,
+   "#a9a292"
+  ],
+  [
+   0.691,
+   "#b7b0a0"
+  ],
+  [
+   0.746,
+   "#c6beae"
+  ],
+  [
+   0.804,
+   "#d5ccbd"
+  ],
+  [
+   0.856,
+   "#dfdad0"
+  ]
+ ],
+ "motion_type": "still",
+ "hints": [
+  "strong high-frequency energy: grain / dither / stipple (post.silver, post.dither)",
+  "smooth gradients over 59% of the picture: ramps and soft fields (blur, gradients), not flat fills",
+  "medium edges (0.59, 2.8 px): anti-aliased or slightly soft; blur radius \u2264 0.6, no threshold",
+  "monochrome: grade saturation 0",
+  "grain 0.056 at ~1.0 px in flat areas: post.silver (size ~1.0) or dither",
+  "regular screen: 2.03 px cell at 20\u00b0 (fundamental peaks 2.03 px at -71\u00b0, 20\u00b0, power 0.05): post.halftone cell 2.03 angle 0.34 (radians); if the dots sit on the peaks' diagonals: cell 2.87 angle -0.44 (or an ordered dither / line screen at that period)",
+  "tinted tone ramp: [\"gradientMap\", {\"stops\": gradient_stops}] (8 stops #777062 \u2192 #dfdad0) on a grey render"
+ ],
+ "vibe_guess": {
+  "top": [
+   [
+    "scan & relief",
+    0.82
+   ],
+   [
+    "1-bit & stipple",
+    0.69
+   ],
+   [
+    "type as matter",
+    0.56
+   ]
+  ],
+  "confidence": "low",
+  "basis": [
+   "dark 0",
+   "contrast 0.104",
+   "chroma 0.0209",
+   "digital 0"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ },
+ "id": "arena-34106289",
+ "family": "xerox-print",
+ "role": false
+}

@@ -88,9 +88,282 @@
   "single_pixel_share": 0.235
  },
  "motion": [],
- "hints": [
-  "radial structure, ~2 arms"
+ "edges": {
+  "hardness": 0.453,
+  "hist": [
+   0.079,
+   0.319,
+   0.394,
+   0.176,
+   0.031
+  ],
+  "width_px": 3.65,
+  "width_p90": 8.22,
+  "blur_px": 1.39,
+  "contrast": 0.447,
+  "edge_share": 0.1171,
+  "samples": 2693,
+  "soft_share": 0.398,
+  "ramp_share": 0.517
+ },
+ "orientation": {
+  "rose": [
+   0.0615,
+   0.0749,
+   0.0729,
+   0.0715,
+   0.0611,
+   0.0576,
+   0.0551,
+   0.0474,
+   0.0376,
+   0.0298,
+   0.025,
+   0.0199,
+   0.0146,
+   0.0123,
+   0.0101,
+   0.0079,
+   0.0072,
+   0.0067,
+   0.0065,
+   0.0071,
+   0.0068,
+   0.0077,
+   0.0089,
+   0.0089,
+   0.0099,
+   0.0098,
+   0.0125,
+   0.0135,
+   0.0161,
+   0.022,
+   0.0209,
+   0.0229,
+   0.0275,
+   0.0342,
+   0.04,
+   0.0516
+  ],
+  "bin_deg": 5,
+  "dominant": [
+   {
+    "angle": 9.9,
+    "share": 0.342
+   }
+  ],
+  "angle": 9.9,
+  "coherence": 0.462,
+  "linearity": 0.5,
+  "parallel": 0.513,
+  "radial": 0.136,
+  "tangential": 0.0,
+  "spiral": 0.008,
+  "centre": [
+   599.5,
+   337.0
+  ],
+  "centre_from": "image"
+ },
+ "palette_stats": {
+  "count": 23,
+  "label": "full",
+  "colours": [
+   {
+    "hex": "#301b56",
+    "share": 0.171,
+    "L": 0.288,
+    "C": 0.098
+   },
+   {
+    "hex": "#442879",
+    "share": 0.089,
+    "L": 0.366,
+    "C": 0.133
+   },
+   {
+    "hex": "#1c1134",
+    "share": 0.072,
+    "L": 0.212,
+    "C": 0.064
+   },
+   {
+    "hex": "#b85d3f",
+    "share": 0.058,
+    "L": 0.584,
+    "C": 0.123
+   },
+   {
+    "hex": "#882c55",
+    "share": 0.058,
+    "L": 0.446,
+    "C": 0.133
+   },
+   {
+    "hex": "#9f3839",
+    "share": 0.057,
+    "L": 0.497,
+    "C": 0.136
+   },
+   {
+    "hex": "#5b2355",
+    "share": 0.056,
+    "L": 0.355,
+    "C": 0.107
+   },
+   {
+    "hex": "#d77b4f",
+    "share": 0.047,
+    "L": 0.686,
+    "C": 0.125
+   },
+   {
+    "hex": "#db5778",
+    "share": 0.041,
+    "L": 0.643,
+    "C": 0.159
+   },
+   {
+    "hex": "#c52c50",
+    "share": 0.04,
+    "L": 0.549,
+    "C": 0.182
+   },
+   {
+    "hex": "#5e36a5",
+    "share": 0.03,
+    "L": 0.452,
+    "C": 0.168
+   },
+   {
+    "hex": "#3d1535",
+    "share": 0.029,
+    "L": 0.273,
+    "C": 0.078
+   }
+  ],
+  "ends": null,
+  "two_tone": 0.261,
+  "exact_colours": null,
+  "chroma_mean": 0.1235,
+  "chroma_median": 0.1225,
+  "chroma_p95": 0.1934,
+  "colourfulness": 90.9,
+  "flatness": 0.418,
+  "lightness": {
+   "mean": 0.451,
+   "p5": 0.214,
+   "p95": 0.751
+  }
+ },
+ "strokes": {
+  "line_likeness": 0.0,
+  "ink_share": 0.3318,
+  "polarity": "light on dark",
+  "dots": 1808,
+  "shading": 0.236,
+  "levels": [
+   0.179,
+   0.687
+  ],
+  "length": 37720.0,
+  "density": 46.568,
+  "endpoints": 3069,
+  "junctions": 1831,
+  "strokes": 2557,
+  "width": {
+   "median": 8.81,
+   "p10": 3.13,
+   "p90": 16.05
+  },
+  "width_var": 1.47,
+  "curvature": {
+   "turn_deg_per_px": 0.7,
+   "turn_p90": 2.15,
+   "straight_share": 0.461,
+   "wobble": 0.56
+  },
+  "elongation": 1.84,
+  "aspect": 2.8,
+  "samples": 3985
+ },
+ "grain": {
+  "amplitude": 0.0107,
+  "size_px": 2.21,
+  "flat_share": 0.4
+ },
+ "pixel_grid": {
+  "size": 1,
+  "phase": null,
+  "share": 0.505,
+  "score": 0.01,
+  "regions": []
+ },
+ "screen": null,
+ "gradient_stops": [
+  [
+   0.095,
+   "#201138"
+  ],
+  [
+   0.181,
+   "#3f1f5c"
+  ],
+  [
+   0.274,
+   "#6c2c6f"
+  ],
+  [
+   0.37,
+   "#9c3c6c"
+  ],
+  [
+   0.465,
+   "#be5374"
+  ],
+  [
+   0.557,
+   "#d76d84"
+  ],
+  [
+   0.65,
+   "#e98c8f"
+  ],
+  [
+   0.776,
+   "#f7b9a4"
+  ]
  ],
+ "motion_type": "still",
+ "hints": [
+  "smooth gradients over 52% of the picture: ramps and soft fields (blur, gradients), not flat fills",
+  "medium edges (0.45, 3.6 px): anti-aliased or slightly soft; blur radius \u2264 0.8, no threshold",
+  "full colour (23 clusters, chroma 0.12, colourfulness 91): vivid, grade saturation above 1"
+ ],
+ "vibe_guess": {
+  "top": [
+   [
+    "colour bloom",
+    0.87
+   ],
+   [
+    "dust & smoke",
+    0.54
+   ],
+   [
+    "signal & glitch",
+    0.49
+   ]
+  ],
+  "confidence": "high",
+  "basis": [
+   "vivid 1.52",
+   "softness 1",
+   "ramps 0.517",
+   "label full"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ },
  "id": "arena-14483392",
  "family": "chroma-field",
  "role": "hard"

@@ -91,7 +91,7 @@
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0012
   },
   {
@@ -109,31 +109,31 @@
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0008
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0105
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.01,
    "change": 0.0184
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0011
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0185
   },
   {
@@ -151,7 +151,7 @@
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0019
   },
   {
@@ -163,7 +163,7 @@
   {
    "dx": 2,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": -0.02,
    "change": 0.0427
   },
   {
@@ -175,25 +175,25 @@
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0008
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": -0.01,
    "change": 0.0126
   },
   {
    "dx": 1,
    "dy": -1,
-   "rot_deg": -0.0,
+   "rot_deg": -0.05,
    "change": 0.039
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": -0.01,
    "change": 0.0079
   },
   {
@@ -205,91 +205,91 @@
   {
    "dx": 1,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": -0.05,
    "change": 0.0327
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": -0.02,
    "change": 0.0179
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": -0.04,
    "change": 0.0272
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0007
   },
   {
    "dx": 1,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": -0.06,
    "change": 0.0345
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": -0.03,
    "change": 0.02
   },
   {
    "dx": 2,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": -0.11,
    "change": 0.0473
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0008
   },
   {
    "dx": 1,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": -0.06,
    "change": 0.0341
   },
   {
    "dx": 1,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": -0.13,
    "change": 0.0505
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": -0.05,
    "change": 0.0355
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0015
   },
   {
    "dx": 1,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": -0.08,
    "change": 0.0433
   },
   {
    "dx": 1,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": -0.05,
    "change": 0.0388
   },
   {
    "dx": 0,
    "dy": 1,
-   "rot_deg": -0.0,
+   "rot_deg": -0.05,
    "change": 0.0345
   },
   {
@@ -301,37 +301,367 @@
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": -0.02,
    "change": 0.0298
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": -0.03,
    "change": 0.0261
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": -0.01,
    "change": 0.0227
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": -0.01,
    "change": 0.023
   }
  ],
  "motion_summary": {
-  "rot_deg_median": 0.0,
+  "rot_deg_median": -0.01,
   "dx_median": 0.0,
   "dy_median": 0.0,
-  "change_mean": 0.0179
+  "change_mean": 0.0179,
+  "change": 0.0179,
+  "rot_deg_per_frame": -0.01,
+  "rot_consistency": 0.0,
+  "shift_px_per_frame": [
+   0.0,
+   0.0
+  ],
+  "shift_consistency": 0.0,
+  "lag2_ratio": 1.8,
+  "pulse_amp": 0.05,
+  "pulse_smooth": 0.46,
+  "pulse_reversals": 4,
+  "breathe": 0.2,
+  "flow_px": 0.0,
+  "frame_step": 1.0
  },
- "hints": [
-  "radial structure with arm count rising 1\u219220 outward: a spiral / rotating-spray process"
+ "edges": {
+  "hardness": 0.588,
+  "hist": [
+   0.0,
+   0.025,
+   0.521,
+   0.414,
+   0.04
+  ],
+  "width_px": 1.86,
+  "width_p90": 2.52,
+  "blur_px": 0.65,
+  "contrast": 0.887,
+  "edge_share": 0.0409,
+  "samples": 2822,
+  "soft_share": 0.025,
+  "ramp_share": 0.151
+ },
+ "orientation": {
+  "rose": [
+   0.12,
+   0.0305,
+   0.0223,
+   0.018,
+   0.0159,
+   0.0178,
+   0.018,
+   0.0174,
+   0.0146,
+   0.015,
+   0.0205,
+   0.0225,
+   0.0286,
+   0.0236,
+   0.0356,
+   0.0251,
+   0.0311,
+   0.0379,
+   0.0738,
+   0.0349,
+   0.0216,
+   0.0257,
+   0.0346,
+   0.0263,
+   0.0372,
+   0.027,
+   0.0189,
+   0.0199,
+   0.0174,
+   0.0173,
+   0.0151,
+   0.0167,
+   0.0177,
+   0.0223,
+   0.0266,
+   0.0325
+  ],
+  "bin_deg": 5,
+  "dominant": [
+   {
+    "angle": 179.8,
+    "share": 0.232
+   }
+  ],
+  "angle": 179.8,
+  "coherence": 0.839,
+  "linearity": 0.437,
+  "parallel": 0.04,
+  "radial": 0.0,
+  "tangential": 0.12,
+  "spiral": -0.028,
+  "centre": [
+   359.5,
+   359.5
+  ],
+  "centre_from": "image"
+ },
+ "palette_stats": {
+  "count": 12,
+  "label": "full",
+  "colours": [
+   {
+    "hex": "#0910fe",
+    "share": 0.497,
+    "L": 0.457,
+    "C": 0.306
+   },
+   {
+    "hex": "#fdfdfd",
+    "share": 0.252,
+    "L": 0.995,
+    "C": 0.0
+   },
+   {
+    "hex": "#290fb4",
+    "share": 0.032,
+    "L": 0.37,
+    "C": 0.221
+   },
+   {
+    "hex": "#e31a21",
+    "share": 0.032,
+    "L": 0.584,
+    "C": 0.226
+   },
+   {
+    "hex": "#5a1296",
+    "share": 0.022,
+    "L": 0.395,
+    "C": 0.186
+   },
+   {
+    "hex": "#3e18d5",
+    "share": 0.02,
+    "L": 0.439,
+    "C": 0.238
+   },
+   {
+    "hex": "#461467",
+    "share": 0.019,
+    "L": 0.322,
+    "C": 0.136
+   },
+   {
+    "hex": "#af1641",
+    "share": 0.014,
+    "L": 0.484,
+    "C": 0.177
+   },
+   {
+    "hex": "#e2dbfb",
+    "share": 0.013,
+    "L": 0.907,
+    "C": 0.044
+   },
+   {
+    "hex": "#91165c",
+    "share": 0.013,
+    "L": 0.441,
+    "C": 0.169
+   },
+   {
+    "hex": "#7f178a",
+    "share": 0.011,
+    "L": 0.443,
+    "C": 0.187
+   },
+   {
+    "hex": "#6e1355",
+    "share": 0.011,
+    "L": 0.372,
+    "C": 0.136
+   }
+  ],
+  "ends": null,
+  "two_tone": 0.749,
+  "exact_colours": null,
+  "chroma_mean": 0.1985,
+  "chroma_median": 0.2644,
+  "chroma_p95": 0.3087,
+  "colourfulness": 166.6,
+  "flatness": 0.802,
+  "lightness": {
+   "mean": 0.601,
+   "p5": 0.354,
+   "p95": 1.0
+  }
+ },
+ "strokes": {
+  "line_likeness": 0.571,
+  "ink_share": 0.286,
+  "polarity": "light on dark",
+  "dots": 5,
+  "shading": 0.016,
+  "levels": [
+   0.124,
+   1.0
+  ],
+  "length": 10074.0,
+  "density": 19.433,
+  "endpoints": 172,
+  "junctions": 88,
+  "strokes": 212,
+  "width": {
+   "median": 19.7,
+   "p10": 2.64,
+   "p90": 38.05
+  },
+  "width_var": 1.8,
+  "curvature": {
+   "turn_deg_per_px": 0.8,
+   "turn_p90": 2.38,
+   "straight_share": 0.409,
+   "wobble": 0.38
+  },
+  "elongation": 1.35,
+  "aspect": 5.9,
+  "samples": 3999
+ },
+ "grain": {
+  "amplitude": 0.0,
+  "size_px": 1.23,
+  "flat_share": 0.4
+ },
+ "pixel_grid": {
+  "size": 1,
+  "phase": null,
+  "share": 0.102,
+  "score": 0.012,
+  "regions": []
+ },
+ "screen": {
+  "period": 56.22,
+  "angles": [
+   -51.3,
+   48.0
+  ],
+  "power": 0.039,
+  "peaks": [
+   {
+    "period": 56.22,
+    "angle": -51.3,
+    "power": 0.039
+   },
+   {
+    "period": 46.09,
+    "angle": 39.8,
+    "power": 0.029
+   },
+   {
+    "period": 37.89,
+    "angle": -90.0,
+    "power": 0.026
+   },
+   {
+    "period": 38.16,
+    "angle": -32.0,
+    "power": 0.026
+   },
+   {
+    "period": 24.83,
+    "angle": -90.0,
+    "power": 0.019
+   },
+   {
+    "period": 53.52,
+    "angle": 48.0,
+    "power": 0.019
+   }
+  ],
+  "cell": 56.22,
+  "cell_angle": 38.7,
+  "cell_from": "fundamental"
+ },
+ "gradient_stops": [
+  [
+   0.212,
+   "#49128f"
+  ],
+  [
+   0.306,
+   "#2d14f5"
+  ],
+  [
+   0.42,
+   "#bf3572"
+  ],
+  [
+   0.508,
+   "#dc4e82"
+  ],
+  [
+   0.64,
+   "#a29cde"
+  ],
+  [
+   0.728,
+   "#bdb3ec"
+  ],
+  [
+   0.855,
+   "#e3d4f7"
+  ],
+  [
+   0.991,
+   "#fdfdfe"
+  ]
  ],
+ "motion_type": "flow",
+ "hints": [
+  "medium edges (0.59, 1.9 px): anti-aliased or slightly soft; blur radius \u2264 0.4, no threshold",
+  "full colour (12 clusters, chroma 0.20, colourfulness 167): vivid, grade saturation above 1",
+  "clean flat areas, no grain: no silver, no dither",
+  "regular screen: 56.22 px cell at 39\u00b0 (fundamental peaks 56.22 px at -51\u00b0, 48\u00b0, power 0.04): post.halftone cell 56.22 angle 0.68 (radians); if the dots sit on the peaks' diagonals: cell 79.51 angle -0.11 (or an ordered dither / line screen at that period)",
+  "motion: flow (local drift ~0.0 px/frame): fields, advection, curl"
+ ],
+ "vibe_guess": {
+  "top": [
+   [
+    "type as matter",
+    0.55
+   ],
+   [
+    "chrome & bevel",
+    0.54
+   ],
+   [
+    "colour bloom",
+    0.5
+   ]
+  ],
+  "confidence": "low",
+  "basis": [
+   "hv_both 0.147",
+   "line 0.571"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ },
  "id": "arena-9601242",
  "family": "type-ascii",
  "role": "medium"

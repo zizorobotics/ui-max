@@ -88,9 +88,255 @@
   "single_pixel_share": 0.0
  },
  "motion": [],
- "hints": [
-  "radial structure, ~2 arms"
+ "edges": {
+  "hardness": 0.629,
+  "hist": [
+   0.021,
+   0.145,
+   0.289,
+   0.258,
+   0.287
+  ],
+  "width_px": 3.13,
+  "width_p90": 8.53,
+  "blur_px": 1.18,
+  "contrast": 0.349,
+  "edge_share": 0.0401,
+  "samples": 2689,
+  "soft_share": 0.166,
+  "ramp_share": 0.13
+ },
+ "orientation": {
+  "rose": [
+   0.2003,
+   0.0813,
+   0.0442,
+   0.0361,
+   0.0256,
+   0.0231,
+   0.0204,
+   0.0134,
+   0.015,
+   0.0113,
+   0.0088,
+   0.0096,
+   0.0141,
+   0.0165,
+   0.0178,
+   0.0151,
+   0.0101,
+   0.0092,
+   0.0098,
+   0.0102,
+   0.0118,
+   0.013,
+   0.0076,
+   0.0091,
+   0.0109,
+   0.0159,
+   0.0146,
+   0.0289,
+   0.0286,
+   0.0293,
+   0.0247,
+   0.0239,
+   0.0357,
+   0.0409,
+   0.0395,
+   0.0739
+  ],
+  "bin_deg": 5,
+  "dominant": [
+   {
+    "angle": 0.2,
+    "share": 0.439
+   }
+  ],
+  "angle": 0.2,
+  "coherence": 0.75,
+  "linearity": 0.516,
+  "parallel": 0.488,
+  "radial": 0.129,
+  "tangential": 0.0,
+  "spiral": -0.031,
+  "centre": [
+   321.9,
+   185.3
+  ],
+  "centre_from": "foreground"
+ },
+ "palette_stats": {
+  "count": 6,
+  "label": "duotone",
+  "colours": [
+   {
+    "hex": "#000000",
+    "share": 0.652,
+    "L": 0.0,
+    "C": 0.0
+   },
+   {
+    "hex": "#63536c",
+    "share": 0.129,
+    "L": 0.467,
+    "C": 0.045
+   },
+   {
+    "hex": "#3e2e44",
+    "share": 0.082,
+    "L": 0.328,
+    "C": 0.043
+   },
+   {
+    "hex": "#8a7a8a",
+    "share": 0.063,
+    "L": 0.599,
+    "C": 0.031
+   },
+   {
+    "hex": "#190924",
+    "share": 0.045,
+    "L": 0.175,
+    "C": 0.06
+   },
+   {
+    "hex": "#a696a6",
+    "share": 0.021,
+    "L": 0.693,
+    "C": 0.029
+   }
+  ],
+  "ends": [
+   "#af9faf",
+   "#000000"
+  ],
+  "two_tone": 0.781,
+  "exact_colours": 26,
+  "chroma_mean": 0.0149,
+  "chroma_median": 0.0,
+  "chroma_p95": 0.0581,
+  "colourfulness": 13.4,
+  "flatness": 0.859,
+  "lightness": {
+   "mean": 0.154,
+   "p5": 0.0,
+   "p95": 0.62
+  }
+ },
+ "strokes": {
+  "line_likeness": 0.505,
+  "ink_share": 0.2415,
+  "polarity": "light on dark",
+  "dots": 7,
+  "shading": 0.197,
+  "levels": [
+   0.0,
+   0.583
+  ],
+  "length": 6430.0,
+  "density": 19.622,
+  "endpoints": 75,
+  "junctions": 182,
+  "strokes": 254,
+  "width": {
+   "median": 20.13,
+   "p10": 11.75,
+   "p90": 29.18
+  },
+  "width_var": 0.87,
+  "curvature": {
+   "turn_deg_per_px": 0.47,
+   "turn_p90": 1.51,
+   "straight_share": 0.565,
+   "wobble": 0.46
+  },
+  "elongation": 2.27,
+  "aspect": 8.5,
+  "samples": 3996
+ },
+ "grain": {
+  "amplitude": 0.0,
+  "size_px": 1.0,
+  "flat_share": 0.4
+ },
+ "pixel_grid": {
+  "size": 2,
+  "phase": [
+   0,
+   0
+  ],
+  "share": 1.0,
+  "score": 1.0,
+  "regions": []
+ },
+ "screen": null,
+ "gradient_stops": [
+  [
+   0.001,
+   "#010001"
+  ],
+  [
+   0.123,
+   "#2a1a33"
+  ],
+  [
+   0.211,
+   "#403047"
+  ],
+  [
+   0.272,
+   "#504054"
+  ],
+  [
+   0.351,
+   "#64546d"
+  ],
+  [
+   0.458,
+   "#807081"
+  ],
+  [
+   0.521,
+   "#908090"
+  ],
+  [
+   0.641,
+   "#b0a0b0"
+  ]
  ],
+ "motion_type": "still",
+ "hints": [
+  "medium edges (0.63, 3.1 px): anti-aliased or slightly soft; blur radius \u2264 0.7, no threshold",
+  "duotone #af9faf \u2192 #000000: a two-colour map (threshold or dither with that ink and paper)",
+  "indexed palette: 26 exact colours: quantize to them (no gradients between)",
+  "clean flat areas, no grain: no silver, no dither",
+  "drawn on a 2-px grid starting at (0, 0): draw at 1/2 size and scale up nearest (post.pixelate size 2); python tools/pixelgrid.py prints the art pixels",
+  "tinted tone ramp: [\"gradientMap\", {\"stops\": gradient_stops}] (8 stops #010001 \u2192 #b0a0b0) on a grey render"
+ ],
+ "vibe_guess": {
+  "top": [
+   [
+    "chrome & bevel",
+    1.0
+   ],
+   [
+    "type as matter",
+    0.38
+   ],
+   [
+    "noir line",
+    0.37
+   ]
+  ],
+  "confidence": "high",
+  "basis": [
+   "dark 1",
+   "shading 0.197",
+   "stroke_w 20.1",
+   "grain 0.0469"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ },
  "id": "arena-32412052",
  "family": "chrome-logo",
  "role": "medium"

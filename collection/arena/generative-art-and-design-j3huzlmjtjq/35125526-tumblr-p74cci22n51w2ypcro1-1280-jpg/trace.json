@@ -88,9 +88,260 @@
   "single_pixel_share": 0.573
  },
  "motion": [],
- "hints": [
-  "radial structure, ~3 arms"
+ "edges": {
+  "hardness": 0.776,
+  "hist": [
+   0.0,
+   0.007,
+   0.126,
+   0.414,
+   0.452
+  ],
+  "width_px": 1.44,
+  "width_p90": 3.62,
+  "blur_px": 0.47,
+  "contrast": 0.984,
+  "edge_share": 0.0803,
+  "samples": 1933,
+  "soft_share": 0.007,
+  "ramp_share": 0.031
+ },
+ "orientation": {
+  "rose": [
+   0.0661,
+   0.015,
+   0.0139,
+   0.0143,
+   0.0149,
+   0.0156,
+   0.0286,
+   0.0278,
+   0.0201,
+   0.0202,
+   0.0138,
+   0.0147,
+   0.0242,
+   0.0568,
+   0.0389,
+   0.0301,
+   0.023,
+   0.0201,
+   0.0673,
+   0.0226,
+   0.0216,
+   0.0251,
+   0.0281,
+   0.0369,
+   0.0398,
+   0.0371,
+   0.026,
+   0.0232,
+   0.0295,
+   0.0316,
+   0.0304,
+   0.032,
+   0.0388,
+   0.0271,
+   0.0124,
+   0.0127
+  ],
+  "bin_deg": 5,
+  "dominant": [],
+  "angle": null,
+  "coherence": 0.746,
+  "linearity": 0.44,
+  "parallel": 0.11,
+  "radial": 0.0,
+  "tangential": 0.103,
+  "spiral": -0.042,
+  "centre": [
+   442.5,
+   346.5
+  ],
+  "centre_from": "image"
+ },
+ "palette_stats": {
+  "count": 9,
+  "label": "monochrome",
+  "colours": [
+   {
+    "hex": "#ffffff",
+    "share": 0.592,
+    "L": 0.999,
+    "C": 0.0
+   },
+   {
+    "hex": "#000000",
+    "share": 0.275,
+    "L": 0.0,
+    "C": 0.0
+   },
+   {
+    "hex": "#030303",
+    "share": 0.053,
+    "L": 0.096,
+    "C": 0.0
+   },
+   {
+    "hex": "#dfdfdf",
+    "share": 0.017,
+    "L": 0.903,
+    "C": 0.0
+   },
+   {
+    "hex": "#9d9d9c",
+    "share": 0.012,
+    "L": 0.694,
+    "C": 0.0
+   },
+   {
+    "hex": "#202020",
+    "share": 0.011,
+    "L": 0.244,
+    "C": 0.0
+   },
+   {
+    "hex": "#bcbcbc",
+    "share": 0.01,
+    "L": 0.794,
+    "C": 0.0
+   },
+   {
+    "hex": "#7c7c7c",
+    "share": 0.01,
+    "L": 0.588,
+    "C": 0.0
+   },
+   {
+    "hex": "#5f5f5e",
+    "share": 0.01,
+    "L": 0.484,
+    "C": 0.0
+   }
+  ],
+  "ends": null,
+  "two_tone": 0.867,
+  "exact_colours": null,
+  "chroma_mean": 0.0,
+  "chroma_median": 0.0,
+  "chroma_p95": 0.0,
+  "colourfulness": 0.2,
+  "flatness": 0.967,
+  "lightness": {
+   "mean": 0.646,
+   "p5": 0.0,
+   "p95": 1.0
+  }
+ },
+ "strokes": {
+  "line_likeness": 0.912,
+  "ink_share": 0.3675,
+  "polarity": "dark on light",
+  "dots": 0,
+  "shading": 0.057,
+  "levels": [
+   1.0,
+   0.0
+  ],
+  "length": 41116.0,
+  "density": 66.867,
+  "endpoints": 121,
+  "junctions": 1075,
+  "strokes": 1268,
+  "width": {
+   "median": 5.67,
+   "p10": 1.68,
+   "p90": 23.75
+  },
+  "width_var": 3.89,
+  "curvature": {
+   "turn_deg_per_px": 0.6,
+   "turn_p90": 1.85,
+   "straight_share": 0.515,
+   "wobble": 0.61
+  },
+  "elongation": 1.03,
+  "aspect": 119.8,
+  "samples": 3979
+ },
+ "grain": {
+  "amplitude": 0.0,
+  "size_px": 1.0,
+  "flat_share": 0.4
+ },
+ "pixel_grid": {
+  "size": 1,
+  "phase": null,
+  "share": 0.097,
+  "score": 0.006,
+  "regions": []
+ },
+ "screen": null,
+ "gradient_stops": [
+  [
+   0.004,
+   "#010101"
+  ],
+  [
+   0.169,
+   "#2d2d2d"
+  ],
+  [
+   0.31,
+   "#50504f"
+  ],
+  [
+   0.435,
+   "#6f6f6f"
+  ],
+  [
+   0.563,
+   "#909090"
+  ],
+  [
+   0.695,
+   "#b1b1b1"
+  ],
+  [
+   0.822,
+   "#d2d2d2"
+  ],
+  [
+   0.997,
+   "#fefefe"
+  ]
  ],
+ "motion_type": "still",
+ "hints": [
+  "hard edges (0.78, 10\u201390 % over 1.4 px): threshold or onebit, no bloom or blur",
+  "monochrome: grade saturation 0; 3 flat grey levels: posterize 3 mono",
+  "strokes ~5.7 px wide, gently curving: strokes width 5.7 with tremor (wobble 0.61), weight varies (1.7\u201323.8): pressure (1268 strokes, 1075 junctions)",
+  "clean flat areas, no grain: no silver, no dither"
+ ],
+ "vibe_guess": {
+  "top": [
+   [
+    "op & warp",
+    0.74
+   ],
+   [
+    "toner & grit",
+    0.69
+   ],
+   [
+    "flat editorial",
+    0.69
+   ]
+  ],
+  "confidence": "low",
+  "basis": [
+   "label monochrome",
+   "fg 0.366",
+   "contrast 0.465",
+   "chroma 0"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ },
  "id": "arena-35125526",
  "family": "fourth-wall",
  "role": "trio"

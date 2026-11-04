@@ -88,9 +88,273 @@
   "single_pixel_share": 0.005
  },
  "motion": [],
- "hints": [
-  "radial structure, ~1 arms"
+ "edges": {
+  "hardness": 0.8,
+  "hist": [
+   0.011,
+   0.009,
+   0.121,
+   0.358,
+   0.5
+  ],
+  "width_px": 1.4,
+  "width_p90": 1.94,
+  "blur_px": 0.45,
+  "contrast": 0.877,
+  "edge_share": 0.1045,
+  "samples": 1944,
+  "soft_share": 0.02,
+  "ramp_share": 0.17
+ },
+ "orientation": {
+  "rose": [
+   0.1106,
+   0.0551,
+   0.0341,
+   0.0353,
+   0.0242,
+   0.0161,
+   0.0159,
+   0.0154,
+   0.0097,
+   0.0112,
+   0.0117,
+   0.0111,
+   0.0123,
+   0.0134,
+   0.0197,
+   0.0234,
+   0.0223,
+   0.0397,
+   0.1674,
+   0.0666,
+   0.0381,
+   0.0353,
+   0.0214,
+   0.015,
+   0.012,
+   0.0085,
+   0.0074,
+   0.0063,
+   0.0061,
+   0.0088,
+   0.0094,
+   0.011,
+   0.0136,
+   0.0184,
+   0.0233,
+   0.0505
+  ],
+  "bin_deg": 5,
+  "dominant": [
+   {
+    "angle": 90.9,
+    "share": 0.334
+   },
+   {
+    "angle": 0.5,
+    "share": 0.274
+   }
+  ],
+  "angle": 90.9,
+  "coherence": 0.689,
+  "linearity": 0.551,
+  "parallel": 0.074,
+  "radial": 0.0,
+  "tangential": 0.14,
+  "spiral": -0.068,
+  "centre": [
+   802.7,
+   1158.9
+  ],
+  "centre_from": "foreground"
+ },
+ "palette_stats": {
+  "count": 6,
+  "label": "monochrome",
+  "colours": [
+   {
+    "hex": "#fefefe",
+    "share": 0.726,
+    "L": 0.998,
+    "C": 0.0
+   },
+   {
+    "hex": "#4a4a4a",
+    "share": 0.113,
+    "L": 0.408,
+    "C": 0.0
+   },
+   {
+    "hex": "#272727",
+    "share": 0.081,
+    "L": 0.271,
+    "C": 0.0
+   },
+   {
+    "hex": "#6a6a6a",
+    "share": 0.025,
+    "L": 0.524,
+    "C": 0.0
+   },
+   {
+    "hex": "#131313",
+    "share": 0.023,
+    "L": 0.183,
+    "C": 0.0
+   },
+   {
+    "hex": "#b4b4b4",
+    "share": 0.015,
+    "L": 0.768,
+    "C": 0.0
+   }
+  ],
+  "ends": null,
+  "two_tone": 0.839,
+  "exact_colours": null,
+  "chroma_mean": 0.0,
+  "chroma_median": 0.0,
+  "chroma_p95": 0.0,
+  "colourfulness": 0.0,
+  "flatness": 0.891,
+  "lightness": {
+   "mean": 0.833,
+   "p5": 0.252,
+   "p95": 1.0
+  }
+ },
+ "strokes": {
+  "line_likeness": 0.342,
+  "ink_share": 0.2516,
+  "polarity": "dark on light",
+  "dots": 525,
+  "shading": 0.121,
+  "levels": [
+   1.0,
+   0.102
+  ],
+  "length": 373549.0,
+  "density": 68.786,
+  "endpoints": 23464,
+  "junctions": 22350,
+  "strokes": 18302,
+  "width": {
+   "median": 6.72,
+   "p10": 2.25,
+   "p90": 13.51
+  },
+  "width_var": 1.68,
+  "curvature": {
+   "turn_deg_per_px": 0.77,
+   "turn_p90": 3.54,
+   "straight_share": 0.428,
+   "wobble": 0.46
+  },
+  "elongation": 2.12,
+  "aspect": 4.7,
+  "samples": 3984
+ },
+ "grain": {
+  "amplitude": 0.0,
+  "size_px": 1.37,
+  "flat_share": 0.4
+ },
+ "pixel_grid": {
+  "size": 1,
+  "phase": null,
+  "share": 0.518,
+  "score": 0.035,
+  "regions": []
+ },
+ "screen": {
+  "period": 5.66,
+  "angles": [
+   -45.0,
+   45.0
+  ],
+  "power": 0.042,
+  "peaks": [
+   {
+    "period": 5.66,
+    "angle": 45.0,
+    "power": 0.042
+   },
+   {
+    "period": 5.66,
+    "angle": -45.0,
+    "power": 0.009
+   }
+  ],
+  "cell": 5.66,
+  "cell_angle": -45.0,
+  "cell_from": "fundamental"
+ },
+ "gradient_stops": [
+  [
+   0.123,
+   "#212121"
+  ],
+  [
+   0.256,
+   "#424242"
+  ],
+  [
+   0.343,
+   "#585858"
+  ],
+  [
+   0.458,
+   "#757575"
+  ],
+  [
+   0.6,
+   "#999999"
+  ],
+  [
+   0.708,
+   "#b5b5b5"
+  ],
+  [
+   0.824,
+   "#d2d2d2"
+  ],
+  [
+   0.997,
+   "#fefefe"
+  ]
  ],
+ "motion_type": "still",
+ "hints": [
+  "hard edges (0.80, 10\u201390 % over 1.4 px): threshold or onebit, no bloom or blur",
+  "monochrome: grade saturation 0; 3 flat grey levels: posterize 3 mono",
+  "clean flat areas, no grain: no silver, no dither",
+  "regular screen: 5.66 px cell at -45\u00b0 (fundamental peaks 5.66 px at -45\u00b0, 45\u00b0, power 0.04): post.halftone cell 5.66 angle -0.79 (radians); if the dots sit on the peaks' diagonals: cell 8.00 angle 0.00 (or an ordered dither / line screen at that period)"
+ ],
+ "vibe_guess": {
+  "top": [
+   [
+    "toner & grit",
+    0.8
+   ],
+   [
+    "op & warp",
+    0.65
+   ],
+   [
+    "type as matter",
+    0.6
+   ]
+  ],
+  "confidence": "high",
+  "basis": [
+   "dark 0",
+   "softness 0.21",
+   "contrast 0.332",
+   "shading 0.121"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ },
  "id": "arena-4083589",
  "family": "zine-flyer",
  "role": "trio"

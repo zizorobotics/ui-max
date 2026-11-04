@@ -88,10 +88,220 @@
   "single_pixel_share": 0.74
  },
  "motion": [],
- "hints": [
-  "radial structure with arm count rising 1\u219220 outward: a spiral / rotating-spray process",
-  "low contrast, soft: gradients and blur (chroma-field kit)"
+ "edges": {
+  "hardness": 0.801,
+  "hist": [
+   0.0,
+   0.016,
+   0.164,
+   0.315,
+   0.505
+  ],
+  "width_px": 1.35,
+  "width_p90": 2.18,
+  "blur_px": 0.42,
+  "contrast": 0.526,
+  "edge_share": 0.0273,
+  "samples": 2831,
+  "soft_share": 0.016,
+  "ramp_share": 0.022
+ },
+ "orientation": {
+  "rose": [
+   0.081,
+   0.0437,
+   0.0243,
+   0.0186,
+   0.0134,
+   0.0101,
+   0.0088,
+   0.0118,
+   0.0322,
+   0.0694,
+   0.0397,
+   0.013,
+   0.0075,
+   0.0083,
+   0.011,
+   0.0157,
+   0.0228,
+   0.0439,
+   0.0874,
+   0.0491,
+   0.0245,
+   0.0165,
+   0.0115,
+   0.0095,
+   0.0085,
+   0.0141,
+   0.0415,
+   0.0734,
+   0.0355,
+   0.012,
+   0.009,
+   0.0132,
+   0.0158,
+   0.0213,
+   0.0303,
+   0.0513
+  ],
+  "bin_deg": 5,
+  "dominant": [
+   {
+    "angle": 90.2,
+    "share": 0.228
+   },
+   {
+    "angle": 179.6,
+    "share": 0.231
+   }
+  ],
+  "angle": 90.2,
+  "coherence": 0.235,
+  "linearity": 0.467,
+  "parallel": 0.027,
+  "radial": 0.0,
+  "tangential": 0.091,
+  "spiral": -0.012,
+  "centre": [
+   639.5,
+   426.0
+  ],
+  "centre_from": "image"
+ },
+ "palette_stats": {
+  "count": 1,
+  "label": "monochrome",
+  "colours": [
+   {
+    "hex": "#faf8f6",
+    "share": 0.969,
+    "L": 0.98,
+    "C": 0.003
+   }
+  ],
+  "ends": null,
+  "two_tone": 0.969,
+  "exact_colours": null,
+  "chroma_mean": 0.0031,
+  "chroma_median": 0.0029,
+  "chroma_p95": 0.0045,
+  "colourfulness": 2.3,
+  "flatness": 0.967,
+  "lightness": {
+   "mean": 0.971,
+   "p5": 0.972,
+   "p95": 0.982
+  }
+ },
+ "strokes": {
+  "line_likeness": 1.0,
+  "ink_share": 0.0214,
+  "polarity": "dark on light",
+  "dots": 0,
+  "shading": null,
+  "levels": [
+   0.973,
+   0.345
+  ],
+  "length": 17092.0,
+  "density": 15.654,
+  "endpoints": 650,
+  "junctions": 1140,
+  "strokes": 1301,
+  "width": {
+   "median": 1.2,
+   "p10": 1.1,
+   "p90": 1.83
+  },
+  "width_var": 0.61,
+  "curvature": {
+   "turn_deg_per_px": 1.61,
+   "turn_p90": 2.37,
+   "straight_share": 0.001,
+   "wobble": 0.12
+  },
+  "elongation": 1.06,
+  "aspect": 43.8,
+  "samples": 3986
+ },
+ "grain": {
+  "amplitude": 0.0,
+  "size_px": 1.09,
+  "flat_share": 0.4
+ },
+ "pixel_grid": {
+  "size": 1,
+  "phase": null,
+  "share": 0.108,
+  "score": 0.009,
+  "regions": []
+ },
+ "screen": null,
+ "gradient_stops": [
+  [
+   0.428,
+   "#727070"
+  ],
+  [
+   0.592,
+   "#989797"
+  ],
+  [
+   0.653,
+   "#a8a6a7"
+  ],
+  [
+   0.711,
+   "#b7b5b6"
+  ],
+  [
+   0.774,
+   "#c7c5c6"
+  ],
+  [
+   0.836,
+   "#d7d5d6"
+  ],
+  [
+   0.9,
+   "#e7e5e6"
+  ],
+  [
+   0.973,
+   "#faf8f6"
+  ]
  ],
+ "motion_type": "still",
+ "hints": [
+  "hard edges (0.80, 10\u201390 % over 1.4 px): threshold or onebit, no bloom or blur",
+  "monochrome: grade saturation 0",
+  "strokes ~1.2 px wide, curvy: strokes width 1.2 (smooth arcs), weight varies (1.1\u20131.8): pressure (1301 strokes, 1140 junctions)"
+ ],
+ "vibe_guess": {
+  "top": [
+   [
+    "paper & ink",
+    0.92
+   ],
+   [
+    "1-bit & stipple",
+    0.8
+   ],
+   [
+    "type as matter",
+    0.75
+   ]
+  ],
+  "confidence": "low",
+  "basis": [
+   "dark 0",
+   "line 1",
+   "chroma 0.0031",
+   "label monochrome"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ },
  "id": "arena-11579709",
  "family": "type-ascii",
  "role": "trio"

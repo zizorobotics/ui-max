@@ -91,158 +91,428 @@
   {
    "dx": -1,
    "dy": 3,
-   "rot_deg": -0.0,
+   "rot_deg": 0.12,
    "change": 0.1039
   },
   {
    "dx": -35,
    "dy": -11,
-   "rot_deg": -0.0,
+   "rot_deg": -0.01,
    "change": 0.0992
   },
   {
    "dx": -52,
    "dy": 24,
-   "rot_deg": -0.0,
+   "rot_deg": 0.53,
    "change": 0.1009
   },
   {
    "dx": 0,
    "dy": 26,
-   "rot_deg": -0.0,
+   "rot_deg": 0.01,
    "change": 0.1018
   },
   {
    "dx": -53,
    "dy": 36,
-   "rot_deg": -0.0,
+   "rot_deg": -0.11,
    "change": 0.1092
   },
   {
    "dx": 54,
    "dy": 2,
-   "rot_deg": -0.0,
+   "rot_deg": -0.01,
    "change": 0.1188
   },
   {
    "dx": 5,
    "dy": -24,
-   "rot_deg": -0.0,
+   "rot_deg": 0.14,
    "change": 0.1199
   },
   {
    "dx": -23,
    "dy": 2,
-   "rot_deg": -0.0,
+   "rot_deg": -0.19,
    "change": 0.1136
   },
   {
    "dx": 2,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.08,
    "change": 0.1098
   },
   {
    "dx": 0,
    "dy": 4,
-   "rot_deg": -0.0,
+   "rot_deg": -0.16,
    "change": 0.102
   },
   {
    "dx": 53,
    "dy": -59,
-   "rot_deg": -0.0,
+   "rot_deg": -0.14,
    "change": 0.0998
   },
   {
    "dx": 0,
    "dy": 4,
-   "rot_deg": -0.0,
+   "rot_deg": 0.01,
    "change": 0.1106
   },
   {
    "dx": 12,
    "dy": -15,
-   "rot_deg": -0.0,
+   "rot_deg": 0.19,
    "change": 0.1124
   },
   {
    "dx": 9,
    "dy": -9,
-   "rot_deg": -0.0,
+   "rot_deg": 0.05,
    "change": 0.1107
   },
   {
    "dx": 15,
    "dy": 4,
-   "rot_deg": -0.0,
+   "rot_deg": 0.35,
    "change": 0.1237
   },
   {
    "dx": -11,
    "dy": 4,
-   "rot_deg": -0.0,
+   "rot_deg": 0.21,
    "change": 0.1191
   },
   {
    "dx": 3,
    "dy": 10,
-   "rot_deg": -0.0,
+   "rot_deg": 0.07,
    "change": 0.1184
   },
   {
    "dx": -16,
    "dy": -35,
-   "rot_deg": -0.0,
+   "rot_deg": 0.19,
    "change": 0.1226
   },
   {
    "dx": 3,
    "dy": 12,
-   "rot_deg": -0.0,
+   "rot_deg": -0.08,
    "change": 0.1126
   },
   {
    "dx": 2,
    "dy": 3,
-   "rot_deg": -0.0,
+   "rot_deg": 0.01,
    "change": 0.1156
   },
   {
    "dx": 15,
    "dy": 47,
-   "rot_deg": -0.0,
+   "rot_deg": 0.08,
    "change": 0.1171
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": -0.03,
    "change": 0.1136
   },
   {
    "dx": 1,
    "dy": -1,
-   "rot_deg": -0.0,
+   "rot_deg": -0.1,
    "change": 0.1133
   },
   {
    "dx": 2,
    "dy": -4,
-   "rot_deg": -0.0,
+   "rot_deg": 0.09,
    "change": 0.1093
   }
  ],
  "motion_summary": {
-  "rot_deg_median": 0.0,
+  "rot_deg_median": 0.03,
   "dx_median": 1.5,
   "dy_median": 2.5,
-  "change_mean": 0.1116
+  "change_mean": 0.1116,
+  "change": 0.1116,
+  "rot_deg_per_frame": 0.03,
+  "rot_consistency": 0.08,
+  "shift_px_per_frame": [
+   1.5,
+   2.5
+  ],
+  "shift_consistency": 0.04,
+  "lag2_ratio": 1.01,
+  "pulse_amp": 0.207,
+  "pulse_smooth": 0.28,
+  "pulse_reversals": 11,
+  "breathe": 0.29,
+  "flow_px": 16.7,
+  "frame_step": 1.0
  },
- "hints": [
-  "radial structure, ~2 arms",
-  "strong high-frequency energy: grain / dither / stipple (post.silver, post.dither)"
+ "edges": {
+  "hardness": 0.648,
+  "hist": [
+   0.002,
+   0.094,
+   0.311,
+   0.348,
+   0.246
+  ],
+  "width_px": 2.6,
+  "width_p90": 7.55,
+  "blur_px": 0.96,
+  "contrast": 0.779,
+  "edge_share": 0.0952,
+  "samples": 2633,
+  "soft_share": 0.096,
+  "ramp_share": 0.013
+ },
+ "orientation": {
+  "rose": [
+   0.1498,
+   0.0622,
+   0.0377,
+   0.0225,
+   0.0176,
+   0.016,
+   0.0148,
+   0.0152,
+   0.0162,
+   0.0205,
+   0.0201,
+   0.0209,
+   0.021,
+   0.0172,
+   0.0178,
+   0.0222,
+   0.0269,
+   0.0372,
+   0.0614,
+   0.0419,
+   0.0249,
+   0.0179,
+   0.0144,
+   0.0134,
+   0.0155,
+   0.015,
+   0.0169,
+   0.0197,
+   0.0161,
+   0.0143,
+   0.0133,
+   0.0148,
+   0.0179,
+   0.0233,
+   0.0367,
+   0.067
+  ],
+  "bin_deg": 5,
+  "dominant": [
+   {
+    "angle": 0.0,
+    "share": 0.353
+   }
+  ],
+  "angle": 0.0,
+  "coherence": 0.373,
+  "linearity": 0.461,
+  "parallel": 0.161,
+  "radial": 0.142,
+  "tangential": 0.0,
+  "spiral": -0.049,
+  "centre": [
+   296.0,
+   236.5
+  ],
+  "centre_from": "image"
+ },
+ "palette_stats": {
+  "count": 9,
+  "label": "monochrome",
+  "colours": [
+   {
+    "hex": "#000000",
+    "share": 0.73,
+    "L": 0.0,
+    "C": 0.0
+   },
+   {
+    "hex": "#b0b0b0",
+    "share": 0.047,
+    "L": 0.762,
+    "C": 0.0
+   },
+   {
+    "hex": "#f7f7f7",
+    "share": 0.044,
+    "L": 0.977,
+    "C": 0.0
+   },
+   {
+    "hex": "#d5d5d5",
+    "share": 0.042,
+    "L": 0.878,
+    "C": 0.0
+   },
+   {
+    "hex": "#8a8a8a",
+    "share": 0.035,
+    "L": 0.634,
+    "C": 0.0
+   },
+   {
+    "hex": "#666666",
+    "share": 0.034,
+    "L": 0.51,
+    "C": 0.0
+   },
+   {
+    "hex": "#484848",
+    "share": 0.025,
+    "L": 0.401,
+    "C": 0.0
+   },
+   {
+    "hex": "#2b2b2b",
+    "share": 0.025,
+    "L": 0.29,
+    "C": 0.0
+   },
+   {
+    "hex": "#0e0e0e",
+    "share": 0.018,
+    "L": 0.161,
+    "C": 0.0
+   }
+  ],
+  "ends": null,
+  "two_tone": 0.777,
+  "exact_colours": null,
+  "chroma_mean": 0.0,
+  "chroma_median": 0.0,
+  "chroma_p95": 0.0,
+  "colourfulness": 0.0,
+  "flatness": 0.899,
+  "lightness": {
+   "mean": 0.175,
+   "p5": 0.0,
+   "p95": 0.916
+  }
+ },
+ "strokes": {
+  "line_likeness": 0.0,
+  "ink_share": 0.192,
+  "polarity": "light on dark",
+  "dots": 890,
+  "shading": 0.268,
+  "levels": [
+   0.0,
+   0.988
+  ],
+  "length": 20433.0,
+  "density": 72.693,
+  "endpoints": 827,
+  "junctions": 1732,
+  "strokes": 1037,
+  "width": {
+   "median": 6.71,
+   "p10": 2.4,
+   "p90": 9.85
+  },
+  "width_var": 1.11,
+  "curvature": {
+   "turn_deg_per_px": 0.69,
+   "turn_p90": 3.58,
+   "straight_share": 0.432,
+   "wobble": 0.68
+  },
+  "elongation": 3.16,
+  "aspect": 7.4,
+  "samples": 3726
+ },
+ "grain": {
+  "amplitude": 0.0,
+  "size_px": 1.0,
+  "flat_share": 0.4
+ },
+ "pixel_grid": {
+  "size": 1,
+  "phase": null,
+  "share": 0.096,
+  "score": 0.005,
+  "regions": []
+ },
+ "screen": null,
+ "gradient_stops": [
+  [
+   0.002,
+   "#010101"
+  ],
+  [
+   0.187,
+   "#313131"
+  ],
+  [
+   0.311,
+   "#505050"
+  ],
+  [
+   0.437,
+   "#707070"
+  ],
+  [
+   0.563,
+   "#909090"
+  ],
+  [
+   0.69,
+   "#b0b0b0"
+  ],
+  [
+   0.811,
+   "#cfcfcf"
+  ],
+  [
+   0.956,
+   "#f4f4f4"
+  ]
  ],
+ "motion_type": "flicker",
+ "hints": [
+  "strong high-frequency energy: grain / dither / stipple (post.silver, post.dither)",
+  "medium edges (0.65, 2.6 px): anti-aliased or slightly soft; blur radius \u2264 0.6, no threshold",
+  "monochrome: grade saturation 0",
+  "motion: flicker (frames do not follow on): re-seed per frame, glitch, frame noise"
+ ],
+ "vibe_guess": {
+  "top": [
+   [
+    "dust & smoke",
+    0.79
+   ],
+   [
+    "1-bit & stipple",
+    0.67
+   ],
+   [
+    "chrome & bevel",
+    0.56
+   ]
+  ],
+  "confidence": "low",
+  "basis": [
+   "dark 1",
+   "diffuse 1",
+   "bands 0.558",
+   "line 0"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ },
  "id": "arena-5152581",
  "family": "dither-1bit",
  "role": "medium"

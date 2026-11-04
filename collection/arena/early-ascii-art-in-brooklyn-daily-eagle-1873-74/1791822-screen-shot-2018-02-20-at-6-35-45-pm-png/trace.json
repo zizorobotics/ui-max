@@ -88,9 +88,261 @@
   "single_pixel_share": 0.014
  },
  "motion": [],
- "hints": [
-  "radial structure with arm count rising 2\u219210 outward: a spiral / rotating-spray process"
+ "edges": {
+  "hardness": 0.315,
+  "hist": [
+   0.011,
+   0.859,
+   0.128,
+   0.002,
+   0.0
+  ],
+  "width_px": 3.56,
+  "width_p90": 4.52,
+  "blur_px": 1.35,
+  "contrast": 0.875,
+  "edge_share": 0.0578,
+  "samples": 2912,
+  "soft_share": 0.87,
+  "ramp_share": 0.147
+ },
+ "orientation": {
+  "rose": [
+   0.2838,
+   0.056,
+   0.0086,
+   0.003,
+   0.0015,
+   0.0012,
+   0.001,
+   0.0009,
+   0.0009,
+   0.0007,
+   0.0009,
+   0.0009,
+   0.0011,
+   0.0013,
+   0.0018,
+   0.0032,
+   0.0065,
+   0.0354,
+   0.3644,
+   0.0553,
+   0.0149,
+   0.0069,
+   0.0045,
+   0.0034,
+   0.0022,
+   0.0018,
+   0.0021,
+   0.0026,
+   0.0046,
+   0.0057,
+   0.0061,
+   0.0068,
+   0.0081,
+   0.0132,
+   0.0251,
+   0.0636
+  ],
+  "bin_deg": 5,
+  "dominant": [
+   {
+    "angle": 90.4,
+    "share": 0.476
+   },
+   {
+    "angle": 179.5,
+    "share": 0.437
+   }
+  ],
+  "angle": 90.4,
+  "coherence": 0.612,
+  "linearity": 0.718,
+  "parallel": 0.055,
+  "radial": 0.0,
+  "tangential": 0.17,
+  "spiral": 0.006,
+  "centre": [
+   1603.0,
+   1118.5
+  ],
+  "centre_from": "image"
+ },
+ "palette_stats": {
+  "count": 8,
+  "label": "monochrome",
+  "colours": [
+   {
+    "hex": "#fcfcfc",
+    "share": 0.732,
+    "L": 0.991,
+    "C": 0.0
+   },
+   {
+    "hex": "#dbdbdb",
+    "share": 0.047,
+    "L": 0.89,
+    "C": 0.0
+   },
+   {
+    "hex": "#0c0c0c",
+    "share": 0.039,
+    "L": 0.149,
+    "C": 0.0
+   },
+   {
+    "hex": "#b8b8b8",
+    "share": 0.039,
+    "L": 0.783,
+    "C": 0.0
+   },
+   {
+    "hex": "#262626",
+    "share": 0.038,
+    "L": 0.266,
+    "C": 0.0
+   },
+   {
+    "hex": "#909090",
+    "share": 0.036,
+    "L": 0.652,
+    "C": 0.0
+   },
+   {
+    "hex": "#454545",
+    "share": 0.031,
+    "L": 0.39,
+    "C": 0.0
+   },
+   {
+    "hex": "#686868",
+    "share": 0.03,
+    "L": 0.515,
+    "C": 0.0
+   }
+  ],
+  "ends": null,
+  "two_tone": 0.78,
+  "exact_colours": null,
+  "chroma_mean": 0.0,
+  "chroma_median": 0.0,
+  "chroma_p95": 0.0,
+  "colourfulness": 0.0,
+  "flatness": 0.868,
+  "lightness": {
+   "mean": 0.867,
+   "p5": 0.222,
+   "p95": 1.0
+  }
+ },
+ "strokes": {
+  "line_likeness": 0.546,
+  "ink_share": 0.1741,
+  "polarity": "dark on light",
+  "dots": 134,
+  "shading": 0.106,
+  "levels": [
+   0.996,
+   0.027
+  ],
+  "length": 198029.0,
+  "density": 27.591,
+  "endpoints": 6867,
+  "junctions": 5671,
+  "strokes": 9888,
+  "width": {
+   "median": 9.98,
+   "p10": 5.58,
+   "p90": 15.7
+  },
+  "width_var": 1.01,
+  "curvature": {
+   "turn_deg_per_px": 1.96,
+   "turn_p90": 2.91,
+   "straight_share": 0.254,
+   "wobble": 0.11
+  },
+  "elongation": 1.83,
+  "aspect": 5.8,
+  "samples": 3997
+ },
+ "grain": {
+  "amplitude": 0.0004,
+  "size_px": 2.81,
+  "flat_share": 0.4
+ },
+ "pixel_grid": {
+  "size": 1,
+  "phase": null,
+  "share": 0.07,
+  "score": 0.004,
+  "regions": []
+ },
+ "screen": null,
+ "gradient_stops": [
+  [
+   0.062,
+   "#121212"
+  ],
+  [
+   0.196,
+   "#333333"
+  ],
+  [
+   0.322,
+   "#535353"
+  ],
+  [
+   0.447,
+   "#727272"
+  ],
+  [
+   0.569,
+   "#929292"
+  ],
+  [
+   0.694,
+   "#b1b1b1"
+  ],
+  [
+   0.821,
+   "#d2d2d2"
+  ],
+  [
+   0.987,
+   "#fcfcfc"
+  ]
  ],
+ "motion_type": "still",
+ "hints": [
+  "soft edges (0.32, 10\u201390 % over 3.6 px \u2248 blur \u03c3 1.4): post.blur radius 0.8 or bloom; no threshold",
+  "monochrome: grade saturation 0",
+  "clean flat areas, no grain: no silver, no dither"
+ ],
+ "vibe_guess": {
+  "top": [
+   [
+    "type as matter",
+    0.75
+   ],
+   [
+    "paper & ink",
+    0.42
+   ],
+   [
+    "flat editorial",
+    0.34
+   ]
+  ],
+  "confidence": "high",
+  "basis": [
+   "hv_both 0.403",
+   "line 0.546",
+   "label monochrome"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ },
  "id": "arena-1791822",
  "family": "type-ascii",
  "role": "hard"

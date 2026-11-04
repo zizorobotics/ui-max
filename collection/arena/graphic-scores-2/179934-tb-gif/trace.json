@@ -88,9 +88,245 @@
   "single_pixel_share": 0.123
  },
  "motion": [],
- "hints": [
-  "radial structure with arm count rising 1\u219210 outward: a spiral / rotating-spray process"
+ "edges": {
+  "hardness": 0.744,
+  "hist": [
+   0.002,
+   0.003,
+   0.179,
+   0.565,
+   0.251
+  ],
+  "width_px": 1.48,
+  "width_p90": 1.6,
+  "blur_px": 0.48,
+  "contrast": 0.988,
+  "edge_share": 0.0246,
+  "samples": 2663,
+  "soft_share": 0.005,
+  "ramp_share": 0.061
+ },
+ "orientation": {
+  "rose": [
+   0.1058,
+   0.0202,
+   0.0225,
+   0.0263,
+   0.0114,
+   0.0078,
+   0.0068,
+   0.0057,
+   0.0053,
+   0.0054,
+   0.0054,
+   0.0114,
+   0.0114,
+   0.0133,
+   0.0222,
+   0.0611,
+   0.0951,
+   0.074,
+   0.267,
+   0.0706,
+   0.0371,
+   0.0117,
+   0.0083,
+   0.0055,
+   0.0073,
+   0.0131,
+   0.0047,
+   0.0041,
+   0.0042,
+   0.0043,
+   0.0044,
+   0.005,
+   0.0061,
+   0.0072,
+   0.0098,
+   0.0187
+  ],
+  "bin_deg": 5,
+  "dominant": [
+   {
+    "angle": 88.9,
+    "share": 0.544
+   }
+  ],
+  "angle": 88.9,
+  "coherence": 0.831,
+  "linearity": 0.609,
+  "parallel": 0.426,
+  "radial": 0.116,
+  "tangential": 0.0,
+  "spiral": 0.055,
+  "centre": [
+   247.0,
+   349.5
+  ],
+  "centre_from": "image"
+ },
+ "palette_stats": {
+  "count": 3,
+  "label": "monochrome",
+  "colours": [
+   {
+    "hex": "#f6f6f6",
+    "share": 0.833,
+    "L": 0.973,
+    "C": 0.0
+   },
+   {
+    "hex": "#000000",
+    "share": 0.116,
+    "L": 0.0,
+    "C": 0.0
+   },
+   {
+    "hex": "#020202",
+    "share": 0.024,
+    "L": 0.076,
+    "C": 0.0
+   }
+  ],
+  "ends": null,
+  "two_tone": 0.949,
+  "exact_colours": null,
+  "chroma_mean": 0.0,
+  "chroma_median": 0.0,
+  "chroma_p95": 0.0,
+  "colourfulness": 0.0,
+  "flatness": 0.969,
+  "lightness": {
+   "mean": 0.827,
+   "p5": 0.0,
+   "p95": 0.973
+  }
+ },
+ "strokes": {
+  "line_likeness": 0.0,
+  "ink_share": 0.1571,
+  "polarity": "dark on light",
+  "dots": 41,
+  "shading": 0.01,
+  "levels": [
+   0.965,
+   0.0
+  ],
+  "length": 3937.0,
+  "density": 11.362,
+  "endpoints": 192,
+  "junctions": 52,
+  "strokes": 129,
+  "width": {
+   "median": 17.36,
+   "p10": 4.58,
+   "p90": 31.86
+  },
+  "width_var": 1.57,
+  "curvature": {
+   "turn_deg_per_px": 0.46,
+   "turn_p90": 2.53,
+   "straight_share": 0.509,
+   "wobble": 0.4
+  },
+  "elongation": 1.27,
+  "aspect": 2.4,
+  "samples": 3193
+ },
+ "grain": {
+  "amplitude": 0.0,
+  "size_px": 1.14,
+  "flat_share": 0.4
+ },
+ "pixel_grid": {
+  "size": 1,
+  "phase": null,
+  "share": 0.127,
+  "score": 0.029,
+  "regions": []
+ },
+ "screen": {
+  "period": 38.02,
+  "angles": [
+   -3.1
+  ],
+  "power": 0.052,
+  "peaks": [
+   {
+    "period": 38.02,
+    "angle": -3.1,
+    "power": 0.052
+   }
+  ],
+  "cell": 38.02,
+  "cell_angle": -3.1,
+  "cell_from": "fundamental"
+ },
+ "gradient_stops": [
+  [
+   0.003,
+   "#010101"
+  ],
+  [
+   0.183,
+   "#303030"
+  ],
+  [
+   0.311,
+   "#505050"
+  ],
+  [
+   0.437,
+   "#707070"
+  ],
+  [
+   0.563,
+   "#909090"
+  ],
+  [
+   0.691,
+   "#b1b1b1"
+  ],
+  [
+   0.815,
+   "#d0d0d0"
+  ],
+  [
+   0.965,
+   "#f6f6f6"
+  ]
  ],
+ "motion_type": "still",
+ "hints": [
+  "medium edges (0.74, 1.5 px): anti-aliased or slightly soft; blur radius \u2264 0.3, no threshold",
+  "two tones (#f6f6f6 / #000000, 95%) plus edge blends: draw two-tone and keep the anti-aliasing (threshold with soft > 0, not onebit)",
+  "clean flat areas, no grain: no silver, no dither",
+  "regular screen: 38.02 px cell at -3\u00b0 (fundamental peaks 38.02 px at -3\u00b0, power 0.05): post.halftone cell 38.02 angle -0.05 (radians) (or an ordered dither / line screen at that period)"
+ ],
+ "vibe_guess": {
+  "top": [
+   [
+    "flat editorial",
+    0.98
+   ],
+   [
+    "op & warp",
+    0.71
+   ],
+   [
+    "type as matter",
+    0.54
+   ]
+  ],
+  "confidence": "high",
+  "basis": [
+   "flat 0.969",
+   "shading 0.01",
+   "grain 0.0178",
+   "specks 5.17"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ },
  "id": "arena-179934",
  "family": "editorial-poster",
  "role": "trio"

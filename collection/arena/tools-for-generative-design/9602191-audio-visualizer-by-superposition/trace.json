@@ -127,97 +127,97 @@
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0217
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0227
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0216
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0222
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0222
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.022
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0222
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0222
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0239
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0217
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0227
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0223
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0225
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0227
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0225
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0226
   },
   {
@@ -229,97 +229,97 @@
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0225
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0229
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0231
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0231
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0231
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.023
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0246
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0222
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0224
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0222
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.0,
    "change": 0.0221
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.01,
    "change": 0.0222
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.01,
    "change": 0.0226
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.01,
    "change": 0.0223
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.01,
    "change": 0.024
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": -0.0,
+   "rot_deg": 0.01,
    "change": 0.0225
   }
  ],
@@ -327,11 +327,304 @@
   "rot_deg_median": 0.0,
   "dx_median": 0.0,
   "dy_median": 0.0,
-  "change_mean": 0.0224
+  "change_mean": 0.0224,
+  "change": 0.0224,
+  "rot_deg_per_frame": 0.0,
+  "rot_consistency": 0.0,
+  "shift_px_per_frame": [
+   0.0,
+   0.0
+  ],
+  "shift_consistency": 0.0,
+  "lag2_ratio": 1.26,
+  "pulse_amp": 0.065,
+  "pulse_smooth": 0.65,
+  "pulse_reversals": 7,
+  "breathe": 0.38,
+  "flow_px": 1.0,
+  "frame_step": 1.0
  },
- "hints": [
-  "radial structure with arm count rising 1\u219211 outward: a spiral / rotating-spray process"
+ "edges": {
+  "hardness": 0.557,
+  "hist": [
+   0.004,
+   0.184,
+   0.385,
+   0.28,
+   0.147
+  ],
+  "width_px": 2.61,
+  "width_p90": 6.65,
+  "blur_px": 0.97,
+  "contrast": 0.44,
+  "edge_share": 0.0314,
+  "samples": 2930,
+  "soft_share": 0.188,
+  "ramp_share": 0.687
+ },
+ "orientation": {
+  "rose": [
+   0.292,
+   0.0387,
+   0.0141,
+   0.0096,
+   0.0082,
+   0.0078,
+   0.0079,
+   0.0087,
+   0.0096,
+   0.0101,
+   0.0105,
+   0.0121,
+   0.0136,
+   0.0154,
+   0.0194,
+   0.0291,
+   0.0467,
+   0.0582,
+   0.0832,
+   0.0473,
+   0.0418,
+   0.0283,
+   0.0175,
+   0.0142,
+   0.0114,
+   0.0107,
+   0.0098,
+   0.0099,
+   0.0095,
+   0.0088,
+   0.0089,
+   0.0089,
+   0.0099,
+   0.011,
+   0.0166,
+   0.0406
+  ],
+  "bin_deg": 5,
+  "dominant": [
+   {
+    "angle": 179.9,
+    "share": 0.402
+   },
+   {
+    "angle": 89.6,
+    "share": 0.277
+   }
+  ],
+  "angle": 179.9,
+  "coherence": 0.746,
+  "linearity": 0.514,
+  "parallel": 0.068,
+  "radial": 0.121,
+  "tangential": 0.0,
+  "spiral": 0.001,
+  "centre": [
+   359.5,
+   359.5
+  ],
+  "centre_from": "image"
+ },
+ "palette_stats": {
+  "count": 18,
+  "label": "full",
+  "colours": [
+   {
+    "hex": "#c993d9",
+    "share": 0.225,
+    "L": 0.74,
+    "C": 0.114
+   },
+   {
+    "hex": "#9c92db",
+    "share": 0.17,
+    "L": 0.698,
+    "C": 0.105
+   },
+   {
+    "hex": "#613f7f",
+    "share": 0.08,
+    "L": 0.443,
+    "C": 0.108
+   },
+   {
+    "hex": "#9871d3",
+    "share": 0.068,
+    "L": 0.629,
+    "C": 0.142
+   },
+   {
+    "hex": "#313181",
+    "share": 0.053,
+    "L": 0.365,
+    "C": 0.131
+   },
+   {
+    "hex": "#646cdb",
+    "share": 0.05,
+    "L": 0.579,
+    "C": 0.166
+   },
+   {
+    "hex": "#c978be",
+    "share": 0.048,
+    "L": 0.683,
+    "C": 0.133
+   },
+   {
+    "hex": "#afb0ce",
+    "share": 0.045,
+    "L": 0.769,
+    "C": 0.04
+   },
+   {
+    "hex": "#4940c0",
+    "share": 0.038,
+    "L": 0.465,
+    "C": 0.192
+   },
+   {
+    "hex": "#3d4365",
+    "share": 0.033,
+    "L": 0.396,
+    "C": 0.058
+   },
+   {
+    "hex": "#9d9bb1",
+    "share": 0.033,
+    "L": 0.699,
+    "C": 0.028
+   },
+   {
+    "hex": "#0f1127",
+    "share": 0.025,
+    "L": 0.19,
+    "C": 0.043
+   }
+  ],
+  "ends": null,
+  "two_tone": 0.396,
+  "exact_colours": null,
+  "chroma_mean": 0.1097,
+  "chroma_median": 0.118,
+  "chroma_p95": 0.1795,
+  "colourfulness": 65.4,
+  "flatness": 0.592,
+  "lightness": {
+   "mean": 0.614,
+   "p5": 0.336,
+   "p95": 0.759
+  }
+ },
+ "strokes": {
+  "line_likeness": 0.0,
+  "ink_share": 0.303,
+  "polarity": "dark on light",
+  "dots": 2928,
+  "shading": 0.181,
+  "levels": [
+   0.609,
+   0.133
+  ],
+  "length": 15454.0,
+  "density": 29.811,
+  "endpoints": 789,
+  "junctions": 846,
+  "strokes": 853,
+  "width": {
+   "median": 15.97,
+   "p10": 5.22,
+   "p90": 25.88
+  },
+  "width_var": 1.29,
+  "curvature": {
+   "turn_deg_per_px": 0.17,
+   "turn_p90": 1.49,
+   "straight_share": 0.663,
+   "wobble": 0.57
+  },
+  "elongation": 2.09,
+  "aspect": 2.5,
+  "samples": 3981
+ },
+ "grain": {
+  "amplitude": 0.0183,
+  "size_px": 1.0,
+  "flat_share": 0.4
+ },
+ "pixel_grid": {
+  "size": 1,
+  "phase": null,
+  "share": 0.505,
+  "score": 0.01,
+  "regions": []
+ },
+ "screen": null,
+ "gradient_stops": [
+  [
+   0.088,
+   "#13162a"
+  ],
+  [
+   0.2,
+   "#2d2776"
+  ],
+  [
+   0.283,
+   "#503f76"
+  ],
+  [
+   0.339,
+   "#60479d"
+  ],
+  [
+   0.453,
+   "#7565cc"
+  ],
+  [
+   0.537,
+   "#9e78cb"
+  ],
+  [
+   0.621,
+   "#b291cf"
+  ],
+  [
+   0.688,
+   "#cba1da"
+  ]
  ],
+ "motion_type": "flow",
+ "hints": [
+  "smooth gradients over 69% of the picture: ramps and soft fields (blur, gradients), not flat fills",
+  "medium edges (0.56, 2.6 px): anti-aliased or slightly soft; blur radius \u2264 0.6, no threshold",
+  "full colour (18 clusters, chroma 0.11, colourfulness 65): vivid, grade saturation above 1",
+  "motion: flow (local drift ~1.0 px/frame): fields, advection, curl"
+ ],
+ "vibe_guess": {
+  "top": [
+   [
+    "colour bloom",
+    1.0
+   ],
+   [
+    "type as matter",
+    0.38
+   ],
+   [
+    "scan & relief",
+    0.35
+   ]
+  ],
+  "confidence": "high",
+  "basis": [
+   "vivid 1.2",
+   "softness 1",
+   "ramps 0.687",
+   "label full"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ },
  "id": "arena-9602191",
  "family": "chroma-field",
  "role": "easy"

@@ -88,7 +88,245 @@
   "single_pixel_share": 0.319
  },
  "motion": [],
- "hints": [],
+ "edges": {
+  "hardness": 0.357,
+  "hist": [
+   0.15,
+   0.415,
+   0.229,
+   0.142,
+   0.064
+  ],
+  "width_px": 5.48,
+  "width_p90": 8.64,
+  "blur_px": 2.12,
+  "contrast": 0.141,
+  "edge_share": 0.0052,
+  "samples": 1411,
+  "soft_share": 0.565,
+  "ramp_share": 0.287
+ },
+ "orientation": {
+  "rose": [
+   0.0131,
+   0.0127,
+   0.013,
+   0.0117,
+   0.0116,
+   0.0106,
+   0.0113,
+   0.0119,
+   0.0142,
+   0.02,
+   0.0381,
+   0.0267,
+   0.0231,
+   0.0208,
+   0.0232,
+   0.0299,
+   0.029,
+   0.0361,
+   0.0491,
+   0.0597,
+   0.055,
+   0.0483,
+   0.0541,
+   0.0633,
+   0.0543,
+   0.0407,
+   0.0306,
+   0.0228,
+   0.0197,
+   0.021,
+   0.0214,
+   0.0184,
+   0.0167,
+   0.0226,
+   0.0275,
+   0.018
+  ],
+  "bin_deg": 5,
+  "dominant": [
+   {
+    "angle": 114.7,
+    "share": 0.261
+   },
+   {
+    "angle": 95.6,
+    "share": 0.248
+   }
+  ],
+  "angle": 114.7,
+  "coherence": 0.801,
+  "linearity": 0.523,
+  "parallel": 0.33,
+  "radial": 0.085,
+  "tangential": 0.0,
+  "spiral": -0.056,
+  "centre": [
+   212.5,
+   319.5
+  ],
+  "centre_from": "image"
+ },
+ "palette_stats": {
+  "count": 5,
+  "label": "full",
+  "colours": [
+   {
+    "hex": "#fd7d55",
+    "share": 0.329,
+    "L": 0.732,
+    "C": 0.165
+   },
+   {
+    "hex": "#d2c6aa",
+    "share": 0.302,
+    "L": 0.83,
+    "C": 0.041
+   },
+   {
+    "hex": "#eda877",
+    "share": 0.289,
+    "L": 0.788,
+    "C": 0.103
+   },
+   {
+    "hex": "#b5a5a4",
+    "share": 0.05,
+    "L": 0.734,
+    "C": 0.019
+   },
+   {
+    "hex": "#d6927e",
+    "share": 0.018,
+    "L": 0.723,
+    "C": 0.089
+   }
+  ],
+  "ends": null,
+  "two_tone": 0.63,
+  "exact_colours": null,
+  "chroma_mean": 0.1022,
+  "chroma_median": 0.1,
+  "chroma_p95": 0.1893,
+  "colourfulness": 92.3,
+  "flatness": 0.688,
+  "lightness": {
+   "mean": 0.778,
+   "p5": 0.698,
+   "p95": 0.839
+  }
+ },
+ "strokes": {
+  "line_likeness": 0.0,
+  "ink_share": 0.3685,
+  "polarity": "dark on light",
+  "dots": 132,
+  "shading": 0.22,
+  "levels": [
+   0.741,
+   0.516
+  ],
+  "length": 5318.0,
+  "density": 19.506,
+  "endpoints": 176,
+  "junctions": 142,
+  "strokes": 203,
+  "width": {
+   "median": 23.28,
+   "p10": 15.63,
+   "p90": 42.53
+  },
+  "width_var": 1.16,
+  "curvature": {
+   "turn_deg_per_px": 0.21,
+   "turn_p90": 1.5,
+   "straight_share": 0.734,
+   "wobble": 0.53
+  },
+  "elongation": 1.81,
+  "aspect": 2.6,
+  "samples": 3579
+ },
+ "grain": {
+  "amplitude": 0.0024,
+  "size_px": 1.6,
+  "flat_share": 0.4
+ },
+ "pixel_grid": {
+  "size": 1,
+  "phase": null,
+  "share": 0.123,
+  "score": 0.055,
+  "regions": []
+ },
+ "screen": null,
+ "gradient_stops": [
+  [
+   0.592,
+   "#fb6945"
+  ],
+  [
+   0.623,
+   "#f97955"
+  ],
+  [
+   0.65,
+   "#ed8c77"
+  ],
+  [
+   0.676,
+   "#ee977b"
+  ],
+  [
+   0.705,
+   "#f49f71"
+  ],
+  [
+   0.729,
+   "#e7af80"
+  ],
+  [
+   0.762,
+   "#d9bea1"
+  ],
+  [
+   0.788,
+   "#cfcaac"
+  ]
+ ],
+ "motion_type": "still",
+ "hints": [
+  "smooth gradients over 29% of the picture: ramps and soft fields (blur, gradients), not flat fills",
+  "medium edges (0.36, 5.5 px): anti-aliased or slightly soft; blur radius \u2264 1.3, no threshold",
+  "full colour (5 clusters, chroma 0.10, colourfulness 92): vivid, grade saturation above 1",
+  "clean flat areas, no grain: no silver, no dither"
+ ],
+ "vibe_guess": {
+  "top": [
+   [
+    "colour bloom",
+    0.9
+   ],
+   [
+    "scan & relief",
+    0.57
+   ],
+   [
+    "flat editorial",
+    0.27
+   ]
+  ],
+  "confidence": "high",
+  "basis": [
+   "vivid 1.54",
+   "softness 1",
+   "label full",
+   "line 0"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ },
  "id": "arena-6319978",
  "family": "chroma-field",
  "role": "trio"

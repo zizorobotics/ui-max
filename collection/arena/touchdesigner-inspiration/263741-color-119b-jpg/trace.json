@@ -88,9 +88,283 @@
   "single_pixel_share": 0.32
  },
  "motion": [],
- "hints": [
-  "radial structure with arm count rising 1\u219214 outward: a spiral / rotating-spray process"
+ "edges": {
+  "hardness": 0.472,
+  "hist": [
+   0.013,
+   0.298,
+   0.485,
+   0.175,
+   0.029
+  ],
+  "width_px": 4.04,
+  "width_p90": 8.35,
+  "blur_px": 1.54,
+  "contrast": 0.433,
+  "edge_share": 0.2405,
+  "samples": 2783,
+  "soft_share": 0.311,
+  "ramp_share": 0.216
+ },
+ "orientation": {
+  "rose": [
+   0.0025,
+   0.0028,
+   0.0037,
+   0.0044,
+   0.0053,
+   0.0054,
+   0.0067,
+   0.0069,
+   0.0077,
+   0.0099,
+   0.013,
+   0.0155,
+   0.0239,
+   0.0369,
+   0.0641,
+   0.131,
+   0.2109,
+   0.2058,
+   0.0787,
+   0.0385,
+   0.0237,
+   0.0189,
+   0.0148,
+   0.011,
+   0.0107,
+   0.0089,
+   0.0064,
+   0.0057,
+   0.0051,
+   0.0038,
+   0.0028,
+   0.0028,
+   0.0027,
+   0.0029,
+   0.0029,
+   0.0031
+  ],
+  "bin_deg": 5,
+  "dominant": [
+   {
+    "angle": 80.8,
+    "share": 0.691
+   }
+  ],
+  "angle": 80.8,
+  "coherence": 0.583,
+  "linearity": 0.643,
+  "parallel": 0.786,
+  "radial": 0.0,
+  "tangential": 0.063,
+  "spiral": 0.017,
+  "centre": [
+   816.9,
+   395.8
+  ],
+  "centre_from": "foreground"
+ },
+ "palette_stats": {
+  "count": 27,
+  "label": "full",
+  "colours": [
+   {
+    "hex": "#2b2f17",
+    "share": 0.07,
+    "L": 0.291,
+    "C": 0.041
+   },
+   {
+    "hex": "#535520",
+    "share": 0.065,
+    "L": 0.439,
+    "C": 0.07
+   },
+   {
+    "hex": "#374417",
+    "share": 0.059,
+    "L": 0.371,
+    "C": 0.073
+   },
+   {
+    "hex": "#2f4d4d",
+    "share": 0.053,
+    "L": 0.407,
+    "C": 0.037
+   },
+   {
+    "hex": "#7e8130",
+    "share": 0.052,
+    "L": 0.584,
+    "C": 0.098
+   },
+   {
+    "hex": "#6d7464",
+    "share": 0.048,
+    "L": 0.554,
+    "C": 0.025
+   },
+   {
+    "hex": "#556e2b",
+    "share": 0.045,
+    "L": 0.504,
+    "C": 0.093
+   },
+   {
+    "hex": "#605951",
+    "share": 0.037,
+    "L": 0.474,
+    "C": 0.018
+   },
+   {
+    "hex": "#9c9742",
+    "share": 0.037,
+    "L": 0.663,
+    "C": 0.101
+   },
+   {
+    "hex": "#193542",
+    "share": 0.035,
+    "L": 0.316,
+    "C": 0.041
+   },
+   {
+    "hex": "#8c9481",
+    "share": 0.035,
+    "L": 0.662,
+    "C": 0.024
+   },
+   {
+    "hex": "#316b6c",
+    "share": 0.034,
+    "L": 0.499,
+    "C": 0.056
+   }
+  ],
+  "ends": null,
+  "two_tone": 0.136,
+  "exact_colours": null,
+  "chroma_mean": 0.0726,
+  "chroma_median": 0.0661,
+  "chroma_p95": 0.1554,
+  "colourfulness": 77.9,
+  "flatness": 0.371,
+  "lightness": {
+   "mean": 0.485,
+   "p5": 0.188,
+   "p95": 0.796
+  }
+ },
+ "strokes": {
+  "line_likeness": 0.313,
+  "ink_share": 0.4286,
+  "polarity": "light on dark",
+  "dots": 9323,
+  "shading": 0.304,
+  "levels": [
+   0.24,
+   0.749
+  ],
+  "length": 224094.0,
+  "density": 166.143,
+  "endpoints": 20509,
+  "junctions": 17780,
+  "strokes": 14378,
+  "width": {
+   "median": 3.49,
+   "p10": 1.21,
+   "p90": 7.57
+  },
+  "width_var": 1.82,
+  "curvature": {
+   "turn_deg_per_px": 2.27,
+   "turn_p90": 4.73,
+   "straight_share": 0.139,
+   "wobble": null
+  },
+  "elongation": 2.01,
+  "aspect": 6.3,
+  "samples": 3922
+ },
+ "grain": {
+  "amplitude": 0.1061,
+  "size_px": 1.93,
+  "flat_share": 0.4
+ },
+ "pixel_grid": {
+  "size": 1,
+  "phase": null,
+  "share": 0.542,
+  "score": 0.084,
+  "regions": []
+ },
+ "screen": null,
+ "gradient_stops": [
+  [
+   0.065,
+   "#12111f"
+  ],
+  [
+   0.191,
+   "#2f313c"
+  ],
+  [
+   0.303,
+   "#4a4f4c"
+  ],
+  [
+   0.418,
+   "#666e5d"
+  ],
+  [
+   0.531,
+   "#838c6f"
+  ],
+  [
+   0.645,
+   "#a2a97d"
+  ],
+  [
+   0.76,
+   "#c4c684"
+  ],
+  [
+   0.912,
+   "#f0ee88"
+  ]
  ],
+ "motion_type": "still",
+ "hints": [
+  "medium edges (0.47, 4.0 px): anti-aliased or slightly soft; blur radius \u2264 0.9, no threshold",
+  "dominant orientation 81\u00b0, linearity 0.64, parallel 0.79: parallel lines (hatch, line field, scanlines)",
+  "full colour (27 clusters, chroma 0.07, colourfulness 78): vivid, grade saturation above 1",
+  "grain 0.106 at ~1.9 px in flat areas: post.silver (size ~1.9) or dither"
+ ],
+ "vibe_guess": {
+  "top": [
+   [
+    "signal & glitch",
+    0.85
+   ],
+   [
+    "colour bloom",
+    0.54
+   ],
+   [
+    "chrome & bevel",
+    0.38
+   ]
+  ],
+  "confidence": "high",
+  "basis": [
+   "bands 0.786",
+   "dark 1",
+   "edge_share 0.24",
+   "colourful 77.9"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ },
  "id": "arena-263741",
  "family": "glitch-signal",
  "role": "medium"

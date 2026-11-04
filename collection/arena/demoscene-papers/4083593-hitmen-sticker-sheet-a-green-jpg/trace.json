@@ -88,9 +88,238 @@
   "single_pixel_share": 0.557
  },
  "motion": [],
- "hints": [
-  "radial structure with arm count rising 2\u219216 outward: a spiral / rotating-spray process"
+ "edges": {
+  "hardness": 0.706,
+  "hist": [
+   0.0,
+   0.001,
+   0.241,
+   0.556,
+   0.203
+  ],
+  "width_px": 1.52,
+  "width_p90": 1.6,
+  "blur_px": 0.5,
+  "contrast": 0.518,
+  "edge_share": 0.0332,
+  "samples": 2958,
+  "soft_share": 0.001,
+  "ramp_share": 0.079
+ },
+ "orientation": {
+  "rose": [
+   0.3125,
+   0.0151,
+   0.0064,
+   0.0044,
+   0.0034,
+   0.0033,
+   0.0028,
+   0.0022,
+   0.0018,
+   0.0015,
+   0.0018,
+   0.0019,
+   0.0025,
+   0.0031,
+   0.0064,
+   0.015,
+   0.0237,
+   0.0521,
+   0.4258,
+   0.0469,
+   0.02,
+   0.0058,
+   0.0025,
+   0.0022,
+   0.0013,
+   0.0012,
+   0.0012,
+   0.0012,
+   0.0015,
+   0.0016,
+   0.0018,
+   0.0021,
+   0.0025,
+   0.0036,
+   0.0056,
+   0.0132
+  ],
+  "bin_deg": 5,
+  "dominant": [
+   {
+    "angle": 89.9,
+    "share": 0.568
+   },
+   {
+    "angle": 0.0,
+    "share": 0.353
+   }
+  ],
+  "angle": 89.9,
+  "coherence": 0.844,
+  "linearity": 0.839,
+  "parallel": 0.226,
+  "radial": 0.0,
+  "tangential": 0.116,
+  "spiral": -0.001,
+  "centre": [
+   1138.5,
+   439.0
+  ],
+  "centre_from": "image"
+ },
+ "palette_stats": {
+  "count": 3,
+  "label": "duotone",
+  "colours": [
+   {
+    "hex": "#ebebed",
+    "share": 0.588,
+    "L": 0.941,
+    "C": 0.003
+   },
+   {
+    "hex": "#02a164",
+    "share": 0.386,
+    "L": 0.627,
+    "C": 0.146
+   },
+   {
+    "hex": "#65c384",
+    "share": 0.011,
+    "L": 0.76,
+    "C": 0.114
+   }
+  ],
+  "ends": [
+   "#fdf7fa",
+   "#03934d"
+  ],
+  "two_tone": 0.974,
+  "exact_colours": null,
+  "chroma_mean": 0.0617,
+  "chroma_median": 0.0068,
+  "chroma_p95": 0.1495,
+  "colourfulness": 97.2,
+  "flatness": 0.921,
+  "lightness": {
+   "mean": 0.816,
+   "p5": 0.613,
+   "p95": 0.949
+  }
+ },
+ "strokes": {
+  "line_likeness": 0.759,
+  "ink_share": 0.3957,
+  "polarity": "dark on light",
+  "dots": 35,
+  "shading": 0.032,
+  "levels": [
+   0.922,
+   0.466
+  ],
+  "length": 34525.0,
+  "density": 17.242,
+  "endpoints": 211,
+  "junctions": 183,
+  "strokes": 344,
+  "width": {
+   "median": 27.94,
+   "p10": 13.04,
+   "p90": 43.51
+  },
+  "width_var": 1.09,
+  "curvature": {
+   "turn_deg_per_px": 0.08,
+   "turn_p90": 1.59,
+   "straight_share": 0.743,
+   "wobble": 0.65
+  },
+  "elongation": 1.26,
+  "aspect": 11.7,
+  "samples": 4000
+ },
+ "grain": {
+  "amplitude": 0.0028,
+  "size_px": 1.46,
+  "flat_share": 0.4
+ },
+ "pixel_grid": {
+  "size": 1,
+  "phase": null,
+  "share": 0.1,
+  "score": 0.031,
+  "regions": []
+ },
+ "screen": null,
+ "gradient_stops": [
+  [
+   0.545,
+   "#029f63"
+  ],
+  [
+   0.569,
+   "#0ba667"
+  ],
+  [
+   0.646,
+   "#4db97b"
+  ],
+  [
+   0.708,
+   "#75c690"
+  ],
+  [
+   0.768,
+   "#90d3aa"
+  ],
+  [
+   0.83,
+   "#b2dec2"
+  ],
+  [
+   0.91,
+   "#e7e8e9"
+  ],
+  [
+   0.927,
+   "#ececee"
+  ]
  ],
+ "motion_type": "still",
+ "hints": [
+  "medium edges (0.71, 1.5 px): anti-aliased or slightly soft; blur radius \u2264 0.3, no threshold",
+  "straight structure (linearity 0.84) at 90\u00b0, 0\u00b0: line segments, not curves",
+  "two tones (#ebebed / #02a164, 97%) plus edge blends: draw two-tone and keep the anti-aliasing (threshold with soft > 0, not onebit)",
+  "strokes ~27.9 px wide, straight: strokes width 27.9, weight varies (13.0\u201343.5): pressure (344 strokes, 183 junctions)",
+  "clean flat areas, no grain: no silver, no dither",
+  "tinted tone ramp: [\"gradientMap\", {\"stops\": gradient_stops}] (8 stops #029f63 \u2192 #ececee) on a grey render"
+ ],
+ "vibe_guess": {
+  "top": [
+   [
+    "flat editorial",
+    0.8
+   ],
+   [
+    "type as matter",
+    0.75
+   ],
+   [
+    "op & warp",
+    0.5
+   ]
+  ],
+  "confidence": "low",
+  "basis": [
+   "shading 0.032",
+   "grain 0.0156",
+   "specks 3.63",
+   "edge_share 0.0332"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ },
  "id": "arena-4083593",
  "family": "zine-flyer",
  "role": "easy"

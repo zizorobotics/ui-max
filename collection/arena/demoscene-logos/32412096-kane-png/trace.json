@@ -88,9 +88,288 @@
   "single_pixel_share": 0.0
  },
  "motion": [],
- "hints": [
-  "radial structure with arm count rising 1\u219210 outward: a spiral / rotating-spray process"
+ "edges": {
+  "hardness": 0.595,
+  "hist": [
+   0.017,
+   0.168,
+   0.325,
+   0.238,
+   0.253
+  ],
+  "width_px": 3.37,
+  "width_p90": 8.29,
+  "blur_px": 1.28,
+  "contrast": 0.408,
+  "edge_share": 0.0813,
+  "samples": 2683,
+  "soft_share": 0.184,
+  "ramp_share": 0.34
+ },
+ "orientation": {
+  "rose": [
+   0.0281,
+   0.0339,
+   0.0356,
+   0.0264,
+   0.0234,
+   0.021,
+   0.0201,
+   0.0153,
+   0.0088,
+   0.0071,
+   0.0065,
+   0.0071,
+   0.0187,
+   0.0223,
+   0.0133,
+   0.0165,
+   0.0106,
+   0.0097,
+   0.015,
+   0.0145,
+   0.0108,
+   0.0151,
+   0.0271,
+   0.0135,
+   0.0179,
+   0.056,
+   0.0318,
+   0.0301,
+   0.0316,
+   0.0459,
+   0.0828,
+   0.0703,
+   0.0698,
+   0.0616,
+   0.0487,
+   0.0328
+  ],
+  "bin_deg": 5,
+  "dominant": [
+   {
+    "angle": 155.3,
+    "share": 0.33
+   }
+  ],
+  "angle": 155.3,
+  "coherence": 0.621,
+  "linearity": 0.53,
+  "parallel": 0.398,
+  "radial": 0.101,
+  "tangential": 0.0,
+  "spiral": -0.016,
+  "centre": [
+   351.5,
+   277.5
+  ],
+  "centre_from": "image"
+ },
+ "palette_stats": {
+  "count": 12,
+  "label": "full",
+  "colours": [
+   {
+    "hex": "#000000",
+    "share": 0.262,
+    "L": 0.0,
+    "C": 0.0
+   },
+   {
+    "hex": "#000033",
+    "share": 0.173,
+    "L": 0.145,
+    "C": 0.1
+   },
+   {
+    "hex": "#404850",
+    "share": 0.107,
+    "L": 0.398,
+    "C": 0.017
+   },
+   {
+    "hex": "#afa9aa",
+    "share": 0.081,
+    "L": 0.743,
+    "C": 0.008
+   },
+   {
+    "hex": "#476787",
+    "share": 0.069,
+    "L": 0.502,
+    "C": 0.064
+   },
+   {
+    "hex": "#7191b1",
+    "share": 0.064,
+    "L": 0.644,
+    "C": 0.06
+   },
+   {
+    "hex": "#9a6a4a",
+    "share": 0.058,
+    "L": 0.567,
+    "C": 0.077
+   },
+   {
+    "hex": "#b09070",
+    "share": 0.053,
+    "L": 0.675,
+    "C": 0.059
+   },
+   {
+    "hex": "#302820",
+    "share": 0.052,
+    "L": 0.283,
+    "C": 0.018
+   },
+   {
+    "hex": "#a9c9e9",
+    "share": 0.037,
+    "L": 0.835,
+    "C": 0.053
+   },
+   {
+    "hex": "#663b1b",
+    "share": 0.026,
+    "L": 0.397,
+    "C": 0.076
+   },
+   {
+    "hex": "#c4e1f0",
+    "share": 0.012,
+    "L": 0.908,
+    "C": 0.024
+   }
+  ],
+  "ends": null,
+  "two_tone": 0.434,
+  "exact_colours": 29,
+  "chroma_mean": 0.0436,
+  "chroma_median": 0.0565,
+  "chroma_p95": 0.0968,
+  "colourfulness": 45.1,
+  "flatness": 0.868,
+  "lightness": {
+   "mean": 0.341,
+   "p5": 0.0,
+   "p95": 0.757
+  }
+ },
+ "strokes": {
+  "line_likeness": 0.059,
+  "ink_share": 0.3762,
+  "polarity": "light on dark",
+  "dots": 194,
+  "shading": 0.184,
+  "levels": [
+   0.014,
+   0.735
+  ],
+  "length": 17307.0,
+  "density": 44.216,
+  "endpoints": 583,
+  "junctions": 706,
+  "strokes": 915,
+  "width": {
+   "median": 17.34,
+   "p10": 11.52,
+   "p90": 24.33
+  },
+  "width_var": 0.74,
+  "curvature": {
+   "turn_deg_per_px": 0.59,
+   "turn_p90": 1.7,
+   "straight_share": 0.51,
+   "wobble": 0.36
+  },
+  "elongation": 2.52,
+  "aspect": 3.4,
+  "samples": 4000
+ },
+ "grain": {
+  "amplitude": 0.0016,
+  "size_px": 1.67,
+  "flat_share": 0.4
+ },
+ "pixel_grid": {
+  "size": 2,
+  "phase": [
+   0,
+   0
+  ],
+  "share": 1.0,
+  "score": 1.0,
+  "regions": []
+ },
+ "screen": null,
+ "gradient_stops": [
+  [
+   0.012,
+   "#00001e"
+  ],
+  [
+   0.162,
+   "#2e282c"
+  ],
+  [
+   0.278,
+   "#4a464b"
+  ],
+  [
+   0.399,
+   "#5f667b"
+  ],
+  [
+   0.484,
+   "#8d7676"
+  ],
+  [
+   0.587,
+   "#9b9497"
+  ],
+  [
+   0.683,
+   "#aeaeb7"
+  ],
+  [
+   0.824,
+   "#b8d6f0"
+  ]
  ],
+ "motion_type": "still",
+ "hints": [
+  "smooth gradients over 34% of the picture: ramps and soft fields (blur, gradients), not flat fills",
+  "medium edges (0.59, 3.4 px): anti-aliased or slightly soft; blur radius \u2264 0.8, no threshold",
+  "full colour (12 clusters, chroma 0.04, colourfulness 45)",
+  "indexed palette: 29 exact colours: quantize to them (no gradients between)",
+  "clean flat areas, no grain: no silver, no dither",
+  "drawn on a 2-px grid starting at (0, 0): draw at 1/2 size and scale up nearest (post.pixelate size 2); python tools/pixelgrid.py prints the art pixels"
+ ],
+ "vibe_guess": {
+  "top": [
+   [
+    "chrome & bevel",
+    0.87
+   ],
+   [
+    "colour bloom",
+    0.84
+   ],
+   [
+    "op & warp",
+    0.29
+   ]
+  ],
+  "confidence": "low",
+  "basis": [
+   "dark 1",
+   "shading 0.184",
+   "stroke_w 17.3",
+   "grain 0.043"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ },
  "id": "arena-32412096",
  "family": "chrome-logo",
  "role": "hard"

@@ -11,10 +11,11 @@ derive from; code is the escape hatch. Both run, capture, inspect and compress t
    `node tools/recipes.mjs list --vibe "paper & ink"`, `node tools/recipes.mjs show <name>`, then start from one:
    `node tools/recipes.mjs new <recipe> sketches/<family>/<id>-<name> --set systems.ink.rules[0].strength=2 --ref arena-<id>`
    (a runnable piece whose `piece.json` records what it was derived from).
-1. `python tools/analyze.py arena-<id>` → `trace.json` next to the reference: size, loop, 1-bit or not,
-   palette, dot/blob statistics, rotation and translation per frame, arm counts by radius, grain, and
-   `hints` naming the process the numbers suggest. Read it before writing a line, and look at the reference
-   itself: hints and the vibe guess are suggestions (a centred still can trigger spiral or ring hints).
+1. `python tools/analyze.py arena-<id>` → `trace.json` next to the reference: size, loop, 1-bit or not, palette,
+   dot/blob statistics, motion per frame (`motion_type`: still | rotate | translate | pulse | flicker | flow), the
+   measures below, then `hints` in the foundation's words and `vibe_guess` (top three, `confidence` high or low). Read it
+   before writing a line, and look at the reference itself: hints and the vibe guess are suggestions (letters are not
+   measured). Pixel art: `python tools/pixelgrid.py arena-<id>` prints the art pixels, row runs and sprites with origins.
 2. Write the piece as a **process** that produces the look (a sprinkler on a turntable, toner on a drum,
    slime mould on agar), not a formula that paints it. Keep irregularities. Messy art, clean engine.
 3. `node tools/capture.mjs sketches/<family>/<piece> --frames 0:12` → `renders/frame_*.png` + `render.gif`, on the GPU.
@@ -22,13 +23,29 @@ derive from; code is the escape hatch. Both run, capture, inspect and compress t
    A capture with shader or GPU errors fails (non-zero exit) instead of leaving blank frames.
 4. `node tools/inspect.mjs sketches/<family>/<piece> --frame 60` → every pass of the frame as a PNG with statistics;
    `--stats` for numbers only; `--describe` prints the piece as data; `--rules` lists the vocabulary.
-5. `python tools/compare.py sketches/<family>/<piece>` → `renders/compare.png` (reference over yours, averages,
-   radial profiles, the measures, a region map of where the two differ, metrics) and `compare.gif`. Look at the
-   picture: the numbers find what is off, and the eye decides. A higher overall can be a step back (two bots kept a
-   lower-scoring version because it was closer); the region map shows where shape and placement differ.
+5. `python tools/compare.py sketches/<family>/<piece>` → `renders/compare.png` (reference over yours, averages, an 8×8
+   ΔE map of where they differ, orientation roses, edge bars, palette strips, the numbers), `metrics.json` and
+   `compare.gif`. It prints the sims, then deltas: what to change, most important first ("strokes 1.78× thicker → width
+   ×0.56"). Look at the picture: the numbers find what is off, and the eye decides. A higher overall can be a step back
+   (two bots kept a lower-scoring version because it was closer); the region map names where shape and placement differ.
+   `--ref arena-<id>` or an image path compares against another reference.
 6. Change the process, not the numbers. Repeat. Keep the result as a recipe (`recipes/<family>/<name>.json`) when it is
    right. Its own files (a traced mask, a scan, a `file:` shader) go in `recipes/<family>/<name>/`, named in the document as
    `"<name>/…"`: `new` copies them into the piece, and `check` refuses paths that reach outside the recipe.
+
+Reading the numbers (`tools/metrics.py` has every definition):
+- `edges.hardness` 1 a step … 0.2 blurred; `width_px` is the 10–90 % rise (0.8 is a sharp pixel edge); `blur_px` ≈ σ
+  (post `blur` radius ≈ σ / 1.64). `edges.ramp_share`: smooth gradients (colour fields 0.3+, flat fills and line work < 0.1).
+- `orientation`: `rose` (36 × 5°), `angle` (0° horizontal, counter-clockwise), `linearity` (1 straight … 0.5 rings … < 0.25
+  swirl), `parallel`, and `radial` / `tangential` / `spiral` about `centre` (spiral + = arms turn counter-clockwise going out).
+- `palette_stats.label` 1-bit | monochrome | duotone (`ends`) | limited | full; `chroma_mean` ours / ref = grade saturation;
+  `count`, `two_tone`, `exact_colours`. `gradient_stops` drop straight into `["gradientMap", { "stops": … }]`.
+- `strokes` (when `line_likeness` ≥ 0.5): `width.median` px (anti-aliasing counted; in dense hairline bundles `width.p10` is
+  the hairline), `curvature.turn_deg_per_px`, `straight_share`, `wobble` (≥ 0.5: tremor).
+- `grain.amplitude` in flat areas (σ) and `size_px`; `pixel_grid.size` / `phase` / `regions`; `screen.cell` / `cell_angle`
+  (post `halftone`).
+- compare: the weights are in `metrics.json` `"weights"` (the region map counts most); `region.worst` names where the shape
+  differs (ΔE 0.1 clear, 0.2+ a different shape). Scores from before this comparer (day 2) are not comparable with these.
 
 ## Choosing: the order of moves
 The engine is a pyramid. Work from the top and go one level lower only when the level above cannot say what the
@@ -392,7 +409,7 @@ the piece: a strokes system or glyphs drawing white into a layer, or an image tr
 folder. Python can't reach the system fonts (the shell guard refuses paths outside the project).
 
 ## The finishing kit (`post.*`), each `(graph, src, params) → handle`
-`tone` · `onebit` · `silver` (film grain as developing crystals) · `blur` (`radius` 1 ≈ a gaussian of sigma 1.8 px, `passes`
+`tone` · `onebit` · `silver` (film grain as developing crystals) · `blur` (`radius` 1 ≈ a gaussian of sigma 1.64 px, `passes`
 repeats it: a screen capture's softness is 0.2–0.3) · `bloom` · `dither` · `halftone` · `xerox`
 (toner on a drum) · `crt` · `lens` · `fxaa` · `grade` · `sharpen` · `pixelate` · `posterize` · `threshold` · `scanlines` ·
 `vhs` · `glitch` · `glint` (a star filter on highlights: `threshold`, `points` 4/6/8, `length`, `angle`) · `amiga` (a 4-bit or listed

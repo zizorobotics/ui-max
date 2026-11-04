@@ -91,92 +91,349 @@
   {
    "dx": -1,
    "dy": -1,
-   "rot_deg": 0.5,
+   "rot_deg": -0.69,
    "change": 0.5969
   },
   {
    "dx": -3,
    "dy": -3,
-   "rot_deg": -0.0,
+   "rot_deg": 0.05,
    "change": 0.3714
   },
   {
    "dx": -3,
    "dy": -3,
-   "rot_deg": -0.0,
+   "rot_deg": 0.05,
    "change": 0.371
   },
   {
    "dx": -4,
    "dy": -4,
-   "rot_deg": -0.5,
+   "rot_deg": -0.68,
    "change": 0.5123
   },
   {
    "dx": -1,
    "dy": -1,
-   "rot_deg": 0.5,
+   "rot_deg": 0.65,
    "change": 0.5963
   },
   {
    "dx": -4,
    "dy": -4,
-   "rot_deg": -0.5,
+   "rot_deg": -0.67,
    "change": 0.508
   },
   {
    "dx": -2,
    "dy": -2,
-   "rot_deg": 1.0,
+   "rot_deg": -0.66,
    "change": 0.5882
   },
   {
    "dx": -3,
    "dy": -3,
-   "rot_deg": -0.0,
+   "rot_deg": 0.04,
    "change": 0.3692
   },
   {
    "dx": -1,
    "dy": -1,
-   "rot_deg": 0.5,
+   "rot_deg": 0.64,
    "change": 0.6008
   },
   {
    "dx": -3,
    "dy": -3,
-   "rot_deg": -0.0,
+   "rot_deg": 0.04,
    "change": 0.3669
   },
   {
    "dx": -2,
    "dy": -2,
-   "rot_deg": 1.0,
+   "rot_deg": -0.63,
    "change": 0.5874
   },
   {
    "dx": -3,
    "dy": -3,
-   "rot_deg": -0.0,
+   "rot_deg": 0.05,
    "change": 0.3659
   },
   {
    "dx": -1,
    "dy": -1,
-   "rot_deg": -0.5,
+   "rot_deg": -0.67,
    "change": 0.6011
   }
  ],
  "motion_summary": {
-  "rot_deg_median": 0.0,
+  "rot_deg_median": 0.04,
   "dx_median": -3.0,
   "dy_median": -3.0,
-  "change_mean": 0.495
+  "change_mean": 0.495,
+  "change": 0.495,
+  "rot_deg_per_frame": 0.04,
+  "rot_consistency": 0.15,
+  "shift_px_per_frame": [
+   -3.0,
+   -3.0
+  ],
+  "shift_consistency": 0.69,
+  "lag2_ratio": 0.95,
+  "pulse_amp": 0.015,
+  "pulse_smooth": 0.29,
+  "pulse_reversals": 5,
+  "breathe": 0.25,
+  "flow_px": 4.62,
+  "frame_step": 1.0
  },
- "hints": [
-  "radial structure with arm count rising 1\u219255 outward: a spiral / rotating-spray process",
-  "strong high-frequency energy: grain / dither / stipple (post.silver, post.dither)"
+ "edges": {
+  "hardness": 0.998,
+  "hist": [
+   0.005,
+   0.013,
+   0.054,
+   0.112,
+   0.816
+  ],
+  "width_px": 0.8,
+  "width_p90": 1.6,
+  "blur_px": 0.03,
+  "contrast": 0.98,
+  "edge_share": 0.3024,
+  "samples": 1593,
+  "soft_share": 0.018,
+  "ramp_share": 0.002
+ },
+ "orientation": {
+  "rose": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0001,
+   0.0004,
+   0.0015,
+   0.0068,
+   0.0477,
+   0.7612,
+   0.1524,
+   0.026,
+   0.003,
+   0.0008,
+   0.0002,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "bin_deg": 5,
+  "dominant": [
+   {
+    "angle": 90.7,
+    "share": 0.994
+   }
+  ],
+  "angle": 90.7,
+  "coherence": 0.921,
+  "linearity": 0.856,
+  "parallel": 0.995,
+  "radial": 0.0,
+  "tangential": 0.0,
+  "spiral": 0.0,
+  "centre": [
+   249.5,
+   249.5
+  ],
+  "centre_from": "image"
+ },
+ "palette_stats": {
+  "count": 7,
+  "label": "monochrome",
+  "colours": [
+   {
+    "hex": "#050505",
+    "share": 0.508,
+    "L": 0.115,
+    "C": 0.0
+   },
+   {
+    "hex": "#fefefe",
+    "share": 0.363,
+    "L": 0.997,
+    "C": 0.0
+   },
+   {
+    "hex": "#313131",
+    "share": 0.043,
+    "L": 0.315,
+    "C": 0.0
+   },
+   {
+    "hex": "#585858",
+    "share": 0.024,
+    "L": 0.46,
+    "C": 0.0
+   },
+   {
+    "hex": "#7d7d7d",
+    "share": 0.023,
+    "L": 0.59,
+    "C": 0.0
+   },
+   {
+    "hex": "#a2a2a2",
+    "share": 0.021,
+    "L": 0.712,
+    "C": 0.0
+   },
+   {
+    "hex": "#c7c7c7",
+    "share": 0.019,
+    "L": 0.83,
+    "C": 0.0
+   }
+  ],
+  "ends": null,
+  "two_tone": 0.871,
+  "exact_colours": 9,
+  "chroma_mean": 0.0,
+  "chroma_median": 0.0,
+  "chroma_p95": 0.0,
+  "colourfulness": 0.0,
+  "flatness": 0.979,
+  "lightness": {
+   "mean": 0.488,
+   "p5": 0.115,
+   "p95": 1.0
+  }
+ },
+ "strokes": {
+  "line_likeness": 0.73,
+  "ink_share": 0.4041,
+  "polarity": "light on dark",
+  "dots": 111,
+  "shading": null,
+  "levels": [
+   0.02,
+   1.0
+  ],
+  "length": 85537.0,
+  "density": 342.149,
+  "endpoints": 678,
+  "junctions": 334,
+  "strokes": 788,
+  "width": {
+   "median": 2.0,
+   "p10": 1.0,
+   "p90": 4.0
+  },
+  "width_var": 1.5,
+  "curvature": {
+   "turn_deg_per_px": 0.07,
+   "turn_p90": 0.4,
+   "straight_share": 0.963,
+   "wobble": 0.67
+  },
+  "elongation": 1.65,
+  "aspect": 126.1,
+  "samples": 3990
+ },
+ "grain": {
+  "amplitude": null,
+  "size_px": null,
+  "flat_share": 0.0
+ },
+ "pixel_grid": {
+  "size": 1,
+  "phase": null,
+  "share": 0.204,
+  "score": 0.006,
+  "regions": []
+ },
+ "screen": null,
+ "gradient_stops": [
+  [
+   0.02,
+   "#050505"
+  ],
+  [
+   0.193,
+   "#313131"
+  ],
+  [
+   0.345,
+   "#585858"
+  ],
+  [
+   0.49,
+   "#7d7d7d"
+  ],
+  [
+   0.635,
+   "#a2a2a2"
+  ],
+  [
+   0.78,
+   "#c7c7c7"
+  ],
+  [
+   0.996,
+   "#fefefe"
+  ]
  ],
+ "motion_type": "translate",
+ "hints": [
+  "strong high-frequency energy: grain / dither / stipple (post.silver, post.dither)",
+  "hard edges (1.00, 10\u201390 % over 0.8 px): threshold or onebit, no bloom or blur",
+  "dominant orientation 91\u00b0, linearity 0.86, parallel 0.99: parallel lines (hatch, line field, scanlines)",
+  "monochrome: grade saturation 0",
+  "indexed palette: 9 exact colours: quantize to them (no gradients between)",
+  "strokes ~2.0 px wide, straight: strokes width 2.0, weight varies (1.0\u20134.0): pressure (788 strokes, 334 junctions)",
+  "motion: translate [-3.0, -3.0] px/frame (scroll)"
+ ],
+ "vibe_guess": {
+  "top": [
+   [
+    "1-bit & stipple",
+    0.85
+   ],
+   [
+    "signal & glitch",
+    0.82
+   ],
+   [
+    "op & warp",
+    0.73
+   ]
+  ],
+  "confidence": "low",
+  "basis": [
+   "two_tone 0.871",
+   "print_screen 0",
+   "specks 84",
+   "grain 0.824"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ },
  "id": "arena-205264",
  "family": "dither-1bit",
  "role": "easy"

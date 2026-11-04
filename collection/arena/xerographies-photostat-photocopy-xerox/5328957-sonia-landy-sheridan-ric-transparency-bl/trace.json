@@ -88,7 +88,286 @@
   "single_pixel_share": 0.412
  },
  "motion": [],
- "hints": [],
+ "edges": {
+  "hardness": 0.38,
+  "hist": [
+   0.147,
+   0.388,
+   0.362,
+   0.097,
+   0.006
+  ],
+  "width_px": 4.83,
+  "width_p90": 9.83,
+  "blur_px": 1.86,
+  "contrast": 0.48,
+  "edge_share": 0.0148,
+  "samples": 2958,
+  "soft_share": 0.535,
+  "ramp_share": 0.553
+ },
+ "orientation": {
+  "rose": [
+   0.1333,
+   0.0386,
+   0.0152,
+   0.0105,
+   0.0124,
+   0.0096,
+   0.0086,
+   0.0073,
+   0.0069,
+   0.0083,
+   0.0107,
+   0.0128,
+   0.0155,
+   0.0152,
+   0.0176,
+   0.0175,
+   0.021,
+   0.0625,
+   0.2596,
+   0.0743,
+   0.0332,
+   0.0247,
+   0.0242,
+   0.0167,
+   0.0147,
+   0.0109,
+   0.0119,
+   0.0072,
+   0.0052,
+   0.0056,
+   0.0056,
+   0.0066,
+   0.007,
+   0.0092,
+   0.0141,
+   0.0457
+  ],
+  "bin_deg": 5,
+  "dominant": [
+   {
+    "angle": 90.4,
+    "share": 0.451
+   },
+   {
+    "angle": 179.9,
+    "share": 0.247
+   }
+  ],
+  "angle": 90.4,
+  "coherence": 0.792,
+  "linearity": 0.635,
+  "parallel": 0.262,
+  "radial": 0.031,
+  "tangential": 0.0,
+  "spiral": -0.026,
+  "centre": [
+   733.0,
+   1049.5
+  ],
+  "centre_from": "image"
+ },
+ "palette_stats": {
+  "count": 21,
+  "label": "full",
+  "colours": [
+   {
+    "hex": "#292121",
+    "share": 0.179,
+    "L": 0.257,
+    "C": 0.013
+   },
+   {
+    "hex": "#e1dacb",
+    "share": 0.143,
+    "L": 0.89,
+    "C": 0.021
+   },
+   {
+    "hex": "#3f3335",
+    "share": 0.111,
+    "L": 0.343,
+    "C": 0.017
+   },
+   {
+    "hex": "#62c0dc",
+    "share": 0.073,
+    "L": 0.763,
+    "C": 0.096
+   },
+   {
+    "hex": "#120f0f",
+    "share": 0.072,
+    "L": 0.181,
+    "C": 0.005
+   },
+   {
+    "hex": "#3bae85",
+    "share": 0.059,
+    "L": 0.677,
+    "C": 0.12
+   },
+   {
+    "hex": "#d7ba92",
+    "share": 0.057,
+    "L": 0.803,
+    "C": 0.062
+   },
+   {
+    "hex": "#a6cfd2",
+    "share": 0.044,
+    "L": 0.826,
+    "C": 0.042
+   },
+   {
+    "hex": "#ce8f51",
+    "share": 0.029,
+    "L": 0.695,
+    "C": 0.109
+   },
+   {
+    "hex": "#5fc3a3",
+    "share": 0.027,
+    "L": 0.75,
+    "C": 0.106
+   },
+   {
+    "hex": "#723c2a",
+    "share": 0.024,
+    "L": 0.429,
+    "C": 0.087
+   },
+   {
+    "hex": "#bea193",
+    "share": 0.017,
+    "L": 0.727,
+    "C": 0.037
+   }
+  ],
+  "ends": null,
+  "two_tone": 0.322,
+  "exact_colours": null,
+  "chroma_mean": 0.0517,
+  "chroma_median": 0.0333,
+  "chroma_p95": 0.1266,
+  "colourfulness": 70.0,
+  "flatness": 0.623,
+  "lightness": {
+   "mean": 0.559,
+   "p5": 0.192,
+   "p95": 0.898
+  }
+ },
+ "strokes": {
+  "line_likeness": 0.0,
+  "ink_share": 0.4735,
+  "polarity": "dark on light",
+  "dots": 889,
+  "shading": 0.142,
+  "levels": [
+   0.713,
+   0.076
+  ],
+  "length": 87542.0,
+  "density": 28.416,
+  "endpoints": 1860,
+  "junctions": 2240,
+  "strokes": 3058,
+  "width": {
+   "median": 39.34,
+   "p10": 20.43,
+   "p90": 47.76
+  },
+  "width_var": 0.69,
+  "curvature": {
+   "turn_deg_per_px": 0.03,
+   "turn_p90": 1.05,
+   "straight_share": 0.833,
+   "wobble": 1.09
+  },
+  "elongation": 2.83,
+  "aspect": 2.4,
+  "samples": 4000
+ },
+ "grain": {
+  "amplitude": 0.0075,
+  "size_px": 2.09,
+  "flat_share": 0.4
+ },
+ "pixel_grid": {
+  "size": 1,
+  "phase": null,
+  "share": 0.52,
+  "score": 0.04,
+  "regions": []
+ },
+ "screen": null,
+ "gradient_stops": [
+  [
+   0.097,
+   "#1f181a"
+  ],
+  [
+   0.19,
+   "#3a2e31"
+  ],
+  [
+   0.302,
+   "#614749"
+  ],
+  [
+   0.417,
+   "#8a6158"
+  ],
+  [
+   0.536,
+   "#91896f"
+  ],
+  [
+   0.641,
+   "#87ac9a"
+  ],
+  [
+   0.743,
+   "#a9c3bd"
+  ],
+  [
+   0.855,
+   "#dedacb"
+  ]
+ ],
+ "motion_type": "still",
+ "hints": [
+  "smooth gradients over 55% of the picture: ramps and soft fields (blur, gradients), not flat fills",
+  "medium edges (0.38, 4.8 px): anti-aliased or slightly soft; blur radius \u2264 1.1, no threshold",
+  "full colour (21 clusters, chroma 0.05, colourfulness 70): vivid, grade saturation above 1"
+ ],
+ "vibe_guess": {
+  "top": [
+   [
+    "colour bloom",
+    1.0
+   ],
+   [
+    "dust & smoke",
+    0.78
+   ],
+   [
+    "chrome & bevel",
+    0.46
+   ]
+  ],
+  "confidence": "high",
+  "basis": [
+   "vivid 1.17",
+   "softness 1",
+   "ramps 0.553",
+   "label full"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ },
  "id": "arena-5328957",
  "family": "xerox-print",
  "role": "trio"

@@ -91,173 +91,372 @@
   {
    "dx": 4,
    "dy": 0,
-   "rot_deg": 13.5,
+   "rot_deg": 13.34,
    "change": 0.0229
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": 13.5,
+   "rot_deg": 13.34,
    "change": 0.0228
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": 13.5,
+   "rot_deg": 13.35,
    "change": 0.0228
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": 13.5,
+   "rot_deg": 13.33,
    "change": 0.0228
   },
   {
    "dx": 3,
    "dy": -1,
-   "rot_deg": 13.5,
+   "rot_deg": 13.32,
    "change": 0.0232
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": 13.5,
+   "rot_deg": 13.34,
    "change": 0.0229
   },
   {
    "dx": -1,
    "dy": 4,
-   "rot_deg": 13.5,
+   "rot_deg": 13.33,
    "change": 0.023
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": 13.5,
+   "rot_deg": 13.34,
    "change": 0.0226
   },
   {
    "dx": 0,
    "dy": 3,
-   "rot_deg": 13.5,
+   "rot_deg": 13.33,
    "change": 0.023
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": 13.5,
+   "rot_deg": 13.34,
    "change": 0.0229
   },
   {
    "dx": -2,
    "dy": 3,
-   "rot_deg": 13.5,
+   "rot_deg": 13.31,
    "change": 0.0231
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": 13.5,
+   "rot_deg": 13.32,
    "change": 0.0228
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": 13.5,
+   "rot_deg": 13.31,
    "change": 0.0227
   },
   {
    "dx": -3,
    "dy": -4,
-   "rot_deg": 13.5,
+   "rot_deg": 13.33,
    "change": 0.0232
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": 13.5,
+   "rot_deg": 13.34,
    "change": 0.0226
   },
   {
    "dx": -3,
    "dy": 0,
-   "rot_deg": 13.5,
+   "rot_deg": 13.33,
    "change": 0.0231
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": 13.5,
+   "rot_deg": 13.35,
    "change": 0.0227
   },
   {
    "dx": -3,
    "dy": -3,
-   "rot_deg": 13.5,
+   "rot_deg": 13.27,
    "change": 0.023
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": 13.5,
+   "rot_deg": 13.35,
    "change": 0.023
   },
   {
    "dx": -2,
    "dy": -2,
-   "rot_deg": 13.5,
+   "rot_deg": 13.33,
    "change": 0.0231
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": 13.5,
+   "rot_deg": 13.32,
    "change": 0.0227
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": 13.5,
+   "rot_deg": 13.34,
    "change": 0.0229
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": 13.5,
+   "rot_deg": 13.34,
    "change": 0.023
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": 13.5,
+   "rot_deg": 13.37,
    "change": 0.0231
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": 13.5,
+   "rot_deg": 13.33,
    "change": 0.0227
   },
   {
    "dx": 0,
    "dy": 0,
-   "rot_deg": 13.5,
+   "rot_deg": 13.32,
    "change": 0.0227
   }
  ],
  "motion_summary": {
-  "rot_deg_median": 13.5,
+  "rot_deg_median": 13.33,
   "dx_median": 0.0,
   "dy_median": 0.0,
-  "change_mean": 0.0229
+  "change_mean": 0.0229,
+  "change": 0.0229,
+  "rot_deg_per_frame": 13.33,
+  "rot_consistency": 1.0,
+  "shift_px_per_frame": [
+   0.0,
+   0.0
+  ],
+  "shift_consistency": 0.0,
+  "lag2_ratio": 1.01,
+  "pulse_amp": 0.005,
+  "pulse_smooth": 0.05,
+  "pulse_reversals": 0,
+  "breathe": 0.21,
+  "flow_px": 4.12,
+  "frame_step": 1.0
  },
+ "edges": {
+  "hardness": 1.0,
+  "hist": [
+   0.01,
+   0.004,
+   0.006,
+   0.006,
+   0.974
+  ],
+  "width_px": 0.8,
+  "width_p90": 0.88,
+  "blur_px": 0.0,
+  "contrast": 0.882,
+  "edge_share": 0.0856,
+  "samples": 2761,
+  "soft_share": 0.014,
+  "ramp_share": 0.001
+ },
+ "orientation": {
+  "rose": [
+   0.0466,
+   0.0244,
+   0.0207,
+   0.0252,
+   0.0334,
+   0.0346,
+   0.0275,
+   0.0267,
+   0.0251,
+   0.0379,
+   0.0227,
+   0.0251,
+   0.0261,
+   0.0302,
+   0.0288,
+   0.0234,
+   0.021,
+   0.0256,
+   0.0546,
+   0.0254,
+   0.0202,
+   0.0217,
+   0.0251,
+   0.0257,
+   0.0245,
+   0.0275,
+   0.0251,
+   0.035,
+   0.0238,
+   0.0259,
+   0.0284,
+   0.0318,
+   0.0307,
+   0.0244,
+   0.0203,
+   0.0248
+  ],
+  "bin_deg": 5,
+  "dominant": [],
+  "angle": null,
+  "coherence": 0.138,
+  "linearity": 0.473,
+  "parallel": 0.017,
+  "radial": 0.521,
+  "tangential": 0.0,
+  "spiral": -0.007,
+  "centre": [
+   159.5,
+   127.5
+  ],
+  "centre_from": "image"
+ },
+ "palette_stats": {
+  "count": 2,
+  "label": "1-bit",
+  "colours": [
+   {
+    "hex": "#000000",
+    "share": 0.988,
+    "L": 0.0,
+    "C": 0.0
+   },
+   {
+    "hex": "#ffffff",
+    "share": 0.012,
+    "L": 1.0,
+    "C": 0.0
+   }
+  ],
+  "ends": null,
+  "two_tone": 1.0,
+  "exact_colours": 2,
+  "chroma_mean": 0.0,
+  "chroma_median": 0.0,
+  "chroma_p95": 0.0,
+  "colourfulness": 0.0,
+  "flatness": 1.0,
+  "lightness": {
+   "mean": 0.012,
+   "p5": 0.0,
+   "p95": 0.0
+  }
+ },
+ "strokes": {
+  "line_likeness": 0.0,
+  "ink_share": 0.0124,
+  "polarity": "light on dark",
+  "dots": 2825,
+  "shading": null,
+  "levels": [
+   0.0,
+   1.0
+  ],
+  "length": 28.0,
+  "density": 0.341,
+  "endpoints": 5,
+  "junctions": 1,
+  "strokes": 2,
+  "width": {
+   "median": 1.16,
+   "p10": 1.0,
+   "p90": 3.1
+  },
+  "width_var": 1.81,
+  "curvature": {
+   "turn_deg_per_px": 0.25,
+   "turn_p90": 0.25,
+   "straight_share": 1.0,
+   "wobble": null
+  },
+  "elongation": 0.99,
+  "aspect": 10.3,
+  "samples": 32
+ },
+ "grain": {
+  "amplitude": 0.0,
+  "size_px": 2.72,
+  "flat_share": 0.4
+ },
+ "pixel_grid": {
+  "size": 1,
+  "phase": null,
+  "share": 0.087,
+  "score": 0.01,
+  "regions": []
+ },
+ "screen": null,
+ "gradient_stops": [
+  [
+   0.0,
+   "#000000"
+  ],
+  [
+   1.0,
+   "#ffffff"
+  ]
+ ],
+ "motion_type": "rotate",
  "hints": [
   "1-bit: render hard two-tone, no anti-aliasing (post.onebit)",
   "foreground is single pixels: a dot/point process, not strokes",
-  "radial structure with arm count rising 16\u219280 outward: a spiral / rotating-spray process",
-  "whole-image rotation \u2248 13.5\u00b0 per frame",
-  "strong high-frequency energy: grain / dither / stipple (post.silver, post.dither)"
+  "radial structure with arm count rising 16\u219232 outward: a spiral / rotating-spray process",
+  "whole-image rotation \u2248 13.33\u00b0 per frame (+ = clockwise on screen)",
+  "strong high-frequency energy: grain / dither / stipple (post.silver, post.dither)",
+  "hard edges (1.00, 10\u201390 % over 0.8 px): threshold or onebit, no bloom or blur",
+  "2 colours (#000000 / #ffffff): onebit or posterize 2"
  ],
+ "vibe_guess": {
+  "top": [
+   [
+    "1-bit & stipple",
+    1.0
+   ],
+   [
+    "dust & smoke",
+    0.69
+   ],
+   [
+    "flat editorial",
+    0.37
+   ]
+  ],
+  "confidence": "high",
+  "basis": [
+   "two_tone 1",
+   "print_screen 0",
+   "specks 119",
+   "grain 0.759"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ },
  "id": "arena-177496",
  "family": "line-geometry",
  "role": "trio"

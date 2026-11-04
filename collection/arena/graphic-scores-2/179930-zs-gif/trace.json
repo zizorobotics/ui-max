@@ -88,10 +88,227 @@
   "single_pixel_share": 0.238
  },
  "motion": [],
- "hints": [
-  "radial structure with arm count rising 1\u219215 outward: a spiral / rotating-spray process",
-  "strong high-frequency energy: grain / dither / stipple (post.silver, post.dither)"
+ "edges": {
+  "hardness": 0.773,
+  "hist": [
+   0.003,
+   0.014,
+   0.161,
+   0.385,
+   0.438
+  ],
+  "width_px": 1.43,
+  "width_p90": 3.2,
+  "blur_px": 0.46,
+  "contrast": 0.87,
+  "edge_share": 0.0506,
+  "samples": 1862,
+  "soft_share": 0.017,
+  "ramp_share": 0.016
+ },
+ "orientation": {
+  "rose": [
+   0.1338,
+   0.0132,
+   0.0068,
+   0.0047,
+   0.0047,
+   0.0042,
+   0.0063,
+   0.1277,
+   0.0753,
+   0.025,
+   0.0262,
+   0.0152,
+   0.0093,
+   0.0071,
+   0.008,
+   0.0091,
+   0.0133,
+   0.0261,
+   0.1113,
+   0.019,
+   0.0104,
+   0.0099,
+   0.0084,
+   0.0063,
+   0.0067,
+   0.008,
+   0.0149,
+   0.0329,
+   0.0862,
+   0.1099,
+   0.0068,
+   0.0066,
+   0.0109,
+   0.0103,
+   0.0078,
+   0.0178
+  ],
+  "bin_deg": 5,
+  "dominant": [
+   {
+    "angle": 37.3,
+    "share": 0.239
+   },
+   {
+    "angle": 141.2,
+    "share": 0.251
+   }
+  ],
+  "angle": 37.3,
+  "coherence": 0.565,
+  "linearity": 0.662,
+  "parallel": 0.082,
+  "radial": 0.206,
+  "tangential": 0.0,
+  "spiral": -0.018,
+  "centre": [
+   197.3,
+   254.3
+  ],
+  "centre_from": "foreground"
+ },
+ "palette_stats": {
+  "count": 2,
+  "label": "monochrome",
+  "colours": [
+   {
+    "hex": "#f6f6f6",
+    "share": 0.945,
+    "L": 0.974,
+    "C": 0.0
+   },
+   {
+    "hex": "#c7c7c7",
+    "share": 0.015,
+    "L": 0.827,
+    "C": 0.0
+   }
+  ],
+  "ends": null,
+  "two_tone": 0.96,
+  "exact_colours": null,
+  "chroma_mean": 0.0,
+  "chroma_median": 0.0,
+  "chroma_p95": 0.0,
+  "colourfulness": 0.0,
+  "flatness": 0.947,
+  "lightness": {
+   "mean": 0.948,
+   "p5": 0.861,
+   "p95": 0.976
+  }
+ },
+ "strokes": {
+  "line_likeness": 0.694,
+  "ink_share": 0.0357,
+  "polarity": "dark on light",
+  "dots": 178,
+  "shading": null,
+  "levels": [
+   0.965,
+   0.0
+  ],
+  "length": 7349.0,
+  "density": 21.21,
+  "endpoints": 1386,
+  "junctions": 307,
+  "strokes": 488,
+  "width": {
+   "median": 1.45,
+   "p10": 0.9,
+   "p90": 3.81
+  },
+  "width_var": 2.01,
+  "curvature": {
+   "turn_deg_per_px": 0.38,
+   "turn_p90": 3.22,
+   "straight_share": 0.633,
+   "wobble": 0.59
+  },
+  "elongation": 1.06,
+  "aspect": 7.3,
+  "samples": 3584
+ },
+ "grain": {
+  "amplitude": 0.0,
+  "size_px": 1.06,
+  "flat_share": 0.4
+ },
+ "pixel_grid": {
+  "size": 1,
+  "phase": null,
+  "share": 0.076,
+  "score": 0.014,
+  "regions": []
+ },
+ "screen": null,
+ "gradient_stops": [
+  [
+   0.057,
+   "#131313"
+  ],
+  [
+   0.254,
+   "#414141"
+  ],
+  [
+   0.366,
+   "#5e5e5e"
+  ],
+  [
+   0.482,
+   "#7b7b7b"
+  ],
+  [
+   0.599,
+   "#999999"
+  ],
+  [
+   0.714,
+   "#b6b6b6"
+  ],
+  [
+   0.829,
+   "#d4d4d4"
+  ],
+  [
+   0.965,
+   "#f6f6f6"
+  ]
  ],
+ "motion_type": "still",
+ "hints": [
+  "strong high-frequency energy: grain / dither / stipple (post.silver, post.dither)",
+  "hard edges (0.77, 10\u201390 % over 1.4 px): threshold or onebit, no bloom or blur",
+  "two tones (#f6f6f6 / #c7c7c7, 96%) plus edge blends: draw two-tone and keep the anti-aliasing (threshold with soft > 0, not onebit)",
+  "strokes ~1.4 px wide, gently curving: strokes width 1.4 with tremor (wobble 0.59), weight varies (0.9\u20133.8): pressure (488 strokes, 307 junctions)"
+ ],
+ "vibe_guess": {
+  "top": [
+   [
+    "paper & ink",
+    0.9
+   ],
+   [
+    "type as matter",
+    0.75
+   ],
+   [
+    "1-bit & stipple",
+    0.64
+   ]
+  ],
+  "confidence": "low",
+  "basis": [
+   "dark 0",
+   "line 0.694",
+   "chroma 0",
+   "label monochrome"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ },
  "id": "arena-179930",
  "family": "editorial-poster",
  "role": "easy"
