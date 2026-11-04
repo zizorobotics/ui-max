@@ -1,0 +1,9 @@
+{
+  "name": "stipple-form",
+  "demo": true,
+  "vibe": ["1-bit & stipple"],
+  "size": [960, 480],
+  "fps": 30,
+  "loop": 240,
+  "note": "Screen-space stipple (left, post stipple of the lit render) against object-space stipple (right, printLit): the right one's dots turn with the knot."
+}

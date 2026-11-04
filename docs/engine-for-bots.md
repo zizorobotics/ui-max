@@ -298,6 +298,41 @@ ink). A dark drawing on light: `invert: true`. Three pens: `inks: ['#…', '#…
 `age` (+ foxing), `skew` degrees the sheet leans in the scan, `vignette`, `noise`, `seed`, `boil`. Document: `"background": [0, 0, 0]`,
 systems drawn white, `"post": [["paper", {…}]]`, `"display": { "tonemap": "none" }`.
 
+## Print: scans, toner, collage and the 1-bit screen
+Scans in one line (in setup): `const scan = await ctx.image('/collection/<dir>/<file>', { mips: true })` (dir and file from
+`collection/manifest.json`; relative URLs resolve against the piece's page; `srgb: false` for normal maps and masks).
+`imagePass(graph, scan, { fit: 'cover' })` is a backdrop. Documents: `"images": { "scan": "…" }`, then `"@scan"` in any param;
+`{ "type": "image", "src": "@scan", "fit": "cover", "into": "photo" }` draws it as a layer.
+```js
+post.errorDiffuse(graph, hdr, { kernel: 'atkinson', scale: 3, ink: '#111', paper: '#eee8da' })   // exact, bit for bit
+post.hatch(graph, hdr, { angles: [45, -45], spacing: 6 })           // a family per angle; lines swell, cross, merge to black
+post.stipple(graph, hdr, { spacing: 6, size: 3.3, minSize: 1.5 })   // blue-noise pen dots, more and bigger where darker
+const dots = ctx.printLit({ style: 'stipple', cell: 0.03, material, lights });   // dots that ride a turning mesh
+graph.pass('scene', { color: [{ handle: hdr }], depth: { handle: graph.depthTexture('z') } }, (pass) => dots.draw(pass, mesh, inst));
+```
+- **kernel**: `floyd atkinson jarvis stucki burkes sierra sierra2 sierralite` diffuse error; `bluenoise bayer random` are screens.
+  Zoom into the reference: worms → floyd / jarvis; clipped highlights, chunky → atkinson; a regular lattice and a 50 % checkerboard →
+  bayer; even grain → bluenoise; clumpy grain → random. **scale**: px per cell (count the reference's runs).
+- **tile**: 0 is one error field (the classic texture, but a moving object re-flows everything after it); animation wants `tile: 32`–`64`
+  (only changed tiles re-dither) or a screen kernel. Atkinson passes on 6/8 of the error (its blown look); `compensate: 1` keeps its
+  texture with the input's tones. `levels`, `mono: 0` (per channel), `serpentine`, `threshold`, `curve`.
+- 1-bit pieces end with `"display": { "tonemap": "none", "dither": 0 }`: exactly two colours out.
+- Hatch follows form with `direction: tex, field: 'normal'` (lines run round the form) or `field: 'phase'` (one line per unit of a scalar);
+  `wobble` engraves by hand. Screen stipple is for stills and 2D; anything that turns wants `printLit` (dots pinned to the surface, round
+  and one size; `style: 'hatch'` wraps lines along local axes; `'outline'` is the contour).
+```js
+post.collage(graph, hdr, { canvas: [1755, 2418], background: '#f5f4f0', misregister: { r: [2, 0], b: [-1, 1] }, layers: [
+  { src: scan, rect: [0, 0, 880, 512], crop: [0, 0.2, 0.6, 0.6], tone: { level: 0.4, grain: 4 }, shadow: { offset: [5, 6], blur: 3, opacity: 0.5 } },
+  { src: page, rect: [40, 40, 400, 520], rotate: -3.5, mask: 'torn', edge: { rough: 7, white: 3 } },
+  { src: { text: 'TONER', font: '900 150px Impact' }, rect: [250, 470, 420, 0], ink: '#1f4fd8', blend: 'multiply', offset: [6, -4] } ] })
+```
+- Collage: one pass per layer, in order; rects in the reference's own pixels with `canvas` (values within ±1 are uv; `h: 0` keeps the
+  source's aspect). `mask`: `rect` (scissors: never quite square, a hair of white), `torn` (fibrous, light core), `luma` (keyed by
+  brightness), `alpha` (text), `none`, or a texture. `blend`: normal, multiply (inks, toner), screen, darken, lighten, add. `tone: {…}` makes
+  a photo toner; `ink` prints a layer in one riso ink; a text source is `{ text, font, color, … }` (system fonts: Ink Free and Segoe Print for
+  hands, Impact for punk). `post.toner` and `post.misregister` also work alone. `sketches/demo/collage-doc` and `recipes/zine-flyer/`
+  are complete documents.
+
 ## Type: per glyph, as distance fields, in chrome
 ```js
 const L = ctx.layoutText({ text: 'talk normal', font: '400 120px Impact', maxWidth: 400, align: 'center' }); // glyphs[i]: ch, x, y (baseline), advance, bbox
@@ -307,7 +342,7 @@ word.render(graph, { target: hdr });                              // pixels, y d
 // motion: [{ type: 'wave', amp: [0, 20], cycles: 1 }, { type: 'enter', progress, stagger: 0.5, from: [0, 80], opacity: 0 },
 //          { type: 'jitter', offset: [4, 4], rotate: 6, rate: 12 }, { type: 'arc', radius: 300 }]; stretch: [0.7, 1]; outline, glow, palette
 const sdf = ctx.textSDF({ text: 'NOIR', font: '900 200px "Arial Black"' });   // r16float: px to the edge (+ outside); TEXTSDF_WGSL samples it
-const m = ctx.maskSDF(bitmapOrCanvas, { channel: 'luma', invert: true }); // any bitmap (a hand-drawn wordmark) → distance field
+const m = ctx.maskSDF(await ctx.image('logo.png'), { channel: 'luma', invert: true }); // any image (a hand-drawn wordmark) → distance field
 const f = jumpFlood(graph, maskHandle, { spread: 32 });           // any mask → distance field every frame (outlines, glows, collision)
 const logo = ctx.text3d({ text: 'HAVOK', font: '900 200px Impact', depth: 0.35, bevel: 0.06, material: { preset: 'chrome' },
   env: { preset: 'chrome90s' }, reflections: 2, floor: { y: -0.6, tile: 0.5 }, background: 'env' });   // or mask: an image of the letters

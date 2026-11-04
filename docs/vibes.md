@@ -81,6 +81,11 @@ Day 2, as it lands:
   fibre, age, skew). The easy score-diagram reference (arena-670775) came back in about 25 minutes at 0.93 (0.90 under the comparer's
   stricter regional term); by eye the lines are right and the labels too heavy (a font stands in for the old-style serif). Estimates:
   paper & ink 30 → ~62, noir line 65 → ~75; side effects op & warp +3, 1-bit & stipple +2, flat editorial +2.
+- **Toner & grit, 1-bit & stipple** (`print.js`, `image.js`; builder C): one-line scans, a collage compositor (cut, torn, keyed and
+  text layers, shadows, riso inks, misregistration, toner per layer), exact error diffusion on the GPU (all classic kernels, bit-exact
+  with a CPU reference, tiles for animation), blue noise, hatching that follows form, stipple in screen and object space. Recreations:
+  a dithered turning ring (arena-14871647) 0.90 in about 25 minutes; the hard zine collage (arena-4083612) 0.865 in about 45 minutes
+  (photo content was a stand-in). Estimates: 1-bit & stipple 55 → ~72, toner & grit 45 → ~62.
 - **Type & chrome** (`text.js` layout and glyph layer, `textsdf.js`, environment in `shading.js` / `sdf.js`, `glint`,
   `amiga`): builder D recreated the easy chrome-logo reference (INTERFERENCE, arena-32412084) at 0.951 and an editorial
   poster (arena-179933) at 0.975, both verified as pure documents. By eye the poster is near a facsimile; the logo holds

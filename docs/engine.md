@@ -23,6 +23,9 @@ is the user's manual.
 | Text | Canvas2D → texture (sRGB, straight alpha), glyph atlases for ASCII pieces, `asciiPass`, `textOverlay`; per-glyph layout from Canvas2D measurement (pair kerning), an instanced glyph layer with per-glyph transforms | Type is a family in the collection; rasterising glyphs inside WebGPU buys nothing, placing them per glyph does. |
 | Strokes | segments expanded to screen-space quads in the vertex shader (pulled from two storage buffers with guard headers, one instance per point); the fragment computes the exact box-filter area of the segment's band; at a join each segment leaves the far side of the mirror line to its neighbour; arc length as data | world wires keep pixel width; dashes, trim and tremor animate without re-tessellation; hairlines don't bead; translucent and additive strokes never double at joins; 1M points ≈ 0.7 ms at 1280×720 on the 5090 |
 | Paper | ink coverage in, the sheet out: a dye multiplies (Beer–Lambert), a pigment covers; bleed = an anisotropic blur, then a stain level that follows the fibre; deterministic per seed, still unless `boil` | the process, not a filter over a picture: crossings darken like ink, the edge goes ragged along the grain |
+| Error diffusion | exact on the GPU, in integers (tones in 1/65536ths, shares truncated, the first tap takes the remainder), bit-identical to errorDiffuseCPU; the whole frame runs as a wavefront in one workgroup (row y trails row y−1 by reach + 1 cells, a barrier per step), or in tiles (one invocation each, serpentine allowed) | the exact Floyd–Steinberg / Atkinson textures of the references; bit-exactness makes it testable; tiles keep an animation's still parts still |
+| Blue noise | void-and-cluster on the CPU (64², per seed, cached), rank in two bytes of an rgba8unorm texture read by textureLoad | a flat histogram and a high-pass spectrum by construction; one mask serves dithering and the stipple layout |
+| Marks in object space | stipple dots on a jittered 3D lattice in the mesh's local space, drawn as round screen discs at their foot on the tangent plane; hatch lines as level sets of local coordinates | marks turn with the object and never crawl, stay round at any angle |
 | Text geometry | text (or any bitmap) → Canvas2D mask → jump-flood signed distance (coverage-corrected) → extruded and bevelled analytically in the SDF `map()` | One path for fonts and hand-drawn wordmarks; bevels for free; no triangulation; exact to a fraction of a pixel. |
 | Environment | one procedural studio function for every preset (numbers, never a recompile), roughness widens every feature, split-sum Fresnel (Karis' analytic approximation), traced mirror bounces unrolled; off by default and byte-identical shaders when off | Chrome needs a world to reflect; no cubemap baking. |
 | Pieces as data | `document.js`: systems, rules, emitters, camera moves, post chain and parameters as JSON with addressable paths; `derive(doc, edits)` records lineage; systems draw in document order, into the image or a named layer (`into`), read back as `"@name"` along with loaded `images`; new drawing systems join through `registerSystemType(type, factory)` (a factory returns `render(graph, io)` and `set(live)`); a `shader` system is a WGSL layer as data | A bot's "template": the toroidal version of the circular-noise piece is one edit. Code pieces (`sketch.js`) remain the escape hatch. |
@@ -66,6 +69,11 @@ lib/engine/
                   pressure, taper; pixel or world space; the document system "strokes"
   paper.js        ink on a sheet in a scanner: wick along the grain, dry pen, Beer–Lambert ink or opaque pigment, fibre, age and
                   foxing, skew, vignette, scan noise
+  print.js        errorDiffuse (exact on the GPU: wavefront or tiles; blue-noise / Bayer / white-noise screens), hatch, stipple,
+                  toner, collage (cut / torn / keyed layers, shadows, inks), misregister, printLit (object-space stipple and
+                  hatching), blueNoise (void-and-cluster), errorDiffuseCPU (the reference)
+  image.js        loadImage / loadImages (fetch → ImageBitmap → texture, sRGB or data, mips), imagePass (cover / contain),
+                  imageSystem (the document "image"), resolveImageRefs
   post.js         screenPass, display/blit/tone/onebit/silver/blur/bloom/dither/halftone/xerox/crt/lens, fxaa, chain, grade, sharpen, pixelate, posterize, threshold, scanlines, vhs, glitch
   params.js       packParams: JS object → WGSL uniform struct
   random.js       seeded CPU rng and noise
@@ -126,8 +134,10 @@ search is one flat loop). Keep both. Never test device loss with `about:gpucrash
 
 ## Status
 
-Built and tested on the RTX 5090: 92 GPU tests and 66 unit tests green. Demos: `particle-field` (code piece), `sdf-eye`,
-`ink-fluid`, `lit-tube`, `physarum` (document), `_template` (document). Measured: 1M particles emit + simulate + draw
+Built and tested on the RTX 5090: 103 GPU tests and 73 unit tests green. Demos: `particle-field` (code piece), `sdf-eye`,
+`ink-fluid`, `lit-tube`, `physarum` (document), `_template` (document), and per system: `strokes-wire`, `paper-sheet`,
+`chrome-showcase`, `stipple-form`, `dither-kernels`, `collage-board`, plus the recreations behind each recipe (`*-doc` runs a
+recipe as pure data). Measured: 1M particles emit + simulate + draw
 ≈ 1 ms; the eye at 1280×720 ≈ 0.8 ms; 20k boids with three neighbour rules ≈ 0.8 ms per frame.
 
 Not yet (next layers): video input, the embed component and compressor v2, glTF loading, mesh emission, SPH, shadow

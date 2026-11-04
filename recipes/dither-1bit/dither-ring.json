@@ -1,0 +1,23 @@
+{
+  "name": "dither-ring",
+  "width": 600, "height": 600, "fps": 12.5, "loop": 54, "seed": 1,
+  "background": [1, 1, 1],
+  "systems": {
+    "ring": {
+      "type": "shader",
+      "params": { "major": 0.665, "minor": 0.215, "view": 2.29, "turns": 1, "tilt": 0.12, "light": [-0.7, -0.6, 0.38], "intensity": 0.25, "ambient": 0.0, "albedo": 1.0, "bg": 1.0 },
+      "fs": "fn ring_sd(p: vec3f) -> f32 { let q = vec2f(length(p.xy) - U.major, p.z); return length(q) - U.minor; }\nfn ring_map(p_in: vec3f) -> f32 {\n  let a = TAU * F.phase * U.turns;\n  let c = cos(a); let s = sin(a);\n  let p1 = vec3f(c * p_in.x - s * p_in.z, p_in.y, s * p_in.x + c * p_in.z);\n  let ct = cos(U.tilt); let st = sin(U.tilt);\n  return ring_sd(vec3f(p1.x, ct * p1.y - st * p1.z, st * p1.y + ct * p1.z));\n}\nfn ring_normal(p: vec3f) -> vec3f {\n  let e = vec2f(0.001, 0.0);\n  return normalize(vec3f(ring_map(p + e.xyy) - ring_map(p - e.xyy), ring_map(p + e.yxy) - ring_map(p - e.yxy), ring_map(p + e.yyx) - ring_map(p - e.yyx)));\n}\n@fragment fn fs(i: VSOut) -> @location(0) vec4f {\n  let xy = (i.uv - 0.5) * vec2f(F.res.x / F.res.y, -1.0) * U.view;\n  var p = vec3f(xy, 2.0);\n  var hit = false;\n  for (var k = 0; k < 128; k++) {\n    let d = ring_map(p);\n    if (d < 0.0002) { hit = true; break; }\n    p.z -= d;\n    if (p.z < -2.0) { break; }\n  }\n  if (!hit) { return vec4f(vec3f(U.bg), 1.0); }\n  let n = ring_normal(p);\n  let lit = max(dot(n, normalize(U.light)), 0.0) * U.intensity + U.ambient;\n  return vec4f(vec3f(U.albedo * lit), 1.0);\n}"
+    }
+  },
+  "post": [["errorDiffuse", { "kernel": "bayer", "scale": 7.79, "ink": "#000000", "paper": "#b4ae9e" }], ["blur", { "radius": 0.25 }]],
+  "display": { "tonemap": "none", "dither": 0 },
+  "recipe": {
+    "family": "dither-1bit",
+    "vibe": ["1-bit & stipple"],
+    "note": "A torus turning once about the vertical axis per loop (the reference's 54 frames), raymarched orthographically and lit by one light from the front lower left with no ambient, so the half turned away is solid ink and only the faces toward the light open into the Bayer lattice. 77 cells across (scale 7.79): the reference is a 77-pixel render upscaled, which is why its cells are 7, 8 or 9 px wide; the upscale also softened the cell edges, which the last step (blur 0.25) reproduces (drop it for a pure two-colour output). 8 × 8 Bayer (the regular staggered dots and the 50 % checkerboard), black ink on #b4ae9e paper, display without tone map or dither.",
+    "reference": "arena-14871647",
+    "verified": null,
+    "metrics": { "overall": 0.901, "ink": 0.965, "cover": 0.967, "detail": 0.87, "scale": 0.882, "motion": 0.998, "radial": 0.994, "layout": 0.976, "palette": 0.916, "fg": 0.907, "edges": 0.829, "orientation": 0.94, "colour": 0.79, "strokes": 0.593, "grain": 1.0, "measured": "tools/compare.py sketches/demo/dither-ring, 54 frames, 2026-11-04" },
+    "derivedFrom": null
+  }
+}
