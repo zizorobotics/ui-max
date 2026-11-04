@@ -87,9 +87,10 @@ with today's comparer; "the cap" is what the engine cannot do for you.
 - **1-bit & stipple**: `dither-ring` (0.90), `lambeaux-shreds` (0.868, 55). `errorDiffuse` (every classic kernel, bit-exact),
   `onebit`, `stipple` on lit forms, `hatch`; a `finish` system dithers one layer; a new throw each frame = `u32(F.frame)`.
 - **pixel craft**: `house-props` (1.00 by transcription, 98). `python tools/pixelgrid.py arena-<id>` prints the art pixels
-  and sprites; draw them at output size. The cap: the pixels are the drawing.
-- **signal & glitch**: `noise-drag` (0.76, 50). `gradientMap` palettes (thermal, ironbow, nightvision …), `vhs`, `glitch`,
-  `crt`, `scanlines`. The drag was hand-written WGSL.
+  and sprites; draw them at art size and `pixelScale` them up exactly. The cap: the pixels are the drawing.
+- **signal & glitch**: `noise-smear` (0.782, 65: smear streaks with torn seams), `noise-drag` (0.76, 50). `drag` (random,
+  mean, strands; tears), `gradientMap` palettes (thermal, ironbow, nightvision …), `vhs`, `glitch`, `crt`, `scanlines`.
+  Pixel sorting is still missing (strands stretch pixels, they don't sort them).
 - **dust & smoke**: `smoke-ball` (0.78, 40), `ring-ink`, `physarum`. Particles with curl and drag; `sort: "depth"` with
   `blend: "premultiplied"` for smoke; `deposit` into trail fields. Clouds don't shadow themselves yet.
 - **colour bloom**: `orb-bleed` (0.92, a hand shader, 70), `chemigram-run` (0.846: one circle and one `paper` step). Per-ink
@@ -97,7 +98,8 @@ with today's comparer; "the cap" is what the engine cannot do for you.
 - **chrome & bevel**: `interference` (0.95), `possessed` (0.848, 25). `text3d` from a font or a mask, `env` with the
   horizon at the eye's height, `amiga` with the reference's palette on 2 px cells. The cap: hand-drawn letterforms.
 - **flat editorial**: `talk-normal` (0.97). `glyphs` fitted to measured boxes, fragment by fragment; `display: flat`.
-- **op & warp**: `flow-lattice-cube` (0.86, 55). Lit capsules and SDFs combed by a flow; strokes `waves`, `hatch`, `flow`.
+- **op & warp**: `flow-lattice-cube` (0.86, 55). Lit capsules and SDFs combed by a flow; strokes `waves`, `hatch`, `flow`;
+  `ssao` separates a dense lattice into layers.
 - **type as matter**: `yep-okay-warp` (0.834, 45). `glyphs` into a layer, a shader that warps `@text` with echo stripes.
 - **scan & relief**: `lace-relief` (0.89, 30). An image, `relief` (a raking lamp on a heightfield), `gradientMap`. The cap:
   the photograph.
@@ -458,6 +460,36 @@ French Script MT; handwriting: Ink Free, Segoe Print. Hand-drawn letterforms nee
 the piece: a strokes system or glyphs drawing white into a layer, or an image traced from the reference and kept in the recipe's
 folder. Python can't reach the system fonts (the shell guard refuses paths outside the project).
 
+## Smears, occlusion, exact pixels: `drag`, `ssao`, `pixelScale`
+```json
+"post": [["drag", { "mode": "mean", "angle": 261, "length": 190, "wrap": true, "mask": "@band", "maskInvert": 1,
+                    "tears": { "at": [[331, 421], [681, 421]], "wobble": 26, "wavelength": 260, "lip": 0.9, "fold": 0.8 } }],
+         ["silver", { "amount": 1, "size": 1.2, "crystals": 4, "mono": 1 }], ["blur", { "radius": 0.35 }]]
+```
+- **drag** carries the image the way an endless feedback loop does: every pixel takes its colour from upstream.
+  `mode`: `random` (one upstream pixel at an exponential distance: saturated speckle streaks, the palette kept exactly),
+  `mean` (the exponentially weighted mean: smooth smudges, comet tails), `strands` (comb dashes `width` px across, each
+  repeating one pickup: stretched pixels). `angle`: where colour goes, degrees, 0 right, 90 up (the trace's
+  `orientation.angle`, or it + 180). `length`: px. `flow: "@layer"` steers it per pixel (rg = a direction in px, y down: a
+  fluid's velocity; `flowAs: "angle"`: r in turns, a noise layer that bends the slant a few degrees looks natural);
+  `speed` lets |flow| scale the length. `jitter` / `grain` (px) speckle it; `wrap` feeds the upstream edge from the far
+  side; `mask: "@layer"` (luma; `maskInvert`) is where to drag; `seed`; `animate: 1` re-rolls every frame.
+- **tears** are seams colour cannot cross: `at: [[x, y], …]` (a point on each, px) or `count`, `wobble`, `wavelength`,
+  `length`. Downstream of a cut the colour is fresh (`lip` brightens it), the line is a `crack`, `fold` lights one side
+  and shades the other. Chain two drags for two textures: a short `random` drag masked to a band scatters its blobs while
+  the long `mean` one smears the rest (`recipes/glitch-signal/noise-smear.json`).
+- Grain over a smear: `silver` mono with few crystals (3–4) and amount ~1 gives light-grey speckle on any hue; a 0.35
+  blur after it is a JPEG.
+- **ssao**: `["ssao", { "radius": 0.35, "strength": 1 }]` darkens creases and contacts from the frame's depth (whatever
+  drew with depth: text3d, sdf, meshes; it finds `z` itself, `"depth": "@z"` says so). `radius` in world units (`units:
+  "px"` for pixels), `samples`, `slices`, `bias`; `output: "ao"` shows the occlusion. Pixels without depth are untouched.
+  Run it before fxaa, bloom and grain. Code: `post.ssao(graph, hdr, { depth: zHandle, radius: 0.3 })`.
+- **pixelScale**: `["pixelScale", { "scale": 3, "offset": [0, 0], "crop": [0, 0, 169, 169] }]` shows each art pixel as an
+  exact k × k block (`scale: [2, 1]` for wide pixels), with no drift when the frame is not a multiple of the art (a nearest
+  `blit` maps through uv and slips a pixel every few blocks). Draw the art small (a canvas at art size, or the top-left of
+  a layer and `crop` to it); `from: "@layer"` scales a layer instead of the image; `background`, `edge: "clamp" |
+  "repeat"`. It passes numbers through: write linear values, and end with `"display": { "flat": true }`.
+
 ## The finishing kit (`post.*`), each `(graph, src, params) → handle`
 `tone` · `onebit` · `silver` (film grain as developing crystals) · `blur` (`radius` 1 ≈ a gaussian of sigma 1.64 px, `passes`
 repeats it: a screen capture's softness is 0.2–0.3) · `bloom` · `dither` · `halftone` · `xerox`
@@ -467,7 +499,8 @@ palette with ordered dither and chunky cells) · `relief` (a heightfield under a
 `height` (default: the image's luma), `strength`, `azimuth`, `elevation`, `ambient`, `sheen`, `cavity`, `albedo`; flat paper keeps its
 colour exactly) · `gradientMap` (luma through a colour ramp: `map` thermal, ironbow, inferno, magma, viridis, nightvision, sepia,
 blueprint, riso, mono, or `stops: ['#..', …]` / `[[pos, '#..'], …]`; `quantize` n bands it like a thermal camera) ·
-`display` (tone map + sRGB + dither, to the canvas).
+`drag` (feedback smears: random, mean, strands; flow, mask, tears) · `ssao` (ambient occlusion from depth) · `pixelScale`
+(exact integer upscaling) · `display` (tone map + sRGB + dither, to the canvas).
 `post.chain(graph, src, [['bloom', {...}], ['silver', {...}]])` threads them.
 
 ## Diagnosing
