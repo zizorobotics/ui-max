@@ -18,6 +18,7 @@ positive. Lengths are pixels of the image measured (compare.py measures ours at 
   pixel_grid(img)     art-pixel size and phase of drawn pixels (1 = none), per region when grids mix
   screen(img)         a regular screen (halftone, line screen, ordered dither): period, angles, dot cell
   gradient_stops(img) the picture's tones as 8 [luma, '#hex'] stops for ["gradientMap", {"stops": …}]
+  convergence(img)    where many straight lines meet (a fan, a starburst): origin, ray count, angular span, reach
   motion_pairs(...)   per consecutive pair: rigid rotation, translation, change
   motion_type(...)    still | rotate | translate | pulse | flicker | flow, with the evidence
 """
@@ -1040,6 +1041,119 @@ def motion_type(frames_g, pairs=None, cx=None, cy=None, step=1.0):
             "breathe": _r(breathe, 2), "flow_px": _r(flow_px / step, 2), "frame_step": _r(step, 2)}
 
 
+# ---------------------------------------------------------------- convergence: fans, starbursts, perspective
+
+def _ring_rays(g, px, py, r, a0, a1):
+    """how many separate runs of ink an arc of radius r about (px, py) cuts between screen angles a0..a1 (deg)"""
+    n = int(max(64, 4 * r * np.radians(max(a1 - a0, 1.0))))
+    a = np.radians(np.linspace(a0, a1, n))
+    xs, ys = px + r * np.cos(a), py - r * np.sin(a)
+    ok = (xs >= 0) & (ys >= 0) & (xs <= g.shape[1] - 1) & (ys <= g.shape[0] - 1)
+    if ok.sum() < 16:
+        return 0
+    v = ndi.map_coordinates(g, [ys[ok], xs[ok]], order=1)
+    lo, hi = np.percentile(v, 2), np.percentile(v, 98)
+    if hi - lo < 0.04:
+        return 0
+    mid = (lo + hi) / 2
+    ink = v < mid if np.median(v) > mid else v > mid            # most of the arc is paper: ink is the minority side
+    return int(np.count_nonzero(ink[1:] & ~ink[:-1]) + (1 if ink[0] else 0))
+
+
+def convergence(frames, work=512, max_points=3, seed=0):
+    """Where many straight lines meet: the origin of a fan of rays (a graphic score, a starburst, perspective lines).
+    Every straight, coherent line pixel votes along its own line; a point where lines of many directions cross wins
+    (parallel lines and rings vote along ridges of one direction and score nothing).
+      points  up to three, strongest first: {x, y (px), share (of the straight-line evidence passing through it),
+              rays (separate rays an arc about the point cuts, at the radius where the most are apart),
+              span [a0, a1] (screen degrees, 0 = right, counter-clockwise, a0 < a1, a1 may pass 360; [0, 360] for
+              a full starburst),
+              reach {p50, p90, max} (px from the point to where its rays end, per 2° of angle)}
+      None when nothing converges (parallel lines, rings, curves, noise). Measured on the first frame."""
+    g0 = grey(as_frames(frames)[0])
+    if min(g0.shape) < 32:
+        return None
+    theta, w, coh, energy, kappa, f = _orient_field(g0, work)
+    hh, ww = theta.shape
+    # a floor relative to the strongest lines (not a top share: crowded cores would win and the lone tips drop out)
+    straight = (coh > 0.6) & (kappa < 0.02) & (w > 0.15 * np.percentile(w, 99.5)) & (w > 1e-6)
+    ys, xs = np.nonzero(straight)
+    if len(xs) < 50:
+        return None
+    if len(xs) > 6000:
+        pick = np.random.default_rng(seed).choice(len(xs), 6000, replace=False)
+        ys, xs = ys[pick], xs[pick]
+    ys, xs = ys.astype(np.float64), xs.astype(np.float64)
+    th = theta[ys.astype(int), xs.astype(int)].astype(np.float64)
+    wt = w[ys.astype(int), xs.astype(int)].astype(np.float64)
+    dx, dy = np.cos(th), np.sin(th)
+    c2, s2 = wt * np.cos(2 * th), wt * np.sin(2 * th)
+    size = hh * ww
+    A, Cc, Ss = np.zeros(size), np.zeros(size), np.zeros(size)
+    T = int(np.hypot(hh, ww))
+    ts = [t for t in range(-T, T + 1) if abs(t) >= 3]
+    for k in range(0, len(ts), 48):                                     # batches of steps: one bincount each
+        idx, ww_, cc_, ss_ = [], [], [], []
+        for t in ts[k:k + 48]:
+            X, Y = np.rint(xs + t * dx).astype(int), np.rint(ys + t * dy).astype(int)
+            ok = (X >= 0) & (Y >= 0) & (X < ww) & (Y < hh)
+            if ok.any():
+                idx.append(Y[ok] * ww + X[ok]); ww_.append(wt[ok]); cc_.append(c2[ok]); ss_.append(s2[ok])
+        if idx:
+            i = np.concatenate(idx)
+            A += np.bincount(i, np.concatenate(ww_), size)
+            Cc += np.bincount(i, np.concatenate(cc_), size)
+            Ss += np.bincount(i, np.concatenate(ss_), size)
+    A, Cc, Ss = (ndi.gaussian_filter(a.reshape(hh, ww), 1.5) for a in (A, Cc, Ss))
+    score = A * (1 - np.hypot(Cc, Ss) / (A + 1e-12))
+    peaks = (score == ndi.maximum_filter(score, size=9)) & (score > 0.02 * score.max())
+    py_, px_ = np.nonzero(peaks)
+    order = np.argsort(-score[py_, px_])[:12]
+    total, used, points = wt.sum(), np.zeros(len(xs), bool), []
+    for j in order:
+        if len(points) >= max_points:
+            break
+        px0, py0 = float(px_[j]), float(py_[j])
+        near_ = (np.abs((px0 - xs) * dy - (py0 - ys) * dx) < 2.0) & ~used
+        if wt[near_].sum() < 0.15 * total:
+            continue
+        # refine: the weighted least-squares meeting point of the lines that pass near the peak
+        nx, ny, wn = -dy[near_], dx[near_], wt[near_]
+        cv = nx * xs[near_] + ny * ys[near_]
+        M2 = np.array([[np.sum(wn * nx * nx), np.sum(wn * nx * ny)], [np.sum(wn * nx * ny), np.sum(wn * ny * ny)]])
+        rx, ry = (np.linalg.solve(M2, [np.sum(wn * nx * cv), np.sum(wn * ny * cv)]) if np.linalg.cond(M2) < 1e6 else (px0, py0))
+        near_ = (np.abs((rx - xs) * dy - (ry - ys) * dx) < 2.0) & ~used
+        dist = np.hypot(xs[near_] - rx, ys[near_] - ry)
+        far = dist > max(8.0, 0.2 * np.median(dist))                   # near the point a pixel's angle is noise
+        ang = np.sort(np.degrees(np.arctan2(-(ys[near_][far] - ry), xs[near_][far] - rx)) % 360)
+        if len(ang) < 20:
+            continue
+        gaps = np.diff(np.concatenate([ang, ang[:1] + 360]))
+        g = int(np.argmax(gaps))
+        if gaps[g] < 30:
+            a0, a1 = 0.0, 360.0
+        else:
+            a0 = float(ang[(g + 1) % len(ang)])
+            un = (ang - a0) % 360 + a0                                   # unwrapped from the fan's first edge
+            a0, a1 = float(np.percentile(un, 1)), float(np.percentile(un, 99))
+        if a1 - a0 < 15:                                    # one line, or a bundle of parallels
+            continue
+        used |= near_
+        rel = (np.degrees(np.arctan2(-(ys[near_] - ry), xs[near_] - rx)) - a0) % 360
+        reach = ndi.maximum(dist * f, np.floor(rel / 2).astype(int), np.unique(np.floor(rel / 2).astype(int)))
+        reach = np.asarray(reach, np.float64)
+        p50 = float(np.median(reach)) if len(reach) else 0.0
+        X0, Y0 = rx * f, ry * f
+        rays = max(_ring_rays(g0, X0, Y0, r, a0, a1) for r in [max(12.0, k * p50) for k in (0.35, 0.55, 0.75)])
+        if rays < 5:                                        # a corner or a cross, not a fan
+            used &= ~near_
+            continue
+        points.append({"x": _r(X0, 1), "y": _r(Y0, 1), "share": _r(wn.sum() / total), "rays": int(rays),
+                       "span": [_r(a0, 1), _r(a1, 1)],
+                       "reach": {"p50": _r(p50, 1), "p90": _r(np.percentile(reach, 90), 1), "max": _r(reach.max(), 1)}})
+    return {"points": points} if points else None
+
+
 # ---------------------------------------------------------------- all still-image measures
 
 def measure(frames, centre=None, levels=None):
@@ -1047,7 +1161,7 @@ def measure(frames, centre=None, levels=None):
     fl = as_frames(frames)
     return {"edges": edges(fl), "orientation": orientation(fl, centre), "palette_stats": palette_stats(fl),
             "strokes": strokes(fl, levels=levels), "grain": grain(fl), "pixel_grid": pixel_grid(fl),
-            "screen": screen(fl), "gradient_stops": gradient_stops(fl)}
+            "screen": screen(fl), "gradient_stops": gradient_stops(fl), "convergence": convergence(fl)}
 
 
 def load_frames(path, max_frames=3):

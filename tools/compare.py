@@ -448,6 +448,22 @@ def deltas(R, O, ctx):
     elif so_ and not sr_ and so_["power"] >= 0.06:
         add(0.7, f"ours shows a regular screen ({so_['cell']:.2f} px at {so_['cell_angle']:.0f}°) the ref lacks → an irregular "
                  "process (stipple, errorDiffuse, grain) instead of halftone / ordered dither")
+    cr = ((R.get("convergence") or {}).get("points") or [None])[0]
+    co = ((O.get("convergence") or {}).get("points") or [None])[0]
+    if cr and not co:
+        add(1.1, f"ref lines converge at ({cr['x']:.0f}, {cr['y']:.0f}) ({cr['rays']}+ rays over {cr['span'][0]:.0f}°–{cr['span'][1]:.0f}°), "
+                 "ours nowhere → draw them from that point (strokes rays)")
+    elif cr and co:
+        off = float(np.hypot(co["x"] - cr["x"], co["y"] - cr["y"]))
+        if off > 4:
+            add(1.0, f"fan origin off by ({co['x'] - cr['x']:+.0f}, {co['y'] - cr['y']:+.0f}) px → move it to ({cr['x']:.0f}, {cr['y']:.0f})")
+        k = co["rays"] / max(cr["rays"], 1)
+        if not 0.8 <= k <= 1.25:
+            add(0.6, f"{co['rays']} separate rays vs ref {cr['rays']} → {'fewer' if k > 1 else 'more'} rays (×{1 / k:.2f}), "
+                     "or bundle them closer (bundles count as one)")
+        kr = co["reach"]["p90"] / max(cr["reach"]["p90"], 1)
+        if not 0.85 <= kr <= 1.18:
+            add(0.5, f"rays reach {co['reach']['p90']:.0f} px (p90) vs ref {cr['reach']['p90']:.0f} → reach ×{1 / kr:.2f}")
     for w in (ctx.get("region") or {}).get("worst", []):
         span = lambda a, name: f"{name} {a[0]}" if a[0] == a[1] else f"{name}s {a[0]}–{a[1]}"
         add(w["de"] / 0.1 * min(2.0, np.sqrt(w["cells"])), f"{w['where']} ({span(w['rows'], 'row')}, {span(w['cols'], 'col')} of 8×8) ΔE up to {w['de']:.2f}, "

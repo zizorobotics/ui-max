@@ -338,10 +338,30 @@
    "#dbd3d4"
   ]
  ],
+ "convergence": {
+  "points": [
+   {
+    "x": 1618.8,
+    "y": 2094.4,
+    "share": 0.223,
+    "rays": 9,
+    "span": [
+     89.8,
+     180.3
+    ],
+    "reach": {
+     "p50": 866.7,
+     "p90": 1937.9,
+     "max": 2057.5
+    }
+   }
+  ]
+ },
  "motion_type": "still",
  "hints": [
   "smooth gradients over 45% of the picture: ramps and soft fields (blur, gradients), not flat fills",
   "soft edges (0.31, 10\u201390 % over 4.8 px \u2248 blur \u03c3 1.8): post.blur radius 1.1 or bloom; no threshold",
+  "lines converge at (1619, 2094): a fan over 90\u00b0\u2013180\u00b0 (screen degrees, ccw), at least 9 separate rays (bundles merge), reaching 867 px (p90 1938): draw them from that point (strokes rays: origin, count, span, reach)",
   "full colour (18 clusters, chroma 0.08, colourfulness 92): vivid, grade saturation above 1"
  ],
  "vibe_guess": {

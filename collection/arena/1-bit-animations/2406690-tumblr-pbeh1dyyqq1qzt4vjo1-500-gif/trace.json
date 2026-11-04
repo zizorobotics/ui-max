@@ -555,11 +555,31 @@
    "#dbdbdb"
   ]
  ],
+ "convergence": {
+  "points": [
+   {
+    "x": 249.8,
+    "y": 249.0,
+    "share": 0.206,
+    "rays": 86,
+    "span": [
+     0.0,
+     360.0
+    ],
+    "reach": {
+     "p50": 204.6,
+     "p90": 211.7,
+     "max": 213.6
+    }
+   }
+  ]
+ },
  "motion_type": "pulse",
  "hints": [
   "strong high-frequency energy: grain / dither / stipple (post.silver, post.dither)",
   "hard edges (0.75, 10\u201390 % over 1.4 px): threshold or onebit, no bloom or blur",
   "radial structure (0.90) about (250, 250): straight spokes; emit or draw along radii",
+  "lines converge at (250, 249): a full starburst, at least 86 separate rays (bundles merge), reaching 205 px (p90 212): draw them from that point (strokes rays: origin, count, span, reach)",
   "monochrome: grade saturation 0",
   "strokes ~1.5 px wide, gently curving: strokes width 1.5 with tremor (wobble 0.75), weight varies (0.8\u20132.9): pressure (406 strokes, 209 junctions)",
   "motion: pulse (the foreground breathes \u00b118%): an lfo on size or level"

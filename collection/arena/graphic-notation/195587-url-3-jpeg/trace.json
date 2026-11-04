@@ -298,9 +298,29 @@
    "#e9e9e8"
   ]
  ],
+ "convergence": {
+  "points": [
+   {
+    "x": 106.0,
+    "y": 177.0,
+    "share": 0.289,
+    "rays": 53,
+    "span": [
+     256.9,
+     393.4
+    ],
+    "reach": {
+     "p50": 224.8,
+     "p90": 305.0,
+     "max": 373.7
+    }
+   }
+  ]
+ },
  "motion_type": "still",
  "hints": [
   "medium edges (0.60, 3.0 px): anti-aliased or slightly soft; blur radius \u2264 0.7, no threshold",
+  "lines converge at (106, 177): a fan over 257\u00b0\u2013393\u00b0 (screen degrees, ccw), at least 53 separate rays (bundles merge), reaching 225 px (p90 305): draw them from that point (strokes rays: origin, count, span, reach)",
   "monochrome: grade saturation 0",
   "strokes ~3.3 px wide, gently curving: strokes width 3.3 with tremor (wobble 0.50), weight varies (0.9\u20137.5): pressure (986 strokes, 1051 junctions)"
  ],

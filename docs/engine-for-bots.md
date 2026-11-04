@@ -44,6 +44,9 @@ Reading the numbers (`tools/metrics.py` has every definition):
   the hairline), `curvature.turn_deg_per_px`, `straight_share`, `wobble` (≥ 0.5: tremor).
 - `grain.amplitude` in flat areas (σ) and `size_px`; `pixel_grid.size` / `phase` / `regions`; `screen.cell` / `cell_angle`
   (post `halftone`).
+- `convergence.points`: where many straight lines meet (a score's fan, a starburst, perspective): `x`, `y`, `rays` (the
+  separate rays an arc about the point cuts; bundles count as one), `span` [a0, a1] in screen degrees (0 = right,
+  counter-clockwise; [0, 360] for a starburst), `reach` p50 / p90 / max px. Draw the rays from that exact point.
 - compare: the weights are in `metrics.json` `"weights"` (the region map counts most); `region.worst` names where the shape
   differs (ΔE 0.1 clear, 0.2+ a different shape). Scores from before this comparer (day 2) are not comparable with these.
 

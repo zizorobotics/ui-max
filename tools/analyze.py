@@ -213,6 +213,12 @@ def measure_hints(t):
             out.append(f"straight structure (linearity {lin:.2f}) at {angles or 'many angles'}: line segments, not curves")
         elif lin <= 0.4 and cohr >= 0.45:
             out.append(f"swirling, curving structure (linearity {lin:.2f}): curl / flow field, not straight lines")
+    for pt in ((t.get("convergence") or {}).get("points") or [])[:2]:
+        a0, a1 = pt["span"]
+        fan = "a full starburst" if a1 - a0 >= 359 else f"a fan over {a0:.0f}°–{a1:.0f}° (screen degrees, ccw)"
+        rch = pt["reach"]
+        out.append(f"lines converge at ({pt['x']:.0f}, {pt['y']:.0f}): {fan}, at least {pt['rays']} separate rays (bundles merge), "
+                   f"reaching {rch['p50']:.0f} px (p90 {rch['p90']:.0f}): draw them from that point (strokes rays: origin, count, span, reach)")
     lab, n = p.get("label"), p.get("count")
     cols = p.get("colours") or []
     two = p.get("two_tone") or 0

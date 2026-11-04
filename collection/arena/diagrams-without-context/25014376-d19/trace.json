@@ -254,9 +254,29 @@
    "#dadada"
   ]
  ],
+ "convergence": {
+  "points": [
+   {
+    "x": 598.2,
+    "y": 508.5,
+    "share": 0.299,
+    "rays": 21,
+    "span": [
+     0.0,
+     360.0
+    ],
+    "reach": {
+     "p50": 95.5,
+     "p90": 114.6,
+     "max": 367.4
+    }
+   }
+  ]
+ },
  "motion_type": "still",
  "hints": [
   "hard edges (0.78, 10\u201390 % over 1.4 px): threshold or onebit, no bloom or blur",
+  "lines converge at (598, 508): a full starburst, at least 21 separate rays (bundles merge), reaching 96 px (p90 115): draw them from that point (strokes rays: origin, count, span, reach)",
   "2 colours (#000000 / #dadada): onebit or posterize 2",
   "strokes ~3.2 px wide, straight: strokes width 3.2 (248 strokes, 98 junctions)",
   "clean flat areas, no grain: no silver, no dither"

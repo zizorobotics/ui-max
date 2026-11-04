@@ -469,6 +469,52 @@ def compare_flat_render_and_conditional_weights():
 
 # ---------------------------------------------------------------- run
 
+# ---------------------------------------------------------------- convergence
+
+def _segment_ink(ox, oy, angles_deg, lengths, width=1.2):
+    """dark rays on white paper from (ox, oy); angles are screen degrees (0 right, ccw)"""
+    ink = np.zeros((N, N), np.float32)
+    for a, L in zip(angles_deg, lengths):
+        ux, uy = np.cos(np.radians(a)), -np.sin(np.radians(a))
+        t = np.clip((XX - ox) * ux + (YY - oy) * uy, 0, L)
+        d = np.hypot(XX - (ox + t * ux), YY - (oy + t * uy))
+        ink = np.maximum(ink, aa(d, width))
+    return ink
+
+
+@test
+def convergence_finds_a_fan_and_not_staves_or_rings():
+    rng = np.random.default_rng(3)
+    angles = np.linspace(10, 120, 30)
+    lengths = rng.uniform(90, 170, 30)
+    fan = _segment_ink(60, 140, angles, lengths)
+    staves = np.zeros((N, N), np.float32)
+    for k in range(5):
+        staves[220 + 4 * k, 10:246] = 1
+    img = 1 - np.maximum(fan, staves)
+    c = M.convergence(img)
+    assert c and c["points"], c
+    p = c["points"][0]
+    near(p["x"], 60, 3, "fan origin x")
+    near(p["y"], 140, 3, "fan origin y")
+    assert 20 <= p["rays"] <= 34, p
+    near(p["span"][0], 10, 8, "span start")
+    near(p["span"][1], 120, 8, "span end")
+    def visible(a, L):                                     # the ray as far as it stays inside the frame
+        ux, uy = np.cos(np.radians(a)), -np.sin(np.radians(a))
+        exits = [t for t in ((N - 1 - 60) / ux if ux > 0 else -60 / ux if ux < 0 else np.inf,
+                             (N - 1 - 140) / uy if uy > 0 else -140 / uy if uy < 0 else np.inf) if t > 0]
+        return min([L] + exits)
+    seen = np.percentile([visible(a, L) for a, L in zip(angles, lengths)], 90)
+    near(p["reach"]["p90"], float(seen), 0.15 * float(seen), "reach p90 (inside the frame)")
+    assert M.convergence(1 - staves) is None, "parallel staff lines converge nowhere"
+    r = np.hypot(XX - C, YY - C)
+    rings = np.zeros((N, N), np.float32)
+    for R in range(20, 120, 12):
+        rings = np.maximum(rings, aa(r - R, 1.2))
+    assert M.convergence(1 - rings) is None, "rings converge nowhere"
+
+
 def main():
     try:
         sys.stdout.reconfigure(encoding="utf-8")
