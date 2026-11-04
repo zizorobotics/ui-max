@@ -91,8 +91,10 @@ with today's comparer; "the cap" is what the engine cannot do for you.
 - **signal & glitch**: `noise-smear` (0.782, 65: smear streaks with torn seams), `noise-drag` (0.76, 50). `drag` (random,
   mean, strands; tears), `gradientMap` palettes (thermal, ironbow, nightvision …), `vhs`, `glitch`, `crt`, `scanlines`.
   Pixel sorting is still missing (strands stretch pixels, they don't sort them).
-- **dust & smoke**: `smoke-ball` (0.78, 40), `ring-ink`, `physarum`. Particles with curl and drag; `sort: "depth"` with
-  `blend: "premultiplied"` for smoke; `deposit` into trail fields. Clouds don't shadow themselves yet.
+- **dust & smoke**: `smoke-rings-lit` (0.698, 50: a lit ball rolled open by smoke rings), `smoke-ball` (0.78, 40),
+  `ring-ink`, `physarum`. Particles with curl and drag; for smoke `sort: "depth"`, `blend: "premultiplied"`,
+  `shade: "smoke"` and a `shadow`; `vortexRing`, `morph`, `contain`; `deposit` into trail fields. The cap: fibrous,
+  veiled dust (a lit mass reads as folded sheets).
 - **colour bloom**: `orb-bleed` (0.92, a hand shader, 70), `chemigram-run` (0.846: one circle and one `paper` step). Per-ink
   `run`, `front`, `spread`, `bleed`, `density`; solve the dye colours from three sampled points.
 - **chrome & bevel**: `interference` (0.95), `possessed` (0.848, 25). `text3d` from a font or a mask, `env` with the
@@ -290,7 +292,7 @@ components with a runtime value (`U.v[i]`): unroll it or use a `switch`.
 ## Particles
 ```js
 const ps = ctx.particles({
-  capacity: ctx.q.particles, size: 0.006, blend: 'additive', shade: 'soft',   // shade: soft | disc | glow | ring | square | point | custom WGSL
+  capacity: ctx.q.particles, size: 0.006, blend: 'additive', shade: 'soft',   // shade: soft | disc | glow | ring | square | point | smoke | custom WGSL
   kinds: ['spark', 'ash'],
   emitters: [{ id: 'core', shape: 'sphere', radius: 0.5, rate: 20000, life: [2, 4], velocity: 'radial', speed: [0.2, 0.5],
                spread: 0.3, color: [1, 0.7, 0.3, 1], color2: [1, 0.3, 0.1, 1], sizeRange: [0.5, 1.5], kind: 'spark', storeHome: true }],
@@ -308,10 +310,12 @@ graph.pass('particles', { color: [{ handle: hdr }], reads: [handleUsedAsResource
 ```
 **Shapes:** point, sphere, shell, disc, ring, box (`extent`), line (`a`, `b`), torus (`radius`, `radius2`), cone, texture
 (`tex`, `texMin`, `texMax`: particles where the image is bright, in its colours). **Velocity:** none, radial, direction
-(`dir`), normal (`axis`), tangent, random, with `speed: [min, max]` and `spread`.
+(`dir`), normal (`axis`), tangent, random, with `speed: [min, max]` and `spread`. **Birth palette:** `palette: ['#..', …]`
+(up to 16), `paletteBy: 'random' | 'noise'`, `paletteWeights`, `paletteScale`, `paletteOffset`, `paletteBlend` (0 hard, 1 a
+gradient). Any colour param takes `'#hex'`, and enum names work (`"mode": "bounce"`).
 **Rules** (`node tools/inspect.mjs --rules` prints them with their numbers): forces `gravity drag wind curl curlFlow turbulence
-jitter attract repel gravityWell vortex orbit spring springHome limitSpeed noiseDisplace`; texture-driven `flowField2D imageForce2D
-physarum sdfCollide sdfAttract`; bounds `bounds planeCollide sphereCollide`; look `colorOverLife colorRamp colorBySpeed sizeOverLife
+jitter attract repel gravityWell vortex vortexRing orbit spring springHome limitSpeed noiseDisplace`; texture-driven `flowField2D imageForce2D
+physarum sdfCollide sdfAttract`; bounds `bounds planeCollide sphereCollide contain morph`; look `colorOverLife colorRamp colorBySpeed sizeOverLife
 fadeInOut brightness flicker`; control `kill age custom`; at birth `jitterBirth storeHome birthColor`; neighbours `separate align
 cohere interact collideParticles density`; death `spawnOnDeath`. `only: 'kind'` restricts a rule to a species;
 `enabled: false` switches one off; an inline rule is `{ rule: { phase, params, wgsl } }` with phase `emit` (at birth),
@@ -321,6 +325,38 @@ Raw WGSL still works: `emit`, `update` and `shade` strings (see `sketches/demo/p
 `Particle { pos, life, vel, age, color, misc, aux, kind, seed, flags, cell }`; `misc.y` scales the sprite, `aux.w` is
 brightness, `misc.x` the segment length in `mode: 'segment'`. `await ps.counts()` reports dead/alive/nanKilled/events
 (tests and tools only); `ps.describe()` is the system as data.
+
+## Smoke: lit dust
+Dense dust is lit matter, not light: draw it as occluding smoke and let it shadow itself.
+```json
+"dust": { "type": "particles", "capacity": 3000000, "emit": 3000000, "size": 0.8, "screenSpace": true,
+  "blend": "premultiplied", "sort": "depth", "shade": "smoke",
+  "shadow": { "light": [0.6, 0.8, -0.25], "slices": 24, "absorb": 2, "ambient": 0.02, "intensity": 0.5, "forward": 0.3 },
+  "emitters": [{ "shape": "sphere", "radius": 0.8, "color": [0.85, 0.85, 0.85, 0.035] }],
+  "rules": [{ "rule": "curlFlow", "strength": 0.2, "mix": 0.25 },
+            { "rule": "vortexRing", "center": { "driver": "keys", "keys": [[0.15, [0, 0, -0.4]], [0.3, [0, 0, 0.5]]] },
+              "axis": [0, 0.2, 1], "radius": 0.6, "core": 0.2, "strength": 2.5 },
+            { "rule": "morph", "shapes": [{ "sdf": "sphere", "radius": 0.8 }, { "sdf": "box", "size": 1.3 }],
+              "blend": { "driver": "keys", "keys": [[0.03, 0], [0.08, 1]] }, "band": [-0.2, 0] },
+            { "rule": "contain", "radius": 0.9 }] }
+```
+- `shadow`: the system's own opacity shadow map. `light` points at a directional light. `absorb` 1 means the dust
+  blocks light as much as it blocks the view; raise it for deep folds. Particles get `ambient` + `intensity` ·
+  `color` · transmittance, and `forward` (−1..1) brightens dust between you and the light. `bounds` is "auto" or
+  [x, y, z, r]. Live in a document (drivers move the light) and in code: `ps.rule('shadow', {…})`. Set once: `res`
+  (256), `slices` (16). Inspect shows `<system>: shadow map`. Cost: about 0.3 ms per 1M particles.
+- `shade: "smoke"`: dimming (aux.w) and shadow darken dust but never thin it. Stock shades thin dim dust.
+- `vortexRing`: a smoke ring's flow. Fluid goes through it along +axis and round the outside, and it rolls a sheet of
+  dust into a bright donut around a dark hole; drive `center` through the mass. `strength` = swirl speed about the
+  core.
+- `contain`: a soft wall past `radius`. `attract` and `spring` squeeze a cloud; `sphereCollide` is a hard wall.
+- `morph`: onto a shape or along a list (`blend` 0..n-1): sphere, box (`size` = edges, `round`), torus (`radius`,
+  `tube`), capsule, cylinder, ellipsoid. `band` [lo, hi] is where particles settle: [-0.05, 0] a skin, [-9, 0] a volume.
+  Set `strength` to 0 to let the flow take over.
+- CPU: `ctx.noise.curl3(x, y, z)` is a divergence-free flow (no hand-written differences); `ctx.noise.noise3d`
+  returns the value and gradient.
+- Recipe: `smoke-rings-lit` (dust & smoke): a lit dust ball that becomes a box and is rolled open by two rings. The
+  material is the cap: it reads as folded sheets where fibrous dust has soft veils.
 
 ## Fields
 ```js

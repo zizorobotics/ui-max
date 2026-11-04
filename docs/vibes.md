@@ -103,7 +103,7 @@ it as a recreation. Pieces in `sketches/calibration/`, notes per bot in the run'
 
 | vibe | reference | score | compare | what capped it | fixed since |
 |---|---|---|---|---|---|
-| dust & smoke | arena-27848686 (grey smoke mass, lit) | 40 | 0.78 | no self-shadowing in particle clouds; no vortex rings or shape morphs | fixer P at work |
+| dust & smoke | arena-27848686 (grey smoke mass, lit) | 40 | 0.78 | no self-shadowing in particle clouds; no vortex rings or shape morphs | self-shadowing, smoke rings, morphs, soft walls: re-measured **50** (0.698 vs E's 0.666 on today's comparer, `smoke-rings-lit`); the cap is now the material (fibrous veils) |
 | colour bloom | arena-2122734 (dark orb bleeding on paper) | 70 | 0.965 | no dye/bleed process in documents (a hand-written shader did it) | `paper` runs, pools, fans and bleeds per ink: one drawn circle + one paper step scores 0.846 (the shader 0.923 on the same comparer), `chemigram-run` |
 | signal & glitch | arena-263741 (slit-scan colour drag) | 50 | 0.763 | no drag/smear pass: the texture was guesswork in WGSL | `drag` with tears: re-measured **65** (0.782, `noise-smear`) in a 13-minute box; still off: the seams' S-folds, colour placement |
 | op & warp | arena-2886122 (lattice of capsules combed by a flow) | 55 | 0.86 | no instanced meshes in documents; no shadows or ambient occlusion | `ssao` (darkens contacts from depth); `instances` (R) at work |

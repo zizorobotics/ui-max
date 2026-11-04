@@ -23,6 +23,8 @@ is the user's manual.
 | Text | Canvas2D → texture (sRGB, straight alpha), glyph atlases for ASCII pieces, `asciiPass`, `textOverlay`; per-glyph layout from Canvas2D measurement (pair kerning), an instanced glyph layer with per-glyph transforms | Type is a family in the collection; rasterising glyphs inside WebGPU buys nothing, placing them per glyph does. |
 | Strokes | segments expanded to screen-space quads in the vertex shader (pulled from two storage buffers with guard headers, one instance per point); the fragment computes the exact box-filter area of the segment's band; at a join each segment leaves the far side of the mirror line to its neighbour; arc length as data | world wires keep pixel width; dashes, trim and tremor animate without re-tessellation; hairlines don't bead; translucent and additive strokes never double at joins; 1M points ≈ 0.7 ms at 1280×720 on the 5090 |
 | Paper | ink coverage in, the sheet out: a dye multiplies (Beer–Lambert), a pigment covers; bleed = an anisotropic blur per ink, then a stain level that follows the fibre; run = wet dye drifting downstream (a one-sided exponential along `runDir`, per ink); deterministic per seed, still unless `boil` | the process, not a filter over a picture: crossings darken like ink, the edge goes ragged along the grain, each ink wicks and runs as far as its own wetness |
+| Particle light | an opacity shadow map per particle system (Kim & Neumann 2001): the drawn particles splatted from a directional light into res² × slices cells as fixed-point integers (atomics: order-free, deterministic), summed per column into transmittance at every slab boundary (a 3D rgba16float texture), sampled per particle in the vertex shader; the light-space box fitted every frame by workgroup atomics on order-preserving float words, or a fixed sphere; light = ambient + key · T · HG | dust & smoke is lit matter: folds and holes must shadow each other; 0.26 ms at 1M and 0.82 ms at 3M particles on the 5090 |
+| Capture target | a capture renders into an engine-owned texture, never the canvas | replaying dozens of frames in one task into the canvas's texture read back with blocks of zeros on this machine (fixer P found it; E's and F's captures had black bands) |
 | Mean drag | the closed form of a linear feedback trail (Σ aⁿ src(pₙ) / Σ aⁿ), computed exactly in ⌈log2(6·length)⌉ passes that each double the window; along a field, a mask or tears the path lives in an rgba32float map composed with itself per level (pointer jumping); reaches ≥ 2 px read whole texels | exact weights at any length for ~11 cheap passes (0.47 ms at 1600×843, length 190); curved fields follow the same arithmetic; no blur across the drag |
 | Half-float writes | the mean drag's intermediate levels are rgba32float, only the last is rgba16float | this GPU truncates float → half on render-target writes: seven half-float levels lost 0.3 % of the light |
 | Tears | barriers in the drag's path through given points (a sum-of-sines wobble); the lip is fresh colour downstream of a cut, not paint | the look of torn feedback comes out of the process: where a seam crosses the drag the smear restarts |
@@ -61,8 +63,8 @@ lib/engine/
   math.js         vec3 / quat / mat4 (Float32Array, column-major), reversed-Z projection
   camera.js       Camera (perspective / reversed-Z ortho), orbit / dolly / preset / stage2d / keys helpers, OrbitControls, CameraPath
   mesh.js         vertex/index buffers, instancing, primitives (plane, box, sphere, torus, torusKnot, cylinder, cone, icosphere, tube, wireGrid), MESH_VS
-  particles.js    ParticleSystem v2: emitters, rules, resources, grid, species, events, sorted draw
-  rules.js        the rule vocabulary and the composer (RULES, compileRules, listRules)
+  particles.js    ParticleSystem v2: emitters (birth palettes), rules, resources, grid, species, events, sorted draw, self-shadowing (opacity shadow maps)
+  rules.js        the rule vocabulary and the composer (RULES, compileRules, listRules; enums, palettes, helper WGSL; CPU mirrors of vortexRing and morph)
   scan.js         GPU exclusive prefix sum (counting sorts)
   fields.js       Fluid2D, ReactionDiffusion, Automaton, TrailField, field ops, readField / fieldStats
   feedback.js     History (ping-pong), Accumulator, trail / slitscan passes
@@ -84,7 +86,7 @@ lib/engine/
                   imageSystem (the document "image"), resolveImageRefs
   post.js         screenPass, display/blit/tone/onebit/silver/blur/bloom/dither/halftone/xerox/crt/lens, fxaa, chain, grade, sharpen, pixelate, posterize, threshold, scanlines, vhs, glitch
   params.js       packParams: JS object → WGSL uniform struct
-  random.js       seeded CPU rng and noise
+  random.js       seeded CPU rng and noise (simplex; smooth noise3d with its gradient; curl3)
   quality.js      tiers (master / web / mobile), budgets, auto selection (master on discrete GPUs)
   sketch.js       definePiece(), runPiece(): the piece contract, ctx factories, capture API, renderPasses, describe
   document.js     pieceFromDocument / runDocument: a piece from JSON; paths.js: getPath / setPath / derive / listPaths
@@ -153,4 +155,4 @@ recipe as pure data). Measured: 1M particles emit + simulate + draw
 ≈ 1 ms; the eye at 1280×720 ≈ 0.8 ms; 20k boids with three neighbour rules ≈ 0.8 ms per frame.
 
 Not yet (next layers): video input, the embed component and compressor v2, glTF loading, mesh emission, SPH, shadow
-maps.
+maps for meshes (particles have opacity shadow maps).

@@ -54,4 +54,24 @@ export const tests = {
     e.shaders.module('fn spin() { var k = 0; loop { k = k + 1; if (k > 8) { break; } } }\n@compute @workgroup_size(1) fn main() { spin(); }', 'bounded');
     await e.shaders.check();
   },
+
+  async 'runtime: a capture of a replayed frame is whole (no blocks of zeros after dozens of frames in one task)'() {
+    const { definePiece, runPiece } = await import('../../lib/engine/sketch.js');
+    const { post } = await import('../../lib/engine/index.js');
+    const piece = definePiece({
+      name: 'replay-probe', width: 160, height: 96, fps: 24, loop: 240, seed: 5, seekable: false,
+      setup: () => ({}),
+      frame(graph) {
+        const hdr = graph.texture('hdr');
+        graph.pass('scene', { color: [{ handle: hdr, clear: { r: 0.25, g: 0.25, b: 0.25, a: 1 } }] }, () => {});
+        post.display(graph, hdr, { flat: true });
+      },
+    });
+    const api = await runPiece(piece, { canvas: canvas(160, 96), mode: 'capture' });
+    for (const f of [0, 40, 80]) {
+      const { data } = await api.pixels(f);
+      let off = 0; for (let k = 0; k < data.length; k += 4) if (data[k] !== 137) off++;   // linear 0.25 → sRGB 137
+      assert(off === 0, `frame ${f} after a replay: ${off} of ${data.length / 4} pixels are not the cleared grey`);
+    }
+  },
 };
