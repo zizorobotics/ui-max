@@ -1,11 +1,14 @@
 // type & chrome: per-glyph layout, the glyph layer, jump-flooded distance fields, extruded letters, environment
-// reflections, glint and the Amiga palette. Names start with "type:" or "chrome:" (--filter type / chrome).
+// reflections, glint and the Amiga palette; grown, layer-masked, deformed and striped letters, env stops, the warp
+// pass and distance glyph layers. Names start with "type:" or "chrome:" (--filter type / chrome).
 import { engine, assert, near, texel } from './harness.js';
-import { Texture, TextureUsage as T, Camera, primitives, Mesh } from '../../lib/engine/index.js';
+import { Texture, TextureUsage as T, Camera, primitives, Mesh, screenPass } from '../../lib/engine/index.js';
 import { sdfPass } from '../../lib/engine/sdf.js';
-import { litPipeline } from '../../lib/engine/shading.js';
-import { layoutText, fontMeasure, fontAvailable, DISPLAY_FONTS, glyphLayer } from '../../lib/engine/text.js';
+import { litPipeline, envStops } from '../../lib/engine/shading.js';
+import { layoutText, fontMeasure, fontAvailable, DISPLAY_FONTS, glyphLayer, GLYPH_FAR } from '../../lib/engine/text.js';
 import { textSDF, jumpFloodSDF, jumpFlood, text3d, glint, amiga, readChannel, maskSDF } from '../../lib/engine/textsdf.js';
+import { strokes } from '../../lib/engine/strokes.js';
+import { warp } from '../../lib/engine/warp.js';
 
 const persistent = (e, label, format, w, h) => new Texture(e, { label, width: w, height: h, format, usage: T.RENDER_ATTACHMENT | T.TEXTURE_BINDING | T.COPY_SRC });
 // read a persistent texture in a frame of its own (raw floats, 4 per texel)
@@ -30,7 +33,8 @@ function crossing(col, level = 0.5) {
 // rows over which a falling column goes from hi to lo
 function transitionWidth(col, hi = 0.9, lo = 0.1) { const a = crossing(col, hi), b = crossing(col, lo); return a < 0 || b < 0 ? -1 : b - a; }
 // where geometry puts the horizon's reflection on a unit mirror sphere in column x: the first row whose reflected ray points down
-function expectedHorizonRow(cam, x, W, H) {
+// (level: the row where the reflected ray's y falls through that value instead of 0, the sine of an elevation)
+function expectedHorizonRow(cam, x, W, H, level = 0) {
   cam.update(W / H);
   let prev = null;
   for (let y = 0; y < H; y++) {
@@ -38,12 +42,33 @@ function expectedHorizonRow(cam, x, W, H) {
     const b = o[0] * d[0] + o[1] * d[1] + o[2] * d[2], c = o[0] * o[0] + o[1] * o[1] + o[2] * o[2] - 1, disc = b * b - c;
     if (disc < 0) { prev = null; continue; }
     const t = -b - Math.sqrt(disc), p = [o[0] + d[0] * t, o[1] + d[1] * t, o[2] + d[2] * t];
-    const dn = d[0] * p[0] + d[1] * p[1] + d[2] * p[2], ry = d[1] - 2 * dn * p[1];
+    const dn = d[0] * p[0] + d[1] * p[1] + d[2] * p[2], ry = d[1] - 2 * dn * p[1] - level;
     if (prev != null && prev > 0 && ry <= 0) return y - 1 + prev / (prev - ry);
     prev = ry;
   }
   return -1;
 }
+// a flat, unlit, white text3d (silhouette tests): the options every shape test shares
+const FLAT = { bevel: 0, bevelShape: 'flat', env: null, reflections: 0, lights: [], ambient: [1, 1, 1], material: { albedo: [1, 1, 1], metallic: 0, roughness: 1 }, ao: false, shadows: 'none' };
+// render text3d once under an orthographic camera (half: world half-height) → the float readback; opts go to render()
+// (fov: a perspective camera instead, `eye` far away for a near-orthographic view)
+async function orthoShot(e, logo, { W, H, half, eye = [0, 0, 5], time = 0, before = null, opts = {}, fov = null }) {
+  const cam = fov ? new Camera({ fov, near: 0.05 }) : new Camera({ ortho: half, near: 0.05 });
+  if (!fov) cam.far = 50;
+  cam.lookAt(eye, [0, 0, 0]);
+  const col = persistent(e, 'col', 'rgba16float', W, H);
+  const g = e.beginFrame({ frame: 0, time }, cam, { offscreen: true, width: W, height: H });
+  const extra = before ? before(g) : {};
+  logo.render(g, { target: g.import('col', col), ...opts, ...extra });
+  e.endFrame(g); await e.shaders.check();
+  const rb = await readTex(e, col); col.destroy();
+  return rb;
+}
+const hitMap = (rb) => { const W = rb.width, H = rb.height, m = new Uint8Array(W * H); for (let i = 0; i < W * H; i++) m[i] = rb.data[i * 4 + 3] > 0.5 ? 1 : 0; return m; };
+const iou = (a, b) => { let both = 0, either = 0; for (let i = 0; i < a.length; i++) { if (a[i] && b[i]) both++; if (a[i] || b[i]) either++; } return either ? both / either : 1; };
+const area = (m) => m.reduce((s, v) => s + v, 0);
+// the run of hits on row y: [first, last + 1] in px (−1s when the row is empty)
+function rowSpan(m, W, y) { let a = -1, b = -1; for (let x = 0; x < W; x++) if (m[y * W + x]) { if (a < 0) a = x; b = x + 1; } return [a, b]; }
 
 export const tests = {
   async 'type: kerning makes "AV" narrower than "A" + "V"; lines wrap at maxWidth; alignment offsets are exact'() {
@@ -399,5 +424,247 @@ export const tests = {
       assert(lit > 160 * 90 * 0.2, `the letters and floor should light a fifth of the frame or more, ${lit} pixels (env ${env.preset})`);
       col.destroy(); logo.destroy();
     }
+  },
+
+  async 'chrome: grow fattens a letter by the asked px on every side (the field is rebuilt when it must reach further); negative grow thins it'() {
+    const e = await engine(16, 16);
+    const W = 256, H = 256, half = 1.28;   // 0.01 world per screen px, and size 1.6 / 160 px = 0.01 world per font px: 1 px = 1 px
+    const logo = text3d(e, { text: 'I', font: '700 160px Arial', size: 1.6, depth: 0.3, ...FLAT });
+    const measure = async () => {
+      const m = hitMap(await orthoShot(e, logo, { W, H, half }));
+      const [a, b] = rowSpan(m, W, H / 2);
+      let top = -1, bottom = -1; for (let y = 0; y < H; y++) if (rowSpan(m, W, y)[0] >= 0) { if (top < 0) top = y; bottom = y + 1; }
+      return { w: b - a, h: bottom - top };
+    };
+    const base = await measure(), spread0 = logo.sdf.spread;
+    logo.set({ grow: 8 }); const fat = await measure();
+    logo.set({ grow: -4 }); const thin = await measure();
+    logo.set({ grow: 40 }); const huge = await measure(); const spread40 = logo.sdf.spread;
+    assert(base.w > 15 && base.h > 100, `the I is ${base.w} × ${base.h} px`);
+    assert(Math.abs(fat.w - base.w - 16) <= 1.5 && Math.abs(fat.h - base.h - 16) <= 1.5, `grow 8: ${base.w} × ${base.h} → ${fat.w} × ${fat.h} px (want +16 each way)`);
+    assert(Math.abs(base.w - thin.w - 8) <= 1.5 && Math.abs(base.h - thin.h - 8) <= 1.5, `grow −4: ${base.w} × ${base.h} → ${thin.w} × ${thin.h} px (want −8)`);
+    assert(Math.abs(huge.w - base.w - 80) <= 2 && Math.abs(huge.h - base.h - 80) <= 2, `grow 40: ${base.w} × ${base.h} → ${huge.w} × ${huge.h} px (want +80)`);
+    assert(spread0 < 44 && spread40 >= 44, `the field reached ${spread0} px, then ${spread40} px for grow 40`);
+    logo.destroy();
+  },
+
+  async 'chrome: a strokes layer as the mask: the silhouette is the stroke coverage every frame, and a longer draw-on shows more letter'() {
+    const e = await engine(16, 16);
+    const W = 160, H = 120;
+    const pen = strokes(e, { stage: [W, H], paths: [[[28, 92], [50, 28], [80, 92], [110, 28], [132, 92]]], width: 14, cap: 'round', join: 'round', color: '#ffffff' });
+    const logo = text3d(e, { mask: '@ink', size: 2, depth: 0.2, ...FLAT });   // framed whole: world height 2 = 120 px under ortho half 1
+    const ink = persistent(e, 'ink', 'rgba16float', W, H);
+    const frame = async (trim, viaRef) => {
+      pen.set({ trim: [0, trim] });
+      const rb = await orthoShot(e, logo, { W, H, half: 1, before: (g) => {
+        const h = g.import('ink', ink);
+        pen.render(g, { target: h, load: 'clear', clear: [0, 0, 0, 0] });
+        return viaRef ? { ref: (n) => { assert(n === 'ink', `ref was asked for "${n}"`); return h; } } : { mask: h };
+      } });
+      const cover = await readTex(e, ink), c = new Uint8Array(W * H);
+      for (let i = 0; i < W * H; i++) c[i] = cover.data[i * 4 + 3] >= 0.5 ? 1 : 0;
+      return { hit: hitMap(rb), cover: c };
+    };
+    const full = await frame(1, false), part = await frame(0.5, true);
+    const j1 = iou(full.hit, full.cover), j2 = iou(part.hit, part.cover), r = area(part.hit) / area(full.hit);
+    assert(area(full.cover) > 1500, `the strokes cover ${area(full.cover)} px`);
+    assert(j1 >= 0.95 && j2 >= 0.95, `silhouette against stroke coverage, IoU: trim 1 ${j1.toFixed(4)}, trim 0.5 ${j2.toFixed(4)}`);
+    assert(r > 0.35 && r < 0.7, `trim 0.5 shows ${r.toFixed(3)} of the whole letter`);
+    assert(logo.bounds.height === 2 && Math.abs(logo.bounds.width - 2 * W / H) < 1e-9, `a layer mask is framed whole: ${JSON.stringify(logo.bounds)}`);
+    let threw = null; try { await orthoShot(e, logo, { W, H, half: 1 }); } catch (err) { threw = err.message; }
+    assert(threw && /is a layer/.test(threw), `a layer mask without this frame's handle says so: ${threw}`);
+    ink.destroy(); logo.destroy(); pen.destroy();
+  },
+
+  async 'chrome: env stops paint a vertical ramp: hard band edges reflect where geometry puts their elevations, the sky colours are ignored'() {
+    // the CPU side: sorted, ties kept in order, padded with the last stop, clear errors
+    const s = envStops([[10, '#ffffff'], [-5, [0, 0, 0]]]);
+    assert(s.stopN === 2 && s.st0[3] === -5 && s.st1[3] === 10 && s.st7[3] === 10 && s.st7[0] === 1, `stops sorted and padded: ${JSON.stringify(s)}`);
+    for (const bad of [[], Array(9).fill([0, '#fff']), [[0, 'red']], [['up', '#fff']]]) { let ok = false; try { envStops(bad); } catch { ok = true; } assert(ok, `envStops(${JSON.stringify(bad)}) should throw`); }
+    const e = await engine(96, 96);
+    const W = 96, H = 96, x = 48;
+    const cam = new Camera({ fov: 40, near: 0.05 }); cam.lookAt([0, 0.9, 3.2], [0, 0, 0]);
+    const column = async (env) => {
+      const col = persistent(e, 'col', 'rgba16float', W, H);
+      const g = e.beginFrame({ frame: 0, time: 0 }, cam, { offscreen: true, width: W, height: H });
+      sdfPass(g, { out: g.import('col', col), scene: SPHERE, material: mirror(0.0), lights: [], ambient: [0, 0, 0], ao: false, shadows: 'none', env, steps: 96 });
+      e.endFrame(g); await e.shaders.check();
+      const rb = await readTex(e, col); col.destroy();
+      return Array.from({ length: H }, (_, y) => texel(rb, x, y));
+    };
+    const grey = [0.1, 0.1, 0.1], red = [1, 0, 0], green = [0, 1, 0], blue = [0, 0, 1];
+    const c = await column({ preset: 'black', zenith: '#ff00ff', sky: '#ff00ff', ground: '#ffff00', nadir: '#ffff00', sharp: 0,
+      stops: [[25, green], [-90, grey], [-20, grey], [-20, red], [0, red], [0, green], [25, blue], [90, blue]] });   // out of order on purpose
+    const rows = {};
+    // (near the rim a mirror sphere reflects the view ray itself, so each band also shows briefly there: look near the row)
+    const fallNear = (vals, level, around) => { for (let y = Math.max(1, Math.floor(around) - 4); y <= Math.min(vals.length - 1, Math.ceil(around) + 4); y++) if (vals[y - 1] >= level && vals[y] < level) return y - 1 + (vals[y - 1] - level) / (vals[y - 1] - vals[y]); return -1; };
+    for (const [deg, ch, name] of [[25, 2, 'blue'], [0, 1, 'green'], [-20, 0, 'red']]) {
+      const want = expectedHorizonRow(cam, x, W, H, Math.sin(deg * Math.PI / 180)), vals = c.map((t) => t[ch]);
+      const got = fallNear(vals, 0.5 * Math.max(...vals), want);
+      rows[deg] = want;
+      assert(want > 5 && want < 91 && Math.abs(got - want) <= 1, `the ${name} band ends at row ${got.toFixed(2)}, geometry puts ${deg}° at ${want.toFixed(2)}`);
+    }
+    // inside each band the stop's colour, nothing of the sky or ground colours
+    const mid = (a, b) => c[Math.round((a + b) / 2)];
+    const g0 = mid(rows[25], rows[0]), r0 = mid(rows[0], rows[-20]);
+    assert(g0[1] > 0.9 && g0[0] < 0.02 && g0[2] < 0.02, `between 0° and 25° the mirror shows green: ${g0.map((v) => v.toFixed(3))}`);
+    assert(r0[0] > 0.9 && r0[1] < 0.02 && r0[2] < 0.02, `between −20° and 0° it shows red: ${r0.map((v) => v.toFixed(3))}`);
+    // a two-stop ramp is linear in elevation (rows near the middle of the sphere, where Fresnel is flat)
+    const ramp = await column({ preset: 'black', stops: [[-90, [0, 0, 0]], [90, [1, 1, 1]]] });
+    const elev = (y) => { cam.update(W / H); const { origin: o, dir: d } = cam.ray(x + 0.5, y + 0.5, W, H); const b = o[0] * d[0] + o[1] * d[1] + o[2] * d[2], cc = o[0] * o[0] + o[1] * o[1] + o[2] * o[2] - 1, t = -b - Math.sqrt(b * b - cc), p = [o[0] + d[0] * t, o[1] + d[1] * t, o[2] + d[2] * t], dn = d[0] * p[0] + d[1] * p[1] + d[2] * p[2]; return Math.asin(d[1] - 2 * dn * p[1]) * 180 / Math.PI; };
+    const [ya, yb] = [44, 56], ratio = ramp[ya][1] / ramp[yb][1], want = (elev(ya) + 90) / (elev(yb) + 90);
+    assert(Math.abs(ratio / want - 1) < 0.03, `ramp brightness ratio ${ratio.toFixed(4)} between rows ${ya} and ${yb}, elevations say ${want.toFixed(4)}`);
+  },
+
+  async 'chrome: twist turns each slice of an extruded slab by twist·height, bend curls it back, and the shortened march never overshoots'() {
+    const e = await engine(16, 16);
+    const W = 256, H = 256, half = 1.2, px = 2 * half / H;
+    const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(48, 28, 160, 200);           // 1.6 × 2.0 world at size 2
+    const slab = (more) => text3d(e, { mask: c, channel: 'alpha', size: 2, depth: 0.2, ...FLAT, ...more });
+    const tw = 60, logo = slab({ deform: { twist: tw, axis: 'y' } });
+    const m = hitMap(await orthoShot(e, logo, { W, H, half }));
+    for (const wy of [0, 0.5, -0.8]) {
+      const row = Math.floor((1 - wy / half) / 2 * H), [a, b] = rowSpan(m, W, row);
+      const th = tw * Math.PI / 180 * (half * (1 - (row + 0.5) / H * 2)), want = (1.6 * Math.abs(Math.cos(th)) + 0.2 * Math.abs(Math.sin(th))) / px;
+      assert(Math.abs((b - a) - want) <= 2, `twist ${tw}°/unit, world y ${wy}: the slab is ${b - a} px wide, the turned slice ${want.toFixed(1)} px`);
+    }
+    // the default march against a fine one (quarter steps, many of them): the same silhouette, no holes
+    const fine = hitMap(await orthoShot(e, slab({ deform: { twist: tw, axis: 'y' }, stepScale: 0.2, steps: 1024 }), { W, H, half }));
+    assert(iou(m, fine) >= 0.995, `twisted slab: default vs fine march IoU ${iou(m, fine).toFixed(4)}`);
+    // a distant, near-orthographic camera (3.2° at 43 units: the same framing) still reaches the twisted letters
+    const far = hitMap(await orthoShot(e, logo, { W, H, half, fov: 2 * Math.atan(half / 43) * 180 / Math.PI, eye: [0, 0, 43] }));
+    assert(iou(m, far) >= 0.97, `twisted slab seen from 43 units: IoU with the orthographic view ${iou(m, far).toFixed(4)} (${area(far)} px)`);
+    // bend 45°/unit about y: seen from the side the slab's ends curl back to z ≈ −0.32 (front face at +0.1)
+    const bent = slab({ deform: { bend: 45 } });
+    const side = hitMap(await orthoShot(e, bent, { W, H, half, eye: [5, 0, 0] }));
+    let wmax = 0; for (let y = 0; y < H; y++) { const [a, b] = rowSpan(side, W, y); if (a >= 0) wmax = Math.max(wmax, b - a); }
+    const R = 1 / (45 * Math.PI / 180), phi = 0.8 / R, wantZ = 0.1 - ((R - 0.1) * Math.cos(phi) - R);
+    assert(Math.abs(wmax * px - wantZ) <= 2.5 * px, `bent slab from the side: ${(wmax * px).toFixed(3)} deep, geometry ${wantZ.toFixed(3)}`);
+    const bentFine = hitMap(await orthoShot(e, slab({ deform: { bend: 45 }, stepScale: 0.2, steps: 1024 }), { W, H, half, eye: [5, 0, 0] }));
+    assert(iou(side, bentFine) >= 0.995, `bent slab: default vs fine march IoU ${iou(side, bentFine).toFixed(4)}`);
+    // noise: a function of the clock (the same time, the same pixels; another time, another shape)
+    const wob = slab({ deform: { noise: { amp: 0.06, freq: 2, speed: 1 } } });
+    const n0 = hitMap(await orthoShot(e, wob, { W, H, half, time: 1 })), n1 = hitMap(await orthoShot(e, wob, { W, H, half, time: 1 })), n2 = hitMap(await orthoShot(e, wob, { W, H, half, time: 1.5 }));
+    assert(iou(n0, n1) === 1, 'noise deform: the same time gives the same pixels');
+    assert(iou(n0, n2) < 0.995, `noise deform: half a second later the edge has moved (IoU ${iou(n0, n2).toFixed(4)})`);
+    const nf = hitMap(await orthoShot(e, slab({ deform: { noise: { amp: 0.06, freq: 2, speed: 1 } }, stepScale: 0.2, steps: 1024 }), { W, H, half, time: 1 }));
+    assert(iou(n0, nf) >= 0.99, `noise deform: default vs fine march IoU ${iou(n0, nf).toFixed(4)}`);
+    for (const l of [logo, bent, wob]) l.destroy();
+  },
+
+  async 'chrome: side stripes slice the walls into colour bands along the depth, front to back, with or without a deform'() {
+    const e = await engine(16, 16);
+    const W = 256, H = 256, half = 1.2, px = 2 * half / H;
+    const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(48, 28, 160, 200);
+    const side = { albedo: [0, 0, 0], metallic: 0, roughness: 1, stripes: 4, colors: ['#ff0000', '#00ff00'], into: 'emissive' };
+    for (const deform of [null, { twist: 0, axis: 'y' }]) {
+      const logo = text3d(e, { mask: c, channel: 'alpha', size: 2, depth: 0.8, ...FLAT, side, deform });
+      const rb = await orthoShot(e, logo, { W, H, half, eye: [5, 0, 0] });        // from +x: screen right is −z, the front face on the left
+      const y = H / 2;
+      for (const [k, z] of [[0, 0.3], [1, 0.1], [2, -0.1], [3, -0.3]]) {
+        const sx = Math.round(W / 2 - z / px), t = texel(rb, sx, y), want = k % 2 ? [0, 1, 0] : [1, 0, 0];
+        assert(t[3] > 0.5 && Math.abs(t[0] - want[0]) < 0.02 && Math.abs(t[1] - want[1]) < 0.02, `${deform ? 'deformed' : 'plain'}: band ${k} (z ${z}) at x ${sx} is ${t.slice(0, 3).map((v) => v.toFixed(3))}, want ${want}`);
+      }
+      // the band edges sit at the quarter depths, to a pixel
+      const edgeX = (z) => W / 2 - z / px;
+      for (const z of [0.2, 0, -0.2]) {
+        let flip = -1; for (let sx = Math.floor(edgeX(z)) - 4; sx <= Math.ceil(edgeX(z)) + 4; sx++) { const a = texel(rb, sx, y), b = texel(rb, sx + 1, y); if ((a[0] > a[1]) !== (b[0] > b[1])) { flip = sx + 1; break; } }
+        assert(flip >= 0 && Math.abs(flip - edgeX(z)) <= 1.01, `${deform ? 'deformed' : 'plain'}: a band edge at x ${flip}, want ${edgeX(z).toFixed(2)} (z ${z})`);
+      }
+      logo.destroy();
+    }
+  },
+
+  async 'type: warp moves a layer through a seekable field; echo copies at earlier times show behind it; the window holds its border still'() {
+    const e = await engine(128, 128);
+    const W = 128, H = 128;
+    const run = async (params, { time = 2, bars = false } = {}) => {
+      const g = e.beginFrame({ frame: 0, time }, null, { offscreen: true, width: W, height: H });
+      const src = g.texture('hdr'), layer = g.texture('letters');
+      screenPass(g, { name: 'ground', out: src, fs: '@fragment fn fs(i: VSOut) -> @location(0) vec4f { return vec4f(0.0, 0.0, 1.0, 1.0); }' });
+      screenPass(g, { name: 'letters', out: layer, params: { bars: bars ? 1 : 0 }, fs: `@fragment fn fs(i: VSOut) -> @location(0) vec4f {
+  let p = i.pos.xy;
+  let a = select(clamp(20.5 - length(p - vec2f(64.0)), 0.0, 1.0), select(0.0, 1.0, fract(p.x / 16.0) < 0.5), U.bars > 0.5);
+  return vec4f(a, a, a, a); }` });
+      const out = warp(g, src, { layer, ...params }); g.pin(out);
+      const rb = e.readback(out, { raw: true });
+      g.pass('noop', { color: [{ handle: g.canvas }] }, () => {});
+      e.endFrame(g); await e.shaders.check();
+      return rb;
+    };
+    const echo = { copies: 8, lag: 0.15, colors: ['#ff0000', '#00ff00'], band: 1 };
+    const still = await run({ amp: 0, echo });
+    let tinted = 0; for (let i = 0; i < W * H; i++) if (still.data[i * 4] > 0.3 && still.data[i * 4 + 2] < 0.7) tinted++;
+    assert(near(texel(still, 64, 64)[0], 1, 1e-3) && near(texel(still, 4, 4)[2], 1, 1e-3) && tinted === 0, `amp 0: the layer over the ground and every echo hidden under it (${tinted} tinted px)`);
+    const moving = { amp: 12, freq: 0.02, speed: 1, echo };
+    const a = await run(moving), b = await run(moving), later = await run(moving, { time: 2.5 });
+    let echoes = 0, same = 0, moved = 0;
+    for (let i = 0; i < W * H; i++) {
+      const r = a.data[i * 4], gg = a.data[i * 4 + 1], bl = a.data[i * 4 + 2];
+      if ((r > 0.5 && gg < 0.5 && bl < 0.5) || (gg > 0.5 && r < 0.5 && bl < 0.5)) echoes++;
+      if (a.data[i * 4] === b.data[i * 4] && a.data[i * 4 + 1] === b.data[i * 4 + 1] && a.data[i * 4 + 2] === b.data[i * 4 + 2]) same++;
+      if (Math.abs(a.data[i * 4 + 1] - later.data[i * 4 + 1]) > 0.5) moved++;
+    }
+    assert(echoes > 40, `the echo shows as red and green copies behind the disc: ${echoes} px`);
+    assert(same === W * H, `the same clock gives the same frame (${W * H - same} px differ)`);
+    assert(moved > 20, `half a second later the warp has moved: ${moved} px changed`);
+    // a window [32, 32, 96, 96] with edge 0: nothing outside it moves
+    const flat = await run({ amp: 0 }, { bars: true }), win = await run({ amp: 12, freq: 0.02, speed: 1, window: [32, 32, 96, 96] }, { bars: true });
+    let outside = 0, inside = 0;
+    for (let y = 0; y < H; y++) for (let xx = 0; xx < W; xx++) {
+      const d = Math.abs(texel(flat, xx, y)[0] - texel(win, xx, y)[0]);
+      if (xx < 32 || xx >= 96 || y < 32 || y >= 96) outside = Math.max(outside, d); else if (d > 0.5) inside++;
+    }
+    assert(outside < 1e-3 && inside > 50, `window: largest change outside ${outside}, ${inside} px changed inside`);
+    const curl = await run({ field: 'curl', amp: 12, freq: 0.02, speed: 1 }, { bars: true });
+    let finite = true, swirled = 0; for (let i = 0; i < W * H; i++) { if (!Number.isFinite(curl.data[i * 4])) finite = false; if (Math.abs(curl.data[i * 4] - flat.data[i * 4]) > 0.5) swirled++; }
+    assert(finite && swirled > 50, `curl field: finite ${finite}, ${swirled} px moved`);
+  },
+
+  async 'type: a distance glyph layer reads 0 where coverage reads ½, px outside, the union where glyphs overlap; a warp of it is as crisp as coverage'() {
+    const e = await engine(16, 16);
+    const W = 160, H = 100;
+    const opts = { text: 'I', font: '700 64px Arial', position: [80, 50], color: [1, 1, 1], spread: 16 };
+    const cov = glyphLayer(e, opts), dist = glyphLayer(e, { ...opts, output: 'distance' });
+    const draw = async (layer) => {
+      const out = persistent(e, 'glyphs', 'rgba16float', W, H);
+      const g = e.beginFrame({ frame: 0, time: 0 }, null, { offscreen: true });
+      layer.render(g, { target: g.import('out', out), load: 'clear', clear: { r: 0, g: 0, b: 0, a: 0 } });
+      e.endFrame(g); await e.shaders.check();
+      const rb = await readTex(e, out); out.destroy(); return rb;
+    };
+    const C = await draw(cov), D = await draw(dist), y = 50;
+    // the stem's left edge on the middle row: where coverage passes ½ and where the distance passes 0
+    let xc = -1, xd = -1;
+    for (let x = 1; x < W; x++) { const a0 = texel(C, x - 1, y)[3], a1 = texel(C, x, y)[3]; if (a0 < 0.5 && a1 >= 0.5) { xc = x - 1 + (0.5 - a0) / (a1 - a0); break; } }
+    for (let x = 1; x < W; x++) { const d0 = texel(D, x - 1, y)[0], d1 = texel(D, x, y)[0]; if (d0 > 0 && d1 <= 0) { xd = x - 1 + d0 / (d0 - d1); break; } }
+    assert(xc > 10 && Math.abs(xc - xd) < 0.35, `the edge: coverage ½ at x ${xc.toFixed(3)}, distance 0 at x ${xd.toFixed(3)}`);
+    const xo = Math.round(xd - 10), got = texel(D, xo, y)[0];
+    assert(Math.abs(got - (xd - xo)) < 0.75, `${(xd - xo).toFixed(2)} px left of the edge the layer reads ${got.toFixed(3)}`);
+    assert(texel(D, Math.round(xd + 4), y)[0] < -2, 'inside the stem the distance is negative');
+    assert(texel(D, 2, 2)[0] === GLYPH_FAR && texel(D, 2, 2)[3] === 1, `where no glyph reaches it reads GLYPH_FAR: ${texel(D, 2, 2)}`);
+    // overlapping glyphs (negative letter spacing): the union, never a later quad's outside over earlier ink
+    const pair = glyphLayer(e, { ...opts, text: 'II', letterSpacing: -22, output: 'distance' }), pairCov = glyphLayer(e, { ...opts, text: 'II', letterSpacing: -22 });
+    const P = await draw(pair), PC = await draw(pairCov);
+    let worst = -1e9, inked = 0; for (let x = 0; x < W; x++) if (texel(PC, x, y)[3] > 0.99) { inked++; worst = Math.max(worst, texel(P, x, y)[0]); }
+    assert(inked > 8 && worst < 0, `wherever the pair inks, its field is negative (largest ${worst.toFixed(3)} over ${inked} px)`);
+    // a still warp of the distance layer draws the same letter as one of the coverage layer
+    const composite = async (layer, source) => {
+      const g = e.beginFrame({ frame: 0, time: 0 }, null, { offscreen: true, width: W, height: H });
+      const src = g.texture('hdr'), l = g.texture('letters', { format: 'rgba16float' });
+      screenPass(g, { name: 'ground', out: src, fs: '@fragment fn fs(i: VSOut) -> @location(0) vec4f { return vec4f(0.0, 0.0, 0.0, 1.0); }' });
+      layer.render(g, { target: l, load: 'clear', clear: { r: 0, g: 0, b: 0, a: 0 } });
+      const out = warp(g, src, { layer: l, source, amp: 0, color: '#ffffff' }); g.pin(out);
+      const rb = e.readback(out, { raw: true });
+      g.pass('noop', { color: [{ handle: g.canvas }] }, () => {});
+      e.endFrame(g); await e.shaders.check();
+      return rb;
+    };
+    const wc = await composite(cov, 'coverage'), wd = await composite(dist, 'distance');
+    let sum = 0, big = 0; for (let i = 0; i < W * H; i++) { const d = Math.abs(wc.data[i * 4] - wd.data[i * 4]); sum += d; big = Math.max(big, d); }
+    assert(sum / (W * H) < 0.01 && big < 0.6, `warped distance vs warped coverage: mean difference ${(sum / (W * H)).toFixed(4)}, largest ${big.toFixed(3)}`);
+    cov.destroy(); dist.destroy(); pair.destroy(); pairCov.destroy();
   },
 };

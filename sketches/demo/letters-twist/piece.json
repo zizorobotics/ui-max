@@ -1,0 +1,71 @@
+{
+  "name": "letters-twist",
+  "ref": "arena-9601242",
+  "note": "vibe: type as matter. Process: seven set lines of YEP. OKAY! as two word columns, each a text3d extruded into the screen and twisted about its own vertical axis like a ribbon (each row turned a little more than the one above, the whole twist drifting with time), the walls sliced along the depth into red and ground-blue bands: mirrored rows, spines and fishbone walls. One ramp (a keys driver on a piece param) brings the extrusion and the twist in. A near-orthographic camera (10 degrees at 41 units: 100 px per world unit). Flat screen colours: emissive faces and stripes, no lights, no tone curve. Scored 0.737 against arena-9601242 (region 0.18): the process of the reference, but whole rows turn, so the block narrows into spindles where the original keeps its rectangle (see letters-yep-okay for the warp that scores 0.83).",
+  "width": 720,
+  "height": 720,
+  "fps": 33,
+  "loop": 105,
+  "seed": 9601242,
+  "background": [0.0024, 0.0052, 1.0],
+  "camera": { "fov": 10, "keys": [{ "t": 0, "position": [0, 0, 41.1487], "target": [0, 0, 0] }] },
+  "params": {
+    "ramp": { "value": 0, "drivers": [{ "driver": "keys", "keys": [[0, 0], [0.076, 0], [0.38, 1], [1, 1]], "interp": "linear", "op": "replace" }] }
+  },
+  "systems": {
+    "yep": {
+      "type": "text3d",
+      "text": "YEP.\nYEP.\nYEP.\nYEP.\nYEP.\nYEP.\nYEP.",
+      "font": "900 200px \"Segoe UI Black\"",
+      "lineHeight": 0.762,
+      "align": "left",
+      "size": 0.97128,
+      "scale": [1.0021, 1, 1],
+      "position": [-1.5686, -0.0349, 0],
+      "depth": { "driver": "expr", "expr": "0.001 + 0.8 * $ramp" },
+      "bevel": 0,
+      "bevelShape": "flat",
+      "deform": { "axis": "y", "twist": { "driver": "expr", "expr": "90 * $ramp" }, "angle": { "driver": "expr", "expr": "$ramp * (20 + 60 * sin(TAU * phase))" } },
+      "material": { "albedo": [0, 0, 0], "emissive": [1, 1, 1], "metallic": 0, "roughness": 1 },
+      "side": { "albedo": [0, 0, 0], "metallic": 0, "roughness": 1, "stripes": 16, "colors": ["#e31a21", "#0810ff"], "into": "emissive" },
+      "env": null,
+      "reflections": 0,
+      "lights": [],
+      "ambient": [0, 0, 0],
+      "shadows": "none",
+      "ao": false,
+      "background": "transparent"
+    },
+    "okay": {
+      "type": "text3d",
+      "text": "OKAY!\nOKAY!\nOKAY!\nOKAY!\nOKAY!\nOKAY!\nOKAY!",
+      "font": "900 200px \"Segoe UI Black\"",
+      "lineHeight": 0.762,
+      "align": "left",
+      "size": 0.97128,
+      "scale": [1.0021, 1, 1],
+      "position": [1.3343, -0.03, 0],
+      "depth": { "driver": "expr", "expr": "0.001 + 0.8 * $ramp" },
+      "bevel": 0,
+      "bevelShape": "flat",
+      "deform": { "axis": "y", "twist": { "driver": "expr", "expr": "-70 * $ramp" }, "angle": { "driver": "expr", "expr": "$ramp * (-30 + 70 * sin(TAU * phase + 1.3))" } },
+      "material": { "albedo": [0, 0, 0], "emissive": [1, 1, 1], "metallic": 0, "roughness": 1 },
+      "side": { "albedo": [0, 0, 0], "metallic": 0, "roughness": 1, "stripes": 16, "colors": ["#e31a21", "#0810ff"], "into": "emissive" },
+      "env": null,
+      "reflections": 0,
+      "lights": [],
+      "ambient": [0, 0, 0],
+      "shadows": "none",
+      "ao": false,
+      "background": "transparent"
+    },
+    "ui": {
+      "type": "shader",
+      "blend": "alpha",
+      "params": { "knob": { "driver": "keys", "keys": [[0, 257], [0.076, 258], [0.38, 308], [1, 308]] } },
+      "fs": "fn seg(p: vec2f, a: vec2f, b: vec2f) -> f32 { let pa = p - a; let ba = b - a; let h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0); return length(pa - ba * h); }\n@fragment fn fs(i: VSOut) -> @location(0) vec4f {\n  let p = i.uv * F.res;\n  let line = srgb_to_linear(vec3f(0.60, 0.667, 0.91));\n  var ys = array<f32, 4>(58.0, 74.0, 657.0, 674.0);\n  var ks = array<f32, 4>(368.0, U.knob, 328.0, 477.0);\n  var a = 0.0; var col = line;\n  for (var j = 0; j < 4; j = j + 1) {\n    let al = clamp(1.5 - seg(p, vec2f(256.5, ys[j]), vec2f(479.5, ys[j])), 0.0, 1.0);\n    let ak = clamp(0.5 - (length(p - vec2f(ks[j], ys[j])) - 4.5), 0.0, 1.0);\n    col = mix(col, vec3f(1.0), ak);\n    a = max(a, max(al, ak));\n  }\n  return vec4f(col, a);\n}"
+    }
+  },
+  "post": [["blur", { "radius": 0.25 }]],
+  "display": { "tonemap": "none", "exposure": 1, "dither": 0 }
+}

@@ -97,12 +97,16 @@ with today's comparer; "the cap" is what the engine cannot do for you.
   veiled dust (a lit mass reads as folded sheets).
 - **colour bloom**: `orb-bleed` (0.92, a hand shader, 70), `chemigram-run` (0.846: one circle and one `paper` step). Per-ink
   `run`, `front`, `spread`, `bleed`, `density`; solve the dye colours from three sampled points.
-- **chrome & bevel**: `interference` (0.95), `possessed` (0.848, 25). `text3d` from a font or a mask, `env` with the
-  horizon at the eye's height, `amiga` with the reference's palette on 2 px cells. The cap: hand-drawn letterforms.
+- **chrome & bevel**: `interference` (0.95), `letters-possessed` (0.858, 38), `possessed` (0.848, 25). `text3d` from a font,
+  a mask, or a layer of brush strokes (`mask: "@ink"`, `grow`) so the letters are written; `env` `stops` for airbrushed
+  bands with the horizon at the eye's height; `amiga` with the reference's palette on 2 px cells. The cap: a fluent hand
+  (strokes are placed point by point; template letters in unit space help).
 - **flat editorial**: `talk-normal` (0.97). `glyphs` fitted to measured boxes, fragment by fragment; `display: flat`.
 - **op & warp**: `flow-lattice-cube` (0.86, 55). Lit capsules and SDFs combed by a flow; strokes `waves`, `hatch`, `flow`;
   `ssao` separates a dense lattice into layers.
-- **type as matter**: `yep-okay-warp` (0.834, 45). `glyphs` into a layer, a shader that warps `@text` with echo stripes.
+- **type as matter**: `letters-yep-okay` (0.826, 45), `yep-okay-warp` (0.834, 45). `glyphs` with `output: "distance"` into a
+  layer and one `warp` step with an `echo` for contour stripes; or `text3d` `deform` (twist, bend, noise) with `side.stripes`
+  for ribbons and sliced extrusions (`letters-twist`). A row that twists like a ribbon but keeps its block is still missing.
 - **scan & relief**: `lace-relief` (0.89, 30). An image, `relief` (a raking lamp on a heightfield), `gradientMap`. The cap:
   the photograph.
 
@@ -384,8 +388,18 @@ const label = ctx.text({ text: 'HELLO', font: '600 120px sans-serif' });  // lab
 Meshes: `ctx.primitives.sphere|box|torus|torusKnot|cylinder|cone|icosphere|tube(path, radius)|plane|wireGrid`, instanced through
 `ctx.instances(n)` (`inst.set(i, matrix, color); inst.upload()`). Reversed-Z: depth clears to 0, compare `greater`.
 Environment reflections: `env: { preset: 'studio' | 'sunset' | 'chrome90s' | 'night' | 'white' | 'black', rotate, intensity }` on
-`ctx.lit({ material, env })` and `ctx.sdf(graph, { env, reflections: 0–2, background: 'env' })` (override any colour: `sky`, `zenith`,
-`ground`, `nadir`, `glow`, `box`, `sun`, `checkerColor`; or `image: envImage(engine, bitmap)` for an equirect). Off by default.
+`ctx.lit({ material, env })` and `ctx.sdf(graph, { env, reflections: 0–2, background: 'env' })`. Off by default.
+- Override any colour: `sky`, `zenith`, `ground`, `nadir`, `glow`, `box`, `box2`, `strip`, `sun`, `checkerColor`.
+- `horizon`: the sky/ground line's height, −1…1 (the sine of its elevation); `sharp` 0…1: how hard that line is;
+  `glowWidth`: how fast the glow line falls off, in the same units as `horizon`.
+- Softboxes: `boxSize` [half-width, half-height] in radians and `boxDir` / `box2Dir` (where they hang); `stripWidth`,
+  `sunSize` (radians), `sunDir`, `checker` (floor tiles per unit; 0 = none), `stars`; `image: envImage(engine, bitmap)` for
+  an equirect.
+- **Airbrushed chrome**: `stops: [[elevation°, colour], …]` (1–8) replaces zenith, sky, ground and nadir with one vertical
+  ramp of bands. Two stops at one elevation make a hard edge: `[0, '#100010'], [0, '#d0c0d0']` is the bright horizon line.
+  `horizon` still moves it; roughness blurs it. The faces of a front-on logo only see a few degrees either side of the eye's
+  height (about ±8° at 3.7 units) and the bevels see everything, so put several bands within ±8°: each face then carries
+  4–6 tonal bands and every bevel a thin bright edge.
 
 ## Strokes: drawn lines
 ```js
@@ -479,22 +493,86 @@ word.glyph(2, { rotate: 12, offset: [0, -20], opacity: 0.6 });   // one glyph (i
 word.render(graph, { target: hdr });                              // pixels, y down, over what is there
 // motion: [{ type: 'wave', amp: [0, 20], cycles: 1 }, { type: 'enter', progress, stagger: 0.5, from: [0, 80], opacity: 0 },
 //          { type: 'jitter', offset: [4, 4], rotate: 6, rate: 12 }, { type: 'arc', radius: 300 }]; stretch: [0.7, 1]; outline, glow, palette
+// output: 'distance' writes the signed distance in px (+ outside) instead of ink: warps and magnification stay crisp
 const sdf = ctx.textSDF({ text: 'NOIR', font: '900 200px "Arial Black"' });   // r16float: px to the edge (+ outside); TEXTSDF_WGSL samples it
 const m = ctx.maskSDF(await ctx.image('logo.png'), { channel: 'luma', invert: true }); // any image (a hand-drawn wordmark) → distance field
-const f = jumpFlood(graph, maskHandle, { spread: 32 });           // any mask → distance field every frame (outlines, glows, collision)
+const f = jumpFlood(graph, maskHandle, { spread: 32, smooth: 1 });   // any mask → distance field every frame (outlines, glows, collision)
 const logo = ctx.text3d({ text: 'HAVOK', font: '900 200px Impact', depth: 0.35, bevel: 0.06, material: { preset: 'chrome' },
-  env: { preset: 'chrome90s' }, reflections: 2, floor: { y: -0.6, tile: 0.5 }, background: 'env' });   // or mask: an image of the letters
+  env: { preset: 'chrome90s' }, reflections: 2, floor: { y: -0.6, tile: 0.5 }, background: 'env' });
 logo.render(graph, { target: hdr, depth: graph.depthTexture('z') });
+const brush = ctx.text3d({ mask: '@ink', size: 2, grow: 3, depth: 0.1, bevel: 0.02 });   // letters you draw: strokes into a texture, every frame
+brush.render(graph, { target: hdr, depth: graph.depthTexture('z'), mask: inkHandle });   // (sketches/demo/letters-drawon)
 ```
-In a document: `{ "type": "glyphs", "text": "…", "font": "…", "box": [x0, y0, x1, y1], "motion": [...] }` and
-`{ "type": "text3d", "text": "HAVOK", "font": "…", "material": { "preset": "chrome" }, "env": { "preset": "chrome90s" }, "mask": "@logo" }`
-(`recipes/chrome-logo/interference.json`, `recipes/editorial-poster/talk-normal.json` are complete ones). Materials: chrome,
-blackChrome, silver, gold, copper, brushed, plastic, matte, ice, ink. A flat mirror shows the horizon at the camera's height: put the
-eye where the reference's letters change from sky to ground. Fonts here: Impact, Arial Black, Bahnschrift (`'condensed 700 120px
-Bahnschrift'`), Segoe UI Black, Haettenschweiler, Century Gothic, Franklin Gothic Medium, Arial Narrow; calligraphic: Gabriola,
-French Script MT; handwriting: Ink Free, Segoe Print. Hand-drawn letterforms need a mask, and masks are drawn in the browser, in
-the piece: a strokes system or glyphs drawing white into a layer, or an image traced from the reference and kept in the recipe's
-folder. Python can't reach the system fonts (the shell guard refuses paths outside the project).
+- **Write the letters, don't hunt for a font.** Draw them with a `strokes` system `into` a layer (white, `blend: "max"`, pressure
+  per point for a broad nib, a few tapered paths for spikes), then `{ "type": "text3d", "mask": "@ink" }` extrudes that layer
+  every frame. `trim` on the strokes draws the logo on.
+  - `grow` (px, negative thins) gives the pen weight: `grow: 3` turns a 10 px stroke into 16 px chrome, or a thin calligraphic
+    font into heavy strokes.
+  - A traced silhouette goes into the same kind of layer (`{ "type": "image", "src": "@trace", "into": "caps" }`) and strokes
+    correct it there: a black stroke with `blend: "alpha"` cuts a counter. Read it with `"channel": "luma"`; a layer reads
+    alpha otherwise.
+  - Example: `recipes/chrome-logo/letters-possessed.json`.
+- **Framing.** A mask is placed whole, like a full-frame image: its centre at `position`, `size` = the world height of the
+  image or layer. With a lens of `fov` degrees at distance `size / 2 / tan(fov / 2)` it lands 1:1 on the reference's pixels
+  (size 2, fov 30 → 3.732). `grow` counts the source's px: font px for text, image px for an image, the piece's px for a layer.
+- **The field** (text and masks):
+  - `channel` alpha | luma | red, `invert` (dark ink on paper), `threshold` (the coverage that is the edge, 0.5);
+  - `spread` px (default: past the bevel and the grow);
+  - `smooth` tent passes: 1 by default, 2 for a scanned or traced mask; mirrors show a raw jump flood's per-row wobble as streaks.
+- **Shape and look:**
+  - `depth`, `bevel` (world units), `bevelShape` round | chamfer | flat.
+  - `position`, `rotate` [x, y, z] degrees, `scale` (a number or [x, y, z]).
+  - `material` (preset or { albedo, roughness, metallic, emissive }).
+  - `side` (the walls' own material). `side: { stripes: 12, colors: ['#e31a21', '#0810ff'], offset, into: 'emissive' }` slices
+    the walls into bands along the depth, front to back, colours in turn (a sliced extrusion; `offset` in bands moves them).
+  - `faceEdge` [0.55, 0.85]: where the bevel turns from wall to face.
+  - `ramp: { stops: [[0, '#000'], [1, '#999']], axis: 'x' | 'y', into }`: colour across the faces.
+  - `floor: { y, tile, colors, roughness, grain }`.
+  - `props` (≤ 6: `{ shape: 'sphere' | 'box' | 'slab' | 'plane', position, size | radius, rotate, round, material }`). Props
+    stand in the same raymarch, so they reflect and occlude: a cube behind a logo, a chrome band under its letters.
+- **deform** bends type as matter:
+  - `{ twist: 60, axis: 'y', center: [0, 0, 0], angle: 20 }`: each slice along `axis` turns `twist` degrees per world unit plus
+    `angle`; rows twist like ribbons, mirrored and edge-on where they pass 90°.
+  - `bend` degrees per unit: `bendAxis: 'y'` wraps the line round a vertical cylinder, ends going back; `'z'` makes an arch.
+  - `noise: { amp, freq, speed, seed }`: a drifting wobble, `amp` in world units, `freq` cycles per unit, `speed` per second of
+    the clock (seekable).
+  - Every number takes a driver. The march shortens its steps by the deform's stretch, so it never steps through a letter;
+    `stepScale` (0.9) lower and `steps` higher if a thin part still breaks.
+  - Example: `sketches/demo/letters-twist`.
+- **maxDist** is automatic (1000; 40 with a floor), so a distant, near-orthographic camera (10° at 41 units: 100 px per unit)
+  works.
+- In a document:
+  - `{ "type": "glyphs", "text": "…", "font": "…", "box": [x0, y0, x1, y1], "motion": [...] }`;
+  - `{ "type": "text3d", "text": "HAVOK", "font": "…", "material": { "preset": "chrome" }, "env": { "preset": "chrome90s" } }`,
+    with `"mask": "@logo"` (an image) or `"mask": "@ink"` (a layer drawn earlier in the document).
+  - Complete ones: `recipes/chrome-logo/interference.json`, `recipes/editorial-poster/talk-normal.json`, `sketches/demo/letters-doc`.
+- Materials: chrome, blackChrome, silver, gold, copper, brushed, plastic, matte, ice, ink.
+- A flat mirror shows the horizon at the camera's height: put the eye where the reference's letters change from sky to ground.
+- Fonts here:
+  - display: Impact, Arial Black, Bahnschrift (`'condensed 700 120px Bahnschrift'`), Segoe UI Black, Haettenschweiler,
+    Century Gothic, Franklin Gothic Medium, Arial Narrow;
+  - calligraphic: Gabriola, French Script MT;
+  - handwriting: Ink Free, Segoe Print.
+- Python can't reach the system fonts (the shell guard refuses paths outside the project): draw masks in the browser.
+
+**Warped type with an echo** (`recipes/type-ascii/letters-yep-okay.json`):
+```json
+"systems": { "text": { "type": "glyphs", "text": "…", "font": "…", "box": [99, 106, 646, 620], "output": "distance", "into": "text" } },
+"post": [["warp", { "layer": "@text", "source": "distance", "field": "noise", "amp": [126, 84], "freq": [0.005, 0.0016], "speed": 0.35,
+                    "window": [99, 106, 646, 620], "edge": 0.45,
+                    "echo": { "copies": 32, "lag": 0.063, "colors": ["#0810ff", "#e31a21"], "band": 2 } }]]
+```
+- The push:
+  - `field` noise | curl (swirls that neither pile up nor thin out); `amp` px, [x, y]: keep y small and rows stay rows;
+  - `freq` noise cycles per px [x, y]: a slope of amp·freq·2.5 above 1 folds the letters into mirrored slivers;
+  - `speed` noise time per second; `time` s to scrub it with a driver; `seed`.
+- `window` [x0, y0, x1, y1] px: x fades to `edge` at the left and right sides, y at the top and bottom; outside, only `edge`
+  is left (0: still).
+- `echo`: `copies` (≤ 64) drawn at t − k·`lag` seconds, oldest first, under the current letters (only where they show), in
+  `colors` (≤ 8) changing every `band` copies. The history is copies × lag × speed noise units long: a longer one gives wider
+  contour stripes.
+- `source: "distance"` reads a distance glyph layer (crisp at any warp); a coverage layer (alpha) is re-cut with `sharpen`.
+  `color` is the current copy's colour (a distance layer has none: white). Without a layer the whole image is warped.
 
 ## Smears, occlusion, exact pixels: `drag`, `ssao`, `pixelScale`
 ```json
@@ -536,7 +614,8 @@ palette with ordered dither and chunky cells) · `relief` (a heightfield under a
 colour exactly) · `gradientMap` (luma through a colour ramp: `map` thermal, ironbow, inferno, magma, viridis, nightvision, sepia,
 blueprint, riso, mono, or `stops: ['#..', …]` / `[[pos, '#..'], …]`; `quantize` n bands it like a thermal camera) ·
 `drag` (feedback smears: random, mean, strands; flow, mask, tears) · `ssao` (ambient occlusion from depth) · `pixelScale`
-(exact integer upscaling) · `display` (tone map + sRGB + dither, to the canvas).
+(exact integer upscaling) · `warp` (a layer pushed through noise or curl, windowed, with echo copies at earlier times in
+colour bands: kinetic type) · `display` (tone map + sRGB + dither, to the canvas).
 `post.chain(graph, src, [['bloom', {...}], ['silver', {...}]])` threads them.
 
 ## Diagnosing
