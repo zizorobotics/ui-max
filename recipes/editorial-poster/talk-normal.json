@@ -1,0 +1,688 @@
+{
+  "name": "type-talk-normal",
+  "width": 495,
+  "height": 700,
+  "fps": 30,
+  "loop": 120,
+  "seed": 4,
+  "params": {
+    "drift": {
+      "value": 0,
+      "min": 0,
+      "max": 30,
+      "step": 0.5
+    }
+  },
+  "background": [
+    0.913,
+    0.913,
+    0.913
+  ],
+  "systems": {
+    "paper": {
+      "type": "shader",
+      "params": {
+        "paper": 0.9647
+      },
+      "fs": "@fragment fn fs(i: VSOut) -> @location(0) vec4f {\n  let p = floor(i.pos.xy);\n  let rule = p.x >= 70.0 && p.x < 425.0 && p.y >= 198.0 && p.y < 204.0;\n  return vec4f(select(srgb_to_linear(vec3f(U.paper)), vec3f(0.0), rule), 1.0);\n}"
+    },
+    "N": {
+      "type": "glyphs",
+      "text": "N",
+      "font": "condensed 500 200px Bahnschrift",
+      "box": [
+        70,
+        31,
+        112,
+        171
+      ],
+      "color": "#000000",
+      "motion": [
+        {
+          "type": "wave",
+          "amp": [
+            0,
+            "$drift"
+          ],
+          "freq": 0.37,
+          "cycles": 1,
+          "phase": 0
+        }
+      ]
+    },
+    "O": {
+      "type": "glyphs",
+      "text": "O",
+      "font": "condensed 500 200px Bahnschrift",
+      "box": [
+        382,
+        29,
+        426,
+        173
+      ],
+      "color": "#000000",
+      "motion": [
+        {
+          "type": "wave",
+          "amp": [
+            0,
+            "$drift"
+          ],
+          "freq": 0.37,
+          "cycles": 1,
+          "phase": 0.13
+        }
+      ]
+    },
+    "wave": {
+      "type": "glyphs",
+      "text": "WAVE",
+      "font": "400 48px \"Times New Roman\"",
+      "letterSpacing": 10,
+      "box": [
+        230,
+        95,
+        264,
+        101
+      ],
+      "color": "#000000"
+    },
+    "t": {
+      "type": "glyphs",
+      "text": "t",
+      "font": "400 160px Impact",
+      "box": [
+        128,
+        236,
+        164,
+        310
+      ],
+      "color": "#000000",
+      "motion": [
+        {
+          "type": "wave",
+          "amp": [
+            0,
+            "$drift"
+          ],
+          "freq": 0.37,
+          "cycles": 1,
+          "phase": 0.39
+        }
+      ]
+    },
+    "a": {
+      "type": "glyphs",
+      "text": "a",
+      "font": "400 160px Impact",
+      "box": [
+        193,
+        249,
+        241,
+        310
+      ],
+      "color": "#000000",
+      "motion": [
+        {
+          "type": "wave",
+          "amp": [
+            0,
+            "$drift"
+          ],
+          "freq": 0.37,
+          "cycles": 1,
+          "phase": 0.52
+        }
+      ]
+    },
+    "lk": {
+      "type": "glyphs",
+      "text": "lk",
+      "font": "400 160px Impact",
+      "box": [
+        304,
+        232,
+        365,
+        310
+      ],
+      "color": "#000000",
+      "motion": [
+        {
+          "type": "wave",
+          "amp": [
+            0,
+            "$drift"
+          ],
+          "freq": 0.37,
+          "cycles": 1,
+          "phase": 0.65
+        }
+      ]
+    },
+    "no": {
+      "type": "glyphs",
+      "text": "no",
+      "font": "400 160px Impact",
+      "box": [
+        44,
+        341,
+        129,
+        402
+      ],
+      "color": "#000000",
+      "motion": [
+        {
+          "type": "wave",
+          "amp": [
+            0,
+            "$drift"
+          ],
+          "freq": 0.37,
+          "cycles": 1,
+          "phase": 0.78
+        }
+      ]
+    },
+    "r": {
+      "type": "glyphs",
+      "text": "r",
+      "font": "400 160px Impact",
+      "box": [
+        187,
+        342,
+        226,
+        400
+      ],
+      "color": "#000000",
+      "motion": [
+        {
+          "type": "wave",
+          "amp": [
+            0,
+            "$drift"
+          ],
+          "freq": 0.37,
+          "cycles": 1,
+          "phase": 0.91
+        }
+      ]
+    },
+    "ma": {
+      "type": "glyphs",
+      "text": "ma",
+      "font": "400 160px Impact",
+      "box": [
+        287,
+        341,
+        403,
+        402
+      ],
+      "color": "#000000",
+      "motion": [
+        {
+          "type": "wave",
+          "amp": [
+            0,
+            "$drift"
+          ],
+          "freq": 0.37,
+          "cycles": 1,
+          "phase": 1.04
+        }
+      ]
+    },
+    "l": {
+      "type": "glyphs",
+      "text": "l",
+      "font": "400 160px Impact",
+      "box": [
+        434,
+        324,
+        450,
+        400
+      ],
+      "color": "#000000",
+      "motion": [
+        {
+          "type": "wave",
+          "amp": [
+            0,
+            "$drift"
+          ],
+          "freq": 0.37,
+          "cycles": 1,
+          "phase": 1.17
+        }
+      ]
+    },
+    "us": {
+      "type": "glyphs",
+      "text": "(us)",
+      "font": "400 48px \"Times New Roman\"",
+      "box": [
+        436,
+        404,
+        452,
+        414
+      ],
+      "color": "#000000"
+    },
+    "date": {
+      "type": "glyphs",
+      "text": "19.04",
+      "font": "condensed 700 200px Bahnschrift",
+      "box": [
+        184,
+        434,
+        311,
+        492
+      ],
+      "color": "#000000"
+    },
+    "year": {
+      "type": "glyphs",
+      "text": "2010",
+      "font": "400 48px \"Times New Roman\"",
+      "box": [
+        237,
+        505,
+        254,
+        511
+      ],
+      "color": "#000000"
+    },
+    "venue": {
+      "type": "glyphs",
+      "text": "Usine",
+      "font": "condensed 600 160px Bahnschrift",
+      "box": [
+        224,
+        608,
+        267,
+        629
+      ],
+      "color": "#000000"
+    },
+    "small": {
+      "type": "glyphs",
+      "text": "21h  10.–    4, place des Volontaires    1204 Genève    Co-production Kab & Cave12    lekab.ch    cave12.org",
+      "font": "400 40px Arial",
+      "box": [
+        87,
+        663,
+        406,
+        670
+      ],
+      "color": "#000000"
+    }
+  },
+  "display": {
+    "tonemap": "none",
+    "exposure": 1,
+    "dither": 0
+  },
+  "recipe": {
+    "family": "editorial-poster",
+    "vibe": [
+      "flat editorial"
+    ],
+    "note": "A Swiss concert poster: every fragment of type set in its face and fitted to the box its ink fills on the sheet (glyphs `box`, measured from the reference: connected components of the dark pixels), condensed faces stretched to fit as an anamorphic lens would. The rests between 't a lk' and 'no r ma l' are the composition: keep the fragments separate. Paper and the rule are a shader layer. `drift` > 0 sways every fragment on its own phase for a kinetic version that loops.",
+    "reference": "arena-179933",
+    "verified": "2026-11-04",
+    "metrics": {
+      "overall": 0.975,
+      "ink": 1.0,
+      "cover": 0.998,
+      "detail": 0.929,
+      "scale": 0.995,
+      "radial": 0.985,
+      "layout": 0.98,
+      "palette": 0.951,
+      "fg": 0.982,
+      "edges": 0.955,
+      "orientation": 0.973,
+      "colour": 1.0,
+      "strokes": 0.944,
+      "grain": 1.0,
+      "weights": {
+        "ink": 1,
+        "cover": 1,
+        "detail": 1,
+        "scale": 1,
+        "radial": 1,
+        "layout": 1,
+        "palette": 1,
+        "fg": 0.5,
+        "edges": 1.5,
+        "orientation": 1.5,
+        "colour": 1,
+        "strokes": 1,
+        "grain": 1
+      },
+      "measures": {
+        "ref": {
+          "edges": {
+            "hardness": 0.736,
+            "hist": [
+              0.0,
+              0.002,
+              0.222,
+              0.541,
+              0.234
+            ],
+            "width_px": 1.49,
+            "width_p90": 1.6,
+            "blur_px": 0.49,
+            "contrast": 0.991,
+            "edge_share": 0.0196,
+            "samples": 2552
+          },
+          "orientation": {
+            "rose": [
+              0.1773,
+              0.0215,
+              0.0139,
+              0.0138,
+              0.0116,
+              0.0084,
+              0.007,
+              0.007,
+              0.0063,
+              0.0053,
+              0.005,
+              0.0059,
+              0.0089,
+              0.0104,
+              0.0142,
+              0.0167,
+              0.0225,
+              0.0422,
+              0.3709,
+              0.0458,
+              0.0414,
+              0.0213,
+              0.0153,
+              0.0078,
+              0.0067,
+              0.0053,
+              0.0048,
+              0.0047,
+              0.005,
+              0.0056,
+              0.0062,
+              0.0074,
+              0.0083,
+              0.0104,
+              0.0139,
+              0.0213
+            ],
+            "bin_deg": 5,
+            "dominant": [
+              {
+                "angle": 90.4,
+                "share": 0.523
+              },
+              {
+                "angle": 0.0,
+                "share": 0.248
+              }
+            ],
+            "angle": 90.4,
+            "coherence": 0.83,
+            "linearity": 0.613,
+            "parallel": 0.293,
+            "radial": 0.0,
+            "tangential": 0.021,
+            "spiral": -0.001,
+            "centre": [
+              247.0,
+              349.5
+            ],
+            "centre_from": "image"
+          },
+          "palette_stats": {
+            "count": 2,
+            "label": "1-bit",
+            "colours": [
+              {
+                "hex": "#f6f6f6",
+                "share": 0.893,
+                "L": 0.973,
+                "C": 0.0
+              },
+              {
+                "hex": "#000000",
+                "share": 0.083,
+                "L": 0.008,
+                "C": 0.0
+              }
+            ],
+            "ends": null,
+            "two_tone": 0.976,
+            "exact_colours": null,
+            "chroma_mean": 0.0,
+            "chroma_median": 0.0,
+            "chroma_p95": 0.0,
+            "colourfulness": 0.0,
+            "flatness": 0.965,
+            "lightness": {
+              "mean": 0.884,
+              "p5": 0.0,
+              "p95": 0.973
+            }
+          },
+          "strokes": {
+            "line_likeness": 0.71,
+            "ink_share": 0.0942,
+            "polarity": "dark on light",
+            "dots": 70,
+            "shading": 0.005,
+            "length": 2831.0,
+            "density": 8.169,
+            "endpoints": 61,
+            "junctions": 19,
+            "strokes": 58,
+            "width": {
+              "median": 12.32,
+              "p10": 6.4,
+              "p90": 26.79
+            },
+            "width_var": 1.65,
+            "curvature": {
+              "turn_deg_per_px": 0.39,
+              "turn_p90": 3.0,
+              "straight_share": 0.495,
+              "wobble": 0.35
+            },
+            "elongation": 1.07,
+            "aspect": 7.5,
+            "samples": 2524
+          },
+          "grain": {
+            "amplitude": 0.0,
+            "size_px": 1.0,
+            "flat_share": 0.4
+          },
+          "pixel_grid": {
+            "size": 1,
+            "share": 0.502
+          },
+          "fg": 0.09421067821067822,
+          "motion_type": {
+            "label": "still"
+          }
+        },
+        "ours": {
+          "edges": {
+            "hardness": 0.684,
+            "hist": [
+              0.0,
+              0.004,
+              0.288,
+              0.443,
+              0.265
+            ],
+            "width_px": 1.55,
+            "width_p90": 1.68,
+            "blur_px": 0.52,
+            "contrast": 0.965,
+            "edge_share": 0.0187,
+            "samples": 2284
+          },
+          "orientation": {
+            "rose": [
+              0.1832,
+              0.0193,
+              0.0126,
+              0.0114,
+              0.0092,
+              0.0067,
+              0.0054,
+              0.005,
+              0.0046,
+              0.0041,
+              0.0043,
+              0.0049,
+              0.0059,
+              0.0076,
+              0.0189,
+              0.0258,
+              0.0202,
+              0.0319,
+              0.399,
+              0.0409,
+              0.043,
+              0.0269,
+              0.0093,
+              0.0074,
+              0.006,
+              0.0052,
+              0.0047,
+              0.0049,
+              0.0045,
+              0.0048,
+              0.0055,
+              0.0062,
+              0.0068,
+              0.0084,
+              0.0119,
+              0.0235
+            ],
+            "bin_deg": 5,
+            "dominant": [
+              {
+                "angle": 90.5,
+                "share": 0.535
+              },
+              {
+                "angle": 179.9,
+                "share": 0.25
+              }
+            ],
+            "angle": 90.5,
+            "coherence": 0.843,
+            "linearity": 0.644,
+            "parallel": 0.322,
+            "radial": 0.0,
+            "tangential": 0.031,
+            "spiral": -0.005,
+            "centre": [
+              247.0,
+              349.5
+            ],
+            "centre_from": "image"
+          },
+          "palette_stats": {
+            "count": 2,
+            "label": "1-bit",
+            "colours": [
+              {
+                "hex": "#f6f6f6",
+                "share": 0.895,
+                "L": 0.973,
+                "C": 0.0
+              },
+              {
+                "hex": "#000000",
+                "share": 0.089,
+                "L": 0.0,
+                "C": 0.0
+              }
+            ],
+            "ends": null,
+            "two_tone": 0.984,
+            "exact_colours": null,
+            "chroma_mean": 0.0,
+            "chroma_median": 0.0,
+            "chroma_p95": 0.0,
+            "colourfulness": 0.0,
+            "flatness": 0.983,
+            "lightness": {
+              "mean": 0.882,
+              "p5": 0.0,
+              "p95": 0.973
+            }
+          },
+          "strokes": {
+            "line_likeness": 0.8,
+            "ink_share": 0.0924,
+            "polarity": "dark on light",
+            "dots": 219,
+            "shading": 0.004,
+            "length": 2742.0,
+            "density": 7.915,
+            "endpoints": 56,
+            "junctions": 16,
+            "strokes": 47,
+            "width": {
+              "median": 11.19,
+              "p10": 6.0,
+              "p90": 22.23
+            },
+            "width_var": 1.45,
+            "curvature": {
+              "turn_deg_per_px": 0.51,
+              "turn_p90": 2.98,
+              "straight_share": 0.486,
+              "wobble": 0.55
+            },
+            "elongation": 0.95,
+            "aspect": 8.8,
+            "samples": 3999
+          },
+          "grain": {
+            "amplitude": 0.0,
+            "size_px": 1.0,
+            "flat_share": 0.4
+          },
+          "pixel_grid": {
+            "size": 1,
+            "share": 0.506
+          },
+          "fg": 0.0925079365079365,
+          "motion_type": {
+            "label": "still",
+            "change": 0.0,
+            "rot_deg_per_frame": 0.0,
+            "rot_consistency": 0.0,
+            "shift_px_per_frame": [
+              0.0,
+              0.0
+            ],
+            "shift_consistency": 0.0,
+            "lag2_ratio": 0.0,
+            "pulse_amp": 0.0,
+            "pulse_smooth": 1.0,
+            "pulse_reversals": 0,
+            "breathe": 0.0,
+            "flow_px": 0.0,
+            "frame_step": 1.0,
+            "frame_gap": 1
+          }
+        }
+      }
+    },
+    "derivedFrom": null,
+    "verifiedBy": "runDocument capture + tools/compare.py (sketches/demo/type-talk-normal-doc)"
+  }
+}

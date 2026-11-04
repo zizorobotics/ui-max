@@ -1,0 +1,639 @@
+{
+  "name": "chrome-interference",
+  "width": 704,
+  "height": 548,
+  "fps": 1,
+  "loop": 0,
+  "seed": 1,
+  "pixelated": true,
+  "params": {
+    "turn": {
+      "value": -18,
+      "min": -40,
+      "max": 0,
+      "step": 1
+    },
+    "depth": {
+      "value": 0.32,
+      "min": 0.05,
+      "max": 0.6,
+      "step": 0.01
+    },
+    "dither": {
+      "value": 0.45,
+      "min": 0,
+      "max": 2,
+      "step": 0.05
+    }
+  },
+  "camera": {
+    "fov": 10.437,
+    "keys": [
+      {
+        "t": 0,
+        "position": [
+          -0.155,
+          -0.12,
+          30
+        ],
+        "target": [
+          -0.155,
+          1.315,
+          0
+        ]
+      }
+    ]
+  },
+  "background": [
+    0,
+    0,
+    0
+  ],
+  "systems": {
+    "backdrop": {
+      "type": "shader",
+      "extra": "fn rgb8(c: vec3f) -> vec3f { return srgb_to_linear(c / 255.0); }\nfn inside(p: vec2f, r: vec4f) -> bool { return p.x >= r.x && p.x <= r.z && p.y >= r.y && p.y <= r.w; }\nfn panel(p: vec2f, r: vec4f, fill: vec3f, rim: vec3f, shade: vec3f, c: vec3f) -> vec3f { if (!inside(p, r)) { return c; } if (!inside(p, vec4f(r.xy + 1.0, r.zw - 1.0))) { return rgb8(rim); } if (p.x < r.x + 5.0 || p.y < r.y + 5.0) { return rgb8(shade); } return rgb8(fill); }\nfn hline(p: vec2f, y: f32, x0: f32, x1: f32) -> bool { return p.y == y && p.x >= x0 && p.x <= x1; }\nfn vline(p: vec2f, x: f32, y0: f32, y1: f32) -> bool { return p.x == x && p.y >= y0 && p.y <= y1; }",
+      "fs": "@fragment fn fs(i: VSOut) -> @location(0) vec4f {\n  let p = floor(i.pos.xy);\n  var c = vec3f(0.0);\n  if (vline(p, 356.0, 0.0, 236.0) || vline(p, 276.0, 160.0, 290.0) || hline(p, 103.0, 340.0, 415.0) || hline(p, 250.0, 217.0, 295.0) || vline(p, 60.0, 476.0, 548.0) || hline(p, 508.0, 4.0, 60.0) || vline(p, 616.0, 300.0, 548.0) || hline(p, 540.0, 560.0, 704.0) || vline(p, 540.0, 280.0, 330.0) || hline(p, 290.0, 480.0, 704.0)) { c = rgb8(vec3f(48.0)); }\n  c = panel(p, vec4f(252.0, 116.0, 517.0, 161.0), vec3f(32.0), vec3f(48.0), vec3f(16.0), c);\n  c = panel(p, vec4f(294.0, 76.0, 339.0, 261.0), vec3f(32.0, 16.0, 16.0), vec3f(48.0, 32.0, 32.0), vec3f(16.0, 0.0, 0.0), c);\n  c = panel(p, vec4f(170.0, 176.0, 445.0, 235.0), vec3f(0.0, 16.0, 32.0), vec3f(0.0, 32.0, 48.0), vec3f(0.0, 8.0, 16.0), c);\n  c = panel(p, vec4f(28.0, 292.0, 85.0, 510.0), vec3f(32.0), vec3f(48.0), vec3f(16.0), c);\n  c = panel(p, vec4f(538.0, 320.0, 611.0, 531.0), vec3f(32.0), vec3f(48.0), vec3f(16.0), c);\n  c = panel(p, vec4f(612.0, 292.0, 649.0, 319.0), vec3f(32.0), vec3f(48.0), vec3f(16.0), c);\n  if (p.y >= 336.0 && p.y <= 469.0 && (p.x < 322.0 || p.x > 350.0)) {\n    var b = select(rgb8(vec3f(240.0)), rgb8(vec3f(208.0, 224.0, 224.0)), p.y >= 424.0);\n    if (p.x < 28.0) { b = rgb8(vec3f(208.0, 224.0, 224.0)); if (p.x >= 8.0 && p.y >= 372.0 && p.y <= 440.0) { b = mix(rgb8(vec3f(16.0, 48.0, 64.0)), rgb8(vec3f(208.0, 224.0, 224.0)), (p.y - 372.0) / 68.0); } }\n    if (p.x > 350.0) { b = mix(select(vec3f(0.0), rgb8(vec3f(0.0, 32.0, 48.0)), p.y >= 424.0), b, smoothstep(350.0, 480.0, p.x)); }\n    c = b;\n  }\n  if (p.x >= 322.0 && p.x <= 350.0) { let k = (p.x - 322.0) / 28.0; if (p.y >= mix(336.0, 318.0, k * k) && p.y <= mix(469.0, 487.0, k * k)) { c = mix(rgb8(vec3f(240.0)), rgb8(vec3f(150.0)), k); } }\n  return vec4f(c, 1.0);\n}"
+    },
+    "logo": {
+      "type": "text3d",
+      "text": "iNTERFERENCE",
+      "font": "condensed 700 200px Bahnschrift",
+      "letterSpacing": 28,
+      "size": 1.338,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        "$turn",
+        0
+      ],
+      "scale": [
+        0.6827,
+        1,
+        1
+      ],
+      "depth": "$depth",
+      "bevel": 0.006,
+      "bevelShape": "round",
+      "material": {
+        "albedo": [
+          1,
+          1,
+          1
+        ],
+        "metallic": 1,
+        "roughness": 0.02
+      },
+      "side": {
+        "albedo": "#a8c8dc",
+        "metallic": 0,
+        "roughness": 0.8
+      },
+      "ramp": {
+        "stops": [
+          [
+            0,
+            "#000000"
+          ],
+          [
+            0.5,
+            "#000000"
+          ],
+          [
+            1,
+            "#8a8a8a"
+          ]
+        ],
+        "axis": "x",
+        "into": "emissive"
+      },
+      "env": {
+        "preset": "black",
+        "zenith": [
+          0,
+          0,
+          0
+        ],
+        "sky": [
+          0,
+          0,
+          0
+        ],
+        "ground": "#002030",
+        "nadir": "#001018",
+        "sharp": 1,
+        "horizon": 0
+      },
+      "lights": [
+        {
+          "pos": [
+            14,
+            7,
+            12
+          ],
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "intensity": 800,
+          "radius": 1
+        }
+      ],
+      "ambient": [
+        0,
+        0,
+        0
+      ],
+      "reflections": 0,
+      "ao": false,
+      "shadows": "none"
+    }
+  },
+  "post": [
+    [
+      "amiga",
+      {
+        "colors": [
+          "#000000",
+          "#f0f0f0",
+          "#202020",
+          "#d0e0e0",
+          "#001020",
+          "#303030",
+          "#002030",
+          "#201010",
+          "#101010",
+          "#505050",
+          "#a0c0d0",
+          "#909090",
+          "#707070",
+          "#90b0c0",
+          "#e0e0e0",
+          "#7090a0",
+          "#d0d0d0",
+          "#b0b0b0",
+          "#a0a0a0",
+          "#100000",
+          "#606060",
+          "#302020",
+          "#808080",
+          "#103040",
+          "#306070",
+          "#407080",
+          "#104050",
+          "#508090",
+          "#205060",
+          "#403030"
+        ],
+        "dither": "bayer4",
+        "spread": "$dither",
+        "cell": 2
+      }
+    ]
+  ],
+  "display": {
+    "tonemap": "none",
+    "exposure": 1,
+    "dither": 0
+  },
+  "recipe": {
+    "family": "chrome-logo",
+    "vibe": [
+      "chrome & bevel",
+      "pixel craft"
+    ],
+    "note": "A 90s pixel logo read as a raytrace: black mirror letters in a studio with a black sky over a dark-teal floor; a flat mirror shows the horizon at the eye's height, so the camera sits at the letters' lower third and teal fills their bottoms. Turned 18° under a long lens so every letter shows its pale right wall; the right half fades to grey by an emissive ramp (copper-bar style). Behind: a ribbon folding back at the F with its shadow, recessed panels, construction lines (a shader layer in the reference's colours). Last, the reference's own 30 colours with a gentle 4×4 Bayer dither on 2 px cells, one ray per cell (no anti-aliasing). Swap the text, font, ramp and palette for another logo; for hand-drawn letterforms give text3d a mask image (maskSDF) instead of a font.",
+    "reference": "arena-32412084",
+    "verified": "2026-11-04",
+    "metrics": {
+      "overall": 0.951,
+      "ink": 0.996,
+      "cover": 0.915,
+      "detail": 0.898,
+      "scale": 0.907,
+      "radial": 0.983,
+      "layout": 0.979,
+      "palette": 0.875,
+      "fg": 0.923,
+      "edges": 1.0,
+      "orientation": 0.932,
+      "colour": 0.954,
+      "strokes": 0.957,
+      "grain": 1.0,
+      "pixel": 1.0,
+      "weights": {
+        "ink": 1,
+        "cover": 1,
+        "detail": 1,
+        "scale": 1,
+        "radial": 1,
+        "layout": 1,
+        "palette": 1,
+        "fg": 0.5,
+        "edges": 1.5,
+        "orientation": 1.5,
+        "colour": 1,
+        "strokes": 1,
+        "grain": 1,
+        "pixel": 0.5
+      },
+      "measures": {
+        "ref": {
+          "edges": {
+            "hardness": 1.0,
+            "hist": [
+              0.004,
+              0.02,
+              0.134,
+              0.121,
+              0.722
+            ],
+            "width_px": 0.8,
+            "width_p90": 3.45,
+            "blur_px": 0.0,
+            "contrast": 0.878,
+            "edge_share": 0.0178,
+            "samples": 2892
+          },
+          "orientation": {
+            "rose": [
+              0.3443,
+              0.0233,
+              0.0139,
+              0.032,
+              0.0133,
+              0.0088,
+              0.0039,
+              0.0033,
+              0.0026,
+              0.0025,
+              0.0024,
+              0.0033,
+              0.0042,
+              0.0045,
+              0.0049,
+              0.0066,
+              0.0106,
+              0.0281,
+              0.3276,
+              0.0292,
+              0.0126,
+              0.0084,
+              0.0069,
+              0.0088,
+              0.0047,
+              0.0034,
+              0.0025,
+              0.002,
+              0.0024,
+              0.0028,
+              0.004,
+              0.0054,
+              0.0091,
+              0.0194,
+              0.0182,
+              0.0201
+            ],
+            "bin_deg": 5,
+            "dominant": [
+              {
+                "angle": 179.9,
+                "share": 0.42
+              },
+              {
+                "angle": 90.1,
+                "share": 0.408
+              }
+            ],
+            "angle": 179.9,
+            "coherence": 0.87,
+            "linearity": 0.714,
+            "parallel": 0.051,
+            "radial": 0.103,
+            "tangential": 0.0,
+            "spiral": 0.068,
+            "centre": [
+              351.5,
+              273.5
+            ],
+            "centre_from": "image"
+          },
+          "palette_stats": {
+            "count": 8,
+            "label": "duotone",
+            "colours": [
+              {
+                "hex": "#000000",
+                "share": 0.662,
+                "L": 0.0,
+                "C": 0.0
+              },
+              {
+                "hex": "#e4e9e9",
+                "share": 0.133,
+                "L": 0.931,
+                "C": 0.006
+              },
+              {
+                "hex": "#12181f",
+                "share": 0.128,
+                "L": 0.209,
+                "C": 0.016
+              },
+              {
+                "hex": "#9eb8c5",
+                "share": 0.018,
+                "L": 0.767,
+                "C": 0.033
+              },
+              {
+                "hex": "#2d3032",
+                "share": 0.018,
+                "L": 0.309,
+                "C": 0.005
+              },
+              {
+                "hex": "#879195",
+                "share": 0.017,
+                "L": 0.65,
+                "C": 0.013
+              },
+              {
+                "hex": "#676f71",
+                "share": 0.011,
+                "L": 0.536,
+                "C": 0.009
+              },
+              {
+                "hex": "#4b5153",
+                "share": 0.011,
+                "L": 0.432,
+                "C": 0.007
+              }
+            ],
+            "ends": [
+              "#f0f0f0",
+              "#000000"
+            ],
+            "two_tone": 0.794,
+            "exact_colours": 30,
+            "chroma_mean": 0.0046,
+            "chroma_median": 0.0,
+            "chroma_p95": 0.0427,
+            "colourfulness": 12.2,
+            "flatness": 0.813,
+            "lightness": {
+              "mean": 0.192,
+              "p5": 0.0,
+              "p95": 0.955
+            }
+          },
+          "strokes": {
+            "line_likeness": 0.81,
+            "ink_share": 0.1759,
+            "polarity": "light on dark",
+            "dots": 0,
+            "shading": 0.155,
+            "length": 3240.0,
+            "density": 8.397,
+            "endpoints": 24,
+            "junctions": 38,
+            "strokes": 68,
+            "width": {
+              "median": 30.33,
+              "p10": 12.44,
+              "p90": 50.71
+            },
+            "width_var": 1.26,
+            "curvature": {
+              "turn_deg_per_px": 0.36,
+              "turn_p90": 1.38,
+              "straight_share": 0.626,
+              "wobble": 0.49
+            },
+            "elongation": 1.62,
+            "aspect": 8.9,
+            "samples": 2729
+          },
+          "grain": {
+            "amplitude": 0.0,
+            "size_px": 1.0,
+            "flat_share": 0.4
+          },
+          "pixel_grid": {
+            "size": 2,
+            "share": 1.0
+          },
+          "fg": 0.1758667883211679,
+          "motion_type": {
+            "label": "still"
+          }
+        },
+        "ours": {
+          "edges": {
+            "hardness": 1.0,
+            "hist": [
+              0.0,
+              0.01,
+              0.058,
+              0.074,
+              0.858
+            ],
+            "width_px": 0.8,
+            "width_p90": 4.1,
+            "blur_px": 0.01,
+            "contrast": 0.74,
+            "edge_share": 0.0188,
+            "samples": 2903
+          },
+          "orientation": {
+            "rose": [
+              0.4323,
+              0.03,
+              0.0126,
+              0.0065,
+              0.0035,
+              0.0034,
+              0.0023,
+              0.0019,
+              0.0016,
+              0.0024,
+              0.0016,
+              0.0021,
+              0.0031,
+              0.0032,
+              0.0037,
+              0.0046,
+              0.0113,
+              0.029,
+              0.2902,
+              0.0299,
+              0.0197,
+              0.018,
+              0.0097,
+              0.0037,
+              0.0023,
+              0.0022,
+              0.0018,
+              0.0025,
+              0.0021,
+              0.0021,
+              0.0024,
+              0.0037,
+              0.0044,
+              0.0069,
+              0.0145,
+              0.029
+            ],
+            "bin_deg": 5,
+            "dominant": [
+              {
+                "angle": 0.0,
+                "share": 0.518
+              },
+              {
+                "angle": 90.2,
+                "share": 0.38
+              }
+            ],
+            "angle": 0.0,
+            "coherence": 0.854,
+            "linearity": 0.735,
+            "parallel": 0.127,
+            "radial": 0.083,
+            "tangential": 0.0,
+            "spiral": 0.046,
+            "centre": [
+              351.5,
+              273.5
+            ],
+            "centre_from": "image"
+          },
+          "palette_stats": {
+            "count": 9,
+            "label": "duotone",
+            "colours": [
+              {
+                "hex": "#000000",
+                "share": 0.655,
+                "L": 0.0,
+                "C": 0.0
+              },
+              {
+                "hex": "#11181f",
+                "share": 0.127,
+                "L": 0.207,
+                "C": 0.017
+              },
+              {
+                "hex": "#f0f0f0",
+                "share": 0.068,
+                "L": 0.955,
+                "C": 0.0
+              },
+              {
+                "hex": "#d1dfdf",
+                "share": 0.054,
+                "L": 0.892,
+                "C": 0.014
+              },
+              {
+                "hex": "#79909c",
+                "share": 0.028,
+                "L": 0.64,
+                "C": 0.031
+              },
+              {
+                "hex": "#9aadb6",
+                "share": 0.024,
+                "L": 0.736,
+                "C": 0.025
+              },
+              {
+                "hex": "#787979",
+                "share": 0.018,
+                "L": 0.576,
+                "C": 0.001
+              },
+              {
+                "hex": "#2f3031",
+                "share": 0.014,
+                "L": 0.31,
+                "C": 0.002
+              },
+              {
+                "hex": "#565757",
+                "share": 0.01,
+                "L": 0.456,
+                "C": 0.001
+              }
+            ],
+            "ends": [
+              "#f0f0f0",
+              "#000000"
+            ],
+            "two_tone": 0.782,
+            "exact_colours": 29,
+            "chroma_mean": 0.0051,
+            "chroma_median": 0.0,
+            "chroma_p95": 0.0427,
+            "colourfulness": 12.9,
+            "flatness": 0.859,
+            "lightness": {
+              "mean": 0.195,
+              "p5": 0.0,
+              "p95": 0.955
+            }
+          },
+          "strokes": {
+            "line_likeness": 0.648,
+            "ink_share": 0.1907,
+            "polarity": "light on dark",
+            "dots": 0,
+            "shading": 0.183,
+            "length": 3702.0,
+            "density": 9.596,
+            "endpoints": 35,
+            "junctions": 57,
+            "strokes": 93,
+            "width": {
+              "median": 30.58,
+              "p10": 16.23,
+              "p90": 48.3
+            },
+            "width_var": 1.05,
+            "curvature": {
+              "turn_deg_per_px": 0.24,
+              "turn_p90": 1.51,
+              "straight_share": 0.658,
+              "wobble": 0.56
+            },
+            "elongation": 1.83,
+            "aspect": 6.9,
+            "samples": 3042
+          },
+          "grain": {
+            "amplitude": 0.0,
+            "size_px": 1.0,
+            "flat_share": 0.4
+          },
+          "pixel_grid": {
+            "size": 2,
+            "share": 1.0
+          },
+          "fg": 0.1905793795620438,
+          "motion_type": {
+            "label": "still"
+          }
+        }
+      }
+    },
+    "derivedFrom": null,
+    "verifiedBy": "runDocument capture + tools/compare.py (sketches/demo/chrome-interference-doc)"
+  }
+}

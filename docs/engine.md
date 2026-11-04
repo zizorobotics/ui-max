@@ -20,7 +20,9 @@ is the user's manual.
 | Fields | textures as state, every operation one `screenPass`: stable fluids (Stam), Gray-Scott reaction–diffusion, cellular automata (Life-likes, cyclic, Wolfram 1D, custom WGSL), trail fields (physarum substrate), free ops (advect, diffuse, decay, gradient, curl, divergence, splat, flowField) | The "messy process" families of the collection are field processes. |
 | Distance fields | a WGSL SDF library (`#include <sdf>`), `sdfPass` raymarching from the frame camera with reversed-Z depth out, lights, AO, soft shadows; `bakeSDF` turns a mesh into a 3D distance texture particles can collide with | SDFs are the universal glue (Notch's lesson): collision, attraction, meshing, and the eye. |
 | Shading | `litPipeline`: GGX + Smith + Schlick with up to 4 lights, hemisphere sky, emissive; cofactor normals; no shadow maps; FXAA for geometry edges | Enough light for a glowing object in the dark; not a PBR renderer. |
-| Text | Canvas2D → texture (sRGB, straight alpha), glyph atlases for ASCII pieces, `asciiPass`, `textOverlay` | Type is a family in the collection; rendering it inside WebGPU buys nothing. |
+| Text | Canvas2D → texture (sRGB, straight alpha), glyph atlases for ASCII pieces, `asciiPass`, `textOverlay`; per-glyph layout from Canvas2D measurement (pair kerning), an instanced glyph layer with per-glyph transforms | Type is a family in the collection; rasterising glyphs inside WebGPU buys nothing, placing them per glyph does. |
+| Text geometry | text (or any bitmap) → Canvas2D mask → jump-flood signed distance (coverage-corrected) → extruded and bevelled analytically in the SDF `map()` | One path for fonts and hand-drawn wordmarks; bevels for free; no triangulation; exact to a fraction of a pixel. |
+| Environment | one procedural studio function for every preset (numbers, never a recompile), roughness widens every feature, split-sum Fresnel (Karis' analytic approximation), traced mirror bounces unrolled; off by default and byte-identical shaders when off | Chrome needs a world to reflect; no cubemap baking. |
 | Pieces as data | `document.js`: systems, rules, emitters, camera moves, post chain and parameters as JSON with addressable paths; `derive(doc, edits)` records lineage; systems draw in document order, into the image or a named layer (`into`), read back as `"@name"` along with loaded `images`; new drawing systems join through `registerSystemType(type, factory)` (a factory returns `render(graph, io)` and `set(live)`); a `shader` system is a WGSL layer as data | A bot's "template": the toroidal version of the circular-noise piece is one edit. Code pieces (`sketch.js`) remain the escape hatch. |
 | Drivers | any number in a piece is data that can move (`drivers.js`): keyframes, LFOs, seeded noise, ADSR envelopes and followers, safe expressions (no `eval`); stacks with Add / Mul / Replace and an amount; evaluated on the CPU each frame into rule and emitter uniforms, params, post params, camera, background and field steps; seeded by their path in the document; a follower integrates from frame 0, so seeking equals playback | Notch-style modifiers on every parameter with no recompile. Motion that a bot used to hand-code in `frame()` becomes one value. |
 | Curves | one evaluator (piecewise cubic Béziers, `curves.js`) behind easings, keyframes and drawn stroke paths: smooth through points (auto-clamped: velocity continuous, no overshoot), natural (C2, periodic when looping), monotone, corners (a shape by its turning points; per-bend tension, bias and flow; flowing bends meet straight runs with zero curvature), fit (Schneider), linear, step; per-key tension / continuity / bias (Kochanek–Bartels), slope, weight (After Effects influence) and free Bézier handles, kept inside their span so time never runs back | The user asked for curves "almost infinitely controllable" and smoother than After Effects': every common model in one place, and a plot (`tools/curve.mjs`) that shows the velocity so smoothness is checkable. |
@@ -54,8 +56,9 @@ lib/engine/
   fields.js       Fluid2D, ReactionDiffusion, Automaton, TrailField, field ops, readField / fieldStats
   feedback.js     History (ping-pong), Accumulator, trail / slitscan passes
   sdf.js          sdfPass (raymarch with camera, depth, lights), bakeSDF (mesh → 3D texture)
-  shading.js      litPipeline, lights, LIT_WGSL
-  text.js         textTexture, glyphAtlas, asciiPass, textOverlay
+  shading.js      litPipeline, lights, LIT_WGSL, the procedural environment (env_sample, presets) and envImage
+  text.js         textTexture, glyphAtlas, asciiPass, textOverlay, layoutText (per-glyph metrics, kerning, wrap), glyphLayer (instanced, per-glyph transforms)
+  textsdf.js      jumpFlood / jumpFloodSDF (GPU distance fields from masks), textSDF, maskSDF, text3d (extruded bevelled letters via sdfPass), glint, amiga
   post.js         screenPass, display/blit/tone/onebit/silver/blur/bloom/dither/halftone/xerox/crt/lens, fxaa, chain, grade, sharpen, pixelate, posterize, threshold, scanlines, vhs, glitch
   params.js       packParams: JS object → WGSL uniform struct
   random.js       seeded CPU rng and noise
@@ -115,7 +118,7 @@ search is one flat loop). Keep both. Never test device loss with `about:gpucrash
 
 ## Status
 
-Built and tested on the RTX 5090: 58 GPU tests and 46 unit tests green. Demos: `particle-field` (code piece), `sdf-eye`,
+Built and tested on the RTX 5090: 71 GPU tests and 55 unit tests green. Demos: `particle-field` (code piece), `sdf-eye`,
 `ink-fluid`, `lit-tube`, `physarum` (document), `_template` (document). Measured: 1M particles emit + simulate + draw
 ≈ 1 ms; the eye at 1280×720 ≈ 0.8 ms; 20k boids with three neighbour rules ≈ 0.8 ms per frame.
 

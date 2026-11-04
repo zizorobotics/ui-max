@@ -76,6 +76,11 @@ measures them.
 Day 2, as it lands:
 - **Drivers** (`drivers.js`, `curves.js`): pulsing, bursting and keyframed motion is now one value in the document
   instead of frame code, for every vibe; the drawn-curve shapes also serve stroke paths. About two points overall.
+- **Type & chrome** (`text.js` layout and glyph layer, `textsdf.js`, environment in `shading.js` / `sdf.js`, `glint`,
+  `amiga`): builder D recreated the easy chrome-logo reference (INTERFERENCE, arena-32412084) at 0.951 and an editorial
+  poster (arena-179933) at 0.975, both verified as pure documents. By eye the poster is near a facsimile; the logo holds
+  except its hand-drawn letterforms (a font stands in; a mask of the letters is the route). Estimates: chrome & bevel
+  15 → ~55, flat editorial 60 → ~75, type as matter 55 → ~65, pixel craft 15 → ~20.
 - **Inputs and the runtime guard** (`inputs.js`, `guard.js`): pointer, scroll and audio as frame uniforms and driver
   time bases, scriptable as data so a bot can capture scroll- and pointer-driven pieces; per-tier budgets, a frame
   watchdog and a loop check, so bots can run unattended. No vibe moves by itself; the web delivery (scroll-driven

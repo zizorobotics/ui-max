@@ -228,7 +228,9 @@ jitter attract repel gravityWell vortex orbit spring springHome limitSpeed noise
 physarum sdfCollide sdfAttract`; bounds `bounds planeCollide sphereCollide`; look `colorOverLife colorRamp colorBySpeed sizeOverLife
 fadeInOut brightness flicker`; control `kill age custom`; at birth `jitterBirth storeHome birthColor`; neighbours `separate align
 cohere interact collideParticles density`; death `spawnOnDeath`. `only: 'kind'` restricts a rule to a species;
-`enabled: false` switches one off; an inline rule is `{ rule: { phase, params, wgsl } }`.
+`enabled: false` switches one off; an inline rule is `{ rule: { phase, params, wgsl } }` with phase `emit` (at birth),
+`update` (every frame, before the position moves), `post` (after it moves: constraints such as bounds and collisions,
+so no step carries a particle through a wall), `death`, or `neighbor`.
 Raw WGSL still works: `emit`, `update` and `shade` strings (see `sketches/demo/particle-field`), `extraWGSL` for helpers.
 `Particle { pos, life, vel, age, color, misc, aux, kind, seed, flags, cell }`; `misc.y` scales the sprite, `aux.w` is
 brightness, `misc.x` the segment length in `mode: 'segment'`. `await ps.counts()` reports dead/alive/nanKilled/events
@@ -259,12 +261,38 @@ const label = ctx.text({ text: 'HELLO', font: '600 120px sans-serif' });  // lab
 ```
 Meshes: `ctx.primitives.sphere|box|torus|torusKnot|cylinder|cone|icosphere|tube(path, radius)|plane|wireGrid`, instanced through
 `ctx.instances(n)` (`inst.set(i, matrix, color); inst.upload()`). Reversed-Z: depth clears to 0, compare `greater`.
+Environment reflections: `env: { preset: 'studio' | 'sunset' | 'chrome90s' | 'night' | 'white' | 'black', rotate, intensity }` on
+`ctx.lit({ material, env })` and `ctx.sdf(graph, { env, reflections: 0–2, background: 'env' })` (override any colour: `sky`, `zenith`,
+`ground`, `nadir`, `glow`, `box`, `sun`, `checkerColor`; or `image: envImage(engine, bitmap)` for an equirect). Off by default.
+
+## Type: per glyph, as distance fields, in chrome
+```js
+const L = ctx.layoutText({ text: 'talk normal', font: '400 120px Impact', maxWidth: 400, align: 'center' }); // glyphs[i]: ch, x, y (baseline), advance, bbox
+const word = ctx.glyphLayer({ text: 'talk', font: '400 160px Impact', box: [128, 232, 365, 310], color: '#000' }); // ink fitted to a box measured in the reference
+word.glyph(2, { rotate: 12, offset: [0, -20], opacity: 0.6 });   // one glyph (ink glyphs; spaces skipped)
+word.render(graph, { target: hdr });                              // pixels, y down, over what is there
+// motion: [{ type: 'wave', amp: [0, 20], cycles: 1 }, { type: 'enter', progress, stagger: 0.5, from: [0, 80], opacity: 0 },
+//          { type: 'jitter', offset: [4, 4], rotate: 6, rate: 12 }, { type: 'arc', radius: 300 }]; stretch: [0.7, 1]; outline, glow, palette
+const sdf = ctx.textSDF({ text: 'NOIR', font: '900 200px "Arial Black"' });   // r16float: px to the edge (+ outside); TEXTSDF_WGSL samples it
+const m = ctx.maskSDF(bitmapOrCanvas, { channel: 'luma', invert: true }); // any bitmap (a hand-drawn wordmark) → distance field
+const f = jumpFlood(graph, maskHandle, { spread: 32 });           // any mask → distance field every frame (outlines, glows, collision)
+const logo = ctx.text3d({ text: 'HAVOK', font: '900 200px Impact', depth: 0.35, bevel: 0.06, material: { preset: 'chrome' },
+  env: { preset: 'chrome90s' }, reflections: 2, floor: { y: -0.6, tile: 0.5 }, background: 'env' });   // or mask: an image of the letters
+logo.render(graph, { target: hdr, depth: graph.depthTexture('z') });
+```
+In a document: `{ "type": "glyphs", "text": "…", "font": "…", "box": [x0, y0, x1, y1], "motion": [...] }` and
+`{ "type": "text3d", "text": "HAVOK", "font": "…", "material": { "preset": "chrome" }, "env": { "preset": "chrome90s" }, "mask": "@logo" }`
+(`recipes/chrome-logo/interference.json`, `recipes/editorial-poster/talk-normal.json` are complete ones). Materials: chrome,
+blackChrome, silver, gold, copper, brushed, plastic, matte, ice, ink. A flat mirror shows the horizon at the camera's height: put the
+eye where the reference's letters change from sky to ground. Fonts here: Impact, Arial Black, Bahnschrift (`'condensed 700 120px
+Bahnschrift'`), Segoe UI Black, Haettenschweiler, Century Gothic, Franklin Gothic Medium, Arial Narrow; hand-drawn letterforms need a mask.
 
 ## The finishing kit (`post.*`), each `(graph, src, params) → handle`
 `tone` · `onebit` · `silver` (film grain as developing crystals) · `blur` · `bloom` · `dither` · `halftone` · `xerox`
 (toner on a drum) · `crt` · `lens` · `fxaa` · `grade` · `sharpen` · `pixelate` · `posterize` · `threshold` · `scanlines` ·
-`vhs` · `glitch` · `display` (tone map + sRGB + dither, to the canvas). `post.chain(graph, src, [['bloom', {...}], ['silver', {...}]])`
-threads them.
+`vhs` · `glitch` · `glint` (a star filter on highlights: `threshold`, `points` 4/6/8, `length`, `angle`) · `amiga` (a 4-bit or listed
+palette with ordered dither and chunky cells) · `display` (tone map + sRGB + dither, to the canvas).
+`post.chain(graph, src, [['bloom', {...}], ['silver', {...}]])` threads them.
 
 ## Diagnosing
 `node tools/inspect.mjs <piece> --frame 40` dumps every pass; `--stats` numbers only. `node tools/evalpiece.mjs <piece> --tier master
