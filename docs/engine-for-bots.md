@@ -257,8 +257,10 @@ captures use the script, the preview uses the real page:
 "spin": { "driver": "keys", "keys": [[0, 0], [1, 6.28]], "over": "input.scroll.progress" }
 ```
 Audio from a file is analysed per frame offline in captures (deterministic) and live in the browser (after a click).
-Record a real session in the preview console (`__piece.inputs.record()` … `JSON.stringify(__piece.inputs.recording())`),
-save it next to the piece and replay it: `node tools/capture.mjs <piece> --inputs rec.json`.
+Record a real session with the preview's record button (its inputs panel shows the frames as they come; save recording
+writes the JSON) or in the console (`__piece.inputs.record()` … `JSON.stringify(__piece.inputs.recording())`), save it next
+to the piece and replay it: `node tools/capture.mjs <piece> --inputs rec.json`. A reload (tier, seed, a saved file) ends a
+recording; the panel keeps its frames for save recording until the next one starts.
 
 ## Budgets
 Every tier has a spec sheet; a request past it is refused before anything is allocated, with the numbers:
@@ -845,5 +847,7 @@ colour bands: kinetic type) · `display` (tone map + sRGB + dither, to the canva
 `node tools/inspect.mjs <piece> --frame 40` dumps every pass; `--stats` numbers only. `node tools/evalpiece.mjs <piece> --tier master
 "await __piece.seekTo(80); return await __piece.state.ps.counts()"` runs any snippet against a loaded piece. The preview
 (`node tools/serve.mjs`, then `http://127.0.0.1:8417/tools/preview/?piece=sketches/<family>/<piece>`) has params as sliders,
-a timeline, tier and seed, per-pass GPU ms, live reload. `npm test` and `npm run test:gpu` must stay green; every GPU tool
+a timeline, tier and seed, per-pass GPU ms, the inputs as they arrive, the guard's budgets and slow frames, live reload. A
+preview in a hidden tab or pane gets no animation frames from the browser and stands still: step it (◀ ▶, `__piece.step()`).
+A browser may quantize GPU times (the app's browser pane: 0.066 ms steps), so a light pass reads 0. `npm test` and `npm run test:gpu` must stay green; every GPU tool
 waits for the GPU lock, so run them one at a time.
