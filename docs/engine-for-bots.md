@@ -313,6 +313,10 @@ WGSL has `#include <math>` (`PI`, `TAU`, `INV_PI`, rot2, sat3, remap, smootherst
 rand1/2/3, hash12/13/22/33, ign), `<noise>` (snoise2/3, fbm2/3, curl3, worley2), `<color>` (luma, srgb, tonemap_agx/aces, oklab),
 `<sdf>` (the distance-field library: `sd_*` 3D, `sd2_*` 2D shapes such as sd2_circle, sd2_box, `op_*`). Screen passes, `shader`
 systems and SDF passes include all five; particle shaders include all but `<sdf>` (add `#include <sdf>` in `extraWGSL`).
+`#include <shapes>` (on its own line in `fs` or `extra`) adds the shape system's library: `shp_circle`, `shp_box`, `shp_arc`,
+`shp_rays` return (distance, arc length along the edge), plus `shp_round_box`, `shp_ellipse`, `shp_capsule`, `shp_pie`, and
+`shp_edge_cov(d, n)`, the exact share of a pixel whose centre is `d` px inside a straight edge of unit normal `n` (a box of
+fractional edges is the product of four: exact).
 Don't redeclare their names (a second `PI` is a compile error). Two traps on this GPU: inside non-uniform control flow (an
 `if` that depends on the pixel) sample with `textureSampleLevel`, not `textureSample`; and don't index a uniform vector's
 components with a runtime value (`U.v[i]`): unroll it or use a `switch`.

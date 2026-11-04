@@ -66,8 +66,10 @@ lib/engine/
   registry.js     resource registry: create / track / recreate
   resources.js    Buffer, Texture, TexturePool, UniformRing, samplers, bind-group layout cache, explicit buffer init
   shader.js       WGSL preprocessor (#include), module + pipeline caches, compile diagnostics
-  wgsl/lib.js     shared WGSL: math, hash, noise (simplex, fbm, curl, worley), colour, tonemap, frame, fullscreen, sdf
+  wgsl/lib.js     shared WGSL: math, hash, noise (simplex, fbm, curl, worley), colour, tonemap, frame, fullscreen, sdf, shapes
   wgsl/sdf.js     the distance-field library (primitives, operators, march, normal, AO, soft shadow, baked sampler)
+  wgsl/shapes.js  the <shapes> library: 2D shapes with arc length along the edge, exact box-filtered edge coverage (no imports:
+                  shapes.js re-exports it, wgsl/lib.js registers it)
   graph.js        FrameGraph: texture(), pass(), compute(), transfer(), pin(), find(), execute(); lifetimes; Profiler
   math.js         vec3 / quat / mat4 (Float32Array, column-major), reversed-Z projection
   camera.js       Camera (perspective / reversed-Z ortho), orbit / dolly / preset / stage2d / keys helpers, OrbitControls, CameraPath
