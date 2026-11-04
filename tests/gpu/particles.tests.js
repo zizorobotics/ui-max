@@ -209,7 +209,11 @@ export const tests = {
     const c = await ps.counts();
     assert(c.alive === 20000 && c.nanKilled === 0, trace.join('\n'));
     const alive = await ps.readAlive(20000);
-    for (let i = 0; i < alive.count; i += 97) { for (let k = 0; k < 3; k++) assert(field(alive, i, k) >= -1 && field(alive, i, k) <= 1, 'escaped the wrap bounds'); }
+    // bounds is a post rule: it runs after the position is integrated, so every particle ends the frame inside, exactly
+    for (let i = 0; i < alive.count; i++) for (let k = 0; k < 3; k++) {
+      const x = field(alive, i, k), v = field(alive, i, 4 + k);
+      assert(x >= -1 && x <= 1, `escaped the wrap bounds: particle ${i} axis ${k} at ${x} (velocity ${v}, one step = ${(v * 0.1).toFixed(4)})`);
+    }
     console.log('boids 20k × 10 frames:', (performance.now() - t0).toFixed(0), 'ms wall');
     await e.shaders.check();
   },
