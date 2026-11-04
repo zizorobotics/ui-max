@@ -73,15 +73,16 @@ easy and hard pieces around them (end of the day-2-to-5 build, 2026-11-04).
 | type as matter | 8% | 55 | 45 → 45 (warped type with an echo) | 58 | a row that twists like a ribbon but keeps its block |
 | toner & grit | 11% | 45 | 45 → 55 (blue riso zine) | 58 | the reference's own photographs (stand-ins hold the region map near 0) |
 | scan & relief | 2% | 40 | 30 (lace on a photo) | 40 | the photograph is the subject |
-| paper & ink | 19% | 30 | 60 → 66 (score with a fan) | 55 | hand lettering, clefs and annotations; rhythms picked unless transcribed |
+| paper & ink | 19% | 30 | 60 → 66 → 69 (score with a fan; then its lettering written) | 58 | cursive hands and signatures (letters are printed); words too small to read are stand-ins; rhythms picked unless transcribed |
 | pixel craft | 3% | 15 | 98 by transcription → 1.000 as data (house sheet) | 62 | irregular art is still transcription |
 | chrome & bevel | 4% | 15 | 25 → 38 (Amiga chrome) | 45 | a fluent hand: letters are placed stroke by stroke |
 
 Weighted by share: **before day 2 52 %** (the estimate); **measured first try 57 %**, **after the fixes 62 %**
-(the same thirteen references); **now 62 %** for the vibes as a whole. The target was 70 %. The estimates were high
+(the same thirteen references; 62.4 with the written lettering); **now 63 %** for the vibes as a whole (62 before the
+lettering: paper & ink 55 → 58). The target was 70 %. The estimates were high
 wherever the content is authored (lettering, notation, photographs, fibrous material) and low where it is process (flat
 editorial, pixel craft as data, noir line). What would close most of the gap, by weight × distance: paper & ink (19 %:
-lettering drawn as strokes from a handwriting model, notation read off a scan), dust & smoke (13 %: a fibrous, veiled
+lettering is written now; a joined cursive hand for signatures and text scores, notation read off a scan), dust & smoke (13 %: a fibrous, veiled
 material for lit masses), toner & grit (11 %: a pack of public-domain photographs to stand in), 1-bit & stipple (10 %:
 shreds that look torn, not cut), type as matter (8 %: per-row ribbon twists).
 
@@ -103,6 +104,14 @@ Day 2, as it lands:
   poster (arena-179933) at 0.975, both verified as pure documents. By eye the poster is near a facsimile; the logo holds
   except its hand-drawn letterforms (a font stands in; a mask of the letters is the route). Estimates: chrome & bevel
   15 → ~55, flat editorial 60 → ~75, type as matter 55 → ~65, pixel craft 15 → ~20.
+- **Lettering** (`lettering.js`, the strokes `text` generator; 2026-11-04): titles, labels, annotations and dynamics are
+  written with a pen instead of set in a font: single-stroke capitals, lowercase, digits, punctuation, accents and music signs
+  (treble, bass and percussion clefs, sharp, flat, natural) in architect / hand / dynamics styles, a seeded hand per letter,
+  pressure, a broad nib and serifs, fitted to a box measured in the reference within a pixel; `clef` on staves. Re-measured on
+  the two paper & ink recipes: the score with a fan 66 → **69** by eye (0.913 either way: the comparer barely sees 3–6 px
+  letters; the title block now reads as the reference's Leroy capitals, the panels carry their annotations and every staff its
+  clef), four-elements 0.918 → 0.915 (region 0.888 → 0.889: labels at the print's size and place, lighter and more geometric
+  than its bold old-style face; the comparer's colour term counts their fringe as a third grey). Paper & ink 55 → 58.
 - **Inputs and the runtime guard** (`inputs.js`, `guard.js`): pointer, scroll and audio as frame uniforms and driver
   time bases, scriptable as data so a bot can capture scroll- and pointer-driven pieces; per-tier budgets, a frame
   watchdog and a loop check, so bots can run unattended. No vibe moves by itself; the web delivery (scroll-driven
@@ -124,7 +133,7 @@ it as a recreation. Pieces in `sketches/calibration/`, notes per bot in the run'
 | type as matter | arena-9601242 ("Yep. Okay!", warped type with a red/blue echo) | 45 | 0.834 | type can't bend: rows twist like ribbons in the original, a hand-written noise warp swirls instead | `warp` + echo (one step, crisp distance glyphs), `deform` and sliced sides: re-measured **45** (0.826, `letters-yep-okay`, H's picture without the WGSL); a ribbon twist that keeps the row's block is still missing |
 | chrome & bevel | arena-32412052 ("POSSESSED", Amiga chrome) | 25 | 0.848 | a bot can't author hand-drawn letterforms: a trace gives blobs, a font the wrong hand; 2–3 env tones, not 4–6 airbrushed bands | brush strokes into a layer extruded as chrome, `grow`, env `stops`: re-measured **38** (0.858, `letters-possessed`); the P is still a traced blob |
 | noir line | arena-841677 (20 rings swaying with a lag) | 93 | 0.956 | the easy end of the vibe; twenty rings needed twenty strokes systems (no per-path motion); linear coverage reads heavier than Processing lines; dither lifted the black | per-path motion (`each`, `per`, formulas) and `gamma: "srgb"`: re-measured **94** (0.983, `ring-wave`, one system and one formula); dither leaves 0 and 1 alone |
-| paper & ink | arena-195587 (score with a fan of ruled lines) | 60 | 0.891 | the content is notation, drawn by hand in Python (staves, notes, beams); the fan's convergence point was found by a custom script | `staff`, `notes`, `rays`, `dots` and the analyzer's `convergence`: re-measured **66** (0.913, `fan-notes`, 29 KB instead of 172); rhythms picked, not transcribed; no clefs or lettering |
+| paper & ink | arena-195587 (score with a fan of ruled lines) | 60 | 0.891 | the content is notation, drawn by hand in Python (staves, notes, beams); the fan's convergence point was found by a custom script | `staff`, `notes`, `rays`, `dots` and the analyzer's `convergence`: re-measured **66** (0.913, `fan-notes`, 29 KB instead of 172); then the lettering written with the strokes `text` generator on measured boxes (Leroy-style title block, annotations, dynamics, a percussion clef per staff): **69** (0.913, region 0.793, `fan-written`, 7 rounds); the signature is printed, not cursive; rhythms picked |
 | 1-bit & stipple | arena-5152581 ("Lambeaux", a heap of pattern shreds) | 55 | 0.868 | no bitmap pattern fills, no scatter of many shapes; a layer can't be dithered on its own | `<pattern>` (17 fills), `scatter`, `finish` layers: re-measured **55** (0.849 in round 1 with no shader code, `lambeaux-scatter`); still swatches more than rags; shreds torn from a dithered photo sheet scored lower (0.827: flat photo blotches where the reference keeps fine pattern bits) |
 | toner & grit | arena-1868947 (blue riso zine spread) | 45 | 0.570 | the reference's photos are not in the collection (stand-ins); the copier texture took 4 rounds (tone spaces disagree after a blur) | `copyGeneration` (the texture in round 1), labels on measured boxes, `space`: re-measured **55** (0.648, `telescope-copy`); the stand-in photos cap it near 60 |
 | flat editorial | arena-174106 (KUNST poster: blocks, tunnels, a held frame, a cut, quarter turns) | 88 | 0.989 | stand-in typefaces; shapes and glyphs blend only in linear light; the trace ignored the gif's held frame; measuring by hand was half the time | measured last, after the shape system landed: a near facsimile in 6 rounds (`kunst-tunnels`) |

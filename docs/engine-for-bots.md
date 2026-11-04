@@ -83,10 +83,15 @@ the reference's whole length (`node tools/recipes.mjs verify` re-measures; a cod
   93, twenty systems). Strokes hairlines with `blend: "max"`; against Processing or Canvas references keep the trace's width
   and set `gamma: "srgb"`; `each` + `per` + a formula for a lag across many paths. Wire globes and knots: `generate: sphere |
   knot` in world space.
-- **paper & ink**: `fan-notes` (0.913, 66: staves and notation as `notes`, the fan as `rays` from the trace's `convergence`,
-  ray ends as `dots`), `four-elements` (0.918), `fan-score` (0.891, 60). Ink coverage drawn white on black, then `paper`
-  (Beer–Lambert, fibre, skew, `light` for a photographed sheet). A lone hairline in a scan is only 0.1–0.2 of full ink: set
-  opacity, not just width. The cap: hand lettering, clefs and annotations; rhythms are picked unless transcribed.
+- **paper & ink**: `fan-written` (0.913, 69: `fan-notes` with its title block, signature, headings and the panels' small
+  annotations written as strokes `text` on measured boxes, a percussion clef on every staff), `four-elements-written` (0.915:
+  the labels written with serifs and a broad nib, turned 45° on boxes measured with the scan turned back), `fan-notes` (0.913, 66:
+  staves and notation as `notes`, the fan as `rays` from the trace's `convergence`, ray ends as `dots`), `four-elements` (0.918,
+  labels in Times), `fan-score` (0.891, 60). Ink coverage drawn white on black, then `paper` (Beer–Lambert, fibre, skew, `light`
+  for a photographed sheet). Write every title, label, annotation and dynamic with the `text` generator on a box measured with
+  boxes.py, never a handwriting font. A lone hairline in a scan is only 0.1–0.2 of full ink: set opacity, not just width. The cap:
+  cursive (joined) handwriting and signatures are printed letters; words too small to read in the scan are stand-ins; rhythms are
+  picked unless transcribed.
 - **toner & grit**: `telescope-copy` (0.648, 55: the copier texture in one `copyGeneration` step, labels on measured boxes),
   `toner-mailer` (0.711: its stand-in photos hold the region map at 0), `telescope-riso` (0.580, stand-in photos). `collage` (cut, torn, keyed, pattern-filled and text
   layers, shadows, misregistration) with `toner` / `xerox`; scans in one line from `/collection`. After a blur the 50 % point
@@ -467,8 +472,33 @@ lines.set({ each: { offset: (i, n, t) => [0, 6 * Math.sin(TAU * (t.phase - i / n
 - Generators (`listGenerators()`): line, circle (ellipse, arc), polygon, star, spiral, rose, lissajous, harmonograph, waves, rings
   (`radii: [r…]` as measured), **rays** (a fan from `origin`: `angles: [deg | [deg, reach] | [deg, reach, start]]` or `count` over `span`;
   `reach` px, [min, max] seeded or one per ray; `start`; `jitter`; the trace's `convergence` gives the origin), **dot**, hatch (rect or
-  polygon, `cross`), grid, **staff**, **notes**, flow (evenly spaced streamlines), handCircle, scribble; 3D: sphere, knot. Angles in
-  degrees, clockwise on screen. A path's own `cap` beats the system's.
+  polygon, `cross`), grid, **staff**, **notes**, **text** (below), flow (evenly spaced streamlines), handCircle, scribble; 3D: sphere,
+  knot. Angles in degrees, clockwise on screen. A path's own `cap` beats the system's.
+- **Lettering: write titles, labels and annotations with a pen** (`text`, lib/engine/lettering.js), never a handwriting font:
+  ```json
+  "lettering": { "type": "strokes", "color": [1, 1, 1], "blend": "additive", "width": 0.55, "opacity": 0.95, "generate": [
+    { "shape": "text", "text": "IMAGINARY LANDSCAPE NO. 3", "serif": true, "box": [73.4, 99.6, 183.6, 108.8] },
+    { "shape": "text", "text": "John Cage", "style": "hand", "box": [61.5, 234.5, 97, 245.5], "seed": 4, "width": 0.7 },
+    { "shape": "text", "text": "AIR", "box": [26.3, 14.8, 57.6, 29.1], "angle": 45, "nib": 0.5, "jitter": 0 } ] }
+  ```
+  Single-stroke letters (capitals, lowercase, digits, punctuation, accents through Unicode: é, ñ, ç …) as centre lines, written in the
+  order a hand writes them (a `trim` with `stagger: 1, pace: "length"` writes the text on). `style`: **architect** (upright capitals, an
+  even technical pen: lettering guides, Leroy, plotters), **hand** (a looser slanted print hand), **dynamics** (p, mf, sfz: swung, with
+  a broad nib). **`box: [x0, y0, x1, y1]` is the ink box measured in the reference** (`python tools/boxes.py arena-<id> boxes …`): the
+  written ink, the pen's width included, lands on it within a pixel, letters stretched to fit (`boxFit: "height"` keeps their own
+  width, placed by `align`). Without a box: `at` = the first baseline [x, y], `size` = the cap height px, `align` left | center | right,
+  `lineHeight` × size, "\n" breaks lines, `letterSpacing` px. `angle` turns the block (degrees, clockwise) about the box's centre: for
+  turned labels measure the box with the scan turned back (the unturned ink box, centred where the label sits).
+  The hand, seeded per letter (`seed`): `jitter` (a number × the style's variation, 0 = mechanical, as for printed type; or
+  `{ size, baseline, rotate, slant, spacing, wobble, weight }`), `pressure` (how much lighter a stroke lands and lifts; 0 for type),
+  `nib: contrast 0..1` or `{ angle: -30, contrast }` (thick or thin by direction: old-style and italic stress), `serif: true` (serifs
+  where stems meet the guide lines: Leroy roman, letterpress), `slant` degrees, `stretch` (letter width ×), `xHeight` (share of the cap),
+  `case: "upper"`; the system's `tremor` and `taper` apply too. Music signs in text: `{treble}` `{bass}` `{percussion}` `{sharp}`
+  `{flat}` `{natural}` (or ♯ ♭ ♮ 𝄞 𝄢), on a grid where the cap height is one five-line staff. Each stroke is an element that turns
+  about its letter's middle, and formulas read `letter`, `letters`, `line`, `lines`: `"each": { "offset": [0, "=-3 * sin(TAU * (phase -
+  letter / letters))"] }` waves a word letter by letter. Pen: a scanned 6 px title is a thin dark line (0.5–0.6 px at opacity ~0.95),
+  not a wide grey one; bold type at 12 px cap height is ~1.6 px with `nib: 0.5`. `sketches/demo/strokes-lettering` is the specimen;
+  `recipes/score-diagram/fan-written.json` and `four-elements-written.json` use it on references.
 - **Scores.** `staff`: `rect: [x, y, w, h]` is one system (x and the first staff's top line; w the staff length; h down to the last
   staff's bottom line), `lines` 5, `spacing` px, `staves` per system, `rows` systems `gap` px apart, bar lines through the system at
   `bars: [x…]` (or one list per row) or every 1/`measures`, `end: 'final'`; engraving weights from the spacing (lines 0.13, bars 0.16 of a
@@ -476,8 +506,10 @@ lines.set({ each: { offset: (i, n, t) => [0, 6 * Math.sin(TAU * (t.phase - i / n
   by `|`, tokens `w h q e s t` + `.` dotted + `r` rest + `@n` the staff step (0 the bottom line, 1 the space above, 8 the top line of five;
   `@2,6` a chord), `[ … ]` beams a group (eighths and shorter beam per beat by default), `R` a whole-measure rest, `?` or a missing
   measure one drawn from `pick` (seeded), `-` empty; `range: [lo, hi]` walks unpitched heads, `stem: 'up'`, `staff: true` draws the
-  staff too. Heads are tilted filled ellipses (open for h, w), with stems, beams, flags, rests, dots and ledger lines. Measure a scan's
-  staves on clean columns: the lines sit on pixel rows (a row profile shows every second row dark); put rect there.
+  staff too. Heads are tilted filled ellipses (open for h, w), with stems, beams, flags, rests, dots and ledger lines. `clef: 'treble' |
+  'bass' | 'percussion'` (or one per staff) opens every staff with its clef, written with a broad nib, and the first measure starts
+  after it. Measure a scan's staves on clean columns: the lines sit on pixel rows (a row profile shows every second row dark); put rect
+  there. Dynamics and directions are `text` items (`style: "dynamics"` for f, mf, pp).
 - The hand: `tremor` { amp px, wavelength, jitter, weight, boil fps }, `taper`, per-point pressure, `smooth` corners | smooth | fit with
   `tension` (curves.js: draw a line by its turning points). Draw-on: `trim`, `stagger` 1 (one path after another), `pace` 'length' (a
   plotter), or a `trim` formula per path for any order and timing.
@@ -747,7 +779,8 @@ brush.render(graph, { target: hdr, depth: graph.depthTexture('z'), mask: inkHand
     Century Gothic, Franklin Gothic Medium, Arial Narrow; text faces Arial (the nearest Helvetica stand-in), Consolas (mono);
     Helvetica, Akzidenz and Futura are not installed;
   - calligraphic: Gabriola, French Script MT;
-  - handwriting: Ink Free, Segoe Print.
+  - handwriting: Ink Free, Segoe Print; but a hand, a lettering guide or a plotter is written, not set: the strokes `text`
+    generator (Strokes) draws single-stroke letters with the pen, and its ink can feed `text3d` through a layer.
 - Python can't reach the system fonts (the shell guard refuses paths outside the project): draw masks in the browser.
 
 **Warped type with an echo** (`recipes/type-ascii/letters-yep-okay.json`):
