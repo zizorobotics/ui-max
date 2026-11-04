@@ -19,6 +19,7 @@ positive. Lengths are pixels of the image measured (compare.py measures ours at 
   screen(img)         a regular screen (halftone, line screen, ordered dither): period, angles, dot cell
   gradient_stops(img) the picture's tones as 8 [luma, '#hex'] stops for ["gradientMap", {"stops": …}]
   convergence(img)    where many straight lines meet (a fan, a starburst): origin, ray count, angular span, reach
+  staves(img)         a score's five-line staves: systems (rect, staves, spacing, bar lines, drift) for strokes staff / notes
   motion_pairs(...)   per consecutive pair: rigid rotation, translation, change
   motion_type(...)    still | rotate | translate | pulse | flicker | flow, with the evidence
 """
@@ -1154,6 +1155,306 @@ def convergence(frames, work=512, max_points=3, seed=0):
     return {"points": points} if points else None
 
 
+# ---------------------------------------------------------------- staves: five-line combs in a score
+
+def _line_peaks(p, floor=0.04):
+    """local maxima of a profile at or above floor, sub-pixel (a parabola through three rows): (positions in rows, heights)"""
+    y = np.flatnonzero((p[1:-1] >= p[:-2]) & (p[1:-1] > p[2:]) & (p[1:-1] >= floor)) + 1
+    a, b, c = p[y - 1], p[y], p[y + 1]
+    den = a - 2 * b + c
+    off = np.where(den < -1e-9, 0.5 * (a - c) / np.where(den < -1e-9, den, -1.0), 0.0)
+    return y + np.clip(off, -0.5, 0.5), b
+
+
+def _spacings(profiles, smax):
+    """a page's candidate staff spacings: the commonest distances between neighbouring line peaks in its column profiles (a
+    histogram in 0.05 px bins, smoothed); every mode with a twentieth of the strongest's weight, strongest first, at most
+    six (a lone small staff beside full systems counts; the comb test throws out what is not a staff)"""
+    d_all, w_all = [], []
+    for p in profiles:
+        pos, ht = _line_peaks(p)
+        if len(pos) < 2:
+            continue
+        d = np.diff(pos)
+        k = (d >= 1.5) & (d <= smax)
+        d_all.append(d[k])
+        w_all.append(np.minimum(ht[:-1], ht[1:])[k])
+    if not d_all or not sum(len(d) for d in d_all):
+        return []
+    d, w = np.concatenate(d_all), np.concatenate(w_all)
+    bins = np.arange(1.5, smax + 0.1, 0.05)
+    h = ndi.gaussian_filter1d(np.histogram(d, bins=bins, weights=w)[0].astype(float), 2)
+    mid = (bins[:-1] + bins[1:]) / 2
+    pk = np.flatnonzero((h[1:-1] >= h[:-2]) & (h[1:-1] > h[2:])) + 1
+    out = []
+    for i in pk[np.argsort(-h[pk])]:
+        s = float(mid[i])
+        if h[i] >= h.max() / 20 and all(abs(s - t) > 0.15 * s for t in out):
+            out.append(s)
+    return out[:6]
+
+
+def _combs_in(p, s, floor):
+    """five-line combs in one column profile at spacing s (±4 %): the comb score (the mean of the five lines minus the mean of
+    the six gaps around and between them) at tops 0.5 px apart, its peaks above floor where every line stands above the gaps
+    and no sixth line follows at the same spacing (ruled paper, hatching): [(top in pixel-centre coordinates, s, score)]"""
+    n = len(p)
+    rows = np.arange(n)
+    q = lambda y: np.interp(y - 0.5, rows, p, left=0.0, right=0.0)
+    best = None
+    for sk in (0.96 * s, s, 1.04 * s):
+        tops = np.arange(0.5, n - 4 * sk - 0.5, 0.5)
+        if not len(tops):
+            continue
+        L = np.array([q(tops + k * sk) for k in range(5)])
+        G = np.array([q(tops + (k - 0.5) * sk) for k in range(6)]).mean(axis=0)
+        score = L.mean(axis=0) - G
+        # a sixth line anywhere within a quarter space of where it would be (a stretched comb steps off ruled lines)
+        sixth = np.max([np.maximum(q(tops - sk + d * sk), q(tops + 5 * sk + d * sk)) for d in (-0.25, -0.125, 0.0, 0.125, 0.25)], axis=0)
+        ok = (L.min(axis=0) - G >= 0.35 * score) & (sixth - G < 0.5 * score)
+        score = np.where(ok, score, 0.0)
+        if best is None:
+            best = (tops, score, np.full(len(tops), sk))
+        else:                                            # the spacing that scores best at each top
+            m = min(len(best[0]), len(tops))
+            take = score[:m] > best[1][:m]
+            best = (best[0][:m], np.where(take, score[:m], best[1][:m]), np.where(take, sk, best[2][:m]))
+    if best is None:
+        return []
+    tops, score, sks = best
+    i = np.flatnonzero((score[1:-1] >= score[:-2]) & (score[1:-1] > score[2:]) & (score[1:-1] >= floor)) + 1
+    out = []
+    for j in i[np.argsort(-score[i])]:
+        a, b, c = score[j - 1], score[j], score[j + 1]
+        den = a - 2 * b + c
+        top = float(tops[j] + (0.25 * (a - c) / den if den < -1e-9 else 0.0))
+        if all(abs(top - o[0]) >= 2 * s for o in out):
+            out.append((top, float(sks[j]), float(b)))
+    return out
+
+
+def staves(frames, smax=40.0, window=25, step=4):
+    """Five-line staves in a score: combs of five equally spaced horizontal lines (exactly five: ruled paper is not a staff),
+    found column by column with a matched filter, chained along x into staves, joined into systems where bar lines cross the
+    gap between them, with those bar lines. In the vocabulary of the strokes generators `staff` and `notes` (rect: x and the
+    first staff's top line, the staff length, down to the last staff's bottom line; positions are pixel centres, a line on
+    pixel row 56 is at 56.5):
+      systems  [{rect: [x, y, w, h], staves, lines: 5, spacing (px between lines), bars: [x…] (bar lines through the
+               system, its ends included where drawn), tops: [each staff's top line, at the staff's middle], pitch_err (px
+               the tops stray from equal steps), drift (px the lines fall (+) or climb (−) from the left end to the right),
+               ink (the lines' darkness, 0 paper … 1 black)}]
+      count, spacing (median), drift (median)
+    Read on the first frame; notes, beams, text and lines crossing the staves are tolerated (a median and a mean over a window
+    along each line, every line checked). None when there are no staves."""
+    g0 = grey(as_frames(frames)[0]).astype(np.float32)
+    H, W = g0.shape
+    if H < 12 or W < 2 * window:
+        return None
+    paper = float(np.median(g0))
+    D = np.clip(paper - g0, 0, None) if paper >= 0.5 else np.clip(g0 - paper, 0, None)   # ink darkness above the paper
+    half = window // 2
+    xs_all = list(range(half, W - half, step))
+    med = np.stack([np.median(D[:, x - half:x + half + 1], axis=1) for x in xs_all])
+    avg = np.stack([D[:, x - half:x + half + 1].mean(axis=1) for x in xs_all])
+    spac = _spacings(med, smax)
+    if not spac:
+        return None
+    # 1. combs per sampled column (the median survives notes and beams, the mean dense crossing lines: both are read)
+    cols = []
+    for ci, x in enumerate(xs_all):
+        cands = []
+        for prof in (med[ci], avg[ci]):
+            noise = float(np.median(np.abs(prof - np.median(prof))))
+            for s in spac:
+                cands += _combs_in(prof, s, max(0.02, 6 * noise))
+        cands.sort(key=lambda c: -c[2])
+        kept = []
+        for c in cands:
+            if all(abs(c[0] - k[0]) >= 2 * c[1] for k in kept):
+                kept.append(c)
+        cols += [(x, top, s, sc) for top, s, sc in kept]
+    if not cols:
+        return None
+    # 2. chained along x: a track follows a staff's top line as it drifts
+    tracks = []
+    for x, top, s, sc in sorted(cols):
+        best = None
+        for t in tracks:
+            if 0 < x - t["x"][-1] <= 8 * window and abs(top - t["top"][-1]) <= max(1.5, 0.35 * s) and abs(s - np.median(t["s"])) <= max(0.3, 0.1 * s):
+                if best is None or abs(top - t["top"][-1]) < abs(top - best["top"][-1]):
+                    best = t
+        if best is None:
+            best = {"x": [], "top": [], "s": []}
+            tracks.append(best)
+        best["x"].append(x)
+        best["top"].append(top)
+        best["s"].append(s)
+
+    # 3. a track's staff: it runs out from its samples, following the measured top (a scan steps a row at a time as it
+    # drifts), until a stretch where its line rows are paper (at most one of five inked, 2 spaces + 2 px long): notes,
+    # beams and crossing lines keep a staff whole, the paper between systems side by side splits it. Fragments of one staff
+    # merge; the top fitted as a straight line gives the reported top and the drift
+    def line_rows(top, s):
+        return [int(np.floor(top + k * s)) for k in range(5)]
+
+    pieces = []
+    for t in tracks:
+        if len(t["x"]) < 2:
+            continue
+        xs, tops = np.array(t["x"], float), np.array(t["top"], float)
+        s = float(np.median(t["s"]))
+        lv = [D[line_rows(tp, s), int(x)] for x, tp in zip(xs, tops) if 0 <= line_rows(tp, s)[0] and line_rows(tp, s)[-1] < H]
+        level = float(np.median(lv)) if lv else 0.0
+        if level <= 0:
+            continue
+        state = np.zeros(W, int)                            # 1 the lines are there, -1 paper, 0 unsure
+        clear = np.zeros(W, bool)                           # the lines stand clear of their gaps (not ink laid over everything)
+        for x in range(W):
+            ly = line_rows(float(np.interp(x, xs, tops)), s)
+            if ly[0] < 0 or ly[-1] >= H:
+                state[x] = -1
+                continue
+            n = int((D[ly, x] >= 0.5 * level).sum())
+            state[x] = 1 if n >= 3 else -1 if n <= 1 else 0
+            gy = [int(np.floor(float(np.interp(x, xs, tops)) + (k + 0.5) * s)) for k in range(4)]
+            clear[x] = n >= 3 and int((D[gy, x] >= 0.5 * level).sum()) <= 1
+        split = int(max(6, 2 * s + 2))
+        # past its first and last comb a staff goes on only where its lines stand clear (a fan's rays ink lines and gaps
+        # alike), then takes in the bar line it ends on
+        lo, hi = int(xs.min()), int(xs.max())
+        while lo > 0 and clear[max(0, lo - split):lo].any():
+            lo -= 1
+        while hi < W - 1 and clear[hi + 1:hi + 1 + split].any():
+            hi += 1
+        for _ in range(3):
+            if lo > 0 and state[lo - 1] == 1:
+                lo -= 1
+            if hi < W - 1 and state[hi + 1] == 1:
+                hi += 1
+        # inside, a paper stretch that long splits it too
+        cut, run = [lo], 0
+        for x in range(lo, hi + 1):
+            run = run + 1 if state[x] == -1 else 0
+            if run == split:
+                cut += [x - split, x + 1]
+        cut.append(hi)
+        for a_, b_ in zip(cut[::2], cut[1::2]):
+            on = np.flatnonzero(state[a_:b_ + 1] == 1)
+            if not len(on):
+                continue
+            x0, x1 = a_ + int(on[0]), a_ + int(on[-1])
+            inside = (xs >= x0 - step) & (xs <= x1 + step)
+            if x1 - x0 + 1 >= max(24, 8 * s) and inside.sum() >= 1:
+                pieces.append({"x0": x0, "x1": x1, "s": s, "xs": xs[inside], "tops": tops[inside], "lvl": level})
+    # fragments of one staff (two tracks over it) overlap or touch: merge them
+    pieces.sort(key=lambda f: f["x0"])
+    merged = []
+    for f in pieces:
+        m = next((k for k in merged if abs(k["s"] - f["s"]) <= max(0.3, 0.1 * f["s"]) and f["x0"] <= k["x1"] + 2
+                  and abs(np.interp(f["x0"], k["xs"], k["tops"]) - np.interp(f["x0"], f["xs"], f["tops"])) <= max(1.5, 0.35 * f["s"])), None)
+        if m is None:
+            merged.append(dict(f))
+            continue
+        m["x1"] = max(m["x1"], f["x1"])
+        order = np.argsort(np.concatenate([m["xs"], f["xs"]]), kind="stable")
+        m["xs"], m["tops"] = np.concatenate([m["xs"], f["xs"]])[order], np.concatenate([m["tops"], f["tops"]])[order]
+        m["lvl"] = max(m["lvl"], f["lvl"])
+    found = []
+    for f in merged:
+        fx, ft = f["xs"], f["tops"]
+        b, a = np.polyfit(fx, ft, 1) if len(fx) >= 2 and np.ptp(fx) > 0 else (0.0, float(ft.mean()))
+        # staff lines run level (a scan tilts a degree at most); rays of a fan that meet at a shallow angle make combs that slope
+        if abs(b) > 0.02:
+            continue
+        found.append({**f, "x0": f["x0"] + 0.5, "x1": f["x1"] + 0.5, "top": float(a + b * (f["x0"] + f["x1"] + 1) / 2), "b": float(b)})
+    # combs that overlap a staff a line or two off (notation beside it) give way to the one more columns found
+    found.sort(key=lambda f: -len(f["xs"]))
+    keep = []
+    for f in found:
+        if not any(abs(k["top"] - f["top"]) < 5 * f["s"] and min(k["x1"], f["x1"]) - max(k["x0"], f["x0"]) > 0.3 * min(k["x1"] - k["x0"], f["x1"] - f["x0"]) for k in keep):
+            keep.append(f)
+    found = keep
+    if not found:
+        return None
+    found.sort(key=lambda f: (f["top"], f["x0"]))
+
+    # 4. bar lines: columns inked from a staff's top line to its bottom line; staves of one extent, one under the other, are
+    # one system where such columns also cross the gap between them; a system's bars run through all its staves (a lone
+    # staff's must also stop at it: a stem runs on past one side)
+    def dark(f, x, y0, y1):
+        x = int(x)
+        ys = np.arange(max(0, int(np.floor(y0))), min(H, int(np.ceil(y1))))
+        return float((D[ys, x] >= 0.5 * f["lvl"]).mean()) if 0 <= x < W and len(ys) else 0.0
+
+    def staff_y(f, x):
+        return float(np.interp(x, f["xs"], f["tops"]))
+
+    for f in found:
+        f["barcols"] = [x for x in range(int(f["x0"]) - 2, int(f["x1"]) + 3) if dark(f, x, staff_y(f, x) - 0.5, staff_y(f, x) + 4 * f["s"] + 0.5) >= 0.9]
+
+    def same(u, v):
+        tol = max(4, 2 * u["s"])
+        return abs(u["x0"] - v["x0"]) <= tol and abs(u["x1"] - v["x1"]) <= tol and abs(u["s"] - v["s"]) <= max(0.3, 0.1 * u["s"])
+
+    systems, used = [], [False] * len(found)
+    for k, f in enumerate(found):
+        if used[k]:
+            continue
+        used[k] = True
+        sysf = [f]
+        while True:
+            u = sysf[-1]
+            # the nearest staff below in the same columns: it joins when it has the same extent and bars cross the gap
+            below = [j for j in range(len(found)) if not used[j] and found[j]["top"] > u["top"] + 4 * u["s"]
+                     and min(u["x1"], found[j]["x1"]) - max(u["x0"], found[j]["x0"]) > 0.5 * (u["x1"] - u["x0"])]
+            if not below:
+                break
+            j = min(below, key=lambda j: found[j]["top"])
+            v = found[j]
+            if not same(u, v):
+                break
+            shared = [x for x in u["barcols"] if any(abs(x - z) <= 1 for z in v["barcols"])]
+            if sum(1 for x in shared if dark(u, x, staff_y(u, x) + 4 * u["s"] + 0.5, staff_y(v, x) - 0.5) >= 0.8) < 2:
+                break
+            used[j] = True
+            sysf.append(v)
+        systems.append(sysf)
+    out = []
+    for sysf in systems:
+        f0, fl, s = sysf[0], sysf[-1], float(np.median([f["s"] for f in sysf]))
+        x0, x1 = float(np.median([f["x0"] for f in sysf])), float(np.median([f["x1"] for f in sysf]))
+        bars, run = [], []
+
+        def close(run):                                 # a bar's x: its columns weighted by their ink in a gap (only the bar inks there)
+            if run:
+                wts = np.array([max(float(D[min(H - 1, int(staff_y(f0, x) + 2.5 * s)), x]), 1e-6) for x in run])
+                bars.append(float((np.array(run) + 0.5) @ wts / wts.sum()))
+
+        for x in range(max(0, int(x0) - 2), min(W, int(x1) + 3)):
+            top, bot = staff_y(f0, x) - 0.5, staff_y(fl, x) + 4 * s + 0.5
+            ok = dark(f0, x, top, bot) >= 0.9
+            if ok:                                          # a bar stops at its system (a ray runs on), a lone staff's on both sides (a stem runs on past one)
+                above, below = dark(f0, x, top - 2 * s, top - 0.5 * s), dark(f0, x, bot + 0.5 * s, bot + 2 * s)
+                ok = (max if len(sysf) == 1 else min)(above, below) < 0.5
+            if ok:
+                if run and x - run[-1] > 1:
+                    close(run)
+                    run = []
+                run.append(x)
+        close(run)
+        tops = [f["top"] for f in sysf]
+        n = len(sysf)
+        pitch = (tops[-1] - tops[0]) / (n - 1) if n > 1 else 0.0
+        out.append({"rect": [_r(x0, 2), _r(tops[0], 2), _r(x1 - x0, 2), _r(tops[-1] + 4 * s - tops[0], 2)], "staves": n, "lines": 5,
+                    "spacing": _r(s, 2), "bars": [_r(v, 1) for v in bars], "tops": [_r(v, 2) for v in tops],
+                    "pitch_err": _r(max(abs(t - (tops[0] + k * pitch)) for k, t in enumerate(tops)), 2),
+                    "drift": _r(float(np.median([f["b"] for f in sysf])) * (x1 - x0), 2),
+                    "ink": _r(float(np.median([f["lvl"] for f in sysf])), 3)})
+    out.sort(key=lambda r: (r["rect"][1], r["rect"][0]))
+    return {"count": int(sum(o["staves"] for o in out)), "spacing": _r(float(np.median([o["spacing"] for o in out])), 2),
+            "drift": _r(float(np.median([o["drift"] for o in out])), 2), "systems": out}
+
+
 # ---------------------------------------------------------------- all still-image measures
 
 def measure(frames, centre=None, levels=None):
@@ -1184,4 +1485,5 @@ if __name__ == "__main__":
         pass
     if len(sys.argv) < 2:
         sys.exit("usage: python tools/metrics.py <image or gif>")
-    print(json.dumps(measure(load_frames(sys.argv[1])), indent=1))
+    fr = load_frames(sys.argv[1])
+    print(json.dumps({**measure(fr), "staves": staves(fr[:1])}, indent=1))

@@ -50,6 +50,12 @@ Reading the numbers (`tools/metrics.py` has every definition):
 - `convergence.points`: where many straight lines meet (a score's fan, a starburst, perspective): `x`, `y`, `rays` (the
   separate rays an arc about the point cuts; bundles count as one), `span` [a0, a1] in screen degrees (0 = right,
   counter-clockwise; [0, 360] for a starburst), `reach` p50 / p90 / max px. Draw the rays from that exact point.
+- `staves.systems` (a score): five-line staves fitted as combs, joined into systems where bar lines cross between them, in the
+  `staff` / `notes` generators' words: `rect` [x, y, w, h] (x and the first staff's top line, the length, down to the last
+  staff's bottom line; pixel centres, so a line on row 56 is 56.5), `staves`, `spacing`, `bars` [x…], `tops` per staff,
+  `drift` (px the lines fall left to right: a scan's tilt; past 0.5, one item per staff), `ink` (the lines' darkness: set
+  opacity). Under a dense crossing (a fan through the staves) staves come out in pieces: take the tops and spacing, check
+  extents and systems on the picture.
 - compare: the weights are in `metrics.json` `"weights"` (the region map counts most); `region.worst` names where the shape
   differs (ΔE 0.1 clear, 0.2+ a different shape). Scores from before this comparer (day 2) are not comparable with these.
 
@@ -482,8 +488,9 @@ lines.set({ each: { offset: (i, n, t) => [0, 6 * Math.sin(TAU * (t.phase - i / n
   by `|`, tokens `w h q e s t` + `.` dotted + `r` rest + `@n` the staff step (0 the bottom line, 1 the space above, 8 the top line of five;
   `@2,6` a chord), `[ … ]` beams a group (eighths and shorter beam per beat by default), `R` a whole-measure rest, `?` or a missing
   measure one drawn from `pick` (seeded), `-` empty; `range: [lo, hi]` walks unpitched heads, `stem: 'up'`, `staff: true` draws the
-  staff too. Heads are tilted filled ellipses (open for h, w), with stems, beams, flags, rests, dots and ledger lines. Measure a scan's
-  staves on clean columns: the lines sit on pixel rows (a row profile shows every second row dark); put rect there.
+  staff too. Heads are tilted filled ellipses (open for h, w), with stems, beams, flags, rests, dots and ledger lines. The trace's
+  `staves.systems` gives each system's `rect`, `staves`, `spacing` and `bars` ready to paste (`python tools/analyze.py arena-<id>`);
+  the lines sit on pixel rows (a row profile shows every second row dark at spacing 2).
 - The hand: `tremor` { amp px, wavelength, jitter, weight, boil fps }, `taper`, per-point pressure, `smooth` corners | smooth | fit with
   `tension` (curves.js: draw a line by its turning points). Draw-on: `trim`, `stagger` 1 (one path after another), `pace` 'length' (a
   plotter), or a `trim` formula per path for any order and timing.

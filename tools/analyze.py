@@ -12,8 +12,9 @@ From tools/metrics.py (see its docstrings for every number): `edges` (hardness 0
 `orientation` (rose, dominant angles, linearity, parallel, radial / tangential / spiral), `palette_stats`
 (colours that matter, chroma, colourfulness, label), `strokes` (width, curvature, density, line_likeness),
 `grain` (amplitude and size in flat areas), `pixel_grid`, `motion_type` (still | rotate | translate | pulse |
-flicker | flow); then `hints` in the foundation's words and `vibe_guess` (top three of the 13 vibes, with how
-sure it is).
+flicker | flow), `convergence`, `staves` (a score's five-line staves: each system's rect and bar lines for the strokes
+`staff` / `notes` generators); then `hints` in the foundation's words and `vibe_guess` (top three of the 13 vibes,
+with how sure it is).
 """
 import argparse, json, sys
 
@@ -150,6 +151,7 @@ def analyze(path):
     # the measures of tools/metrics.py, on up to three frames spread over the piece
     pick = [frames[round(i * (len(frames) - 1) / 2)] for i in range(3)] if len(frames) >= 3 else frames
     t.update(M.measure(pick, centre=(cx, cy)))
+    t["staves"] = M.staves(pick[:1])                     # a score's staves and bar lines (the reference only: not in compare)
     if n_total > 1:
         step = (n_total - 1) / max(len(frames) - 1, 1)          # frames_of() spreads long gifs over 120 frames
         mt = M.motion_type(g[:40], m, cx, cy, step=step)
@@ -250,6 +252,15 @@ def measure_hints(t):
         rch = pt["reach"]
         out.append(f"lines converge at ({pt['x']:.0f}, {pt['y']:.0f}): {fan}, at least {pt['rays']} separate rays (bundles merge), "
                    f"reaching {rch['p50']:.0f} px (p90 {rch['p90']:.0f}): draw them from that point (strokes rays: origin, count, span, reach)")
+    st = t.get("staves") or {}
+    if st.get("systems"):
+        sy, n = st["systems"], len(st["systems"])
+        out.append(f"{st['count']} five-line staves in {n} system{'s' if n != 1 else ''}, {st['spacing']:g} px between lines: one strokes "
+                   f"generator per system, {{\"shape\": \"staff\", \"rect\", \"staves\", \"spacing\", \"bars\"}} from staves.systems (\"notes\" takes "
+                   f"the same keys, \"staff\": true draws the staff too); the first: rect {sy[0]['rect']}, staves {sy[0]['staves']}, bars {sy[0]['bars']}")
+        if abs(st.get("drift") or 0) >= 0.5:
+            out.append(f"staff lines drift {st['drift']:+.1f} px from left to right (the scan's tilt): one item per staff (staves 1) where "
+                       "it shows; each rect's top is the staff's at its middle")
     lab, n = p.get("label"), p.get("count")
     cols = p.get("colours") or []
     two = p.get("two_tone") or 0

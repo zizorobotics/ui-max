@@ -136,7 +136,8 @@ tools/
   analyze.py, compare.py   reference analysis (trace.json: measures, hints in the foundation's words, vibe guess) and
                   comparison (sims, an 8×8 OKLab ΔE region map, deltas: what to change, most important first)
   metrics.py      the comparer's measures for both: edge hardness, orientation, palette, strokes, grain, pixel grid,
-                  print screen, gradient stops, motion type
+                  print screen, gradient stops, motion type, convergence; staves (a score's five-line combs, systems, bar
+                  lines; analyze only)
   pixelgrid.py    pixel art as data: the art pixels as ASCII, row runs, sprites with their origins
   boxes.py        flat pieces measured: every mark's sub-pixel ink box (for glyph boxes and shape rects), sub-pixel edges
                   along a row or column, the exact colours
