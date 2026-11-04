@@ -59,6 +59,7 @@ lib/engine/
   shading.js      litPipeline, lights, LIT_WGSL, the procedural environment (env_sample, presets) and envImage
   text.js         textTexture, glyphAtlas, asciiPass, textOverlay, layoutText (per-glyph metrics, kerning, wrap), glyphLayer (instanced, per-glyph transforms)
   textsdf.js      jumpFlood / jumpFloodSDF (GPU distance fields from masks), textSDF, maskSDF, text3d (extruded bevelled letters via sdfPass), glint, amiga
+  looks.js        relief (a heightfield under a raking lamp), gradientMap (luma through colour ramps: thermal, duotone, riso)
   post.js         screenPass, display/blit/tone/onebit/silver/blur/bloom/dither/halftone/xerox/crt/lens, fxaa, chain, grade, sharpen, pixelate, posterize, threshold, scanlines, vhs, glitch
   params.js       packParams: JS object → WGSL uniform struct
   random.js       seeded CPU rng and noise
@@ -118,7 +119,7 @@ search is one flat loop). Keep both. Never test device loss with `about:gpucrash
 
 ## Status
 
-Built and tested on the RTX 5090: 71 GPU tests and 55 unit tests green. Demos: `particle-field` (code piece), `sdf-eye`,
+Built and tested on the RTX 5090: 73 GPU tests and 55 unit tests green. Demos: `particle-field` (code piece), `sdf-eye`,
 `ink-fluid`, `lit-tube`, `physarum` (document), `_template` (document). Measured: 1M particles emit + simulate + draw
 ≈ 1 ms; the eye at 1280×720 ≈ 0.8 ms; 20k boids with three neighbour rules ≈ 0.8 ms per frame.
 

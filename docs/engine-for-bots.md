@@ -291,7 +291,11 @@ Bahnschrift'`), Segoe UI Black, Haettenschweiler, Century Gothic, Franklin Gothi
 `tone` · `onebit` · `silver` (film grain as developing crystals) · `blur` · `bloom` · `dither` · `halftone` · `xerox`
 (toner on a drum) · `crt` · `lens` · `fxaa` · `grade` · `sharpen` · `pixelate` · `posterize` · `threshold` · `scanlines` ·
 `vhs` · `glitch` · `glint` (a star filter on highlights: `threshold`, `points` 4/6/8, `length`, `angle`) · `amiga` (a 4-bit or listed
-palette with ordered dither and chunky cells) · `display` (tone map + sRGB + dither, to the canvas).
+palette with ordered dither and chunky cells) · `relief` (a heightfield under a raking lamp: lace, embossing, paper relief;
+`height` (default: the image's luma), `strength`, `azimuth`, `elevation`, `ambient`, `sheen`, `cavity`, `albedo`; flat paper keeps its
+colour exactly) · `gradientMap` (luma through a colour ramp: `map` thermal, ironbow, inferno, magma, viridis, nightvision, sepia,
+blueprint, riso, mono, or `stops: ['#..', …]` / `[[pos, '#..'], …]`; `quantize` n bands it like a thermal camera) ·
+`display` (tone map + sRGB + dither, to the canvas).
 `post.chain(graph, src, [['bloom', {...}], ['silver', {...}]])` threads them.
 
 ## Diagnosing
