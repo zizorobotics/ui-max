@@ -2,14 +2,16 @@
 //   node tools/test-gpu.mjs [--headed] [--filter name]
 import puppeteer from 'puppeteer-core';
 import { startServer, findBrowser } from './browser.mjs';
+import { withGpuLock } from './gpu-lock.mjs';
 
 const headed = process.argv.includes('--headed');
 const fi = process.argv.indexOf('--filter');
 const filter = fi > 0 ? process.argv[fi + 1] : '';
+await withGpuLock(`gpu tests${filter ? ` (${filter})` : ''}`, async () => {
 const server = await startServer();
 const browser = await puppeteer.launch({
   executablePath: findBrowser(), headless: headed ? false : 'new', protocolTimeout: 600000,
-  args: ['--enable-unsafe-webgpu', '--enable-features=Vulkan', '--ignore-gpu-blocklist', '--no-first-run', '--mute-audio', '--window-size=1280,900'],
+  args: ['--enable-unsafe-webgpu', '--enable-features=Vulkan', ...(process.env.USE_DXC ? ['--enable-dawn-features=use_dxc'] : []), '--ignore-gpu-blocklist', '--no-first-run', '--mute-audio', '--window-size=1280,900'],
 });
 const page = await browser.newPage();
 page.on('console', (m) => {
@@ -29,3 +31,4 @@ for (const r of results) {
 console.log(`\n${results.length - fail} passed, ${fail} failed`);
 if (!headed) { await browser.close(); server.close(); }
 process.exitCode = fail ? 1 : 0;
+});

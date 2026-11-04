@@ -187,15 +187,22 @@ export const tests = {
       emit: `fn emit(k: u32, r: vec3f, r2: vec3f) -> Particle { var p: Particle; p.pos = sphere_dir(r.xy) * (0.4 + 0.6 * pow(r.z, 0.5)); p.vel = vec3f(0.0); p.life = 2.0 + 4.0 * r2.x; p.color = vec4f(1.0); p.misc = vec4f(1.0, 0.6 + 0.8 * r2.z, 0.0, r2.x); return p; }`,
       update: `fn update(p: ptr<function, Particle>, dt: f32) { let q = (*p).pos; let flow = curl3(q * 1.3 + vec3f(0.0, 0.0, F.time * 0.15), 0.02) * U.swirl; (*p).vel = mix((*p).vel, flow - q * U.pull, 0.08); (*p).pos += (*p).vel * dt * U.speed;
         let fade = smoothstep(0.0, 0.3, (*p).age) * smoothstep((*p).life, (*p).life - 1.0, (*p).age); (*p).misc.y = (0.6 + 0.8 * (*p).misc.w) * fade; }` });
+    const trace = [];
+    ps.debugCounters = new Buffer(e, { label: 'cnt-snap', size: 640, usage: BufferUsage.COPY_DST | BufferUsage.COPY_SRC });
     for (let f = 0; f < 12; f++) {
       const g = e.beginFrame({ frame: f, time: f / 30, dt: 1 / 30 }, null, { offscreen: true });
       ps.emit(12000); ps.step(g, { dt: 1 / 30, frame: f });
       g.pass('draw', { color: [{ handle: g.canvas }] }, (pass) => ps.draw(pass, { target: 'rgba8unorm' }));
       e.endFrame(g);
+      const cf = await ps.counts();
+      const snap = new Uint32Array(await ps.debugCounters.read());
+      trace.push(`f${f}: after emit: dead ${snap[64]} alive (${snap[65]}, ${snap[66]}) dispatch ${snap[80 + 64]} | after sim: alive (${snap[1]}, ${snap[2]}) | end: alive ${cf.alive} (${cf.lists}) dead ${cf.dead}`);
+      assert(cf.alive === 12000 * (f + 1) && cf.dead + cf.alive === 2_000_000, trace.join('\n'));
     }
     await e.shaders.check();
-    const sf = new Float32Array(await ps.state.read(0, 262144 * 64));
-    let nan = 0; for (let i = 0; i < sf.length; i++) if (sf[i] !== sf[i]) nan++;
+    const sf = new Float32Array(await ps.state[ps.drawList].read(256, 262144 * 96));
+    // the last vec4 of a slot holds integers (kind, seed, flags, cell) whose bit patterns may read as NaN: skip it
+    let nan = 0; for (let i = 0; i < sf.length; i++) if ((i % 24) < 20 && sf[i] !== sf[i]) nan++;
     const c = await ps.counts();
     assert(nan === 0, `${nan} NaN words in the first 262144 slots`);
     assert(c.alive === 144000 && c.dead + c.alive === 2_000_000, `counts ${JSON.stringify(c)}`);

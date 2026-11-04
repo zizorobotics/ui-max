@@ -106,7 +106,7 @@ $('#play').onclick = () => { if ($('#play').classList.toggle('paused')) { api.pa
 $('#prev').onclick = () => { api.step(-1); $('#play').classList.add('paused'); $('#play').textContent = 'play'; };
 $('#next').onclick = () => { api.step(1); $('#play').classList.add('paused'); $('#play').textContent = 'play'; };
 $('#reset').onclick = () => { api.reset(); api.seek(0); };
-$('#fit').onclick = () => frame.contentWindow.dispatchEvent(new KeyboardEvent('keydown', { key: 'f' }));
+$('#fit').onclick = () => api.fit();
 $('#timeline').oninput = (e) => { api.pause(); $('#play').classList.add('paused'); $('#play').textContent = 'play'; api.seek(+e.target.value); };
 $('#frameNo').onchange = (e) => { api.pause(); $('#play').classList.add('paused'); $('#play').textContent = 'play'; api.seek(+e.target.value); };
 $('#tier').onchange = () => load(); $('#seed').onchange = () => load(); $('#reload').onclick = () => load();

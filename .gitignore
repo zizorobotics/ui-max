@@ -5,6 +5,7 @@ node_modules/
 dist/
 renders/
 *.log
+tools/.gpu.lock
 
 # the collection's bulk lives in the backup folder (Documents\Backups), not in git:
 # originals, extracted frames, previews and contact sheets. The JSON (meta, trace, channel, manifest) is tracked.
