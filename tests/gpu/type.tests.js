@@ -667,4 +667,90 @@ export const tests = {
     assert(sum / (W * H) < 0.01 && big < 0.6, `warped distance vs warped coverage: mean difference ${(sum / (W * H)).toFixed(4)}, largest ${big.toFixed(3)}`);
     cov.destroy(); dist.destroy(); pair.destroy(); pairCov.destroy();
   },
+
+  async 'type: glyph grow moves every edge by its px (negative thins) and keeps a measured box, the grown ink filling it; the field reaches at the box fit\'s scale'() {
+    const e = await engine(16, 16);
+    const W = 220, H = 140;
+    const draw = async (layer) => {
+      const out = persistent(e, 'grow', 'rgba16float', W, H);
+      const g = e.beginFrame({ frame: 0, time: 0 }, null, { offscreen: true });
+      layer.render(g, { target: g.import('out', out), load: 'clear', clear: { r: 0, g: 0, b: 0, a: 0 } });
+      e.endFrame(g); await e.shaders.check();
+      const rb = await readTex(e, out); out.destroy(); return rb;
+    };
+    const al = (rb, x, y) => texel(rb, x, y)[3];
+    // sub-pixel edges where coverage passes ½ along a row or a column (pixel centres at k + 0.5; a pixel at exactly ½ is the edge)
+    const edgesX = (rb, y) => { const o = []; for (let x = 1; x < W; x++) { const p = al(rb, x - 1, y), q = al(rb, x, y); if ((p < 0.5) !== (q < 0.5)) o.push(x - 0.5 + (0.5 - p) / (q - p)); } return o; };
+    const edgesY = (rb, x) => { const o = []; for (let y = 1; y < H; y++) { const p = al(rb, x, y - 1), q = al(rb, x, y); if ((p < 0.5) !== (q < 0.5)) o.push(y - 0.5 + (0.5 - p) / (q - p)); } return o; };
+    const f2 = (v) => v.map((x) => x.toFixed(2)).join(', ');
+    // no box: an I's four edges move out by grow
+    const bar = async (grow) => { const l = glyphLayer(e, { text: 'I', font: '900 80px "Arial Black"', position: [110, 70], color: [1, 1, 1], grow }); const rb = await draw(l); l.destroy(); return rb; };
+    const I0 = await bar(0), xs0 = edgesX(I0, 70), ys0 = edgesY(I0, Math.round((xs0[0] + xs0[1]) / 2));
+    for (const g of [3, -2]) {
+      const Ig = await bar(g), xs = edgesX(Ig, 70), ys = edgesY(Ig, Math.round((xs0[0] + xs0[1]) / 2));
+      const moved = [xs0[0] - xs[0], xs[1] - xs0[1], ys0[0] - ys[0], ys[1] - ys0[1]];
+      assert(xs.length === 2 && ys.length === 2 && moved.every((m) => Math.abs(m - g) < 0.25), `grow ${g}: the I's left, right, top and bottom edges moved ${f2(moved)} px (want ${g}; x ${f2(xs0)} → ${f2(xs)}, y ${f2(ys0)} → ${f2(ys)})`);
+    }
+    // a box: the grown ink fills what the plain fit fills. Canvas's ink box for these faces runs a pixel or more wide, so the
+    // plain fit sits a little inside the box; the grown edge is then exactly the plain one, the fit shrunk by 2·grow, moved out
+    // by grow: c + (e0 − c)·(span − 2g)/span ± g
+    const outer = (rb, row) => { const xs = edgesX(rb, row), ys = edgesY(rb, Math.round((xs[0] + xs[1]) / 2)); return { xs, edges: [xs[0], xs[xs.length - 1], ys[0], ys[ys.length - 1]] }; };
+    const predict = (b, e0, g) => e0.map((v, k) => { const lo = b[k < 2 ? 0 : 1], hi = b[k < 2 ? 2 : 3], c = (lo + hi) / 2; return c + (v - c) * (hi - lo - 2 * g) / (hi - lo) + (k % 2 ? g : -g); });
+    const box = [40, 20, 180, 120];
+    let ref = null;
+    for (const g of [0, 4, -2]) {
+      const l = glyphLayer(e, { text: 'H', font: '900 200px "Arial Black"', box, color: [1, 1, 1], grow: g });
+      const { xs, edges } = outer(await draw(l), 45);
+      l.destroy();
+      const stem = xs[1] - xs[0];
+      if (g === 0) {
+        ref = { edges, stem };
+        assert(xs.length === 4 && edges.every((v, k) => Math.abs(v - box[[0, 2, 1, 3][k]]) < 1.25), `grow 0: the H's outer edges ${f2(edges)} sit on the box ${box}`);
+        continue;
+      }
+      const want = predict(box, ref.edges, g);
+      assert(xs.length === 4 && edges.every((v, k) => Math.abs(v - want[k]) < 0.25), `grow ${g}: the H's outer edges ${f2(edges)}, want ${f2(want)} (grow 0: ${f2(ref.edges)})`);
+      const stemWant = ref.stem * (box[2] - box[0] - 2 * g) / (box[2] - box[0]) + 2 * g;
+      assert(Math.abs(stem - stemWant) < 0.3, `grow ${g}: the left stem is ${stem.toFixed(2)} px wide, want ${stemWant.toFixed(2)} (${ref.stem.toFixed(2)} at grow 0)`);
+    }
+    // a 400 px I stretched into a 40 × 30 box (0.08 target px per atlas px down, 0.4 across): the field reaches ten times as
+    // far, so grow still lands (an I: a grown H closes its counter at 6 px, and its outline then dips over it, as it should)
+    const fbox = [90, 50, 130, 80], farOpts = { text: 'I', font: '900 400px "Arial Black"', box: fbox, color: [1, 1, 1] };
+    const flat = glyphLayer(e, farOpts), far0 = outer(await draw(flat), 57).edges;
+    flat.destroy();
+    const far = glyphLayer(e, { ...farOpts, grow: 3 });
+    const far3 = outer(await draw(far), 57).edges, want3 = predict(fbox, far0, 3);
+    assert(far.spread >= (3 + 2) / 0.12 && far3.every((v, k) => Math.abs(v - want3[k]) < 0.25),
+      `a 400 px I in a 40 × 30 box, grow 3: spread ${far.spread} atlas px, outer edges ${f2(far3)}, want ${f2(want3)} (grow 0: ${f2(far0)})`);
+    // a driver growing past the field rebuilds it (in steps of 8 atlas px) and still keeps the box
+    const before = far.spread;
+    far.set({ grow: 6 });
+    const far6 = outer(await draw(far), 57).edges, want6 = predict(fbox, far0, 6);
+    assert(far.spread > before && far6.every((v, k) => Math.abs(v - want6[k]) < 0.25), `grow 6: spread ${before} → ${far.spread}, outer edges ${f2(far6)}, want ${f2(want6)}`);
+    far.destroy();
+    // without grow the field is what it was (K's grid letters, Consolas 200 px into 19 × 26 px boxes with a 0.8 outline,
+    // keep their spread 8); with it, the reach follows the fit (here 0.18 target px per atlas px: 2 px of grow need ~40)
+    const kbox = { text: 'K', font: '700 200px Consolas', box: [100, 50, 119, 76], color: [1, 1, 1], outline: 0.8, outlineColor: [1, 1, 1] };
+    const kPlain = glyphLayer(e, kbox), kGrown = glyphLayer(e, { ...kbox, grow: 2 }), kAsked = glyphLayer(e, { ...kbox, spread: 24, grow: 2 });
+    assert(kPlain.spread === 8 && kGrown.spread >= 36 && kAsked.spread === kGrown.spread,
+      `spread: ${kPlain.spread} without grow (8), ${kGrown.spread} with grow 2 (≥ 36), ${kAsked.spread} when 24 was asked (raised to what grow needs)`);
+    kPlain.destroy(); kGrown.destroy(); kAsked.destroy();
+    // the distance output grows the same edge: its zero where coverage passes ½
+    const dist = glyphLayer(e, { text: 'I', font: '900 80px "Arial Black"', position: [110, 70], grow: 3, output: 'distance' });
+    const D = await draw(dist), cov3 = edgesX(await bar(3), 70);
+    let xd = -1; for (let x = 1; x < W; x++) { const d0 = texel(D, x - 1, 70)[0], d1 = texel(D, x, 70)[0]; if (d0 > 0 && d1 <= 0) { xd = x - 0.5 + d0 / (d0 - d1); break; } }
+    assert(Math.abs(xd - cov3[0]) < 0.35, `distance output, grow 3: zero at x ${xd.toFixed(2)}, coverage ½ at ${cov3[0].toFixed(2)}`);
+    dist.destroy();
+    // what cannot grow says so
+    let threw = null;
+    const bmp = glyphLayer(e, { text: 'I', font: '700 40px Arial', mode: 'bitmap', grow: 2 }), bout = persistent(e, 'bitmap', 'rgba16float', W, H);
+    const bg = e.beginFrame({ frame: 0, time: 0 }, null, { offscreen: true });
+    try { bmp.render(bg, { target: bg.import('out', bout), load: 'clear' }); } catch (err) { threw = err; }
+    bg.pass('noop', { color: [{ handle: bg.canvas }] }, () => {});
+    e.endFrame(bg); bout.destroy(); bmp.destroy();
+    assert(threw && /grow needs mode 'sdf'/.test(threw.message), threw?.message);
+    threw = null;
+    try { glyphLayer(e, { text: 'I', font: '700 40px Arial', box: [0, 0, 10, 30], grow: 6 }); } catch (err) { threw = err; }
+    assert(threw && /grow 6 px leaves no room in the box/.test(threw.message), threw?.message);
+  },
 };

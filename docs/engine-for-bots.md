@@ -114,7 +114,8 @@ the reference's whole length (`node tools/recipes.mjs verify` re-measures; a cod
   (strokes are placed point by point; template letters in unit space help).
 - **flat editorial**: `kunst-tunnels` (0.989, 88: blocks and nested tunnels as `shape` data, every letter a `glyphs` box,
   the gif's hold, cut and quarter turns in one shader), `talk-normal` (0.939). Measure every edge off the reference; nested
-  outlines often step by a fixed ratio (a tunnel). `glyphs` fitted to measured boxes, fragment by fragment; blocks, rays, rules,
+  outlines often step by a fixed ratio (a tunnel). `glyphs` fitted to measured boxes, fragment by fragment (`grow` gives a
+  lighter stand-in face the original's weight); a group turned or moved as a whole: a layer and an `image` system; blocks, rays, rules,
   stars, arcs and dotted grids as `shape` data with exact edges; `display: flat`.
 - **op & warp**: `glossy-lattice-cube` (0.833, 60: an `instances` lattice combed by a curl flow, with `ssao`),
   `flow-lattice-cube` (0.786, 55, a code piece). Strokes `waves`, `hatch`, `flow` for line fields.
@@ -692,6 +693,7 @@ post.copyGeneration(graph, photo, { cell: 4.5, screen: 'random', soften: [0.8, 2
 ```js
 const L = ctx.layoutText({ text: 'talk normal', font: '400 120px Impact', maxWidth: 400, align: 'center' }); // glyphs[i]: ch, x, y (baseline), advance, bbox
 const word = ctx.glyphLayer({ text: 'talk', font: '400 160px Impact', box: [128, 232, 365, 310], color: '#000' }); // ink fitted to a box measured in the reference
+// grow: 2 (px, negative thins): a stand-in face as heavy as the original, its ink still filling the box
 word.glyph(2, { rotate: 12, offset: [0, -20], opacity: 0.6 });   // one glyph (ink glyphs; spaces skipped)
 word.render(graph, { target: hdr });                              // pixels, y down, over what is there
 // motion: [{ type: 'wave', amp: [0, 20], cycles: 1 }, { type: 'enter', progress, stagger: 0.5, from: [0, 80], opacity: 0 },
@@ -748,6 +750,11 @@ brush.render(graph, { target: hdr, depth: graph.depthTexture('z'), mask: inkHand
   - `{ "type": "glyphs", "text": "…", "font": "…", "box": [x0, y0, x1, y1], "motion": [...] }`; the box is the **unrotated**
     ink box (a `rotate` turns it about its centre afterwards: for a word turned on screen, convert the on-screen box first);
     `"gamma": "srgb"` for type from a 2D tool; `python tools/boxes.py arena-<id> boxes x0 y0 x1 y1` prints the boxes;
+  - `"grow": 2` (px on screen, negative thins) weights a stand-in face to the original's stems: every edge moves out along the
+    glyph's distance field, and with a `box` the fit shrinks by 2 × grow so the grown ink still fills the measured box (measure
+    a stem, grow by half the difference). The field's reach follows the fit, so a 400 px face fitted to a 40 px box grows as far
+    as a 40 px one (up to 128 atlas px; a driver on grow rebuilds the field a few times as it outgrows it). Canvas's ink box
+    runs a pixel or so wide on some faces (Arial Black), so a plain fit can sit that much inside the box; grow keeps that offset;
   - `{ "type": "text3d", "text": "HAVOK", "font": "…", "material": { "preset": "chrome" }, "env": { "preset": "chrome90s" } }`,
     with `"mask": "@logo"` (an image) or `"mask": "@ink"` (a layer drawn earlier in the document).
   - Complete ones: `recipes/chrome-logo/interference.json`, `recipes/editorial-poster/talk-normal.json`, `sketches/demo/letters-doc`.

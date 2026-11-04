@@ -81,7 +81,7 @@ lib/engine/
   feedback.js     History (ping-pong), Accumulator, trail / slitscan passes
   sdf.js          sdfPass (raymarch with camera, depth, lights), bakeSDF (mesh → 3D texture)
   shading.js      litPipeline, lights, LIT_WGSL, the procedural environment (env_sample, presets, stops: airbrushed bands by elevation) and envImage
-  text.js         textTexture, glyphAtlas, asciiPass, textOverlay, layoutText (per-glyph metrics, kerning, wrap), glyphLayer (instanced, per-glyph transforms; output coverage or signed distance)
+  text.js         textTexture, glyphAtlas, asciiPass, textOverlay, layoutText (per-glyph metrics, kerning, wrap), glyphLayer (instanced, per-glyph transforms; output coverage or signed distance; grow along the field, the box fit kept)
   textsdf.js      jumpFlood / jumpFloodSDF (GPU distance fields from masks), textSDF, maskSDF, text3d (extruded bevelled letters via sdfPass, from fonts, images or layers every frame; grow, deform, side stripes), glint, amiga
   warp.js         warp: a layer (or the image) pushed through a seekable noise or curl field, windowed, with echo copies at earlier times in colour bands
   shapes.js       2D shapes as data: one instanced quad per shape, signed distance + arc length per pixel, exact box-filtered coverage,
