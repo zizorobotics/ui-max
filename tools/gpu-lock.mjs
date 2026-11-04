@@ -11,7 +11,9 @@ import { ROOT } from './browser.mjs';
 export const LOCK_FILE = join(ROOT, 'tools', '.gpu.lock');
 const STALE_MS = 30_000, HEARTBEAT_MS = 5_000;
 
+let held = 0;   // re-entrant within one process: a tool that holds the lock may call another that asks for it
 export async function withGpuLock(note, fn, { timeoutMs = 30 * 60_000 } = {}) {
+  if (held > 0) { held++; try { return await fn(); } finally { held--; } }
   const t0 = Date.now();
   let announced = false;
   for (;;) {
@@ -35,7 +37,8 @@ export async function withGpuLock(note, fn, { timeoutMs = 30 * 60_000 } = {}) {
     }
   }
   const beat = setInterval(() => { try { const now = new Date(); utimesSync(LOCK_FILE, now, now); } catch {} }, HEARTBEAT_MS);
-  const release = () => { clearInterval(beat); try { unlinkSync(LOCK_FILE); } catch {} };
+  const release = () => { clearInterval(beat); held = 0; try { unlinkSync(LOCK_FILE); } catch {} };
   process.once('exit', release);
+  held = 1;
   try { return await fn(); } finally { release(); }
 }

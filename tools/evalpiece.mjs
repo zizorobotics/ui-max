@@ -4,12 +4,14 @@
 import puppeteer from 'puppeteer-core';
 import { resolve, relative } from 'node:path';
 import { startServer, findBrowser, ROOT } from './browser.mjs';
+import { withGpuLock } from './gpu-lock.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name, dflt) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : dflt; };
 const positional = args.filter((a, i) => !a.startsWith('--') && (i === 0 || !args[i - 1].startsWith('--')));
 const [sketch, snippet] = positional;
 if (!sketch || !snippet) { console.error('usage: node tools/evalpiece.mjs <sketch dir> [--tier t] [--flags a=1&b=2] "<async js body using __piece>"'); process.exit(1); }
+await withGpuLock(`evalpiece ${sketch}`, async () => {
 const server = await startServer();
 const browser = await puppeteer.launch({ executablePath: findBrowser(), headless: 'new', protocolTimeout: 1800000,
   args: ['--enable-unsafe-webgpu', '--enable-features=Vulkan', '--ignore-gpu-blocklist', '--no-first-run', '--mute-audio'] });
@@ -23,3 +25,4 @@ await page.waitForFunction(() => window.__piece != null, { timeout: 120000 });
 const result = await page.evaluate(async (code) => { const fn = new Function('__piece', `return (async () => { ${code} })()`); return await fn(window.__piece); }, snippet);
 console.log(JSON.stringify(result, null, 1));
 await browser.close(); server.close();
+});

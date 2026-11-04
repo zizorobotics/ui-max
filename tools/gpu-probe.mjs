@@ -3,8 +3,10 @@
 //   node tools/gpu-probe.mjs [--headed]
 import puppeteer from 'puppeteer-core';
 import { startServer, findBrowser } from './browser.mjs';
+import { withGpuLock } from './gpu-lock.mjs';
 
 const headed = process.argv.includes('--headed');
+await withGpuLock('gpu-probe', async () => {
 const server = await startServer();
 const browser = await puppeteer.launch({
   executablePath: findBrowser(),
@@ -68,3 +70,4 @@ const result = await page.evaluate(async () => {
 console.log(JSON.stringify(result, null, 2));
 await browser.close();
 server.close();
+});

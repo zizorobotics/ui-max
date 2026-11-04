@@ -9,6 +9,7 @@ import { join, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 import { startServer, findBrowser, ROOT } from './browser.mjs';
+import { withGpuLock } from './gpu-lock.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name, dflt) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : dflt; };
@@ -22,7 +23,11 @@ function parseFrames(s) {
   return s.split(',').map(Number);
 }
 
-export async function capture({ sketch, frames = null, tier = 'master', seed = null, fps = null, video = false, outDir = null, headed = false, params = {}, probe = false, delay = 0, offscreen = false }) {
+// one browser on the GPU at a time: every capture waits for the GPU lock (re-entrant, so compress can call it)
+export async function capture(opts) {
+  return withGpuLock(`capture ${relative(ROOT, opts.sketch).split('\\').join('/')}`, () => captureLocked(opts));
+}
+async function captureLocked({ sketch, frames = null, tier = 'master', seed = null, fps = null, video = false, outDir = null, headed = false, params = {}, probe = false, delay = 0, offscreen = false }) {
   const server = await startServer();
   const browser = await puppeteer.launch({ executablePath: findBrowser(), headless: headed ? false : 'new', protocolTimeout: 1800000,
     args: ['--enable-unsafe-webgpu', '--enable-features=Vulkan', '--ignore-gpu-blocklist', '--no-first-run', '--mute-audio'] });

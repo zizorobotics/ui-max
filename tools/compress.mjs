@@ -8,12 +8,15 @@ import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 import { startServer, findBrowser, ROOT } from './browser.mjs';
 import { capture } from './capture.mjs';
+import { withGpuLock } from './gpu-lock.mjs';
 import { COST_FACTORS, FRAME_BUDGET_MS, TIERS } from '../lib/engine/quality.js';
 
 const args = process.argv.slice(2);
 const opt = (name, dflt) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : dflt; };
 
-export async function measure(sketch, { bench = 90 } = {}) {
+// measuring runs a browser on the GPU: it waits for the GPU lock like every GPU tool
+export async function measure(sketch, opts = {}) { return withGpuLock(`measure ${sketch}`, () => measureLocked(sketch, opts)); }
+async function measureLocked(sketch, { bench = 90 } = {}) {
   const server = await startServer();
   const browser = await puppeteer.launch({ executablePath: findBrowser(), headless: 'new', protocolTimeout: 1800000,
     args: ['--enable-unsafe-webgpu', '--enable-features=Vulkan', '--ignore-gpu-blocklist', '--no-first-run', '--mute-audio'] });
@@ -68,7 +71,9 @@ const PLAYER = `// picks the live piece when this device can run it, else the ba
 })();
 `;
 
-export async function compress(sketch, { targets = ['web', 'mobile'], frames = null, bench = 90, out = null } = {}) {
+// the whole compression holds the GPU lock once (measure and capture inside re-enter it)
+export async function compress(sketch, opts = {}) { return withGpuLock(`compress ${sketch}`, () => compressLocked(sketch, opts)); }
+async function compressLocked(sketch, { targets = ['web', 'mobile'], frames = null, bench = 90, out = null } = {}) {
   sketch = resolve(sketch);
   const name = basename(sketch);
   const outDir = resolve(out ?? join(ROOT, 'dist', name));

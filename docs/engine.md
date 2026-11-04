@@ -79,7 +79,8 @@ tools/
   evalpiece.mjs   run a JS snippet against a loaded piece on the GPU
   curve.mjs       a driver or an easing as a PNG: value over the loop, keys and handles, velocity (no GPU)
   recipes.mjs     the recipe library: list (by vibe, family), show, new (a piece derived from a recipe), check (vibe tags)
-  gpu-lock.mjs    one browser on the GPU at a time (every tool above runs under it)
+  gpu-lock.mjs    one browser on the GPU at a time: test-gpu, capture, inspect, evalpiece, shot, compress and gpu-probe all
+                  wait for it (re-entrant within one process, so compress can call capture)
   gpu-probe.mjs   what this machine's GPU stack supports
   analyze.py, compare.py   reference analysis (trace.json) and comparison metrics
 tests/
