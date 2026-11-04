@@ -16,6 +16,9 @@ derive from; code is the escape hatch. Both run, capture, inspect and compress t
    measures below, then `hints` in the foundation's words and `vibe_guess` (top three, `confidence` high or low). Read it
    before writing a line, and look at the reference itself: hints and the vibe guess are suggestions (letters are not
    measured). Pixel art: `python tools/pixelgrid.py arena-<id>` prints the art pixels, row runs and sprites with origins.
+   Flat pieces: `python tools/boxes.py arena-<id> boxes [x0 y0 x1 y1]` prints every mark's sub-pixel ink box (for a glyph
+   `box` or a shape `rect`), `line h|v <pos> <a> <b>` the sub-pixel edges along a row or column, `colours` the exact
+   colours. A gif's `timing` (durations, held frames, where each gif frame starts) is in the trace too.
 2. Write the piece as a **process** that produces the look (a sprinkler on a turntable, toner on a drum,
    slime mould on agar), not a formula that paints it. Keep irregularities. Messy art, clean engine.
 3. `node tools/capture.mjs sketches/<family>/<piece> --frames 0:12` → `renders/frame_*.png` + `render.gif`, on the GPU.
@@ -163,7 +166,10 @@ runDocumentAt(new URL('piece.json', import.meta.url));   // also loads "file:…
   `{ "id": "hold", "rule": { "phase": "post", "params": { "radius": 1 }, "wgsl": "…" }, "radius": { "driver": "keys", … } }`.
 - Systems draw in document order (later over earlier). `"into": "name"` (particles: `"draw": { "into": "name" }`) draws
   into a layer instead of the image; `"@name"` in post params or another system's options reads that layer, or an image
-  declared at the top: `"images": { "scan": "scan.jpg" }` (relative to the document).
+  declared at the top: `"images": { "scan": "scan.jpg" }` (relative to the document). A layer starts transparent and holds
+  premultiplied colour (composite it as `src + dst · (1 − src.a)`). `"visible"` (a number or a driver) on any system hides
+  it for a frame while it keeps its state: a held poster, a cut, a blink. A `shader` system's array params arrive as
+  vectors (`"centre": [440.5, 395.5]` is `U.centre`).
 - `{ "type": "shader", "fs": "@fragment fn fs(i: VSOut) -> @location(0) vec4f { … }", "params": { "k": 1 }, "inputs": { "src": "@layer" }, "blend": "alpha" }`
   is a full-screen WGSL layer as data (`U.k` live and drivable, the textures by name, samplers `linear` / `nearest`): a
   gradient, a pattern, a custom composite, without leaving the document. `blend`: alpha, additive, opaque, max, multiply.
@@ -177,7 +183,10 @@ runDocumentAt(new URL('piece.json', import.meta.url));   // also loads "file:…
 - `post`: a chain of `[name, params]` from the finishing kit; `display`: tone map and exposure, always last. Flat, pixel, 1-bit
   and paper pieces want `"display": { "flat": true }` (no tone map, no dither): the default AgX maps paper white to 229. The
   default dither never touches exact black or white.
-- Match the reference's timing: `fps` may be fractional (12.5 for an 80 ms gif), so motion numbers compare.
+- Match the reference's timing: `fps` may be fractional (12.5 for an 80 ms gif), so motion numbers compare. A gif that holds a
+  frame (a 5 s poster, then 100 ms frames) plays at 1000 / its median duration with the loop its total; compare.py pairs the
+  captured frames with the gif's in order, so capture the frame where each gif frame starts: the trace's hint gives the list
+  (`--frames 0,50:64`), and `recipes.mjs verify` uses it.
 - Derive: `node -e` or a bot script with `import { derive } from 'lib/engine/paths.js'`:
   `derive(doc, { 'systems.ink.emitters[0].shape': 'torus', 'systems.ink.rules[0].strength': 2 }, { name: 'ring-torus' })`
   returns a new document with `derivedFrom` recorded. `listPaths(doc)` lists every editable value.
@@ -498,6 +507,11 @@ lines.set({ each: { offset: (i, n, t) => [0, 6 * Math.sin(TAU * (t.phase - i / n
   | { grid: [cols, rows], gap }` with `jitter: { at, rotate, scale, opacity }` and `palette` (cycled, or `paletteBy: "random"`).
 - Exact: straight edges are the true pixel area at any angle, axis-aligned boxes exact at the corners, circles within 0.01.
   10k shapes draw in about 0.16 ms at 1280×720. In code: `ctx.shapes({ shapes: [...] }).render(graph, { target })`.
+- `"gamma": "srgb"` on the system lays edges on as display-space alpha, the way Illustrator, browsers and 2D canvases
+  composite: against such references a dark edge on a light ground otherwise reads a quarter pixel thin and white on black
+  bold (calibration K halved its differing pixels with it). Glyphs take the same option; strokes too.
+- Nested outlines (a tunnel seen down its axis, stacked cards) usually step by a fixed ratio: measure two rings and list
+  them, or `repeat: { count, scale }` about the shape's `origin`.
 
 ## Pixels: pixel art as data
 ```json
@@ -720,7 +734,9 @@ brush.render(graph, { target: hdr, depth: graph.depthTexture('z'), mask: inkHand
 - **maxDist** is automatic (1000; 40 with a floor), so a distant, near-orthographic camera (10° at 41 units: 100 px per unit)
   works.
 - In a document:
-  - `{ "type": "glyphs", "text": "…", "font": "…", "box": [x0, y0, x1, y1], "motion": [...] }`;
+  - `{ "type": "glyphs", "text": "…", "font": "…", "box": [x0, y0, x1, y1], "motion": [...] }`; the box is the **unrotated**
+    ink box (a `rotate` turns it about its centre afterwards: for a word turned on screen, convert the on-screen box first);
+    `"gamma": "srgb"` for type from a 2D tool; `python tools/boxes.py arena-<id> boxes x0 y0 x1 y1` prints the boxes;
   - `{ "type": "text3d", "text": "HAVOK", "font": "…", "material": { "preset": "chrome" }, "env": { "preset": "chrome90s" } }`,
     with `"mask": "@logo"` (an image) or `"mask": "@ink"` (a layer drawn earlier in the document).
   - Complete ones: `recipes/chrome-logo/interference.json`, `recipes/editorial-poster/talk-normal.json`, `sketches/demo/letters-doc`.
@@ -728,7 +744,8 @@ brush.render(graph, { target: hdr, depth: graph.depthTexture('z'), mask: inkHand
 - A flat mirror shows the horizon at the camera's height: put the eye where the reference's letters change from sky to ground.
 - Fonts here:
   - display: Impact, Arial Black, Bahnschrift (`'condensed 700 120px Bahnschrift'`), Segoe UI Black, Haettenschweiler,
-    Century Gothic, Franklin Gothic Medium, Arial Narrow;
+    Century Gothic, Franklin Gothic Medium, Arial Narrow; text faces Arial (the nearest Helvetica stand-in), Consolas (mono);
+    Helvetica, Akzidenz and Futura are not installed;
   - calligraphic: Gabriola, French Script MT;
   - handwriting: Ink Free, Segoe Print.
 - Python can't reach the system fonts (the shell guard refuses paths outside the project): draw masks in the browser.
@@ -784,7 +801,9 @@ brush.render(graph, { target: hdr, depth: graph.depthTexture('z'), mask: inkHand
 
 ## The finishing kit (`post.*`), each `(graph, src, params) → handle`
 `tone` · `onebit` · `silver` (film grain as developing crystals) · `blur` (`radius` 1 ≈ a gaussian of sigma 1.64 px, `passes`
-repeats it: a screen capture's softness is 0.2–0.3) · `bloom` · `dither` · `halftone` · `xerox`
+repeats it; below 0.3 it is not linear (0.17 measured σ 0.69 on a pixel edge) and it blurs linear light, which thins a
+display-space edge again: a screen capture's softness is 0.2–0.3; for flat pieces soften in the compositor in display
+values) · `bloom` · `dither` · `halftone` · `xerox`
 (toner on a drum; `space`) · `copyGeneration` (the enlarged photocopy of a copy) · `crt` · `lens` · `fxaa` · `grade` · `sharpen` ·
 `pixelate` · `posterize` · `threshold` (`space`) · `scanlines` ·
 `vhs` · `glitch` · `glint` (a star filter on highlights: `threshold`, `points` 4/6/8, `length`, `angle`) · `amiga` (a 4-bit or listed

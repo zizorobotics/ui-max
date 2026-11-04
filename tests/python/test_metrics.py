@@ -515,6 +515,27 @@ def convergence_finds_a_fan_and_not_staves_or_rings():
     assert M.convergence(1 - rings) is None, "rings converge nowhere"
 
 
+@test
+def boxes_measure_marks_and_edges_to_a_fraction_of_a_pixel():
+    import boxes as B
+    ys, xs = np.mgrid[0:40, 0:64].astype(np.float32)
+
+    def area(x0, y0, x1, y1):            # each pixel's exact overlap with a rectangle
+        return np.clip(np.minimum(xs + 1, x1) - np.maximum(xs, x0), 0, 1) * np.clip(np.minimum(ys + 1, y1) - np.maximum(ys, y0), 0, 1)
+    cov = np.maximum(area(10.3, 5.5, 30.7, 20.25), area(40.6, 8.2, 52.4, 31.8))
+    g = (0.94 - cov * 0.88).astype(np.float32)                 # dark ink on light paper, as a 2D tool composites it
+    ms = B.boxes(g, dark=True)
+    assert len(ms) == 2, ms
+    for got, want in zip([m["box"] for m in ms], [[10.3, 5.5, 30.7, 20.25], [40.6, 8.2, 52.4, 31.8]]):
+        assert max(abs(a - b) for a, b in zip(got, want)) < 0.1, (got, want)
+    cr = B.crossings(g[12], 0)
+    assert [d for _, d in cr] == ["D", "L", "D", "L"], cr
+    near(cr[0][0], 10.3, 0.15, "the left edge of the first block")
+    near(cr[1][0], 30.7, 0.15, "its right edge")
+    lt = B.boxes(1 - g, dark=False)
+    assert len(lt) == 2 and abs(lt[0]["box"][0] - 10.3) < 0.1, lt
+
+
 def main():
     try:
         sys.stdout.reconfigure(encoding="utf-8")

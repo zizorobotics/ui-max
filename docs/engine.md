@@ -134,6 +134,8 @@ tools/
   metrics.py      the comparer's measures for both: edge hardness, orientation, palette, strokes, grain, pixel grid,
                   print screen, gradient stops, motion type
   pixelgrid.py    pixel art as data: the art pixels as ASCII, row runs, sprites with their origins
+  boxes.py        flat pieces measured: every mark's sub-pixel ink box (for glyph boxes and shape rects), sub-pixel edges
+                  along a row or column, the exact colours
 tests/
   unit/           node --test: math, graph ordering, pool reclaim, quality selection, paths, drivers and curves, the shell guard
   gpu/            in-browser, one module per system (all.js merges them): kernel, particles, fields, sdf, shading, drivers;

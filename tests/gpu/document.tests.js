@@ -89,6 +89,13 @@ export const tests = {
     let threw = null;
     try { await runDoc(base({ bad: { type: 'finish', src: '@photo', post: [] } })); } catch (e) { threw = e; }
     assert(threw && /finish "bad" needs "post"/.test(threw.message), threw?.message);
+    // "visible" hides any system for a frame (a held poster, a cut): a driver on a shader and on a shape system
+    const vis = await runDoc(base({
+      card: { type: 'shader', visible: { driver: 'expr', expr: 'phase < 0.5 ? 1 : 0' }, fs: '@fragment fn fs(i: VSOut) -> @location(0) vec4f { return vec4f(1.0, 1.0, 1.0, 1.0); }' },
+      dot: { type: 'shape', visible: { driver: 'expr', expr: 'phase < 0.5 ? 0 : 1' }, shapes: [{ shape: 'box', rect: [0, 0, 16, 32], fill: [0.5, 0.5, 0.5, 1] }] },
+    }));
+    const on = await vis.passStats(0, ['hdr']), off = await vis.passStats(45, ['hdr']);
+    assert(near(on.hdr.mean, 1, 1e-3) && near(off.hdr.mean, 0.25, 0.01), `visible: frame 0 the white card (${on.hdr.mean.toFixed(3)}), frame 45 only the half grey box (${off.hdr.mean.toFixed(3)})`);
   },
 
   async 'document: an unknown "@name" and an unknown system type fail with what exists'() {

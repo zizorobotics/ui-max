@@ -95,8 +95,19 @@ export function derivePiece(r, dir, { edits = {}, name = basename(dir), ref = nu
 }
 
 // the frames to capture for a reference: all of an animated one, consecutive (motion numbers, and the region map averages
-// the whole loop; capped at 120), frame 0 for a still
+// the whole loop; capped at 120); when the gif holds frames, the piece frame where each gif frame starts (the trace's
+// timing.starts), so the capture pairs 1:1 with the gif; frame 0 for a still
 function framesFor(ref) {
+  const runs = (list) => {
+    const out = [];
+    for (let k = 0; k < list.length;) {
+      let j = k;
+      while (j + 1 < list.length && list[j + 1] === list[j] + 1) j++;
+      out.push(j > k ? `${list[k]}:${list[j] + 1}` : String(list[k]));
+      k = j + 1;
+    }
+    return out.join(',');
+  };
   const id = String(ref).replace(/^arena-/, '');
   const base = join(ROOT, 'collection', 'arena');
   if (!existsSync(base)) return '0';
@@ -106,7 +117,13 @@ function framesFor(ref) {
     for (const item of readdirSync(fd)) {
       if (item === id || item.startsWith(id + '-')) {
         const t = join(fd, item, 'trace.json');
-        if (existsSync(t)) { try { const n = JSON.parse(readFileSync(t, 'utf8')).frames ?? 1; return n > 1 ? `0:${Math.min(n, 120)}` : '0'; } catch { return '0'; } }
+        if (existsSync(t)) {
+          try {
+            const tr = JSON.parse(readFileSync(t, 'utf8')), n = tr.frames ?? 1;
+            if (n > 1 && tr.timing?.holds?.length && Array.isArray(tr.timing.starts)) return runs(tr.timing.starts);
+            return n > 1 ? `0:${Math.min(n, 120)}` : '0';
+          } catch { return '0'; }
+        }
       }
     }
   }

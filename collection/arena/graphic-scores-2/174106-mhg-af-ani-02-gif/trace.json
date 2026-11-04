@@ -173,6 +173,51 @@
    "change": 0.0438
   }
  ],
+ "timing": {
+  "durations_ms": [
+   5000,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100
+  ],
+  "median_ms": 100.0,
+  "total_ms": 6400,
+  "holds": [
+   [
+    0,
+    5000
+   ]
+  ],
+  "loop_frames": 64,
+  "starts": [
+   0,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63
+  ]
+ },
  "motion_summary": {
   "rot_deg_median": 2.19,
   "dx_median": 0.0,
@@ -387,6 +432,7 @@
  "convergence": null,
  "motion_type": "flicker",
  "hints": [
+  "held frames (frame 0 5000 ms): pauses or cuts, not motion; play at fps 10 with loop 64 and capture one frame per gif frame: --frames 0,50:64 (compare.py pairs frames in order)",
   "medium edges (0.70, 1.6 px): anti-aliased or slightly soft; blur radius \u2264 0.3, no threshold",
   "2 colours (#f0f0f0 / #101111): onebit or posterize 2",
   "strokes ~8.7 px wide, gently curving: strokes width 8.7 with tremor (wobble 1.00), weight varies (3.6\u201337.5): pressure (164 strokes, 102 junctions)",

@@ -130,6 +130,17 @@ def analyze(path):
         "blobs": blobs(fg[0]),
         "motion": motion(g[:40], cx, cy) if n_total > 1 else [],
     }
+    if 1 < n_total <= len(durs):
+        # the gif's own timing: a frame held far longer than the rest is a pause or a cut, not motion; `starts` is where
+        # each gif frame begins on a piece playing at 1000 / median ms, so capturing those frames pairs 1:1 with the gif
+        med = float(np.median(durs))
+        starts, acc = [], 0.0
+        for dur in durs:
+            starts.append(int(round(acc / med)))
+            acc += dur
+        t["timing"] = {"durations_ms": [int(dur) for dur in durs], "median_ms": round(med, 1), "total_ms": int(sum(durs)),
+                       "holds": [[k, int(dur)] for k, dur in enumerate(durs) if dur >= 2 * med],
+                       "loop_frames": int(round(sum(durs) / med)), "starts": starts}
     m = t["motion"]
     if m:
         rots = [x["rot_deg"] for x in m if x["rot_deg"] is not None]
@@ -172,12 +183,32 @@ def analyze(path):
 
 # ---------------------------------------------------------------- hints from the metrics
 
+def frame_list(frames):
+    """[0, 50, 51, 52, 53] → '0,50:54' (capture.mjs --frames: ranges end-exclusive)"""
+    parts, k = [], 0
+    while k < len(frames):
+        j = k
+        while j + 1 < len(frames) and frames[j + 1] == frames[j] + 1:
+            j += 1
+        parts.append(str(frames[k]) if j - k < 2 else f"{frames[k]}:{frames[j] + 1}")
+        if 0 < j - k < 2:
+            parts.extend(str(v) for v in frames[k + 1:j + 1])
+        k = j + 1
+    return ",".join(parts)
+
+
 def measure_hints(t):
     """the new measures said in the foundation's words (one line each, a bot pastes them into its plan)"""
     out = []
     e, o, p = t.get("edges") or {}, t.get("orientation") or {}, t.get("palette_stats") or {}
     s, gr, pg = t.get("strokes") or {}, t.get("grain") or {}, t.get("pixel_grid") or {}
     h, w, b, hist = e.get("hardness"), e.get("width_px"), e.get("blur_px"), e.get("hist") or [0] * 5
+    tm = t.get("timing") or {}
+    if tm.get("holds"):
+        fps = 1000 / tm["median_ms"]
+        held = ", ".join(f"frame {k} {ms} ms" for k, ms in tm["holds"][:3])
+        out.append(f"held frames ({held}): pauses or cuts, not motion; play at fps {fps:g} with loop {tm['loop_frames']} and capture "
+                   f"one frame per gif frame: --frames {frame_list(tm['starts'])} (compare.py pairs frames in order)")
     if (e.get("ramp_share") or 0) >= 0.25:
         out.append(f"smooth gradients over {e['ramp_share']:.0%} of the picture: ramps and soft fields (blur, gradients), not flat fills")
     if h is not None:

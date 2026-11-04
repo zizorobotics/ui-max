@@ -504,4 +504,38 @@ export const tests = {
     assert(med != null && med < 6, `GPU time ${med?.toFixed(3)} ms (fails above 6 ms)`);
     out.destroy(); s.destroy();
   },
+
+  async 'shape: gamma srgb lays a half-covered edge on at the display midpoint, dark on light and light on dark; glyphs too'() {
+    const e = await engine(64, 32);
+    const srgb = (l) => (l <= 0.0031308 ? l * 12.92 : 1.055 * Math.pow(l, 1 / 2.4) - 0.055);
+    const paper = 0.871;
+    const edge = async (gamma, ink, ground) => {
+      const rb = await drawShapes(e, { gamma, shapes: [{ shape: 'box', rect: [0, 0, 20.5, 32], fill: ink }] }, { w: 64, h: 32, ground });
+      return srgb(v(rb, 20, 16));
+    };
+    const dl = await edge('linear', [0, 0, 0, 1], [paper, paper, paper, 1]), ds = await edge('srgb', [0, 0, 0, 1], [paper, paper, paper, 1]);
+    const ll = await edge('linear', [1, 1, 1, 1], [0, 0, 0, 1]), ls = await edge('srgb', [1, 1, 1, 1], [0, 0, 0, 1]);
+    const mid = srgb(paper) / 2;
+    console.warn(`[shape gamma] a half-covered pixel, display value: black on paper linear ${f3(dl)} srgb ${f3(ds)} (midpoint ${f3(mid)}); white on black linear ${f3(ll)} srgb ${f3(ls)} (0.5)`);
+    assert(Math.abs(ds - mid) < 0.02 && dl > mid + 0.15, `dark on light: srgb ${f3(ds)} at the display midpoint ${f3(mid)}, linear ${f3(dl)} lighter (thin)`);
+    assert(Math.abs(ls - 0.5) < 0.02 && ll > 0.7, `light on dark: srgb ${f3(ls)} at 0.5, linear ${f3(ll)} brighter (bold)`);
+    let threw = null; try { await drawShapes(e, { gamma: 'display', shapes: [] }); } catch (err) { threw = err; }
+    assert(threw && /gamma must be linear or srgb/.test(threw.message), threw?.message);
+    // glyphs: dark type on paper reads heavier (darker on average) with srgb, the ink's own pixels unchanged
+    const { glyphLayer, Texture, screenPass } = await import('../../lib/engine/index.js');
+    const meanLuma = async (gamma) => {
+      const out = new Texture(e, { label: 'glyph-gamma', width: 64, height: 32, format: 'rgba16float' });
+      const layer = glyphLayer(e, { text: 'HI', font: '900 24px "Arial Black"', position: [32, 16], color: '#000000', gamma });
+      const g = e.beginFrame({ frame: 0, time: 0, seed: 1, phase: 0 }, null, { width: 64, height: 32, offscreen: true });
+      const target = g.import('out', out);
+      screenPass(g, { name: 'ground', out: target, params: { c: [paper, paper, paper, 1] }, fs: '@fragment fn fs(i: VSOut) -> @location(0) vec4f { return U.c; }' });
+      layer.render(g, { target, load: 'load' });
+      const rb = e.readback(out, { raw: true });
+      e.endFrame(g); await e.shaders.check();
+      const r = await rb; out.destroy(); layer.destroy();
+      let s = 0; for (let k = 0; k < r.data.length; k += 4) s += srgb(Math.max(0, r.data[k])); return s / (r.data.length / 4);
+    };
+    const gl = await meanLuma('linear'), gs = await meanLuma('srgb');
+    assert(gs < gl - 0.005, `glyphs: mean display value over "HI" ${f3(gs)} with srgb, ${f3(gl)} linear (srgb lays dark type on heavier)`);
+  },
 };
