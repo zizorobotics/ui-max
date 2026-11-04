@@ -1,386 +1,390 @@
 {
-  "name": "noise-smear",
-  "ref": "arena-263741",
-  "width": 1600,
-  "height": 843,
-  "fps": 30,
-  "loop": 1,
-  "seed": 11,
-  "note": "signal & glitch / process: a field of coloured dots (palette by anisotropic noise) is carried down a gently bending 81° slant by a mean drag: every pixel is the exponentially weighted mean of the dots upstream of it (the closed form of a linear feedback trail), so colour smudges into long streaks; a band of dots is left undragged and only scattered a few px (a short random drag: fuzzy, speckled blobs on black); four tears cut the drag (barriers: fresh colour just downstream, a dark crack, a lit fold); monochrome silver grain with few crystals lays the light grey speckle over everything; a slight blur is the JPEG. Refuses: bloom, clean gradients without grain.",
-  "params": {
-    "len": {
-      "value": 190,
-      "min": 0,
-      "max": 600,
-      "step": 1
-    }
-  },
-  "camera": {
-    "stage2d": true
-  },
-  "background": [
-    0,
-    0,
-    0
-  ],
-  "systems": {
-    "field": {
-      "type": "particles",
-      "capacity": 40000,
-      "size": 1,
-      "blend": "premultiplied",
-      "shade": "disc",
-      "emitters": [
-        {
-          "id": "scatter",
-          "shape": "box",
-          "center": [
-            800,
-            -421.5,
-            0
-          ],
-          "extent": [
-            1640,
-            880,
-            0
-          ],
-          "rate": 0,
-          "life": [
-            100000,
-            100000
-          ],
-          "sizeRange": [
-            4,
-            8.5
-          ]
-        }
-      ],
-      "emit": 26000,
-      "rules": [
-        {
-          "id": "palette",
-          "rule": {
-            "phase": "emit",
-            "params": {
-              "slope": 0.27,
-              "freq": 0.02,
-              "stretch": 0.08,
-              "dark": 0.12,
-              "off": [
-                3,
-                1
-              ],
-              "bias": 0.12,
-              "accent": 0.14,
-              "c0": [
-                0.194618,
-                0.045186,
-                0.57758
-              ],
-              "c1": [
-                0.023153,
-                0.051269,
-                0.57758
-              ],
-              "c2": [
-                0.015996,
-                0.351533,
-                0.527115
-              ],
-              "c3": [
-                0.064803,
-                0.391572,
-                0.059511
-              ],
-              "c4": [
-                0.391572,
-                0.351533,
-                0.029557
-              ],
-              "c5": [
-                0.838799,
-                0.745404,
-                0.025187
-              ],
-              "a0": [
-                0.887923,
-                0.887923,
-                0.854993
-              ],
-              "a1": [
-                0.745404,
-                0.116971,
-                0.57758
-              ],
-              "a2": [
-                0.871367,
-                0.262251,
-                0.023153
-              ],
-              "a3": [
-                0.745404,
-                0.039546,
-                0.042311
-              ],
-              "spread": 0.35
-            },
-            "wgsl": "let $px = vec2f(p.pos.x, -p.pos.y); let $x0 = $px.x + R.slope * $px.y; let $n = clamp(snoise2(vec2f($x0 * R.freq, $px.y * R.freq * R.stretch) + R.off) * 0.6 + 0.5 + R.bias + (hash12(p.pos.xy * 0.913 + vec2f(1.7, 2.9)) - 0.5) * R.spread, 0.0, 0.999); let $h = hash12(p.pos.xy * 0.731 + vec2f(3.1, 7.7)); let $h2 = hash12(p.pos.xy * 1.913 + vec2f(9.4, 1.3)); let $t = $n * 5.0; let $f = fract($t); var $a = R.c0; var $b = R.c1; if ($t >= 1.0) { $a = R.c1; $b = R.c2; } if ($t >= 2.0) { $a = R.c2; $b = R.c3; } if ($t >= 3.0) { $a = R.c3; $b = R.c4; } if ($t >= 4.0) { $a = R.c4; $b = R.c5; } var $c = mix($a, $b, $f); if ($h < R.accent) { $c = R.a0; if ($h2 > 0.35) { $c = R.a1; } if ($h2 > 0.6) { $c = R.a2; } if ($h2 > 0.8) { $c = R.a3; } } let $s = smoothstep(-0.5, 0.4, snoise2(vec2f($x0 * 0.06, $px.y * 0.0025) + R.off + vec2f(13.0, 5.0))); let $B = smoothstep(-0.8, 0.5, snoise2(vec2f($x0 * 0.006, $px.y * 0.0012) + R.off + vec2f(31.0, 3.0))); p.color = vec4f($c * mix(R.dark, 1.0, $s) * mix(0.4, 1.0, $B) * mix(0.7, 1.1, hash12(p.pos.xy * 3.3 + vec2f(1.0, 0.0))), 1.0);"
-          }
-        },
-        {
-          "id": "clearband",
-          "rule": {
-            "phase": "emit",
-            "params": {
-              "slope": 0.27,
-              "bandX": 1120,
-              "bandHalf": 128,
-              "core": 0.8
-            },
-            "wgsl": "let $x0 = p.pos.x - R.slope * p.pos.y; let $y = -p.pos.y; let $wob = 22.0 * snoise2(vec2f($y * 0.005, 1.7)) + 7.0 * snoise2(vec2f($y * 0.03, 4.1)); if (abs($x0 - R.bandX - $wob) < R.bandHalf * R.core) { p.life = 0.0; }"
-          }
-        }
-      ]
-    },
-    "band": {
-      "type": "particles",
-      "capacity": 4000,
-      "size": 1,
-      "blend": "premultiplied",
-      "shade": "disc",
-      "emitters": [
-        {
-          "id": "strip",
-          "shape": "line",
-          "a": [
-            1125.4,
-            20,
-            0
-          ],
-          "b": [
-            887,
-            -863,
-            0
-          ],
-          "rate": 0,
-          "life": [
-            100000,
-            100000
-          ],
-          "sizeRange": [
-            8,
-            14
-          ]
-        }
-      ],
-      "emit": 900,
-      "rules": [
-        {
-          "id": "scatter",
-          "rule": {
-            "phase": "emit",
-            "params": {
-              "w": 135
-            },
-            "wgsl": "p.pos.x += (hash12(p.pos.xy * 0.37 + vec2f(0.3, 0.9)) + hash12(p.pos.xy * 0.61 + vec2f(4.1, 0.2)) - 1.0) * R.w; if (snoise2(p.pos.xy * 0.018 + vec2f(5.0, 1.0)) < -0.25) { p.life = 0.0; }"
-          }
-        },
-        {
-          "id": "palette",
-          "rule": {
-            "phase": "emit",
-            "params": {
-              "slope": 0.27,
-              "freq": 0.02,
-              "stretch": 1,
-              "off": [
-                7,
-                2
-              ],
-              "bias": 0.12,
-              "accent": 0.3,
-              "c0": [
-                0.194618,
-                0.045186,
-                0.57758
-              ],
-              "c1": [
-                0.023153,
-                0.051269,
-                0.630757
-              ],
-              "c2": [
-                0.015996,
-                0.381326,
-                0.57758
-              ],
-              "c3": [
-                0.064803,
-                0.434154,
-                0.068478
-              ],
-              "c4": [
-                0.806952,
-                0.686685,
-                0.021219
-              ],
-              "c5": [
-                0.904661,
-                0.791298,
-                0.019382
-              ],
-              "a0": [
-                0.904661,
-                0.904661,
-                0.871367
-              ],
-              "a1": [
-                0.745404,
-                0.116971,
-                0.57758
-              ],
-              "a2": [
-                0.871367,
-                0.262251,
-                0.023153
-              ],
-              "a3": [
-                0.745404,
-                0.039546,
-                0.042311
-              ],
-              "spread": 0.5
-            },
-            "wgsl": "let $px = vec2f(p.pos.x, -p.pos.y); let $x0 = $px.x + R.slope * $px.y; let $n = clamp(snoise2(vec2f($x0 * R.freq, $px.y * R.freq * R.stretch) + R.off) * 0.6 + 0.5 + R.bias + (hash12(p.pos.xy * 0.913 + vec2f(1.7, 2.9)) - 0.5) * R.spread, 0.0, 0.999); let $h = hash12(p.pos.xy * 0.731 + vec2f(3.1, 7.7)); let $h2 = hash12(p.pos.xy * 1.913 + vec2f(9.4, 1.3)); let $t = $n * 5.0; let $f = smoothstep(0.2, 0.8, fract($t)); var $a = R.c0; var $b = R.c1; if ($t >= 1.0) { $a = R.c1; $b = R.c2; } if ($t >= 2.0) { $a = R.c2; $b = R.c3; } if ($t >= 3.0) { $a = R.c3; $b = R.c4; } if ($t >= 4.0) { $a = R.c4; $b = R.c5; } var $c = mix($a, $b, $f); if ($h < R.accent) { $c = R.a0; if ($h2 > 0.35) { $c = R.a1; } if ($h2 > 0.6) { $c = R.a2; } if ($h2 > 0.8) { $c = R.a3; } } p.color = vec4f($c * mix(0.7, 1.1, hash12(p.pos.xy * 3.3 + vec2f(1.0, 0.0))), 1.0);"
-          }
-        }
-      ]
-    },
-    "bandmask": {
-      "type": "shader",
-      "into": "bandmask",
-      "params": {
-        "slope": 0.27,
-        "bandX": 1120,
-        "bandHalf": 128,
-        "inner": 0.75,
-        "outer": 1.1
-      },
-      "fs": "@fragment fn fs(i: VSOut) -> @location(0) vec4f { let P = i.pos.xy; let x0 = P.x + U.slope * P.y; let wob = 22.0 * snoise2(vec2f(P.y * 0.005, 1.7)) + 7.0 * snoise2(vec2f(P.y * 0.03, 4.1)); let band = 1.0 - smoothstep(U.bandHalf * U.inner, U.bandHalf * U.outer, abs(x0 - U.bandX - wob)); return vec4f(vec3f(band), 1.0); }"
-    },
-    "slant": {
-      "type": "shader",
-      "into": "slant",
-      "params": {
-        "angle": 261,
-        "bend": 6
-      },
-      "fs": "@fragment fn fs(i: VSOut) -> @location(0) vec4f { let p = i.pos.xy; let a = U.angle + U.bend * (0.7 * snoise2(p * vec2f(0.0011, 0.0016) + vec2f(3.0, 1.0)) + 0.3 * snoise2(p * 0.004 + vec2f(9.0, 4.0))); return vec4f(a / 360.0, 0.0, 0.0, 1.0); }"
-    }
-  },
-  "post": [
-    [
-      "drag",
-      {
-        "mode": "random",
-        "angle": 261,
-        "length": 2,
-        "jitter": 2.5,
-        "mask": "@bandmask",
-        "seed": 2
-      }
-    ],
-    [
-      "drag",
-      {
-        "mode": "mean",
-        "flow": "@slant",
-        "flowAs": "angle",
-        "angle": 261,
-        "length": "$len",
-        "wrap": true,
-        "mask": "@bandmask",
-        "maskInvert": 1,
-        "tears": {
-          "at": [
-            [
-              -9,
-              421
-            ],
-            [
-              331,
-              421
-            ],
-            [
-              681,
-              421
-            ],
-            [
-              1431,
-              421
-            ]
-          ],
-          "wobble": 26,
-          "wavelength": 260,
-          "crack": 0.85,
-          "crackWidth": 3,
-          "lip": 0.9,
-          "fold": 0.8,
-          "foldWidth": 9
-        }
-      }
-    ],
-    [
-      "silver",
-      {
-        "amount": 1,
-        "size": 1.2,
-        "crystals": 4,
-        "mono": 1
-      }
-    ],
-    [
-      "blur",
-      {
-        "radius": 0.35
-      }
-    ],
-    [
-      "grade",
-      {
-        "saturation": 1.25
-      }
-    ]
-  ],
-  "display": {
-    "tonemap": "none",
-    "exposure": 1
-  },
-  "recipe": {
-    "family": "glitch-signal",
-    "vibe": [
-      "signal & glitch"
-    ],
-    "reference": "arena-263741",
-    "note": "The smear is the drag pass (mode mean, flowAs angle over a shader layer that bends the slant a few degrees, mask = the band, tears with fold), the grain is silver (mono, crystals 4, amount 1, size 1.2) then blur 0.35; the band is the same drag in random mode, length 2, jitter 2.5, masked to the band. Inline-rule colours are linear arrays: a \"#hex\" there reaches the WGSL as text since the resolver passes \"#hex\" through. Missing for the reference: its seams are shorter S-folds with rainbow lips that bend the streaks round them, and its streaks have more dark gaps between them; colour placement per region (0.31) is the palette field, not the drag.",
-    "verified": "2026-11-04",
-    "metrics": {
-      "ink": 0.997,
-      "cover": 0.882,
-      "detail": 0.895,
-      "scale": 0.944,
-      "radial": 0,
-      "layout": 0.093,
-      "palette": 0.928,
-      "fg": 0.918,
-      "edges": 0.985,
-      "orientation": 0.911,
-      "colour": 0.894,
-      "grain": 0.808,
-      "region": 0.304,
-      "overall": 0.782
-    },
-    "rounds": 15,
-    "derivedFrom": "noise-drag"
+ "name": "noise-smear",
+ "ref": "arena-263741",
+ "width": 1600,
+ "height": 843,
+ "fps": 30,
+ "loop": 1,
+ "seed": 11,
+ "note": "signal & glitch / process: a field of coloured dots (palette by anisotropic noise) is carried down a gently bending 81° slant by a mean drag: every pixel is the exponentially weighted mean of the dots upstream of it (the closed form of a linear feedback trail), so colour smudges into long streaks; a band of dots is left undragged and only scattered a few px (a short random drag: fuzzy, speckled blobs on black); four tears cut the drag (barriers: fresh colour just downstream, a dark crack, a lit fold); monochrome silver grain with few crystals lays the light grey speckle over everything; a slight blur is the JPEG. Refuses: bloom, clean gradients without grain.",
+ "params": {
+  "len": {
+   "value": 190,
+   "min": 0,
+   "max": 600,
+   "step": 1
   }
+ },
+ "camera": {
+  "stage2d": true
+ },
+ "background": [
+  0,
+  0,
+  0
+ ],
+ "systems": {
+  "field": {
+   "type": "particles",
+   "capacity": 40000,
+   "size": 1,
+   "blend": "premultiplied",
+   "shade": "disc",
+   "emitters": [
+    {
+     "id": "scatter",
+     "shape": "box",
+     "center": [
+      800,
+      -421.5,
+      0
+     ],
+     "extent": [
+      1640,
+      880,
+      0
+     ],
+     "rate": 0,
+     "life": [
+      100000,
+      100000
+     ],
+     "sizeRange": [
+      4,
+      8.5
+     ]
+    }
+   ],
+   "emit": 26000,
+   "rules": [
+    {
+     "id": "palette",
+     "rule": {
+      "phase": "emit",
+      "params": {
+       "slope": 0.27,
+       "freq": 0.02,
+       "stretch": 0.08,
+       "dark": 0.12,
+       "off": [
+        3,
+        1
+       ],
+       "bias": 0.12,
+       "accent": 0.14,
+       "c0": [
+        0.194618,
+        0.045186,
+        0.57758
+       ],
+       "c1": [
+        0.023153,
+        0.051269,
+        0.57758
+       ],
+       "c2": [
+        0.015996,
+        0.351533,
+        0.527115
+       ],
+       "c3": [
+        0.064803,
+        0.391572,
+        0.059511
+       ],
+       "c4": [
+        0.391572,
+        0.351533,
+        0.029557
+       ],
+       "c5": [
+        0.838799,
+        0.745404,
+        0.025187
+       ],
+       "a0": [
+        0.887923,
+        0.887923,
+        0.854993
+       ],
+       "a1": [
+        0.745404,
+        0.116971,
+        0.57758
+       ],
+       "a2": [
+        0.871367,
+        0.262251,
+        0.023153
+       ],
+       "a3": [
+        0.745404,
+        0.039546,
+        0.042311
+       ],
+       "spread": 0.35
+      },
+      "wgsl": "let $px = vec2f(p.pos.x, -p.pos.y); let $x0 = $px.x + R.slope * $px.y; let $n = clamp(snoise2(vec2f($x0 * R.freq, $px.y * R.freq * R.stretch) + R.off) * 0.6 + 0.5 + R.bias + (hash12(p.pos.xy * 0.913 + vec2f(1.7, 2.9)) - 0.5) * R.spread, 0.0, 0.999); let $h = hash12(p.pos.xy * 0.731 + vec2f(3.1, 7.7)); let $h2 = hash12(p.pos.xy * 1.913 + vec2f(9.4, 1.3)); let $t = $n * 5.0; let $f = fract($t); var $a = R.c0; var $b = R.c1; if ($t >= 1.0) { $a = R.c1; $b = R.c2; } if ($t >= 2.0) { $a = R.c2; $b = R.c3; } if ($t >= 3.0) { $a = R.c3; $b = R.c4; } if ($t >= 4.0) { $a = R.c4; $b = R.c5; } var $c = mix($a, $b, $f); if ($h < R.accent) { $c = R.a0; if ($h2 > 0.35) { $c = R.a1; } if ($h2 > 0.6) { $c = R.a2; } if ($h2 > 0.8) { $c = R.a3; } } let $s = smoothstep(-0.5, 0.4, snoise2(vec2f($x0 * 0.06, $px.y * 0.0025) + R.off + vec2f(13.0, 5.0))); let $B = smoothstep(-0.8, 0.5, snoise2(vec2f($x0 * 0.006, $px.y * 0.0012) + R.off + vec2f(31.0, 3.0))); p.color = vec4f($c * mix(R.dark, 1.0, $s) * mix(0.4, 1.0, $B) * mix(0.7, 1.1, hash12(p.pos.xy * 3.3 + vec2f(1.0, 0.0))), 1.0);"
+     }
+    },
+    {
+     "id": "clearband",
+     "rule": {
+      "phase": "emit",
+      "params": {
+       "slope": 0.27,
+       "bandX": 1120,
+       "bandHalf": 128,
+       "core": 0.8
+      },
+      "wgsl": "let $x0 = p.pos.x - R.slope * p.pos.y; let $y = -p.pos.y; let $wob = 22.0 * snoise2(vec2f($y * 0.005, 1.7)) + 7.0 * snoise2(vec2f($y * 0.03, 4.1)); if (abs($x0 - R.bandX - $wob) < R.bandHalf * R.core) { p.life = 0.0; }"
+     }
+    }
+   ]
+  },
+  "band": {
+   "type": "particles",
+   "capacity": 4000,
+   "size": 1,
+   "blend": "premultiplied",
+   "shade": "disc",
+   "emitters": [
+    {
+     "id": "strip",
+     "shape": "line",
+     "a": [
+      1125.4,
+      20,
+      0
+     ],
+     "b": [
+      887,
+      -863,
+      0
+     ],
+     "rate": 0,
+     "life": [
+      100000,
+      100000
+     ],
+     "sizeRange": [
+      8,
+      14
+     ]
+    }
+   ],
+   "emit": 900,
+   "rules": [
+    {
+     "id": "scatter",
+     "rule": {
+      "phase": "emit",
+      "params": {
+       "w": 135
+      },
+      "wgsl": "p.pos.x += (hash12(p.pos.xy * 0.37 + vec2f(0.3, 0.9)) + hash12(p.pos.xy * 0.61 + vec2f(4.1, 0.2)) - 1.0) * R.w; if (snoise2(p.pos.xy * 0.018 + vec2f(5.0, 1.0)) < -0.25) { p.life = 0.0; }"
+     }
+    },
+    {
+     "id": "palette",
+     "rule": {
+      "phase": "emit",
+      "params": {
+       "slope": 0.27,
+       "freq": 0.02,
+       "stretch": 1,
+       "off": [
+        7,
+        2
+       ],
+       "bias": 0.12,
+       "accent": 0.3,
+       "c0": [
+        0.194618,
+        0.045186,
+        0.57758
+       ],
+       "c1": [
+        0.023153,
+        0.051269,
+        0.630757
+       ],
+       "c2": [
+        0.015996,
+        0.381326,
+        0.57758
+       ],
+       "c3": [
+        0.064803,
+        0.434154,
+        0.068478
+       ],
+       "c4": [
+        0.806952,
+        0.686685,
+        0.021219
+       ],
+       "c5": [
+        0.904661,
+        0.791298,
+        0.019382
+       ],
+       "a0": [
+        0.904661,
+        0.904661,
+        0.871367
+       ],
+       "a1": [
+        0.745404,
+        0.116971,
+        0.57758
+       ],
+       "a2": [
+        0.871367,
+        0.262251,
+        0.023153
+       ],
+       "a3": [
+        0.745404,
+        0.039546,
+        0.042311
+       ],
+       "spread": 0.5
+      },
+      "wgsl": "let $px = vec2f(p.pos.x, -p.pos.y); let $x0 = $px.x + R.slope * $px.y; let $n = clamp(snoise2(vec2f($x0 * R.freq, $px.y * R.freq * R.stretch) + R.off) * 0.6 + 0.5 + R.bias + (hash12(p.pos.xy * 0.913 + vec2f(1.7, 2.9)) - 0.5) * R.spread, 0.0, 0.999); let $h = hash12(p.pos.xy * 0.731 + vec2f(3.1, 7.7)); let $h2 = hash12(p.pos.xy * 1.913 + vec2f(9.4, 1.3)); let $t = $n * 5.0; let $f = smoothstep(0.2, 0.8, fract($t)); var $a = R.c0; var $b = R.c1; if ($t >= 1.0) { $a = R.c1; $b = R.c2; } if ($t >= 2.0) { $a = R.c2; $b = R.c3; } if ($t >= 3.0) { $a = R.c3; $b = R.c4; } if ($t >= 4.0) { $a = R.c4; $b = R.c5; } var $c = mix($a, $b, $f); if ($h < R.accent) { $c = R.a0; if ($h2 > 0.35) { $c = R.a1; } if ($h2 > 0.6) { $c = R.a2; } if ($h2 > 0.8) { $c = R.a3; } } p.color = vec4f($c * mix(0.7, 1.1, hash12(p.pos.xy * 3.3 + vec2f(1.0, 0.0))), 1.0);"
+     }
+    }
+   ]
+  },
+  "bandmask": {
+   "type": "shader",
+   "into": "bandmask",
+   "params": {
+    "slope": 0.27,
+    "bandX": 1120,
+    "bandHalf": 128,
+    "inner": 0.75,
+    "outer": 1.1
+   },
+   "fs": "@fragment fn fs(i: VSOut) -> @location(0) vec4f { let P = i.pos.xy; let x0 = P.x + U.slope * P.y; let wob = 22.0 * snoise2(vec2f(P.y * 0.005, 1.7)) + 7.0 * snoise2(vec2f(P.y * 0.03, 4.1)); let band = 1.0 - smoothstep(U.bandHalf * U.inner, U.bandHalf * U.outer, abs(x0 - U.bandX - wob)); return vec4f(vec3f(band), 1.0); }"
+  },
+  "slant": {
+   "type": "shader",
+   "into": "slant",
+   "params": {
+    "angle": 261,
+    "bend": 6
+   },
+   "fs": "@fragment fn fs(i: VSOut) -> @location(0) vec4f { let p = i.pos.xy; let a = U.angle + U.bend * (0.7 * snoise2(p * vec2f(0.0011, 0.0016) + vec2f(3.0, 1.0)) + 0.3 * snoise2(p * 0.004 + vec2f(9.0, 4.0))); return vec4f(a / 360.0, 0.0, 0.0, 1.0); }"
+  }
+ },
+ "post": [
+  [
+   "drag",
+   {
+    "mode": "random",
+    "angle": 261,
+    "length": 2,
+    "jitter": 2.5,
+    "mask": "@bandmask",
+    "seed": 2
+   }
+  ],
+  [
+   "drag",
+   {
+    "mode": "mean",
+    "flow": "@slant",
+    "flowAs": "angle",
+    "angle": 261,
+    "length": "$len",
+    "wrap": true,
+    "mask": "@bandmask",
+    "maskInvert": 1,
+    "tears": {
+     "at": [
+      [
+       -9,
+       421
+      ],
+      [
+       331,
+       421
+      ],
+      [
+       681,
+       421
+      ],
+      [
+       1431,
+       421
+      ]
+     ],
+     "wobble": 26,
+     "wavelength": 260,
+     "crack": 0.85,
+     "crackWidth": 3,
+     "lip": 0.9,
+     "fold": 0.8,
+     "foldWidth": 9
+    }
+   }
+  ],
+  [
+   "silver",
+   {
+    "amount": 1,
+    "size": 1.2,
+    "crystals": 4,
+    "mono": 1
+   }
+  ],
+  [
+   "blur",
+   {
+    "radius": 0.35
+   }
+  ],
+  [
+   "grade",
+   {
+    "saturation": 1.25
+   }
+  ]
+ ],
+ "display": {
+  "tonemap": "none",
+  "exposure": 1
+ },
+ "recipe": {
+  "family": "glitch-signal",
+  "vibe": [
+   "signal & glitch"
+  ],
+  "reference": "arena-263741",
+  "note": "The smear is the drag pass (mode mean, flowAs angle over a shader layer that bends the slant a few degrees, mask = the band, tears with fold), the grain is silver (mono, crystals 4, amount 1, size 1.2) then blur 0.35; the band is the same drag in random mode, length 2, jitter 2.5, masked to the band. Inline-rule colours are linear arrays: a \"#hex\" there reaches the WGSL as text since the resolver passes \"#hex\" through. Missing for the reference: its seams are shorter S-folds with rainbow lips that bend the streaks round them, and its streaks have more dark gaps between them; colour placement per region (0.31) is the palette field, not the drag.",
+  "verified": "2026-11-04",
+  "metrics": {
+   "overall": 0.784,
+   "ink": 0.996,
+   "cover": 0.88,
+   "detail": 0.895,
+   "scale": 0.943,
+   "radial": 0,
+   "layout": 0.104,
+   "palette": 0.934,
+   "fg": 0.918,
+   "edges": 0.979,
+   "orientation": 0.908,
+   "colour": 0.917,
+   "grain": 0.811,
+   "region": 0.309
+  },
+  "rounds": 15,
+  "derivedFrom": "noise-drag",
+  "comparer": "region map (day 3)",
+  "capture": {
+   "frames": "0"
+  }
+ }
 }

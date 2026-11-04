@@ -1,32 +1,142 @@
 {
-  "name": "orb-bleed",
-  "width": 377, "height": 475, "fps": 1, "loop": 1, "seed": 7,
-  "background": [0.863, 0.863, 0.93],
-  "systems": {
-    "print": {
-      "type": "shader",
-      "params": {
-        "size": [377, 475], "c": [186.5, 130], "r1": 73, "r2": 60, "h": 170, "y0": 140,
-        "sK": [0.8, 0.04], "kIn": 0.25, "kMax": 16, "kFade": [255, 345],
-        "sB": [1.5, 0.1], "offB": 0.5, "bAmt": 1.5, "bHaze": 0.3, "bFade": [330, 385],
-        "sM": [3.0, 0.15], "offM": 0.5, "mAmt": 2.3, "mGate": [280, 370], "haze": 0.22, "hazeY": [200, 280],
-        "pool": 0.22, "poolY": [290, 395], "rect": [27, 27, 349, 428],
-        "epsK": [4.2, 5.6, 5.3], "epsB": [3.6, 3.1, 1.0], "epsM": [0.36, 0.88, 0.17],
-        "cream": [0.871, 0.846, 0.807], "border": [0.863, 0.863, 0.93], "grain": 0.02
-      },
-      "fs": "fn ucap(pin: vec2f, r1: f32, r2: f32, h: f32) -> f32 { let p = vec2f(abs(pin.x), pin.y); let b = (r1 - r2) / h; let a = sqrt(1.0 - b * b); let k = dot(p, vec2f(-b, a)); if (k < 0.0) { return length(p) - r1; } if (k > a * h) { return length(p - vec2f(0.0, h)) - r2; } return dot(p, vec2f(a, b)) - r1; }\nfn cov(d: f32, s: f32) -> f32 { return 1.0 - smoothstep(-s, s, d); }\n@fragment fn fs(i: VSOut) -> @location(0) vec4f {\n  let P = i.uv * U.size;\n  let y = P.y;\n  let g = max(y - U.y0, 0.0);\n  let gB = smoothstep(U.y0 - 20.0, U.y0 + 60.0, y);\n  let wob = fbm2(P * 0.035, 4);\n  let d = ucap(P - U.c, U.r1, U.r2, U.h) + wob * 0.4;\n  let sK = U.sK.x + U.sK.y * g;\n  let sB = U.sB.x + U.sB.y * g;\n  let sM = U.sM.x + U.sM.y * g;\n  let K = cov(d + min(U.kIn * g, U.kMax), sK) * (1.0 - smoothstep(U.kFade.x, U.kFade.y, y));\n  let hide = 1.0 - 0.9 * K;\n  let B = gB * hide * (U.bAmt * cov(d - U.offB * sB, sB) + U.bHaze * cov(d - 12.0, 22.0)) * (1.0 - smoothstep(U.bFade.x, U.bFade.y, y));\n  let streak = 0.5 + 0.5 * fbm2(vec2f(P.x * 0.08, P.y * 0.02), 3);\n  let band = smoothstep(U.rect.x, U.rect.x + 30.0, P.x) * (1.0 - smoothstep(U.rect.z - 30.0, U.rect.z, P.x));\n  let pool = U.pool * smoothstep(U.poolY.x, U.poolY.y, y) * band * (0.35 + 0.65 * exp(-abs(P.x - U.c.x) / 110.0)) * (0.55 + 0.45 * streak);\n  let M = (U.mAmt * smoothstep(U.mGate.x, U.mGate.y, y) * cov(d - U.offM * sM, sM) + U.haze * smoothstep(U.hazeY.x, U.hazeY.y, y) * cov(d - 70.0, 60.0) + pool) * hide;\n  let edgeY = U.rect.w + 8.0 * fbm2(vec2f(P.x * 0.015, 3.0), 3) + 10.0 * (streak - 0.5);\n  let inside = step(U.rect.x, P.x) * step(P.x, U.rect.z) * step(U.rect.y, P.y) * (1.0 - smoothstep(edgeY - 6.0, edgeY + 6.0, y));\n  let paper = mix(U.border, U.cream, inside);\n  let od = (K * U.epsK + B * U.epsB + M * U.epsM) * inside;\n  let grain = (rand1(u32(P.x) * 1973u + u32(P.y) * 9277u + 17u) - 0.5) * U.grain;\n  return vec4f(max(paper * exp(-od) * (1.0 + grain), vec3f(0.0)), 1.0);\n}"
-    }
-  },
-  "post": [],
-  "display": { "tonemap": "none", "exposure": 1.0 },
-  "recipe": {
-    "family": "chroma-field",
-    "vibe": ["colour bloom"],
-    "reference": "arena-2122734",
-    "note": "A chemigram on photographic paper: three dyes (black-brown core, indigo, magenta) released from one capsule (orb plus a gravity run below it) diffuse with different reach, and the reach grows with how far the dye ran down (gravity); colour is the cream emulsion times exp(-sum of dye density x absorbance), Beer-Lambert, so overlaps go dark the way dyes do; a pink pool collects above the brushed lower edge of the emulsion, white paper border, faint grain. One full-screen shader layer in the document; tone map none. Known misses: a slight neck under the orb (lower kMax to about 6), a too-dark navy end of the run, no brush-bristle texture at the bottom edge.",
-    "verified": "2026-11-04",
-    "metrics": { "overall": 0.965, "ink": 0.988, "cover": 0.983, "detail": 0.956, "scale": 0.986, "radial": 0.999, "layout": 0.993, "palette": 0.933, "fg": 0.945, "edges": 0.948, "orientation": 0.946, "colour": 0.953, "grain": 0.96 },
-    "rounds": 8,
-    "derivedFrom": null
+ "name": "orb-bleed",
+ "width": 377,
+ "height": 475,
+ "fps": 1,
+ "loop": 1,
+ "seed": 7,
+ "background": [
+  0.863,
+  0.863,
+  0.93
+ ],
+ "systems": {
+  "print": {
+   "type": "shader",
+   "params": {
+    "size": [
+     377,
+     475
+    ],
+    "c": [
+     186.5,
+     130
+    ],
+    "r1": 73,
+    "r2": 60,
+    "h": 170,
+    "y0": 140,
+    "sK": [
+     0.8,
+     0.04
+    ],
+    "kIn": 0.25,
+    "kMax": 16,
+    "kFade": [
+     255,
+     345
+    ],
+    "sB": [
+     1.5,
+     0.1
+    ],
+    "offB": 0.5,
+    "bAmt": 1.5,
+    "bHaze": 0.3,
+    "bFade": [
+     330,
+     385
+    ],
+    "sM": [
+     3,
+     0.15
+    ],
+    "offM": 0.5,
+    "mAmt": 2.3,
+    "mGate": [
+     280,
+     370
+    ],
+    "haze": 0.22,
+    "hazeY": [
+     200,
+     280
+    ],
+    "pool": 0.22,
+    "poolY": [
+     290,
+     395
+    ],
+    "rect": [
+     27,
+     27,
+     349,
+     428
+    ],
+    "epsK": [
+     4.2,
+     5.6,
+     5.3
+    ],
+    "epsB": [
+     3.6,
+     3.1,
+     1
+    ],
+    "epsM": [
+     0.36,
+     0.88,
+     0.17
+    ],
+    "cream": [
+     0.871,
+     0.846,
+     0.807
+    ],
+    "border": [
+     0.863,
+     0.863,
+     0.93
+    ],
+    "grain": 0.02
+   },
+   "fs": "fn ucap(pin: vec2f, r1: f32, r2: f32, h: f32) -> f32 { let p = vec2f(abs(pin.x), pin.y); let b = (r1 - r2) / h; let a = sqrt(1.0 - b * b); let k = dot(p, vec2f(-b, a)); if (k < 0.0) { return length(p) - r1; } if (k > a * h) { return length(p - vec2f(0.0, h)) - r2; } return dot(p, vec2f(a, b)) - r1; }\nfn cov(d: f32, s: f32) -> f32 { return 1.0 - smoothstep(-s, s, d); }\n@fragment fn fs(i: VSOut) -> @location(0) vec4f {\n  let P = i.uv * U.size;\n  let y = P.y;\n  let g = max(y - U.y0, 0.0);\n  let gB = smoothstep(U.y0 - 20.0, U.y0 + 60.0, y);\n  let wob = fbm2(P * 0.035, 4);\n  let d = ucap(P - U.c, U.r1, U.r2, U.h) + wob * 0.4;\n  let sK = U.sK.x + U.sK.y * g;\n  let sB = U.sB.x + U.sB.y * g;\n  let sM = U.sM.x + U.sM.y * g;\n  let K = cov(d + min(U.kIn * g, U.kMax), sK) * (1.0 - smoothstep(U.kFade.x, U.kFade.y, y));\n  let hide = 1.0 - 0.9 * K;\n  let B = gB * hide * (U.bAmt * cov(d - U.offB * sB, sB) + U.bHaze * cov(d - 12.0, 22.0)) * (1.0 - smoothstep(U.bFade.x, U.bFade.y, y));\n  let streak = 0.5 + 0.5 * fbm2(vec2f(P.x * 0.08, P.y * 0.02), 3);\n  let band = smoothstep(U.rect.x, U.rect.x + 30.0, P.x) * (1.0 - smoothstep(U.rect.z - 30.0, U.rect.z, P.x));\n  let pool = U.pool * smoothstep(U.poolY.x, U.poolY.y, y) * band * (0.35 + 0.65 * exp(-abs(P.x - U.c.x) / 110.0)) * (0.55 + 0.45 * streak);\n  let M = (U.mAmt * smoothstep(U.mGate.x, U.mGate.y, y) * cov(d - U.offM * sM, sM) + U.haze * smoothstep(U.hazeY.x, U.hazeY.y, y) * cov(d - 70.0, 60.0) + pool) * hide;\n  let edgeY = U.rect.w + 8.0 * fbm2(vec2f(P.x * 0.015, 3.0), 3) + 10.0 * (streak - 0.5);\n  let inside = step(U.rect.x, P.x) * step(P.x, U.rect.z) * step(U.rect.y, P.y) * (1.0 - smoothstep(edgeY - 6.0, edgeY + 6.0, y));\n  let paper = mix(U.border, U.cream, inside);\n  let od = (K * U.epsK + B * U.epsB + M * U.epsM) * inside;\n  let grain = (rand1(u32(P.x) * 1973u + u32(P.y) * 9277u + 17u) - 0.5) * U.grain;\n  return vec4f(max(paper * exp(-od) * (1.0 + grain), vec3f(0.0)), 1.0);\n}"
   }
+ },
+ "post": [],
+ "display": {
+  "tonemap": "none",
+  "exposure": 1
+ },
+ "recipe": {
+  "family": "chroma-field",
+  "vibe": [
+   "colour bloom"
+  ],
+  "reference": "arena-2122734",
+  "note": "A chemigram on photographic paper: three dyes (black-brown core, indigo, magenta) released from one capsule (orb plus a gravity run below it) diffuse with different reach, and the reach grows with how far the dye ran down (gravity); colour is the cream emulsion times exp(-sum of dye density x absorbance), Beer-Lambert, so overlaps go dark the way dyes do; a pink pool collects above the brushed lower edge of the emulsion, white paper border, faint grain. One full-screen shader layer in the document; tone map none. Known misses: a slight neck under the orb (lower kMax to about 6), a too-dark navy end of the run, no brush-bristle texture at the bottom edge.",
+  "verified": "2026-11-04",
+  "metrics": {
+   "overall": 0.923,
+   "ink": 0.988,
+   "cover": 0.983,
+   "detail": 0.956,
+   "scale": 0.986,
+   "radial": 0.999,
+   "layout": 0.993,
+   "palette": 0.933,
+   "fg": 0.945,
+   "edges": 0.948,
+   "orientation": 0.946,
+   "colour": 0.953,
+   "grain": 0.96,
+   "region": 0.726
+  },
+  "rounds": 8,
+  "derivedFrom": null,
+  "comparer": "region map (day 3)",
+  "capture": {
+   "frames": "0"
+  }
+ }
 }

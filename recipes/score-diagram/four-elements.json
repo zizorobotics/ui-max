@@ -1,40 +1,249 @@
 {
-  "name": "four-elements",
-  "width": 400, "height": 386, "fps": 30, "loop": 0, "seed": 11,
-  "params": {
-    "weight": { "value": 2.3, "min": 1, "max": 5, "step": 0.05 },
-    "squash": { "value": 0.18, "min": 0, "max": 0.6, "step": 0.01 },
-    "bleed": { "value": 0.1, "min": 0, "max": 3, "step": 0.05 }
+ "name": "four-elements",
+ "width": 400,
+ "height": 386,
+ "fps": 30,
+ "loop": 0,
+ "seed": 11,
+ "params": {
+  "weight": {
+   "value": 2.3,
+   "min": 1,
+   "max": 5,
+   "step": 0.05
   },
-  "background": [0, 0, 0],
-  "systems": {
-    "figure": {
-      "type": "strokes", "color": [1, 1, 1], "blend": "max", "join": "miter", "cap": "butt", "width": "$weight", "seed": 2,
-      "tremor": { "amp": 0.12, "wavelength": 70, "jitter": 0.2, "weight": "$squash" },
-      "paths": [
-        { "points": [[58, 37.85], [344.4, 37.85], [344.4, 331.6], [58, 331.6]], "closed": true },
-        { "points": [[201.8, 37.85], [344.4, 184.5], [201.8, 331.6], [58, 184.5]], "closed": true }
-      ]
-    },
-    "AIR": { "type": "glyphs", "text": "AIR", "font": "700 14px \"Times New Roman\"", "position": [40.5, 23.5], "rotate": 45, "color": "#ffffff" },
-    "hot": { "type": "glyphs", "text": "Hot", "font": "700 14px \"Times New Roman\"", "position": [189, 17.5], "rotate": 45, "color": "#ffffff" },
-    "FIRE": { "type": "glyphs", "text": "FIRE", "font": "700 14px \"Times New Roman\"", "position": [355, 29.5], "rotate": 45, "color": "#ffffff" },
-    "fluid": { "type": "glyphs", "text": "Fluid", "font": "700 14px \"Times New Roman\"", "position": [33.5, 165], "rotate": 45, "color": "#ffffff" },
-    "moist": { "type": "glyphs", "text": "(moist)", "font": "700 14px \"Times New Roman\"", "position": [26.5, 185.5], "rotate": 45, "color": "#ffffff" },
-    "dry": { "type": "glyphs", "text": "Dry", "font": "700 14px \"Times New Roman\"", "position": [363.5, 195], "rotate": 45, "color": "#ffffff" },
-    "WATER": { "type": "glyphs", "text": "WATER", "font": "700 14px \"Times New Roman\"", "position": [46, 343], "rotate": 45, "color": "#ffffff" },
-    "cold": { "type": "glyphs", "text": "Cold", "font": "700 14px \"Times New Roman\"", "position": [216, 351.5], "rotate": 45, "color": "#ffffff" },
-    "EARTH": { "type": "glyphs", "text": "EARTH", "font": "700 14px \"Times New Roman\"", "position": [366, 357], "rotate": 45, "color": "#ffffff" }
+  "squash": {
+   "value": 0.18,
+   "min": 0,
+   "max": 0.6,
+   "step": 0.01
   },
-  "post": [["paper", { "tone": "#ffffff", "ink": "#0a0a0a", "fibre": 0.02, "vignette": 0, "bleed": "$bleed", "ragged": 0.7, "level": 0.32, "skew": -0.1, "noise": 0.006, "seed": 4 }]],
-  "display": { "tonemap": "none", "exposure": 1 },
-  "recipe": {
-    "family": "score-diagram",
-    "vibe": ["paper & ink"],
-    "note": "A letterpress diagram scanned: everything drawn is ink coverage first (strokes and glyphs in white on black, max-blended so the corners and crossings never double), then `paper` lays it on a sheet and scans it. The pen is ~2.3 px with mitred corners; tremor.weight is the press squashing ink unevenly along each rule (the reference's rules run 2.2–3.5 px); bleed spreads a tenth of a pixel; skew −0.1° is the scan's lean. The rules were measured off the reference (side centres at x 58.0 / 344.4, y 37.85 / 331.6; the diamond on the midpoints). For any score-diagram scan: keep the coverage-then-paper order, read the line positions and widths off the image, set tone and ink from the trace's palette, raise bleed and fibre for absorbent paper, age for yellowed sheets. Blur measured worse here (the scan is crisp). Labels are glyphs systems; the face is a stand-in for the reference's bold old-style serif.",
-    "reference": "arena-670775",
-    "verified": null,
-    "metrics": { "compare": "code piece sketches/demo/paper-ink, 2026-11-04", "overall": 0.931, "ink": 0.994, "cover": 0.996, "detail": 0.893, "scale": 0.917, "radial": 0.963, "layout": 0.971, "palette": 0.791, "fg": 0.94, "edges": 0.829, "orientation": 0.974, "colour": 1.0, "strokes": 0.887, "grain": 0.98 },
-    "derivedFrom": null
+  "bleed": {
+   "value": 0.1,
+   "min": 0,
+   "max": 3,
+   "step": 0.05
   }
+ },
+ "background": [
+  0,
+  0,
+  0
+ ],
+ "systems": {
+  "figure": {
+   "type": "strokes",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "blend": "max",
+   "join": "miter",
+   "cap": "butt",
+   "width": "$weight",
+   "seed": 2,
+   "tremor": {
+    "amp": 0.12,
+    "wavelength": 70,
+    "jitter": 0.2,
+    "weight": "$squash"
+   },
+   "paths": [
+    {
+     "points": [
+      [
+       58,
+       37.85
+      ],
+      [
+       344.4,
+       37.85
+      ],
+      [
+       344.4,
+       331.6
+      ],
+      [
+       58,
+       331.6
+      ]
+     ],
+     "closed": true
+    },
+    {
+     "points": [
+      [
+       201.8,
+       37.85
+      ],
+      [
+       344.4,
+       184.5
+      ],
+      [
+       201.8,
+       331.6
+      ],
+      [
+       58,
+       184.5
+      ]
+     ],
+     "closed": true
+    }
+   ]
+  },
+  "AIR": {
+   "type": "glyphs",
+   "text": "AIR",
+   "font": "700 14px \"Times New Roman\"",
+   "position": [
+    40.5,
+    23.5
+   ],
+   "rotate": 45,
+   "color": "#ffffff"
+  },
+  "hot": {
+   "type": "glyphs",
+   "text": "Hot",
+   "font": "700 14px \"Times New Roman\"",
+   "position": [
+    189,
+    17.5
+   ],
+   "rotate": 45,
+   "color": "#ffffff"
+  },
+  "FIRE": {
+   "type": "glyphs",
+   "text": "FIRE",
+   "font": "700 14px \"Times New Roman\"",
+   "position": [
+    355,
+    29.5
+   ],
+   "rotate": 45,
+   "color": "#ffffff"
+  },
+  "fluid": {
+   "type": "glyphs",
+   "text": "Fluid",
+   "font": "700 14px \"Times New Roman\"",
+   "position": [
+    33.5,
+    165
+   ],
+   "rotate": 45,
+   "color": "#ffffff"
+  },
+  "moist": {
+   "type": "glyphs",
+   "text": "(moist)",
+   "font": "700 14px \"Times New Roman\"",
+   "position": [
+    26.5,
+    185.5
+   ],
+   "rotate": 45,
+   "color": "#ffffff"
+  },
+  "dry": {
+   "type": "glyphs",
+   "text": "Dry",
+   "font": "700 14px \"Times New Roman\"",
+   "position": [
+    363.5,
+    195
+   ],
+   "rotate": 45,
+   "color": "#ffffff"
+  },
+  "WATER": {
+   "type": "glyphs",
+   "text": "WATER",
+   "font": "700 14px \"Times New Roman\"",
+   "position": [
+    46,
+    343
+   ],
+   "rotate": 45,
+   "color": "#ffffff"
+  },
+  "cold": {
+   "type": "glyphs",
+   "text": "Cold",
+   "font": "700 14px \"Times New Roman\"",
+   "position": [
+    216,
+    351.5
+   ],
+   "rotate": 45,
+   "color": "#ffffff"
+  },
+  "EARTH": {
+   "type": "glyphs",
+   "text": "EARTH",
+   "font": "700 14px \"Times New Roman\"",
+   "position": [
+    366,
+    357
+   ],
+   "rotate": 45,
+   "color": "#ffffff"
+  }
+ },
+ "post": [
+  [
+   "paper",
+   {
+    "tone": "#ffffff",
+    "ink": "#0a0a0a",
+    "fibre": 0.02,
+    "vignette": 0,
+    "bleed": "$bleed",
+    "ragged": 0.7,
+    "level": 0.32,
+    "skew": -0.1,
+    "noise": 0.006,
+    "seed": 4
+   }
+  ]
+ ],
+ "display": {
+  "tonemap": "none",
+  "exposure": 1
+ },
+ "recipe": {
+  "family": "score-diagram",
+  "vibe": [
+   "paper & ink"
+  ],
+  "note": "A letterpress diagram scanned: everything drawn is ink coverage first (strokes and glyphs in white on black, max-blended so the corners and crossings never double), then `paper` lays it on a sheet and scans it. The pen is ~2.3 px with mitred corners; tremor.weight is the press squashing ink unevenly along each rule (the reference's rules run 2.2–3.5 px); bleed spreads a tenth of a pixel; skew −0.1° is the scan's lean. The rules were measured off the reference (side centres at x 58.0 / 344.4, y 37.85 / 331.6; the diamond on the midpoints). For any score-diagram scan: keep the coverage-then-paper order, read the line positions and widths off the image, set tone and ink from the trace's palette, raise bleed and fibre for absorbent paper, age for yellowed sheets. Blur measured worse here (the scan is crisp). Labels are glyphs systems; the face is a stand-in for the reference's bold old-style serif.",
+  "reference": "arena-670775",
+  "verified": "2026-11-04",
+  "metrics": {
+   "overall": 0.918,
+   "ink": 0.994,
+   "cover": 0.995,
+   "detail": 0.844,
+   "scale": 0.918,
+   "radial": 0.969,
+   "layout": 0.971,
+   "palette": 0.777,
+   "fg": 0.935,
+   "edges": 0.833,
+   "orientation": 0.975,
+   "colour": 1,
+   "strokes": 0.901,
+   "grain": 1,
+   "region": 0.888
+  },
+  "derivedFrom": null,
+  "comparer": "region map (day 3)",
+  "capture": {
+   "frames": "0"
+  }
+ }
 }

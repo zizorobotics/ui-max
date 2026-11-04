@@ -1,20 +1,61 @@
 {
-  "name": "pixel-craft-4351144",
-  "width": 506, "height": 506, "fps": 1, "loop": 0, "seed": 1,
-  "pixelated": true,
-  "background": [1, 1, 1],
-  "systems": {},
-  "post": [["onebit", { "level": 0.5 }]],
-  "display": { "tonemap": "none", "dither": 0 },
-  "recipe": {
-    "family": "pixel-1bit",
-    "vibe": ["pixel craft"],
-    "reference": "arena-4351144",
-    "note": "A pixel artist's drawing on a Canvas2D at output size, each element on its own integer grid: the house on 3 px art pixels, drawn as a mirror-symmetric set of runs (pen.row with mirror / shift), its two roof planes a running bond in a 2:1 shear (lines where (x ± 2y) mod 8 hits the mortar, joints every 10 px staggered per course; the dark plane is the same bond inverted), the props as 4 px sprites written as '#'/'.' strings with their own grid origins. Shown 1:1 by textureLoad (never a uv-scaled blit), forced two-tone, tonemap none and dither 0 (the default agx display greys the paper). The document part cannot hold the drawing: no pixel/sprite system type yet, so the drawing lives in the code piece.",
-    "code": "sketches/calibration/pixel-craft-4351144/sketch.js",
-    "verified": "2026-11-04",
-    "metrics": { "ink": 1.0, "cover": 1.0, "detail": 1.0, "scale": 1.0, "radial": 1.0, "layout": 1.0, "palette": 1.0, "fg": 1.0, "edges": 1.0, "orientation": 1.0, "colour": 1.0, "strokes": 1.0, "grain": 1.0, "overall": 1.0, "pixel_mismatch": 0 },
-    "rounds": 2,
-    "derivedFrom": null
+ "name": "pixel-craft-4351144",
+ "width": 506,
+ "height": 506,
+ "fps": 1,
+ "loop": 0,
+ "seed": 1,
+ "pixelated": true,
+ "background": [
+  1,
+  1,
+  1
+ ],
+ "systems": {},
+ "post": [
+  [
+   "onebit",
+   {
+    "level": 0.5
+   }
+  ]
+ ],
+ "display": {
+  "tonemap": "none",
+  "dither": 0
+ },
+ "recipe": {
+  "family": "pixel-1bit",
+  "vibe": [
+   "pixel craft"
+  ],
+  "reference": "arena-4351144",
+  "note": "A pixel artist's drawing on a Canvas2D at output size, each element on its own integer grid: the house on 3 px art pixels, drawn as a mirror-symmetric set of runs (pen.row with mirror / shift), its two roof planes a running bond in a 2:1 shear (lines where (x ± 2y) mod 8 hits the mortar, joints every 10 px staggered per course; the dark plane is the same bond inverted), the props as 4 px sprites written as '#'/'.' strings with their own grid origins. Shown 1:1 by textureLoad (never a uv-scaled blit), forced two-tone, tonemap none and dither 0 (the default agx display greys the paper). The document part cannot hold the drawing: no pixel/sprite system type yet, so the drawing lives in the code piece.",
+  "code": "sketches/calibration/pixel-craft-4351144/sketch.js",
+  "verified": "2026-11-04",
+  "metrics": {
+   "overall": 1,
+   "ink": 1,
+   "cover": 1,
+   "detail": 1,
+   "scale": 1,
+   "radial": 1,
+   "layout": 1,
+   "palette": 1,
+   "fg": 1,
+   "edges": 1,
+   "orientation": 1,
+   "colour": 1,
+   "strokes": 1,
+   "grain": 1,
+   "pixel": 1,
+   "region": 1
+  },
+  "rounds": 2,
+  "derivedFrom": null,
+  "comparer": "region map (day 3)",
+  "capture": {
+   "frames": "0"
   }
+ }
 }

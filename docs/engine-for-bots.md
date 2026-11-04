@@ -73,49 +73,50 @@ compare.py numbers and what it was derived from: the library speeds bots up only
 
 ## By vibe: where to start
 Per vibe: the recipes to start from (compare.py, and the by-eye score where a calibration bot measured one), the
-foundation that carries it, and what cost calibration bots rounds. `node tools/recipes.mjs verify` re-measures a recipe
-with today's comparer; "the cap" is what the engine cannot do for you.
+foundation that carries it, and what cost calibration bots rounds. Every compare.py number here is today's comparer over
+the reference's whole length (`node tools/recipes.mjs verify` re-measures; a code recipe is measured in its own piece);
+"the cap" is what the engine cannot do for you.
 - **noir line**: `ring-wave` (0.983, 94: twenty swaying rings as one strokes system and one formula), `ring-sway` (0.956,
   93, twenty systems). Strokes hairlines with `blend: "max"`; against Processing or Canvas references keep the trace's width
   and set `gamma: "srgb"`; `each` + `per` + a formula for a lag across many paths. Wire globes and knots: `generate: sphere |
   knot` in world space.
 - **paper & ink**: `fan-notes` (0.913, 66: staves and notation as `notes`, the fan as `rays` from the trace's `convergence`,
-  ray ends as `dots`), `four-elements` (0.93), `fan-score` (0.891, 60). Ink coverage drawn white on black, then `paper`
+  ray ends as `dots`), `four-elements` (0.918), `fan-score` (0.891, 60). Ink coverage drawn white on black, then `paper`
   (Beer–Lambert, fibre, skew, `light` for a photographed sheet). A lone hairline in a scan is only 0.1–0.2 of full ink: set
   opacity, not just width. The cap: hand lettering, clefs and annotations; rhythms are picked unless transcribed.
 - **toner & grit**: `telescope-copy` (0.648, 55: the copier texture in one `copyGeneration` step, labels on measured boxes),
-  `toner-mailer` (0.865), `telescope-riso` (0.580, stand-in photos). `collage` (cut, torn, keyed, pattern-filled and text
+  `toner-mailer` (0.711: its stand-in photos hold the region map at 0), `telescope-riso` (0.580, stand-in photos). `collage` (cut, torn, keyed, pattern-filled and text
   layers, shadows, misregistration) with `toner` / `xerox`; scans in one line from `/collection`. After a blur the 50 % point
   is linear 0.5 = sRGB 0.735: use `space: 'linear'` or `copyGeneration`. The cap: the reference's own photographs.
-- **1-bit & stipple**: `dither-ring` (0.90), `lambeaux-scatter` (0.849, 55: one `scatter` system, no shader code),
+- **1-bit & stipple**: `dither-ring` (0.865), `lambeaux-scatter` (0.849, 55: one `scatter` system, no shader code),
   `lambeaux-shreds` (0.868, 55, a hand shader). `errorDiffuse` (every classic kernel, bit-exact), `onebit`, `stipple` on lit
   forms, `hatch`, 17 bitmap fills (`<pattern>`); a `finish` system dithers one layer and a `scatter` can tear shreds from it
   (`print-shreds`); a new throw each frame = `"reseed": "frame"`.
 - **pixel craft**: `house-props-doc` (1.000 as pure data: a `pixels` system, 0 pixels different), `house-props` (1.00 by
   transcription, 98). `python tools/pixelgrid.py arena-<id>` prints the art pixels, grids and sprites; say the structure
   (`where` rules for bonds, `mirror`, `copies`) instead of every pixel. The cap: irregular art is still transcription.
-- **signal & glitch**: `noise-smear` (0.782, 65: smear streaks with torn seams), `noise-drag` (0.76, 50). `drag` (random,
+- **signal & glitch**: `noise-smear` (0.784, 65: smear streaks with torn seams), `noise-drag` (0.757, 50). `drag` (random,
   mean, strands; tears), `gradientMap` palettes (thermal, ironbow, nightvision …), `vhs`, `glitch`, `crt`, `scanlines`.
   Pixel sorting is still missing (strands stretch pixels, they don't sort them).
-- **dust & smoke**: `smoke-rings-lit` (0.698, 50: a lit ball rolled open by smoke rings), `smoke-ball` (0.78, 40),
+- **dust & smoke**: `smoke-rings-lit` (0.698, 50: a lit ball rolled open by smoke rings), `smoke-ball` (0.681, 40),
   `ring-ink`, `physarum`. Particles with curl and drag; for smoke `sort: "depth"`, `blend: "premultiplied"`,
   `shade: "smoke"` and a `shadow`; `vortexRing`, `morph`, `contain`; `deposit` into trail fields. The cap: fibrous,
   veiled dust (a lit mass reads as folded sheets).
-- **colour bloom**: `orb-bleed` (0.92, a hand shader, 70), `chemigram-run` (0.846: one circle and one `paper` step). Per-ink
+- **colour bloom**: `orb-bleed` (0.923, a hand shader, 70), `chemigram-run` (0.846: one circle and one `paper` step). Per-ink
   `run`, `front`, `spread`, `bleed`, `density`; solve the dye colours from three sampled points. Soft orbs and blurred
   colour fields as data: `shape` with `feather`, radial or distance gradients in OKLab, `blend: "multiply"`.
-- **chrome & bevel**: `interference` (0.95), `letters-possessed` (0.858, 38), `possessed` (0.848, 25). `text3d` from a font,
+- **chrome & bevel**: `interference` (0.904), `letters-possessed` (0.858, 38), `possessed` (0.848, 25). `text3d` from a font,
   a mask, or a layer of brush strokes (`mask: "@ink"`, `grow`) so the letters are written; `env` `stops` for airbrushed
   bands with the horizon at the eye's height; `amiga` with the reference's palette on 2 px cells. The cap: a fluent hand
   (strokes are placed point by point; template letters in unit space help).
-- **flat editorial**: `talk-normal` (0.97). `glyphs` fitted to measured boxes, fragment by fragment; blocks, rays, rules,
+- **flat editorial**: `talk-normal` (0.939). `glyphs` fitted to measured boxes, fragment by fragment; blocks, rays, rules,
   stars, arcs and dotted grids as `shape` data with exact edges; `display: flat`.
-- **op & warp**: `glossy-lattice-cube` (0.840, 60: an `instances` lattice combed by a curl flow, with `ssao`),
-  `flow-lattice-cube` (0.86 on the older comparer, 55, a code piece). Strokes `waves`, `hatch`, `flow` for line fields.
-- **type as matter**: `letters-yep-okay` (0.826, 45), `yep-okay-warp` (0.834, 45). `glyphs` with `output: "distance"` into a
+- **op & warp**: `glossy-lattice-cube` (0.833, 60: an `instances` lattice combed by a curl flow, with `ssao`),
+  `flow-lattice-cube` (0.786, 55, a code piece). Strokes `waves`, `hatch`, `flow` for line fields.
+- **type as matter**: `letters-yep-okay` (0.828, 45), `yep-okay-warp` (0.829, 45). `glyphs` with `output: "distance"` into a
   layer and one `warp` step with an `echo` for contour stripes; or `text3d` `deform` (twist, bend, noise) with `side.stripes`
   for ribbons and sliced extrusions (`letters-twist`). A row that twists like a ribbon but keeps its block is still missing.
-- **scan & relief**: `lace-relief` (0.89, 30). An image, `relief` (a raking lamp on a heightfield), `gradientMap`. The cap:
+- **scan & relief**: `lace-relief` (0.868, 30). An image, `relief` (a raking lamp on a heightfield), `gradientMap`. The cap:
   the photograph.
 
 ## A document piece

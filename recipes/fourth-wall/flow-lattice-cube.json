@@ -1,42 +1,161 @@
 {
-  "name": "flow-lattice-cube",
-  "width": 500, "height": 512, "fps": 20, "loop": 60, "seed": 4,
-  "params": {
-    "n": { "value": 20, "min": 6, "max": 32, "step": 1 },
-    "len": { "value": 4.5, "min": 0.3, "max": 8, "step": 0.05 },
-    "radius": { "value": 0.16, "min": 0.05, "max": 1, "step": 0.01 },
-    "scale": { "value": 0.55, "min": 0.1, "max": 3, "step": 0.01 },
-    "drift": { "value": 0.35, "min": 0, "max": 2, "step": 0.01 },
-    "depthFlow": { "value": 0.35, "min": 0, "max": 1, "step": 0.01 },
-    "yaw": { "value": -28, "min": -180, "max": 180, "step": 1 },
-    "turn": { "value": -10, "min": -90, "max": 90, "step": 1 },
-    "elevation": { "value": 12, "min": -60, "max": 60, "step": 1 },
-    "distance": { "value": 11.5, "min": 4, "max": 20, "step": 0.1 },
-    "ao": { "value": 0.92, "min": 0, "max": 1, "step": 0.01 },
-    "rig": { "value": 0.55, "min": 0, "max": 3, "step": 0.05 },
-    "exposure": { "value": 0.9, "min": 0.2, "max": 3, "step": 0.05 }
+ "name": "flow-lattice-cube",
+ "width": 500,
+ "height": 512,
+ "fps": 20,
+ "loop": 60,
+ "seed": 4,
+ "params": {
+  "n": {
+   "value": 20,
+   "min": 6,
+   "max": 32,
+   "step": 1
   },
-  "camera": { "fov": 30 },
-  "background": [0, 0, 0],
-  "post": [["fxaa"], ["grade", { "saturation": 0, "contrast": 1.2 }]],
-  "display": { "tonemap": "agx", "exposure": 0.9 },
-  "recipe": {
-    "family": "fourth-wall",
-    "vibe": ["op & warp"],
-    "reference": "arena-2886122",
-    "note": "A twisted line cube: a lattice of lit capsules chained along short streamlines of a layered curl-noise flow, so the cube reads as fur combed into whorls; interior darkened per instance by depth below the surface (the engine has no shadows). What is still off: the reference's elements are shorter, fatter glossy capsules with contact shadows and visible end-on dot grids; ours are longer matte strands.",
-    "verified": "2026-11-04",
-    "metrics": { "ink": 0.981, "cover": 0.801, "detail": 0.907, "scale": 0.674, "motion": 0.853, "radial": 0.991, "layout": 0.904, "palette": 0.917, "fg": 0.972, "edges": 0.686, "orientation": 0.815, "colour": 0.852, "grain": 0.99, "overall": 0.86 },
-    "rounds": 8,
-    "derivedFrom": null,
-    "code": "sketches/calibration/op-warp-2886122/sketch.js",
-    "process": {
-      "camera": "azimuth yaw + turn * phase (degrees), elevation, distance; set per frame in the code",
-      "lattice": "an n x n x n lattice over a cube of side 2; at every point a short streamline of the flow (half its length back, then 6 midpoint steps forward), each step one lit capsule instance (radius in cells, overlap 1.7 hides the joints). Not expressible as a document: no instanced-mesh system.",
-      "flow": "curl of a 3D simplex-noise vector potential at frequency `scale`, drifting through the noise by `drift` over the loop; its z component scaled by `depthFlow` so the whorls lie in layers parallel to one face",
-      "material": { "albedo": [1, 1, 1], "roughness": 0.25, "metallic": 0 },
-      "lights": "key [-5, 6, 6] white 70*rig, fill [6, 0.5, 4] 2*rig, rim [2, 4, -7] 20*rig, hemi 0.02*rig",
-      "occlusion": "instance grey 0.45 * (1 - ao * smoothstep(0, 0.12, depth below the cube surface)): the engine has no shadow maps"
-    }
+  "len": {
+   "value": 4.5,
+   "min": 0.3,
+   "max": 8,
+   "step": 0.05
+  },
+  "radius": {
+   "value": 0.16,
+   "min": 0.05,
+   "max": 1,
+   "step": 0.01
+  },
+  "scale": {
+   "value": 0.55,
+   "min": 0.1,
+   "max": 3,
+   "step": 0.01
+  },
+  "drift": {
+   "value": 0.35,
+   "min": 0,
+   "max": 2,
+   "step": 0.01
+  },
+  "depthFlow": {
+   "value": 0.35,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  "yaw": {
+   "value": -28,
+   "min": -180,
+   "max": 180,
+   "step": 1
+  },
+  "turn": {
+   "value": -10,
+   "min": -90,
+   "max": 90,
+   "step": 1
+  },
+  "elevation": {
+   "value": 12,
+   "min": -60,
+   "max": 60,
+   "step": 1
+  },
+  "distance": {
+   "value": 11.5,
+   "min": 4,
+   "max": 20,
+   "step": 0.1
+  },
+  "ao": {
+   "value": 0.92,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  "rig": {
+   "value": 0.55,
+   "min": 0,
+   "max": 3,
+   "step": 0.05
+  },
+  "exposure": {
+   "value": 0.9,
+   "min": 0.2,
+   "max": 3,
+   "step": 0.05
   }
+ },
+ "camera": {
+  "fov": 30
+ },
+ "background": [
+  0,
+  0,
+  0
+ ],
+ "post": [
+  [
+   "fxaa"
+  ],
+  [
+   "grade",
+   {
+    "saturation": 0,
+    "contrast": 1.2
+   }
+  ]
+ ],
+ "display": {
+  "tonemap": "agx",
+  "exposure": 0.9
+ },
+ "recipe": {
+  "family": "fourth-wall",
+  "vibe": [
+   "op & warp"
+  ],
+  "reference": "arena-2886122",
+  "note": "A twisted line cube: a lattice of lit capsules chained along short streamlines of a layered curl-noise flow, so the cube reads as fur combed into whorls; interior darkened per instance by depth below the surface (the engine has no shadows). What is still off: the reference's elements are shorter, fatter glossy capsules with contact shadows and visible end-on dot grids; ours are longer matte strands.",
+  "verified": "2026-11-04",
+  "metrics": {
+   "overall": 0.786,
+   "ink": 0.922,
+   "cover": 0.748,
+   "detail": 0.981,
+   "scale": 0.766,
+   "motion": 0.72,
+   "radial": 0.99,
+   "layout": 0.919,
+   "palette": 0.921,
+   "fg": 0.979,
+   "edges": 0.7,
+   "orientation": 0.841,
+   "colour": 0.852,
+   "grain": 1,
+   "region": 0.463
+  },
+  "rounds": 8,
+  "derivedFrom": null,
+  "code": "sketches/calibration/op-warp-2886122/sketch.js",
+  "process": {
+   "camera": "azimuth yaw + turn * phase (degrees), elevation, distance; set per frame in the code",
+   "lattice": "an n x n x n lattice over a cube of side 2; at every point a short streamline of the flow (half its length back, then 6 midpoint steps forward), each step one lit capsule instance (radius in cells, overlap 1.7 hides the joints). Not expressible as a document: no instanced-mesh system.",
+   "flow": "curl of a 3D simplex-noise vector potential at frequency `scale`, drifting through the noise by `drift` over the loop; its z component scaled by `depthFlow` so the whorls lie in layers parallel to one face",
+   "material": {
+    "albedo": [
+     1,
+     1,
+     1
+    ],
+    "roughness": 0.25,
+    "metallic": 0
+   },
+   "lights": "key [-5, 6, 6] white 70*rig, fill [6, 0.5, 4] 2*rig, rim [2, 4, -7] 20*rig, hemi 0.02*rig",
+   "occlusion": "instance grey 0.45 * (1 - ao * smoothstep(0, 0.12, depth below the cube surface)): the engine has no shadow maps"
+  },
+  "comparer": "region map (day 3)",
+  "capture": {
+   "frames": "0:60"
+  }
+ }
 }

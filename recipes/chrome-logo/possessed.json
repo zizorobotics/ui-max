@@ -1,83 +1,271 @@
 {
-  "name": "chrome-possessed",
-  "ref": "arena-32412052",
-  "note": "vibe: chrome & bevel. Process: an Amiga raytrace of a hand-drawn wordmark. The P, the D, the swashes and the speed lines are a silhouette traced from the reference (its logo ramp is the neutral r = b greys, the sky's ramp leans blue; the cube and the lowercase band cut out), extruded and bevelled by text3d as polished chrome; the lowercase 'ossesse' is a second text3d in Gabriola standing in for the hand lettering. Both reflect a purple-grey studio (bright zenith, mid horizon with a glint line at the eye's height, dark nadir) through a 30-degree lens so the faces sweep through it; a black box sits behind; behind everything a purple elliptical sky with haze and a dark ground. Finishing: the reference's own 26 colours on 2 px cells with a light ordered dither. Refuses: bloom, grain, any colour outside the 26.",
-  "width": 640,
-  "height": 512,
-  "fps": 1,
-  "loop": 0,
-  "seed": 1,
-  "pixelated": true,
-  "images": { "logo": "possessed/logo-mask.png" },
-  "camera": { "fov": 30, "keys": [{ "t": 0, "position": [0, 0.19, 3.727], "target": [0, 0, 0] }] },
-  "background": [0, 0, 0],
-  "systems": {
-    "backdrop": {
-      "type": "shader",
-      "fs": "fn rgb8(c: vec3f) -> vec3f { return srgb_to_linear(c / 255.0); }\n@fragment fn fs(i: VSOut) -> @location(0) vec4f {\n  let p = i.uv * F.res;\n  let q = (p - vec2f(312.0, 212.0)) / vec2f(298.0, 112.0);\n  let rag = 0.08 * snoise2(vec2f(p.y * 0.15, 3.0)) * smoothstep(0.2, -0.9, q.x);\n  if (length(q) > 1.0 + rag) { return vec4f(0.0, 0.0, 0.0, 1.0); }\n  var c = rgb8(vec3f(96.0, 80.0, 112.0));\n  let haze = smoothstep(1.0, 0.0, abs(p.y - 178.0) / 45.0) * smoothstep(-0.6, 0.5, q.x) * (0.55 + 0.45 * snoise2(p * vec2f(0.004, 0.03)));\n  c = mix(c, rgb8(vec3f(128.0, 112.0, 144.0)), clamp(haze, 0.0, 1.0));\n  let ridge = 236.0 + 14.0 * snoise2(vec2f(p.x * 0.008, 1.0)) - 34.0 * smoothstep(300.0, 430.0, p.x) * smoothstep(600.0, 470.0, p.x);\n  if (p.y > ridge) { c = mix(rgb8(vec3f(64.0, 48.0, 80.0)), rgb8(vec3f(16.0, 0.0, 32.0)), smoothstep(ridge, 290.0, p.y)); }\n  return vec4f(c, 1.0);\n}"
-    },
-    "logo": {
-      "type": "text3d",
-      "mask": "@logo",
-      "channel": "luma",
-      "smooth": 2,
-      "size": 2.0,
-      "position": [0, 0, 0],
-      "rotate": [0, 0, 0],
-      "depth": 0.16,
-      "bevel": 0.08,
-      "bevelShape": "round",
-      "material": { "albedo": [1, 1, 1], "metallic": 1, "roughness": 0.12 },
-      "side": { "albedo": [0.55, 0.5, 0.55], "metallic": 1, "roughness": 0.4 },
-      "env": { "preset": "black", "zenith": "#d0c0d0", "sky": "#908090", "ground": "#403040", "nadir": "#100010", "horizon": 0, "sharp": 0.6, "glow": "#d0c0d0", "glowWidth": 0.008 },
-      "reflections": 1,
-      "lights": [],
-      "ambient": [0, 0, 0],
-      "shadows": "none",
-      "ao": false,
-      "background": "transparent",
-      "props": [
-        { "shape": "box", "position": [-0.5, 0.29, -0.25], "size": [0.17, 0.13, 0.12], "rotate": [15, -25, 0], "round": 0.01,
-          "material": { "albedo": [0.02, 0.015, 0.02], "metallic": 0.5, "roughness": 0.3 } }
-      ]
-    },
-    "letters": {
-      "type": "text3d",
-      "text": "ossesse",
-      "font": "700 200px Gabriola",
-      "size": 0.707,
-      "scale": [0.915, 1, 1],
-      "position": [-0.09, 0.105, 0.1],
-      "rotate": [0, 0, 0],
-      "depth": 0.1,
-      "bevel": 0.015,
-      "bevelShape": "round",
-      "material": { "albedo": [1, 1, 1], "metallic": 1, "roughness": 0.12 },
-      "side": { "albedo": [0.55, 0.5, 0.55], "metallic": 1, "roughness": 0.4 },
-      "env": { "preset": "black", "zenith": "#d0c0d0", "sky": "#908090", "ground": "#403040", "nadir": "#100010", "horizon": 0, "sharp": 0.6, "glow": "#d0c0d0", "glowWidth": 0.008 },
-      "reflections": 1,
-      "lights": [],
-      "ambient": [0, 0, 0],
-      "shadows": "none",
-      "ao": false,
-      "background": "transparent"
-    }
+ "name": "chrome-possessed",
+ "ref": "arena-32412052",
+ "note": "vibe: chrome & bevel. Process: an Amiga raytrace of a hand-drawn wordmark. The P, the D, the swashes and the speed lines are a silhouette traced from the reference (its logo ramp is the neutral r = b greys, the sky's ramp leans blue; the cube and the lowercase band cut out), extruded and bevelled by text3d as polished chrome; the lowercase 'ossesse' is a second text3d in Gabriola standing in for the hand lettering. Both reflect a purple-grey studio (bright zenith, mid horizon with a glint line at the eye's height, dark nadir) through a 30-degree lens so the faces sweep through it; a black box sits behind; behind everything a purple elliptical sky with haze and a dark ground. Finishing: the reference's own 26 colours on 2 px cells with a light ordered dither. Refuses: bloom, grain, any colour outside the 26.",
+ "width": 640,
+ "height": 512,
+ "fps": 1,
+ "loop": 0,
+ "seed": 1,
+ "pixelated": true,
+ "images": {
+  "logo": "possessed/logo-mask.png"
+ },
+ "camera": {
+  "fov": 30,
+  "keys": [
+   {
+    "t": 0,
+    "position": [
+     0,
+     0.19,
+     3.727
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "background": [
+  0,
+  0,
+  0
+ ],
+ "systems": {
+  "backdrop": {
+   "type": "shader",
+   "fs": "fn rgb8(c: vec3f) -> vec3f { return srgb_to_linear(c / 255.0); }\n@fragment fn fs(i: VSOut) -> @location(0) vec4f {\n  let p = i.uv * F.res;\n  let q = (p - vec2f(312.0, 212.0)) / vec2f(298.0, 112.0);\n  let rag = 0.08 * snoise2(vec2f(p.y * 0.15, 3.0)) * smoothstep(0.2, -0.9, q.x);\n  if (length(q) > 1.0 + rag) { return vec4f(0.0, 0.0, 0.0, 1.0); }\n  var c = rgb8(vec3f(96.0, 80.0, 112.0));\n  let haze = smoothstep(1.0, 0.0, abs(p.y - 178.0) / 45.0) * smoothstep(-0.6, 0.5, q.x) * (0.55 + 0.45 * snoise2(p * vec2f(0.004, 0.03)));\n  c = mix(c, rgb8(vec3f(128.0, 112.0, 144.0)), clamp(haze, 0.0, 1.0));\n  let ridge = 236.0 + 14.0 * snoise2(vec2f(p.x * 0.008, 1.0)) - 34.0 * smoothstep(300.0, 430.0, p.x) * smoothstep(600.0, 470.0, p.x);\n  if (p.y > ridge) { c = mix(rgb8(vec3f(64.0, 48.0, 80.0)), rgb8(vec3f(16.0, 0.0, 32.0)), smoothstep(ridge, 290.0, p.y)); }\n  return vec4f(c, 1.0);\n}"
   },
-  "post": [["amiga", {
-    "colors": ["#000000", "#605070", "#908090", "#706070", "#605060", "#807080", "#504050", "#403040", "#302040", "#100020", "#201030", "#302030", "#a090a0", "#403050", "#201020", "#b0a0b0", "#504060", "#100010", "#c0b0c0", "#d0c0d0", "#706080", "#807090", "#9080a0", "#806080", "#705070", "#a090b0"],
+  "logo": {
+   "type": "text3d",
+   "mask": "@logo",
+   "channel": "luma",
+   "smooth": 2,
+   "size": 2,
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    0
+   ],
+   "depth": 0.16,
+   "bevel": 0.08,
+   "bevelShape": "round",
+   "material": {
+    "albedo": [
+     1,
+     1,
+     1
+    ],
+    "metallic": 1,
+    "roughness": 0.12
+   },
+   "side": {
+    "albedo": [
+     0.55,
+     0.5,
+     0.55
+    ],
+    "metallic": 1,
+    "roughness": 0.4
+   },
+   "env": {
+    "preset": "black",
+    "zenith": "#d0c0d0",
+    "sky": "#908090",
+    "ground": "#403040",
+    "nadir": "#100010",
+    "horizon": 0,
+    "sharp": 0.6,
+    "glow": "#d0c0d0",
+    "glowWidth": 0.008
+   },
+   "reflections": 1,
+   "lights": [],
+   "ambient": [
+    0,
+    0,
+    0
+   ],
+   "shadows": "none",
+   "ao": false,
+   "background": "transparent",
+   "props": [
+    {
+     "shape": "box",
+     "position": [
+      -0.5,
+      0.29,
+      -0.25
+     ],
+     "size": [
+      0.17,
+      0.13,
+      0.12
+     ],
+     "rotate": [
+      15,
+      -25,
+      0
+     ],
+     "round": 0.01,
+     "material": {
+      "albedo": [
+       0.02,
+       0.015,
+       0.02
+      ],
+      "metallic": 0.5,
+      "roughness": 0.3
+     }
+    }
+   ]
+  },
+  "letters": {
+   "type": "text3d",
+   "text": "ossesse",
+   "font": "700 200px Gabriola",
+   "size": 0.707,
+   "scale": [
+    0.915,
+    1,
+    1
+   ],
+   "position": [
+    -0.09,
+    0.105,
+    0.1
+   ],
+   "rotate": [
+    0,
+    0,
+    0
+   ],
+   "depth": 0.1,
+   "bevel": 0.015,
+   "bevelShape": "round",
+   "material": {
+    "albedo": [
+     1,
+     1,
+     1
+    ],
+    "metallic": 1,
+    "roughness": 0.12
+   },
+   "side": {
+    "albedo": [
+     0.55,
+     0.5,
+     0.55
+    ],
+    "metallic": 1,
+    "roughness": 0.4
+   },
+   "env": {
+    "preset": "black",
+    "zenith": "#d0c0d0",
+    "sky": "#908090",
+    "ground": "#403040",
+    "nadir": "#100010",
+    "horizon": 0,
+    "sharp": 0.6,
+    "glow": "#d0c0d0",
+    "glowWidth": 0.008
+   },
+   "reflections": 1,
+   "lights": [],
+   "ambient": [
+    0,
+    0,
+    0
+   ],
+   "shadows": "none",
+   "ao": false,
+   "background": "transparent"
+  }
+ },
+ "post": [
+  [
+   "amiga",
+   {
+    "colors": [
+     "#000000",
+     "#605070",
+     "#908090",
+     "#706070",
+     "#605060",
+     "#807080",
+     "#504050",
+     "#403040",
+     "#302040",
+     "#100020",
+     "#201030",
+     "#302030",
+     "#a090a0",
+     "#403050",
+     "#201020",
+     "#b0a0b0",
+     "#504060",
+     "#100010",
+     "#c0b0c0",
+     "#d0c0d0",
+     "#706080",
+     "#807090",
+     "#9080a0",
+     "#806080",
+     "#705070",
+     "#a090b0"
+    ],
     "dither": "bayer4",
     "spread": 0.3,
     "cell": 2
-  }]],
-  "display": { "tonemap": "none", "exposure": 1, "dither": 0 },
-  "recipe": {
-    "family": "chrome-logo",
-    "vibe": ["chrome & bevel"],
-    "reference": "arena-32412052",
-    "note": "A hand-pixelled Amiga chrome wordmark over a purple sky. What carries: a traced silhouette mask (indexed palettes separate the logo's neutral ramp from the sky's blue-leaning one) through text3d with a 30-degree lens at the 1:1 distance (size 2 = the 512 px frame, distance 1/tan(15 deg)), the eye at the height of the reference's glint line, the reference's exact colours through amiga on 2 px cells. What does not: hand-drawn letterforms. The trace gives silhouettes, not strokes (the letters are drawn by tonal bands in the chrome, not outlines), so a font stands in for the lowercase and reads as a different hand; the P and D stay blobs. The traced mask lives in possessed/ next to this recipe; recipes.mjs new copies it into the piece.",
-    "verified": "2026-11-04",
-    "metrics": { "overall": 0.848, "ink": 0.913, "cover": 0.866, "detail": 0.984, "scale": 0.787, "radial": 0.952, "layout": 0.924, "palette": 0.944, "fg": 0.853, "edges": 0.817, "orientation": 0.944, "colour": 0.935, "strokes": 0.899, "grain": 1.0, "pixel": 1.0, "region": 0.521 },
-    "rounds": 8,
-    "derivedFrom": "interference"
+   }
+  ]
+ ],
+ "display": {
+  "tonemap": "none",
+  "exposure": 1,
+  "dither": 0
+ },
+ "recipe": {
+  "family": "chrome-logo",
+  "vibe": [
+   "chrome & bevel"
+  ],
+  "reference": "arena-32412052",
+  "note": "A hand-pixelled Amiga chrome wordmark over a purple sky. What carries: a traced silhouette mask (indexed palettes separate the logo's neutral ramp from the sky's blue-leaning one) through text3d with a 30-degree lens at the 1:1 distance (size 2 = the 512 px frame, distance 1/tan(15 deg)), the eye at the height of the reference's glint line, the reference's exact colours through amiga on 2 px cells. What does not: hand-drawn letterforms. The trace gives silhouettes, not strokes (the letters are drawn by tonal bands in the chrome, not outlines), so a font stands in for the lowercase and reads as a different hand; the P and D stay blobs. The traced mask lives in possessed/ next to this recipe; recipes.mjs new copies it into the piece.",
+  "verified": "2026-11-04",
+  "metrics": {
+   "overall": 0.848,
+   "ink": 0.913,
+   "cover": 0.866,
+   "detail": 0.984,
+   "scale": 0.787,
+   "radial": 0.952,
+   "layout": 0.924,
+   "palette": 0.944,
+   "fg": 0.853,
+   "edges": 0.817,
+   "orientation": 0.944,
+   "colour": 0.935,
+   "strokes": 0.899,
+   "grain": 1,
+   "pixel": 1,
+   "region": 0.521
+  },
+  "rounds": 8,
+  "derivedFrom": "interference",
+  "comparer": "region map (day 3)",
+  "capture": {
+   "frames": "0"
   }
+ }
 }

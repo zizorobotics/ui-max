@@ -171,7 +171,7 @@ search is one flat loop). Keep both. Never test device loss with `about:gpucrash
 
 ## Status
 
-Built and tested on the RTX 5090: 104 GPU tests and 74 unit tests green. Demos: `particle-field` (code piece), `sdf-eye`,
+Built and tested on the RTX 5090: 172 GPU tests, 106 unit tests and 21 comparer tests (python, run by `npm test`) green. Demos: `particle-field` (code piece), `sdf-eye`,
 `ink-fluid`, `lit-tube`, `physarum` (document), `_template` (document), and per system: `strokes-wire`, `strokes-motion`,
 `strokes-ring-wave`, `strokes-score`, `paper-sheet`, `chrome-showcase`, `letters-*`, `stipple-form`, `dither-kernels`,
 `collage-board`, `print-*`, `finish-*`, `smoke-*`, `systems-*`, plus the recreations behind each recipe (`*-doc` runs a

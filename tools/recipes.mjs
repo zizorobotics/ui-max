@@ -94,7 +94,8 @@ export function derivePiece(r, dir, { edits = {}, name = basename(dir), ref = nu
   return { doc, copied };
 }
 
-// the frames to capture for a reference: 12 consecutive for an animated one (motion numbers), frame 0 for a still
+// the frames to capture for a reference: all of an animated one, consecutive (motion numbers, and the region map averages
+// the whole loop; capped at 120), frame 0 for a still
 function framesFor(ref) {
   const id = String(ref).replace(/^arena-/, '');
   const base = join(ROOT, 'collection', 'arena');
@@ -105,7 +106,7 @@ function framesFor(ref) {
     for (const item of readdirSync(fd)) {
       if (item === id || item.startsWith(id + '-')) {
         const t = join(fd, item, 'trace.json');
-        if (existsSync(t)) { try { return (JSON.parse(readFileSync(t, 'utf8')).frames ?? 1) > 1 ? '0:12' : '0'; } catch { return '0'; } }
+        if (existsSync(t)) { try { const n = JSON.parse(readFileSync(t, 'utf8')).frames ?? 1; return n > 1 ? `0:${Math.min(n, 120)}` : '0'; } catch { return '0'; } }
       }
     }
   }
@@ -156,10 +157,19 @@ if (isMain) {
     for (const r of pick) {
       const ref = r.doc?.recipe?.reference;
       if (!ref) { rows.push([r.key, null, null, 'no reference: nothing to verify against']); continue; }
-      if (!r.doc.systems && !r.doc.post) { rows.push([r.key, null, null, 'a code recipe: verify it by hand']); continue; }
-      const dir = join(ROOT, 'sketches', '_verify', r.key);
-      derivePiece(r, dir, { name: r.key, force: true });
-      const frames = opt('frames') ?? r.doc.recipe.capture?.frames ?? framesFor(ref);
+      // a code recipe is verified in its own piece folder (the code is the recipe); a document recipe is derived first
+      let dir;
+      if (r.doc.recipe.code) {
+        dir = join(ROOT, dirname(r.doc.recipe.code));
+        if (!existsSync(join(dir, 'index.html'))) { rows.push([r.key, null, null, `its code piece ${r.doc.recipe.code} is missing`]); continue; }
+      } else {
+        if (!r.doc.systems && !r.doc.post) { rows.push([r.key, null, null, 'draws nothing and names no code']); continue; }
+        dir = join(ROOT, 'sketches', '_verify', r.key);
+        derivePiece(r, dir, { name: r.key, force: true });
+      }
+      // --frames a:b for all; --frames auto ignores the frames a recipe recorded; else the recorded ones, else the reference's length
+      const fo = opt('frames');
+      const frames = fo && fo !== 'auto' ? fo : (fo !== 'auto' && r.doc.recipe.capture?.frames) || framesFor(ref);
       const cap = spawnSync(process.execPath, [join(ROOT, 'tools', 'capture.mjs'), dir, '--frames', String(frames)], { encoding: 'utf8' });
       if (cap.status !== 0) { rows.push([r.key, null, null, `capture failed: ${lastLine(cap.stderr || cap.stdout)}`]); continue; }
       const cmp = spawnSync('python', [join(ROOT, 'tools', 'compare.py'), dir], { encoding: 'utf8' });

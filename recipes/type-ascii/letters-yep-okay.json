@@ -1,57 +1,174 @@
 {
-  "name": "letters-yep-okay",
-  "ref": "arena-9601242",
-  "note": "vibe: type as matter. Process: a generative-design tool on screen. Seven set lines of YEP. OKAY! are drawn as a distance layer (glyphs, output distance), then one warp pass pushes them through a smooth, mostly horizontal noise whose strength rides the second slider (it folds the letters into mirrored slivers along slanted spines, rows stay rows), windowed to the block; the warp's echo draws copies at earlier field times behind the letters in ground-blue and red bands, so its recent history reads as contour stripes. Flat screen colours, no tone curve, a 0.25 blur for the capture's softness. Refuses: grain, bloom, any texture.",
-  "width": 720,
-  "height": 720,
-  "fps": 33,
-  "loop": 105,
-  "seed": 9601242,
-  "background": [0.0024, 0.0052, 1.0],
-  "systems": {
-    "text": {
-      "type": "glyphs",
-      "text": "YEP. OKAY!\nYEP. OKAY!\nYEP. OKAY!\nYEP. OKAY!\nYEP. OKAY!\nYEP. OKAY!\nYEP. OKAY!",
-      "font": "900 200px \"Segoe UI Black\"",
-      "lineHeight": 0.762,
-      "align": "left",
-      "box": [99, 106, 646, 620],
-      "color": "#ffffff",
-      "output": "distance",
-      "into": "text"
-    },
-    "ui": {
-      "type": "shader",
-      "blend": "alpha",
-      "params": { "knob": { "driver": "keys", "keys": [[0, 257], [0.076, 258], [0.38, 308], [1, 308]] } },
-      "fs": "fn seg(p: vec2f, a: vec2f, b: vec2f) -> f32 { let pa = p - a; let ba = b - a; let h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0); return length(pa - ba * h); }\n@fragment fn fs(i: VSOut) -> @location(0) vec4f {\n  let p = i.uv * F.res;\n  let line = srgb_to_linear(vec3f(0.60, 0.667, 0.91));\n  var ys = array<f32, 4>(58.0, 74.0, 657.0, 674.0);\n  var ks = array<f32, 4>(368.0, U.knob, 328.0, 477.0);\n  var a = 0.0; var col = line;\n  for (var j = 0; j < 4; j = j + 1) {\n    let al = clamp(1.5 - seg(p, vec2f(256.5, ys[j]), vec2f(479.5, ys[j])), 0.0, 1.0);\n    let ak = clamp(0.5 - (length(p - vec2f(ks[j], ys[j])) - 4.5), 0.0, 1.0);\n    col = mix(col, vec3f(1.0), ak);\n    a = max(a, max(al, ak));\n  }\n  return vec4f(col, a);\n}"
+ "name": "letters-yep-okay",
+ "ref": "arena-9601242",
+ "note": "vibe: type as matter. Process: a generative-design tool on screen. Seven set lines of YEP. OKAY! are drawn as a distance layer (glyphs, output distance), then one warp pass pushes them through a smooth, mostly horizontal noise whose strength rides the second slider (it folds the letters into mirrored slivers along slanted spines, rows stay rows), windowed to the block; the warp's echo draws copies at earlier field times behind the letters in ground-blue and red bands, so its recent history reads as contour stripes. Flat screen colours, no tone curve, a 0.25 blur for the capture's softness. Refuses: grain, bloom, any texture.",
+ "width": 720,
+ "height": 720,
+ "fps": 33,
+ "loop": 105,
+ "seed": 9601242,
+ "background": [
+  0.0024,
+  0.0052,
+  1
+ ],
+ "systems": {
+  "text": {
+   "type": "glyphs",
+   "text": "YEP. OKAY!\nYEP. OKAY!\nYEP. OKAY!\nYEP. OKAY!\nYEP. OKAY!\nYEP. OKAY!\nYEP. OKAY!",
+   "font": "900 200px \"Segoe UI Black\"",
+   "lineHeight": 0.762,
+   "align": "left",
+   "box": [
+    99,
+    106,
+    646,
+    620
+   ],
+   "color": "#ffffff",
+   "output": "distance",
+   "into": "text"
+  },
+  "ui": {
+   "type": "shader",
+   "blend": "alpha",
+   "params": {
+    "knob": {
+     "driver": "keys",
+     "keys": [
+      [
+       0,
+       257
+      ],
+      [
+       0.076,
+       258
+      ],
+      [
+       0.38,
+       308
+      ],
+      [
+       1,
+       308
+      ]
+     ]
     }
-  },
-  "post": [
-    ["warp", {
-      "layer": "@text",
-      "source": "distance",
-      "field": "noise",
-      "amp": { "driver": "keys", "keys": [[0, [0, 0]], [0.076, [0, 0]], [0.38, [126, 84]], [1, [126, 84]]] },
-      "freq": [0.005, 0.0016],
-      "speed": 0.35,
-      "seed": 0.216,
-      "window": [99, 106, 646, 620],
-      "edge": 0.45,
-      "echo": { "copies": 32, "lag": 0.0629, "colors": ["#0810ff", "#e31a21"], "band": 2 }
-    }],
-    ["blur", { "radius": 0.12 }]
+   },
+   "fs": "fn seg(p: vec2f, a: vec2f, b: vec2f) -> f32 { let pa = p - a; let ba = b - a; let h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0); return length(pa - ba * h); }\n@fragment fn fs(i: VSOut) -> @location(0) vec4f {\n  let p = i.uv * F.res;\n  let line = srgb_to_linear(vec3f(0.60, 0.667, 0.91));\n  var ys = array<f32, 4>(58.0, 74.0, 657.0, 674.0);\n  var ks = array<f32, 4>(368.0, U.knob, 328.0, 477.0);\n  var a = 0.0; var col = line;\n  for (var j = 0; j < 4; j = j + 1) {\n    let al = clamp(1.5 - seg(p, vec2f(256.5, ys[j]), vec2f(479.5, ys[j])), 0.0, 1.0);\n    let ak = clamp(0.5 - (length(p - vec2f(ks[j], ys[j])) - 4.5), 0.0, 1.0);\n    col = mix(col, vec3f(1.0), ak);\n    a = max(a, max(al, ak));\n  }\n  return vec4f(col, a);\n}"
+  }
+ },
+ "post": [
+  [
+   "warp",
+   {
+    "layer": "@text",
+    "source": "distance",
+    "field": "noise",
+    "amp": {
+     "driver": "keys",
+     "keys": [
+      [
+       0,
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       0.076,
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       0.38,
+       [
+        126,
+        84
+       ]
+      ],
+      [
+       1,
+       [
+        126,
+        84
+       ]
+      ]
+     ]
+    },
+    "freq": [
+     0.005,
+     0.0016
+    ],
+    "speed": 0.35,
+    "seed": 0.216,
+    "window": [
+     99,
+     106,
+     646,
+     620
+    ],
+    "edge": 0.45,
+    "echo": {
+     "copies": 32,
+     "lag": 0.0629,
+     "colors": [
+      "#0810ff",
+      "#e31a21"
+     ],
+     "band": 2
+    }
+   }
   ],
-  "display": { "tonemap": "none", "exposure": 1, "dither": 0 },
-  "recipe": {
-    "family": "type-ascii",
-    "vibe": ["type as matter"],
-    "reference": "arena-9601242",
-    "note": "Kinetic warped type with an echo, as data: a glyphs system writes the set text as a distance layer (output 'distance'), one warp step pushes it through a windowed noise whose strength rides a keys driver and draws 32 copies at earlier field times (lag in seconds of the clock) behind it in ground-blue and red bands, so the warp's history reads as contour stripes; edges stay crisp at any magnification without a re-sharpening trick. H's hand-written shader, reproduced as one post step. What does not: the original twists each row like a ribbon (spines of mirrored letters, fine stripes everywhere reading dark purple); a 2D noise warp swirls instead. text3d's deform (twist about each word column's vertical axis) with sliced side stripes has that process but turns whole rows, so the block narrows into spindles: sketches/demo/letters-twist. Change: amp [x, y] and freq for the warp's character, lag x copies for the echo's depth, band for stripe width, blur for the screen's softness.",
-    "verified": null,
-    "metrics": { "overall": 0.826, "ink": 0.977, "cover": 0.988, "detail": 0.779, "scale": 0.891, "motion": 0.831, "radial": 0.971, "layout": 0.933, "palette": 0.846, "fg": 0.986, "edges": 0.951, "orientation": 0.919, "colour": 0.626, "strokes": 0.95, "grain": 1.0, "region": 0.445 },
-    "rounds": 8,
-    "derivedFrom": "yep-okay-warp"
+  [
+   "blur",
+   {
+    "radius": 0.12
+   }
+  ]
+ ],
+ "display": {
+  "tonemap": "none",
+  "exposure": 1,
+  "dither": 0
+ },
+ "recipe": {
+  "family": "type-ascii",
+  "vibe": [
+   "type as matter"
+  ],
+  "reference": "arena-9601242",
+  "note": "Kinetic warped type with an echo, as data: a glyphs system writes the set text as a distance layer (output 'distance'), one warp step pushes it through a windowed noise whose strength rides a keys driver and draws 32 copies at earlier field times (lag in seconds of the clock) behind it in ground-blue and red bands, so the warp's history reads as contour stripes; edges stay crisp at any magnification without a re-sharpening trick. H's hand-written shader, reproduced as one post step. What does not: the original twists each row like a ribbon (spines of mirrored letters, fine stripes everywhere reading dark purple); a 2D noise warp swirls instead. text3d's deform (twist about each word column's vertical axis) with sliced side stripes has that process but turns whole rows, so the block narrows into spindles: sketches/demo/letters-twist. Change: amp [x, y] and freq for the warp's character, lag x copies for the echo's depth, band for stripe width, blur for the screen's softness.",
+  "verified": "2026-11-04",
+  "metrics": {
+   "overall": 0.828,
+   "ink": 0.977,
+   "cover": 0.989,
+   "detail": 0.779,
+   "scale": 0.891,
+   "motion": 0.833,
+   "radial": 0.971,
+   "layout": 0.934,
+   "palette": 0.846,
+   "fg": 0.986,
+   "edges": 0.953,
+   "orientation": 0.92,
+   "colour": 0.654,
+   "strokes": 0.955,
+   "grain": 1,
+   "region": 0.446
   },
-  "derivedFrom": { "name": "yep-okay-warp", "edits": [] }
+  "rounds": 8,
+  "derivedFrom": "yep-okay-warp",
+  "comparer": "region map (day 3)",
+  "capture": {
+   "frames": "0:105"
+  }
+ },
+ "derivedFrom": {
+  "name": "yep-okay-warp",
+  "edits": []
+ }
 }

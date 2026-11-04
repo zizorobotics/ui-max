@@ -1,53 +1,364 @@
 {
-  "name": "toner-mailer",
-  "width": 1755, "height": 2418, "fps": 30, "loop": 0, "seed": 4,
-  "images": {
-    "face": "/collection/arena/xerographies-photostat-photocopy-xerox/1371884-andy-warhol-self-portrait-1969/original.png"
-  },
-  "background": [1, 1, 1],
-  "systems": {
-    "pebbles": {
-      "type": "shader", "into": "pebbles",
-      "params": { "size": 72, "gap": 0.012, "round": 0.52, "dark": 0.1, "bright": 0.85, "gapTone": 0.16, "gloss": 0.8, "seedf": 11 },
-      "fs": "@fragment fn fs(i: VSOut) -> @location(0) vec4f {\n  let p = i.pos.xy / U.size;\n  let b = floor(p);\n  var d1 = 1e9; var d2 = 1e9; var id = vec2f(0.0); var rel = vec2f(0.0);\n  for (var k = 0; k < 9; k++) {\n    let c = b + vec2f(f32(k % 3) - 1.0, f32(k / 3) - 1.0);\n    let r = c + 0.2 + 0.6 * hash22(c + U.seedf) - p;\n    let d = dot(r, r);\n    if (d < d1) { d2 = d1; d1 = d; id = c; rel = r; } else if (d < d2) { d2 = d; }\n  }\n  let rad = U.round * (0.8 + 0.4 * hash12(id + 3.1 + U.seedf));\n  let edge = min((sqrt(d2) - sqrt(d1)) * 0.5, rad - sqrt(d1));\n  let inside = smoothstep(U.gap, U.gap + 0.06, edge);\n  let q = -rel / max(sqrt(d1) + max(edge, 0.0), 0.2);\n  let h = sqrt(max(1.0 - dot(q, q), 0.0));\n  let n = normalize(vec3f(q.x, q.y, h + 0.2));\n  let l = normalize(vec3f(-0.55, -0.65, 0.55));\n  let albedo = mix(U.dark, U.bright, smoothstep(0.1, 0.7, hash12(id * 1.7 + U.seedf)));\n  let diff = max(dot(n, l), 0.0);\n  let spec = pow(max(dot(reflect(-l, n), vec3f(0.0, 0.0, 1.0)), 0.0), 24.0) * U.gloss;\n  let c = inside * (albedo * (0.2 + 0.8 * diff) + spec) + (1.0 - inside) * U.gapTone;\n  return vec4f(vec3f(c), 1.0);\n}"
-    }
-  },
-  "post": [
-    ["collage", {
-      "canvas": [1755, 2418], "background": "#f5f4f0", "seed": 4,
-      "layers": [
-        { "src": "@pebbles", "rect": [0, 372, 1755, 392], "crop": [0, 0.1, 1, 0.5], "edge": { "skew": 0.2 },
-          "tone": { "level": 0.62, "soft": 0.06, "contrast": 1.15, "speckle": 0.5, "grain": 4.5, "ink": "#121110", "paper": "#f5f4f0" } },
-        { "src": "@pebbles", "rect": [0, 1296, 1755, 1122], "crop": [0, 0.45, 1, 1], "edge": { "skew": 0.2 },
-          "tone": { "level": 0.64, "soft": 0.06, "contrast": 1.15, "speckle": 0.5, "grain": 4.5, "ink": "#121110", "paper": "#f5f4f0" } },
-        { "src": "@face", "rect": [0, 0, 882, 512], "crop": [0.0, 0.22, 0.62, 0.62], "edge": { "skew": 0.3, "white": 0 },
-          "shadow": { "offset": [5, 6], "blur": 3, "opacity": 0.5 },
-          "tone": { "level": 0.34, "soft": 0.1, "contrast": 1.2, "exposure": 0.55, "speckle": 0.45, "grain": 3.5, "ink": "#141312", "paper": "#ecebe6" } },
-        { "src": { "text": "", "background": "#141312", "width": 8, "height": 8 }, "mask": "rect", "rect": [886, 0, 869, 378], "edge": { "radius": 26 } },
-        { "src": { "text": "", "background": "#f5f4f0", "width": 8, "height": 8 }, "mask": "rect", "rect": [897, 10, 848, 357], "edge": { "radius": 20, "white": 0 } },
-        { "src": { "text": "Noisewave", "font": "700 170px \"Segoe Script\", \"Segoe Print\", cursive", "color": "#141312", "padding": 10 }, "rect": [960, 96, 720, 0] },
-        { "src": { "text": "", "background": "#141312", "width": 8, "height": 8 }, "mask": "none", "rect": [0, 752, 1755, 8] },
-        { "src": { "text": "", "background": "#f5f4f0", "width": 8, "height": 8 }, "mask": "none", "rect": [0, 760, 1755, 532] },
-        { "src": { "text": "", "background": "#141312", "width": 8, "height": 8 }, "mask": "none", "rect": [0, 1292, 1755, 8] },
-        { "src": { "text": "Hey Mira,\nGot your second disk today, the colours on\nthe intro are wild. Sorry for the slow reply,\nthe copier at work ate half my flyers again.\nThe new logo is on the next page, tell me\nwhat you think before I run the stickers.\nThe party is still on, so bring all the tapes!  →", "font": "400 100px \"Ink Free\", \"Segoe Print\", cursive", "color": "#141312", "align": "left", "lineHeight": 0.84, "padding": 6 },
-          "rect": [40, 764, 1660, 0] },
-        { "src": { "text": "11/2/94", "font": "400 100px \"Ink Free\", \"Segoe Print\", cursive", "color": "#141312", "padding": 6 }, "rect": [1480, 764, 250, 0] },
-        { "src": { "text": "LAYOUT BY HAND", "font": "400 60px \"Ink Free\", cursive", "color": "#141312", "padding": 6 }, "rect": [1600, 1418, 260, 0], "rotate": -90 },
-        { "src": { "text": "", "background": "#141312", "width": 8, "height": 8 }, "mask": "none", "rect": [744, 1418, 1011, 1000] },
-        { "src": "@face", "rect": [752, 1426, 1003, 992], "crop": [0.0, 0.5, 0.62, 1.0], "edge": { "skew": 0.2, "white": 0 },
-          "tone": { "level": 0.45, "soft": 0.1, "contrast": 1.15, "exposure": 0.75, "speckle": 0.6, "grain": 5, "ink": "#141312", "paper": "#ecebe6" } }
-      ]
-    }],
-    ["blur", { "radius": 0.2 }]
-  ],
-  "display": { "tonemap": "none", "dither": 0 },
-  "recipe": {
-    "family": "zine-flyer",
-    "vibe": ["toner & grit"],
-    "note": "A mail-art page pasted up and photocopied, rendered at the scan's own size so every rect reads straight off it (canvas 1755 × 2418). Two strips of a pebble heap (a 'photo' made by a shader: Voronoi beans rounded off and shaded as domes under a top-left light, drawn into the layer \"pebbles\"), two fragments cut from a photostat portrait (the collection's Warhol 1969: the dark hair and ear, the hand), each pushed through toner (a threshold with 4-5 px clumps of speckle, so midtones turn to copier grit), a die-cut logo label with rounded corners, ruled lines, a handwritten letter in Ink Free. The letter's words, the logo and the label are new; the layout, the tones and the grit are the reference's.",
-    "reference": "arena-4083612",
-    "verified": null,
-    "metrics": { "overall": 0.865, "ink": 0.916, "cover": 0.999, "detail": 0.921, "scale": 0.825, "radial": 0.759, "layout": 0.524, "palette": 0.84, "fg": 0.972, "edges": 0.876, "orientation": 0.874, "colour": 0.921, "grain": 1.0, "measured": "tools/compare.py sketches/demo/toner-mailer (and toner-mailer-doc, pixel-identical), 2026-11-04" },
-    "derivedFrom": null
+ "name": "toner-mailer",
+ "width": 1755,
+ "height": 2418,
+ "fps": 30,
+ "loop": 0,
+ "seed": 4,
+ "images": {
+  "face": "/collection/arena/xerographies-photostat-photocopy-xerox/1371884-andy-warhol-self-portrait-1969/original.png"
+ },
+ "background": [
+  1,
+  1,
+  1
+ ],
+ "systems": {
+  "pebbles": {
+   "type": "shader",
+   "into": "pebbles",
+   "params": {
+    "size": 72,
+    "gap": 0.012,
+    "round": 0.52,
+    "dark": 0.1,
+    "bright": 0.85,
+    "gapTone": 0.16,
+    "gloss": 0.8,
+    "seedf": 11
+   },
+   "fs": "@fragment fn fs(i: VSOut) -> @location(0) vec4f {\n  let p = i.pos.xy / U.size;\n  let b = floor(p);\n  var d1 = 1e9; var d2 = 1e9; var id = vec2f(0.0); var rel = vec2f(0.0);\n  for (var k = 0; k < 9; k++) {\n    let c = b + vec2f(f32(k % 3) - 1.0, f32(k / 3) - 1.0);\n    let r = c + 0.2 + 0.6 * hash22(c + U.seedf) - p;\n    let d = dot(r, r);\n    if (d < d1) { d2 = d1; d1 = d; id = c; rel = r; } else if (d < d2) { d2 = d; }\n  }\n  let rad = U.round * (0.8 + 0.4 * hash12(id + 3.1 + U.seedf));\n  let edge = min((sqrt(d2) - sqrt(d1)) * 0.5, rad - sqrt(d1));\n  let inside = smoothstep(U.gap, U.gap + 0.06, edge);\n  let q = -rel / max(sqrt(d1) + max(edge, 0.0), 0.2);\n  let h = sqrt(max(1.0 - dot(q, q), 0.0));\n  let n = normalize(vec3f(q.x, q.y, h + 0.2));\n  let l = normalize(vec3f(-0.55, -0.65, 0.55));\n  let albedo = mix(U.dark, U.bright, smoothstep(0.1, 0.7, hash12(id * 1.7 + U.seedf)));\n  let diff = max(dot(n, l), 0.0);\n  let spec = pow(max(dot(reflect(-l, n), vec3f(0.0, 0.0, 1.0)), 0.0), 24.0) * U.gloss;\n  let c = inside * (albedo * (0.2 + 0.8 * diff) + spec) + (1.0 - inside) * U.gapTone;\n  return vec4f(vec3f(c), 1.0);\n}"
   }
+ },
+ "post": [
+  [
+   "collage",
+   {
+    "canvas": [
+     1755,
+     2418
+    ],
+    "background": "#f5f4f0",
+    "seed": 4,
+    "layers": [
+     {
+      "src": "@pebbles",
+      "rect": [
+       0,
+       372,
+       1755,
+       392
+      ],
+      "crop": [
+       0,
+       0.1,
+       1,
+       0.5
+      ],
+      "edge": {
+       "skew": 0.2
+      },
+      "tone": {
+       "level": 0.62,
+       "soft": 0.06,
+       "contrast": 1.15,
+       "speckle": 0.5,
+       "grain": 4.5,
+       "ink": "#121110",
+       "paper": "#f5f4f0"
+      }
+     },
+     {
+      "src": "@pebbles",
+      "rect": [
+       0,
+       1296,
+       1755,
+       1122
+      ],
+      "crop": [
+       0,
+       0.45,
+       1,
+       1
+      ],
+      "edge": {
+       "skew": 0.2
+      },
+      "tone": {
+       "level": 0.64,
+       "soft": 0.06,
+       "contrast": 1.15,
+       "speckle": 0.5,
+       "grain": 4.5,
+       "ink": "#121110",
+       "paper": "#f5f4f0"
+      }
+     },
+     {
+      "src": "@face",
+      "rect": [
+       0,
+       0,
+       882,
+       512
+      ],
+      "crop": [
+       0,
+       0.22,
+       0.62,
+       0.62
+      ],
+      "edge": {
+       "skew": 0.3,
+       "white": 0
+      },
+      "shadow": {
+       "offset": [
+        5,
+        6
+       ],
+       "blur": 3,
+       "opacity": 0.5
+      },
+      "tone": {
+       "level": 0.34,
+       "soft": 0.1,
+       "contrast": 1.2,
+       "exposure": 0.55,
+       "speckle": 0.45,
+       "grain": 3.5,
+       "ink": "#141312",
+       "paper": "#ecebe6"
+      }
+     },
+     {
+      "src": {
+       "text": "",
+       "background": "#141312",
+       "width": 8,
+       "height": 8
+      },
+      "mask": "rect",
+      "rect": [
+       886,
+       0,
+       869,
+       378
+      ],
+      "edge": {
+       "radius": 26
+      }
+     },
+     {
+      "src": {
+       "text": "",
+       "background": "#f5f4f0",
+       "width": 8,
+       "height": 8
+      },
+      "mask": "rect",
+      "rect": [
+       897,
+       10,
+       848,
+       357
+      ],
+      "edge": {
+       "radius": 20,
+       "white": 0
+      }
+     },
+     {
+      "src": {
+       "text": "Noisewave",
+       "font": "700 170px \"Segoe Script\", \"Segoe Print\", cursive",
+       "color": "#141312",
+       "padding": 10
+      },
+      "rect": [
+       960,
+       96,
+       720,
+       0
+      ]
+     },
+     {
+      "src": {
+       "text": "",
+       "background": "#141312",
+       "width": 8,
+       "height": 8
+      },
+      "mask": "none",
+      "rect": [
+       0,
+       752,
+       1755,
+       8
+      ]
+     },
+     {
+      "src": {
+       "text": "",
+       "background": "#f5f4f0",
+       "width": 8,
+       "height": 8
+      },
+      "mask": "none",
+      "rect": [
+       0,
+       760,
+       1755,
+       532
+      ]
+     },
+     {
+      "src": {
+       "text": "",
+       "background": "#141312",
+       "width": 8,
+       "height": 8
+      },
+      "mask": "none",
+      "rect": [
+       0,
+       1292,
+       1755,
+       8
+      ]
+     },
+     {
+      "src": {
+       "text": "Hey Mira,\nGot your second disk today, the colours on\nthe intro are wild. Sorry for the slow reply,\nthe copier at work ate half my flyers again.\nThe new logo is on the next page, tell me\nwhat you think before I run the stickers.\nThe party is still on, so bring all the tapes!  →",
+       "font": "400 100px \"Ink Free\", \"Segoe Print\", cursive",
+       "color": "#141312",
+       "align": "left",
+       "lineHeight": 0.84,
+       "padding": 6
+      },
+      "rect": [
+       40,
+       764,
+       1660,
+       0
+      ]
+     },
+     {
+      "src": {
+       "text": "11/2/94",
+       "font": "400 100px \"Ink Free\", \"Segoe Print\", cursive",
+       "color": "#141312",
+       "padding": 6
+      },
+      "rect": [
+       1480,
+       764,
+       250,
+       0
+      ]
+     },
+     {
+      "src": {
+       "text": "LAYOUT BY HAND",
+       "font": "400 60px \"Ink Free\", cursive",
+       "color": "#141312",
+       "padding": 6
+      },
+      "rect": [
+       1600,
+       1418,
+       260,
+       0
+      ],
+      "rotate": -90
+     },
+     {
+      "src": {
+       "text": "",
+       "background": "#141312",
+       "width": 8,
+       "height": 8
+      },
+      "mask": "none",
+      "rect": [
+       744,
+       1418,
+       1011,
+       1000
+      ]
+     },
+     {
+      "src": "@face",
+      "rect": [
+       752,
+       1426,
+       1003,
+       992
+      ],
+      "crop": [
+       0,
+       0.5,
+       0.62,
+       1
+      ],
+      "edge": {
+       "skew": 0.2,
+       "white": 0
+      },
+      "tone": {
+       "level": 0.45,
+       "soft": 0.1,
+       "contrast": 1.15,
+       "exposure": 0.75,
+       "speckle": 0.6,
+       "grain": 5,
+       "ink": "#141312",
+       "paper": "#ecebe6"
+      }
+     }
+    ]
+   }
+  ],
+  [
+   "blur",
+   {
+    "radius": 0.2
+   }
+  ]
+ ],
+ "display": {
+  "tonemap": "none",
+  "dither": 0
+ },
+ "recipe": {
+  "family": "zine-flyer",
+  "vibe": [
+   "toner & grit"
+  ],
+  "note": "A mail-art page pasted up and photocopied, rendered at the scan's own size so every rect reads straight off it (canvas 1755 × 2418). Two strips of a pebble heap (a 'photo' made by a shader: Voronoi beans rounded off and shaded as domes under a top-left light, drawn into the layer \"pebbles\"), two fragments cut from a photostat portrait (the collection's Warhol 1969: the dark hair and ear, the hand), each pushed through toner (a threshold with 4-5 px clumps of speckle, so midtones turn to copier grit), a die-cut logo label with rounded corners, ruled lines, a handwritten letter in Ink Free. The letter's words, the logo and the label are new; the layout, the tones and the grit are the reference's.",
+  "reference": "arena-4083612",
+  "verified": "2026-11-04",
+  "metrics": {
+   "overall": 0.711,
+   "ink": 0.916,
+   "cover": 0.999,
+   "detail": 0.921,
+   "scale": 0.825,
+   "radial": 0.759,
+   "layout": 0.524,
+   "palette": 0.84,
+   "fg": 0.972,
+   "edges": 0.876,
+   "orientation": 0.874,
+   "colour": 0.921,
+   "grain": 1,
+   "region": 0
+  },
+  "derivedFrom": null,
+  "comparer": "region map (day 3)",
+  "capture": {
+   "frames": "0"
+  }
+ }
 }
