@@ -1,0 +1,168 @@
+{
+ "name": "print-shreds",
+ "note": "1-bit & stipple. Process: a photo (Warhol, Self Portrait 1969, arena-1371884) dithered into a 1-bit sheet by a finish system (Atkinson at 2 px cells), then torn into shreds and thrown in a heap on black, a new throw every frame: each rag and block is a window onto the sheet (fill.image '@sheet', pattern flat: the sheet's own bits), some printed as their negative, some as stencils; splinters and strips carry plain bitmap fills. Display flat. Refuses: grain, blur, colour.",
+ "width": 600,
+ "height": 450,
+ "fps": 12.5,
+ "loop": 25,
+ "seed": 4,
+ "pixelated": true,
+ "background": [
+  0,
+  0,
+  0
+ ],
+ "images": {
+  "face": "/collection/arena/xerographies-photostat-photocopy-xerox/1371884-andy-warhol-self-portrait-1969/original.png"
+ },
+ "systems": {
+  "photo": {
+   "type": "image",
+   "src": "@face",
+   "fit": "cover",
+   "into": "photo"
+  },
+  "sheet": {
+   "type": "finish",
+   "src": "@photo",
+   "post": [
+    [
+     "errorDiffuse",
+     {
+      "kernel": "atkinson",
+      "scale": 2,
+      "ink": "#000000",
+      "paper": "#ffffff"
+     }
+    ]
+   ],
+   "into": "sheet"
+  },
+  "heap": {
+   "type": "scatter",
+   "count": 260,
+   "reseed": "frame",
+   "seed": 4,
+   "place": {
+    "box": [
+     300,
+     225,
+     170,
+     120
+    ],
+    "round": 0.7,
+    "wobble": 0.2
+   },
+   "shapes": [
+    {
+     "kind": "rag",
+     "share": 0.45,
+     "size": [
+      [
+       30,
+       140
+      ],
+      [
+       24,
+       110
+      ]
+     ],
+     "rough": [
+      3,
+      9
+     ],
+     "fill": {
+      "image": "@sheet",
+      "imageScale": 1,
+      "patterns": "flat",
+      "tone": [
+       0.5,
+       0.5
+      ],
+      "invert": 0.6,
+      "scale": [
+       1,
+       1
+      ],
+      "jitter": 0,
+      "imageFilter": "nearest"
+     }
+    },
+    {
+     "kind": "rect",
+     "share": 0.2,
+     "size": [
+      [
+       20,
+       110
+      ],
+      [
+       16,
+       90
+      ]
+     ],
+     "fill": {
+      "image": "@sheet",
+      "imageScale": 1,
+      "patterns": "flat",
+      "tone": [
+       0.5,
+       0.5
+      ],
+      "invert": 0.6,
+      "scale": [
+       1,
+       1
+      ],
+      "jitter": 0,
+      "imageFilter": "nearest"
+     }
+    },
+    {
+     "kind": "splinter",
+     "share": 0.28,
+     "width": [
+      2,
+      6
+     ]
+    },
+    {
+     "kind": "strip",
+     "share": 0.07,
+     "width": [
+      2,
+      4
+     ]
+    }
+   ],
+   "fill": {
+    "patterns": {
+     "checker": 3,
+     "bayer": 2,
+     "rules45": 1,
+     "dots": 1
+    },
+    "scale": [
+     1,
+     2
+    ],
+    "tone": [
+     0.4,
+     0.8
+    ],
+    "invert": 0.35,
+    "stencil": 0.25,
+    "opacity": [
+     0.7,
+     1
+    ],
+    "ink": "#ffffff",
+    "paper": "#000000"
+   },
+   "supersample": 2
+  }
+ },
+ "display": {
+  "flat": true
+ }
+}

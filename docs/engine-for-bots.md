@@ -81,11 +81,14 @@ with today's comparer; "the cap" is what the engine cannot do for you.
 - **paper & ink**: `four-elements` (0.93), `fan-score` (0.891, 60). Ink coverage drawn white on black, then `paper`
   (Beer–Lambert, fibre, skew, `light` for a photographed sheet). A lone hairline in a scan is only 0.1–0.2 of full ink: set
   opacity, not just width. The trace's `convergence` gives a fan's origin. The cap: notation and hand lettering.
-- **toner & grit**: `toner-mailer` (0.865), `telescope-riso` (0.57, stand-in photos). `collage` (cut, torn, keyed and text
-  layers, shadows, misregistration) with `toner` / `xerox`; scans in one line from `/collection`. After a blur, toner's 50 %
-  point is level 0.265 (it judges sRGB tone; blur mixes linear). The cap: the reference's own photographs.
-- **1-bit & stipple**: `dither-ring` (0.90), `lambeaux-shreds` (0.868, 55). `errorDiffuse` (every classic kernel, bit-exact),
-  `onebit`, `stipple` on lit forms, `hatch`; a `finish` system dithers one layer; a new throw each frame = `u32(F.frame)`.
+- **toner & grit**: `telescope-copy` (0.648, 55: the copier texture in one `copyGeneration` step, labels on measured boxes),
+  `toner-mailer` (0.865), `telescope-riso` (0.580, stand-in photos). `collage` (cut, torn, keyed, pattern-filled and text
+  layers, shadows, misregistration) with `toner` / `xerox`; scans in one line from `/collection`. After a blur the 50 % point
+  is linear 0.5 = sRGB 0.735: use `space: 'linear'` or `copyGeneration`. The cap: the reference's own photographs.
+- **1-bit & stipple**: `dither-ring` (0.90), `lambeaux-scatter` (0.849, 55: one `scatter` system, no shader code),
+  `lambeaux-shreds` (0.868, 55, a hand shader). `errorDiffuse` (every classic kernel, bit-exact), `onebit`, `stipple` on lit
+  forms, `hatch`, 17 bitmap fills (`<pattern>`); a `finish` system dithers one layer and a `scatter` can tear shreds from it
+  (`print-shreds`); a new throw each frame = `"reseed": "frame"`.
 - **pixel craft**: `house-props-doc` (1.000 as pure data: a `pixels` system, 0 pixels different), `house-props` (1.00 by
   transcription, 98). `python tools/pixelgrid.py arena-<id>` prints the art pixels, grids and sprites; say the structure
   (`where` rules for bonds, `mirror`, `copies`) instead of every pixel. The cap: irregular art is still transcription.
@@ -551,6 +554,71 @@ post.collage(graph, hdr, { canvas: [1755, 2418], background: '#f5f4f0', misregis
   hands, Impact for punk). `post.toner` and `post.misregister` also work alone. `sketches/demo/collage-doc` and `recipes/zine-flyer/`
   are complete documents.
 
+**Tone spaces.** `blur` (and any resample) averages linear light, so a blurred 50 % dither is linear 0.5, which is **sRGB 0.735**.
+Print steps judge tone the way print tools do, display-encoded (`toner`, `errorDiffuse`, `hatch`, `stipple`, collage `tone`): after a
+blur their level 0.5 prints almost nothing, and the midpoint is level 0.265. Give the step `space: 'linear'` (its 0.5 is then the
+midpoint) or use `copyGeneration`, which thresholds coverage and has no space to get wrong. `xerox`, `threshold` and `onebit`
+judge linear luma; `space: 'srgb'` switches xerox and threshold.
+```js
+post.copyGeneration(graph, photo, { cell: 4.5, screen: 'random', soften: [0.8, 2.2], streaks: 0.6, exposure: 0.4, contrast: 1.6, ink: '#0a7fdc', paper: '#f7f9fb' })
+```
+- **copyGeneration**: the enlarged photocopy of a copy, in one step. A screen of `cell`-px dots is the master (`screen`: errorDiffuse's
+  kernels; random = the copier's clumpy mottle, floyd = worms, bayer = a lattice), each dot spreads `soften` σ px in the enlargement
+  (`[x, y]`: more along the paper path, blobs drawn out down the page), the drum cuts at the coverage midpoint (`threshold` 0.5 keeps a
+  50 % field at 50 %; higher is a darker copy) and streaks run down the page (`streaks`, `direction`). `generations: 2`–`3` copies the
+  copy: rounder, fewer, merged blobs. Blob size ≈ cell + 2 × soften: measure the reference's smallest blobs. `exposure` and `contrast`
+  decide where forms survive (1.4–1.8 keeps a face legible); `edge` 0 hard 1-bit … 1 antialiased; `rough`, `speckle`, `grain`,
+  `uneven` are the print's own irregularities. `recipes/xerox-print/telescope-copy.json`. One photo only: `{ "type": "finish",
+  "src": "@photo", "post": [["copyGeneration", { … }]], "into": "page" }`, then paste `"@page"` in a collage.
+- **Bitmap fills**: `#include <pattern>` in any shader (a `shader` system's `"extra"`): `pattern(id, cell, tone, uv)` → 1 ink / 0 paper,
+  and `bayer2 / bayer4 / bayer8(cell)`. Names (ids in this order; WGSL constants `PAT_CHECKER`, …): flat (the tone as a tint), checker,
+  diamonds, bayer, bayer4, bayer2, rules0, rules90, rules45 (rising, /), rules-45 (\), crosshatch, bricks, dots, crosses, grain,
+  gradient (dark at uv.x = 1), cloud. `tone` is the ink share of the tone patterns; `cell` = floor(px / bit size) plus any offset.
+  `sketches/demo/print-patterns` is the card: every pattern at five tones.
+- **Collage `fill`**: `{ "rect": [40, 40, 300, 200], "mask": "torn", "fill": { "pattern": "dots", "scale": 2, "tone": 0.2, "ink": "#111", "stencil": 1 } }`.
+  A layer with no `src` is a sheet printed with the pattern (`stencil: 1`: clear film, only the ink bits land: Zipatone). With a `src`,
+  `"tone": "src"` screens the photo through the pattern (bayer an ordered dither, dots a coarse dot screen, rules a line screen) and a
+  number prints the pattern's ink over the image. `scale` px per bit, `angle`, `offset`, `invert`; the bits turn with the layer.
+- **Labels on a measured box**: `{ "src": { "text": "TELESCOPE", "font": "900 20px Arial Black", "color": "#0a7fdc" }, "box": [306, 978, 404, 992] }`.
+  Measure the label's ink in the reference ([x0, y0, x1, y1]) and the text's ink lands on it within a pixel, whatever size the font
+  says (it is redrawn at the size the box's height asks for). `"boxFit": "height"` keeps the font's own width, anchored by `align`.
+  Without a box a text layer's rect includes the canvas padding (0.25 × size) and the line box (1.1 × size).
+- **The image system** places, crops and mirrors: `{ "type": "image", "src": "@scan", "rect": [56, -300, 1280, 1708], "fit": "cover",
+  "align": [0.5, 0.3], "crop": [0.2, 0.1, 0.9, 0.6], "flip": "x" }`. `rect` [x, y, w, h] in the frame's px (uv when every value is
+  within ±1; h 0 from the aspect; a negative w or h mirrors); `fit` cover | contain | stretch; `align` which part stays when cover
+  crops; `crop` [u0, v0, u1, v1] the part of the image used (uv, or its px when any value is above 1): an enlarged detail is a crop
+  in a big rect; `flip` 'x' | 'y' | 'xy'.
+
+**Scatter: a heap of shapes.**
+```json
+"heap": { "type": "scatter", "count": 560, "reseed": "frame",
+  "place": { "box": [310, 228, 162, 122], "round": 0.6, "wobble": 0.15 },
+  "shapes": [{ "kind": "rect", "share": 0.55 }, { "kind": "splinter", "share": 0.3, "width": [3, 8] }, { "kind": "strip", "share": 0.03 }, { "kind": "rag", "share": 0.12 }],
+  "fill": { "patterns": { "checker": 5, "bayer": 4, "diamonds": 2 }, "scale": [1, 2], "tone": [0.6, 1], "invert": 0.5, "stencil": 0.3,
+            "opacity": [0.6, 1], "ink": "#ffffff", "paper": "#000000" },
+  "fixed": [{ "kind": "strip", "at": [297, 268], "size": [554, 2], "pattern": "rules90", "scale": 2 }],
+  "supersample": 2 }
+```
+- Shreds, confetti, rags, torn-paper piles, splinters: `count` shapes a throw. Kinds: `rect` (a scissor cut; a `ragged` share wanders
+  by `rough` px, a `tilt` share turns within `angle`), `sliver` (tall, thin), `splinter` (a pointed shard: a `fly` share flies out of
+  the heap along `directions` { sideways, vertical, any }, the rest lie in it; `length`, `width`, `taper`, `inside`), `strip` (long,
+  thin, flung sideways across the middle; `spread` px), `rag` (torn: `rough` px). Sizes are full `[[wmin, wmax], [hmin, hmax]]` px,
+  leaning small (`lean` 2; 1 uniform); angles in degrees, clockwise. A kind may carry its own `fill` (merged over the scatter's).
+- `place.box` [cx, cy, rx, ry]; `round` 0 a box … 1 a disc; `wobble` the outline breathes differently each throw; `jitter`.
+- `fill`: `patterns` (a name, a list or { name: weight }), `scale` px per bit (an integer step from [min, max]; `jitter` 0.1–0.15
+  makes bits irregular like a resampled gif), `tone`, `invert` (share printed as the negative), `stencil` (share where only the ink
+  bits land), `opacity`, `tint`, `ink` / `paper` (a colour, a list or { colour: weight }), `turn` (bits turn with the shape).
+  `"image": "@sheet"` cuts the shapes from a layer or an image: its darkness is each bit's tone (`"patterns": "flat"` shows its own
+  tones, `"imageFilter": "nearest"` keeps a 1-bit sheet's bits, `"imageAt": "stage"` keeps the window where the shape lies). Shreds
+  torn from a dithered photograph: an image system into `photo`, a finish system `errorDiffuse` from `@photo` into `sheet`, a
+  scatter cutting from `@sheet` (`sketches/demo/print-shreds`). `fixed`: shapes in every throw at `at` / `size` (`over: true` on top).
+- Composed in display values (`"space": "display"`, the default: a 50 % white shred over black is display 0.5, as the 2D tools behind
+  these gifs compose); `"linear"` composes in light. `supersample` n: n × n samples a pixel (1: hard 1-bit edges). 600 shapes at
+  2048² draw in 0.4 ms. In code: `ctx.scatter({…}).render(graph, { target, t })`.
+- **Re-seeding per frame** (the trace's motion `flicker`): `"reseed": "frame"` throws a new heap every frame and repeats with the loop
+  (frame 25 of a 25-frame loop is frame 0); a number N holds each throw N frames; `throws` caps the distinct throws. A `shader`
+  system re-seeds by hashing the frame into its randoms: `rand3(vec3u(k, u32(F.frame) % 25u, 1u))`.
+
 ## Type: per glyph, as distance fields, in chrome
 ```js
 const L = ctx.layoutText({ text: 'talk normal', font: '400 120px Impact', maxWidth: 400, align: 'center' }); // glyphs[i]: ch, x, y (baseline), advance, bbox
@@ -673,7 +741,8 @@ brush.render(graph, { target: hdr, depth: graph.depthTexture('z'), mask: inkHand
 ## The finishing kit (`post.*`), each `(graph, src, params) → handle`
 `tone` · `onebit` · `silver` (film grain as developing crystals) · `blur` (`radius` 1 ≈ a gaussian of sigma 1.64 px, `passes`
 repeats it: a screen capture's softness is 0.2–0.3) · `bloom` · `dither` · `halftone` · `xerox`
-(toner on a drum) · `crt` · `lens` · `fxaa` · `grade` · `sharpen` · `pixelate` · `posterize` · `threshold` · `scanlines` ·
+(toner on a drum; `space`) · `copyGeneration` (the enlarged photocopy of a copy) · `crt` · `lens` · `fxaa` · `grade` · `sharpen` ·
+`pixelate` · `posterize` · `threshold` (`space`) · `scanlines` ·
 `vhs` · `glitch` · `glint` (a star filter on highlights: `threshold`, `points` 4/6/8, `length`, `angle`) · `amiga` (a 4-bit or listed
 palette with ordered dither and chunky cells) · `relief` (a heightfield under a raking lamp: lace, embossing, paper relief;
 `height` (default: the image's luma), `strength`, `azimuth`, `elevation`, `ambient`, `sheen`, `cavity`, `albedo`; flat paper keeps its

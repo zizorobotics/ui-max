@@ -1,0 +1,26 @@
+{
+ "name": "print-patterns",
+ "note": "1-bit & stipple, toner & grit. The <pattern> library (lib/engine/patterns.js) as a reference card: one shader system draws every pattern by id (rows, in PATTERNS order) at tones 0.1, 0.25, 0.5, 0.75, 0.9 (columns), 3 px per bit, ink black on white paper; glyph systems label the rows and columns.",
+ "width": 700, "height": 740, "fps": 1, "loop": 1, "seed": 1,
+ "pixelated": true,
+ "background": [1, 1, 1],
+ "systems": {
+  "card": {
+   "type": "shader",
+   "extra": "#include <pattern>",
+   "params": { "bit": 3 },
+   "fs": "@fragment fn fs(i: VSOut) -> @location(0) vec4f {\n  let p = i.pos.xy;\n  let r = floor((p.y - 46.0) / 40.0);\n  let c = floor((p.x - 170.0) / 104.0);\n  let lp = vec2f(p.x - 170.0 - c * 104.0, p.y - 46.0 - r * 40.0);\n  if (r < 0.0 || r > 16.0 || c < 0.0 || c > 4.0 || lp.x >= 96.0 || lp.y >= 32.0) { return vec4f(1.0); }\n  var tones = array<f32, 5>(0.1, 0.25, 0.5, 0.75, 0.9);\n  let b = pattern(u32(r), floor(lp / U.bit), tones[u32(c)], lp / vec2f(96.0, 32.0));\n  return vec4f(vec3f(1.0 - b), 1.0);\n}"
+  },
+  "names": {
+   "type": "glyphs",
+   "text": "flat\nchecker\ndiamonds\nbayer\nbayer4\nbayer2\nrules0\nrules90\nrules45\nrules-45\ncrosshatch\nbricks\ndots\ncrosses\ngrain\ngradient\ncloud",
+   "font": "600 17px Consolas, monospace", "lineHeight": 2.3529, "position": [16, 49], "anchor": [0, 0], "color": "#111111", "mode": "bitmap"
+  },
+  "t1": { "type": "glyphs", "text": "tone 0.1", "font": "600 15px Consolas, monospace", "position": [218, 26], "color": "#111111", "mode": "bitmap" },
+  "t2": { "type": "glyphs", "text": "0.25", "font": "600 15px Consolas, monospace", "position": [322, 26], "color": "#111111", "mode": "bitmap" },
+  "t3": { "type": "glyphs", "text": "0.5", "font": "600 15px Consolas, monospace", "position": [426, 26], "color": "#111111", "mode": "bitmap" },
+  "t4": { "type": "glyphs", "text": "0.75", "font": "600 15px Consolas, monospace", "position": [530, 26], "color": "#111111", "mode": "bitmap" },
+  "t5": { "type": "glyphs", "text": "0.9", "font": "600 15px Consolas, monospace", "position": [634, 26], "color": "#111111", "mode": "bitmap" }
+ },
+ "display": { "flat": true }
+}

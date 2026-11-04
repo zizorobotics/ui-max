@@ -3,7 +3,9 @@ import { engine, assert } from './harness.js';
 
 const P = await import('../../lib/engine/print.js');
 const I = await import('../../lib/engine/image.js');
-const { screenPass } = await import('../../lib/engine/post.js');
+const PT = await import('../../lib/engine/patterns.js');
+const S = await import('../../lib/engine/scatter.js');
+const { screenPass, blur } = await import('../../lib/engine/post.js');
 
 // one frame: a source drawn by `srcFs` (a fragment body: i.uv, i.pos, U.k), then fn(graph, src) → handle.
 // Returns { out } (raw floats) plus every texture named in `names` (raw).
@@ -29,6 +31,29 @@ const inkIn = (rb, x0 = 0, y0 = 0, x1 = rb.width, y1 = rb.height) => { let s = 0
 const meanInk = (rb, x0 = 0, y0 = 0, x1 = rb.width, y1 = rb.height) => { let s = 0; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) s += 1 - rb.data[(y * rb.width + x) * 4]; return s / ((x1 - x0) * (y1 - y0)); };
 const at = (rb, x, y) => { const i = (y * rb.width + x) * 4; return [rb.data[i], rb.data[i + 1], rb.data[i + 2]]; };
 const PATTERN = 'let p = i.pos.xy; let v = 0.5 + 0.35 * sin(p.x * 0.11) * cos(p.y * 0.07) + 0.1 * sin((p.x + p.y) * 0.031); return vec4f(vec3f(v * v), 1.0);';
+const lumaAt = (rb, x, y) => { const i = (y * rb.width + x) * 4; return 0.2126 * rb.data[i] + 0.7152 * rb.data[i + 1] + 0.0722 * rb.data[i + 2]; };
+const srgbToLinear = (s) => (s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4));
+// connected components of a boolean grid (4-neighbour)
+function components(w, h, on) {
+  const seen = new Uint8Array(w * h); let n = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (!on(x, y) || seen[y * w + x]) continue;
+    n++; const st = [[x, y]]; seen[y * w + x] = 1;
+    while (st.length) { const [cx, cy] = st.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = cx + dx, ny = cy + dy; if (nx >= 0 && ny >= 0 && nx < w && ny < h && !seen[ny * w + nx] && on(nx, ny)) { seen[ny * w + nx] = 1; st.push([nx, ny]); } } }
+  }
+  return n;
+}
+// a scatter rendered into a target of W × H (stage = the same size unless given); returns the raw readback
+async function scatterFrame(e, W, H, opts, { frameNo = 0, loop = 0, clear = [0, 0, 0, 1], under = null, image = null, size = null } = {}) {
+  const sc = S.scatter(e, { stage: [W, H], ...opts });
+  const g = e.beginFrame({ frame: frameNo, time: frameNo / 30, seed: 1 });
+  const target = g.texture('target', size ? { format: 'rgba16float', width: size[0], height: size[1] } : { format: 'rgba16float' });
+  if (under) screenPass(g, { name: 'under', out: target, fs: `@fragment fn fs(i: VSOut) -> @location(0) vec4f { ${under} }` });
+  sc.render(g, { target, load: under ? 'load' : 'clear', clear, t: { frame: frameNo, loop }, image });
+  g.pin(target); const rb = e.readback(target, { raw: true }); e.endFrame(g); await e.shaders.check();
+  const out = await rb; out.layout = sc.last; sc.destroy();
+  return out;
+}
 const COLOR_PATTERN = 'let p = i.pos.xy; return vec4f(0.5 + 0.4 * sin(p.x * 0.09), 0.5 + 0.4 * cos(p.y * 0.12), 0.3 + 0.25 * sin((p.x - p.y) * 0.05), 1.0);';
 const KERNELS = Object.keys(P.DIFFUSION_KERNELS);
 
@@ -338,5 +363,243 @@ export const tests = {
       g.pass('scene', { color: [{ handle: hdr, clear: { r: 1, g: 1, b: 1, a: 1 } }], depth: { handle: g.depthTexture('z') } }, (pass) => p.draw(pass, mesh, inst));
       g.pin(hdr); const rb = e.readback(hdr, { raw: true }); e.endFrame(g); await e.shaders.check(); await rb;
     }
+  },
+
+  async 'print: <pattern> on the GPU equals the JS twin bit for bit for every exact pattern at five tones; grain and cloud print their tone'() {
+    const names = PT.PATTERN_NAMES, T = 64, W = T * names.length, H = T, e = await engine(W, H);
+    for (const tone of [0.2, 0.37, 0.5, 0.63, 0.81]) {
+      const g = e.beginFrame({ frame: 0, time: 0, seed: 1 });
+      const out = g.texture('patterns', { format: 'rgba16float', width: W, height: H });
+      screenPass(g, { name: 'patterns', out, params: { tone }, extra: '#include <pattern>',
+        fs: `@fragment fn fs(i: VSOut) -> @location(0) vec4f {
+  let id = u32(i.pos.x / ${T}.0);
+  let cell = floor(vec2f(i.pos.x - f32(id) * ${T}.0, i.pos.y));
+  return vec4f(vec3f(pattern(id, cell, U.tone, vec2f((cell.x + 0.5) / ${T}.0, 0.5))), 1.0);
+}` });
+      g.pin(out); const rb = e.readback(out, { raw: true }); e.endFrame(g); await e.shaders.check();
+      const d = await rb;
+      names.forEach((name, id) => {
+        let bad = 0, sum = 0;
+        for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) {
+          const v = d.data[(y * W + id * T + x) * 4]; sum += v;
+          if (name !== 'grain' && name !== 'cloud' && Math.abs(v - PT.patternBit(name, x, y, tone, (x + 0.5) / T)) > 1e-3) bad++;
+        }
+        assert(bad <= (name === 'gradient' ? 2 : 0), `${name} at tone ${tone}: ${bad} of ${T * T} bits differ from the JS twin`);
+        const share = sum / (T * T);
+        if (name === 'grain') assert(Math.abs(share - tone) < 0.03, `grain at tone ${tone}: ink share ${share.toFixed(3)}`);
+        if (name === 'cloud') assert(Math.abs(share - tone) < 0.2, `cloud at tone ${tone}: ink share ${share.toFixed(3)}`);
+        if (['bayer', 'bayer4', 'rules45', 'dots', 'gradient'].includes(name) && tone === 0.5) assert(Math.abs(share - PT.patternShare(name, 0.5)) < 0.01, `${name}: share ${share.toFixed(3)} vs ${PT.patternShare(name, 0.5).toFixed(3)}`);
+      });
+    }
+    let msg = ''; try { PT.patternId('zigzag'); } catch (err) { msg = err.message; }
+    assert(/zigzag/.test(msg) && /checker/.test(msg), `an unknown pattern names itself and the known ones: ${msg}`);
+  },
+
+  async 'print: copyGeneration keeps a 50 % field at 50 % in either tone space (threshold at the coverage midpoint), drops a light field toward paper, prints two colours, streaks run down the page, generations merge blobs'() {
+    const W = 192, H = 192, e = await engine(W, H);
+    const ink = [0.02, 0.2, 0.7], paper = [0.95, 0.96, 0.97];
+    const field = (lin) => `return vec4f(vec3f(${lin}), 1.0);`;
+    const share = (rb) => { let s = 0; for (let i = 0; i < W * H; i++) s += Math.abs(rb.data[i * 4 + 2] - ink[2]) < Math.abs(rb.data[i * 4 + 2] - paper[2]) ? 1 : 0; return s / (W * H); };
+    const base = { cell: 4, soften: 2, streaks: 0, speckle: 0, rough: 0, edge: 0, ink, paper, seed: 3 };
+    for (const [space, value] of [['linear', '0.5'], ['srgb', `${srgbToLinear(0.5)}`]]) {
+      for (const screen of ['random', 'bluenoise', 'floyd']) {
+        const r = (await frame(e, W, H, field(value), (g, s) => P.copyGeneration(g, s, { ...base, screen, space }))).out;
+        const sh = share(r);
+        assert(Math.abs(sh - 0.5) < 0.04, `${screen} ${space}: a 50 % field printed ${(sh * 100).toFixed(1)} % toner, expected 50 ± 4 %`);
+      }
+    }
+    // exactly two colours with hard edges; the same frame twice is identical
+    const a = (await frame(e, W, H, field('0.5'), (g, s) => P.copyGeneration(g, s, { ...base, space: 'linear' }))).out;
+    const b = (await frame(e, W, H, field('0.5'), (g, s) => P.copyGeneration(g, s, { ...base, space: 'linear' }))).out;
+    let other = 0; for (let i = 0; i < W * H; i++) { const c = [a.data[i * 4], a.data[i * 4 + 1], a.data[i * 4 + 2]]; if (!c.every((v, k) => Math.abs(v - ink[k]) < 2e-3) && !c.every((v, k) => Math.abs(v - paper[k]) < 2e-3)) other++; }
+    assert(other === 0, `edge 0: ${other} pixels are neither ink nor paper`);
+    assert(mismatches(a.data, b.data) === 0, 'the same frame rendered twice differs');
+    // a light field (25 % darkness) loses most of its isolated dots: the copy pushes tones to the ends
+    const light = share((await frame(e, W, H, field('0.75'), (g, s) => P.copyGeneration(g, s, { ...base, space: 'linear' }))).out);
+    assert(light < 0.2, `a 25 % field after one generation: ${(light * 100).toFixed(1)} % toner, expected under 20 %`);
+    // streaks: toner varies column to column far more than row to row
+    const st = (await frame(e, W, H, field('0.5'), (g, s) => P.copyGeneration(g, s, { ...base, space: 'linear', streaks: 1 }))).out;
+    const toner = (rb, x, y) => rb.data[(y * W + x) * 4 + 2] < (ink[2] + paper[2]) / 2;   // the blue channel tells ink from paper
+    const colShare = (x) => { let s = 0; for (let y = 0; y < H; y++) s += toner(st, x, y) ? 1 : 0; return s / H; };
+    const rowShare = (y) => { let s = 0; for (let x = 0; x < W; x++) s += toner(st, x, y) ? 1 : 0; return s / W; };
+    const variance = (f, n) => { const v = Array.from({ length: n }, (_, k) => f(k)); const m = v.reduce((p, q) => p + q, 0) / n; return v.reduce((p, q) => p + (q - m) ** 2, 0) / n; };
+    const vc = variance(colShare, W), vr = variance(rowShare, H);
+    assert(vc > 3 * vr, `streaks run down the page: column variance ${vc.toFixed(4)} should be well above row variance ${vr.toFixed(4)}`);
+    // generations: blobs merge and lone dots drop out (fewer, bigger toner blobs)
+    const blobs = [];
+    for (const generations of [1, 3]) {
+      const r = (await frame(e, W, H, field('0.62'), (g, s) => P.copyGeneration(g, s, { ...base, cell: 3, soften: 1.2, space: 'linear', generations }))).out;
+      blobs.push(components(W, H, (x, y) => toner(r, x, y)));
+    }
+    assert(blobs[1] < blobs[0] * 0.8, `3 generations should leave fewer toner blobs than 1: ${blobs.join(' → ')}`);
+    let msg = ''; try { await frame(e, W, H, field('0.5'), (g, s) => P.copyGeneration(g, s, { screen: 'stochastic' })); } catch (err) { msg = err.message; }
+    assert(/stochastic/.test(msg) && /random/.test(msg), `an unknown screen names the known ones: ${msg}`);
+  },
+
+  async 'print: tone spaces — on a linear ramp toner\'s 50 % point sits at linear 0.5 with space linear and at linear 0.214 (sRGB 0.5) with srgb; after a blur a 50 % dither is linear 0.5 = sRGB 0.735'() {
+    const W = 256, H = 16, e = await engine(W, H);
+    const ramp = 'return vec4f(vec3f((i.pos.x) / 256.0), 1.0);';
+    const edgeX = (rb) => { for (let x = 0; x < W; x++) if (rb.data[(8 * W + x) * 4] > 0.5) return x; return -1; };
+    const tn = { contrast: 1, speckle: 0, soft: 0.002, ink: [0, 0, 0], paper: [1, 1, 1] };
+    const lin = edgeX((await frame(e, W, H, ramp, (g, s) => P.toner(g, s, { ...tn, level: 0.5, space: 'linear' }))).out);
+    const srgb = edgeX((await frame(e, W, H, ramp, (g, s) => P.toner(g, s, { ...tn, level: 0.5 }))).out);
+    const mid = edgeX((await frame(e, W, H, ramp, (g, s) => P.toner(g, s, { ...tn, level: 0.265 }))).out);
+    assert(Math.abs(lin - 128) <= 1, `space linear, level 0.5: paper starts at x ${lin}, expected 128 (linear 0.5)`);
+    assert(Math.abs(srgb - 0.214 * 256) <= 1.5, `space srgb, level 0.5: paper starts at x ${srgb}, expected ${(0.214 * 256).toFixed(1)} (linear 0.214)`);
+    assert(Math.abs(mid - 128) <= 1.5, `space srgb, level 0.265: paper starts at x ${mid}, expected 128 (the linear midpoint)`);
+    // a 1-bit checker blurred: linear 0.5 everywhere, which is sRGB 0.735
+    const S2 = 64, e2 = await engine(S2, S2);
+    const r = (await frame(e2, S2, S2, 'let q = floor(i.pos.xy); return vec4f(vec3f((q.x + q.y) % 2.0), 1.0);', (g, s) => blur(g, s, { radius: 2 }))).out;
+    const v = r.data[(32 * S2 + 32) * 4], enc = 1.055 * Math.pow(v, 1 / 2.4) - 0.055;
+    assert(Math.abs(v - 0.5) < 0.01 && Math.abs(enc - 0.735) < 0.01, `a blurred 50 % checker: linear ${v.toFixed(3)}, sRGB ${enc.toFixed(3)}`);
+  },
+
+  async 'print: collage fill — a screen-tone sheet prints its pattern bit for bit, a stencil leaves the board under its paper bits, tone "src" screens a photo, fill over an image keeps the image under the marks'() {
+    const W = 160, H = 96, e = await engine(W, H);
+    const sheet = { rect: [16, 16, 64, 64], mask: 'none', fill: { pattern: 'dots', scale: 2, tone: 0.2, ink: [0, 0, 0], paper: [1, 1, 1] } };
+    const r = (await frame(e, W, H, 'return vec4f(1.0);', (g, s) => P.collage(g, s, { background: [1, 0, 0], layers: [sheet, { ...sheet, rect: [88, 16, 64, 64], fill: { ...sheet.fill, stencil: 1 } }] }))).out;
+    let bad = 0, stencilBad = 0;
+    for (let y = 18; y < 78; y++) for (let x = 18; x < 78; x++) {
+      const bit = PT.patternBit('dots', Math.floor((x + 0.5 - 48) / 2), Math.floor((y + 0.5 - 48) / 2), 0.2);
+      const c = at(r, x, y), want = bit ? [0, 0, 0] : [1, 1, 1];
+      if (c.some((v, k) => Math.abs(v - want[k]) > 0.02)) bad++;
+      const c2 = at(r, x + 72, y), want2 = bit ? [0, 0, 0] : [1, 0, 0];
+      if (c2.some((v, k) => Math.abs(v - want2[k]) > 0.02)) stencilBad++;
+    }
+    assert(bad === 0, `the dot sheet: ${bad} pixels differ from the pattern's bits`);
+    assert(stencilBad === 0, `the stencil: ${stencilBad} pixels differ (ink bits black, the red board under the rest)`);
+    // tone 'src': a light-to-dark photo screened by bayer prints more ink where it is darker
+    const grad = 'return vec4f(vec3f(1.0 - i.uv.x), 1.0);';
+    const t = (await frame(e, W, H, grad, (g, s) => P.collage(g, s, { background: [1, 1, 1], layers: [{ src: s, rect: [0, 0, 1, 1], fit: 'stretch', mask: 'none', fill: { pattern: 'bayer', scale: 1, tone: 'src' } }] }))).out;
+    const colInk = (x0) => { let s = 0; for (let y = 8; y < 88; y++) for (let x = x0; x < x0 + 16; x++) s += t.data[(y * W + x) * 4] < 0.5 ? 1 : 0; return s / (80 * 16); };
+    const inks = [8, 48, 88, 128].map(colInk);
+    for (let k = 1; k < inks.length; k++) assert(inks[k] > inks[k - 1] + 0.1, `screened photo: ink should rise left to right: ${inks.map((v) => v.toFixed(2))}`);
+    // fill over an image (tone a number): ink bits in the fill's ink, the image under the paper bits
+    const red = 'return vec4f(0.8, 0.05, 0.05, 1.0);';
+    const o = (await frame(e, W, H, red, (g, s) => P.collage(g, s, { background: [1, 1, 1], layers: [{ src: s, rect: [16, 16, 64, 64], fit: 'stretch', mask: 'none', fill: { pattern: 'checker', scale: 4, ink: [0, 0, 1] } }] }))).out;
+    let blue = 0, redPx = 0;
+    for (let y = 20; y < 76; y++) for (let x = 20; x < 76; x++) { const c = at(o, x, y); if (c[2] > 0.9 && c[0] < 0.1) blue++; else if (c[0] > 0.7 && c[2] < 0.1) redPx++; }
+    assert(Math.abs(blue / (blue + redPx) - 0.5) < 0.05 && blue + redPx > 56 * 56 * 0.95, `checker over the image: ${blue} blue, ${redPx} red of ${56 * 56}`);
+  },
+
+  async 'print: collage text with a measured box — the ink lands on the box within a pixel at any font size; boxFit height keeps the font\'s width'() {
+    const W = 240, H = 120, e = await engine(W, H);
+    const inkBounds = (rb, x0, y0, x1, y1) => {
+      let bx0 = W, by0 = H, bx1 = -1, by1 = -1;
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (lumaAt(rb, x, y) < 0.5) { bx0 = Math.min(bx0, x); by0 = Math.min(by0, y); bx1 = Math.max(bx1, x + 1); by1 = Math.max(by1, y + 1); }
+      return [bx0, by0, bx1, by1];
+    };
+    for (const font of ['700 12px Arial, sans-serif', '700 60px Arial, sans-serif']) {
+      const box = [30, 20, 210, 50];
+      const r = (await frame(e, W, H, 'return vec4f(1.0);', (g, s) => P.collage(g, s, { background: [1, 1, 1], layers: [{ src: { text: 'TELESCOPE', font, color: '#000000' }, box }] }))).out;
+      const b = inkBounds(r, 0, 0, W, H);
+      assert(b.every((v, k) => Math.abs(v - box[k]) <= 1), `"${font}": ink box ${JSON.stringify(b)}, measured box ${JSON.stringify(box)}`);
+    }
+    // boxFit 'height': the cap height fits, the width is the font's own, anchored left
+    const box = [20, 70, 230, 100];
+    const r = (await frame(e, W, H, 'return vec4f(1.0);', (g, s) => P.collage(g, s, { background: [1, 1, 1], layers: [{ src: { text: 'OF', font: '700 20px Arial, sans-serif', color: '#000000', align: 'left' }, box, boxFit: 'height' }] }))).out;
+    const b = inkBounds(r, 0, 60, W, H);
+    assert(Math.abs(b[0] - 20) <= 1 && Math.abs(b[1] - 70) <= 1 && Math.abs(b[3] - 100) <= 1, `height fit: ink ${JSON.stringify(b)} should start at x 20 and span y 70..100`);
+    assert(b[2] < 120, `height fit keeps the font's width ("OF" at 30 px tall is far narrower than the box): right edge ${b[2]}`);
+  },
+
+  async 'print: the image system crops (uv or px) and flips (flip x, y, or a negative width)'() {
+    const W = 64, H = 32, e = await engine(W, H);
+    // a 4 × 2 image: top row texels 10, 60, 120, 250; bottom row 30, 90, 160, 200 (red channel)
+    const c = document.createElement('canvas'); c.width = 4; c.height = 2;
+    const x = c.getContext('2d'); const img = x.createImageData(4, 2);
+    const vals = [10, 60, 120, 250, 30, 90, 160, 200];
+    vals.forEach((v, i) => { img.data[i * 4] = v; img.data[i * 4 + 3] = 255; });
+    x.putImageData(img, 0, 0);
+    const url = URL.createObjectURL(await new Promise((ok) => c.toBlob(ok, 'image/png')));
+    const tex = await I.loadImage(e, url, { srgb: false });
+    const run = async (opts) => {
+      const g = e.beginFrame({ frame: 0, time: 0 });
+      const h = I.imagePass(g, tex, { fit: 'stretch', filter: 'nearest', ...opts }); g.pin(h); const rb = e.readback(h, { raw: true }); e.endFrame(g); await e.shaders.check();
+      const d = (await rb).data; return (px, py) => Math.round(d[(py * W + px) * 4] * 255);
+    };
+    const crop = await run({ crop: [0.5, 0, 1, 0.5] });     // the top right quarter: texels 120 | 250
+    assert(crop(5, 16) === 120 && crop(58, 16) === 250, `crop uv: left ${crop(5, 16)} right ${crop(58, 16)}, expected 120 | 250`);
+    const px = await run({ crop: [2, 0, 4, 1] });           // the same in the image's pixels
+    assert(px(5, 16) === 120 && px(58, 16) === 250, `crop px: left ${px(5, 16)} right ${px(58, 16)}`);
+    const fx = await run({ crop: [0.5, 0, 1, 0.5], flip: 'x' });
+    assert(fx(5, 16) === 250 && fx(58, 16) === 120, `flip x: left ${fx(5, 16)} right ${fx(58, 16)}, expected 250 | 120`);
+    const fy = await run({ flip: 'y' });                     // bottom row on top
+    assert(fy(5, 4) === 30 && fy(5, 28) === 10, `flip y: top ${fy(5, 4)} bottom ${fy(5, 28)}, expected 30 | 10`);
+    const neg = await run({ rect: [W, 0, -W, H] });         // a negative width: the same place, mirrored
+    assert(neg(2, 4) === 250 && neg(61, 4) === 10, `negative width: left ${neg(2, 4)} right ${neg(61, 4)}, expected 250 | 10`);
+    URL.revokeObjectURL(url);
+  },
+
+  async 'print: scatter — a fixed shred prints its pattern bit for bit (supersample 1); display space makes a 50 % white shred over black a 50 % display grey; shapes stay in their heap'() {
+    const W = 128, H = 96, e = await engine(W, H);
+    const fixed = [{ kind: 'rect', at: [64, 48], size: [80, 48], pattern: 'diamonds', scale: 2, ink: '#ffffff', paper: '#000000', opacity: 1 }];
+    const r = await scatterFrame(e, W, H, { count: 0, fixed, supersample: 1, fill: { jitter: 0 } });
+    const rec = r.layout.records, off = [rec[14], rec[15]];
+    let bad = 0;
+    for (let y = 26; y < 70; y++) for (let x = 26; x < 102; x++) {
+      const bit = PT.patternBit('diamonds', Math.floor((x + 0.5 - 64) / 2 + off[0]), Math.floor((y + 0.5 - 48) / 2 + off[1]), 0.5);
+      if (Math.abs(r.data[(y * W + x) * 4] - bit) > 1e-3) bad++;
+    }
+    assert(bad === 0, `the shred's diamonds: ${bad} pixels differ from the pattern (offset ${off})`);
+    let outside = 0; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if ((x < 23 || x > 105 || y < 23 || y > 73) && r.data[(y * W + x) * 4] > 0) outside++;
+    assert(outside === 0, `${outside} pixels lit outside the shred`);
+    // composition: a flat white shred at 50 % opacity over black is display 0.5 (linear 0.214) in display space, linear 0.5 in linear
+    const half = [{ kind: 'rect', at: [64, 48], size: [60, 40], pattern: 'flat', tone: 1, ink: '#ffffff', paper: '#000000', opacity: 0.5 }];
+    const d = await scatterFrame(e, W, H, { count: 0, fixed: half });
+    const l = await scatterFrame(e, W, H, { count: 0, fixed: half, space: 'linear' });
+    assert(Math.abs(d.data[(48 * W + 64) * 4] - srgbToLinear(0.5)) < 0.003, `display space: ${d.data[(48 * W + 64) * 4].toFixed(4)}, expected ${srgbToLinear(0.5).toFixed(4)}`);
+    assert(Math.abs(l.data[(48 * W + 64) * 4] - 0.5) < 0.003, `linear space: ${l.data[(48 * W + 64) * 4].toFixed(4)}, expected 0.5`);
+    // over what is there (load): a grey ground survives outside the shred, and is composed with it inside
+    const o = await scatterFrame(e, W, H, { count: 0, fixed: half }, { under: 'return vec4f(vec3f(0.2140), 1.0);' });
+    const inside = o.data[(48 * W + 64) * 4], ground = o.data[(5 * W + 5) * 4];
+    assert(Math.abs(ground - 0.214) < 0.003 && Math.abs(inside - srgbToLinear(0.75)) < 0.004, `over a 50 % grey: ground ${ground.toFixed(4)}, shred ${inside.toFixed(4)} (expected display 0.75 = ${srgbToLinear(0.75).toFixed(4)})`);
+    // a heap of 300 shards and blocks stays inside its placement (box ± wobble ± the largest half size)
+    const heap = await scatterFrame(e, W, H, { count: 300, place: { box: [64, 48, 30, 20], wobble: 0.1, jitter: 0 }, shapes: [{ kind: 'rect', size: [[2, 10], [2, 10]] }, { kind: 'rag', size: [[4, 10], [4, 10]], rough: [1, 2] }], fill: { patterns: ['checker', 'bayer'], ink: '#fff', paper: '#888' } });
+    let lit = 0, stray = 0;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const v = heap.data[(y * W + x) * 4]; if (v > 0.01) { lit++; if (Math.abs(x + 0.5 - 64) > 30 * 1.1 + 10 || Math.abs(y + 0.5 - 48) > 20 * 1.1 + 10) stray++; } }
+    assert(lit > 1500 && stray === 0, `heap: ${lit} lit pixels, ${stray} beyond the placement`);
+  },
+
+  async 'print: scatter reseeds per frame (repeating with the loop) or keeps one throw; fill.image cuts shapes from an image; 600 shapes at 2048² draw within budget'() {
+    const W = 96, H = 96, e = await engine(W, H);
+    const opts = { count: 120, place: { box: [48, 48, 30, 30] }, shapes: [{ kind: 'rect', size: [[4, 20], [4, 20]] }, { kind: 'splinter' }], fill: { patterns: { checker: 2, dots: 1 }, ink: '#fff', paper: '#555' } };
+    const f0 = await scatterFrame(e, W, H, { ...opts, reseed: 'frame' }, { frameNo: 0, loop: 25 });
+    const f1 = await scatterFrame(e, W, H, { ...opts, reseed: 'frame' }, { frameNo: 1, loop: 25 });
+    const f25 = await scatterFrame(e, W, H, { ...opts, reseed: 'frame' }, { frameNo: 25, loop: 25 });
+    const n1 = await scatterFrame(e, W, H, { ...opts, reseed: 'none' }, { frameNo: 1, loop: 25 });
+    const n7 = await scatterFrame(e, W, H, { ...opts, reseed: 'none' }, { frameNo: 7, loop: 25 });
+    assert(mismatches(f0.data, f1.data) > W * H * 0.1, `reseed frame: frames 0 and 1 should be different throws (${mismatches(f0.data, f1.data)} values differ)`);
+    assert(mismatches(f0.data, f25.data) === 0, 'reseed frame: frame 25 of a 25-frame loop repeats frame 0');
+    assert(mismatches(n1.data, n7.data) === 0, 'reseed none: every frame shows the same heap');
+    assert(f0.layout.throw === 0 && f1.layout.throw === 1, `throws ${f0.layout.throw}, ${f1.layout.throw}`);
+    // fill.image with imageAt 'stage': a shred over a half-black half-white image prints ink on the dark half (pattern flat)
+    const g = e.beginFrame({ frame: 0, time: 0, seed: 1 });
+    const photo = g.texture('photo', { format: 'rgba16float' });
+    screenPass(g, { name: 'photo', out: photo, fs: '@fragment fn fs(i: VSOut) -> @location(0) vec4f { return vec4f(vec3f(step(48.0, i.pos.x)), 1.0); }' });
+    const target = g.texture('target', { format: 'rgba16float' });
+    const sc = S.scatter(e, { stage: [W, H], count: 0, fixed: [{ kind: 'rect', at: [48, 48], size: [80, 40], pattern: 'flat', tone: 0.5 }], fill: { image: 'photo', imageAt: 'stage', ink: '#ff0000', paper: '#0000ff' } });
+    sc.render(g, { target, load: 'clear', clear: [0, 0, 0, 1], t: { frame: 0 }, image: photo });
+    g.pin(target); const rb = e.readback(target, { raw: true }); e.endFrame(g); await e.shaders.check();
+    const d = await rb, left = at(d, 20, 48), right = at(d, 76, 48);
+    assert(left[0] > 0.95 && left[2] < 0.05 && right[2] > 0.95 && right[0] < 0.05, `cut from the image: the dark half prints ink (${left.map((v) => v.toFixed(2))}), the light half paper (${right.map((v) => v.toFixed(2))})`);
+    sc.destroy();
+    // budget: 600 shapes into a 2048 × 2048 target, supersample 2, timed on the GPU when the device can
+    const big = { count: 600, place: { box: [1024, 1024, 560, 420] }, shapes: [{ kind: 'rect', share: 0.62, size: [[18, 320], [14, 250]] }, { kind: 'splinter', share: 0.22, length: [55, 410], width: [3, 11] }, { kind: 'strip', share: 0.03, length: [550, 1700], width: [4, 11], spread: [170, 150] }, { kind: 'rag', share: 0.13, size: [[45, 270], [37, 230]], rough: [7, 27] }],
+      fill: { patterns: { checker: 5, bayer: 4, diamonds: 2, rules45: 1, grain: 1, gradient: 1, cloud: 1 }, scale: [3, 10], invert: 0.7, stencil: 0.3, opacity: [0.5, 1], ink: '#ffffff', paper: '#000000' }, reseed: 'frame' };
+    const e2 = await engine(64, 64);
+    const sc2 = S.scatter(e2, { stage: [2048, 2048], ...big, label: 'budget' });
+    let ms = null;
+    for (let f = 0; f < 6; f++) {
+      const g2 = e2.beginFrame({ frame: f, time: f / 30, seed: 1 });
+      const t2 = g2.texture('big', { format: 'rgba16float', width: 2048, height: 2048 });
+      sc2.render(g2, { target: t2, load: 'clear', clear: [0, 0, 0, 1], t: { frame: f, loop: 25 }, name: 'heap' });
+      g2.keep(t2); e2.endFrame(g2);
+    }
+    await e2.device.queue.onSubmittedWorkDone(); await e2.shaders.check();
+    for (let k = 0; k < 40 && ms == null; k++) { await new Promise((ok) => setTimeout(ok, 25)); const last = e2.profiler.last ?? {}; if (last.heap != null) ms = ['heap', 'heap: out'].reduce((s, n) => s + (last[n] ?? 0), 0); }
+    console.warn(`[print] scatter: 600 shapes at 2048² (supersample 2, display space): ${ms == null ? 'no GPU timestamps on this device' : `${ms.toFixed(2)} ms on the GPU`}`);
+    if (ms != null) assert(ms < 4, `600 shapes at 2048² took ${ms.toFixed(2)} ms on the GPU, budget 4 ms`);
+    sc2.destroy();
   },
 };

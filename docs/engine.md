@@ -24,6 +24,9 @@ is the user's manual.
 | Strokes | segments expanded to screen-space quads in the vertex shader (pulled from two storage buffers with guard headers, one instance per point); the fragment computes the exact box-filter area of the segment's band; at a join each segment leaves the far side of the mirror line to its neighbour; arc length as data | world wires keep pixel width; dashes, trim and tremor animate without re-tessellation; hairlines don't bead; translucent and additive strokes never double at joins; 1M points ≈ 0.7 ms at 1280×720 on the 5090 |
 | Paper | ink coverage in, the sheet out: a dye multiplies (Beer–Lambert), a pigment covers; bleed = an anisotropic blur per ink, then a stain level that follows the fibre; run = wet dye drifting downstream (a one-sided exponential along `runDir`, per ink); deterministic per seed, still unless `boil` | the process, not a filter over a picture: crossings darken like ink, the edge goes ragged along the grain, each ink wicks and runs as far as its own wetness |
 | Particle light | an opacity shadow map per particle system (Kim & Neumann 2001): the drawn particles splatted from a directional light into res² × slices cells as fixed-point integers (atomics: order-free, deterministic), summed per column into transmittance at every slab boundary (a 3D rgba16float texture), sampled per particle in the vertex shader; the light-space box fitted every frame by workgroup atomics on order-preserving float words, or a fixed sphere; light = ambient + key · T · HG | dust & smoke is lit matter: folds and holes must shadow each other; 0.26 ms at 1M and 0.82 ms at 3M particles on the 5090 |
+| Tone in print steps | blur averages linear light; print steps judge display-encoded tone by default (`space: 'linear'` switches); copyGeneration thresholds coverage | a blurred 50 % dither is linear 0.5 = sRGB 0.735; the step after a blur must know which it reads, and coverage has no space |
+| Scatter composition | in display values by default (`space: 'linear'` composes in light) | the 1-bit gifs it recreates were composed by 2D tools in display values: a 50 % white shred over black is display 0.5 |
+| A negative image rect | mirrors the image (the rect spans x + w .. x) | what bots expect; before, cover cancelled the sign by accident (J's telescope-riso now mirrors its right page as J meant: 0.570 → 0.580) |
 | Shapes | one instanced quad per shape (bbox + margins), the fragment evaluates the shape's distance and arc length; coverage = the exact box-filtered area on the inside of the tangent line with the distance normalised by its screen rate; boxes as a product of slabs | cost scales with the pixels shapes cover (10k shapes 0.16 ms); straight edges exact at any angle, Gaussian feather exact on boxes; arc length makes edges workable (lace, pinking, dashes) |
 | Pixels | sprites as one-byte index grids in a storage buffer, looked up per document pixel by integer division (never a sampler); colours as palette slots | pixel-exact at any phase and integer tier scale; recolouring, moving, flipping and animating change numbers, not grids |
 | Instances | a compute pass writes every instance matrix into the vertex buffer the lit pipeline draws from (guard header kept); capsules drawn by a vertex shader that stretches the cylinder and keeps the caps | drifting flows cost no CPU; 8k capsules place in 0.02 ms on the GPU; short fat capsules keep round ends |
@@ -94,10 +97,15 @@ lib/engine/
   paper.js        ink on a sheet in a scanner: wick along the grain, dry pen, Beer–Lambert ink or opaque pigment, fibre, age and
                   foxing, skew, vignette, scan noise
   print.js        errorDiffuse (exact on the GPU: wavefront or tiles; blue-noise / Bayer / white-noise screens), hatch, stipple,
-                  toner, collage (cut / torn / keyed layers, shadows, inks), misregister, printLit (object-space stipple and
-                  hatching), blueNoise (void-and-cluster), errorDiffuseCPU (the reference)
-  image.js        loadImage / loadImages (fetch → ImageBitmap → texture, sRGB or data, mips), imagePass (cover / contain),
-                  imageSystem (the document "image"), resolveImageRefs
+                  toner (sRGB or linear tone), copyGeneration (screen → soften → threshold at the coverage midpoint, streaks,
+                  generations), collage (cut / torn / keyed layers, shadows, inks, bitmap fills, text fitted to a measured box),
+                  misregister, printLit (object-space stipple and hatching), blueNoise (void-and-cluster), errorDiffuseCPU
+  patterns.js     the <pattern> WGSL library: 17 bitmap fills by id (checker, diamonds, Bayer 2/4/8, rules 0/90/±45, crosshatch,
+                  bricks, dots, crosses, grain, gradient, cloud), bayer2/4/8; the JS twin (patternBit, patternShare)
+  scatter.js      many shapes thrown into a heap (rect, sliver, splinter, strip, rag), bitmap fills or cut from an image; a pure
+                  layout per (seed, throw), one instanced draw, display-space composition; the document system "scatter"
+  image.js        loadImage / loadImages (fetch → ImageBitmap → texture, sRGB or data, mips), imagePass (cover / contain /
+                  stretch, align, crop, flip), imageSystem (the document "image"), resolveImageRefs
   post.js         screenPass, display/blit/tone/onebit/silver/blur/bloom/dither/halftone/xerox/crt/lens, fxaa, chain, grade, sharpen, pixelate, posterize, threshold, scanlines, vhs, glitch
   params.js       packParams: JS object → WGSL uniform struct
   random.js       seeded CPU rng and noise (simplex; smooth noise3d with its gradient; curl3)
