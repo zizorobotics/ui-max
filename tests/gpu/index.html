@@ -20,6 +20,9 @@ if (only && /^[\w.-]+$/.test(only)) {
   catch (err) { tests = { [`${file}: module failed to load`]: async () => { throw err; } }; }
 } else ({ tests } = await import('./all.js'));
 const log = document.getElementById('log');
+// each test's engines (and canvases) go when it ends: dozens of live devices exhaust the driver's descriptor heaps
+const { liveEngines } = await import('../../lib/engine/index.js');
+const cleanup = () => { for (const e of [...liveEngines]) { try { e.destroy(); } catch {} } for (const c of document.querySelectorAll('body > canvas')) c.remove(); };
 window.__results = [];
 for (const [name, fn] of Object.entries(tests)) {
   if (filter && !name.includes(filter)) continue;
@@ -30,6 +33,7 @@ for (const [name, fn] of Object.entries(tests)) {
     r.ok = true;
   } catch (e) { r.ok = false; r.error = (e && e.stack) || String(e); console.error(name, e); }
   r.ms = performance.now() - t0;
+  cleanup();
   window.__results.push(r);
   const d = document.createElement('div');
   d.className = r.ok ? 'ok' : 'fail';

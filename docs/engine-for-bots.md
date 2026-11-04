@@ -48,6 +48,12 @@ runDocument(await (await fetch(new URL('piece.json', import.meta.url))).json());
   `resources: { trail: "trail" }` binds that field's current texture under the name `trail` for its rules.
   `deposit: "trail"` also draws the particles into that field. `emit: N` is a one-time population; `rate` on an
   emitter is particles per second. `draw: { into: "none" }` keeps a system off the HDR image (it only deposits).
+- Systems draw in document order (later over earlier). `"into": "name"` (particles: `"draw": { "into": "name" }`) draws
+  into a layer instead of the image; `"@name"` in post params or another system's options reads that layer, or an image
+  declared at the top: `"images": { "scan": "scan.jpg" }` (a path relative to the piece).
+- `{ "type": "shader", "fs": "@fragment fn fs(i: VSOut) -> @location(0) vec4f { … }", "params": { "k": 1 }, "inputs": { "src": "@layer" }, "blend": "alpha" }`
+  is a full-screen WGSL layer as data (`U.k` live and drivable, the textures by name, samplers `linear` / `nearest`): a
+  gradient, a pattern, a custom composite, without leaving the document.
 - `post`: a chain of `[name, params]` from the finishing kit; `display`: tone map and exposure, always last.
 - Derive: `node -e` or a bot script with `import { derive } from 'lib/engine/paths.js'`:
   `derive(doc, { 'systems.ink.emitters[0].shape': 'torus', 'systems.ink.rules[0].strength': 2 }, { name: 'ring-torus' })`
