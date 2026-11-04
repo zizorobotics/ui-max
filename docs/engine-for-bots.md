@@ -71,6 +71,37 @@ what the piece refuses to do (no bloom on a toner piece, no grain on a flat post
 names its vibe(s), one or more of the thirteen (between two is fine), and a recipe also records its reference, its
 compare.py numbers and what it was derived from: the library speeds bots up only if what enters it is proven.
 
+## By vibe: where to start
+Per vibe: the recipes to start from (compare.py, and the by-eye score where a calibration bot measured one), the
+foundation that carries it, and what cost calibration bots rounds. `node tools/recipes.mjs verify` re-measures a recipe
+with today's comparer; "the cap" is what the engine cannot do for you.
+- **noir line**: `ring-sway` (0.956, 93: twenty rings swaying with a lag). Strokes hairlines with `blend: "max"`; against
+  Processing or Canvas references start at 0.75 × the trace's width (linear coverage reads heavier); lfo `offset` for a lag.
+  Wire globes and knots: `generate: sphere | knot` in world space.
+- **paper & ink**: `four-elements` (0.93), `fan-score` (0.891, 60). Ink coverage drawn white on black, then `paper`
+  (Beer–Lambert, fibre, skew, `light` for a photographed sheet). A lone hairline in a scan is only 0.1–0.2 of full ink: set
+  opacity, not just width. The trace's `convergence` gives a fan's origin. The cap: notation and hand lettering.
+- **toner & grit**: `toner-mailer` (0.865), `telescope-riso` (0.57, stand-in photos). `collage` (cut, torn, keyed and text
+  layers, shadows, misregistration) with `toner` / `xerox`; scans in one line from `/collection`. After a blur, toner's 50 %
+  point is level 0.265 (it judges sRGB tone; blur mixes linear). The cap: the reference's own photographs.
+- **1-bit & stipple**: `dither-ring` (0.90), `lambeaux-shreds` (0.868, 55). `errorDiffuse` (every classic kernel, bit-exact),
+  `onebit`, `stipple` on lit forms, `hatch`; a `finish` system dithers one layer; a new throw each frame = `u32(F.frame)`.
+- **pixel craft**: `house-props` (1.00 by transcription, 98). `python tools/pixelgrid.py arena-<id>` prints the art pixels
+  and sprites; draw them at output size. The cap: the pixels are the drawing.
+- **signal & glitch**: `noise-drag` (0.76, 50). `gradientMap` palettes (thermal, ironbow, nightvision …), `vhs`, `glitch`,
+  `crt`, `scanlines`. The drag was hand-written WGSL.
+- **dust & smoke**: `smoke-ball` (0.78, 40), `ring-ink`, `physarum`. Particles with curl and drag; `sort: "depth"` with
+  `blend: "premultiplied"` for smoke; `deposit` into trail fields. Clouds don't shadow themselves yet.
+- **colour bloom**: `orb-bleed` (0.92, a hand shader, 70), `chemigram-run` (0.846: one circle and one `paper` step). Per-ink
+  `run`, `front`, `spread`, `bleed`, `density`; solve the dye colours from three sampled points.
+- **chrome & bevel**: `interference` (0.95), `possessed` (0.848, 25). `text3d` from a font or a mask, `env` with the
+  horizon at the eye's height, `amiga` with the reference's palette on 2 px cells. The cap: hand-drawn letterforms.
+- **flat editorial**: `talk-normal` (0.97). `glyphs` fitted to measured boxes, fragment by fragment; `display: flat`.
+- **op & warp**: `flow-lattice-cube` (0.86, 55). Lit capsules and SDFs combed by a flow; strokes `waves`, `hatch`, `flow`.
+- **type as matter**: `yep-okay-warp` (0.834, 45). `glyphs` into a layer, a shader that warps `@text` with echo stripes.
+- **scan & relief**: `lace-relief` (0.89, 30). An image, `relief` (a raking lamp on a heightfield), `gradientMap`. The cap:
+  the photograph.
+
 ## A document piece
 
 `sketch.js`:
