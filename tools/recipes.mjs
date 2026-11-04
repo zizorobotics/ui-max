@@ -6,7 +6,10 @@
 //                                                            a runnable piece folder (piece.json derived with lineage)
 //   node tools/recipes.mjs check                             every recipe: vibe tag from docs/vibes.md, family, note
 // No GPU. <name> is a recipe's file name without .json (or its document name).
-import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSync } from 'node:fs';
+// A recipe's own files (a traced mask, a scan, a long shader) sit in a folder named after it, recipes/<family>/<name>/, and
+// the document names them relative to the recipe file ("images": { "logo": "<name>/logo-mask.png" }, "fs": "file:<name>/fs.wgsl");
+// new copies them into the piece folder at the same relative path, so the derived piece runs as it is.
+import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSync, copyFileSync } from 'node:fs';
 import { join, relative, resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { derive, listPaths } from '../lib/engine/paths.js';
@@ -22,7 +25,8 @@ export function vibeNames() {
 }
 export function loadRecipes(dir = RECIPES) {
   const out = [];
-  const walk = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (f.endsWith('.json')) out.push(p); } };
+  // a folder next to a recipe of the same name holds that recipe's files, not recipes
+  const walk = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) { if (!existsSync(p + '.json')) walk(p); } else if (f.endsWith('.json')) out.push(p); } };
   if (existsSync(dir)) walk(dir);
   return out.map((file) => {
     let doc = null, error = null;
@@ -30,10 +34,27 @@ export function loadRecipes(dir = RECIPES) {
     return { file, rel: relative(ROOT, file).split('\\').join('/'), key: basename(file, '.json'), doc, error };
   });
 }
+// the files a document names relative to itself: relative "images" and every "file:" string (as loadDocument reads them)
+export function assetsOf(doc) {
+  const out = new Set();
+  const walk = (v) => {
+    if (typeof v === 'string') { if (v.startsWith('file:')) out.add(v.slice(5)); } else if (v && typeof v === 'object') Object.values(v).forEach(walk);
+  };
+  walk(doc);
+  for (const v of Object.values(doc?.images ?? {})) {
+    const u = typeof v === 'string' ? v : v?.url;
+    if (typeof u === 'string' && !/^(\/|[a-z]+:)/i.test(u)) out.add(u);
+  }
+  return [...out];
+}
 // problems with one recipe (empty when it is fine)
 export function checkRecipe(r, vibes = vibeNames()) {
   if (r.error) return [r.error];
   const p = [], meta = r.doc?.recipe;
+  for (const a of assetsOf(r.doc)) {
+    if (a.split(/[\\/]/).includes('..')) p.push(`"${a}" reaches outside the recipe: put the file in ${r.key}/ next to the recipe and name it "${r.key}/…"`);
+    else if (!existsSync(join(dirname(r.file), a))) p.push(`"${a}" is missing (named relative to ${r.rel})`);
+  }
   if (!meta || typeof meta !== 'object') return ['no "recipe" block'];
   if (!Array.isArray(meta.vibe) || !meta.vibe.length) p.push('"recipe.vibe" must list one or more of the 13 vibes');
   else for (const v of meta.vibe) if (!vibes.includes(v)) p.push(`unknown vibe "${v}" (known: ${vibes.join(', ')})`);
@@ -87,10 +108,18 @@ if (isMain) {
     mkdirSync(dir, { recursive: true });
     if (existsSync(join(dir, 'piece.json')) && !args.includes('--force')) throw new Error(`${relative(ROOT, dir)}/piece.json exists (add --force to overwrite)`);
     writeFileSync(join(dir, 'piece.json'), JSON.stringify(doc, null, 2) + '\n');
+    const copied = [];
+    for (const a of assetsOf(r.doc)) {
+      const from = join(dirname(r.file), a), to = join(dir, a);
+      if (a.split(/[\\/]/).includes('..') || !existsSync(from)) { console.warn(`  warning: "${a}" can't be copied (run: node tools/recipes.mjs check)`); continue; }
+      mkdirSync(dirname(to), { recursive: true });
+      copyFileSync(from, to);
+      copied.push(a);
+    }
     const depth = relative(dir, join(ROOT, 'lib', 'engine', 'document.js')).split('\\').join('/');
     writeFileSync(join(dir, 'sketch.js'), `// ${name}: derived from the recipe "${r.key}" (${r.rel}); "file:x.wgsl" strings in piece.json load from this folder\nimport { runDocumentAt } from '${depth}';\nrunDocumentAt(new URL('piece.json', import.meta.url));\n`);
     if (!existsSync(join(dir, 'index.html'))) writeFileSync(join(dir, 'index.html'), readFileSync(join(ROOT, 'sketches', '_template', 'index.html'), 'utf8'));
-    console.log(`${relative(ROOT, dir).split('\\').join('/')}: piece.json from "${r.key}" with ${Object.keys(edits).length} edit(s)${doc.ref ? `, ref ${doc.ref}` : ''}\n  next: node tools/capture.mjs ${relative(ROOT, dir).split('\\').join('/')} --frames 0,30,60`);
+    console.log(`${relative(ROOT, dir).split('\\').join('/')}: piece.json from "${r.key}" with ${Object.keys(edits).length} edit(s)${copied.length ? `, ${copied.length} file(s) copied` : ''}${doc.ref ? `, ref ${doc.ref}` : ''}\n  next: node tools/capture.mjs ${relative(ROOT, dir).split('\\').join('/')} --frames 0,30,60`);
   } else if (cmd === 'check') {
     const vibes = vibeNames(); let bad = 0;
     if (vibes.length !== 13) { console.log(`docs/vibes.md lists ${vibes.length} vibes, expected 13`); bad++; }

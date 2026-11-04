@@ -1,0 +1,46 @@
+{
+  "name": "type-as-matter-9601242",
+  "ref": "arena-9601242",
+  "note": "vibe: type as matter. Process: a generative-design tool on screen. Seven set lines of YEP. OKAY! are sampled through a smooth noise warp whose strength rides the second slider; behind them, copies of the same text at earlier noise times, alternating red and the ground blue, so the warp's recent history shows as contour stripes. Finishing: flat screen colours, no tone curve, a 0.25 blur for the screen capture's softness. Refuses: grain, bloom, any texture.",
+  "width": 720,
+  "height": 720,
+  "fps": 33,
+  "loop": 105,
+  "seed": 9601242,
+  "background": [0.0024, 0.0052, 1.0],
+  "systems": {
+    "text": {
+      "type": "glyphs",
+      "text": "YEP. OKAY!\nYEP. OKAY!\nYEP. OKAY!\nYEP. OKAY!\nYEP. OKAY!\nYEP. OKAY!\nYEP. OKAY!",
+      "font": "900 200px \"Segoe UI Black\"",
+      "lineHeight": 0.762,
+      "align": "left",
+      "box": [99, 106, 646, 620],
+      "color": "#ffffff",
+      "into": "text"
+    },
+    "screen": {
+      "type": "shader",
+      "inputs": { "text": "@text" },
+      "params": {
+        "amp": { "driver": "keys", "keys": [[0, 0], [0.076, 0], [0.38, 70], [1, 70]] },
+        "knob": { "driver": "keys", "keys": [[0, 257], [0.076, 258], [0.38, 308], [1, 308]] },
+        "fx": 0.005,
+        "fy": 0.0016,
+        "gx": 0.005,
+        "gy": 0.0016,
+        "ax": 1.8,
+        "ay": 1.2,
+        "band": 2,
+        "edge": 0.45,
+        "speed": 0.35,
+        "z0": 3.7,
+        "lag": 0.022,
+        "copies": 32
+      },
+      "fs": "fn txt(p: vec2f) -> f32 { let a = textureSampleLevel(text, linear, p * F.invRes, 0.0).a; return clamp((a - 0.5) / max(fwidth(a), 1e-3) + 0.5, 0.0, 1.0); }\nfn warpAt(p: vec2f, z: f32) -> vec2f {\n  let d = vec2f(snoise3(vec3f(p.x * U.fx, p.y * U.fy, z)), snoise3(vec3f(p.x * U.gx + 31.7, p.y * U.gy + 11.3, z + 7.1)));\n  let u = clamp((p - vec2f(99.0, 106.0)) / vec2f(547.0, 514.0), vec2f(0.0), vec2f(1.0));\n  let w = U.edge + (1.0 - U.edge) * sin(3.14159 * u);\n  return p + U.amp * vec2f(U.ax, U.ay) * w * d;\n}\nfn seg(p: vec2f, a: vec2f, b: vec2f) -> f32 { let pa = p - a; let ba = b - a; let h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0); return length(pa - ba * h); }\n@fragment fn fs(i: VSOut) -> @location(0) vec4f {\n  let p = i.uv * F.res;\n  let z = F.time * U.speed + U.z0;\n  let bg = srgb_to_linear(vec3f(0.0314, 0.0627, 1.0));\n  let red = srgb_to_linear(vec3f(0.890, 0.102, 0.129));\n  var col = bg;\n  let n = i32(U.copies);\n  for (var k = n; k >= 1; k = k - 1) {\n    let a = txt(warpAt(p, z - f32(k) * U.lag));\n    col = mix(col, select(bg, red, ((k - 1) / max(i32(U.band), 1)) % 2 == 1), a);\n  }\n  col = mix(col, vec3f(1.0), txt(warpAt(p, z)));\n  let line = srgb_to_linear(vec3f(0.60, 0.667, 0.91));\n  var ys = array<f32, 4>(58.0, 74.0, 657.0, 674.0);\n  var ks = array<f32, 4>(368.0, U.knob, 328.0, 477.0);\n  for (var j = 0; j < 4; j = j + 1) {\n    let dl = seg(p, vec2f(256.5, ys[j]), vec2f(479.5, ys[j]));\n    col = mix(col, line, clamp(1.5 - dl, 0.0, 1.0));\n    let dk = length(p - vec2f(ks[j], ys[j])) - 4.5;\n    col = mix(col, vec3f(1.0), clamp(0.5 - dk, 0.0, 1.0));\n  }\n  return vec4f(col, 1.0);\n}"
+    }
+  },
+  "post": [["blur", { "radius": 0.25 }]],
+  "display": { "tonemap": "none", "exposure": 1, "dither": 0 }
+}

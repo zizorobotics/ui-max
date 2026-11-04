@@ -26,7 +26,9 @@ derive from; code is the escape hatch. Both run, capture, inspect and compress t
    radial profiles, the measures, a region map of where the two differ, metrics) and `compare.gif`. Look at the
    picture: the numbers find what is off, and the eye decides. A higher overall can be a step back (two bots kept a
    lower-scoring version because it was closer); the region map shows where shape and placement differ.
-6. Change the process, not the numbers. Repeat. Keep the result as a recipe (`recipes/`) when it is right.
+6. Change the process, not the numbers. Repeat. Keep the result as a recipe (`recipes/<family>/<name>.json`) when it is
+   right. Its own files (a traced mask, a scan, a `file:` shader) go in `recipes/<family>/<name>/`, named in the document as
+   `"<name>/…"`: `new` copies them into the piece, and `check` refuses paths that reach outside the recipe.
 
 ## Choosing: the order of moves
 The engine is a pyramid. Work from the top and go one level lower only when the level above cannot say what the
@@ -53,8 +55,8 @@ compare.py numbers and what it was derived from: the library speeds bots up only
 
 `sketch.js`:
 ```js
-import { runDocument } from '../../../lib/engine/document.js';
-runDocument(await (await fetch(new URL('piece.json', import.meta.url))).json());
+import { runDocumentAt } from '../../../lib/engine/document.js';
+runDocumentAt(new URL('piece.json', import.meta.url));   // also loads "file:…" strings and relative images
 ```
 `piece.json` (the ring demo, abridged; `sketches/_template` and `sketches/demo/physarum` are complete ones):
 ```json
@@ -72,6 +74,8 @@ runDocument(await (await fetch(new URL('piece.json', import.meta.url))).json());
   "display": { "tonemap": "agx", "exposure": 1.2 } }
 ```
 - `"$name"` anywhere reads the parameter `name` every frame (sliders in the preview, `?p.name=` in the URL).
+- Colours: `'#rrggbb'` is sRGB, as a picker or the reference's palette gives it; an array `[r, g, b]` is linear light (the
+  engine's own space: `[0.5, 0.5, 0.5]` is a light grey, `#808080` is `[0.216, 0.216, 0.216]`). Both work for `background`.
 - `camera`: `{ orbit: { radius, height, turns, tilt } }` (a circle over the loop), `{ preset: 'front'|'back'|'top'|'side'|'iso'|'low', distance }`,
   `{ dolly: { from, to, ease } }` (any easing name), `{ keys: [{ t, position, target, fov }] }`, plus `fov`. `{ stage2d: true }`
   is a 2D stage in the piece's pixels: world x = pixel x, world y = **minus** pixel y, and a particle's `size` is its radius in pixels.
@@ -382,10 +386,14 @@ In a document: `{ "type": "glyphs", "text": "…", "font": "…", "box": [x0, y0
 (`recipes/chrome-logo/interference.json`, `recipes/editorial-poster/talk-normal.json` are complete ones). Materials: chrome,
 blackChrome, silver, gold, copper, brushed, plastic, matte, ice, ink. A flat mirror shows the horizon at the camera's height: put the
 eye where the reference's letters change from sky to ground. Fonts here: Impact, Arial Black, Bahnschrift (`'condensed 700 120px
-Bahnschrift'`), Segoe UI Black, Haettenschweiler, Century Gothic, Franklin Gothic Medium, Arial Narrow; hand-drawn letterforms need a mask.
+Bahnschrift'`), Segoe UI Black, Haettenschweiler, Century Gothic, Franklin Gothic Medium, Arial Narrow; calligraphic: Gabriola,
+French Script MT; handwriting: Ink Free, Segoe Print. Hand-drawn letterforms need a mask, and masks are drawn in the browser, in
+the piece: a strokes system or glyphs drawing white into a layer, or an image traced from the reference and kept in the recipe's
+folder. Python can't reach the system fonts (the shell guard refuses paths outside the project).
 
 ## The finishing kit (`post.*`), each `(graph, src, params) → handle`
-`tone` · `onebit` · `silver` (film grain as developing crystals) · `blur` · `bloom` · `dither` · `halftone` · `xerox`
+`tone` · `onebit` · `silver` (film grain as developing crystals) · `blur` (`radius` 1 ≈ a gaussian of sigma 1.8 px, `passes`
+repeats it: a screen capture's softness is 0.2–0.3) · `bloom` · `dither` · `halftone` · `xerox`
 (toner on a drum) · `crt` · `lens` · `fxaa` · `grade` · `sharpen` · `pixelate` · `posterize` · `threshold` · `scanlines` ·
 `vhs` · `glitch` · `glint` (a star filter on highlights: `threshold`, `points` 4/6/8, `length`, `angle`) · `amiga` (a 4-bit or listed
 palette with ordered dither and chunky cells) · `relief` (a heightfield under a raking lamp: lace, embossing, paper relief;

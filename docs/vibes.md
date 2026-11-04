@@ -104,11 +104,16 @@ it as a recreation. Pieces in `sketches/calibration/`, notes per bot in the run'
 | vibe | reference | score | compare | what capped it | fixed since |
 |---|---|---|---|---|---|
 | dust & smoke | arena-27848686 (grey smoke mass, lit) | 40 | 0.78 | no self-shadowing in particle clouds; no vortex rings or shape morphs | fixer P at work |
-| colour bloom | arena-2122734 (dark orb bleeding on paper) | 70 | 0.965 | no dye/bleed process in documents (a hand-written shader did it) | shapes system (R) at work |
+| colour bloom | arena-2122734 (dark orb bleeding on paper) | 70 | 0.965 | no dye/bleed process in documents (a hand-written shader did it) | `paper` bleeds and runs per ink (gravity); shapes system (R) at work |
 | signal & glitch | arena-263741 (slit-scan colour drag) | 50 | 0.763 | no drag/smear pass: the texture was guesswork in WGSL | `drag` (Q) at work |
 | op & warp | arena-2886122 (lattice of capsules combed by a flow) | 55 | 0.86 | no instanced meshes in documents; no shadows or ambient occlusion | `instances` (R), `ssao` (Q) at work |
 | pixel craft | arena-4351144 (house and props sheet) | 98 | 1.000 | nothing in the box, but it was transcription; a grid reader and a pixels system would make it data | `pixels` (R), pixel grid (B) at work |
 | scan & relief | arena-34106289 (Smith, lace and face) | 30 | 0.894 | the subject is a photograph; documents couldn't load images then | images in documents (C), `relief` |
+| type as matter | arena-9601242 ("Yep. Okay!", warped type with a red/blue echo) | 45 | 0.834 | type can't bend: rows twist like ribbons in the original, a hand-written noise warp swirls instead | `deform`, sliced sides, `warp` + echo (S) at work |
+| chrome & bevel | arena-32412052 ("POSSESSED", Amiga chrome) | 25 | 0.848 | a bot can't author hand-drawn letterforms: a trace gives blobs, a font the wrong hand; 2–3 env tones, not 4–6 airbrushed bands | brush-stroke masks, `grow`, env `stops` (S) at work; recipes carry their images |
+
+Compare scores from H's runs on are under the comparer with the regional term (builder B); earlier ones are not comparable
+with them.
 
 ## Using this
 Pick the vibe first, then the process, then the finishing; the design note of a piece names all three and what the
