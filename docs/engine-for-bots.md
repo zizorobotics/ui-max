@@ -7,6 +7,10 @@ the look, or a **code piece** (`sketch.js` with `definePiece`) when you need raw
 derive from; code is the escape hatch. Both run, capture, inspect and compress the same way.
 
 ## The loop you work in
+0. Look for a recipe first (proven pieces, tagged by vibe, scored against their reference):
+   `node tools/recipes.mjs list --vibe "paper & ink"`, `node tools/recipes.mjs show <name>`, then start from one:
+   `node tools/recipes.mjs new <recipe> sketches/<family>/<id>-<name> --set systems.ink.rules[0].strength=2 --ref arena-<id>`
+   (a runnable piece whose `piece.json` records what it was derived from).
 1. `python tools/analyze.py arena-<id>` → `trace.json` next to the reference: size, loop, 1-bit or not,
    palette, dot/blob statistics, rotation and translation per frame, arm counts by radius, grain, and
    `hints` naming the process the numbers suggest. Read it before writing a line.
