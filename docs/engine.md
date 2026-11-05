@@ -97,7 +97,13 @@ lib/engine/
                   formulas; text strokes read letter / letters); gamma srgb; pixel or world space; the document system "strokes"
   lettering.js    single-stroke letters as centre lines on a 10-unit cap grid (capitals, lowercase, digits, punctuation, accents,
                   music signs) in architect / hand / dynamics styles; writeText lays them out with a seeded hand (per-letter
-                  size, baseline, lean, turn, spacing, wobble; pressure, a broad nib, serifs) and fits the ink to a measured box
+                  size, baseline, lean, turn, spacing, wobble; pressure, a broad nib, serifs) and fits the ink to a measured box;
+                  `hand`: a writer's letters captured from a picture (hand.json from tools/hand.py: real instances, the
+                  writer's lines, pen and joins; base-style fallbacks); `movement`: every stroke through pen.js; boxFit width
+  pen.js          a pen in motion (Plamondon's sigma-lognormal model): fitPlan turns a centre line into overlapping lognormal
+                  movements toward virtual targets (pushed past corners until the rounded path retraces it), vary repeats a
+                  plan with a hand's seeded errors, joinPlans writes on without lifting, runPlan samples the path with its
+                  speed (finely, or at equal times for marks); pure, node-tested
   paper.js        ink on a sheet in a scanner: wick along the grain, dry pen, Beer–Lambert ink or opaque pigment, fibre, age and
                   foxing, skew, vignette, scan noise
   print.js        errorDiffuse (exact on the GPU: wavefront or tiles; blue-noise / Bayer / white-noise screens), hatch, stipple,
@@ -178,7 +184,7 @@ search is one flat loop). Keep both. Never test device loss with `about:gpucrash
 
 Built and tested on the RTX 5090: 172 GPU tests, 106 unit tests and 21 comparer tests (python, run by `npm test`) green. Demos: `particle-field` (code piece), `sdf-eye`,
 `ink-fluid`, `lit-tube`, `physarum` (document), `_template` (document), and per system: `strokes-wire`, `strokes-motion`,
-`strokes-ring-wave`, `strokes-score`, `strokes-lettering` (document), `strokes-text-score`, `strokes-text-elements`, `paper-sheet`, `chrome-showcase`, `letters-*`, `stipple-form`, `dither-kernels`,
+`strokes-ring-wave`, `strokes-score`, `strokes-lettering` (document), `strokes-text-score`, `strokes-text-elements`, `strokes-hand-taste` (two captured hands), `paper-sheet`, `chrome-showcase`, `letters-*`, `stipple-form`, `dither-kernels`,
 `collage-board`, `print-*`, `finish-*`, `smoke-*`, `systems-*`, plus the recreations behind each recipe (`*-doc` runs a
 recipe as pure data). Measured: 1M particles emit + simulate + draw
 ≈ 1 ms; the eye at 1280×720 ≈ 0.8 ms; 20k boids with three neighbour rules ≈ 0.8 ms per frame.
