@@ -85,7 +85,7 @@ the reference's whole length (`node tools/recipes.mjs verify` re-measures; a cod
   93, twenty systems). Strokes hairlines with `blend: "max"`; against Processing or Canvas references keep the trace's width
   and set `gamma: "srgb"`; `each` + `per` + a formula for a lag across many paths. Wire globes and knots: `generate: sphere |
   knot` in world space.
-- **paper & ink**: `taste-rings-hands` (0.928, 86: a hand-drawn diagram whose capitals and three lines of handwriting are
+- **paper & ink**: `taste-rings-hands` (0.949, 86: a hand-drawn diagram whose capitals and three lines of handwriting are
   written by the two hands captured from the picture itself, every word on its measured box and baseline), `fan-written` (0.913,
   69: `fan-notes` with its title block, signature, headings and the panels' small annotations written as strokes `text` on
   measured boxes, a percussion clef on every staff), `four-elements-written` (0.915: the labels written with serifs and a broad
@@ -517,9 +517,11 @@ lines.set({ each: { offset: (i, n, t) => [0, 6 * Math.sin(TAU * (t.phase - i / n
      traces each letter's centre line (strokes run straight through crossings) and keeps up to 4 instances per letter that sit
      where that letter sits and agree with each other. hand.json holds the letters (upright centre lines on the cap grid with the
      pen's relative width), the writer's lines (`xHeight`, `ascender`, `descender` of the cap height, `slant`, `gap`, `space`,
-     `lineHeight`), `pen` (`px` from ink area over centre-line length, `ink`, `paper`), `jitter`, `joins`, and every word's ink
-     box and baseline on the page. The sheet colours each letter, marks where letters joined (red) or the pen lifted (blue), and
-     shows every kept instance: check it before writing.
+     `lineHeight`), `pen` (`px`: ink area over centre-line length, or twice the distance to the stroke's edge when that is wider,
+     as for a heavy marker; `ink`, `paper`; `grain`: over 0.23 the line is pencil, wax or toner, which capture smooths over
+     before deciding what is ink), `jitter`, `joins`, and every word's ink box and baseline on the page. The sheet colours
+     each letter, marks where letters joined (red) or the pen lifted (blue), and shows every kept instance: check it before
+     writing.
   3. **Check**: `node tools/hand.mjs check hand.json --sheet side.png` writes the captured lines back with the hand and scores
      them against the picture (recall, precision and F of the centre lines, within half a pen plus 5 % of the cap height), and
      prints the same with each letter's most typical instance and with the base style at the same measures (what the captured
@@ -532,13 +534,15 @@ lines.set({ each: { offset: (i, n, t) => [0, 6 * Math.sin(TAU * (t.phase - i / n
      text: `at` + `size` (the cap height; the hand's x-height and line height follow). Letters the hand lacks come from its base
      style set to its lines; accents are added by the writer.
   `hands/` holds the captured ones, each with the `.lines.json` it was captured from (`--lines hands/<name>.lines.json` captures it
-  again): `taste-rings-lower` (a backslanted print hand with very tall ascenders: check F 0.83, typical 0.84, base style 0.72),
-  `taste-rings-caps` (felt-pen capitals: 0.72, typical 0.79, base 0.75: write capitals with `pick: "typical"`), `chromance-letter`
-  (a joined European hand, 46 letters: 0.55, typical 0.60, base 0.48). `recipes/score-diagram/taste-rings-hands.json` uses two.
-  Tested on seven references it was not built on (`hands/tests/README.md`): clean ink lettering and print hands come back as the
-  same writer (Disney chart capitals 70 by eye, marker lettering 65, crayon with Chinese characters 60); it fails on soft pencil
-  (grain breaks the strokes: 30), coloured ink on a grainy ground (capture finds no clean ink) and a small script with one or two
-  instances per letter (10). Keep boxes clear of rules and arrow lines: a line touching a letter becomes part of it.
+  again): `taste-rings-lower` (a backslanted print hand with very tall ascenders: check F 0.85, typical 0.85, base style 0.73),
+  `taste-rings-caps` (felt-pen capitals: 0.76, typical 0.84, base 0.77: write capitals with `pick: "typical"`), `chromance-letter`
+  (a joined European hand, 46 letters: 0.60, typical 0.63, base 0.50). `recipes/score-diagram/taste-rings-hands.json` uses two.
+  Tested on seven references it was not built on (`hands/tests/README.md`, by eye): clean ink lettering and print hands come back
+  as the same writer (crayon with Chinese characters 72, Disney chart capitals 70, marker lettering 70), soft pencil reads
+  (60: strokes whole, the copy solid where the pencil is grainy); a signature in ballpoint on a photostat (20) and a small
+  script with one or two instances per letter (15) do not yet. Capture smooths over grain, reads coloured ink by its colour,
+  cuts straight rules and arrow lines that run out of a word's box before cutting letters (a line that stays inside the box
+  still joins the letter it touches), and sizes a line with fewer than three letters from its ink box.
 - **A pen in motion** (`movement`, lib/engine/pen.js): `"movement": true` (on by default with a hand) writes every stroke the way
   a hand moves. Each centre line becomes a plan of quick pen movements toward virtual targets (the kinematic theory of rapid
   movements, Plamondon's sigma-lognormal model: each movement's speed a lognormal curve in time, its direction turning along an

@@ -39,33 +39,36 @@ function python(argv) {
 }
 
 // every captured line, word by word: side to side on its measured box, on its baseline at its line's cap height and
-// slant; each path knows its line
+// slant; each path knows its line. A word with a letter neither the hand nor its base style has (a hand's own 少 written
+// by the bare base style) is left out and counted
 export function writeBack(h, text, { seed = 1, movement } = {}) {
   const paths = [];
-  let k = 0;
+  let k = 0, skipped = 0;
   (h.from?.lines ?? []).forEach((line, L) => {
     for (const w of line.words) {
       const o = { text: w.text, hand: text, box: w.box, boxFit: 'width', at: [w.box[0], w.baseline], size: line.cap, seed: seed * 1000 + k++, slant: line.slant };
       if (movement !== undefined) o.movement = movement;
-      for (const p of writeText(o, { pen, tolerance: 0.15 }).paths) paths.push({ points: p.points, width: pen, line: L });
+      let written;
+      try { written = writeText(o, { pen, tolerance: 0.15 }); } catch (e) { if (!/no letter for/.test(e.message)) throw e; skipped++; continue; }
+      for (const p of written.paths) paths.push({ points: p.points, width: pen, line: L });
     }
   });
-  return paths;
+  return { paths, skipped };
 }
 
 // write the copy, score it against the picture (python), → the score's output
 function scoreCopy(text, sheet) {
-  const paths = writeBack(JSON.parse(text), text, { seed, movement });
+  const { paths, skipped } = writeBack(JSON.parse(text), text, { seed, movement });
   const out = join(mkdtempSync(join(tmpdir(), 'hand-')), 'paths.json');
   writeFileSync(out, JSON.stringify({ paths, pen }));
-  const lines = (hand.from?.lines ?? []).flatMap((l) => ['--line', `${l.box.join(',')}:${l.cap}`]);
+  const lines = (hand.from?.lines ?? []).flatMap((l) => ['--line', `${l.box.join(',')}:${l.cap}|${l.text}`]);
   const r = python(['tools/hand.py', 'score', hand.from.ref, out, ...lines, '--pen', String(pen), ...(sheet ? ['--sheet', resolve(sheet)] : [])]);
   if (r.status) { process.stderr.write(r.stderr); process.exit(r.status); }
-  return r.stdout;
+  return skipped ? r.stdout.replace(/\n$/, '') + ` (${skipped} word${skipped > 1 ? 's' : ''} it cannot write left out)\n` : r.stdout;
 }
 
 if (cmd === 'write') {
-  const paths = writeBack(hand, handText, { seed, movement });
+  const { paths } = writeBack(hand, handText, { seed, movement });
   const out = resolve(opt('out', 'hand-paths.json'));
   writeFileSync(out, JSON.stringify({ paths, pen }));
   console.log(`wrote ${out}: ${paths.length} strokes`);

@@ -5,10 +5,11 @@ synthetic handwriting drawn from a small alphabet with known proportions and sla
                                                tests/unit/hands.test.mjs)
   python tests/python/test_hands.py capture    only the tests whose name contains 'capture'
 """
-import math, sys, tempfile, traceback
+import json, math, sys, tempfile, traceback
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
+from scipy import ndimage as ndi
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -160,6 +161,207 @@ def capture_round_trip():
         for w, b in zip(L['words'], wb):
             assert all(abs(p - q) <= 2.0 for p, q in zip(w['box'], b)), f'{w["text"]}: {w["box"]} vs {[round(v, 1) for v in b]}'
     assert hand['joins'] < 0.2, f'printed letters do not join ({hand["joins"]})'
+
+
+# ---------------------------------------------------------------- the capture fixes (2026-11-07), one test each
+def coverage_of(im):
+    return 1 - np.asarray(im, np.float32) / 255
+
+
+def grainy(cov, seed=3, drop=0.45, specks=300, clump=0.9):
+    """pencil on paper: the stroke's darkness broken by clumps of grain where the paper shows through (a share `drop` of
+    the stroke a quarter as dark) and specks on the paper"""
+    rng = np.random.default_rng(seed)
+    noise = ndi.gaussian_filter(rng.random(cov.shape), clump)
+    clumps = noise < np.quantile(noise, drop)
+    g = cov * np.where(clumps, 0.25, 1.0) * 0.8
+    H, W = cov.shape
+    for _ in range(specks):
+        y, x = rng.integers(0, H - 2), rng.integers(0, W - 2)
+        g[y:y + 2, x:x + 2] = np.maximum(g[y:y + 2, x:x + 2], 0.7)
+    return np.clip(g, 0, 1)
+
+
+def save_grey(cov, path):
+    Image.fromarray((255 * (1 - cov)).astype(np.uint8)).convert('RGB').save(path)
+
+
+def capture_cov(cov, boxes, lines, rgb=None, name='test'):
+    with tempfile.TemporaryDirectory() as d:
+        p = Path(d) / 'page.png'
+        if rgb is None:
+            save_grey(cov, p)
+        else:
+            Image.fromarray((255 * np.clip(rgb, 0, 1)).astype(np.uint8)).save(p)
+        return H.capture(str(p), [(b, t) for b, t in zip(boxes, lines)], name=name)
+
+
+def stroke_counts(hand, ch):
+    return [len(i['s']) for i in hand['letters'][ch]]
+
+
+@test
+def capture_grainy_pencil_stays_whole():
+    """fix 1: grain is smoothed over before the ink is decided, specks dropped: letters keep their strokes, no stray dots"""
+    lines = ['note tea lent', 'one late tone']
+    im, boxes, _ = write_page(lines, pen=4)
+    clean, _ = capture_cov(coverage_of(im), boxes, lines)
+    hand, lns = capture_cov(grainy(coverage_of(im), drop=0.2, clump=0.5), boxes, lines)
+    assert set(hand['letters']) == set('noteal'), sorted(hand['letters'])
+    assert hand['pen']['grain'] > H.GRAINY > clean['pen']['grain'], f'grain {hand["pen"]["grain"]} (clean {clean["pen"]["grain"]})'
+    # 300 specks on the page and grain through every stroke: at most one piece of all the kept letters comes back as a dot
+    dots = [(ch, s) for ch in 'noteal' for inst in hand['letters'][ch] for s in inst['s'] if len(s) == 3]
+    assert len(dots) <= 1, f'specks kept as dots: {dots}'
+    for ch in 'noteal':
+        most = max(len(i['s']) for i in clean['letters'][ch])
+        for inst in hand['letters'][ch]:
+            assert len(inst['s']) <= most + 1, f'{ch}: {len(inst["s"])} strokes (clean ink: up to {most})'
+
+
+@test
+def capture_coloured_ink_on_grain():
+    """fix 2: blue ballpoint, hardly darker than a grey photostat's grain, is found by its colour"""
+    lines = ['note tea lent']
+    im, boxes, wboxes = write_page(lines, pen=4, size=(900, 160))
+    cov = coverage_of(im)
+    rng = np.random.default_rng(5)
+    ground = 0.5 + ndi.gaussian_filter(rng.normal(0, 0.12, cov.shape), 1.2)   # dark grey grain
+    grey = np.stack([ground] * 3, -1)
+    ink = np.array([0.28, 0.33, 0.62])                                      # a faded blue
+    rgb = grey * (1 - cov[..., None]) + ink * cov[..., None]
+    hand, lns = capture_cov(cov, boxes, lines, rgb=rgb)
+    assert lns[0]['line'].coloured, 'the ink was not taken by its colour'
+    assert set(hand['letters']) == set('noteal'), sorted(hand['letters'])
+    r, g, b = (int(hand['pen']['ink'][k:k + 2], 16) for k in (1, 3, 5))
+    assert b > r + 20, f'ink {hand["pen"]["ink"]} is not blue'
+    for w, wb in zip(hand['from']['lines'][0]['words'], wboxes[0]):
+        assert all(abs(p - q) <= 3 for p, q in zip(w['box'], wb)), f'{w["text"]}: {w["box"]} vs {[round(v, 1) for v in wb]}'
+
+
+@test
+def capture_keeps_every_part_of_a_letter():
+    """fix 3: a mark bigger than a dot is part of a letter, never dropped (only dot-sized specks may belong to none)"""
+    ln = type('L', (), {})()
+    ln.sw = 4.0
+
+    def edge(x0, x1, y0, y1, n, a, b):
+        x, y = np.linspace(x0, x1, n), np.linspace(y0, y1, n)
+        return {'x': x, 'y': y, 'u': x.copy(), 'px': [(int(v), int(q)) for q, v in zip(x, y)], 'w': np.ones(n), 'a': a, 'b': b}
+    # two narrow letters with a loose piece between them, a fifth of an x-height long (half an S, a cross-bar come away):
+    # taking it in makes a letter far too wide, which made skipping it cheaper before
+    edges = [edge(0, 0, 20, 60, 41, 1, 2), edge(30, 38, 40, 40, 9, 4, 5), edge(60, 60, 20, 60, 41, 6, 7)]
+    by, joined, cuts = H.segment_word(edges, ['I', 'I'], ln, 40.0, (20, 60))
+    kept = sum(len(es) for es in by)
+    assert kept == 3, f'{kept} of 3 edges kept: {[len(es) for es in by]}'
+    # a speck the size of a dot may be nobody's
+    edges[1] = edge(30, 31, 40, 40, 2, 4, 5)
+    by, joined, cuts = H.segment_word(edges, ['I', 'I'], ln, 40.0, (20, 60))
+    assert sum(len(es) for es in by) in (2, 3)
+
+
+@test
+def capture_cuts_rules_and_arrow_lines():
+    """fix 4: a table's rule through a line's box and an arrow line running into it are not part of any letter"""
+    lines = ['note tea lent']
+    im, boxes, wboxes = write_page(lines, pen=4, size=(900, 200), x0=120)
+    cov = coverage_of(im)
+    x0, y0, x1, y1 = [int(v) for v in boxes[0]]
+    gap = int((wboxes[0][0][2] + wboxes[0][1][0]) / 2)
+    cov[:, gap - 1:gap + 2] = 1                      # a table's rule down the gap between two words, the page's full height
+    first = int(wboxes[0][0][0])
+    cov[y0 + 25:y0 + 28, :first - 1] = 1             # an arrow line from the page's edge up to the first letter
+    hand, _ = capture_cov(cov, boxes, lines)
+    assert [w['text'] for w in hand['from']['lines'][0]['words']] == lines[0].split()
+    cap = hand['from']['lines'][0]['cap']
+    for ch in 'noteal':
+        for inst in hand['letters'][ch]:
+            ys = np.concatenate([np.array(s).reshape(-1, 3)[:, 1] for s in inst['s']])
+            assert ys.min() > -3 and ys.max() < 13, f'{ch}: reaches {ys.min():.1f}..{ys.max():.1f} (a rule taken in)'
+            assert inst['w'] < 6.5, f'{ch}: {inst["w"]} wide'
+    assert abs(cap - 44) < 0.15 * 44, f'cap {cap}'
+
+
+@test
+def capture_size_from_the_box_with_few_letters():
+    """fix 5: a line with fewer than three letters to measure by takes its cap height from its ink box"""
+    lines = ['ae']
+    im, boxes, _ = write_page(lines, pen=4, size=(300, 160))
+    hand, _ = capture_cov(coverage_of(im), boxes, lines)
+    cap = hand['from']['lines'][0]['cap']
+    assert abs(cap - 44) < 0.15 * 44, f'cap {cap} px (the drawn cap is 40 px of centre line plus the pen)'
+
+
+@test
+def capture_heavy_pen_and_grain():
+    """fix 6: a heavy pen measures its real width; grain shows in the hand's pen (clean ink near 0)"""
+    lines = ['note tea lent']
+    im, boxes, _ = write_page(lines, pen=12, cap=80, size=(1800, 320), base0=180)
+    hand, _ = capture_cov(coverage_of(im), boxes, lines)
+    assert abs(hand['pen']['px'] - 12) <= 0.15 * 12, f'pen {hand["pen"]["px"]} px for 12'
+    assert hand['pen']['grain'] < H.GRAINY, f'clean ink grain {hand["pen"]["grain"]}'
+    # the grainy page's grain shows in the hand's pen too
+    lines = ['note tea lent', 'one late tone']
+    im, boxes, _ = write_page(lines, pen=3)
+    hand, _ = capture_cov(grainy(coverage_of(im)), boxes, lines)
+    assert hand['pen']['grain'] > H.GRAINY, f'grainy pen grain {hand["pen"]["grain"]}'
+
+
+@test
+def find_grainy_lines_set_close():
+    """fix 7: the finder smooths pencil grain before it groups marks, and splits lines written close together"""
+    lines = ['note tea lent', 'one late tone']
+    im, boxes, _ = write_page(lines, pen=6)
+    cov = grainy(coverage_of(im), drop=0.6, specks=0)
+    with tempfile.TemporaryDirectory() as d:
+        p = Path(d) / 'page.png'
+        save_grey(cov, p)
+        found = H.find(str(p))
+    for b in boxes:
+        hit = [f for f in found if abs((f['box'][1] + f['box'][3]) / 2 - (b[1] + b[3]) / 2) < 15]
+        assert hit and max(f['box'][2] - f['box'][0] for f in hit) > 0.8 * (b[2] - b[0]), f'line {b}: {[f["box"] for f in hit]}'
+
+
+@test
+def check_tool_skips_what_the_base_style_cannot_write():
+    """fix 7: hand.mjs check leaves out words the base style cannot write (a hand's own 少), instead of crashing"""
+    lines = ['note 少']
+    ALPHA['少'] = (4.0, [[(2, 0), (2, 10)], [(0.2, 4), (1, 7)], [(3.8, 4), (3, 7)], [(4, 9), (0.5, 11)]])
+    try:
+        im, boxes, _ = write_page(lines, pen=4, size=(500, 160))
+    finally:
+        del ALPHA['少']
+    import subprocess
+    with tempfile.TemporaryDirectory() as d:
+        p = Path(d) / 'page.png'
+        save_grey(coverage_of(im), p)
+        hand, _ = H.capture(str(p), [(boxes[0], lines[0])], name='cjk')
+        hp = Path(d) / 'hand.json'
+        hp.write_text(json.dumps(hand, ensure_ascii=False), encoding='utf-8')
+        r = subprocess.run(['node', str(ROOT / 'tools' / 'hand.mjs'), 'check', str(hp)], cwd=ROOT, capture_output=True, text=True, encoding='utf-8')
+    assert r.returncode == 0, r.stderr[-600:]
+    assert 'left out' in r.stdout, r.stdout
+
+
+@test
+def capture_writes_the_hand_on_a_console_that_cannot_show_it():
+    """a console on a code page without 少 (Windows cp1252) gets '?' in the report, and the hand is written all the same"""
+    import os
+    import subprocess
+    lines = ['note 少']
+    ALPHA['少'] = (4.0, [[(2, 0), (2, 10)], [(0.2, 4), (1, 7)], [(3.8, 4), (3, 7)], [(4, 9), (0.5, 11)]])
+    try:
+        im, boxes, _ = write_page(lines, pen=4, size=(500, 160))
+    finally:
+        del ALPHA['少']
+    with tempfile.TemporaryDirectory() as d:
+        p, hp = Path(d) / 'page.png', Path(d) / 'hand.json'
+        save_grey(coverage_of(im), p)
+        box = ','.join(str(round(float(v), 2)) for v in boxes[0])
+        r = subprocess.run([sys.executable, str(ROOT / 'tools' / 'hand.py'), 'capture', str(p), '--line', f'{box}:{lines[0]}', '--out', str(hp)],
+                           cwd=ROOT, capture_output=True, env={**os.environ, 'PYTHONIOENCODING': 'cp1252'})
+        assert r.returncode == 0, r.stderr.decode('utf-8', 'replace')[-600:]
+        hand = json.loads(hp.read_text(encoding='utf-8'))
+    assert '少' in hand['letters'], sorted(hand['letters'])
 
 
 def main(argv):

@@ -78,6 +78,93 @@ def otsu(v):
     return float(edges[int(np.argmax(sb)) + 1])
 
 
+def oklab(rgb):
+    """sRGB 0..1 → OKLab (L, a, b), per pixel"""
+    c = np.where(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055) ** 2.4)
+    lms = np.cbrt(c @ np.array([[0.4122214708, 0.5363325363, 0.0514459929],
+                                [0.2119034982, 0.6806995451, 0.1073969566],
+                                [0.0883024619, 0.2817188376, 0.6299787005]]).T)
+    return lms @ np.array([[0.2104542553, 0.7936177850, -0.0040720468],
+                           [1.9779984951, -2.4285922050, 0.4505937099],
+                           [0.0259040371, 0.7827717662, -0.8086757660]]).T
+
+
+def ink_signal(rgb, size):
+    """how much each pixel is ink (0 paper .. 1 ink) → (signal, coloured). Darkness against the paper around it, unless
+    the marks are coloured (their OKLab chroma stands well off the paper's): then darkness only where the colour is the
+    ink's, so a blue ballpoint stands out from a grey photostat's grain, which lightness alone cannot tell from it (the
+    colour says where the ink is; the lightness, sharper in a JPEG, gives its shape)"""
+    rgb = np.asarray(rgb, np.float32)
+    dL = darkness(rgb @ np.array([0.2126, 0.7152, 0.0722], np.float32), size)
+    lab = oklab(rgb)
+    a, b = lab[..., 1], lab[..., 2]
+    paper = dL < max(0.05, float(np.percentile(dL, 50)))
+    ap, bp = (float(np.median(a[paper])), float(np.median(b[paper]))) if paper.sum() > 20 else (0.0, 0.0)
+    dC = np.hypot(a - ap, b - bp)
+    hi, mid = float(np.percentile(dC, 99.5)), float(np.percentile(dC, 50))
+    if hi > 0.03 and hi > 3 * mid + 0.02:
+        tint = np.clip(dC / hi, 0, 1)
+        both = tint * dL
+        return np.clip(both / max(float(np.percentile(both, 99.5)), 1e-3), 0, 1).astype(np.float32), True
+    return dL.astype(np.float32), False
+
+
+def threshold_of(d):
+    """the ink's level in a darkness map: Otsu's split of what is not plain paper, kept within reason"""
+    return max(0.18, min(0.6, otsu(d[d > 0.03]) if (d > 0.03).sum() > 50 else 0.35))
+
+
+def this_line(ink, bx, h):
+    """the marks of the line a box holds: those reaching into its middle band, or lying inside it (a neighbour line's
+    descenders and ascenders, which only dip into the box, are not this line's)"""
+    lab, n = ndi.label(ink, structure=np.ones((3, 3)))
+    keep = np.zeros(n + 1, bool)
+    bx0, by0, bx1, by1 = bx
+    mid0, mid1 = by0 + 0.25 * h, by1 - 0.25 * h
+    for k, sl in enumerate(ndi.find_objects(lab), 1):
+        if sl is None:
+            continue
+        ry0, ry1, rx0, rx1 = sl[0].start, sl[0].stop, sl[1].start, sl[1].stop
+        inside = rx0 >= bx0 - 1 and rx1 <= bx1 + 1 and ry0 >= by0 - 1 and ry1 <= by1 + 1
+        middle = ry1 > mid0 and ry0 < mid1 and rx1 > bx0 and rx0 < bx1
+        keep[k] = inside or middle
+    return keep[lab]
+
+
+def pen_of(d, ink):
+    """the pen's width: the ink's area, by its darkness (soft edges included), over its centre line's length"""
+    sk = zhang_suen(ink)
+    return float(d[ndi.binary_dilation(ink)].sum() / max(sk.sum(), 1))
+
+
+GRAINY = 0.23   # the ink in more pieces than this share beyond the text's letter parts (1.3 pieces a part): grain
+
+
+def pieces(ink, least):
+    """how many marks of at least `least` px a mask holds"""
+    lab, n = ndi.label(ink, structure=np.ones((3, 3)))
+    if not n:
+        return 0
+    return int((ndi.sum(ink, lab, range(1, n + 1)) >= least).sum())
+
+
+def drop_specks(ink, least):
+    """marks smaller than `least` px are dirt, grain or toner, not writing"""
+    lab, n = ndi.label(ink, structure=np.ones((3, 3)))
+    if not n:
+        return ink
+    sizes = ndi.sum(ink, lab, range(1, n + 1))
+    return ink & np.isin(lab, np.nonzero(sizes >= least)[0] + 1)
+
+
+def disc(r):
+    yy, xx = np.mgrid[-r:r + 1, -r:r + 1]
+    return xx * xx + yy * yy <= r * r + 0.5
+
+
+DOTTED = set('ij.,:;!?\'"’‘“”…·')     # characters whose dots a speck filter must keep
+
+
 def zhang_suen(mask):
     """the 1-pixel skeleton of a binary mask (Zhang and Suen's thinning, both sub-steps vectorised)"""
     img = np.pad(mask.astype(np.uint8), 1)
@@ -355,39 +442,46 @@ class Line:
         self.ox, self.oy = max(0, int(math.floor(x0)) - pad), max(0, int(math.floor(y0)) - pad)
         ex, ey = min(W, int(math.ceil(x1)) + pad), min(H, int(math.ceil(y1)) + pad)
         self.box, self.text = [float(v) for v in box], text
-        crop = g[self.oy:ey, self.ox:ex]
         self.rgb = rgb[self.oy:ey, self.ox:ex]
-        d = darkness(crop, 0.8 * h)
+        d, self.coloured = ink_signal(self.rgb, 0.8 * h)
         self.dark0 = d
-        t = max(0.18, min(0.6, otsu(d[d > 0.03]) if (d > 0.03).sum() > 50 else 0.35))
-        ink = d > t
-        # keep the ink of this line: marks that reach into the box's middle band, or lie inside the box
-        lab, n = ndi.label(ink, structure=np.ones((3, 3)))
-        keep = np.zeros(n + 1, bool)
-        bx0, by0, bx1, by1 = x0 - self.ox, y0 - self.oy, x1 - self.ox, y1 - self.oy
-        mid0, mid1 = by0 + 0.25 * h, by1 - 0.25 * h
-        for k, sl in enumerate(ndi.find_objects(lab), 1):
-            if sl is None:
-                continue
-            ry0, ry1, rx0, rx1 = sl[0].start, sl[0].stop, sl[1].start, sl[1].stop
-            inside = rx0 >= bx0 - 1 and rx1 <= bx1 + 1 and ry0 >= by0 - 1 and ry1 <= by1 + 1
-            middle = ry1 > mid0 and ry0 < mid1 and rx1 > bx0 and rx0 < bx1
-            keep[k] = inside or middle
-        ink0 = keep[lab]
-        # stroke width: the ink's area (by its darkness, soft edges included) over its centre line's length; then a scale
-        # where strokes are at least 5 px wide
-        sk0 = zhang_suen(ink0)
-        self.width0 = float(d[ndi.binary_dilation(ink0)].sum() / max(sk0.sum(), 1))
+        bx = (x0 - self.ox, y0 - self.oy, x1 - self.ox, y1 - self.oy)
+        # a first look: the line's marks at a plain threshold and their pen (area over centre-line length)
+        t = threshold_of(d)
+        ink0 = this_line(d > t, bx, h)
+        w0 = pen_of(d, ink0)
+        # grain: pencil, wax and rough toner break strokes, so the ink falls into many more pieces than the text has
+        # letter parts, and smoothing by 0.45 of the pen (at least 1 % of the line's height) joins them again; clean ink
+        # is a piece or so a letter and is left alone (a line read without its text: smoothing joins half its pieces)
+        least = 0.5 * w0 * w0
+        p0 = pieces(ink0, least)
+        want = sum(1 for ch in text if not ch.isspace()) + sum(1 for ch in text if ch in 'ij?!;:"')
+        ds = ndi.gaussian_filter(d, min(2.0, max(0.45 * w0, 0.01 * h)))
+        ts = threshold_of(ds)
+        inks = this_line(ds > ts, bx, h)
+        joined = 1 - pieces(inks, least) / max(p0, 1)
+        self.grain = float(max(0.0, 1 - want / p0)) if want and p0 else max(0.0, joined)
+        if (self.grain > GRAINY and joined >= 0.25) if want else joined >= 0.5:
+            # and the last narrow gaps closed (a pixel across)
+            ink0, t = this_line(ndi.binary_closing(np.pad(inks, 2), structure=disc(1))[2:-2, 2:-2], bx, h), ts
+        else:
+            ds = d
+        # specks are dirt, grain or toner, not writing (smaller ones only, where the text has dots to keep)
+        w1 = pen_of(ds, ink0)
+        dots = not text or any(ch in DOTTED for ch in text)
+        ink0 = drop_specks(ink0, (0.3 if dots else 0.7) * w1 * w1)
+        self.width0 = pen_of(ds, ink0)
+        # a scale where strokes are at least 5 px wide
         self.f = int(min(4, max(1, math.ceil(5.0 / max(self.width0, 0.5)))))
         if self.f > 1:
-            big = np.asarray(Image.fromarray((d * 255).astype(np.uint8)).resize((d.shape[1] * self.f, d.shape[0] * self.f), Image.BICUBIC), np.float32) / 255
+            big = np.asarray(Image.fromarray((ds * 255).astype(np.uint8)).resize((d.shape[1] * self.f, d.shape[0] * self.f), Image.BICUBIC), np.float32) / 255
             keepbig = np.asarray(Image.fromarray(ink0.astype(np.uint8) * 255).resize(big.shape[::-1], Image.NEAREST)) > 0
             keepbig = ndi.binary_dilation(keepbig, iterations=self.f)
             self.ink = (big > t) & keepbig
+            self.ink = ndi.binary_opening(self.ink, structure=np.ones((2, 2)))
         else:
             self.ink = ink0
-        self.ink = ndi.binary_opening(self.ink, structure=np.ones((2, 2))) if self.f > 1 else self.ink
-        self.ink = self._fill_specks(self.ink)
+        self.ink = self._fill_specks(self.ink, max(3, 0.3 * (self.width0 * self.f) ** 2))
         self.skel = zhang_suen(self.ink)
         self.edt = ndi.distance_transform_edt(self.ink)
         self.lab, _ = ndi.label(self.ink, structure=np.ones((3, 3)))
@@ -398,14 +492,15 @@ class Line:
         self.yref = self.ink.shape[0] / 2
 
     @staticmethod
-    def _fill_specks(ink):
-        """pin-holes inside a stroke (a white speck in a felt-tip line) are ink, not a loop"""
+    def _fill_specks(ink, most=3):
+        """pin-holes inside a stroke (a white speck in a felt-tip line, the paper showing through pencil) are ink, not a
+        loop: holes of up to `most` px are filled"""
         holes = ndi.binary_fill_holes(ink) & ~ink
         lab, n = ndi.label(holes)
         if not n:
             return ink
         sizes = ndi.sum(holes, lab, range(1, n + 1))
-        small = np.isin(lab, np.nonzero(sizes <= 3)[0] + 1)
+        small = np.isin(lab, np.nonzero(sizes <= most)[0] + 1)
         return ink | small
 
     def set_slant(self, a):
@@ -592,12 +687,13 @@ def segment_word(edges, chars, line, xh, zone):
         for j in range(m + 1):
             if D[k, j] >= INF:
                 continue
-            # a speck that belongs to no letter
-            if k < K and comps[k]['len'] < 0.6 * xh and D[k, j] + 1.2 < D[k + 1, j]:
+            # a speck that belongs to no letter: only one the size of a dot (a bigger mark is part of some letter: half an S
+            # in a heavy pen, an arm that came loose)
+            if k < K and comps[k]['len'] <= max(1.5 * sw, 0.15 * xh) and D[k, j] + 1.2 < D[k + 1, j]:
                 D[k + 1, j] = D[k, j] + 1.2
                 how[(k + 1, j)] = ('skip', k, j, 1)
             # one letter from a marks (a ≥ 1)
-            for a in range(1, min(3, K - k) + 1):
+            for a in range(1, min(4, K - k) + 1):
                 if j + 1 > m:
                     break
                 g = comps[k:k + a]
@@ -666,6 +762,31 @@ def segment_word(edges, chars, line, xh, zone):
     return by_letter, joined, cuts
 
 
+def foreign(e, line):
+    """a rule or an arrow line, not writing: a straight skeleton edge that runs on past the line's box, long or reaching
+    the edge of what was cut out (the box holds all of the line's own ink, so what leaves it belongs to the drawing)"""
+    x, y = e['x'], e['y']
+    if len(x) < 4:
+        return False
+    f = line.f
+    bx0, by0, bx1, by1 = ((line.box[0] - line.ox) * f, (line.box[1] - line.oy) * f, (line.box[2] - line.ox) * f, (line.box[3] - line.oy) * f)
+    m = max(2.0, 0.06 * (by1 - by0))
+    if not (x.min() < bx0 - m or x.max() > bx1 + m or y.min() < by0 - m or y.max() > by1 + m):
+        return False
+    dx, dy = x[-1] - x[0], y[-1] - y[0]
+    chord = math.hypot(dx, dy)
+    dev = np.abs((x - x[0]) * dy - (y - y[0]) * dx) / max(chord, 1e-9)
+    if float(dev.max()) >= max(1.5 * f, 0.04 * chord):
+        return False   # not straight
+    # long and leaving the box, or reaching the rim of the cut-out (thinning stops half a pen short of it) mostly outside
+    # the box: a stub of a line that goes on beyond what was cut out
+    Hs, Ws = line.ink.shape
+    rim = 1.5 * f + line.sw
+    at_rim = x.min() < rim or y.min() < rim or x.max() > Ws - rim or y.max() > Hs - rim
+    out = float(np.mean((x < bx0) | (x > bx1) | (y < by0) | (y > by1)))
+    return chord >= 0.6 * (by1 - by0) or (at_rim and out >= 0.5 and chord >= 1.5 * line.sw)
+
+
 def capture_line(line, text, keep_debug=True):
     """one line → its words (page boxes) and letter instances (in the line's scaled, upright frame)"""
     words = text.split()
@@ -677,6 +798,7 @@ def capture_line(line, text, keep_debug=True):
         e['x'], e['y'] = rc[:, 1] + 0.5, rc[:, 0] + 0.5
         e['u'] = line.upright(e['x'], e['y'])
         e['w'] = np.array([2 * line.edt[r, c] - 1 for r, c in e['px']], np.float64)
+    edges = [e for e in edges if not foreign(e, line)]
     allu = np.concatenate([e['u'] for e in edges]) if edges else np.zeros(0)
     if not len(allu):
         raise SystemExit(f'hand: no ink in the line box {line.box}')
@@ -829,11 +951,15 @@ def normalise(letter, line, base_y, cap_px, sw_med):
     strokes = letter_strokes(letter['edges'], line.sw, None)
     k = 10.0 / cap_px
     out, xs = [], []
-    for pts, closed in strokes:
+    for si, (pts, closed) in enumerate(strokes):
         u = line.upright(pts[:, 0], pts[:, 1])
         q = np.stack([u, pts[:, 1], pts[:, 2]], 1)
         length = float(np.hypot(*(q[1:, :2] - q[:-1, :2]).T).sum()) if len(q) > 1 else 0.0
         if length < (0.5 if letter['ch'] in ',;\'’‘' else 1.2) * line.sw:   # a comma's short tail stays a tail
+            # a short piece touching the rest of the letter is a spur of the skeleton at a junction, not a mark
+            near = min((float(np.min(np.hypot(*(o[:, None, :2] - pts[None, :, :2]).transpose(2, 0, 1)))) for j, (o, _) in enumerate(strokes) if j != si), default=1e9)
+            if near < 1.5 * line.sw:
+                continue
             # a dot: the pen pressed once
             c = q[:, :2].mean(0)
             size = max(float(q[:, 2].max()), line.sw) / sw_med
@@ -868,6 +994,25 @@ def inst_points(inst, step):
         a = np.array(st, np.float64).reshape(-1, 3)[:, :2]
         out.append(a if len(a) == 1 else resample_pts(a, step))
     return np.concatenate(out) if out else np.zeros((0, 2))
+
+
+def box_cap(L, xr, dr):
+    """a line's cap height from its ink box: the ink spans from the cap or ascender line (the x-height line, xr of the
+    cap, when the text has neither) down to the baseline, or to the descender line (dr below it) when it has descenders"""
+    tbs = [lt['tb'] for lt in L['letters'] if lt.get('tb')]
+    if not tbs:
+        return None
+    chars = set(L['line'].text)
+    hi = 1.0 if chars & (CAPS | (ASC - {'t'})) else xr
+    lo = dr if chars & DESC else 0.0
+    return (max(b for _, b in tbs) - min(t for t, _ in tbs)) / L['line'].f / (hi + lo)
+
+
+def edt_pen(line):
+    """the pen's width from the distance to the stroke's edge along its centre line (true for a heavy pen, whose area over
+    centre-line length runs short where blobs and spurs lengthen the skeleton)"""
+    v = line.edt[line.skel]
+    return float((2 * np.median(v) - 1) / line.f) if len(v) else 0.0
 
 
 def top_bottom(letter, line):
@@ -932,16 +1077,21 @@ def capture(ref, specs, name='hand', keep=4, base='hand', sheet=None):
                     H['c'].append(h / f)
                 if lt['ch'] in DESC:
                     H['d'].append(dn / f)
-    med = {k: (float(np.median(v)) if v else None) for k, v in H.items()}
-    X = med['x'] or (med['a'] or med['c'] or 10) * 0.55
-    A = med['a'] or (med['c'] or X / 0.55)
-    C = med['c'] or A
+    # a class's median only from three letters or more (one or two misread letters would set the whole hand's size);
+    # without them the usual proportions stand in, and without any, the lines' own ink boxes
+    med = {k: (float(np.median(v)) if len(v) >= 3 else None) for k, v in H.items()}
+    usual = [c for c in (box_cap(L, 0.55, 0.4) for L in lines) if c]
+    C = med['c'] or med['a'] or (med['x'] / 0.55 if med['x'] else None) or (float(np.median(usual)) if usual else 10.0)
+    A = med['a'] or C
+    X = med['x'] or 0.55 * C
     Dn = med['d'] or 0.4 * C
-    # pass 2: each line's own cap height (its letters against the page-wide proportions), then the letters on the grid
-    sw_px = float(np.median([L['line'].width0 for L in lines]))   # the pen: ink area over centre-line length, page px
+    boxed = [box_cap(L, X / C, Dn / C) for L in lines]
+    # pass 2: each line's own cap height (its letters against the page-wide proportions; its ink box when it has fewer
+    # than three letters to go by), then the letters on the grid
+    sw_px = float(np.median([max(L['line'].width0, edt_pen(L['line'])) for L in lines]))   # the pen, page px
     inst, gaps, spaces, bases, caps, jitter_b, jitter_s = {}, [], [], [], [], [], []
     pairs = joins = 0
-    for L in lines:
+    for L, cb in zip(lines, boxed):
         ln = L['line']
         est = []
         for lt in L['letters']:
@@ -955,7 +1105,7 @@ def capture(ref, specs, name='hand', keep=4, base='hand', sheet=None):
                 est.append(h * C / A)
             elif lt['ch'] in CAPS:
                 est.append(h)
-        cap = float(np.median(est)) if est else C
+        cap = float(np.median(est)) if len(est) >= 3 else (cb or C)
         L['cap'] = cap
         caps.append(cap)
         cap_s = cap * ln.f
@@ -1001,6 +1151,10 @@ def capture(ref, specs, name='hand', keep=4, base='hand', sheet=None):
             want_bot, want_top = float(np.median(bots)), float(np.median(tops))
         tol_y = max(0.4 * xu, 0.6)
         ok = [i for i in range(len(lst)) if ch in PUNCT or (abs(bots[i] - want_bot) <= tol_y and (want_top is None or abs(tops[i] - want_top) <= 1.4 * tol_y))]
+        if len(lst) >= 3:
+            # and about as wide as the others (one that took in a piece of a neighbour or of a line is not)
+            mw = float(np.median([i['w'] for i in lst]))
+            ok = [i for i in ok if abs(lst[i]['w'] - mw) <= 0.45 * max(mw, 1.0)]
         lst = [lst[i] for i in ok] or lst
         if len(lst) > 2:
             P = [inst_points(i, 0.3) for i in lst]
@@ -1028,7 +1182,11 @@ def capture(ref, specs, name='hand', keep=4, base='hand', sheet=None):
                     'slant': round(passage, 2),
                     'gap': round(float(np.median(gaps)) / 10, 3) if gaps else 0.15, 'space': round(float(np.median(spaces)) / 10, 3) if spaces else 0.6,
                     'lineHeight': round(float(np.median(line_h)), 3) if line_h else None, 'stretch': 1},
-        'pen': {'width': round(sw_px / C, 4), 'px': round(sw_px, 2), 'ink': hexc(np.median(ink_rgb, 0)) if ink_rgb else '#141414', 'paper': hexc(np.median(paper_rgb, 0))},
+        'pen': {'width': round(sw_px / C, 4), 'px': round(sw_px, 2), 'ink': hexc(np.median(ink_rgb, 0)) if ink_rgb else '#141414', 'paper': hexc(np.median(paper_rgb, 0)),
+                # the share of the line's marks that are grain, not letters: over GRAINY (0.23) it is pencil, wax or toner.
+                # Recorded for the piece; nothing renders it yet (the paper's `dry` only thins ink below full coverage, so a
+                # grainy piece would also draw its strokes lighter: untested)
+                'grain': round(float(np.median([L['line'].grain for L in lines])), 3)},
         # the writer's own scatter, halved: each captured instance already sits where that writer put it
         'jitter': {'baseline': round(0.5 * float(np.std(jitter_b)) * math.sqrt(3), 4) if len(jitter_b) > 3 else 0.01,
                    'size': round(0.5 * float(np.std(jitter_s) / max(np.mean(jitter_s), 1e-6)) * math.sqrt(3), 4) if len(jitter_s) > 3 else 0.02,
@@ -1116,13 +1274,21 @@ def find(ref, region=None, sheet=None):
     """candidate lines of writing: marks of letter size grouped along shared bands"""
     rgb, g = B.load(ref)
     Hh, Ww = g.shape
-    d = darkness(g, max(15, min(Hh, Ww) // 20))
-    ink = d > max(0.2, otsu(d[d > 0.03]) if (d > 0.03).sum() > 100 else 0.35)
+    d, _ = ink_signal(rgb, max(15, min(Hh, Ww) // 20))
     if region:
         x0, y0, x1, y1 = [int(v) for v in region]
-        m = np.zeros_like(ink)
+        m = np.zeros(d.shape, bool)
         m[y0:y1, x0:x1] = True
-        ink &= m
+        d = np.where(m, d, 0)
+    ink = d > max(0.2, threshold_of(d))
+    # grainy strokes (pencil, wax) fall apart into specks at a plain threshold: where smoothing joins half the marks,
+    # find lines in the smoothed ink
+    pen = pen_of(d, ink)
+    ds = ndi.gaussian_filter(d, min(2.0, max(0.8, 0.45 * pen)))
+    inks = ds > max(0.2, threshold_of(ds))
+    least = max(4.0, 0.5 * pen * pen)
+    if pieces(inks, least) <= 0.5 * pieces(ink, least):
+        ink = inks
     lab, n = ndi.label(ink, structure=np.ones((3, 3)))
     comps = []
     for k, sl in enumerate(ndi.find_objects(lab), 1):
@@ -1159,8 +1325,24 @@ def find(ref, region=None, sheet=None):
     groups = {}
     for i in range(len(comps)):
         groups.setdefault(root(i), []).append(comps[i])
-    out = []
+    # lines written close together chain into one group through their ascenders and descenders: split a group taller
+    # than two lines wherever its marks' middles jump by more than half a mark's height
+    split = []
     for grp in groups.values():
+        mh = float(np.median([c['h'] for c in grp]))
+        if max(c['y1'] for c in grp) - min(c['y0'] for c in grp) <= 2.3 * mh:
+            split.append(grp)
+            continue
+        grp = sorted(grp, key=lambda c: (c['y0'] + c['y1']) / 2)
+        cur = [grp[0]]
+        for a, b in zip(grp, grp[1:]):
+            if (b['y0'] + b['y1']) / 2 - (a['y0'] + a['y1']) / 2 > 0.5 * mh:
+                split.append(cur)
+                cur = []
+            cur.append(b)
+        split.append(cur)
+    out = []
+    for grp in split:
         if len(grp) < 3:
             continue
         x0, y0 = min(c['x0'] for c in grp), min(c['y0'] for c in grp)
@@ -1198,7 +1380,9 @@ def score(ref, paths, specs, pen=None, sheet=None):
     rows = []
     tagged = any(isinstance(p, dict) and 'line' in p for p in paths)
     for li, (box, capt) in enumerate(specs):
-        ln = Line(rgb, g, box)
+        # "cap" or "cap|text": the line's text lets its ink be read as capture read it (grain decided the same way)
+        capt, _, ltext = capt.partition('|')
+        ln = Line(rgb, g, box, ltext)
         f = ln.f
         try:
             cap = float(capt)
@@ -1304,6 +1488,9 @@ def load_paths(path):
 
 # ---------------------------------------------------------------- command line
 def main(argv=None):
+    # a console that cannot show a letter (少 on a Windows code page) gets '?', not a crash before the hand is written
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(errors='replace')
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
     f = sub.add_parser('find')
@@ -1334,6 +1521,8 @@ def main(argv=None):
         if not specs:
             raise SystemExit('hand capture: give at least one --line "x0,y0,x1,y1:text" (or --lines lines.json)')
         hand, lines = capture(a.ref, specs, a.name, a.keep, a.base, a.sheet)
+        if a.out:
+            Path(a.out).write_text(json.dumps(hand, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
         m, pen = hand['metrics'], hand['pen']
         print(f"hand {hand['name']}: {len(hand['letters'])} letters from {sum(hand['counts'].values())} instances; "
               f"x-height {m['xHeight']}, ascender {m['ascender']}, descender {m['descender']} (of the cap height); slant {m['slant']}°; "
@@ -1345,7 +1534,6 @@ def main(argv=None):
                 print(f"    {wd['text']!r:24} box {wd['box']}  baseline {wd['baseline']}")
         print('  letters: ' + ' '.join(f"{ch}×{n}" for ch, n in hand['counts'].items()))
         if a.out:
-            Path(a.out).write_text(json.dumps(hand, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
             print(f'wrote {a.out}')
         if a.sheet:
             print(f'sheet: {a.sheet}')
