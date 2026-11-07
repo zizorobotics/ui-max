@@ -1,0 +1,32 @@
+{
+  "id": "arena-2079132",
+  "bot": 2,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Dense pencil drawing: ruled rectangles, arcs and hatched blocks fill a white sheet, crossed by straight lines converging on black hub dots, hundreds of tiny open squares and circles in every gap, fingerprint-like whorl clusters at left and right, a branching scribble at the bottom.",
+  "process": "Three drawing systems in graphite on one sheet: a ruled plan with compass arcs and hatching, straight lines pulled from several hubs, then freehand whorls and specks dropped into every gap.",
+  "systems": [
+    "strokes generate: rays from each hub (origins from the trace's convergence.points), lines and polylines for the ruled plan, circle arcs, hatch in rects for the hatched blocks",
+    "strokes: hundreds of tiny open squares and circles scattered by a script with a density map; dots for the hub dots",
+    "strokes generate: handCircle / scribble stacks for the whorl clusters; a branching path (script) for the bottom scribble",
+    "post: paper (invert, grey graphite ink, dry for the tooth, fibre)",
+    "display: flat"
+  ],
+  "start_from": ["fan-notes"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 50,
+  "confidence": "low",
+  "missing": [
+    { "need": "hundreds of placed lines, rectangles and arcs as in the drawing", "tag": "line-art-vectorize", "kind": "tool",
+      "smallest_addition": "a centre-line tracer for line art returning straight segments, arcs and polylines with widths and grey levels as strokes paths", "points": 12 },
+    { "need": "graphite texture: a grainy grey line that breaks on the paper's tooth", "tag": "pencil-grain", "kind": "engine",
+      "smallest_addition": "strokes grain: { amount, scale } modulating coverage by a paper-tooth noise (hand.json already records pen.grain)", "points": 5 },
+    { "need": "fingerprint-like whorl clusters", "tag": "freehand-whorls", "kind": "engine",
+      "smallest_addition": "a whorl generator: nested wobbling loops around a core with a noise-bent axis (handCircle rings with drift)", "points": 3 }
+  ],
+  "blocker": "density: the look is several hundred placed marks; 30 minutes gets the family and the hubs, not the map",
+  "used_trace": false,
+  "notes": "Run analyze on the file path for convergence.points: the hubs are where many straight lines meet and they carry the composition. Lines are graphite grey (opacity 0.4-0.7), not black; only the hub dots and a few blocks are dark. Specks are the texture of every gap: no empty ground."
+}

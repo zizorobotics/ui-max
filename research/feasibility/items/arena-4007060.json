@@ -1,0 +1,19 @@
+{
+  "id": "arena-4007060",
+  "bot": 6,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["noir line", "type as matter"],
+  "what": "The alphabet in four rows on black, each letter a bundle of hundreds of thin translucent orange-red loops on one shared four-lobed body; overlaps burn a bright cross at each centre; letters differ by a missing lobe or a thin stem.",
+  "process": "Every letter is wound from hundreds of translucent loops laid over a fixed set of lobes and stems; which lobes are wound decides the letter, and overlaps add up to glow.",
+  "systems": ["strokes paths computed by a script: per letter, per lobe, ~60 rounded-square or elliptic loops with seeded size and offset (or shape boxes with radius, stroke only, blend add)", "orange-red (#d0300a-ish) at low opacity, additive blend", "post bloom (small) for the overlap glow", "a table of the 26 letters' lobes and stems read off the picture", "display tonemap none"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "low",
+  "missing": [],
+  "blocker": "authoring 26 lobe sets by eye in 30 minutes; the loop shapes (squarish ellipses) need computed paths",
+  "used_trace": false,
+  "notes": "818x495. A lot of letters share the full four-lobe body; listing lobes per letter is the content work. Additive red loops reach near-white only at the crosses: watch the exposure so the bodies stay red."
+}

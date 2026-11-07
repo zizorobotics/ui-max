@@ -1,0 +1,24 @@
+{
+  "id": "arena-3360125",
+  "bot": 8,
+  "family": "line-geometry",
+  "kind": "gif",
+  "vibe": ["type as matter", "flat editorial"],
+  "what": "36 Days of Type slideshow (750x750, 26 frames at 2.5 fps): one letter per frame on white, each drafted as a different isometric object in black solids with thin edge lines: an impossible woven A, a B block with inset panels, an N between brackets, a folded-plate X, an I-beam, a ball with rods.",
+  "process": "One drafting style holds (isometric, black faces, hairline edges) while every letter is built from a different machine part, cut one to the next.",
+  "systems": ["shape: per frame the letter's faces as black polygons and its edges as thin white or black polylines (vertices measured), one layer per letter", "a `visible` driver per letter layer (step keys at 0.4 s) for the cut", "gamma srgb, display flat (two colours)"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 40,
+  "confidence": "low",
+  "missing": [
+    { "need": "26 distinct isometric object drawings, one per frame: far more polygon work than 30 minutes allows", "tag": "flat-vector-trace", "kind": "tool",
+      "smallest_addition": "tools/vectorize.py: trace a flat two-tone frame into shape polygons with holes and thin-line polylines, so each frame becomes data in one call", "points": 25 },
+    { "need": "the letters themselves (each object is an authored design)", "tag": "letter-object-design", "kind": "content",
+      "smallest_addition": "transcribe the 4-6 most legible frames by hand and stand in the rest with simple isometric extrusions", "points": 10 }
+  ],
+  "blocker": "authoring volume: 26 different drawings, each a design of its own",
+  "used_trace": true,
+  "notes": "Research trace: 26 frames at 2.5 fps (a 10.4 s slideshow), two colours #fff/#000, motion 'flicker' (it is a cut per frame, not noise). Edge lines are 1 px white over black faces and black over white. A vectorizer would make this near 85: the drawings are pure flat polygons."
+}

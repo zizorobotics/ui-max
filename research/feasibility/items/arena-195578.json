@@ -1,0 +1,24 @@
+{
+  "id": "arena-195578",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Small scan (320x240) of a Cage score page: two systems of eight numbered lanes, long thin wedges pointing left or right each tagged with a tiny handwritten abbreviation, hatched blocks in lane 8, a vertical line at the top right.",
+  "process": "Every sound is ruled as a thin wedge on one of eight numbered lanes, its taper the swell or fade, tagged with a pencilled abbreviation, and the page is photocopied.",
+  "systems": ["strokes: lane lines (paths per lane, measured y), lane numbers in strokes text style hand", "shape: ~40 thin triangles (polygon) or strokes paths with taper for the wedges, on boxes measured with boxes.py", "strokes: hatch generator in lane 8 rects; the vertical line", "strokes text style hand: stand-in abbreviations at ~3 px cap height on their boxes", "post: paper (grey-white, light bleed)"],
+  "start_from": ["fan-written"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 70,
+  "confidence": "medium",
+  "missing": [
+    { "need": "~30 handwritten abbreviations at 3-4 px", "tag": "tiny-writing", "kind": "content",
+      "smallest_addition": "none possible at this size: stand-in strokes text on the measured boxes, which the eye cannot read either", "points": 5 },
+    { "need": "a bigger source: at 320x240 every wedge end is a guess within a pixel or two", "tag": "low-res-source", "kind": "content",
+      "smallest_addition": "a larger scan of the page in the collection", "points": 3 }
+  ],
+  "blocker": "the tiny handwritten tags (stand-ins), and the low resolution",
+  "used_trace": false,
+  "notes": "Mostly geometry: wedges are long thin triangles whose wide end shows direction; measure each wedge's box and point side. At this size the result should be drawn at 320x240 (not upscaled) so stand-in tags blur the way the scan's do."
+}

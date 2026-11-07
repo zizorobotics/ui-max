@@ -1,0 +1,24 @@
+{
+  "id": "arena-1965622",
+  "bot": 7,
+  "family": "particle-matter",
+  "kind": "image",
+  "vibe": ["scan & relief"],
+  "what": "Greyscale 3D render: thousands of thin folded walls form open cells like crumpled paper tubes, seen from above at a slant and filling the frame; they rise tall in clustered mounds, flatten to triangular floor tiles between, under a low light with long shadows.",
+  "process": "A triangular tiling's edges are extruded into thin folded walls whose height follows a clustered noise field, so the cells grow into mounds and lie flat between them, and a low sun rakes the field with long soft shadows.",
+  "systems": ["code piece: ctx.sdf scene = thin walls along a triangular lattice's edges (sd2 segment distance, wall thickness ~0.015), height h = mound noise (fbm thresholded into clusters), a fold (walls zigzag by a per-cell hash), floor plane", "lights: one low sun (elevation ~15 deg) with soft shadows, ao true, white matte material, blue-grey ambient", "camera: high oblique (~50 deg down), fov ~35", "post: ssao light, grade to grey with blue-grey shadows, fxaa", "display: aces"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 52,
+  "confidence": "low",
+  "missing": [
+    { "need": "a raymarched SDF scene (scene WGSL, lights, soft shadows, AO) as a document system", "tag": "sdf-system", "kind": "engine",
+      "smallest_addition": "registerSystemType('sdf', …) wrapping ctx.sdf: { scene, material, lights, shadows, ao, camera } as data", "points": 5 },
+    { "need": "thin walls along a tiling's edges, extruded by a height field (a relief of cells)", "tag": "cell-extrusion", "kind": "engine",
+      "smallest_addition": "instances placement on a tiling's edges with a per-instance height from noise (at: { edges: 'triangles', cell, height: field }), so the walls are lit meshes with shadows", "points": 8 }
+  ],
+  "blocker": "thin walls with noise heights are a hard raymarch (stepping through walls, slow shadows) in 30 minutes",
+  "used_trace": false,
+  "notes": "500 x 640. The floor's triangles are ~10-14 px near the bottom; walls are 1-2 px thick and fold into Y and star shapes at the vertices. Mounds cover about a third of the frame in 4-5 clusters. Shadows fall toward the lower left. Refuses colour and a horizon."
+}

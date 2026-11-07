@@ -1,0 +1,22 @@
+{
+  "id": "arena-50121193",
+  "bot": 6,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["noir line"],
+  "what": "Five white bell curves on one baseline, centred on a vertical axis, from a tall narrow spike to a low wide swell, their flanks crossing; Webster 1904 caption.",
+  "process": "One heap spreading: Gaussians of equal area, each lower and wider, drawn as stacked outlines on a shared baseline.",
+  "systems": ["strokes (gamma srgb, ~2.2 px): five Gaussian paths computed by a script from the measured peak heights (width from equal area), the baseline and the axis", "glyphs caption (four lines)", "display flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 93,
+  "confidence": "high",
+  "missing": [
+    { "need": "the caption's grotesk face", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "a bundled open-licence grotesk loadable by glyphs", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Calibration role 'trio'. Trace strokes 2.2 px median. Peaks sit at about y 322, 439, 525, 580, 651 on a baseline near 720 (check with boxes.py line v at the axis); confirm the equal-area assumption at one flank crossing."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "arena-22327065",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "image",
+  "vibe": ["signal & glitch"],
+  "what": "Thermal camera screenshot: a concert crowd seen from behind in purple, magenta, orange and yellow on black; raised phones and skin glow hottest, a singer with a microphone rises above the heads at top centre.",
+  "process": "Heat replaces light: a low-resolution microbolometer sees each body by its temperature and the camera maps it through an ironbow palette, so skin and phone screens burn yellow while hair and clothes sink to purple.",
+  "systems": ["shape (into layer 'heat', grey = temperature): ~35 people as feathered ellipses and capsules (heads hot, hair cool, shoulders warm, raised arms, phones as small hot boxes), the singer at top centre, black cold background", "post: blur ~1.5 (sensor softness), gradientMap stops measured from the image (black, #3a0a6e deep purple, #a01aa0 magenta, #f07a10 orange, #fff0a0 yellow-white)", "display: flat"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 38,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the photographed crowd (dozens of people, their poses, the singer)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a stand-in photo pack with a crowd from behind; gradientMap ironbow then gives the look", "points": 20 },
+    { "need": "heat that follows anatomy (faces warmer than hair, folds of clothing) instead of flat blobs", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "same pack; a lit SDF crowd (shade as temperature) would be a slower stand-in", "points": 0 }
+  ],
+  "blocker": "the subject is a photographed crowd; blobs through a thermal palette carry only the palette",
+  "used_trace": false,
+  "notes": "492 x 438. The thermal look is one gradientMap step; everything else is content. Refuses green and blue: the built-in 'ironbow' (black, deep purple, magenta, orange, yellow, white) is the closest ramp; 'thermal' and 'inferno' also have no blue; measured stops are better still."
+}

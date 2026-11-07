@@ -1,0 +1,22 @@
+{
+  "id": "arena-1254294",
+  "bot": 9,
+  "family": "chroma-field",
+  "kind": "image",
+  "vibe": ["colour bloom"],
+  "what": "Poster art with the type removed: a glossy liquid surface fills the portrait frame in folds of lilac, grey-blue, yellow, orange, pink and violet with white highlights; a blue-violet ridge curves from top centre to the bottom right.",
+  "process": "A poured liquid sheet: a smooth folded heightfield (domain-warped noise plus one long ridge) lit by soft studio light with a sharp gloss, its colour a pastel spectrum painted across the surface.",
+  "systems": ["shader: heightfield h = domain-warped fbm + a ridge along a drawn curve; normals from the gradient; Blinn-Phong gloss and a fresnel tint; colour from ~6 placed OKLab blobs (inline WGSL)", "or data: shape feathered blobs (blend over, OKLab) into a colour layer, a height shader layer, post relief with height '@h', sheen up (soft only)", "post: a faint bloom on the highlights; display agx or flat"],
+  "start_from": ["orb-bleed"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "low",
+  "missing": [
+    { "need": "a glossy lit heightfield as data (sharp highlights, environment tint), not relief's soft sheen", "tag": "glossy-heightfield", "kind": "engine", "smallest_addition": "relief gloss: { roughness, specular, env stops } and albedo from a layer, so a height layer reads as liquid, latex or vinyl", "points": 6 },
+    { "need": "the fold layout (where each crease and highlight sits) is a 3D render's accident", "tag": "fold-layout", "kind": "content", "smallest_addition": "place the main ridge and the 4-5 largest folds as drawn curves added to the noise height", "points": 5 }
+  ],
+  "blocker": "the folds and highlights are a specific render: colour layout and ridge can be placed, the fold detail is generic noise",
+  "used_trace": false,
+  "notes": "Still 724 x 1102, no trace. No black, no hard edges, ramp-heavy (a colour field). Colour anchors: lilac top left, grey-blue top centre, yellow top right, orange centre, pink lower left, violet bottom; the blue-violet ridge (#5a4fe0-ish) runs from (420, 200) down to (640, 1100). Highlights are white streaks along fold crests; iridescent fringes at the ridge's edges."
+}

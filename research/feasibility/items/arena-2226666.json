@@ -1,0 +1,30 @@
+{
+  "id": "arena-2226666",
+  "bot": 2,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink", "op & warp"],
+  "what": "Printed score page 18: a frequency scale 100-1300 up the left and time marks below; rows of thin black horizontal spindles and wedges crowd the upper half and thin out to a few long needles lower right; faint grey show-through.",
+  "process": "Every tone drawn as one black spindle placed by pitch and time, its loudness envelope drawn as thickness (swell, peak, fade), the page printed by offset on thin paper.",
+  "systems": [
+    "strokes: ~150 spindles, each a 3-4 point path with per-point pressure (0 at the ends, 1 at the peak) and width = the measured thickness; positions from boxes.py's mark boxes converted by a small script (rows snap to the scale's pitches)",
+    "strokes: the two axes with tick marks; glyphs or strokes text: the axis numbers (small italic digits) and the page number 18",
+    "glyphs: show-through as faint mirrored stand-in staves and text, blurred, at low opacity",
+    "post: paper (invert, off-white, faint fibre)",
+    "display: flat"
+  ],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 70,
+  "confidence": "medium",
+  "missing": [
+    { "need": "each mark's spindle shape (start, peak position, end, thickness) read off the page, incl. where marks touch in the dense top cluster", "tag": "shape-transcription", "kind": "analysis",
+      "smallest_addition": "boxes.py shapes: per mark a lens / wedge fit (ends, peak x, peak thickness), splitting touching marks at their thin necks", "points": 8 },
+    { "need": "the reverse page showing through", "tag": "show-through", "kind": "engine",
+      "smallest_addition": "paper showThrough: '@layer' (mirror, blur, multiply)", "points": 2 }
+  ],
+  "blocker": "the dense upper-left cluster where spindles merge: measuring them one by one",
+  "used_trace": false,
+  "notes": "A spindle is a pen with pressure: [[x0, y, 0], [xp, y, 1], [x1, y, 0]] with butt caps, so the tips come to a point. Many are wedges (peak at one end). Rows sit on the frequency scale's ticks: snap y to them. Lower right the needles are long and very thin, swelling only at their right end."
+}

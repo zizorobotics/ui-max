@@ -1,0 +1,24 @@
+{
+  "id": "arena-24467087",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "gif",
+  "vibe": ["dust & smoke"],
+  "what": "Animated gif (a film's practical effect): a white flash on blue-grey cuts to black, where a thin edge-on disc of fire, white at its core with orange-red smoke and sparks, widens into a band with a blue-white upper edge until the cloud fills the frame.",
+  "process": "A blast expands as a flat disc seen edge-on and swells toward the camera, burning white at the core, cooling to orange-red smoke with sparks, so a line of fire becomes a wall.",
+  "systems": ["particles A (fire/smoke): disc emitter edge-on (axis vertical, camera level), burst emit, velocity radial in the plane plus a little up, colorOverLife white to orange to deep red, blend additive with shade soft, sizeOverLife growing, curlFlow for the billows", "particles B (sparks): same disc, small bright points, flicker, longer life, drag low", "particles C: blue-white billows on the upper edge (shade smoke, premultiplied) or a bloom tinted blue", "background driven by keys: blue-grey glow and white flash in the first frames, then black (visible keys for the cut)", "camera dolly toward the disc; post bloom (threshold 0.5), silver grain"],
+  "start_from": ["ring-ink"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "low",
+  "missing": [
+    { "need": "practical fire and smoke texture (billowing, filmed), the blue-white rim of the smoke", "tag": "video-footage", "kind": "content",
+      "smallest_addition": "none: particles give a CG stand-in for the filmed blast", "points": 8 },
+    { "need": "a fire look as data: temperature-driven colour and additive core with occluding smoke above", "tag": "fire-shade", "kind": "engine",
+      "smallest_addition": "a particle shade 'fire' (blackbody colour by age/temperature, additive core fading into premultiplied smoke) in one system", "points": 4 }
+  ],
+  "blocker": "it is filmed practical fire; additive particles get the shape and colour, not the filmed texture",
+  "used_trace": true,
+  "notes": "Only 3 frames on file of 60 (20 fps, trace motion 'pulse'); the sequence: flash, disc, band filling the frame. Full colour, chroma 0.06. Sparks are white-blue points scattered through the red cloud."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "arena-25014376",
+  "bot": 6,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["noir line"],
+  "what": "A circle broken into arcs with about 18 arrows on its rim, pressing in at top and bottom and pulling out at the sides, their tips tracing an almond round a starburst of thin lines; Darwin 1898 tides caption.",
+  "process": "Tide forces are drawn as arrows round a broken ring, squeezing it at the poles and pulling it at the sides, around a starburst.",
+  "systems": ["strokes (gamma srgb, ~2.6 px): the ring as circle arcs (start/end between the gaps), arrows as paths with arrow: 'end'", "rays generator from the trace's convergence (598.2, 508.5), 21 rays over 360°, reach ~95-115 px", "glyphs caption (four lines)", "display flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 90,
+  "confidence": "high",
+  "missing": [
+    { "need": "the caption's grotesk face", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "a bundled open-licence grotesk loadable by glyphs", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Calibration role 'trio'. Trace: convergence at (598.2, 508.5), 21 rays, reach p50 95.5 / p90 114.6; stroke width median 3.2 px (the arrowheads widen it; the lines are ~2.3). Left-right mirror symmetry: measure one half."
+}

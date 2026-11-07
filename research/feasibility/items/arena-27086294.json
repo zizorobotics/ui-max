@@ -1,0 +1,26 @@
+{
+  "id": "arena-27086294",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "gif",
+  "vibe": ["dust & smoke"],
+  "what": "3D animation on white: a tall grey block, its face a fine dot grid shading light to near-black, casts a soft shadow; a hole opens near the base and a studded shape like a shoe sole bursts through, crumbling the face into grains.",
+  "process": "A block packed from grains holds like a solid until something punches through from behind, and only then does its face give way into the grains it was made of.",
+  "systems": ["particles: the block as grains on a regular grid (inline emit rule placing particles on a 3D lattice inside the box, so the dot grid shows), held by morph to a box (band [-9, 0]) with strength driven down at the punch", "a moving pusher: repel or sphereCollide with a driven centre (the sole), then gravity and drag for the crumbled grains", "studded sole: instances (cylinders as studs on a flat box) moving out along +z with keys", "shade smoke, sort depth, blend premultiplied, shadow from the upper left (absorb 3); feathered polygon shape for the drop shadow on the white ground", "background white; display aces with exposure for a light ground"],
+  "start_from": ["smoke-rings-lit"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 45,
+  "confidence": "low",
+  "missing": [
+    { "need": "the studded sole (a shoe part) that punches through", "tag": "mesh-import", "kind": "content",
+      "smallest_addition": "a mesh loader, or a hand-built stand-in from instances", "points": 6 },
+    { "need": "particles collide with and are pushed by a moving solid (the sole)", "tag": "particle-depth-occlusion", "kind": "engine",
+      "smallest_addition": "sdfCollide on a moving primitive or text3d/instances shape in documents (today it needs a baked 3D texture)", "points": 5 },
+    { "need": "particle shadows cast onto a ground plane", "tag": "ground-shadow", "kind": "engine",
+      "smallest_addition": "the shadow map projected onto a receiver plane (shadow.ground: { y, opacity })", "points": 4 }
+  ],
+  "blocker": "the punch-through needs a moving solid that pushes grains and occludes them",
+  "used_trace": true,
+  "notes": "29 frames at 12.5 fps, trace motion 'pulse', monochrome, soft edges (0.40). Only two frames on file: block whole, then the burst. The dot grid on the block's face is regular (a lattice), not random."
+}

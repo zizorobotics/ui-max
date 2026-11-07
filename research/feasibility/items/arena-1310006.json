@@ -1,0 +1,24 @@
+{
+  "id": "arena-1310006",
+  "bot": 8,
+  "family": "type-ascii",
+  "kind": "gif",
+  "vibe": ["type as matter"],
+  "what": "Looping 3D animation (1920x1080, 192 frames at 25 fps): a 7 by 4 grid of black balls on black, seen only by thin white rims, each wrapped by thick white letters (R, F, T, Z, S) that bend round it and slide off its edge as it turns.",
+  "process": "A band of heavy letters is printed round each black ball and every ball turns about the same tilted axis a beat after its neighbour, so one turn ripples through the grid and the balls show only through their type and a grazing rim.",
+  "systems": ["glyphs: the letter band (a heavy rounded sans, Segoe UI Black or Arial Black with grow) as one strip into a layer @band", "shader system: per grid cell an analytic sphere hit, the hit point turned by angle(t - lag * cellIndex) about a tilted axis, mapped to the band's uv (longitude, latitude) and sampled for white; a thin rim where dot(n, v) is small; back hemisphere hidden", "display flat (two tones plus anti-aliasing)"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "low",
+  "missing": [
+    { "need": "a layer (set letters) mapped onto turning spheres, each turned with a per-instance lag", "tag": "layer-on-mesh", "kind": "engine",
+      "smallest_addition": "instances `material.map: \"@layer\"` on the mesh's uv plus per-instance rotation formulas reading i and n (as strokes `each` does), and an emissive fresnel rim", "points": 10 },
+    { "need": "the exact letter sequence on each band and the turn's axis and lag", "tag": "motion-choreography-guess", "kind": "analysis",
+      "smallest_addition": "read the letters off a few frames by eye; the analyzer calls the motion 'pulse' and does not find the per-ball phase lag", "points": 6 }
+  ],
+  "blocker": "letters on spheres are only reachable as hand-written WGSL; the sequence and timing are read by eye",
+  "used_trace": true,
+  "notes": "Research trace: 192 frames, 25 fps, loop not detected, two tones #000/#fff with anti-aliasing, motion mislabelled 'pulse' (it is per-ball rotation). Letter strokes ~25 px. No shading on the balls at all: just a 1-2 px rim brightening at grazing angles. Compare frames 1 and 5: the lag runs left to right, row by row."
+}

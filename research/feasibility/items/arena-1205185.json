@@ -1,0 +1,26 @@
+{
+  "id": "arena-1205185",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Screenshot of a journal proof page: hollow-dot cardioids, one over a halftone skull, three thick head profiles joined by arrows, a horizon of peaks with radiating arrows, two justified Times columns, margin line numbers 331-358 and a faint diagonal watermark.",
+  "process": "An uncorrected proof typeset in two justified columns with numbered lines, figures dropped between them, and a grey 'proof' watermark printed diagonally across.",
+  "systems": ["shape: ring shapes along two cardioids; the watermark as glyphs (outline, light grey) rotated ~-50°", "strokes: the three head profiles (~4 px pen), arrows, the zigzag peaks and the radiating arrow fan (rays from the convergence point, arrow end)", "glyphs: Times New Roman body text in two columns (align justify, maxWidth), line numbers, header, captions with italics and the V∝1/D² formula; measured boxes, gamma srgb", "display flat"],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "low",
+  "missing": [
+    { "need": "the halftone skull", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a public-domain skull picture in a stand-in pack, screened into place", "points": 7 },
+    { "need": "three clip-art head profiles placed by eye", "tag": "line-tracing", "kind": "tool",
+      "smallest_addition": "a vectoriser for the scan's ink that prints strokes paths for thick outlines", "points": 5 },
+    { "need": "~300 words of body text transcribed and broken line for line", "tag": "text-layout-control", "kind": "engine",
+      "smallest_addition": "glyphs justify that honours explicit line breaks, so each transcribed line spans the column", "points": 5 }
+  ],
+  "blocker": "half the page is body text: transcription and line-for-line justification eat the 30 minutes",
+  "used_trace": false,
+  "notes": "Mostly a page of text: legible, so transcribable, but slow; a bot short on time should set filler Times text in the measured column boxes (the eye reads columns, not words, at this scale) and spend the time on the figures. The watermark is very faint (grey outline letters): opacity ~0.15."
+}

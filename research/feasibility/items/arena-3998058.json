@@ -1,0 +1,26 @@
+{
+  "id": "arena-3998058",
+  "bot": 8,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["type as matter"],
+  "what": "Photo (530x353) of a printed sheet seen at a steep angle: a grid of small black dots on white, and lowercase letters built from larger marks, green circles and red and blue diamonds, overlapping out of register and turning near-black where they stack; marks shrink toward each letter's edge.",
+  "process": "Each letter is printed three times on one dot grid, green circles, red diamonds and blue diamonds, each pass off-register and sized by the depth inside the letter, so overlapping inks multiply to black and the edges split into colour.",
+  "systems": ["glyphs: the letters (a blocky stand-in face) as distance layers @a", "shader system: the dot grid, then per ink pass a mark per cell (circle or diamond via #include <shapes>) whose size follows -d inside the letter, each pass with its own offset, inks multiplied", "shader system (inline): the flat sheet layer sampled through a perspective homography for the photographed angle, a soft fold at the lower right, a little light falloff", "display flat"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 50,
+  "confidence": "low",
+  "missing": [
+    { "need": "marks on a fixed grid sized by a letter's distance field, one mark shape per ink", "tag": "mark-grid-from-mask", "kind": "engine",
+      "smallest_addition": "shape `repeat: { grid }` with `sample: \"@layer\"` driving each copy's scale (from a distance layer) and an offset per pass", "points": 8 },
+    { "need": "a flat sheet laid in perspective, as photographed at an angle", "tag": "layer-perspective", "kind": "engine",
+      "smallest_addition": "image system `quad: [[x, y] x 4]` (corner pinning) for layers and images", "points": 8 },
+    { "need": "which letters they are and their pixel shapes (the photo is small and oblique)", "tag": "letter-bitmap-transcription", "kind": "content",
+      "smallest_addition": "read the five or six letters by eye and draw them as pixel bitmaps", "points": 4 }
+  ],
+  "blocker": "two hand-written shaders (marks from a mask, the perspective of the photographed sheet)",
+  "used_trace": false,
+  "notes": "Small, oblique, photographed: the comparer will weigh the perspective's dot-grid convergence and the colour blobs' placement. Overlaps go near-black (multiply of red, green and blue inks), not grey. The near edge of the sheet is lower left; the dots shrink toward the top right."
+}

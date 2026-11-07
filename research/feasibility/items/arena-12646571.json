@@ -1,0 +1,24 @@
+{
+  "id": "arena-12646571",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "gif",
+  "vibe": ["dust & smoke"],
+  "what": "Film VFX gif: a boulder on a stony desert plain under a pale overcast sky starts shedding long curling strands of sand from its top that whip up and to the right while the rock stays put.",
+  "process": "Wind combs grains off the top of a still rock: each grain leaves along the same gusting flow, so the loose sand lines up into long curling strands like hair.",
+  "systems": ["shader system: procedural overcast sky, plain and flat-topped hills (stand-in for the plate)", "rock: dense lit grains held by morph to a lumpy ellipsoid, or a raymarched rock in a shader system", "particles: a rate emitter over the rock's top (box or disc) with rules wind, curlFlow (low frequency so strands stay coherent), drag, fadeInOut", "mode streak with long soft fibres (max 12+, soft 0.5), shade smoke, sort depth, shadow grain", "post: silver grain"],
+  "start_from": ["smoke-fibres"],
+  "level": "inline",
+  "verdict": "not-yet",
+  "expected_score": 34,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the filmed desert plate and the photographic rock", "tag": "video-footage", "kind": "content",
+      "smallest_addition": "a pack of public-domain landscape plates loadable as an image system backdrop", "points": 15 },
+    { "need": "particles born on the top surface of an arbitrary object (the rock), not on a primitive", "tag": "particles-on-sdf", "kind": "engine",
+      "smallest_addition": "an emitter shape 'sdf' (or morph shape) that takes a WGSL distance function or a displaced primitive and births on its surface where a mask (height > h) holds", "points": 5 }
+  ],
+  "blocker": "live-action footage: the plate and the rock are most of the frame",
+  "used_trace": true,
+  "notes": "116 frames at 25 fps, trace motion 'flow'. Same plate as arena-12579853 but the rock never breaks: only the hair-like strands are effect. Strands must stay coherent ribbons: one low-frequency curl plus a gusting wind driver, long fibres, high count per strand."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "arena-25006610",
+  "bot": 6,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["noir line"],
+  "what": "About 60 thin white arrows of mixed length, all pointing away from one empty spot left of centre, most flying up, right and down-right; Guillemin 1877 comets caption.",
+  "process": "Loose arrows are set at different distances from one undrawn source, each pointing away from it, so the centre is found only by tracing back.",
+  "systems": ["strokes paths, one per arrow, with arrow: 'end', arrowSize ~10, arrowAngle ~22, open heads (gamma srgb, ~2 px)", "end points from boxes.py boxes over the drawing: each straight mark's box gives its two ends, the head being the end farther from the source (~370, 520)", "glyphs caption", "display flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 82,
+  "confidence": "medium",
+  "missing": [
+    { "need": "sixty arrows' end points read off the picture without measuring each by hand", "tag": "marks-to-data", "kind": "tool",
+      "smallest_addition": "a boxes.py mode that fits each straight mark as a segment (ends, width, which end carries a head) and prints strokes paths", "points": 5 },
+    { "need": "the caption's grotesk face", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "a bundled open-licence grotesk loadable by glyphs", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Plate series. Crossing arrows merge into one box; split those by eye. The arrangement is the whole piece: a seeded stand-in scatter would drop it to ~55."
+}

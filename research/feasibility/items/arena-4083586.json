@@ -1,0 +1,30 @@
+{
+  "id": "arena-4083586",
+  "bot": 2,
+  "family": "zine-flyer",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Scanned demoscene sticker, black on fluorescent magenta: 'Hardline' twice in chiselled gothic letters, top left and bottom right; between them a long-nosed wizard in a floppy hat sprawls on the ground and points a wand whose trail of stars ends at the second logo; thick black border.",
+  "process": "A pen-and-ink cartoon and hand-lettered chiselled blackletter, photo-reduced and screen-printed in one black on fluorescent paper, the second logo placed where the wand's sparks land.",
+  "systems": [
+    "shape: magenta ground (#e0369e-ish), the thick black border as a stroked box",
+    "glyphs: 'Hardline' x2 in a blackletter stand-in on measured boxes, grow for weight, with an offset black copy for the chisel's shadow facets",
+    "strokes / shape: the wizard as hand-placed filled polygons and contour strokes (hat, brim, nose, sleeve, body, rocks, grass), black only",
+    "strokes generate: star (4- and 8-point) and dots for the spark trail, rays for the big bursts",
+    "post: toner light (solid black, slight edge rough), paper scan light; display: flat"
+  ],
+  "start_from": ["toner-mailer"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 35,
+  "confidence": "low",
+  "missing": [
+    { "need": "a fluent pen-and-ink figure drawing (the wizard) filling half the sticker", "tag": "figure-drawing", "kind": "content",
+      "smallest_addition": "a contour tool that turns a figure's ink into editable shape polygons and strokes (the traced-silhouette route the manual gives for letters, applied to a figure)", "points": 25 },
+    { "need": "hand-drawn chiselled blackletter with facet highlights", "tag": "fluent-letterforms", "kind": "content",
+      "smallest_addition": "a blackletter face on this machine (none is in the manual's list) fitted to boxes, plus a facet pass (text3d bevelShape chamfer lit to two flat tones)", "points": 10 }
+  ],
+  "blocker": "the content is a figure drawing and hand lettering: the engine has the print process, not the drawing",
+  "used_trace": false,
+  "notes": "Tracing the whole sheet as a 1-bit mask would score high on the comparer and recreate nothing: say so if a bot does it. Honest build: magenta, border, star trail and logo placement are exact; the wizard and letters are stand-ins. The star trail ends exactly at the second logo's first letter (the piece's idea)."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "arena-5152583",
+  "bot": 9,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["op & warp", "1-bit & stipple"],
+  "what": "1-bit animation: diagonal black and white stripes fill the frame; a large rounded figure in the centre and a band along the bottom switch to vertical stripes, edged by white crackle that flickers between frames.",
+  "process": "A camera frame thresholded into two regions, each printed with a line screen at its own angle (45 deg for the ground, vertical for the figure), so the figure exists only as a change of stripe angle; sensor noise at the threshold makes the edges crackle each frame.",
+  "systems": ["shader: select(rules45, rules90) from <pattern> by a mask (period ~8.1 px diagonal), plus white crackle where a hashed noise (seeded by F.frame) crosses the mask edge", "image or shape: the figure's mask (a polygon traced from the reference, or a mask image read off the stripes' orientation)", "display: flat, tonemap none, dither 0"],
+  "start_from": ["lambeaux-scatter"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the figure's mask: the reference holds it only as a change of stripe angle (a live camera image)", "tag": "orientation-mask", "kind": "tool", "smallest_addition": "a tool that writes a region mask from a reference's local stripe orientation (two angles → black and white PNG) for an image system", "points": 10 },
+    { "need": "region-dependent line screens as data (pattern chosen by a mask)", "tag": "masked-pattern-fill", "kind": "engine", "smallest_addition": "a finish or shape fill { pattern: rules45 | rules90, mask: '@layer' } so two screens split by a mask need no WGSL", "points": 3 }
+  ],
+  "blocker": "the figure is camera content that survives only as an angle change: tracing its outline by eye loses the inner detail",
+  "used_trace": true,
+  "notes": "Trace: 25 frames at 80 ms, exactly two colours, diagonal period ~8.1 px at 45 deg, heavy fine grain at the region edges (the crackle). The 20 'staves' in the trace are the stripes read as staves: ignore. Stripes hold still between frames; only the crackle and the region boundary flicker, so seed the crackle with the frame and keep the screens fixed."
+}

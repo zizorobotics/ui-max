@@ -1,0 +1,24 @@
+{
+  "id": "arena-1791826",
+  "bot": 1,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Close-up of an 1873 newspaper ad: the rule-boxed heading 'CARPETING.', a drop-cap 'NEW', then 'SPRING AND SUMMER' three times in centred Antique capitals with short rules between, and 'FABRICS.' to close.",
+  "process": "A compositor repeats only the middle of a headline three times between short rules in the same size of Antique capitals, printed letterpress and seen through an enlarged microfilm.",
+  "systems": ["glyphs: the heading (wide bold capitals), drop cap N with raised 'EW', three repeated lines and 'FABRICS.', each on its measured box; stand-in Georgia Bold with grow and stretch", "shape: the two long rules and the short rules", "glyphs: the faint scattered grey 'N' watermark (archive site), opacity ~0.1", "post: paper (bleed, dry), render small and pixelScale up, blur"],
+  "start_from": ["talk-normal"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 52,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the Antique / Clarendon capitals and the wide bold heading face", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "a type-capture tool (cut and average each letter's instances from the scan into a glyph atlas) or an OFL Victorian Clarendon installed for the browser", "points": 16 },
+    { "need": "copy-to-copy wear in the three repeated lines", "tag": "letterpress-wear", "kind": "engine",
+      "smallest_addition": "a glyphs 'wear' option: per-glyph seeded grow/erode, edge roughness, dropout", "points": 6 }
+  ],
+  "blocker": "the typeface: six lines of type in close-up, so the letterforms are the picture",
+  "used_trace": false,
+  "notes": "Very few elements; measure every line box and rule with boxes.py and the layout is exact. Grey mottled ground with faint 'N' marks: the archive's watermark and microfilm noise, not the print."
+}

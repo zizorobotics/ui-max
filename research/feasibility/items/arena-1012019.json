@@ -1,0 +1,22 @@
+{
+  "id": "arena-1012019",
+  "bot": 9,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["op & warp", "flat editorial"],
+  "what": "A charcoal and white tessellation of interlocking plus signs; in diagonal columns single crosses lift, turn a quarter and drop back into their slot while the rest holds still.",
+  "process": "A plus tiling on a ~33 px cell grid (each cross five cells, colours alternating) through which a wave of quarter turns travels left to right: each tile in the wave lifts, turns 90 degrees about its centre and settles, uncovering its slot in the other colour while it turns.",
+  "systems": ["shape: 12-point polygon crosses on the plus lattice in #333333 and #ffffff, written out by a small script", "shape: a slot fill of the opposite colour under each tile, opacity driven while that tile turns", "drivers: expr per tile for rotate (and a small scale for the lift), lagged by the tile's column", "display: flat, gamma srgb (soft 0.7 px edges)"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 74,
+  "confidence": "medium",
+  "missing": [
+    { "need": "per-copy motion on a shape repeat (each tile of a lattice turning with its own lag)", "tag": "shape-per-copy-motion", "kind": "engine", "smallest_addition": "each / per formulas reading i, n, col, row on shape repeat copies, as strokes have", "points": 3 },
+    { "need": "when and where each tile turns (the sweep's schedule) is not measured", "tag": "local-motion-map", "kind": "analysis", "smallest_addition": "analyze.py: per-cell motion over time (where the frame changes, when, and the local rotation) so a lagged schedule can be read off", "points": 6 }
+  ],
+  "blocker": "the sweep's exact schedule (which columns turn when, how long a turn takes) must be read by eye from 180 frames",
+  "used_trace": true,
+  "notes": "Trace run on the file path into research/feasibility/traces (180 frames at 20 ms, 3.6 s loop, two tones #333333 / #ffffff with soft edges). The analyzer reports a false five-line staff in this tiling: ignore it. Both colours turn: white crosses over charcoal in one column, charcoal over white in another at the same time, so the slot under a turning tile must be filled in the opposite colour (or write it as one shader system that tests the 3x3 neighbouring crosses per pixel). Static frames are exact shape data; the score rides on the motion schedule."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "arena-27635060",
+  "bot": 7,
+  "family": "chroma-field",
+  "kind": "image",
+  "vibe": ["signal & glitch", "colour bloom"],
+  "what": "A four-panel scientific figure: a scatter of thousands of points coloured by a two-axis scheme (navy, green, red, yellow corners), a latitude bar in the same four colours, a world map painted in them, and a shaded-relief close-up of western North America.",
+  "process": "Two measures are mixed into one four-corner colour scheme and every point, latitude band and map cell is coloured by it, so the scatter doubles as the legend and the map shows both numbers at once.",
+  "systems": ["particles (stage2d) for panel a: points from a skewed density (noise-shaped), inline rule colour = bilinear mix of four corner colours by (x, y)", "strokes: axes, ticks, dashed cross lines; glyphs: axis labels and panel letters in Arial ~10-12 px", "shape: panel b stacked polygons (yellow, red, navy, green per latitude row)", "panels c and d: a world map and a relief need data; relief pass over a heightfield layer, gradientMap 2D", "display: flat"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "not-yet",
+  "expected_score": 30,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the world's coastlines and a terrain heightfield (map data)", "tag": "map-data", "kind": "content",
+      "smallest_addition": "a public-domain content pack: Natural Earth coastlines as SVG paths for the shape/strokes systems and one DEM tile as an image for relief", "points": 20 },
+    { "need": "a four-corner (bivariate) colour scheme as data", "tag": "bivariate-gradient", "kind": "engine",
+      "smallest_addition": "shape fill gradient 'corners' { tl, tr, bl, br } (bilinear in OKLab) and the same as a 2D gradientMap over two channels", "points": 4 }
+  ],
+  "blocker": "half the figure is geographic data (a world map, a DEM) that the engine has no source for",
+  "used_trace": false,
+  "notes": "685 x 680. Not really recreation material: it is a data figure; the scatter panel alone could be a fine piece. Axis text is 9-11 px printed type: glyphs on measured boxes, not tiny-writing."
+}

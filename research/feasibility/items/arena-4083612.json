@@ -1,0 +1,26 @@
+{
+  "id": "arena-4083612",
+  "bot": 10,
+  "family": "zine-flyer",
+  "kind": "image",
+  "vibe": ["toner & grit"],
+  "what": "Photocopied demoscene letter paper: grainy collage bands (a face close-up, heaps of round discs, an ear) fill the sheet around a white window holding the handwritten letter 'Yo Adam,'; the hand-drawn 'Chromance' logo in a rounded white box top right; 'DESIGN BY' up the margin",
+  "process": "a full-bleed paste-up of grainy photocopied close-ups with one white window cut out for the message, photocopied again so every photo turns to toner grit while the handwriting sits in the hole",
+  "systems": ["shader: the disc heaps as Voronoi beans lit from the top left (toner-mailer's 'pebbles')", "post: collage (bands cut with rect masks, photo fragments through toner tone with speckle, rounded die-cut logo label)", "strokes: text with hand 'file:chromance-letter.json' writing every line word for word on its captured box and baseline", "strokes: the Chromance logo and spire, 'DESIGN BY CHOM' turned 90 deg", "display: flat"],
+  "start_from": ["toner-mailer", "taste-rings-hands"],
+  "level": "mix",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the two face close-ups (eye and lips top left, ear bottom right)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "close-up face crops from a public-domain photo pack (the recipe cuts the Warhol photostat as a stand-in)", "points": 10 },
+    { "need": "the letter's fluent partly joined ballpoint hand without slips", "tag": "joined-script", "kind": "engine",
+      "smallest_addition": "more instances per letter and cleaner join cuts in hand capture (chromance-letter checks F 0.60, typical 0.63)", "points": 4 },
+    { "need": "the hand-drawn 'Chromance' logo with its spire", "tag": "fluent-letterforms", "kind": "content",
+      "smallest_addition": "write the logo with strokes on its measured box (capitals with flourishes), or a traced mask layer", "points": 3 }
+  ],
+  "blocker": "the face close-ups are stand-ins; the region map stays low",
+  "used_trace": true,
+  "notes": "Hard calibration piece. toner-mailer (0.711, layout measured at the scan's own 1755 x 2418) still writes the letter in Ink Free with new words; since then the writer's hand was captured from this very picture (hands/chromance-letter.json, every line transcribed in chromance-letter.lines.json), so the letter can be written word for word: that swap is the cheapest big gain. Trace: monochrome, medium edges (blur <= 0.4), no grain in flat areas."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "arena-23572437",
+  "bot": 5,
+  "family": "editorial-poster",
+  "kind": "image",
+  "vibe": ["flat editorial", "op & warp"],
+  "what": "Kamekura's 1st International Design Festival Osaka 1983 poster: on black, a large gold disc holding an 8 x 8 grid of black circles whose centre dots change by square ring (big sky-blue, small green, big lilac, small pink) with pale orange dots between; a small orange logo and gold and white type below.",
+  "process": "One black disc is repeated 64 times and only its centre dot changes, by size and colour per square ring from the edge inward, so nested squares appear inside a grid of circles without being drawn.",
+  "systems": ["shape: black ground, the gold disc, circles with repeat grid [8, 8] (black), centre dots as four repeat grids or a scripted list by ring (sky blue, green, lilac, pink), pale orange dots on the gaps", "shape + glyphs: the logo (orange disc and a swoosh ellipse), the English lines (Bahnschrift condensed 700, gold) and Japanese lines (Yu Gothic or Meiryo, white) on measured boxes", "shader layer: faint mottle and a few scuffs on the gold (printed metallic ink, photographed)", "display: flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 84,
+  "confidence": "high",
+  "missing": [
+    { "need": "the condensed geometric display face of the English lines", "tag": "typeface-missing", "kind": "content", "smallest_addition": "Bahnschrift condensed on measured boxes with grow", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Pure grid arithmetic: measure one cell pitch and the circle and dot radii per ring. The pale orange dots sit only where four inner circles meet (rings 2-4). The gold is flat with low-frequency mottling; no grain."
+}

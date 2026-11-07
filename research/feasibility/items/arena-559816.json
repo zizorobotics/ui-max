@@ -1,0 +1,31 @@
+{
+  "id": "arena-559816",
+  "bot": 2,
+  "family": "line-geometry",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Archizoom's No-Stop City typewriter drawing (1970): rows of typed short dashes, dots and tiny circles run edge to edge on grey-white paper, with small boxed grid codes at even steps; about 30 thick black S-curves and hooks lie loose on top.",
+  "process": "A typewriter repeating a few keys into an endless grid (dash rows, dot and o rows, a boxed coordinate every few columns), then thick curves drawn over it with a circle template, ignoring the rows.",
+  "systems": [
+    "strokes: the typed rows as short vertical lines (~1 x 7 px) on a grid by a script, with per-strike jitter in position (±0.3 px) and opacity (0.6-1) like a typewriter; dots and tiny circles in their rows",
+    "shape + glyphs: the boxed codes as small stroked boxes with stand-in typed codes (Consolas / Courier New at ~4 px) every n columns and rows",
+    "strokes: ~30 thick curves (width ~3 px, round caps) each as a chain of circle arcs (start / end) or a smooth path through measured points",
+    "post: paper (invert, grey-white tone, faint grain); display: flat"
+  ],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 74,
+  "confidence": "medium",
+  "missing": [
+    { "need": "typewriter strikes: a repeated key whose ink and position vary strike by strike", "tag": "typewriter-strike", "kind": "engine",
+      "smallest_addition": "glyphs grid: { text, cols, rows, pitch, lineHeight } with strike jitter { offset, ink, ribbon } so a typed page is one system", "points": 4 },
+    { "need": "the thirty curves read off the picture", "tag": "line-art-vectorize", "kind": "tool",
+      "smallest_addition": "a tracer returning each curve as arcs or points", "points": 4 },
+    { "need": "the boxed codes' tiny typed text (~4 px)", "tag": "tiny-writing", "kind": "content",
+      "smallest_addition": "stand-in codes in a mono face on the measured boxes", "points": 2 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "The grid is a rule: measure the row pitch and the column pitch once (dash rows alternate with dot / o rows) and generate it. The curves are made of circular arcs of two or three radii (a circle template), so arcs fit them better than free splines. The codes are typed mirrored-looking small labels in boxes: their spacing (every ~145 px) matters more than their letters."
+}

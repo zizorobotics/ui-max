@@ -1,0 +1,21 @@
+{
+  "id": "arena-264977",
+  "bot": 9,
+  "family": "line-geometry",
+  "kind": "image",
+  "vibe": ["op & warp", "1-bit & stipple"],
+  "what": "A wide band of ~25 horizontal charcoal lines on off-white; each line swells into beads and thins to a hair and rises and falls in waves, so dark and light patches drift across the band like a line-screen print bent like cloth.",
+  "process": "A line-screen engraving of a hidden tone field: each row's width carries the tone and its height is bent by a smooth heightfield, so the band shows shading and folds with nothing but strokes.",
+  "systems": ["shader: a tone layer (smooth fbm patches, or a few placed gaussians where the reference is dark) inside the band's rect", "shader: a phase layer r = (y + h(x, y)) / spacing with h a low-frequency wave field", "post: hatch with direction '@phase', field 'phase', spacing ~10 px, ink #333, paper #f7f7f7 (lines swell with darkness)", "display: flat"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the hidden tone field (where the dark and light patches sit) is not recoverable as data", "tag": "tone-field-recovery", "kind": "analysis", "smallest_addition": "a tool that reads a line screen's local width back into a tone image (and its local offset into the heightfield), ready as layers", "points": 12 }
+  ],
+  "blocker": "the tone and height fields are guessed: the process matches, the placement of dark patches and folds will not",
+  "used_trace": false,
+  "notes": "Still render 890 x 656, band ~620 x 260 px centred. Lines ~10 px apart; widths from a hair to ~6 px, beads where the tone is darkest. Hatch's phase field is the exact process (one line per unit of the scalar, width by darkness); strokes with per-point pressure written by a script are the data alternative. Left and right band ends are cut straight; the top and bottom edges follow the first and last line's waves."
+}

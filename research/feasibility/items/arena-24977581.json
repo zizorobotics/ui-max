@@ -1,0 +1,22 @@
+{
+  "id": "arena-24977581",
+  "bot": 6,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["noir line"],
+  "what": "A pale grey disc cut by one thick and one thin black ring, a dotted halo, then five thin white concentric circles whose gaps widen outward; Serviss 1901 caption.",
+  "process": "Only the centre is inked solid, rings cut into it, and hairline rings spread farther apart outward so weight drains from the middle.",
+  "systems": ["shape system: grey disc (circle fill), black rings cut in (ring shapes in black)", "strokes rings generator with the five measured radii (gamma srgb, ~1.5 px)", "a dotted circle: strokes circle with dash [0.1, ~5] and round caps (or a ring of dots)", "glyphs caption", "display flat"],
+  "start_from": ["ring-wave"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 92,
+  "confidence": "high",
+  "missing": [
+    { "need": "the caption's grotesk face", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "a bundled open-licence grotesk loadable by glyphs", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Plate series. One boxes.py line h through the centre row gives every ring edge and the disc's cut rings exactly."
+}

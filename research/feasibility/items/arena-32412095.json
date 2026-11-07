@@ -1,0 +1,22 @@
+{
+  "id": "arena-32412095",
+  "bot": 10,
+  "family": "chrome-logo",
+  "kind": "image",
+  "vibe": ["pixel craft", "flat editorial"],
+  "what": "A demoscene pixel logo on beige: a grey circled-A anarchy symbol crossed by crosshair construction lines, 'ANARCHY' in outlined grey pixel letters, a painted eye with a green slit pupil and orange skin over the centre; 'what you see is what you believe.' and 'so dont' in pixel type",
+  "process": "an Amiga pixel painting: a grey construction drawing with its guide lines left in, and one detail, the eye, hand-painted in a 30-colour palette with dithered shading on top",
+  "systems": ["pixels: the whole sheet as one sprite at scale 2 (352 x 256 art px), legend of the 30 exact colours (0-9a-z), ground as the background", "display: flat"],
+  "start_from": ["house-props-doc"],
+  "level": "values",
+  "verdict": "now",
+  "expected_score": 92,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the picture's exact 30 colours; pixelgrid.py merges anything past 16 by median cut (#c3b0a1, #665a55 ... are averages)", "tag": "pixelgrid-palette", "kind": "tool",
+      "smallest_addition": "pixelgrid.py: keep exact colours up to 36 (the pixels legend's 0-9a-z) before quantising, and a --doc flag that writes a ready pixels system", "points": 6 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Transcription, not process: pixelgrid finds 2 px art pixels, phase (0, 0), 352 x 256. Our trace: 30 exact colours, hard edges, 8 main flats. Trap: the trace also hints one five-line staff (the text's scanlines read as a staff): ignore it. The circle, crosshairs and the A could be said as shapes, but transcribing the whole sheet is faster and exact; use runs or rows with a legend."
+}

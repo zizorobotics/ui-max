@@ -1,0 +1,26 @@
+{
+  "id": "arena-1681891",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink", "flat editorial"],
+  "what": "Photo of an open book spread on grey, pages 104-105 'Carattere musicale bodoniano': Bodoni music signs (clefs, accidentals, notes, flags, rests, dynamics, ornaments, braces, a double staff) each alone in a grid cell over a tiny grey Italian name.",
+  "process": "A music typeface is printed as a specimen, one sign per grid cell with its name set small beneath, and the bound book is photographed open under soft light, the back pages showing through.",
+  "systems": ["shape: grey ground, the two pages (polygons) with a gutter shadow (linear gradient, multiply), the dark cover edge, the page stack (repeat thin boxes)", "glyphs: music signs from Segoe UI Symbol's musical block as a stand-in (𝄞 𝄢 𝄡 ♭ ♯ ♮ notes, rests, dynamics), numerals in Georgia or Book Antiqua; tiny Arial captions in grey; the grotesk footer in Arial", "strokes: staff generator for the double staff, braces as nib paths; strokes text {treble} {bass} {sharp} {flat} {natural} where Segoe lacks a sign", "image: the glyph layer mirrored at ~5% opacity for the show-through", "post: paper with light (a photographed sheet), slight blur"],
+  "start_from": ["kunst-tunnels", "fan-written"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 48,
+  "confidence": "low",
+  "missing": [
+    { "need": "a Bodoni-style high-contrast music typeface for ~100 signs", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "install a SMuFL music font (Bravura, OFL) for the browser and name its code points in glyphs; it is not Bodoni but it has every sign", "points": 14 },
+    { "need": "the photographed book: page curvature, gutter shadow, stacked page edges, cover", "tag": "photographed-object", "kind": "engine",
+      "smallest_addition": "a 'spread' shape preset or recipe: two pages with gutter shading, page-stack edges and paper light", "points": 5 },
+    { "need": "~60 grey captions at ~5 px", "tag": "tiny-writing", "kind": "content",
+      "smallest_addition": "set them in Arial at their box height; most are readable at full size, the rest stand-ins", "points": 3 }
+  ],
+  "blocker": "the content is a music typeface we do not have: stand-in signs change the specimen's whole character",
+  "used_trace": false,
+  "notes": "A specimen page: the grid placement is easy data (boxes.py on each sign); the signs themselves are the work. The faint large treble clef and mirrored heading on the right page are show-through from the next leaf, not printing on this one."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "arena-32412060",
+  "bot": 8,
+  "family": "chrome-logo",
+  "kind": "image",
+  "vibe": ["chrome & bevel", "pixel craft"],
+  "what": "Demoscene pixel logo (640x480): a row of letters each painted as a different substance, pitted lavender stone, a twisted grey frame trailing smoke, a pink pipe on beige rock, a purple tentacle, a spiked mint moon and a brown cratered sponge dripping blood, over blurred teal orbs on black; signed bottom right.",
+  "process": "Every letter is cast in a different material by a pixel painter and all are lit from one side, so the word becomes a specimen tray of substances.",
+  "systems": ["shape: blurred teal orbs (circles with feather) on black", "code piece with ctx.sdf: one SDF object per letter (extruded traced mask with noise pits for the stone M, a tapered tube for the tentacle, a sphere with crater cuts and cone spikes for the moon, a worley-holed blob for the sponge, a cylinder pipe), one key light from the left, materials per id", "particles or a shader puff for the smoke; strokes for the blood drips and signature", "post: amiga with a 32-colour palette read off the reference on 2 px cells", "display flat"],
+  "start_from": ["interference"],
+  "level": "inline",
+  "verdict": "not-yet",
+  "expected_score": 30,
+  "confidence": "medium",
+  "missing": [
+    { "need": "six painted illustrations (tentacle, spiked moon, cratered sponge, stone, pipe, smoke): the content is the drawing", "tag": "painted-illustration", "kind": "content",
+      "smallest_addition": "none in 30 minutes: crude SDF stand-ins per letter; a library of SDF material presets (pitted stone, crater, sponge, tentacle) would raise the family resemblance", "points": 15 },
+    { "need": "SDF scenes in documents (today only a code piece reaches ctx.sdf)", "tag": "sdf-in-documents", "kind": "engine",
+      "smallest_addition": "an `sdf` document system (map and material WGSL strings, lights, env) like the shader system", "points": 4 }
+  ],
+  "blocker": "every letter is a hand-painted illustration of a different material",
+  "used_trace": false,
+  "notes": "Mostly content: the letters are illustrations, not type with a material. The teal orbs and the black ground are easy and will carry the comparer's numbers; the eye will not accept stand-in substances. Pixel transcription would copy it near 95 but recreates nothing."
+}

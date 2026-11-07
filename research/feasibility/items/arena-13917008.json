@@ -1,0 +1,22 @@
+{
+  "id": "arena-13917008",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "gif",
+  "vibe": ["dust & smoke", "noir line"],
+  "what": "Wide gif on dark navy: a tilted spiral galaxy drawn in thousands of thin blue-white wisps and threads that tangle into arms and add up to a glowing white core.",
+  "process": "Dust orbits a centre while a slow curl field tangles it, and every grain leaves a short thread of light, so the arms are piled-up threads and the core is pure overlap.",
+  "systems": ["particles: disc emitter (radius 1, axis tilted ~65 deg from the view), density rising to the centre (a second small sphere emitter for the core)", "rules: orbit or vortex about the disc axis (speed falling with radius), curlFlow low strength for the tangles, drag, contain", "mode streak (fibres, max 10-14 px, blur 0), blend additive, shade soft; colour [0.55, 0.65, 1] low alpha", "optional deposit into a trailField for long wisps", "post: bloom (threshold 0.5) for the core, slight blur; background '#050a1e'", "camera: fixed, tilted view of the disc"],
+  "start_from": ["ring-ink"],
+  "level": "values",
+  "verdict": "close",
+  "expected_score": 72,
+  "confidence": "medium",
+  "missing": [
+    { "need": "arms that wind as a spiral density wave (more grains on two arms) rather than an even swirl", "tag": "spiral-arms", "kind": "engine",
+      "smallest_addition": "a birth density by a spiral pattern (paletteBy: 'spiral' with arms and pitch, alpha 0 between arms), or an inline emit rule", "points": 4 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "74 frames at ~16.7 fps, trace motion 'flow', slow rotation 0.17 deg/frame, spiral +0.13. 419x200 gif: compression softens everything, so do not over-sharpen. Glowing additive dust is this engine's strong suit."
+}

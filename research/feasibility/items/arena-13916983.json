@@ -1,0 +1,22 @@
+{
+  "id": "arena-13916983",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "image",
+  "vibe": ["dust & smoke"],
+  "what": "3D render: a thick plume of billowing puffs built from tiny points crosses black on a diagonal from lower left to upper right; lit tops copper-orange, shaded undersides teal-blue.",
+  "process": "A plume of point-dust billows into puffs and is lit by one warm lamp while the sky fills the shadows cool, so colour, not haze, shapes every billow.",
+  "systems": ["particles: 8-16 sphere emitters strung along the diagonal with growing radii (the puffs), emit once; rules curlFlow (low strength, two scales), contain per puff or none", "mode streak with max 0 (exact dots, size 0.4-0.5), shade smoke, sort depth, blend premultiplied", "shadow: light from the upper right, color copper '#e07a2a', ambient teal [0.02, 0.09, 0.12], absorb 3, grain 0.6, thin 0.3", "emitter colour white with palette alpha by noise for density mottling", "display aces; post none"],
+  "start_from": ["smoke-fibres"],
+  "level": "values",
+  "verdict": "close",
+  "expected_score": 66,
+  "confidence": "medium",
+  "missing": [
+    { "need": "cauliflower billows: round puffs inside puffs, as a pyro sim makes", "tag": "volume-fluid-3d", "kind": "engine",
+      "smallest_addition": "an emitter shape 'billow' (a cluster of fbm-displaced spheres, puffs on puffs, along a path) so a plume's structure is data", "points": 7 }
+  ],
+  "blocker": "the billow structure: sphere emitters and curl give lumps and fibres, not nested puffs",
+  "used_trace": false,
+  "notes": "The two-hue lighting is already data: the shadow's light colour copper and its ambient teal (ambient is a colour, not a grey). Points are visible as separate specks: no blur, no bloom. The plume is cut by the top and right edges; black shows only at the top-left and bottom-right corners."
+}

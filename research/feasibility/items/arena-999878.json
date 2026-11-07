@@ -1,0 +1,24 @@
+{
+  "id": "arena-999878",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "gif",
+  "vibe": ["signal & glitch", "op & warp"],
+  "what": "Glitched video loop: a square of blurred lavender-white and violet-black horizontal bands cut by vertical strips of uneven width; where strips meet the bands jump to new heights, forming staircase edges, with thin white vertical hairlines and dark green tints.",
+  "process": "Vertical strips of uneven width each play the same clip of sinking soft bands at their own delay, so every moving horizontal edge breaks into steps at the strip seams.",
+  "systems": ["shader system: bands(y, t) = soft blurred stripes sinking down (fbm-shaped widths, lavender #e8e4ff / periwinkle #7a78e8 / violet-black #140820), strips from hashed widths (6-80 px), each sampled at t - delay(strip); a bright lip on each band's lower edge, a 1 px white hairline at some seams, dark green tint in the darkest bands", "drivers: the delay pattern rising left to right so the black bands sink in stairs, snap back at the loop", "post: blur 1.2 vertical feel (bands are soft), chromatic split light, silver grain light", "display: aces"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 64,
+  "confidence": "medium",
+  "missing": [
+    { "need": "one layer cut into strips that each play at their own delay, as data", "tag": "layer-slices", "kind": "engine",
+      "smallest_addition": "image system 'slices' { cols: [[x0, x1], ...], offset or time: a formula of i } (with a history system for footage)", "points": 4 },
+    { "need": "the strips' widths and delays as measured", "tag": "event-transcription", "kind": "analysis",
+      "smallest_addition": "the trace finds vertical seams (columns where rows jump) and each strip's lag from frame differences", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "60 frames at 40 ms (fps 25, 2.4 s), motion translate. No subject, so a procedural source is legitimate and per-strip delay needs no frame history. Refuses curves and warm colour."
+}

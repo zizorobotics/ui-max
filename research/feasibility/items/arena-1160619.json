@@ -1,0 +1,21 @@
+{
+  "id": "arena-1160619",
+  "bot": 9,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["op & warp", "flat editorial"],
+  "what": "About fifteen concentric black half rings on white, ~13 px bands split by white hairlines; aligned they make a solid semicircle, then each turns at its own speed and they scatter into a broken target before closing up again.",
+  "process": "Concentric half rings on one centre, each turning at its own whole-number rate over the loop, so they meet as one solid semicircle only when every phase coincides and fan into a broken target between.",
+  "systems": ["strokes: rings generator (radii ~14.4 px apart about (250, 250)), width ~13 px, cap butt, trim [0, 0.5] for half rings, colour black on white", "each: rotate formula over i / n (ring k turns k_i times per loop, from a per table if the rates are not linear)", "display: flat, gamma srgb, dither 0"],
+  "start_from": ["ring-wave"],
+  "level": "values",
+  "verdict": "now",
+  "expected_score": 85,
+  "confidence": "medium",
+  "missing": [
+    { "need": "each ring's turning rate and phase must be read off frames by eye", "tag": "local-motion-map", "kind": "analysis", "smallest_addition": "analyze.py: per-ring (polar band) rotation over time about the concentric centre the trace already finds", "points": 4 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Trace: 150 frames at 70 ms (10.5 s loop), hard two-tone edges, concentric about (250, 250); the 'staff' at 14.38 px is the ring spacing read as a staff (false). ring-wave's pattern is exactly this: one strokes system, one formula over i, measured values in per tables; invert the colours and swap the sway for a rotate. The white hairline is the gap between bands, not a stroke: radii step 14.4 with a 13 px pen. Check whether the band ends are radial cuts (butt caps)."
+}

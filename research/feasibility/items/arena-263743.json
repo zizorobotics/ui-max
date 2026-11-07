@@ -1,0 +1,26 @@
+{
+  "id": "arena-263743",
+  "bot": 7,
+  "family": "chroma-field",
+  "kind": "image",
+  "vibe": ["signal & glitch", "colour bloom"],
+  "what": "Night photograph of a media facade: the building's upper front is one tiled screen of grainy acid-green streaks with purple and black blotches curling round an eddy; below, a row of white light boxes, two furled parasols and a lit café window.",
+  "process": "A grainy colour field is dragged along a flow that curls round one eddy and shown on a tiled LED facade, photographed at night at an angle, so a brush-sized texture becomes architecture.",
+  "systems": ["particles dot field, palette acid green / yellow / purple / black by noise (as noise-drag), into layer 'screen'", "shader layer 'flow': direction field with one vortex near the top centre; post-like finish on @screen: drag mean flow @flow (streaks curl round the eddy), drag random short (grain), silver grain", "shader system: corner-pin @screen onto the facade quad (homography from four measured corners) with the tile grid lines", "shape: light boxes (boxes with vertical gradient, perspective by polygon), furled parasols (polygons), café window (warm box, a few silhouettes)", "post: bloom light, lens vignette", "display: aces"],
+  "start_from": ["noise-drag", "noise-smear"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 50,
+  "confidence": "low",
+  "missing": [
+    { "need": "a layer placed on a perspective quad (corner pin)", "tag": "perspective-quad", "kind": "engine",
+      "smallest_addition": "image system 'quad': [[x, y] x 4] (a homography) next to rect / rotate", "points": 6 },
+    { "need": "the street-level photo content (light boxes, parasols, café, night ambience)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "draw as flat shapes; they are small and dark, so shapes are enough", "points": 6 },
+    { "need": "drag along a curling flow without hand WGSL for the vortex field", "tag": "flow-field-layer", "kind": "engine",
+      "smallest_addition": "a 'field' system (or shape output) that writes a vortex / curl / noise direction layer as data for drag flow", "points": 3 }
+  ],
+  "blocker": "the facade sits in a photograph at an angle; a corner pin and the street content are hand work",
+  "used_trace": false,
+  "notes": "1200 x 985. The facade's corners at about (125, 355), (1035, 20), (1090, 615), (75, 705); the screen is ~65 % of the frame. The texture carries the score: grain plus streaks, refuses smooth gradients. Keep the bottom third dark."
+}

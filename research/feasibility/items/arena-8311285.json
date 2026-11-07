@@ -1,0 +1,24 @@
+{
+  "id": "arena-8311285",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "image",
+  "vibe": ["dust & smoke"],
+  "what": "Point-cloud render: a stone statue of a seated guardian lion with a curly mane on a two-tier plinth, built of white and grey specks on a mid-grey ground; stray specks scatter to every edge and a horizontal smear of points crosses behind it.",
+  "process": "A photogrammetry scan of a stone statue is shown as raw points on a grey that matches the stone, with the scanner's stray points left in, so the figure condenses out of static.",
+  "systems": ["code piece: a stand-in seated form from primitives (sphere head, ellipsoid body, box plinth tiers) sampled as points, or a texture emitter over a mask of the statue", "particles: shade point/disc 1 px, white and greys (birth palette random), blend alpha, sort none", "stray points: a box emitter over the whole frame at low density; a thin horizontal band emitter for the smear", "background mid-grey '#808080'; display flat"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "not-yet",
+  "expected_score": 28,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the scanned statue (a photogrammetry point cloud of a real object)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a point-cloud loader (PLY/XYZ with colour) as a particle emitter", "points": 20 },
+    { "need": "a figure to sample when no scan exists", "tag": "mesh-import", "kind": "content",
+      "smallest_addition": "a mesh loader plus an emitter on a mesh's surface", "points": 6 }
+  ],
+  "blocker": "the subject is a scanned real statue; the engine cannot load or invent it",
+  "used_trace": true,
+  "notes": "512x512 still; trace: monochrome, chroma ~0, foreground 0.59 (the specks are everywhere), speck size ~1 px. Calibration 'hard' piece. The style (specks on matching grey, strays to the edges) is trivial; the lion is the whole piece."
+}

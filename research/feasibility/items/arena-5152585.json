@@ -1,0 +1,26 @@
+{
+  "id": "arena-5152585",
+  "bot": 4,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["1-bit & stipple", "toner & grit"],
+  "what": "a bitmap collage animation: photo fragments (a figure, a boxy screen frame, objects) each posterized into paint-program fills (crosshatch, grid, diagonal lines, stripes) with patches of grey; scenes swap and reshuffle and the ground flips between light and dark (25 frames, 80 ms)",
+  "process": "every tone of a photo collage is swapped for a paint-program fill pattern, one pattern per tone band, and the cut-outs are reshuffled every few frames",
+  "systems": ["image systems (stand-in photos: a person, a monitor, objects) into a layer, cut and placed per frame (visible keys or a collage with rect masks)", "shader system with #include <pattern>: luma quantized to 4-5 bands, each band its own fill (crosshatch, bricks/grid, rules45, rules0, flat grey), 1-2 px bits", "keys flipping the ground tone and swapping the cut-outs", "display flat"],
+  "start_from": ["lambeaux-scatter", "toner-mailer"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 44,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the collage's own photographs (a person at a computer, the screen frame, objects)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a public-domain photo pack with people and 80s computers to stand in", "points": 18 },
+    { "need": "posterize-to-patterns as data: one fill per tone band", "tag": "pattern-posterize", "kind": "engine",
+      "smallest_addition": "a post 'patternize' step: bands [t0, t1, …] each mapped to a <pattern> name, scale and angle", "points": 5 },
+    { "need": "MacPaint's own fills (the gif's crosshatch and grid are the classic 8x8 ones)", "tag": "macpaint-patterns", "kind": "engine",
+      "smallest_addition": "the 38 MacPaint patterns as <pattern> ids", "points": 3 }
+  ],
+  "blocker": "the photographs the collage is cut from",
+  "used_trace": true,
+  "notes": "Trace: monochrome (white, black and two greys), 25 frames at 80 ms, flow. The greys are flat patches, not dithered: keep a 'flat' band. The pattern swap is a 15-line shader; the score is capped by stand-in photos."
+}

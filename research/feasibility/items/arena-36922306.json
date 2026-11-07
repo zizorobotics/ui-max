@@ -1,0 +1,19 @@
+{
+  "id": "arena-36922306",
+  "bot": 10,
+  "family": "pixel-1bit",
+  "kind": "image",
+  "vibe": ["pixel craft", "1-bit & stipple"],
+  "what": "A 1-bit pixel sheet of about thirty rounded-corner cards packed into a mosaic, each a landscape in white line hatching on black (swirl-striped planets, an obelisk over waves, rockets, peaks, a balloon, a city, a sunset sea), each tabbed 'HAMMERBEAM' or 'HAMMER'",
+  "process": "one strict hatching style and one tabbed card frame are kept across thirty unrelated scenes, hand-placed pixel by pixel at native resolution, then packed into one grid",
+  "systems": ["pixels: the sheet as one sprite at scale 1 (700 x 700 art px), ink white on black; or the card frames and tabs as rects with mirror and copies, the scenes as rows", "display: flat, onebit"],
+  "start_from": ["house-props-doc"],
+  "level": "values",
+  "verdict": "now",
+  "expected_score": 95,
+  "confidence": "high",
+  "missing": [],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Pure transcription at 1:1: our trace says exactly 2 colours, 1-bit, hard edges, single-pixel foreground (94 %), pixel_grid size 1, so pixelgrid.py needs --k 1 --phase 0,0 (it refuses without them). 490k characters of rows; runs per row are smaller. Trap: the trace hints 64 five-line staves: those are the hatching, not music. No process to remix here beyond the card frame and tab, which are worth saying as structure (rounded rects, one tab sprite copied)."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "arena-179934",
+  "bot": 5,
+  "family": "editorial-poster",
+  "kind": "gif",
+  "vibe": ["flat editorial"],
+  "what": "A Kab/Usine concert poster: TALI in spaced condensed italics over BAM! sheared tall and leaning, HEY in heavy capitals climbing a diagonal, TONAL as white letters in black discs climbing beside it, a big !, ALL ROH spaced at the bottom, small listings at left.",
+  "process": "Each act's name is set on a rising staircase, one letter a notch above the last, one in heavy capitals and the next as white letters knocked out of black discs, while the headliner is sheared upward so its baseline climbs too.",
+  "systems": ["glyphs: one box per letter for HEY, ALL ROH, TALI (Arial Black, Bahnschrift condensed italic or stretched), gamma srgb", "shape: the black discs for TONAL and glyphs in white over them", "glyphs into a layer + a shader system with a vertically sheared uv for BAM! (inline WGSL)", "glyphs: small listings", "display: flat"],
+  "start_from": ["talk-normal"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 77,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a vertical shear on BAM! (its tops and bottoms slope while stems stay upright)", "tag": "type-shear", "kind": "engine", "smallest_addition": "skew: [degx, degy] on the glyphs block and on the image system", "points": 6 },
+    { "need": "the condensed italic grotesque of TALI and BAM! (stand-ins stretched)", "tag": "typeface-missing", "kind": "content", "smallest_addition": "Bahnschrift condensed with a shear once skew exists; Arial Narrow Bold Italic today", "points": 3 }
+  ],
+  "blocker": "BAM!'s shear needs inline shader code today",
+  "used_trace": true,
+  "notes": "Per-letter boxes make the staircases exact. TALI's I runs into the top of BAM!'s ! (they overlap): keep that. Five discs for TONAL climb from left to right, each with a white letter centred."
+}

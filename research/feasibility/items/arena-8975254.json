@@ -1,0 +1,21 @@
+{
+  "id": "arena-8975254",
+  "bot": 5,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["flat editorial", "dust & smoke"],
+  "what": "A friend-network graph on white: about 1500 small dark grey dots tied by thin translucent blue lines to about twelve hub nodes, breaking into overlapping bursts; hubs are larger circles in grey, white, pink and one deep red; a few thick blue arrows run hub to hub.",
+  "process": "One person's contacts are laid out by a force simulation (springs along friendships, repulsion between people), so the list splits into bursts around the shared hubs, and only the hubs get colour.",
+  "systems": ["a node script: a random graph with hub sizes from the picture, force layout with hubs pinned at their measured positions, output as data", "strokes: edges as straight paths, blue #2a7aa8-ish at opacity ~0.35 (crossings pile up), a few thick arrows (arrow end, width ~3)", "strokes dots: the dark grey nodes (~3 px), hubs as shape circles with a thin white ring", "display: flat"],
+  "start_from": ["fan-notes"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 66,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a network layout as data (nodes, hubs, edges, a force simulation) instead of a hand-written script", "tag": "graph-layout", "kind": "engine", "smallest_addition": "a strokes generator 'graph': hubs [[x, y, count, spread]], links per node, seeded force layout iterations, edge and node pens", "points": 6 }
+  ],
+  "blocker": "the exact node cloud is random: hubs placed right make the bursts match, the individual dots never will",
+  "used_trace": false,
+  "notes": "Measure the twelve hubs (position, size, colour) and estimate each burst's node count and radius; that is what the eye compares. Edges are thin and translucent, darker where many overlap near hubs; nodes sit on top. The red hub at lower left is the largest disc."
+}

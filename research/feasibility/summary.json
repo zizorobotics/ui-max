@@ -1,0 +1,3601 @@
+{
+ "judged": 389,
+ "of": 389,
+ "mean_expected": 60.4,
+ "verdicts": {
+  "close": 154,
+  "now": 74,
+  "partly": 131,
+  "not-yet": 30
+ },
+ "levels": {
+  "foundation": 226,
+  "recipe": 18,
+  "inline": 127,
+  "values": 16,
+  "plugin": 1,
+  "mix": 1
+ },
+ "by_vibe": {
+  "paper & ink": {
+   "n": 84,
+   "mean": 64.9,
+   "verdicts": {
+    "close": 38,
+    "now": 20,
+    "partly": 25,
+    "not-yet": 1
+   }
+  },
+  "dust & smoke": {
+   "n": 43,
+   "mean": 52.2,
+   "verdicts": {
+    "not-yet": 6,
+    "close": 17,
+    "partly": 20
+   }
+  },
+  "1-bit & stipple": {
+   "n": 40,
+   "mean": 60.9,
+   "verdicts": {
+    "close": 14,
+    "now": 9,
+    "not-yet": 2,
+    "partly": 15
+   }
+  },
+  "flat editorial": {
+   "n": 37,
+   "mean": 66.5,
+   "verdicts": {
+    "now": 11,
+    "close": 17,
+    "partly": 7,
+    "not-yet": 2
+   }
+  },
+  "noir line": {
+   "n": 37,
+   "mean": 69.8,
+   "verdicts": {
+    "partly": 7,
+    "now": 17,
+    "close": 11,
+    "not-yet": 2
+   }
+  },
+  "signal & glitch": {
+   "n": 33,
+   "mean": 47.3,
+   "verdicts": {
+    "not-yet": 9,
+    "partly": 12,
+    "close": 12
+   }
+  },
+  "scan & relief": {
+   "n": 9,
+   "mean": 53.4,
+   "verdicts": {
+    "now": 2,
+    "partly": 3,
+    "not-yet": 2,
+    "close": 2
+   }
+  },
+  "type as matter": {
+   "n": 25,
+   "mean": 59.9,
+   "verdicts": {
+    "close": 13,
+    "partly": 10,
+    "now": 2
+   }
+  },
+  "chrome & bevel": {
+   "n": 14,
+   "mean": 46.3,
+   "verdicts": {
+    "partly": 12,
+    "not-yet": 1,
+    "close": 1
+   }
+  },
+  "op & warp": {
+   "n": 21,
+   "mean": 61.9,
+   "verdicts": {
+    "close": 13,
+    "now": 2,
+    "partly": 6
+   }
+  },
+  "colour bloom": {
+   "n": 14,
+   "mean": 56.4,
+   "verdicts": {
+    "close": 7,
+    "partly": 5,
+    "now": 1,
+    "not-yet": 1
+   }
+  },
+  "toner & grit": {
+   "n": 19,
+   "mean": 47.6,
+   "verdicts": {
+    "not-yet": 3,
+    "partly": 9,
+    "close": 7
+   }
+  },
+  "pixel craft": {
+   "n": 13,
+   "mean": 87.1,
+   "verdicts": {
+    "not-yet": 1,
+    "now": 10,
+    "close": 2
+   }
+  }
+ },
+ "gaps": [
+  {
+   "tag": "photo-content",
+   "items": 60,
+   "points": 919.0,
+   "kinds": {
+    "content": 63
+   },
+   "vibes": {
+    "paper & ink": 8,
+    "dust & smoke": 6,
+    "1-bit & stipple": 7,
+    "flat editorial": 8,
+    "signal & glitch": 14,
+    "scan & relief": 4,
+    "chrome & bevel": 1,
+    "op & warp": 1,
+    "colour bloom": 3,
+    "toner & grit": 10,
+    "pixel craft": 1
+   },
+   "top_addition": "a public-domain skull engraving or photo in a stand-in pack, screened with errorDiffuse or halftone into the grid cell"
+  },
+  {
+   "tag": "trace-to-strokes",
+   "items": 64,
+   "points": 712.0,
+   "kinds": {
+    "tool": 46,
+    "analysis": 4,
+    "content": 13,
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 37,
+    "1-bit & stipple": 5,
+    "flat editorial": 7,
+    "noir line": 1,
+    "signal & glitch": 1,
+    "scan & relief": 1,
+    "type as matter": 1,
+    "op & warp": 2,
+    "toner & grit": 9
+   },
+   "top_addition": "a centre-line tracer for scanned line art (like hand.py's letter tracing) that prints strokes paths with width, dash pattern and arrowhead positions"
+  },
+  {
+   "tag": "typeface-missing",
+   "items": 93,
+   "points": 430.0,
+   "kinds": {
+    "content": 92,
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 16,
+    "dust & smoke": 2,
+    "1-bit & stipple": 9,
+    "flat editorial": 20,
+    "noir line": 14,
+    "signal & glitch": 2,
+    "type as matter": 14,
+    "chrome & bevel": 5,
+    "op & warp": 4,
+    "colour bloom": 2,
+    "toner & grit": 5
+   },
+   "top_addition": "a bundled open-licence grotesk loadable by glyphs"
+  },
+  {
+   "tag": "video-footage",
+   "items": 16,
+   "points": 283.0,
+   "kinds": {
+    "content": 16
+   },
+   "vibes": {
+    "paper & ink": 1,
+    "dust & smoke": 3,
+    "1-bit & stipple": 1,
+    "noir line": 1,
+    "signal & glitch": 8,
+    "colour bloom": 2
+   },
+   "top_addition": "a stand-in footage pack loadable as a frame sequence in documents"
+  },
+  {
+   "tag": "fluent-letterforms",
+   "items": 20,
+   "points": 212.0,
+   "kinds": {
+    "content": 19,
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 6,
+    "1-bit & stipple": 3,
+    "flat editorial": 3,
+    "signal & glitch": 1,
+    "chrome & bevel": 5,
+    "op & warp": 1,
+    "toner & grit": 1
+   },
+   "top_addition": "Century Gothic with grow and a few strokes for the swash; or a traced mask of the word"
+  },
+  {
+   "tag": "mesh-import",
+   "items": 13,
+   "points": 173.0,
+   "kinds": {
+    "content": 9,
+    "engine": 4
+   },
+   "vibes": {
+    "dust & smoke": 7,
+    "1-bit & stipple": 2,
+    "noir line": 1,
+    "signal & glitch": 2,
+    "scan & relief": 1
+   },
+   "top_addition": "a mesh loader plus an emitter on a mesh's surface"
+  },
+  {
+   "tag": "depth-of-field",
+   "items": 13,
+   "points": 90.0,
+   "kinds": {
+    "engine": 13
+   },
+   "vibes": {
+    "paper & ink": 1,
+    "dust & smoke": 10,
+    "noir line": 1,
+    "signal & glitch": 1
+   },
+   "top_addition": "a per-particle focus option"
+  },
+  {
+   "tag": "tiny-writing",
+   "items": 26,
+   "points": 88.0,
+   "kinds": {
+    "content": 26
+   },
+   "vibes": {
+    "paper & ink": 18,
+    "1-bit & stipple": 1,
+    "flat editorial": 1,
+    "signal & glitch": 1,
+    "op & warp": 3,
+    "toner & grit": 2
+   },
+   "top_addition": "none needed: set any Times line and crop it at the frame edge"
+  },
+  {
+   "tag": "particles-on-sdf",
+   "items": 15,
+   "points": 81.0,
+   "kinds": {
+    "engine": 15
+   },
+   "vibes": {
+    "dust & smoke": 15
+   },
+   "top_addition": "morph shapes take a displacement (noise amp, freq, ridged, speed) or a WGSL distance string, so a frilled skin is data"
+  },
+  {
+   "tag": "lit-beads",
+   "items": 12,
+   "points": 74.0,
+   "kinds": {
+    "engine": 12
+   },
+   "vibes": {
+    "dust & smoke": 12
+   },
+   "top_addition": "a particle shade 'bead' (lit sphere impostor writing depth)"
+  },
+  {
+   "tag": "page-of-text",
+   "items": 8,
+   "points": 73.0,
+   "kinds": {
+    "analysis": 2,
+    "content": 6
+   },
+   "vibes": {
+    "paper & ink": 2,
+    "1-bit & stipple": 1,
+    "type as matter": 5
+   },
+   "top_addition": "boxes.py labels: group marks into words, OCR them (or let the bot read crops) and print glyphs items with their measured boxes"
+  },
+  {
+   "tag": "notation-transcription",
+   "items": 7,
+   "points": 71.0,
+   "kinds": {
+    "analysis": 5,
+    "tool": 1,
+    "content": 1
+   },
+   "vibes": {
+    "paper & ink": 5,
+    "1-bit & stipple": 1,
+    "noir line": 1
+   },
+   "top_addition": "an analyzer pass that reads note heads, stems and accidentals on fitted staves into notes generator music strings"
+  },
+  {
+   "tag": "frame-history",
+   "items": 7,
+   "points": 54.0,
+   "kinds": {
+    "engine": 7
+   },
+   "vibes": {
+    "signal & glitch": 7
+   },
+   "top_addition": "a timeDisplace post step / history system in documents: N past frames kept, each pixel reads frame t - delay(x, y) from a layer or a formula"
+  },
+  {
+   "tag": "mark-grid-from-mask",
+   "items": 8,
+   "points": 53.0,
+   "kinds": {
+    "engine": 8
+   },
+   "vibes": {
+    "type as matter": 8
+   },
+   "top_addition": "a `sample: \"@layer\"` option on shape `repeat: { grid }` (per-copy opacity/scale from the layer at the copy's centre), or asciiPass exposed as a document post step with a custom mark list"
+  },
+  {
+   "tag": "local-motion-map",
+   "items": 7,
+   "points": 41.0,
+   "kinds": {
+    "analysis": 7
+   },
+   "vibes": {
+    "op & warp": 4,
+    "colour bloom": 3
+   },
+   "top_addition": "analyze.py: per-cell motion over time (where the frame changes, when, and the local rotation) so a lagged schedule can be read off"
+  },
+  {
+   "tag": "pixelgrid-scan",
+   "items": 3,
+   "points": 41.0,
+   "kinds": {
+    "tool": 3
+   },
+   "vibes": {
+    "pixel craft": 3
+   },
+   "top_addition": "pixelgrid.py with a fractional k and a fitted rotation (or a --box mode that resamples one sprite's ink box to a given art size), so printed pixel art transcribes like screen art"
+  },
+  {
+   "tag": "letterpress-wear",
+   "items": 7,
+   "points": 38.0,
+   "kinds": {
+    "engine": 7
+   },
+   "vibes": {
+    "paper & ink": 7
+   },
+   "top_addition": "a glyphs 'wear' option: per-glyph seeded grow/erode and dropout"
+  },
+  {
+   "tag": "painted-illustration",
+   "items": 3,
+   "points": 36.0,
+   "kinds": {
+    "content": 3
+   },
+   "vibes": {
+    "chrome & bevel": 3
+   },
+   "top_addition": "none in 30 minutes: crude SDF stand-ins per letter; a library of SDF material presets (pitted stone, crater, sponge, tentacle) would raise the family resemblance"
+  },
+  {
+   "tag": "sculpt-form",
+   "items": 7,
+   "points": 35.0,
+   "kinds": {
+    "content": 7
+   },
+   "vibes": {
+    "dust & smoke": 7
+   },
+   "top_addition": "none: folds placed by eye"
+  },
+  {
+   "tag": "face-texture",
+   "items": 5,
+   "points": 33.0,
+   "kinds": {
+    "engine": 5
+   },
+   "vibes": {
+    "chrome & bevel": 5
+   },
+   "top_addition": "text3d `face: { pattern | \"@layer\", scale }` (a texture on the front faces in face space), here a maze from a tiny automaton or a shader layer"
+  },
+  {
+   "tag": "map-data",
+   "items": 2,
+   "points": 32.0,
+   "kinds": {
+    "content": 2
+   },
+   "vibes": {
+    "signal & glitch": 1,
+    "scan & relief": 1
+   },
+   "top_addition": "a public-domain content pack: Natural Earth coastlines as SVG paths for the shape/strokes systems and one DEM tile as an image for relief"
+  },
+  {
+   "tag": "joined-script",
+   "items": 10,
+   "points": 31.0,
+   "kinds": {
+    "content": 9,
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 7,
+    "noir line": 1,
+    "toner & grit": 2
+   },
+   "top_addition": "capture with tools/hand.py (few letters: expect slips) or the base style hand"
+  },
+  {
+   "tag": "text-on-path",
+   "items": 5,
+   "points": 28.0,
+   "kinds": {
+    "engine": 5
+   },
+   "vibes": {
+    "paper & ink": 4,
+    "type as matter": 1
+   },
+   "top_addition": "glyphs (or strokes text) laid along a circle or path: radius, start angle, step, rotate to tangent"
+  },
+  {
+   "tag": "smoke-choreography",
+   "items": 3,
+   "points": 25.0,
+   "kinds": {
+    "engine": 3
+   },
+   "vibes": {
+    "dust & smoke": 3
+   },
+   "top_addition": "a release rule: particles held by morph are freed where a driven front (height + noise) has passed them, with a wind kick"
+  },
+  {
+   "tag": "ribbon-twist",
+   "items": 1,
+   "points": 25.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "type as matter": 1
+   },
+   "top_addition": "a per-row twist warp: glyph rows as distance layers turned about each row's horizontal axis (or text3d deform twist per line, keeping the row's height), drivable by a slider"
+  },
+  {
+   "tag": "fake-3d-extrusion",
+   "items": 4,
+   "points": 25.0,
+   "kinds": {
+    "analysis": 4
+   },
+   "vibes": {
+    "chrome & bevel": 4
+   },
+   "top_addition": "measure the extrusion vector from two front/back corner pairs and set rotate and depth from it; an orthographic camera option for text3d"
+  },
+  {
+   "tag": "ui-chrome",
+   "items": 4,
+   "points": 25.0,
+   "kinds": {
+    "content": 4
+   },
+   "vibes": {
+    "op & warp": 2,
+    "colour bloom": 2
+   },
+   "top_addition": "shapes and small glyphs for the panels (Segoe UI stand-in), slider knobs on keys drivers"
+  },
+  {
+   "tag": "wire-surface",
+   "items": 3,
+   "points": 24.0,
+   "kinds": {
+    "engine": 3
+   },
+   "vibes": {
+    "paper & ink": 1,
+    "noir line": 2
+   },
+   "top_addition": "strokes generator surface: { rect, rows, cols, height: formula of (u, v) or wells: [[u, v, depth, radius]], project: oblique | camera } emitting the grid's polylines"
+  },
+  {
+   "tag": "marbling",
+   "items": 4,
+   "points": 24.0,
+   "kinds": {
+    "content": 1,
+    "engine": 3
+   },
+   "vibes": {
+    "dust & smoke": 2,
+    "scan & relief": 1,
+    "colour bloom": 1
+   },
+   "top_addition": "none: a seeded flow gives the same family; a recorded flow cannot be recovered from the gif"
+  },
+  {
+   "tag": "pattern-fills",
+   "items": 5,
+   "points": 24.0,
+   "kinds": {
+    "engine": 5
+   },
+   "vibes": {
+    "1-bit & stipple": 4,
+    "toner & grit": 1
+   },
+   "top_addition": "the 38 MacPaint 8x8 patterns as <pattern> ids plus a worley 'crackle' and a 'terrazzo' fill"
+  },
+  {
+   "tag": "colour-by-form",
+   "items": 5,
+   "points": 22.0,
+   "kinds": {
+    "engine": 5
+   },
+   "vibes": {
+    "dust & smoke": 5
+   },
+   "top_addition": "a birth colour ramp over the placement's SDF depth or curvature (colorBy: 'depth' | 'curvature' with stops)"
+  },
+  {
+   "tag": "volume-fluid-3d",
+   "items": 2,
+   "points": 22.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "dust & smoke": 1,
+    "noir line": 1
+   },
+   "top_addition": "an emitter shape 'billow' (a cluster of fbm-displaced spheres, puffs on puffs, along a path) so a plume's structure is data"
+  },
+  {
+   "tag": "pencil-grain",
+   "items": 3,
+   "points": 18.0,
+   "kinds": {
+    "engine": 3
+   },
+   "vibes": {
+    "paper & ink": 3
+   },
+   "top_addition": "strokes grain: { amount, scale } modulating coverage by a paper-tooth noise (hand.json already records pen.grain)"
+  },
+  {
+   "tag": "image-sampled-color",
+   "items": 3,
+   "points": 18.0,
+   "kinds": {
+    "engine": 3
+   },
+   "vibes": {
+    "paper & ink": 3
+   },
+   "top_addition": "strokes colorFrom: '@image' with sample: 'start' | 'mean' | 'point' (per vertex colour), so the paths stay data and the palette comes from a layer"
+  },
+  {
+   "tag": "instance-variation",
+   "items": 3,
+   "points": 16.0,
+   "kinds": {
+    "engine": 3
+   },
+   "vibes": {
+    "dust & smoke": 3
+   },
+   "top_addition": "instances take sizeJitter [min, max], rotate: 'random', and a 'rock' mesh (a noise-displaced low-poly icosphere seeded per instance)"
+  },
+  {
+   "tag": "module-halftone",
+   "items": 2,
+   "points": 16.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "1-bit & stipple": 2
+   },
+   "top_addition": "shape repeat grid with scaleBy: '@layer' (and a falloff curve), so a glyph distance layer drives module size as data"
+  },
+  {
+   "tag": "object-tracking",
+   "items": 2,
+   "points": 16.0,
+   "kinds": {
+    "analysis": 2
+   },
+   "vibes": {
+    "flat editorial": 2
+   },
+   "top_addition": "an analyzer mode that tracks N same-coloured blobs on a grid and prints per-object offset keys, ready for per tables or keys drivers"
+  },
+  {
+   "tag": "char-grid-transcription",
+   "items": 2,
+   "points": 16.0,
+   "kinds": {
+    "tool": 2
+   },
+   "vibes": {
+    "type as matter": 2
+   },
+   "top_addition": "tools/chargrid.py: given pitch and origin, classify each cell's ink against a small set of characters and print the rows as text for a glyphs system"
+  },
+  {
+   "tag": "glyph-line-formulas",
+   "items": 3,
+   "points": 16.0,
+   "kinds": {
+    "engine": 3
+   },
+   "vibes": {
+    "type as matter": 3
+   },
+   "top_addition": "`each` formulas on glyphs systems reading line, lines, letter, letters (offset, rotate, scale), as the strokes text generator already has"
+  },
+  {
+   "tag": "env-airbrush-bands",
+   "items": 3,
+   "points": 16.0,
+   "kinds": {
+    "engine": 3
+   },
+   "vibes": {
+    "chrome & bevel": 3
+   },
+   "top_addition": "env stops with per-band hardness and a bevel-only highlight band"
+  },
+  {
+   "tag": "segment-detect",
+   "items": 2,
+   "points": 16.0,
+   "kinds": {
+    "analysis": 2
+   },
+   "vibes": {
+    "colour bloom": 2
+   },
+   "top_addition": "a tool that fits straight tapered segments in a picture and prints each one's ends, radii and end colours as shape capsules"
+  },
+  {
+   "tag": "torn-shreds",
+   "items": 2,
+   "points": 14.0,
+   "kinds": {
+    "content": 1,
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 1,
+    "1-bit & stipple": 1
+   },
+   "top_addition": "scatter rags with a stipple fill placed over a blob"
+  },
+  {
+   "tag": "wander-paths",
+   "items": 3,
+   "points": 13.0,
+   "kinds": {
+    "engine": 3
+   },
+   "vibes": {
+    "paper & ink": 3
+   },
+   "top_addition": "strokes generator wander: { rect, count, steps, step, turn, momentum, seed, spill } emitting random-walk paths"
+  },
+  {
+   "tag": "image-emit-doc",
+   "items": 3,
+   "points": 12.0,
+   "kinds": {
+    "engine": 3
+   },
+   "vibes": {
+    "dust & smoke": 3
+   },
+   "top_addition": "particle systems in documents accept '@image' / '@layer' resources, so the texture emitter and imageForce2D work as data"
+  },
+  {
+   "tag": "shape-choreography",
+   "items": 1,
+   "points": 12.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "an sdf system as data: primitives with keyed params, smooth unions and a morph between shape lists (like the particles morph rule, for surfaces)"
+  },
+  {
+   "tag": "variation-sheet",
+   "items": 1,
+   "points": 12.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "a per-cell parameter table the bot fills by eye (module, pitch, size, threshold); about 20 s per cell, more than a 30-minute box"
+  },
+  {
+   "tag": "pattern-mapped-mesh",
+   "items": 1,
+   "points": 12.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "printLit style 'pattern' (the <pattern> bank in face-local uv, picked and turned per face) and a print option on instances/meshes in documents"
+  },
+  {
+   "tag": "weave-screen",
+   "items": 2,
+   "points": 12.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "1-bit & stipple": 2
+   },
+   "top_addition": "a <pattern> 'weave' (X crosses on a diagonal lattice) usable as a screen in errorDiffuse or amiga ('screen': pattern name)"
+  },
+  {
+   "tag": "type-shear",
+   "items": 2,
+   "points": 12.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "flat editorial": 2
+   },
+   "top_addition": "skew: [degx, degy] on the glyphs block and on the image system (one 2x2 matrix in their vertex shaders)"
+  },
+  {
+   "tag": "shape-extrude",
+   "items": 2,
+   "points": 12.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "flat editorial": 2
+   },
+   "top_addition": "extrude: { by: [dx, dy], fill } on a shape: draw the Minkowski sweep of the outline behind it"
+  },
+  {
+   "tag": "glyph-outline-points",
+   "items": 2,
+   "points": 12.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "type as matter": 2
+   },
+   "top_addition": "a strokes generator `{ shape: \"outline\", text, font, box, count }` returning each glyph's contour as a path (plus `chords: { step, count }` to join its points)"
+  },
+  {
+   "tag": "mask-sweep-extrude",
+   "items": 1,
+   "points": 12.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "type as matter": 1
+   },
+   "top_addition": "a post `sweep` (or drag `mode: \"sweep\"`): every pixel sums the source along the reverse direction up to `length` with a linear falloff, hard sides kept, additive"
+  },
+  {
+   "tag": "hand-shaded-pixels",
+   "items": 3,
+   "points": 12.0,
+   "kinds": {
+    "content": 3
+   },
+   "vibes": {
+    "chrome & bevel": 3
+   },
+   "top_addition": "amiga with the reference's 16 colours on 2 px cells; posterize the render to the ramp before quantizing"
+  },
+  {
+   "tag": "tone-field-recovery",
+   "items": 1,
+   "points": 12.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "op & warp": 1
+   },
+   "top_addition": "a tool that reads a line screen's local width back into a tone image (and its local offset into the heightfield), ready as layers"
+  },
+  {
+   "tag": "line-bundle",
+   "items": 3,
+   "points": 11.0,
+   "kinds": {
+    "engine": 3
+   },
+   "vibes": {
+    "paper & ink": 3
+   },
+   "top_addition": "strokes generator bundle: { spine: path | svg d, count, spacing: number | keys along the spine, start / end per line } giving offset curves"
+  },
+  {
+   "tag": "particle-depth-occlusion",
+   "items": 2,
+   "points": 11.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "dust & smoke": 2
+   },
+   "top_addition": "document particle systems take depthTest: true and draw against the depth a text3d, instances or sdf system wrote earlier in the frame"
+  },
+  {
+   "tag": "halftone-solid",
+   "items": 3,
+   "points": 11.0,
+   "kinds": {
+    "engine": 3
+   },
+   "vibes": {
+    "1-bit & stipple": 3
+   },
+   "top_addition": "halftone testing the 4 nearest cell centres (or the classic cosine spot function) so dots past 78 % merge and full ink prints solid"
+  },
+  {
+   "tag": "colour-along-path",
+   "items": 3,
+   "points": 11.0,
+   "kinds": {
+    "engine": 3
+   },
+   "vibes": {
+    "noir line": 3
+   },
+   "top_addition": "a strokes option colorAlong: { stops } that colours any path (generated or not) by its arc length"
+  },
+  {
+   "tag": "marks-to-data",
+   "items": 2,
+   "points": 11.0,
+   "kinds": {
+    "tool": 2
+   },
+   "vibes": {
+    "noir line": 2
+   },
+   "top_addition": "a boxes.py flag that writes each measured mark straight out as a shape item (box, circle or dot by size and aspect, with its colour)"
+  },
+  {
+   "tag": "repeat-along-path",
+   "items": 2,
+   "points": 11.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "op & warp": 2
+   },
+   "top_addition": "shape repeat: { path: [...points] | d: SVG, count, align: tangent, scale: [from, to] } placing copies along a drawn curve"
+  },
+  {
+   "tag": "glossy-heightfield",
+   "items": 2,
+   "points": 11.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "colour bloom": 2
+   },
+   "top_addition": "relief gloss: { roughness, specular, env stops } and albedo from a layer, so a height layer reads as liquid, latex or vinyl"
+  },
+  {
+   "tag": "wet-wash-texture",
+   "items": 1,
+   "points": 10.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 1
+   },
+   "top_addition": "paper gains per-ink granulate (pigment settling in the fibre) and salt (white starbursts where the wash is wet) plus a spatter emitter of drops"
+  },
+  {
+   "tag": "perspective-quad",
+   "items": 2,
+   "points": 10.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "paper & ink": 1,
+    "signal & glitch": 1
+   },
+   "top_addition": "image system corners: [[x, y] x4] (a homography) so a layer lands on a measured quad"
+  },
+  {
+   "tag": "glass-refraction",
+   "items": 1,
+   "points": 10.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "dust & smoke": 1
+   },
+   "top_addition": "a refract step: a layer seen through a height field or SDF skin (uv offset by its normal, fresnel rim, env highlight), as a post step with params"
+  },
+  {
+   "tag": "texture-content",
+   "items": 1,
+   "points": 10.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "a small pack of material textures (bubble wrap, foam, gravel, crumpled paper) in the collection for threshold maps"
+  },
+  {
+   "tag": "word-box-measure",
+   "items": 2,
+   "points": 10.0,
+   "kinds": {
+    "tool": 2
+   },
+   "vibes": {
+    "flat editorial": 2
+   },
+   "top_addition": "boxes.py words mode: group connected components into words by gap and print one glyphs box per word in reading order"
+  },
+  {
+   "tag": "motion-tracking",
+   "items": 1,
+   "points": 10.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "noir line": 1
+   },
+   "top_addition": "boxes.py track: fit circles (or follow marks) across a gif's frames and print them as keys per element"
+  },
+  {
+   "tag": "edge-lines",
+   "items": 1,
+   "points": 10.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "noir line": 1
+   },
+   "top_addition": "a post step 'edges' (Sobel on depth and normals, threshold, broken by noise) for anything that writes depth"
+  },
+  {
+   "tag": "glyph-outline-geometry",
+   "items": 1,
+   "points": 10.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "noir line": 1
+   },
+   "top_addition": "a strokes generator 'glyphPoints' (text, font, box, grow, count on the outline and inside) or glyphs output: 'contours' as paths"
+  },
+  {
+   "tag": "lidar-scan-emitter",
+   "items": 1,
+   "points": 10.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "signal & glitch": 1
+   },
+   "top_addition": "emitter shape 'raycast' { origin, elevations [...], steps, scene: SDF primitives as data } plus a colour-by-distance rule (colorRamp over distance from a point)"
+  },
+  {
+   "tag": "scene-layout",
+   "items": 2,
+   "points": 10.0,
+   "kinds": {
+    "content": 2
+   },
+   "vibes": {
+    "signal & glitch": 2
+   },
+   "top_addition": "author boxes and capsules by eye from frame 001; a depth-from-colour reading of the reference would place them"
+  },
+  {
+   "tag": "signal-ringing",
+   "items": 1,
+   "points": 10.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "signal & glitch": 1
+   },
+   "top_addition": "vhs 'ringing' { amp, frequency, decay } (an overshoot kernel along each line) or a ring step in the finishing kit"
+  },
+  {
+   "tag": "scan-sweep",
+   "items": 2,
+   "points": 10.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "signal & glitch": 1,
+    "scan & relief": 1
+   },
+   "top_addition": "a scan step over a history: row y reads frame t0 + y * speed, per-channel time offsets (the slit-scan family in documents)"
+  },
+  {
+   "tag": "letter-bitmap-transcription",
+   "items": 2,
+   "points": 10.0,
+   "kinds": {
+    "content": 2
+   },
+   "vibes": {
+    "type as matter": 2
+   },
+   "top_addition": "transcribe the ten distinct letters once as rows on a half-pitch grid and reuse them; pixelgrid.py cannot read outlined marks"
+  },
+  {
+   "tag": "layer-on-mesh",
+   "items": 1,
+   "points": 10.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "type as matter": 1
+   },
+   "top_addition": "instances `material.map: \"@layer\"` on the mesh's uv plus per-instance rotation formulas reading i and n (as strokes `each` does), and an emissive fresnel rim"
+  },
+  {
+   "tag": "motion-choreography-guess",
+   "items": 2,
+   "points": 10.0,
+   "kinds": {
+    "analysis": 2
+   },
+   "vibes": {
+    "type as matter": 2
+   },
+   "top_addition": "read the letters off a few frames by eye; the analyzer calls the motion 'pulse' and does not find the per-ball phase lag"
+  },
+  {
+   "tag": "letter-object-design",
+   "items": 1,
+   "points": 10.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "type as matter": 1
+   },
+   "top_addition": "transcribe the 4-6 most legible frames by hand and stand in the rest with simple isometric extrusions"
+  },
+  {
+   "tag": "over-under-weave",
+   "items": 1,
+   "points": 10.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "op & warp": 1
+   },
+   "top_addition": "strokes weave: true: find the crossings of the paths and alternate which one lies on top, as depth per segment"
+  },
+  {
+   "tag": "centreline-trace",
+   "items": 1,
+   "points": 10.0,
+   "kinds": {
+    "tool": 1
+   },
+   "vibes": {
+    "op & warp": 1
+   },
+   "top_addition": "a tool that skeletonises bands in a picture into smoothed centre-line paths with widths (hand.py's letter tracer, generalised to any mark)"
+  },
+  {
+   "tag": "orientation-mask",
+   "items": 1,
+   "points": 10.0,
+   "kinds": {
+    "tool": 1
+   },
+   "vibes": {
+    "op & warp": 1
+   },
+   "top_addition": "a tool that writes a region mask from a reference's local stripe orientation (two angles → black and white PNG) for an image system"
+  },
+  {
+   "tag": "heightfield-mesh",
+   "items": 1,
+   "points": 10.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "colour bloom": 1
+   },
+   "top_addition": "a surface system: a grid mesh displaced by a height layer or a noise formula, lit like instances, coloured by a gradient over position or height"
+  },
+  {
+   "tag": "rotated-box-measure",
+   "items": 2,
+   "points": 9.0,
+   "kinds": {
+    "tool": 2
+   },
+   "vibes": {
+    "paper & ink": 2
+   },
+   "top_addition": "boxes.py boxes ... --angle deg (measure ink boxes in a frame turned with the line) printing ready text items"
+  },
+  {
+   "tag": "dot-matrix-print",
+   "items": 2,
+   "points": 9.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "1-bit & stipple": 2
+   },
+   "top_addition": "a strokes 'printer' pen: dots at a fixed pitch along each path, snapped to a dpi grid, with ribbon ink variation"
+  },
+  {
+   "tag": "pixelgrid-to-doc",
+   "items": 3,
+   "points": 9.0,
+   "kinds": {
+    "tool": 3
+   },
+   "vibes": {
+    "1-bit & stipple": 3
+   },
+   "top_addition": "pixelgrid.py --doc writing a ready pixels sprite (runs per row, palette, origin) for a rect"
+  },
+  {
+   "tag": "measure-many",
+   "items": 2,
+   "points": 9.0,
+   "kinds": {
+    "tool": 2
+   },
+   "vibes": {
+    "signal & glitch": 2
+   },
+   "top_addition": "boxes.py 'shapes' mode that prints every flat mark as shape data (box, circle, polygon) ready to paste"
+  },
+  {
+   "tag": "brush-gesture",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 1
+   },
+   "top_addition": "strokes brush: { nib angle, contrast, bristles, dry } on any path (the lettering's broad nib and paper's dry, generalised), plus a gestures generator that scatters short stroke kinds over a rect"
+  },
+  {
+   "tag": "fractal-formula",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "dust & smoke": 1
+   },
+   "top_addition": "a small library of fractal distance estimators (mandelbulb, mandelbox, kifs) as sdf primitives, so a bot picks and tunes instead of writing one"
+  },
+  {
+   "tag": "wave-profile-fit",
+   "items": 2,
+   "points": 8.0,
+   "kinds": {
+    "analysis": 2
+   },
+   "vibes": {
+    "1-bit & stipple": 2
+   },
+   "top_addition": "the analyzer's radial profile per frame (it has one for the mean) so a keyed profile can be read off"
+  },
+  {
+   "tag": "flow-oriented-scatter",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "scatter orient: { flow: curl | noise | '@layer', scale, angle } and place.density from noise or a layer"
+  },
+  {
+   "tag": "lattice-transcription",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "none in the engine; the bot fits rows of balls by eye, accepting differences in the pattern"
+  },
+  {
+   "tag": "pixel-art-from-scan",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "tool": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "pixelgrid.py with a fitted, locally drifting grid (per-row phase) for scanned printouts"
+  },
+  {
+   "tag": "hollow-extrusion",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "text3d mask invert plus side.ramp along depth (stops front to back)"
+  },
+  {
+   "tag": "cloud-layout",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "a de-dithered tone map of a region (box-average the 1-bit cells) written as an image a piece can drift and re-dither"
+  },
+  {
+   "tag": "dash-field",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "flat editorial": 1
+   },
+   "top_addition": "a strokes generator 'field': grid cells, segment length, angle and second-family formulas of (x, y), envelope polygon; exact coverage comes free"
+  },
+  {
+   "tag": "scatter-gradient",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "flat editorial": 1
+   },
+   "top_addition": "scatter options sizeBy / densityBy (a linear or radial gradient over place.box) and a stroke per shape; or an outline option on instances"
+  },
+  {
+   "tag": "hull-outline",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "noir line": 1
+   },
+   "top_addition": "a strokes generator 'hull' (circles [[x, y, r]…], pad, smooth) whose inputs take drivers and rebuild per frame, or a shape field contour output usable as a dashed path"
+  },
+  {
+   "tag": "flow-fit",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "noir line": 1
+   },
+   "top_addition": "an analyzer measure of the per-region strand orientation over frames that a curl field's seed and offsets can be fitted to"
+  },
+  {
+   "tag": "pen-gesture",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "noir line": 1
+   },
+   "top_addition": "a strokes generator 'gesture' (seeded random movement plans, count, size, overlap, dots) or movement: {…} accepted on any path"
+  },
+  {
+   "tag": "scanline-displace",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "signal & glitch": 1
+   },
+   "top_addition": "a strokes generator 'raster' { rows, spacing, height: '@layer', amp, flow } whose points sample a layer, or a scanDisplace post step"
+  },
+  {
+   "tag": "worm-line-field",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "signal & glitch": 1
+   },
+   "top_addition": "reaction system 'vary' and anisotropy read from a layer ('@still' sets feed/kill and a diffusion direction), or hatch 'break' (lines cut into worms by noise) with direction from the image gradient"
+  },
+  {
+   "tag": "persistent-layer",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "signal & glitch": 1
+   },
+   "top_addition": "a document layer option 'keep': true (not cleared between frames; systems draw over it in order), reset at frame 0 for a seekable loop"
+  },
+  {
+   "tag": "cell-extrusion",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "scan & relief": 1
+   },
+   "top_addition": "instances placement on a tiling's edges with a per-instance height from noise (at: { edges: 'triangles', cell, height: field }), so the walls are lit meshes with shadows"
+  },
+  {
+   "tag": "lace-motifs",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "scan & relief": 1
+   },
+   "top_addition": "trace the lace's thread mask off the reference into a heightfield (a tone tracer), then relief as now"
+  },
+  {
+   "tag": "layer-perspective",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "type as matter": 1
+   },
+   "top_addition": "image system `quad: [[x, y] x 4]` (corner pinning) for layers and images"
+  },
+  {
+   "tag": "per-glyph-3d-transform",
+   "items": 2,
+   "points": 8.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "chrome & bevel": 2
+   },
+   "top_addition": "text3d `glyphs: [{ rotate, offset, scale }]` per-glyph overrides (one raymarch, letters as separate instances) instead of seven systems"
+  },
+  {
+   "tag": "differential-growth",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "op & warp": 1
+   },
+   "top_addition": "a growth system: a closed polyline whose nodes repel through a grid, spring to their neighbours and split long edges each step, drawn through strokes (CPU first, compute later)"
+  },
+  {
+   "tag": "ascii-field-glyphs",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "op & warp": 1
+   },
+   "top_addition": "asciiPass as a document post step with chars from a pixel font, chosen by a layer's channel (luma, angle or an index), on pixel-exact cells"
+  },
+  {
+   "tag": "octagonal-offset",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "op & warp": 1
+   },
+   "top_addition": "a metric option on distance outputs (glyphs output distance, shape output field, jumpFlood): euclid | chebyshev | octagon"
+  },
+  {
+   "tag": "row-height-wave",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "op & warp": 1
+   },
+   "top_addition": "a glyphs grid layout with per-column (or per-row) cell sizes from a formula, glyphs fitted to their cells; or an image-system remap by cumulative heights per column"
+  },
+  {
+   "tag": "cloth-folds",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "colour bloom": 1
+   },
+   "top_addition": "a fold field op: a heightfield from a few drawn crease lines (distance-based ridges with soft valleys), or a small cloth relaxation on a grid"
+  },
+  {
+   "tag": "voxel-volume",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "colour bloom": 1
+   },
+   "top_addition": "instances at: { lattice, where: a noise formula > threshold } (cull lattice cells by a field), so block volumes are a document"
+  },
+  {
+   "tag": "lit-ribbons",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "toner & grit": 1
+   },
+   "top_addition": "a strokes option that shades across the width (light on one side of the centre line, dark on the other, swapping where the path twists), so a blade reads folded"
+  },
+  {
+   "tag": "pattern-cell-grid",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "toner & grit": 1
+   },
+   "top_addition": "pixelgrid.py at cell size that classifies each cell by texture (flat ink, flat paper, rules at an angle, cross, mottle) and prints a grid of fill names"
+  },
+  {
+   "tag": "pixelgrid-palette",
+   "items": 2,
+   "points": 8.0,
+   "kinds": {
+    "tool": 2
+   },
+   "vibes": {
+    "pixel craft": 2
+   },
+   "top_addition": "pixelgrid.py: keep exact colours up to 36 (the pixels legend's 0-9a-z) before quantising, and a --doc flag that writes a ready pixels system"
+  },
+  {
+   "tag": "text-layout-control",
+   "items": 2,
+   "points": 7.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "paper & ink": 2
+   },
+   "top_addition": "glyphs justify honouring explicit line breaks (a 'lines' list or justify the last line too), so each measured line spans its box"
+  },
+  {
+   "tag": "branching-growth",
+   "items": 1,
+   "points": 7.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 1
+   },
+   "top_addition": "a strokes generator 'branch' (space colonisation or recursive split: seed, depth, spread, taper) filling a polygon or circle"
+  },
+  {
+   "tag": "notes-accidentals",
+   "items": 2,
+   "points": 7.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "paper & ink": 2
+   },
+   "top_addition": "notes tokens with an accidental prefix (e.g. '#q@4', 'bq@2', 'nq@5') drawn with the lettering's sharp, flat and natural"
+  },
+  {
+   "tag": "layer-slices",
+   "items": 2,
+   "points": 7.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "signal & glitch": 2
+   },
+   "top_addition": "image system 'slices' { rows: [[y0, y1], ...] | count, offset: a formula of i, n, phase } instead of one image system per band"
+  },
+  {
+   "tag": "event-transcription",
+   "items": 2,
+   "points": 7.0,
+   "kinds": {
+    "analysis": 2
+   },
+   "vibes": {
+    "signal & glitch": 2
+   },
+   "top_addition": "the trace lists per-frame large flat-colour regions (box, mean colour) so keys can be pasted"
+  },
+  {
+   "tag": "paint-texture",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 1
+   },
+   "top_addition": "a shape fill option 'paint' (directional brush streaks, coverage noise, dry edges) or a canvas preset for paper"
+  },
+  {
+   "tag": "line-web-transcription",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "paper & ink": 1
+   },
+   "top_addition": "an analyzer pass that returns long straight segments (Hough) with end points and widths, ready to paste as strokes paths"
+  },
+  {
+   "tag": "motion-blur",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "dust & smoke": 1
+   },
+   "top_addition": "instances blur: { shutter, samples } drawing each instance smeared along its flow direction, or a velocity-buffer blur post"
+  },
+  {
+   "tag": "fractional-grid-reader",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "tool": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "pixelgrid.py --k accepting a fractional pitch and a phase per axis (sample cell centres at phase + (i + 0.5) * k)"
+  },
+  {
+   "tag": "print-on-forms-doc",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "a print option on the instances and sdf systems (printLit stipple, hatch, outline as data)"
+  },
+  {
+   "tag": "page-photo",
+   "items": 2,
+   "points": 6.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "1-bit & stipple": 1,
+    "flat editorial": 1
+   },
+   "top_addition": "a 4-corner perspective transform on the image system plus paper light"
+  },
+  {
+   "tag": "dense-diagram-authoring",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "tool": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "boxes.py tracing each petal's outline as a polygon from a dark-region mask"
+  },
+  {
+   "tag": "crumpled-mesh",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "a mesh primitive 'crumple' (subdivided sheet folded by noise, flat-shaded) and 'drape' (a plane sagging over a shape)"
+  },
+  {
+   "tag": "hidden-text-reading",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "none: read the fragments across all 25 frames, else stand-in words"
+  },
+  {
+   "tag": "type-on-path",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "flat editorial": 1
+   },
+   "top_addition": "a glyphs motion 'path' (polyline or spiral r(theta) = a + b theta, start, spacing) generalising the existing 'arc' motion"
+  },
+  {
+   "tag": "graph-layout",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "flat editorial": 1
+   },
+   "top_addition": "a strokes generator 'graph': hubs [[x, y, count, spread]], links per node, seeded force layout iterations, edge and node pens"
+  },
+  {
+   "tag": "drainage-flow",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "noir line": 1
+   },
+   "top_addition": "a particles rule 'downhill' (descend a noise height field: scale, octaves, strength) or a document example binding a noise layer to imageForce2D"
+  },
+  {
+   "tag": "cloth-sim",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "noir line": 1
+   },
+   "top_addition": "a 'cloth' document system (grid size, pins, pulls with drivers, iterations) whose rows and columns feed a strokes system"
+  },
+  {
+   "tag": "image-morph",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "signal & glitch": 1
+   },
+   "top_addition": "a morph step between two layers: both pushed along a shared noise flow toward each other while the mix runs (warp with two sources)"
+  },
+  {
+   "tag": "video-feedback",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "signal & glitch": 1
+   },
+   "top_addition": "a feedback system in documents: the previous frame transformed (zoom, rotate, offset, hue shift, decay) and mixed under the new one"
+  },
+  {
+   "tag": "primitive-detection",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "signal & glitch": 1
+   },
+   "top_addition": "boxes.py or the trace lists circles with their spoke counts and ring radii, and every line fan's convergence (convergence already does the fans)"
+  },
+  {
+   "tag": "paint-wash",
+   "items": 2,
+   "points": 6.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "scan & relief": 2
+   },
+   "top_addition": "shape fill 'wash' { angle, streak, amount, scale } or paper 'streaks' with an angle; today a three-line shader layer"
+  },
+  {
+   "tag": "drawing-transcription",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "scan & relief": 1
+   },
+   "top_addition": "trace the dotted stitch lines by eye with boxes.py line probes; a polyline tracer for light lines on dark would speed it"
+  },
+  {
+   "tag": "glyph-partial-fill",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "type as matter": 1
+   },
+   "top_addition": "a glyphs `fillLevel` (share of the cap height filled from the baseline, outline above), drivable per line by a formula"
+  },
+  {
+   "tag": "letter-segment-geometry",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "type as matter": 1
+   },
+   "top_addition": "read the letters by eye and draw each as 4-8 polygons (a vectorizer would make it data)"
+  },
+  {
+   "tag": "heightfield-lift",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "type as matter": 1
+   },
+   "top_addition": "a particle rule `lift: { tex: \"@height\", amount }` on storeHome particles (or instances `at: { image }` with `lift`)"
+  },
+  {
+   "tag": "stamped-stroke",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "type as matter": 1
+   },
+   "top_addition": "a strokes `stamp: { spacing, size: [from, to], opacity }` option (each path drawn as dots), so a hatch is data"
+  },
+  {
+   "tag": "path-from-picture",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "tool": 1
+   },
+   "vibes": {
+    "type as matter": 1
+   },
+   "top_addition": "a tool that skeletonizes a band in a frame into a smooth polyline (and dates each point by the frame it first appears)"
+  },
+  {
+   "tag": "warp-mask",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "type as matter": 1
+   },
+   "top_addition": "warp `mask: \"@layer\"` (luma scales amp per pixel), as drag already has"
+  },
+  {
+   "tag": "world-width-strokes",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "op & warp": 1
+   },
+   "top_addition": "strokes space 'world' with the width in world units (scaled by 1 / depth each frame), so grids, wire rooms and terrains thin with distance as data"
+  },
+  {
+   "tag": "copier-motion-smear",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "op & warp": 1
+   },
+   "top_addition": "a copyGeneration option for an original that moves or lifts during the scan: a mask of lift (light, blurred) and a drag along the paper path inside it"
+  },
+  {
+   "tag": "maze-transcription",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "op & warp": 1
+   },
+   "top_addition": "pixelgrid.py on the downscaled maze region into a pixels sprite (rows + legend)"
+  },
+  {
+   "tag": "xor-fill",
+   "items": 2,
+   "points": 6.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "op & warp": 1,
+    "colour bloom": 1
+   },
+   "top_addition": "a 'difference' blend for shape and glyphs systems (or an even-odd fill across all of a shape system's contours)"
+  },
+  {
+   "tag": "tube-along-path",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "op & warp": 1
+   },
+   "top_addition": "instances or a mesh system with mesh: 'tube' along a path or a strokes generator (knot, spiral), radius, drawn flat with depth so strokes occlude: true hide behind it"
+  },
+  {
+   "tag": "hidden-line-stack",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "op & warp": 1
+   },
+   "top_addition": "strokes fill: 'below' (or 'above'): each path paints the ground colour under itself before its line, in document order, so later paths occlude earlier ones"
+  },
+  {
+   "tag": "bent-plane-mesh",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "colour bloom": 1
+   },
+   "top_addition": "an instances mesh 'page' (a plane curled along one axis by a parameter), so books, ribbons and curved sheets are data"
+  },
+  {
+   "tag": "sdf-document-system",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "colour bloom": 1
+   },
+   "top_addition": "an sdf system in documents: a scene from primitives plus a displacement formula, outputs colour, silhouette or normal into layers"
+  },
+  {
+   "tag": "rd-advect",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "colour bloom": 1
+   },
+   "top_addition": "reaction system flow: [vx, vy] px per step (or a flow layer) applied between steps, so patterns drip or stream in a document"
+  },
+  {
+   "tag": "pattern-on-bent-strip",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "toner & grit": 1
+   },
+   "top_addition": "a shape field mode for open paths that writes (u along, v across, a tilt factor from curvature) so <pattern> or a lattice shader can be laid on a bent ribbon without hand WGSL"
+  },
+  {
+   "tag": "collage-layer-misregister",
+   "items": 2,
+   "points": 6.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "toner & grit": 2
+   },
+   "top_addition": "collage layer option misregister { r, g, b } (today it is one step for the finished board), so each pasted piece keeps its own plates"
+  },
+  {
+   "tag": "photographed-object",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 1
+   },
+   "top_addition": "a 'spread' shape preset or recipe: two pages with gutter shading, page-stack edges and paper light"
+  },
+  {
+   "tag": "low-res-source",
+   "items": 2,
+   "points": 5.0,
+   "kinds": {
+    "content": 2
+   },
+   "vibes": {
+    "paper & ink": 2
+   },
+   "top_addition": "a larger scan of the page in the collection"
+  },
+  {
+   "tag": "show-through",
+   "items": 3,
+   "points": 5.0,
+   "kinds": {
+    "engine": 3
+   },
+   "vibes": {
+    "paper & ink": 3
+   },
+   "top_addition": "paper showThrough: '@layer' (mirror, blur and multiply a reverse-page layer under the ink); content stays stand-in text"
+  },
+  {
+   "tag": "pattern-fill-shapes",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 1
+   },
+   "top_addition": "shape fill: { pattern: 'stipple' | 'dots' | 'grain' | any <pattern> name, scale, tone } so a polygon prints as a stippled blot"
+  },
+  {
+   "tag": "ink-bursts",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 1
+   },
+   "top_addition": "a branching rays generator (rays whose strands fork and thin outward) or a radial DLA rule depositing into a trail"
+  },
+  {
+   "tag": "rule-reading",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "paper & ink": 1
+   },
+   "top_addition": "an analyzer note per column: the x of the coloured squares by row (a column profile), from which period and phase follow"
+  },
+  {
+   "tag": "fold-pattern",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "dust & smoke": 1
+   },
+   "top_addition": "none: seeded noise gives the same family, not the same folds"
+  },
+  {
+   "tag": "sphere-packing",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "dust & smoke": 1
+   },
+   "top_addition": "instances at: { pack: { boxes | sdf, radius } } placing non-overlapping balls by dart throwing plus a few relax steps"
+  },
+  {
+   "tag": "world-anchored-labels",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "dust & smoke": 1
+   },
+   "top_addition": "glyphs and strokes text take anchor: [x, y, z] in world space (projected each frame, size in px)"
+  },
+  {
+   "tag": "texture-morph",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "an image system with a second src and a noise-thresholded dissolve driver, already sayable as a shader system"
+  },
+  {
+   "tag": "dither-kernel-fit",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "the analyzer dithering a grey region of the reference with each kernel and reporting the closest (texture statistics of runs and isolated dots)"
+  },
+  {
+   "tag": "image-stretch-profile",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "an image system 'stretch' option: a keyed or drawn curve of height per column (curves.js), sampled in the shader"
+  },
+  {
+   "tag": "grid-projected-points",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "an emitter shape 'depth' (image + depth map → points on a lattice in the image plane)"
+  },
+  {
+   "tag": "dot-cell-screen",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "amiga (or errorDiffuse) 'dot' option drawing each cell as a disc of the cell's colour on the ground colour"
+  },
+  {
+   "tag": "pattern-posterize",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "a post 'patternize' step: bands [t0, t1, …] each mapped to a <pattern> name, scale and angle"
+  },
+  {
+   "tag": "body-text",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "flat editorial": 1
+   },
+   "top_addition": "stand-in German paragraphs set with glyphs maxWidth and align justify (both exist) in the measured columns; real text only if transcribed"
+  },
+  {
+   "tag": "motion-trail",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "flat editorial": 1
+   },
+   "top_addition": "a trail option on a layer (previous frame times decay plus the current one) usable by glyphs and image systems"
+  },
+  {
+   "tag": "pixel-snap",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "noir line": 1
+   },
+   "top_addition": "a dots option snap: 1 that rounds each dot to the pixel grid after its motion (1-bit art)"
+  },
+  {
+   "tag": "height-collide",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "noir line": 1
+   },
+   "top_addition": "a bounds rule 'heightCollide' (a height formula or a heightfield layer) next to planeCollide"
+  },
+  {
+   "tag": "cell-glyph-screen",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "signal & glitch": 1
+   },
+   "top_addition": "pixelate shape 'dash' (a rounded bar per cell with its own aspect and gap), so a band layer becomes the dash screen without WGSL"
+  },
+  {
+   "tag": "drag-seam-folds",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "signal & glitch": 1
+   },
+   "top_addition": "drag tears with a bend: upstream streaks deflect along the tear over a few px and the lip carries a hue ramp (tears { bend, lipHue })"
+  },
+  {
+   "tag": "colour-placement",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "signal & glitch": 1
+   },
+   "top_addition": "the trace exports a coarse colour field (e.g. 16 x 8 mean colours) that the dot palette samples (paletteBy 'image' from a tiny layer)"
+  },
+  {
+   "tag": "sdf-system",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "scan & relief": 1
+   },
+   "top_addition": "registerSystemType('sdf', …) wrapping ctx.sdf: { scene, material, lights, shadows, ao, camera } as data"
+  },
+  {
+   "tag": "distance-smooth-union",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "type as matter": 1
+   },
+   "top_addition": "a `smooth` (smin radius px) blend on the shape system that also reads a glyph distance layer (`union: \"@R\"`), or a post `metaball` step over two distance layers"
+  },
+  {
+   "tag": "drum-wrap",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "type as matter": 1
+   },
+   "top_addition": "a glyphs `cylinder: { axis: \"x\", radius, turn }` placement (per-line stretch by cos theta), or document text3d `bendAxis: \"x\"` for flat-shaded rows"
+  },
+  {
+   "tag": "tiny-text-moire",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "type as matter": 1
+   },
+   "top_addition": "glyphs mode 'bitmap' at 1-4 px rows; match the lens's outline, accept a different interference inside"
+  },
+  {
+   "tag": "blocky-displace",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "type as matter": 1
+   },
+   "top_addition": "warp `field: \"blocks\"` (noise quantized to cells of n px, mixed with smooth noise)"
+  },
+  {
+   "tag": "shape-per-copy-motion",
+   "items": 2,
+   "points": 5.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "op & warp": 2
+   },
+   "top_addition": "each / per formulas reading i, n, col, row on shape repeat copies, as strokes have"
+  },
+  {
+   "tag": "stroke-stripes",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "op & warp": 1
+   },
+   "top_addition": "strokes stripes: { count, colors, widths } that splits a stroke's width into lengthwise bands (the across-stroke coordinate is already computed for coverage)"
+  },
+  {
+   "tag": "shape-clip",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "op & warp": 1
+   },
+   "top_addition": "a clip: rect | polygon key on any shape (rays inside a box become one shape instead of 20 clipped wedges)"
+  },
+  {
+   "tag": "local-convergence",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "op & warp": 1
+   },
+   "top_addition": "boxes.py or analyze.py: convergence per region (inside a given rect), returning centre, ray count and duty"
+  },
+  {
+   "tag": "tube-surface-lines",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "op & warp": 1
+   },
+   "top_addition": "strokes generator knot / curve with tube: { radius, angles: [deg...] } emitting the surface lines in world space"
+  },
+  {
+   "tag": "stroke-vertex-displace",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "op & warp": 1
+   },
+   "top_addition": "strokes displace: a formula of (x, y, i, n, phase) applied to every point on the GPU each frame, so line fields bend as data"
+  },
+  {
+   "tag": "fold-layout",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "colour bloom": 1
+   },
+   "top_addition": "place the main ridge and the 4-5 largest folds as drawn curves added to the noise height"
+  },
+  {
+   "tag": "edge-preserving-blur",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "colour bloom": 1
+   },
+   "top_addition": "post kuwahara / bilateral (radius, sharpness) so a photo melts into flat soft fields with crisp feature edges"
+  },
+  {
+   "tag": "collage-polygon-cut",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "toner & grit": 1
+   },
+   "top_addition": "collage layer mask { polygon: [[x, y], ...] } with the rect mask's scissor edge, instead of a shape system drawing one mask layer per fragment"
+  },
+  {
+   "tag": "scatter-density-ramp",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "toner & grit": 1
+   },
+   "top_addition": "scatter place.density: a ramp or a layer's luma that sets where shapes land and how big they are"
+  },
+  {
+   "tag": "table-layout",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 1
+   },
+   "top_addition": "a strokes text 'table' item: column x positions, row pitch, a list of rows; each cell written at its slot"
+  },
+  {
+   "tag": "fractal-outline",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 1
+   },
+   "top_addition": "shape polygon edge: { fractal: [depth, octaves, seed] } (midpoint displacement along the outline) so a bot can cut new coastlines"
+  },
+  {
+   "tag": "typewriter-strike",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 1
+   },
+   "top_addition": "glyphs grid: { text, cols, rows, pitch, lineHeight } with strike jitter { offset, ink, ribbon } so a typed page is one system"
+  },
+  {
+   "tag": "spiral-arms",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "dust & smoke": 1
+   },
+   "top_addition": "a birth density by a spiral pattern (paletteBy: 'spiral' with arms and pitch, alpha 0 between arms), or an inline emit rule"
+  },
+  {
+   "tag": "emissive-light-spill",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "dust & smoke": 1
+   },
+   "top_addition": "deposit emissive particles into a trailField and a colour rule that adds the field's value to each particle (rule colorByField with tex and gain)"
+  },
+  {
+   "tag": "instance-meshes",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "dust & smoke": 1
+   },
+   "top_addition": "instances take compound primitives (a 'nail' or { parts: [cylinder, disc] }) or a small inline mesh"
+  },
+  {
+   "tag": "type-decode",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "dust & smoke": 1
+   },
+   "top_addition": "a glyphs motion { type: 'decode', progress, charset, stagger } that shows random glyphs per letter until each settles"
+  },
+  {
+   "tag": "fire-shade",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "dust & smoke": 1
+   },
+   "top_addition": "a particle shade 'fire' (blackbody colour by age/temperature, additive core fading into premultiplied smoke) in one system"
+  },
+  {
+   "tag": "ground-shadow",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "dust & smoke": 1
+   },
+   "top_addition": "the shadow map projected onto a receiver plane (shadow.ground: { y, opacity })"
+  },
+  {
+   "tag": "path-emitter",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "dust & smoke": 1
+   },
+   "top_addition": "an emitter shape 'path' taking points (with smooth/tension as strokes paths do) and births along its length with a radius profile"
+  },
+  {
+   "tag": "canvas-ground",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "paper with a canvas fibre option (two crossed fibre angles) or a short shader layer"
+  },
+  {
+   "tag": "flow-recovery",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "the analyzer's orientation field per region (a coarse grid of local angles) to steer a flow"
+  },
+  {
+   "tag": "stamp-along-path",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "shape repeat { along: path d or points, step px, orient: fixed | tangent }"
+  },
+  {
+   "tag": "per-letter-modules",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "tool": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "none beyond careful measuring; boxes.py per letter for module pitch and size"
+  },
+  {
+   "tag": "layer-camera",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "a camera option per world-space system (instances, strokes space world) drawing into its own layer"
+  },
+  {
+   "tag": "field-recovery",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "a low-pass colour map of the reference (blur past the screen period) printed as a few feathered shapes"
+  },
+  {
+   "tag": "texture-screen",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "errorDiffuse or threshold with screen: '@layer' (the layer's luma as the threshold matrix)"
+  },
+  {
+   "tag": "logo-content",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "flat editorial": 1
+   },
+   "top_addition": "stand-ins from shape stars and a serif glyphs line at the measured boxes"
+  },
+  {
+   "tag": "vanishing-point",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "flat editorial": 1
+   },
+   "top_addition": "convergence from polygon edges: fit the point the wall edges of flat colour regions meet"
+  },
+  {
+   "tag": "cell-grid-read",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "flat editorial": 1
+   },
+   "top_addition": "a boxes.py cells mode: given a pitch and origin, print per cell presence, fill share and the fill's chord angle"
+  },
+  {
+   "tag": "hand-loops",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "noir line": 1
+   },
+   "top_addition": "a handCircle option (or a 'loop' generator) that bends the loop toward a given ellipse or polygon of control points with wobble"
+  },
+  {
+   "tag": "world-arrows",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "noir line": 1
+   },
+   "top_addition": "arrow: 'end' for space: 'world' strokes, the head built in the screen plane after projection"
+  },
+  {
+   "tag": "vector-glyphs",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "noir line": 1
+   },
+   "top_addition": "a world strokes generator 'arrows' (lattice, flow: curl | noise | radial, length by magnitude) that can drift with the loop"
+  },
+  {
+   "tag": "sdf-clip-caps",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "noir line": 1
+   },
+   "top_addition": "a clip option on ctx.sdf scenes (near plane or any plane) that shades the cut face with its own material"
+  },
+  {
+   "tag": "row-fray",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "signal & glitch": 1
+   },
+   "top_addition": "warp with a per-row displacement that grows away from a mask edge (amp from a distance field), or keep it inline"
+  },
+  {
+   "tag": "signal-trace-generator",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "signal & glitch": 1
+   },
+   "top_addition": "strokes generator 'signal' { axis, amp, octaves, burst, period, scroll } that writes the points itself"
+  },
+  {
+   "tag": "bivariate-gradient",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "signal & glitch": 1
+   },
+   "top_addition": "shape fill gradient 'corners' { tl, tr, bl, br } (bilinear in OKLab) and the same as a 2D gradientMap over two channels"
+  },
+  {
+   "tag": "pixel-sorting",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "signal & glitch": 1
+   },
+   "top_addition": "a pixelSort / stretch step: per column or row, intervals bounded by a luma threshold, sorted or filled with their first pixel"
+  },
+  {
+   "tag": "spiral-gradient",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "signal & glitch": 1
+   },
+   "top_addition": "conic gradient 'twist' (degrees per px of radius) on shape fills; its angle already takes a driver"
+  },
+  {
+   "tag": "line-field-texture",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "signal & glitch": 1
+   },
+   "top_addition": "a pattern id 'ridges' (period, wobble, angle field) usable in shader extra and collage fills, or strokes flow lines drawn into a multiply layer"
+  },
+  {
+   "tag": "object-track",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "signal & glitch": 1
+   },
+   "top_addition": "the trace tracks the largest moving rectangle per frame (box per frame) so the path pastes as keys"
+  },
+  {
+   "tag": "crater-field",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "scan & relief": 1
+   },
+   "top_addition": "a field generator 'craters' { count, sizes, rim, seed } writing a height layer for relief"
+  },
+  {
+   "tag": "thread-strand",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "scan & relief": 1
+   },
+   "top_addition": "strokes 'thread' look (twist highlights along the stroke, an offset soft shadow) or strokes into a height layer for relief (works today, slower to tune)"
+  },
+  {
+   "tag": "sdf-in-documents",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "chrome & bevel": 1
+   },
+   "top_addition": "an `sdf` document system (map and material WGSL strings, lights, env) like the shader system"
+  },
+  {
+   "tag": "brand-marks",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "colour bloom": 1
+   },
+   "top_addition": "neutral stand-in marks; a brand's logo is not copied"
+  },
+  {
+   "tag": "brush-edge",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "colour bloom": 1
+   },
+   "top_addition": "paper: an emulsion edge drawn with a brush (bristle streaks along a direction, ragged ends) as an option, or a strokes layer of dry-brush paths fed to the pink ink"
+  },
+  {
+   "tag": "scatter-circles",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "toner & grit": 1
+   },
+   "top_addition": "a scatter kind 'disc' / 'ring' (sizes leaning small) so foam is data instead of a Voronoi shader"
+  },
+  {
+   "tag": "slit-scan-sweep",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "toner & grit": 1
+   },
+   "top_addition": "an image system option that samples a layer moved by a driver at a time that varies along the sweep axis (row k sees time t0 + k * dt)"
+  },
+  {
+   "tag": "cross-stitch",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "pixel craft": 1
+   },
+   "top_addition": "a post 'stitch' step: block-average a masked region, quantise to a thread palette, draw X stitches with sheen per block (pixelate + crosses pattern + light)"
+  },
+  {
+   "tag": "drawn-figure",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "paper & ink": 1
+   },
+   "top_addition": "a small stick-figure generator (scribble with a head dot, seeded) or traced marks"
+  },
+  {
+   "tag": "freehand-whorls",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 1
+   },
+   "top_addition": "a whorl generator: nested wobbling loops around a core with a noise-bent axis (handCircle rings with drift)"
+  },
+  {
+   "tag": "symbol-stamp",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 1
+   },
+   "top_addition": "strokes / shape symbols: { name: paths } plus place: [{ symbol, at, rotate, scale }]"
+  },
+  {
+   "tag": "ink-splat",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 1
+   },
+   "top_addition": "shape splat: { at, r, spikes, length: [min, max], taper, seed } (a star whose spikes vary per seed)"
+  },
+  {
+   "tag": "mid-arrow",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 1
+   },
+   "top_addition": "strokes arrow: { at: 0.5 } (a head placed at a share of the path's length, along its tangent)"
+  },
+  {
+   "tag": "granular-pile",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "dust & smoke": 1
+   },
+   "top_addition": "collideParticles plus gravity and planeCollide settle heaps; a worked recipe for pouring and freezing heaps would make it data"
+  },
+  {
+   "tag": "stream-placement",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "dust & smoke": 1
+   },
+   "top_addition": "instances at: { stream: { from, steps, spread, flow } } seeding points along an integrated curl streamline"
+  },
+  {
+   "tag": "light-keys",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "dust & smoke": 1
+   },
+   "top_addition": "the analyzer estimates the key light direction per frame from shading (bright rim side), as keys for shadow.light"
+  },
+  {
+   "tag": "region-rules",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "dust & smoke": 1
+   },
+   "top_addition": "any rule takes a region: { sphere | box | cylinder } (or a 'where' WGSL condition) so it acts only there"
+  },
+  {
+   "tag": "world-line-generators",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "dust & smoke": 1
+   },
+   "top_addition": "strokes generators in world space for scattered polygons on a surface (polygon with sides, count, on: disc/sphere)"
+  },
+  {
+   "tag": "tiny-marks",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "boxes.py on a crop to measure mark pitch, length and lean, then a per-mark jitter from those numbers"
+  },
+  {
+   "tag": "light-fit",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "the analyzer fitting a lit primitive's light vector and phase from the dark-side share per frame"
+  },
+  {
+   "tag": "scatter-stroke-fill",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "scatter fill outline: width px (a stroked shape), next to the existing pattern fills"
+  },
+  {
+   "tag": "finish-mask",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "finish system mask: '@layer' (luma, invert) multiplying its result"
+  },
+  {
+   "tag": "soft-pixel-grid",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "pixel_grid detection on a thresholded copy, so a blurred upscale still reports its ~6 px cells"
+  },
+  {
+   "tag": "jpeg-1bit-cleanup",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "tool": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "pixelgrid.py thresholding the cell average instead of the centre sample (--mode mean)"
+  },
+  {
+   "tag": "frame-skip-timing",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "the analyzer estimating rotation per frame for 3D lattices (it reports flicker here)"
+  },
+  {
+   "tag": "palette-keys",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "the analyzer's mean colour per frame as keys a grade or gradientMap driver can follow"
+  },
+  {
+   "tag": "heap-density",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "compare.py's region map read per ring of the heap to set count and stencil share by radius"
+  },
+  {
+   "tag": "pattern-by-mask",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "a shape or finish fill { pattern, by: '@mask', patterns: [ground, figure] }"
+  },
+  {
+   "tag": "multi-ink-halftone",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "halftone inks: [{ colour, from: '@layer', angle }] multiplied like paper's inks"
+  },
+  {
+   "tag": "boxes-merge",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "tool": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "boxes.py contours mode (outline polygons and holes, not bounding boxes)"
+  },
+  {
+   "tag": "iso-contours",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "noir line": 1
+   },
+   "top_addition": "a strokes generator 'contours' (noise or a layer, levels, clip polygon) using marching squares"
+  },
+  {
+   "tag": "edge-smear",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "signal & glitch": 1
+   },
+   "top_addition": "drag mask from an edge detector (a 'mask: edges' option) so the drag runs only off edges"
+  },
+  {
+   "tag": "flow-field-layer",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "signal & glitch": 1
+   },
+   "top_addition": "a 'field' system (or shape output) that writes a vortex / curl / noise direction layer as data for drag flow"
+  },
+  {
+   "tag": "shape-trim",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "type as matter": 1
+   },
+   "top_addition": "`trim: [0, t]` on shape paths and polylines, as strokes have"
+  },
+  {
+   "tag": "shape-texture-fill",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "op & warp": 1
+   },
+   "top_addition": "shape fill: { pattern | image: '@layer' } as collage fills have, so tiles and rays stay data and carry a texture"
+  },
+  {
+   "tag": "rays-swirl",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "op & warp": 1
+   },
+   "top_addition": "shape rays: a twist (degrees per px of radius) and a drivable origin"
+  },
+  {
+   "tag": "masked-pattern-fill",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "op & warp": 1
+   },
+   "top_addition": "a finish or shape fill { pattern: rules45 | rules90, mask: '@layer' } so two screens split by a mask need no WGSL"
+  },
+  {
+   "tag": "dye-run-profile",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "colour bloom": 1
+   },
+   "top_addition": "values: a narrower yellow mask or a bleed on the blue (chemigram-run's note), kMax ~6 in orb-bleed"
+  },
+  {
+   "tag": "light-on-albedo",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "colour bloom": 1
+   },
+   "top_addition": "a 'light' blend for shape systems: dst x (1 + src x gain), so coloured light patches keep the ground's texture"
+  },
+  {
+   "tag": "mid-path-arrows",
+   "items": 1,
+   "points": 2.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 1
+   },
+   "top_addition": "strokes arrow positions along arc length, e.g. arrowAt: [0.35, 0.8]; today: split the path at each head"
+  },
+  {
+   "tag": "path-ticks",
+   "items": 1,
+   "points": 2.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 1
+   },
+   "top_addition": "a strokes option ticks: { every, length, side } on any path (normals at arc-length steps); today the bot computes them"
+  },
+  {
+   "tag": "lettering-fractions",
+   "items": 1,
+   "points": 2.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 1
+   },
+   "top_addition": "lettering of Unicode vulgar fractions as small raised and lowered digits"
+  },
+  {
+   "tag": "ink-stacking",
+   "items": 1,
+   "points": 2.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 1
+   },
+   "top_addition": "paper with three-plus inks (inks: ['#..' x6] from several masks) so crossings darken like felt pen; today: blend multiply per system"
+  },
+  {
+   "tag": "param-curve",
+   "items": 1,
+   "points": 2.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 1
+   },
+   "top_addition": "strokes generator curve: { x: '=…', y: '=…', t: [t0, t1], each: [values] } emitting one path per value (families of formula curves)"
+  },
+  {
+   "tag": "subsurface",
+   "items": 1,
+   "points": 2.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "dust & smoke": 1
+   },
+   "top_addition": "a wrap/translucency term in the lit material (material.translucency, colour)"
+  },
+  {
+   "tag": "photo-cast",
+   "items": 1,
+   "points": 2.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "paper light plus a 0.4 blur over the pixels layer; values only"
+  },
+  {
+   "tag": "upscale-softness",
+   "items": 1,
+   "points": 2.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "a pixelScale step with a bilinear option (render at 77 px, enlarge with the gif's filter) instead of blur 0.25"
+  },
+  {
+   "tag": "shape-per-element",
+   "items": 1,
+   "points": 2.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "flat editorial": 1
+   },
+   "top_addition": "each and per on the shape system, as strokes already have (i, n, phase)"
+  },
+  {
+   "tag": "contour-bands",
+   "items": 1,
+   "points": 2.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "signal & glitch": 1
+   },
+   "top_addition": "gradientMap 'repeat' n (cycle the stops n times over a luma range)"
+  },
+  {
+   "tag": "per-glyph-font",
+   "items": 1,
+   "points": 2.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "type as matter": 1
+   },
+   "top_addition": "glyphs `glyphs: [{ font }]` per-glyph overrides (or a `fonts` list picked by a formula of i and input.pointer)"
+  },
+  {
+   "tag": "glyph-gradient-fill",
+   "items": 1,
+   "points": 2.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "chrome & bevel": 1
+   },
+   "top_addition": "glyphs `fill: { linear, stops }` (shape paint on glyphs) instead of a shader mask"
+  },
+  {
+   "tag": "analysis-false-staves",
+   "items": 1,
+   "points": 2.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "op & warp": 1
+   },
+   "top_addition": "analyze.py: run convergence on grid families separately and reject staff fits where lines run edge to edge with equal spacing on both axes"
+  },
+  {
+   "tag": "airbrush-clouds",
+   "items": 1,
+   "points": 2.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "op & warp": 1
+   },
+   "top_addition": "feathered ellipses with a violet gradient underside, placed by eye"
+  },
+  {
+   "tag": "slice-and-slide",
+   "items": 1,
+   "points": 2.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "toner & grit": 1
+   },
+   "top_addition": "an image-system or post option slices { axis, widths | count, offsets | jitter } so a strip shift is one value instead of 12 collage layers"
+  },
+  {
+   "tag": "lettering-greek",
+   "items": 1,
+   "points": 1.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "paper & ink": 1
+   },
+   "top_addition": "add the Greek capitals to the lettering's single-stroke alphabet"
+  },
+  {
+   "tag": "scan-softness",
+   "items": 1,
+   "points": 1.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "paper with tone and a 0.2-0.3 blur, already there; just measure it"
+  },
+  {
+   "tag": "layer-wipe",
+   "items": 1,
+   "points": 1.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "a mask or window option on the finish system ([x0, y0, x1, y1], drivable) so it dithers only above a line"
+  },
+  {
+   "tag": "per-shape-formulas",
+   "items": 1,
+   "points": 0.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "type as matter": 1
+   },
+   "top_addition": "shape `each` / `per` formulas reading i, n and input.pointer (as strokes have), so one expression reshapes the grid"
+  },
+  {
+   "tag": "generative-seed-match",
+   "items": 3,
+   "points": 0.0,
+   "kinds": {
+    "analysis": 3
+   },
+   "vibes": {
+    "type as matter": 3
+   },
+   "top_addition": "none: match density, angle spread and darkness per letter by eye; the comparer's region map will not match line for line"
+  }
+ ]
+}

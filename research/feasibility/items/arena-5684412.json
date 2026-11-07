@@ -1,0 +1,24 @@
+{
+  "id": "arena-5684412",
+  "bot": 6,
+  "family": "line-geometry",
+  "kind": "embed",
+  "vibe": ["noir line", "paper & ink"],
+  "what": "Video preview of a pen plotter: an aluminium arm holds a white pen over black card clipped to a board on a wooden desk, drawing a disc filled with wavy contour lines like a topographic globe.",
+  "process": "Contour lines of a noise field clipped to a disc are plotted live in white ink on black card, filmed with the machine in shot.",
+  "systems": ["only the drawing: strokes contour paths (marching squares of a noise field, computed by a script) clipped to a disc, white on black, trim with stagger 1 and pace 'length' to plot it on", "paper step (white ink on black card)", "the footage (desk, plotter arm, perspective, sound icon) is not reproducible"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "not-yet",
+  "expected_score": 15,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the footage: a plotter, a desk and the card filmed in perspective", "tag": "video-footage", "kind": "content",
+      "smallest_addition": "none in the engine: this is live footage; only the plotted drawing is recreation material", "points": 40 },
+    { "need": "contour lines of a field as strokes paths", "tag": "iso-contours", "kind": "engine",
+      "smallest_addition": "a strokes generator 'contours' (noise or a layer, levels, clip polygon) using marching squares", "points": 3 }
+  ],
+  "blocker": "the reference is footage of a machine; the drawing on the card is a small part of the frame",
+  "used_trace": false,
+  "notes": "Embed: only a 480x360 preview with a player overlay. Not recreation material as a whole; the plotted contour globe alone would be an easy noir-line piece (80+) if taken as its own reference."
+}

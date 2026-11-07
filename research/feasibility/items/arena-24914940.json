@@ -1,0 +1,22 @@
+{
+  "id": "arena-24914940",
+  "bot": 6,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["noir line"],
+  "what": "Sixteen square tiles in a 4x4 grid on black, each ruled with thin rays from its centre to its border, a cluster of Dalton's 1808 atom symbols (circles with dots, crosses, bars, solid discs, a triangle) at each centre; three-line caption.",
+  "process": "One ray-ruled square is printed sixteen times and a different atom symbol, built from circles, dots and bars, is stamped over each centre.",
+  "systems": ["strokes (gamma srgb, ~1 px grey): one tile's rays clipped to its square computed by a script (centre to border points at fixed angles, plus cross and diagonals), repeated over the 4x4 grid", "shape system: tile squares (box stroke), atom circles with black fill and light stroke (~4 px), dots, crosses, bars, filled discs, the triangle (ngon n 3)", "glyphs for the caption: Arial stand-in on boxes measured with boxes.py, grow to match weight, gamma srgb", "display flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 86,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the caption's grotesk face (not installed; Arial stands in)", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "a bundled open-licence grotesk (Inter or similar) loadable by glyphs from a font file next to the piece", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Same plate series as the other 'diagrams-without-context' items: 1200x1200, lines #dcdcdc on #000000, the plate's line ~2.3 px (measured on arena-24914941), caption cap height ~19.8 px. Symbols sit on black discs that hide the rays under them. About 45 symbol parts to measure: boxes.py on each tile's centre region."
+}

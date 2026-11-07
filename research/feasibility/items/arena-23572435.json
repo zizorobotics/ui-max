@@ -1,0 +1,22 @@
+{
+  "id": "arena-23572435",
+  "bot": 5,
+  "family": "editorial-poster",
+  "kind": "image",
+  "vibe": ["flat editorial", "op & warp"],
+  "what": "Kamekura's exhibition poster: on charcoal, a burst of about 50 white squares whose sides recede to one central vanishing point, each side direction its own flat colour (mustard below, magenta right, red-orange above, blue left); mustard English title and white Japanese lines below.",
+  "process": "Every white square is the top of a tower seen from above in one-point perspective: its walls run from its edges toward the central vanishing point, each wall painted by the direction it faces, and the towers are painted far to near.",
+  "systems": ["a script (node) computing per square its two visible wall polygons toward the vanishing point (~[345, 345]) and its top, sorted by distance from the point, into one shape system: walls in mustard / magenta / red-orange / blue by facing, tops white", "glyphs: Exhibition of works by Yusaku Kamekura (Arial, mustard) and the Japanese lines (Yu Gothic or Meiryo, unverified) on measured boxes; the Matsuya mark as a stand-in", "display: flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 66,
+  "confidence": "low",
+  "missing": [
+    { "need": "flat shapes extruded toward a vanishing point with walls coloured by facing (today: hand geometry in a script)", "tag": "shape-extrude", "kind": "engine", "smallest_addition": "extrude: { toward: [x, y], depth: k, sides: { up, down, left, right } } on box shapes, drawing the visible walls in painter order", "points": 8 },
+    { "need": "each tower's wall length and the vanishing point are not measured by the analyzer (convergence found none: the rays are wall edges, not lines)", "tag": "vanishing-point", "kind": "analysis", "smallest_addition": "convergence from polygon edges: fit the point the wall edges of flat colour regions meet", "points": 4 }
+  ],
+  "blocker": "placing ~50 squares with their depths and painter order inside 30 minutes",
+  "used_trace": true,
+  "notes": "Calibration set: hard. The walls do not all reach the vanishing point: each tower has its own depth (measure the wall's far edge). Squares nearer the point are smaller and lower: draw from the centre outward. The charcoal ground is #2b2b2b-ish, flat, no texture."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "arena-5243525",
+  "bot": 4,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["1-bit & stipple", "flat editorial"],
+  "what": "Weingart's Kunsthalle Basel 'Kunstkredit 1976/77' poster in black: rectangles of coarse and fine halftone (a lens-like machine part, a perspective grid with a Swiss cross, a building facade, crumpled paper, a face), black diagonal bars, screened and knocked-out grotesque type, opening hours on white strips at left, the dates white on black",
+  "process": "every picture is screened at its own dot size on film, cut into overlapping rectangles and stacked, with type knocked out or screened across the seams, printed in one black",
+  "systems": ["collage: layers of stand-in photos with fill { pattern: 'dots', tone: 'src', scale per layer (coarse 6-8 px, fine 2-3 px) } and rect masks, in the poster's own pixels (canvas 1264 x 1813)", "shape: black frame blocks and diagonal bars (polygons measured with boxes.py)", "strokes: the perspective grid and the Swiss cross", "glyphs: Arial Bold stand-in for Akzidenz on measured boxes (knocked out white, some screened through a dots fill), turned text at right", "post: paper (slight cream), display flat"],
+  "start_from": ["kunst-tunnels", "telescope-copy"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 50,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the poster's photographs (machine part, facade, crumpled paper, a face)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a public-domain photo pack (architecture, machinery) to screen as stand-ins", "points": 18 },
+    { "need": "Akzidenz-Grotesk bold", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Arial Bold with grow on measured boxes", "points": 4 },
+    { "need": "AM screens that close to solid in the darks (screened photos have solid shadows)", "tag": "halftone-solid", "kind": "engine",
+      "smallest_addition": "halftone and the dots fill testing the nearest cells so full ink is solid", "points": 2 }
+  ],
+  "blocker": "half the poster is the photographs inside the screens",
+  "used_trace": false,
+  "notes": "Measure every rectangle and bar first (boxes.py); the layering order and dot sizes carry the read even with stand-in photos. Dot sizes differ per rectangle: count dots across a measured width for each. The 'BASEL' and 'KUNSTKREDIT' words are themselves screened, not solid."
+}

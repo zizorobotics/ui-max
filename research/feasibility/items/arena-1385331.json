@@ -1,0 +1,24 @@
+{
+  "id": "arena-1385331",
+  "bot": 10,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["toner & grit", "paper & ink"],
+  "what": "Oldenburg's taped photostat of a newspaper map of Chicago: numbered districts, suburbs as numbered black circles, thick marker lines on the highways, grey crayon hatching along the city edge and lakeshore, pencil size notes",
+  "process": "a newspaper map is photostatted grey, its highways traced over in thick black marker and the city's border padded with soft grey crayon strokes, then taped to a cream board and annotated in pencil",
+  "systems": ["shape: district grid polygons, numbered circles, the city outline with fringe (grey crayon hairs along the edge), tape as translucent boxes", "strokes: marker polylines (width ~8 px, tremor), stand-in map linework, text (architect) for district numbers and labels, text (hand, pencil grey) for '28 x 40'", "finish: toner on the map layer (photostat grey, speckle)", "post: collage (the print on the board, masking tape cards multiply, torn ends)", "post: paper (cream board, age)", "display: flat"],
+  "start_from": ["toner-mailer", "four-elements-written"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 45,
+  "confidence": "low",
+  "missing": [
+    { "need": "the newspaper map's own linework: streets, municipal boundaries, rail lines, dotted county lines", "tag": "line-art-trace", "kind": "tool",
+      "smallest_addition": "a centre-line tracer (hand.py's skeleton tracing generalised to any region) that writes a reference's thin dark linework as strokes paths with widths, so found linework is transcribed like pixel art", "points": 15 },
+    { "need": "hundreds of small place names (6-12 px) in the map's print face", "tag": "tiny-writing", "kind": "content",
+      "smallest_addition": "none cheap: read the legible ones off a zoomed crop and write them with the strokes text generator on boxes.py boxes; the rest stand-ins", "points": 5 }
+  ],
+  "blocker": "the map itself is found printed matter: thousands of lines and labels a bot can only stand in for in 30 minutes",
+  "used_trace": false,
+  "notes": "Measure the big structures first (they carry the read): the district grid block and its outline, ~20 marker polylines, ~60 numbered circles (boxes.py), the four tape strips. The grey hatching is shape fringe on the city outline (period ~6, length 20-40, jitter, taper, grey) or strokes hatch in a band polygon with tremor. Keep the map grey photostat, the board cream, the tape yellowed and translucent (multiply). '30 3/4': the lettering may lack the fraction glyph."
+}

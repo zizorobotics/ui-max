@@ -1,0 +1,24 @@
+{
+  "id": "arena-3997995",
+  "bot": 7,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["signal & glitch", "type as matter"],
+  "what": "Two black posters on grey with white outline type edged in red, green and blue: left, 'friday,friday,friday,' rows each paired with an upside-down stretched copy; right, squarish capitals 'THIS' and 'IS TO BE' repeated and smeared downward into streaks, cut by colour bars.",
+  "process": "Each line of outline type is copied, flipped or stretched and dragged down the page while its colour channels are pulled apart, so plain words look caught in a screen fault.",
+  "systems": ["glyphs (outline, white, 'friday,' rows) into layer 'rows'; image systems from @rows flipped y and stretched x1.6-2 vertically, warp noise (small y amp) on the copies", "glyphs for the right poster's capitals (squarish face stand-in) into a layer; drag strands angle -90 (down) masked to the lower rows; shape colour bars", "finish per poster: misregister (r +3 px, b -3 px) for the RGB fringes", "post collage: the two posters as layers on #c8c8c8 with soft shadow", "display: flat"],
+  "start_from": ["letters-yep-okay"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 52,
+  "confidence": "low",
+  "missing": [
+    { "need": "the posters' faces (a neo-grotesk lowercase; squarish extended outline capitals)", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Arial for the lowercase; the squarish capitals written with the strokes text generator (architect style, stretch 1.4) into an outline layer", "points": 10 },
+    { "need": "the copies' wavy, uneven stretch (each letter smeared to its own length)", "tag": "fluent-letterforms", "kind": "engine",
+      "smallest_addition": "warp with a per-column stretch (amp from noise in x only) or drag strands with a length map", "points": 5 }
+  ],
+  "blocker": "stand-in faces, and the right poster's letters are drawn rather than set",
+  "used_trace": false,
+  "notes": "930 x 620 showing two posters side by side (each ~400 x 565). Outlines are ~1.5 px white; the fringes are channel offsets of ~2-4 px, red above, blue below. The flipped copies on the left alternate with the upright rows; the upright rows stay clean. Refuses filled letters and pictures."
+}

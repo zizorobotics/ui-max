@@ -1,0 +1,24 @@
+{
+  "id": "arena-32412070",
+  "bot": 8,
+  "family": "chrome-logo",
+  "kind": "image",
+  "vibe": ["chrome & bevel", "pixel craft"],
+  "what": "Demoscene pixel logo, wide screen (1280x512): DROP in heavy grey-green marbled letters across the top, ZONE in thin pink spiky letters wedged up into it from below, both on a thin chrome rule above a grainy plum field with faint scribbles; signed LAZUR'95; a black NAH bottom left.",
+  "process": "Two words get two materials and weights, heavy marbled stone above and thin pink shards below, and the shards wedge up between the stones like interlocking teeth, all hand-shaded.",
+  "systems": ["shader system: the grainy plum field (hashed noise dither of plum and black) with faint scribble strokes", "image: DROP and ZONE silhouettes thresholded from the reference into @drop and @zone", "text3d mask '@drop' (deep, round bevel, grey-green stone material) and text3d mask '@zone' (thin, sharp chamfer, pink material), in one depth order so the shards sit in front", "shape: the thin chrome rule as a box with a vertical gradient", "glyphs: NAH (Arial Black, black) and the LAZUR'95 signature as hand strokes", "post: amiga with a palette read off the reference on its art-pixel cells", "display flat"],
+  "start_from": ["letters-possessed", "interference"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 40,
+  "confidence": "low",
+  "missing": [
+    { "need": "marbled and mottled textures painted on the letter faces", "tag": "face-texture", "kind": "engine",
+      "smallest_addition": "text3d `face: { pattern | noise: { scale, colors } | \"@layer\" }` (a procedural marble or a painted layer on the front faces)", "points": 8 },
+    { "need": "fluent spiky hand-drawn letters (ZONE's shards, DROP's carved shapes) beyond a flat traced silhouette", "tag": "fluent-letterforms", "kind": "content",
+      "smallest_addition": "traced silhouettes corrected by strokes; the carved internal facets are lost", "points": 8 }
+  ],
+  "blocker": "hand-painted textures and carved facets on hand-drawn letters",
+  "used_trace": false,
+  "notes": "No trace on file. The lower 60 % of the frame is the plum grain field: get its grain size and the black-to-plum share right, it weighs heavily in the comparer. Process route assumed; a pixel copy would be near 95."
+}

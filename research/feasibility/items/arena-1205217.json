@@ -1,0 +1,24 @@
+{
+  "id": "arena-1205217",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink", "1-bit & stipple"],
+  "what": "Scan of a 1975 journal page: 'The Visual Field for Both Eyes', a polar chart of rings 10-90 and spokes every 10 degrees inside a dashed oval, grey stipple on both flanks, the shared centre white; italic margin note, sans caption, running head.",
+  "process": "A polar grid ruled in ink, the two eyes' limits drawn over it, the area only one eye sees screened with a stipple tint, and degree numbers lettered round the rim.",
+  "systems": ["strokes: rings generator (radii measured), rays generator (36 spokes, reach per ray), the dashed oval (ellipse, dash, own system), the thick binocular outline (two traced smooth paths), the centre dot", "shape: the two flank regions filled grey into a layer; finish system: stipple on that layer (blue-noise pen dots)", "glyphs: ~40 degree numbers, each on its own box rotated to the rim (positions computed by the bot); Palatino Linotype Italic margin note; Arial caption and running head", "post: paper light (a clean scan) or display flat"],
+  "start_from": ["fan-notes", "four-elements"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 76,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the thick binocular-overlap outline, placed by eye", "tag": "line-tracing", "kind": "tool",
+      "smallest_addition": "a vectoriser for the scan's ink that prints strokes paths for the heavy outline", "points": 3 },
+    { "need": "labels set round a circle in one item instead of ~40 boxes", "tag": "text-on-path", "kind": "engine",
+      "smallest_addition": "glyphs (or strokes text) laid along a circle or path: radius, start angle, step, rotate to tangent", "points": 2 }
+  ],
+  "blocker": "authoring time: ~40 rotated rim numbers and the stipple boundary",
+  "used_trace": false,
+  "notes": "Palatino Linotype is installed and matches the italic margin note. The rim numbers run 10-90 twice and 100-170 down the sides, each turned to the radius. The stipple is grey fine dots, densest at the outer edge: drive stipple tone by a radial gradient on the flank fill."
+}

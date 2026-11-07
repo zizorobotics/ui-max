@@ -1,0 +1,22 @@
+{
+  "id": "arena-9602123",
+  "bot": 9,
+  "family": "chroma-field",
+  "kind": "gif",
+  "vibe": ["colour bloom"],
+  "what": "Screen recording of a generative tool in a macOS window: a left panel of sliders (Seed 4893, Threshold, Octaves, Color A to D, Grain amount) beside a turning cube of eroded block noise on black, shaded in four-colour gradients (magenta to white to violet, later teal to cream to coral), with black holes.",
+  "process": "A 3D noise volume cut at a threshold inside a cube and built of 4 px blocks, turned slowly and coloured through four picked colour stops across its depth and position, with faint shading and grain; the palette is the variable as pickers move.",
+  "systems": ["shader: raymarch (3D DDA) through a voxel grid inside a cube, fbm3 > threshold fills a cell, colour from a 4-stop OKLab ramp over position / depth, light model shading ~0.3 (inline WGSL)", "or code piece: instances of boxes where CPU noise passes the threshold, flat-lit, coloured by the ramp", "drivers: keys on the rotation and on the four stop colours (the picker moves)", "shape + glyphs: the slider panel and window chrome as stand-ins (Consolas)", "post: silver grain ~0.09; display flat"],
+  "start_from": ["glossy-lattice-cube"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 48,
+  "confidence": "low",
+  "missing": [
+    { "need": "a voxel volume cut by noise (blocks where a field passes a threshold) as data", "tag": "voxel-volume", "kind": "engine", "smallest_addition": "instances at: { lattice, where: a noise formula > threshold } (cull lattice cells by a field), so block volumes are a document", "points": 8 },
+    { "need": "the tool's panel, colour wheel and window chrome (about a quarter of the frame)", "tag": "ui-chrome", "kind": "content", "smallest_addition": "shapes and small mono glyphs as stand-ins; the colour wheel as a conic gradient", "points": 8 }
+  ],
+  "blocker": "a screen recording: the UI panel fills a quarter of the frame and the volume needs a voxel raymarch in WGSL",
+  "used_trace": true,
+  "notes": "Trace: 181 frames at 30 ms (5.4 s, no loop), dark ground, smooth gradients over 27 %. The volume's exact holes follow the tool's seed (4893) and noise: not recoverable, only the family. Blocks are 4 px on screen; the cube is seen corner-on, turning slowly. The palette swaps mid-recording (magenta-white-violet to teal-cream-coral)."
+}

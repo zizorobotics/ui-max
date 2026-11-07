@@ -1,0 +1,30 @@
+{
+  "id": "arena-963429",
+  "bot": 2,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Print on cream paper of a John Cage score: two blocks of six rows, each row three ruled boxes split by dashed lines into 5, 7 and 5 beats; tiny coloured sketches of birds, trees, hills and a hand sit in the boxes, dynamics such as ppp and mf below, small numbers above; a pencilled inscription lower right.",
+  "process": "A haiku's 5-7-5 count ruled as three boxes of beats per row, small found sketches (Thoreau's drawings) dropped in as the sounds, each given a loudness, printed in black with touches of colour.",
+  "systems": [
+    "strokes: 36 boxes as rect polylines (~0.9 px) in two blocks of 6 x 3, generated from the measured grid; the beat dividers in a second system with dash [4, 3]",
+    "strokes text: dynamics under each box in style dynamics (ppp, mf, f ...) and numbers above in style hand at ~5 px",
+    "strokes: ~40 tiny sketches as small stand-in drawings (a few paths each: a bird, a tree crown as scribble, hills as arcs), coloured where the original is (red, orange, yellow, blue)",
+    "strokes text: the pencilled inscription as a hand-style stand-in, grey",
+    "post: paper (invert with three inks for black plus the colours, cream tone, faint fibre); display: flat"
+  ],
+  "start_from": ["fan-written"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 64,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the ~40 small found sketches (birds, trees, a hand, hills) drawn as in the print", "tag": "figure-drawing", "kind": "content",
+      "smallest_addition": "a contour tool for small drawings (centre lines with colour), or accept stand-ins of the same size and colour", "points": 8 },
+    { "need": "the tiny numbers and the pencilled inscription (under ~6 px)", "tag": "tiny-writing", "kind": "content",
+      "smallest_addition": "stand-ins on the measured boxes", "points": 2 }
+  ],
+  "blocker": "the sketches are particular small drawings; the grid, beats and dynamics are exact",
+  "used_trace": false,
+  "notes": "The grid is a rule: two blocks, six rows, three boxes per row, beats 5 / 7 / 5 (dashed lines inside each box). Generate it from four measurements. Dynamics are the dynamics style's job (ppp, mf, f with the swung broad nib). Sketches are small and sparse: match their size, colour and box, not their drawing."
+}

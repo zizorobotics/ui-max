@@ -1,0 +1,24 @@
+{
+  "id": "arena-22295024",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "gif",
+  "vibe": ["signal & glitch", "colour bloom"],
+  "what": "Glitched video loop on black: vertical pillars of glittering gold-orange and cyan noise with edges frayed into short white dashes, and flat rainbow shards (green, magenta, pink, white) that tear in sideways between them and vanish.",
+  "process": "An analog signal chain throws sparkle noise into fixed vertical bands, the time-base error frays their edges into horizontal dashes, and keyed rainbow gradients flash between them as torn fields that last a frame or two.",
+  "systems": ["particles (stage2d): 3-4 box emitters as vertical pillars, palette gold/orange/cyan by noise, shade square ~1.5 px, rule flicker, reseed every frame", "post drag strands angle 0, length ~12 (edges fray into horizontal dashes), masked to the pillar edges", "shape: rainbow bars and blocks (linear gradient stops green, cyan, blue, magenta, pink, white in oklab), rotate a few degrees, translate.x and visible driven by keys per frame (tear in, vanish)", "post: vhs (wobble 1.5, bleed 6, noise 0.4), scanlines period 2 strength 0.3, bloom", "display: aces"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 58,
+  "confidence": "low",
+  "missing": [
+    { "need": "analog video feedback (camera on its own screen) that builds the glittering pillars and smears the shards", "tag": "video-feedback", "kind": "engine",
+      "smallest_addition": "a feedback system in documents: the previous frame transformed (zoom, rotate, offset, hue shift, decay) and mixed under the new one", "points": 6 },
+    { "need": "the exact shard events per frame (which colour block tears in where)", "tag": "event-transcription", "kind": "analysis",
+      "smallest_addition": "the trace lists per-frame large flat-colour regions (box, mean colour) so keys can be pasted", "points": 4 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "30 frames at 50 ms (fps 20, 1.5 s), motion flicker; grain amplitude 0.016 at 1.4 px. No subject: everything is abstract, so the character matters more than frame-for-frame layout; the region map will be low because the shards move. Refuses grey."
+}

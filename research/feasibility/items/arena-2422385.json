@@ -1,0 +1,31 @@
+{
+  "id": "arena-2422385",
+  "bot": 2,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Archizoom's No-Stop City plan: an even grid of small circles (every fourth black) edge to edge, tables ringed by chairs, boxes and spoked wheels at loose angles, screened grey wall bands ending in crossed boxes, and a braided river with islands crossing everything and fraying into a delta at left.",
+  "process": "An architect's plan drawn on an endless grid with templates and screen tone, furniture stamped at loose angles, a hand-drawn river laid across it without moving anything, the sheet then photocopied.",
+  "systems": [
+    "shape: the column grid as ring circles with repeat: { grid }, and a second grid at 4x the step filled black",
+    "shape: wall bands as boxes with a mid-grey fill, their ends as boxes with an X; strokes: the chair icons along the white wall segments",
+    "strokes svg: ~70 furniture symbols (table with chairs, box, spoked wheel) drawn once as path data and placed with rect + rotate by a script at positions read off the picture",
+    "shape polygon: the river channels as white fills with a black stroke, islands as holes (even-odd), traced or drawn through measured points",
+    "post: copyGeneration (light, random screen) for the copy's mottled grey and soft edges",
+    "display: flat"
+  ],
+  "start_from": ["telescope-copy"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the braided river and delta outline (many channels and islands) as polygons", "tag": "region-trace", "kind": "tool",
+      "smallest_addition": "a contour tool returning a traced region's rings (channels and island holes) as polygon points", "points": 8 },
+    { "need": "one drawn symbol placed many times at loose angles without repeating its path data", "tag": "symbol-stamp", "kind": "engine",
+      "smallest_addition": "strokes / shape symbols: { name: paths } plus place: [{ symbol, at, rotate, scale }]", "points": 3 }
+  ],
+  "blocker": "the river: a long irregular braided outline that sets the composition",
+  "used_trace": false,
+  "notes": "The grid and walls are exact data; get them first (the grid runs edge to edge with no frame break). The wall bands are a screened grey, not solid: a copyGeneration over the whole sheet gives their mottle. Furniture placement can be approximate; the river cannot."
+}

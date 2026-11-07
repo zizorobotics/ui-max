@@ -1,0 +1,24 @@
+{
+  "id": "arena-2823074",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "gif",
+  "vibe": ["signal & glitch"],
+  "what": "Glitched video loop, all grey: a dancer on the floor kicks, rolls and spreads their arms with a dark oval patch of horizontal lines behind them; vertical streaks hang from the top edge down to the body over a mottled grey floor.",
+  "process": "Pixels of the moving body are stretched upward to the top edge in runs of one colour, so each pose hangs from the frame on streaks, while a depth-like emboss and stepped grey levels flatten the rest.",
+  "systems": ["shader system 'dancer': stand-in figure as 2D SDF capsules (torso, limbs, head) posed by keys through the floor poses, grey shading plus a relief emboss", "post: drag mode strands angle 90 (up) masked to the region above the body, width 2-4; a second drag mean angle 180 in some frames for the horizontal smears (visible / length keys)", "posterize levels 6 mono (stepped greys), silver light", "display: flat"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "not-yet",
+  "expected_score": 28,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the dancer's footage (real floor-work poses, body shapes)", "tag": "video-footage", "kind": "content",
+      "smallest_addition": "a stand-in footage pack loadable as a frame sequence in documents", "points": 25 },
+    { "need": "runs that stop where brightness crosses a threshold (sorting or stretching intervals, not a fixed length)", "tag": "pixel-sorting", "kind": "engine",
+      "smallest_addition": "a pixelSort / stretch step: per column or row, intervals bounded by a luma threshold, sorted or filled with their first pixel", "points": 4 }
+  ],
+  "blocker": "the subject is filmed dance; a capsule figure carries the streaks, not the body",
+  "used_trace": true,
+  "notes": "42 frames at 70 ms (fps 14.3, ~2.9 s), monochrome, motion flow. The relief look on the body suggests a depth-camera source (Kinect-style); a lit SDF figure would be closer than flat shapes."
+}

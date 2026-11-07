@@ -1,0 +1,24 @@
+{
+  "id": "arena-4351192",
+  "bot": 4,
+  "family": "pixel-1bit",
+  "kind": "image",
+  "vibe": ["1-bit & stipple", "chrome & bevel"],
+  "what": "a 1-bit game title screen: a spiky extruded logo with dithered faces over a nebula of ordered-dither clouds, ridged metal pipes and bullet-tipped pillars, a riveted 'START GAME' button, 'ZiNGOT' and 'www.zingot.com' below",
+  "process": "a pixel artist draws a title screen in one bit at ~400 x 225, faking every grey (clouds, metal sheen, bevels) with ordered dither, shown at 3x",
+  "systems": ["pixels (the whole screen transcribed with pixelgrid.py, k ~3, ink #fff on #000; or the clouds as a where rule over bayer and the rest as runs)", "display flat, onebit"],
+  "start_from": ["house-props-doc"],
+  "level": "values",
+  "verdict": "now",
+  "expected_score": 88,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a straight path from pixelgrid.py's output to a pixels system for a full 400 x 225 screen", "tag": "pixelgrid-to-doc", "kind": "tool",
+      "smallest_addition": "pixelgrid.py --doc writing a ready pixels sprite (runs per row) for the frame", "points": 4 },
+    { "need": "JPEG noise on a 1-bit picture blurs the art-pixel centres in dithered areas", "tag": "jpeg-1bit-cleanup", "kind": "tool",
+      "smallest_addition": "pixelgrid.py thresholding the cell average instead of the centre sample (--mode mean)", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Transcription, as the house sheet was: check k and phase with pixelgrid.py first (1200 = 400 x 3 if the art is 400 wide). The dithered clouds are where a misread grid shows most; sample cell means. Saying the clouds as a rule would lose their shapes."
+}

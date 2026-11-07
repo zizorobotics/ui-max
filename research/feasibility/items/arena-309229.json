@@ -1,0 +1,30 @@
+{
+  "id": "arena-309229",
+  "bot": 2,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink", "flat editorial"],
+  "what": "Stegall's graphic score Dappled Fields (1967): black and outlined squares, circles and triangles in many sizes, spiky ink starbursts along the top and right, rows of squiggles with arrow ends in the centre, thick diagonal bars and small zigzag clusters, with a small-caps caption.",
+  "process": "Six stock marks (square, circle, triangle, starburst, squiggle, bar) stamped and inked filled or open in many sizes, each kind gathered in its own zone, printed in one black.",
+  "systems": [
+    "shape: ~90 squares, circles and triangles (box, circle, ngon n 3 with rotate) filled black or stroked ~1.5 px, sizes and centres from boxes.py's mark boxes",
+    "shape: the thick diagonal bars as rotated boxes or capsules; strokes: the thin diagonal lines with their tiny text",
+    "strokes generate: waves (short wavelength) for the ~25 squiggles, each with an arrowhead at one end and a small square or circle at the other; zigzag clusters as short vertical strokes",
+    "shape star (n 18-30, inner 0.3-0.5) with edge zigzag and jitter for the ~16 spiky starbursts, or strokes rays with taper around a filled core",
+    "glyphs: the caption in a serif small-caps stand-in plus italic title; display: flat"
+  ],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 68,
+  "confidence": "medium",
+  "missing": [
+    { "need": "~120 flat marks turned into shape data (kind, size, filled or open, rotation)", "tag": "shape-transcription", "kind": "analysis",
+      "smallest_addition": "boxes.py shapes: classify each mark (box, circle, triangle, other), filled or outlined, and print shape items", "points": 8 },
+    { "need": "irregular spiky ink bursts with tapering spikes of uneven length", "tag": "ink-splat", "kind": "engine",
+      "smallest_addition": "shape splat: { at, r, spikes, length: [min, max], taper, seed } (a star whose spikes vary per seed)", "points": 3 }
+  ],
+  "blocker": "volume of marks to place; the starbursts are approximations",
+  "used_trace": false,
+  "notes": "Zones matter more than single marks: triangles lower left, squares and circles centre and lower right, bursts along the top and right, squiggles in a wedge in the middle. The bars are solid and thick (~6 px). The tiny text along the thin diagonals is a texture line: a dotted or hand-style stand-in is fine."
+}

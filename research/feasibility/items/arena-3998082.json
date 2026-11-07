@@ -1,0 +1,26 @@
+{
+  "id": "arena-3998082",
+  "bot": 4,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["1-bit & stipple", "type as matter"],
+  "what": "a white band across a black-and-white street photo (towers above, legs on a zebra crossing below) holding eight black capitals, H E L O / A R O K, each built from its own repeated module (squares, blobs, diamonds, triangles, bars) that is full size inside the letter and shrinks to dots beside it",
+  "process": "each letter's distance field sets the size of a module stamped on a grid, full inside the letter and shrinking with distance outside, one module shape per letter",
+  "systems": ["image (a street photo stand-in, grey) for the top and bottom strips; shape box for the white band", "glyphs output distance into a layer (a bold geometric sans fitted to each letter's box)", "shader system: a grid per letter, module SDF chosen by letter (square, circle, diamond, triangle, bar), size from the distance at the cell centre, #include <shapes>", "display flat"],
+  "start_from": ["letters-yep-okay"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 46,
+  "confidence": "low",
+  "missing": [
+    { "need": "a grid of shapes whose size follows a layer (a halftone made of any module)", "tag": "module-halftone", "kind": "engine",
+      "smallest_addition": "shape repeat grid with scaleBy: '@layer' (and a falloff curve), so a glyph distance layer drives module size as data", "points": 10 },
+    { "need": "the street photograph strips above and below the band", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a public-domain city street photo in the collection pack", "points": 10 },
+    { "need": "eight different modules with their own trailing directions, read off each letter", "tag": "per-letter-modules", "kind": "tool",
+      "smallest_addition": "none beyond careful measuring; boxes.py per letter for module pitch and size", "points": 4 }
+  ],
+  "blocker": "every letter is its own module rule, written as inline WGSL, plus a stand-in photo",
+  "used_trace": false,
+  "notes": "The band is ~70 % of the frame and decides the score. Modules trail mostly to the right and down from each letter, not evenly round it: a one-sided falloff. A wrong module on one letter costs more by eye than slightly wrong sizes."
+}

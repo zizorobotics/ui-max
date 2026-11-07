@@ -1,0 +1,29 @@
+{
+  "id": "arena-4083595",
+  "bot": 2,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Scan of a hand-drawn demoscene vote sheet: a hatched wildstyle logo fills the top half; below, marker-lettered categories (GROUPS, demos, coders, MAGS ...) with blank lines 1 to 3, 'BEST OF THE BEST!' sideways, 'WORST LAMER' upside down, and contact addresses running round all four edges.",
+  "process": "A ballot drawn entirely by hand in black pen: a wildstyle logo built from outlined letters, cross-hatching and ornaments, then the fields hand-lettered with a marker, the text turned with the sheet so filling it means rotating it, photocopied.",
+  "systems": [
+    "strokes text: categories, numbers and the sideways / upside-down fields written with hands/tests/hope-votesheet.json (70 by eye) on measured boxes, angle 90 / 180 / 270 where turned",
+    "strokes text: the four edge lines (addresses) in a thinner hand-style capitals stand-in, one item per edge with its angle",
+    "strokes: the wildstyle logo as hand-placed outline paths with pressure, hatch (angle ~-40, spacing ~4 px, tremor) clipped to its shaded polygons, ornaments (spirals, small boxes, stars) as circles and polylines",
+    "post: paper (invert, white), copy roughness light; display: flat"
+  ],
+  "start_from": ["taste-rings-hands"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 47,
+  "confidence": "low",
+  "missing": [
+    { "need": "the hatched wildstyle logo (half the sheet): interlocking graffiti letters, arrows and ornaments drawn fluently", "tag": "fluent-letterforms", "kind": "content",
+      "smallest_addition": "template letters in unit space for wildstyle forms, or a contour tool that turns the drawn logo into editable strokes", "points": 18 },
+    { "need": "S and e letter slips in the captured marker hand (SWAPPERS comes back as CWAPPRRS)", "tag": "joined-script", "kind": "content",
+      "smallest_addition": "capture more lines (33 of 94 letters were used) so S and e get clean instances", "points": 3 }
+  ],
+  "blocker": "the wildstyle logo: a fluent hand drawing over half the page",
+  "used_trace": false,
+  "notes": "This reference has a captured test hand (hands/tests/hope-votesheet.json, marker lettering ~57 px cap, 70 by eye): the lower half is mostly writable now. Turned text: measure each turned block's box with the scan turned back, then angle. The edge addresses are a thinner pen than the categories."
+}

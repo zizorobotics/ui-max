@@ -1,0 +1,24 @@
+{
+  "id": "arena-263741",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "image",
+  "vibe": ["signal & glitch"],
+  "what": "Digital still: diagonal streaks of olive-yellow, teal, blue, purple and magenta fill the frame under white grain; one band of crisp round dots (yellow, teal, white, red on black) runs down the centre, with zigzag seams either side.",
+  "process": "A field of coloured dots is carried along one slant by a feedback drag, so colour smudges into long streaks, while one band of dots is left undragged and the drag tears along a few seams that keep fresh lips.",
+  "systems": ["the recipe as is: particles dot field (palette by anisotropic noise)", "post: drag mean (flowAs angle over a shader layer that bends the slant), drag random short masked to the band, tears with fold, silver mono grain, blur 0.35"],
+  "start_from": ["noise-smear", "noise-drag"],
+  "level": "recipe",
+  "verdict": "close",
+  "expected_score": 66,
+  "confidence": "high",
+  "missing": [
+    { "need": "seams as short S-folds with rainbow lips that bend the streaks round them", "tag": "drag-seam-folds", "kind": "engine",
+      "smallest_addition": "drag tears with a bend: upstream streaks deflect along the tear over a few px and the lip carries a hue ramp (tears { bend, lipHue })", "points": 5 },
+    { "need": "colour placement per region (where olive, teal and blue sit; region 0.31 in the recipe)", "tag": "colour-placement", "kind": "analysis",
+      "smallest_addition": "the trace exports a coarse colour field (e.g. 16 x 8 mean colours) that the dot palette samples (paletteBy 'image' from a tiny layer)", "points": 5 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Calibration reference: noise-smear verifies at 0.784 and was scored 65 by eye after the drag round (13 minutes). A new bot gains little in 30 minutes without the two additions; the streaks' dark gaps are the other visible miss (more black between streaks)."
+}

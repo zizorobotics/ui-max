@@ -1,0 +1,24 @@
+{
+  "id": "arena-47818933",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "image",
+  "vibe": ["dust & smoke"],
+  "what": "3D render, top-down: a bed of black beads fills the frame; in the middle a cleared round crater holds 'MAKE YOUR IMPACT' in small white capitals with a yellow-green ball in place of the I; the beads pushed into the rim turn cyan and blue.",
+  "process": "A ball strikes a bed of black beads and clears a crater, and every bead it pushes is stained cyan, so the slogan sits inside its own impact.",
+  "systems": ["particles: flat box emitter (one layer or two of beads), storeHome; rule repel from the centre with strength driven by keys (the impact), drag, collideParticles or separate so beads pile at the rim; spikes from a noise on the repel radius (inline) or a star-shaped wall", "inline update rule: colour from distance moved from home (black to blue to cyan), sticky after they stop; colorBySpeed alone fades back", "custom shade: glossy bead impostor (top light), sort depth", "background: dark grey floor '#2a2a2a' (shape) under the cleared crater", "glyphs: 'MAKE YOUR' and 'MPACT' in Arial bold on measured boxes; shape circle with a radial yellow-green gradient for the ball and a soft shadow", "post: slight vignette (lens) and blur at the corners"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "medium",
+  "missing": [
+    { "need": "lit glossy beads as a stock look", "tag": "lit-beads", "kind": "engine",
+      "smallest_addition": "a particle shade 'bead' (lit sphere impostor)", "points": 6 },
+    { "need": "a colour that records how far a bead was pushed (stays after it stops)", "tag": "colour-by-form", "kind": "engine",
+      "smallest_addition": "a rule colorByDisplacement (distance from the stored home through stops)", "points": 4 }
+  ],
+  "blocker": "bead shading and the sticky push colour are inline; the impact itself is stock rules",
+  "used_trace": false,
+  "notes": "960x536 still (looks like a video frame). The crater rim is star-shaped with ~8 spikes and frays outward; cyan is strongest on the inner rim, blue further out, a few green beads scattered. Type is tiny (~10 px cap): measure the boxes."
+}

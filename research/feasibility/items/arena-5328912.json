@@ -1,0 +1,24 @@
+{
+  "id": "arena-5328912",
+  "bot": 10,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["toner & grit", "signal & glitch"],
+  "what": "Sheridan's 'Sonia in Time' (1970): a face pressed to the copier glass, one closed eye, nose and loose hair at lower right, a blurred second eye repeating at lower left, white streaks and fingertips smeared across the top half",
+  "process": "the face moves while the copier's light bar sweeps, so each band of the print catches it at a different moment: features stretch into streaks and repeat where the head shifted",
+  "systems": ["image: a stand-in face photo (eyes closed, pressed close)", "image: the same face offset and faded for the repeated eye", "post: drag (mean, angle along the sweep, masked to the top half) for the streaks; a second short random drag for torn highlights", "post: grade to black and silver, silver grain", "display: flat"],
+  "start_from": ["noise-smear"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 36,
+  "confidence": "low",
+  "missing": [
+    { "need": "the face itself: a particular head, hair strands and fingertips", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a public-domain close-up face photo in the stock pack (eyes closed, side-lit)", "points": 20 },
+    { "need": "time sampled along the sweep (each row a different moment of a moving subject), not a smear of one still", "tag": "slit-scan-sweep", "kind": "engine",
+      "smallest_addition": "an image system option that samples a layer moved by a driver at a time that varies along the sweep axis (row k sees time t0 + k * dt)", "points": 4 }
+  ],
+  "blocker": "the subject is one photographed face; drag gives the streaks but not this face",
+  "used_trace": false,
+  "notes": "Trap: telescope-copy loads THIS reference's original as a stand-in photo (images.sonia); a bot must not reuse it as its own subject. The Warhol photostat (arena-1371884) is the nearest stand-in (also eyes closed, pressed to the glass). Silver-grey continuous tone, deep blacks, no toner threshold."
+}

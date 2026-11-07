@@ -1,0 +1,24 @@
+{
+  "id": "arena-10025454",
+  "bot": 8,
+  "family": "type-ascii",
+  "kind": "embed",
+  "vibe": ["type as matter", "noir line"],
+  "what": "One video frame: an alphabet in three rows of condensed capitals on black, every letter made of one short slanted white dash repeated on a fixed grid over dim grey dashes; the first cells still scattered.",
+  "process": "A fixed grid of one slanted dash samples a mask of set capitals: dashes inside a letter print bright, the rest dim, and the forming cells are dashes switched on at random as the letter gathers.",
+  "systems": ["glyphs (condensed capitals, 'condensed 700 Bahnschrift', box-fitted per row) into a layer @caps", "shader system: a slanted capsule per grid cell (#include <shapes> shp_capsule), tone = mix(dim, 1, @caps at the cell centre), a hash per dash for the scattered cells", "dark gutters between the letter rows as shape boxes", "display flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 72,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a grid of one repeated mark whose tone or presence reads a layer at each cell (dash, star, dot, letter)", "tag": "mark-grid-from-mask", "kind": "engine",
+      "smallest_addition": "a `sample: \"@layer\"` option on shape `repeat: { grid }` (per-copy opacity/scale from the layer at the copy's centre), or asciiPass exposed as a document post step with a custom mark list", "points": 5 },
+    { "need": "the original condensed display face (rounded-square counters)", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Bahnschrift condensed stands in; sampled through 12 px dashes the difference mostly vanishes", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Only one frame of the video is on file: match that frame; the gathering animation (scattered dashes in A-C) is a seeded hash, not measurable. Measure the dash pitch, slant and length with boxes.py; dim dashes are about a quarter of white. Letters read through the dash sampling, so a stand-in face costs little."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "arena-1791828",
+  "bot": 1,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Close-up of an 1873 newspaper ad 'CANDIES AND ICE CREAM.': blocks of identical lines split by short rules, the address five times, Court Street five, 'FRENCH BROKEN CANDY' three, 'PURE MIXED CANDY' two, 'A 5 LB. BOX PURE MIXED CANDY' ten.",
+  "process": "Repeat count does the job of type size: the compositor sets each offer as many times as it matters, all in the same Antique capitals and bold lowercase, between short rules, printed letterpress.",
+  "systems": ["glyphs: 25 generated lines in five blocks on measured boxes (caps and the 'cents per lb.' lowercase), stand-in Georgia Bold with grow; the drop cap C", "shape: short rules, the column frame lines", "post: paper (bleed, dry, noise), render small and pixelScale up, blur"],
+  "start_from": ["talk-normal"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 54,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the Antique capitals and bold Clarendon lowercase", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "a type-capture tool (10-15 instances of each letter are on this one picture) or an OFL Victorian Clarendon installed for the browser", "points": 15 },
+    { "need": "each copy worn differently (MIXRD, LR., cants)", "tag": "letterpress-wear", "kind": "engine",
+      "smallest_addition": "a glyphs 'wear' option: per-glyph seeded grow/erode, roughness and dropout", "points": 7 }
+  ],
+  "blocker": "the typeface, then the wear: the structure is a list of counts",
+  "used_trace": false,
+  "notes": "Block counts 5, 5, 3, 2, 10 and centred blocks with different widths; the 10-line block is flush left and right. The ten copies of one line are ideal capture material: every capital appears 10+ times."
+}

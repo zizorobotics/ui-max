@@ -1,0 +1,24 @@
+{
+  "id": "arena-6046064",
+  "bot": 4,
+  "family": "dither-1bit",
+  "kind": "image",
+  "vibe": ["1-bit & stipple", "toner & grit"],
+  "what": "a wide 1-bit screenshot, white at the top and solid black at the bottom; between them a band of crowded round cells, outlined and speckled like foam or bubble wrap, carries the change from white to black",
+  "process": "a top-to-bottom gradient is thresholded through a photographed bubbly texture used as the threshold map, so the midtones turn into that material",
+  "systems": ["shader system: tone = a vertical ramp (white above ~15 %, black below ~60 %), threshold map = a foam texture from worley2 (cell rims, inner highlights, round cells ~50-90 px) plus fine noise speckle; ink = step(map, tone)", "or: the foam as a layer, then finish threshold on (ramp + foam - 0.5)", "display flat, onebit"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 64,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the photographed bubble texture itself (its highlights, wrinkles and rims), which worley cells only approximate", "tag": "texture-content", "kind": "content",
+      "smallest_addition": "a small pack of material textures (bubble wrap, foam, gravel, crumpled paper) in the collection for threshold maps", "points": 10 },
+    { "need": "threshold by a texture map as data (a dither whose screen is any layer)", "tag": "texture-screen", "kind": "engine",
+      "smallest_addition": "errorDiffuse or threshold with screen: '@layer' (the layer's luma as the threshold matrix)", "points": 4 }
+  ],
+  "blocker": "the material texture is a photograph; a procedural foam reads as foam but not this one",
+  "used_trace": false,
+  "notes": "2780 x 1550 screenshot: the band runs ~15-60 % down, ragged, darker at the right. Cells are visible as rings (bright rims) with dark centres in the lower band and as faint outlines in the upper band: the map needs rims brighter than centres."
+}

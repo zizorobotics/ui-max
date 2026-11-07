@@ -1,0 +1,26 @@
+{
+  "id": "arena-17213486",
+  "bot": 1,
+  "family": "zine-flyer",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Scan of a small printed bookshop ad: 'Middle Earth' in blackletter over a funky 'BOOkS', a round pen drawing of a branching tree with 'SYSTEMS' and 'CHILDRENS' arched round it, 'ARTS' stacked and 'ALTERNATiVES' angled beside it, 'OPEN TIL MIDNIGHT 7 DAYS/wk.' along the bottom; other-side text shows through.",
+  "process": "A 1970s paste-up: rub-down blackletter and Avant Garde lettering set around one round ink drawing of a tree, printed in one navy-black ink on thin newsprint.",
+  "systems": ["glyphs: Century Gothic (Avant Garde clone, installed) for the address, phone, 'OPEN TIL MIDNIGHT', the stacked and angled words; 'SYSTEMS CHILDRENS' with motion arc about the tree; 'BOOkS' in Century Gothic with grow", "glyphs or strokes: 'Middle Earth' needs a blackletter face (none installed)", "strokes: the tree as computed branching paths (seeded, tapering widths) inside a circle", "shape: the thin frame; image: mirrored faint text for show-through", "post: paper (off-white tone, navy ink, bleed 0.6)"],
+  "start_from": ["four-elements", "talk-normal"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 50,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the blackletter headline 'Middle Earth'", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "install an OFL blackletter (UnifrakturMaguntia) for the browser, or a strokes text 'blackletter' style with a broad nib", "points": 14 },
+    { "need": "the round branching tree drawing", "tag": "branching-growth", "kind": "engine",
+      "smallest_addition": "a strokes generator 'branch' (space colonisation or recursive split: seed, depth, spread, taper) filling a polygon or circle", "points": 7 },
+    { "need": "the funky display 'BOOkS' with its swash k", "tag": "fluent-letterforms", "kind": "content",
+      "smallest_addition": "Century Gothic with grow and a few strokes for the swash; or a traced mask of the word", "points": 3 }
+  ],
+  "blocker": "the blackletter headline: the biggest type on the page in a face the machine lacks",
+  "used_trace": false,
+  "notes": "Century Gothic is the right stand-in for most of the type (an Avant Garde clone). The tree is dense: dark trunk splitting into a disc of fine branches with white gaps, about 70 px across; a seeded branching process reads right even if not the same branches."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "arena-31705903",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "gif",
+  "vibe": ["dust & smoke", "1-bit & stipple"],
+  "what": "Animated gif on black: a tall column of white grains hangs from a bright blob at the top edge, wide at both ends and pinched in the middle; it fills from sparse dust to a dense rod with a solid white line down its right side.",
+  "process": "Grains keep arriving inside an hourglass-shaped column until density alone turns a faint dust column into a solid rod whose lit side burns white.",
+  "systems": ["particles: two cone emitters tip to tip (an hourglass profile) plus a small sphere emitter for the blob at the top edge; rate driven by keys rising over the loop, long life", "shade smoke, sort depth, blend premultiplied, mode streak max 0 (dots, size 0.4); shadow light from the right (absorb 3, grain 0.5) so the right flank turns into a hard white line", "rules: jitter tiny, contain (keep the profile)", "display aces; monochrome"],
+  "start_from": ["smoke-fibres"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 66,
+  "confidence": "medium",
+  "missing": [
+    { "need": "an emitter with an arbitrary radius profile along an axis (a lathe: hourglass, vase)", "tag": "particles-on-sdf", "kind": "engine",
+      "smallest_addition": "an emitter shape 'lathe' with a radius profile (keys of radius over height)", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "34 frames at 25 fps, trace motion 'pulse' (pulse amp 1.2: the density build-up), monochrome, foreground 0.04. 450x450, compressed: grain reads as noise, keep dots fine. The column is centred slightly left; the blob is cut by the top edge."
+}

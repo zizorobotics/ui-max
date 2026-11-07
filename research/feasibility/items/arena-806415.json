@@ -1,0 +1,24 @@
+{
+  "id": "arena-806415",
+  "bot": 4,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["1-bit & stipple", "flat editorial"],
+  "what": "six figure-ground maps of downtown Detroit, building footprints in white on black in two rows of three dated 1916, 1950, 1960, 1969, 1994 and 2004; the solid white mass around a radial street fan thins to scattered blocks while a few large rectangles appear late",
+  "process": "one map frame is redrawn per year with only the buildings filled, so streets exist as gaps and decades of demolition read as black eating into white",
+  "systems": ["shape: per panel a polygon list of footprints (contours with holes, even-odd) in white on black; the same frame and street fan in every panel", "a bot script building the 1916 mass from the radial plan (half-wheel avenues plus grid) and removing blocks per year, adding the late big boxes", "glyphs: the six dates (Arial on measured boxes)", "post: blur 0.4 (jpeg softness)", "display flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 52,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the real footprints per year: map data a procedural city only imitates", "tag": "vector-trace", "kind": "tool",
+      "smallest_addition": "a tracer turning a figure-ground region into shape polygons (contours with holes, simplified to a tolerance), so map panels become shape data", "points": 25 },
+    { "need": "boxes.py merges the dense early panels into one component (the white mass is connected), so its boxes do not help", "tag": "boxes-merge", "kind": "tool",
+      "smallest_addition": "boxes.py contours mode (outline polygons and holes, not bounding boxes)", "points": 3 }
+  ],
+  "blocker": "the content is six maps of real footprints; without a tracer the bot invents a city with the right plan",
+  "used_trace": false,
+  "notes": "Keep the radial fan (Woodward's half-wheel) and the frame outline identical in all six panels; they are what makes it one map. Thinning order: random removal with clusters kept reads right; the 2004 panel's big white rectangles must be placed where they are. With a polygon tracer this becomes transcription at ~85."
+}

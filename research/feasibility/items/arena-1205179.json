@@ -1,0 +1,19 @@
+{
+  "id": "arena-1205179",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Screenshot of a paper figure: inside a shadowed frame, two tone-pattern trees from N3 through N2 and N1 to eight tone numbers, split by a thick black bar; small Times labels and a justified Arial caption below.",
+  "process": "Two trees ruled as straight segments from each node to its children, the same eight leaves in two orders, boxed in a word processor frame and captioned.",
+  "systems": ["strokes: straight node-to-node segments (paths), width ~1 px", "shape: the thick bar (box), the frame (box stroke) and its grey offset shadow (box with feather)", "glyphs: Times New Roman for N1-N3, the tone numbers with their primes and the two pattern titles; Arial caption, align justify, maxWidth; all on measured boxes, gamma srgb", "display flat"],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 84,
+  "confidence": "high",
+  "missing": [],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "All straight lines from node to node: measure the node points with boxes.py and the trees are exact. The leaf labels are ~6 px typeset Times (a font is right here, unlike handwriting). The caption is Arial (a Helvetica-like screen face) justified over three lines."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "arena-195580",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Pen drawing of a score page: a box labelled 'BB' holds twelve black dots; five straight lines in five dash patterns (solid, dotted, dashed, dot-dash, long dash) cross it, each with the same hand-lettered letter at both ends: A, D, F, O, S.",
+  "process": "A composer rules five lines across a box of dropped dots with a straightedge, each in its own dash pattern, and letters both ends of each line by hand.",
+  "systems": ["strokes: the box (closed path); five systems, one per dash pattern (dash is per system: [ ] solid, [1, 3] dotted, [6, 4] dashed, [8, 3, 1, 3] dot-dash, [10, 4] long dash), each line from its measured end points", "strokes dots: twelve filled discs at measured centres, size ~5 px", "strokes text: the ten end letters and 'BB' in a hand captured with tools/hand.py (each letter appears twice) or style hand with jitter, on measured boxes", "post: paper (white, light bleed)"],
+  "start_from": ["fan-written"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 87,
+  "confidence": "high",
+  "missing": [],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Everything is measurable: line ends by boxes.py, dot centres, dash lengths counted off the scan. Only two instances per letter, so a captured hand will lean on the base style; letters are simple capitals at ~10 px, so style 'hand' with low jitter is a fine stand-in."
+}

@@ -1,0 +1,23 @@
+{
+  "id": "arena-2030932",
+  "bot": 9,
+  "family": "chroma-field",
+  "kind": "image",
+  "vibe": ["colour bloom"],
+  "what": "A photograph of a material: a crumpled glossy pale-blue sheet like vinyl fills the square edge to edge, with deep folds, darker blue in the creases and sharp white highlights along every ridge.",
+  "process": "A draped glossy sheet: long cloth folds with soft valleys and sharp crests, one pale-blue colour, lit by broad soft lights so white highlights run along every crest and the creases go a deeper blue.",
+  "systems": ["shader: a fold heightfield (a few long anisotropic ridges: sums of 1 - |noise| along drawn directions), normals, one albedo #9cc8d8, a broad-light gloss (sharp specular streaks) and a darker crease tint by curvature (inline WGSL)", "post: a faint blur (a jpeg photo), display agx"],
+  "start_from": ["orb-bleed"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 42,
+  "confidence": "low",
+  "missing": [
+    { "need": "cloth folds (long creases from a drape), which noise does not make", "tag": "cloth-folds", "kind": "engine", "smallest_addition": "a fold field op: a heightfield from a few drawn crease lines (distance-based ridges with soft valleys), or a small cloth relaxation on a grid", "points": 8 },
+    { "need": "a glossy lit heightfield as data", "tag": "glossy-heightfield", "kind": "engine", "smallest_addition": "relief gloss: { roughness, specular, env stops } with albedo from a layer", "points": 5 },
+    { "need": "the photographed sheet's exact folds", "tag": "photo-content", "kind": "content", "smallest_addition": "none: the drape is the photograph's subject", "points": 6 }
+  ],
+  "blocker": "the subject is a photographed material: a procedural drape reads as glossy blue cloth, not this sheet",
+  "used_trace": false,
+  "notes": "Still 500 x 500. One hue only (pale blue #a8d0dc, creases #6a9cc0, highlights near white). The highlights are long thin streaks along crests, not round spots: a narrow specular lobe from an elongated (strip) light. Mostly photo content; a fair recreation is a material study, not a facsimile."
+}

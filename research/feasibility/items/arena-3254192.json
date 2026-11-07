@@ -1,0 +1,24 @@
+{
+  "id": "arena-3254192",
+  "bot": 10,
+  "family": "dither-1bit",
+  "kind": "image",
+  "vibe": ["toner & grit", "scan & relief"],
+  "what": "Munari's 'Xerografia originale' (1970): a perforated metal sheet copied as soft grey oval dots in staggered rows, a curled S-strip of the same holes on top printing sharp black and stretched into dashes, inside a white halo; pencil title and signature",
+  "process": "two layers of one perforated sheet sit at different heights on the copier glass: the strip pressed close prints sharp black, its holes foreshortened where it curls, the sheet behind prints soft grey with streaks, and light leaks round the lifted strip as a white halo",
+  "systems": ["shader: staggered oval hole lattice, soft grey with toner streaks and fade (inline)", "shape: the S-strip as a polygon with output 'field' (arc length along, distance across) so the near lattice follows the strip; a feathered white halo around it", "shader: near holes in (arc length, across) space, compressed where the strip turns away (inline)", "strokes: text (hand, pencil grey) 'Xerografia originale', 'Munari 1970'", "post: paper (cream, light fibre), blur 0.4", "display: flat"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "low",
+  "missing": [
+    { "need": "a pattern mapped onto a curled strip, its holes foreshortened into dashes where it tilts", "tag": "pattern-on-bent-strip", "kind": "engine",
+      "smallest_addition": "a shape field mode for open paths that writes (u along, v across, a tilt factor from curvature) so <pattern> or a lattice shader can be laid on a bent ribbon without hand WGSL", "points": 6 },
+    { "need": "two lines of small pencil handwriting at the foot", "tag": "tiny-writing", "kind": "content",
+      "smallest_addition": "capture the pencil hand with hand.py (pencil reads at ~60) or write a hand style on measured boxes", "points": 2 }
+  ],
+  "blocker": "the near strip's foreshortened holes need a hand-written shader",
+  "used_trace": false,
+  "notes": "Measure the grid pitch and oval size off the picture (rows staggered by half a pitch); the back field darkens and streaks toward the left and bottom. The halo is a white feather 20-40 px around the strip, not a glow. The steel bar along the bottom edge is part of the copy: a grey gradient box with a highlight line."
+}

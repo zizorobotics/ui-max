@@ -1,0 +1,26 @@
+{
+  "id": "arena-3737790",
+  "bot": 10,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["toner & grit", "paper & ink"],
+  "what": "A photocopied black-metal cassette inlay: a dark spine with a sword-and-DS monogram and 'Depressive Silence' in blackletter; a front where a moon, snowy peaks and castle spires dissolve into grey speckle; a back with a dragon coiled round a sword, a knotwork border and a typed tracklist on a torn scroll",
+  "process": "a paste-up is photocopied a few generations deep: continuous tone rots into clumped grey speckle while pen line work survives crisp",
+  "systems": ["shader: moon disc with crater noise, fractal snowy ridges and castle spire polygons as the tone picture (inline)", "finish: copyGeneration on the tone picture (random screen, generations 2-3)", "strokes: sword outlines, dragon and knotwork stand-ins, the scroll's torn outline", "glyphs: tracklist in a typewriter face (Consolas) turned 90 deg on measured boxes", "post: collage (three panels, the scroll, spine darkened)", "display: flat"],
+  "start_from": ["telescope-copy"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 38,
+  "confidence": "low",
+  "missing": [
+    { "need": "the pen-drawn dragon coiled round a sword and the knotwork border", "tag": "line-art-trace", "kind": "tool",
+      "smallest_addition": "a centre-line tracer (hand.py's skeleton tracing for any region) that writes a pen drawing as strokes paths with widths", "points": 15 },
+    { "need": "blackletter for 'Depressive Silence' and the DS monogram", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "a blackletter face on the machine, or the monogram traced as a mask layer", "points": 5 },
+    { "need": "the front's painted moon, peaks and castle (found picture)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a procedural ridge and moon stand-in reads under heavy speckle; a stock landscape would be closer", "points": 5 }
+  ],
+  "blocker": "two thirds of the sheet is pen drawing and found picture content (dragon, knotwork, castle landscape)",
+  "used_trace": false,
+  "notes": "The process is exactly copyGeneration: tone areas at generations 2-3 dissolve, line art passed through with edge ~0.5 stays crisp; run the line layer and the tone layer through separate finish systems. Tracklist words are 12-16 px, readable: write them in Consolas on their boxes (the reference is a typewriter face)."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "arena-5339068",
+  "bot": 10,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["toner & grit", "op & warp"],
+  "what": "Meneeley's 1966 photocopy on acid green paper: rows of knobbly bottle-cap discs with spokes and centre rings in black toner, sliced into vertical strips of uneven width, each slid up or down so discs split and rejoin wrong partners",
+  "process": "a grid of copied discs is sliced into vertical strips and each strip slid a little before the sheet is copied again in black toner on green paper, so the rows stutter",
+  "systems": ["shape: one disc type repeated on a grid (circle with edge scallop for the knobbly rim, ring, rays for spokes, small dots), jitter rotate and scale, 2-3 variants by palette or seed, into a layer", "post: collage (the disc layer cut into 10-14 vertical strips of uneven width, each a crop pasted with a y offset)", "finish: toner or copyGeneration on the black (speckle, broken rims, rough edges)", "background: acid green #22c13a-ish", "display: flat"],
+  "start_from": ["telescope-copy"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 66,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the caps' own embossed designs (lettering, varied centres, spokes of different counts)", "tag": "silhouette-trace", "kind": "tool",
+      "smallest_addition": "a silhouette tracer that turns one disc of the reference into shape polygons to repeat, instead of building a stand-in disc from rings and rays", "points": 6 },
+    { "need": "slicing a layer into strips with per-strip offsets in one step", "tag": "slice-and-slide", "kind": "engine",
+      "smallest_addition": "an image-system or post option slices { axis, widths | count, offsets | jitter } so a strip shift is one value instead of 12 collage layers", "points": 2 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "The rhythm carries it: ~6 columns x 8 rows of discs ~180 px across at 1200 px wide, strips 60-160 px wide slid 20-150 px. Discs are black outline and speckle on green, no grey: threshold hard after the toner. Pencil marks at both bottom corners are tiny: skip or stand in."
+}

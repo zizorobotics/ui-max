@@ -1,0 +1,24 @@
+{
+  "id": "arena-1513761",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "gif",
+  "vibe": ["signal & glitch", "1-bit & stipple"],
+  "what": "Four horizontal bands woven from rows of tiny glowing cyan dashes on black, like a text-mode screen; each band's lower rows fray into loose wavy threads of single dashes, and the bands roll down.",
+  "process": "A terminal of dash cells lights every cell inside a band; below each band the rows come loose, each row displaced vertically by a noise wave that grows with its distance from the band and thinned to sparse dashes, while the band field scrolls down the screen.",
+  "systems": ["shader system (stage px): dash cells ~6 x 3 px; band field = rows inside scrolling bands (period ~118 px, scroll 1 period per loop); loose rows: dy = k(row) * fbm2(x * 0.01, row, phase) and a dropout hash; ragged tops from 1D noise per column", "post: bloom (teal glow, threshold low, small radius), silver grain light", "display: flat or aces with exposure for the glow"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 66,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a screen of one repeated glyph cell (a dash per cell, lit or dark) as a pass or a system", "tag": "cell-glyph-screen", "kind": "engine",
+      "smallest_addition": "pixelate shape 'dash' (a rounded bar per cell with its own aspect and gap), so a band layer becomes the dash screen without WGSL", "points": 5 },
+    { "need": "rows that come loose and wave (fraying edge of a band)", "tag": "row-fray", "kind": "engine",
+      "smallest_addition": "warp with a per-row displacement that grows away from a mask edge (amp from a distance field), or keep it inline", "points": 4 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "90 frames, loop 89, ~30 ms per frame (fps 33.3): match it. Duotone: black and one cyan (#3fd6c8-ish) plus the glow; refuses a second colour. Band edges are noise, so the region map will hold but threads will not match one for one. Count the dash cell pitch on frame 001 before writing (dashes ~4 px long, 1-2 px gaps, rows ~4 px apart)."
+}

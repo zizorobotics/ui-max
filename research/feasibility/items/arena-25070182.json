@@ -1,0 +1,21 @@
+{
+  "id": "arena-25070182",
+  "bot": 5,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["flat editorial"],
+  "what": "Twelve circles in three rows of four on black (after Cassell's Popular Science, 1906): each a pale grey disc overlapped by an equal black disc at a different offset, showing crescents and bites, a white hairline keeping each circle whole; a three-line caption below.",
+  "process": "One pale disc and one equal black disc are slid over each other at twelve offsets on a black ground (the black disc vanishes outside the circle), and a hairline redraws each outline.",
+  "systems": ["shape: per cell a grey circle, an equal black circle at its measured offset, a white circle stroke (~2 px) on top", "glyphs: three caption lines (Arial for the neo-grotesque) on measured boxes", "display: flat, gamma srgb"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 93,
+  "confidence": "high",
+  "missing": [
+    { "need": "the caption's neo-grotesque (Arial stands in)", "tag": "typeface-missing", "kind": "content", "smallest_addition": "Arial on measured boxes", "points": 2 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "36 shapes and three lines of type. Measure each black disc's centre from its arc (three points on the bite edge). Grey #dcdcdc-ish, hairline white."
+}

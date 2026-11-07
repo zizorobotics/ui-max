@@ -1,0 +1,24 @@
+{
+  "id": "arena-19237636",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "gif",
+  "vibe": ["dust & smoke"],
+  "what": "Animated title credit: a glittering stream of red, gold and teal particles sweeps in from the left and tapers to a pointed tip at the upper right among red bokeh dots; the name 'LOU LLOBELL' in small spaced white capitals decodes from scrambled glyphs beside the tip.",
+  "process": "A frame-wide swarm of glitter is drawn toward one moving point, so its sweep tapers to a tip aimed at a small line of type that flickers into being as it arrives.",
+  "systems": ["particles: a tall line emitter at the left edge with rate, rules attract to a driven tip point (keys), curlFlow low for the ripple, drag, flicker; birth palette red/gold/teal (paletteWeights 5:3:2); blend additive, shade glow, small sizes with sizeRange", "particles B: a few large red bokeh discs (shade disc, low alpha, slow drift)", "post: glint (4 points, short) on the brightest sparks, bloom low", "glyphs: 'LOU LLOBELL' in Century Gothic or Arial on a measured box, letterSpacing wide; the decode as 3-5 glyph systems of scrambled strings switched by visible keys, the last the real name", "background: dark red to black radial gradient (shader or shape)"],
+  "start_from": ["ring-ink"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 65,
+  "confidence": "medium",
+  "missing": [
+    { "need": "type that decodes from scrambled glyphs into the name", "tag": "type-decode", "kind": "engine",
+      "smallest_addition": "a glyphs motion { type: 'decode', progress, charset, stagger } that shows random glyphs per letter until each settles", "points": 4 },
+    { "need": "the title face (a thin wide geometric sans)", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Century Gothic on a measured box is near enough at this size", "points": 1 }
+  ],
+  "blocker": "matching the stream's sweep and tip motion by eye; the material is the engine's strong suit",
+  "used_trace": true,
+  "notes": "59 frames at 20 fps, trace motion 'translate' (the stream drifts), hardness 0.79, foreground 0.03 (sparse bright glitter). 540x330. The name sits right of the tip at ~8 px cap height: measure its box. Ground is black lifting to dark red at the top right."
+}

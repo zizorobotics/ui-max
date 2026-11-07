@@ -1,0 +1,19 @@
+{
+  "id": "arena-1205163",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Screenshot of a PDF figure 'Construction of a Hologram': triple arrows of laser light from both sides, three bars of plane waves, a slab plate fronted by stacked wave arcs, a tiny prism and ring as the scene, Times Bold labels.",
+  "process": "A diagram drawn in a word processor's drawing layer: each kind of light gets its own stock mark (triple arrows, bars, stacked arcs) set around one shaded slab, then rendered to screen.",
+  "systems": ["strokes: three-arrow groups (paths with arrow end + arrowFill), three bars, the turned object-wave arrows", "strokes: rows of cup arcs (arc generator or short paths) in front of the plate", "shape: the plate as two polygons (face and edge), grey-blue fill with a dark outline; ring + dot and a small polygon prism for the scene", "glyphs: Times New Roman Bold labels on measured boxes, 'Object Wave' rotated about its box", "display flat"],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 82,
+  "confidence": "medium",
+  "missing": [],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "A screen render of a PDF: gamma srgb on glyphs, shapes and strokes, no paper. Labels are ~8 px Times Bold, legible, so glyphs on boxes fit them closely. Measure the plate's two faces with boxes.py colours; the arcs are small and many (3 rows of 3), so place them with an each formula over i."
+}

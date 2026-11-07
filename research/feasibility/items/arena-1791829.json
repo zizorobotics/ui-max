@@ -1,0 +1,24 @@
+{
+  "id": "arena-1791829",
+  "bot": 1,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["paper & ink", "type as matter"],
+  "what": "Close-up of an 1873 newspaper ad: under the rule-boxed heading 'STEEL PENS.' and a drop-cap 'SPENCERIAN', 'DOUBLE ELASTIC' six times over 'STEEL PENS.' six times with no space between lines, short rules between; a railroad bond notice above, neighbouring columns cropped at both edges.",
+  "process": "Both halves of a product name are set six times with no leading, so they stand as two solid blocks, wide over narrow, in Antique capitals printed letterpress and microfilmed.",
+  "systems": ["glyphs: 12 generated lines (lineHeight below 1, measured), the heading, the drop cap S with 'PENCERIAN', the notice lines in caps and bold lowercase; stand-in Georgia Bold with grow", "shape: double and single rules, short rules, column rules", "glyphs: cropped neighbour text at both edges (stand-in)", "post: paper (bleed, dry), render small and pixelScale up, blur"],
+  "start_from": ["talk-normal"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 52,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the Antique capitals that make the two blocks", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "a type-capture tool (six copies of each word on this picture) or an OFL Victorian Clarendon installed for the browser", "points": 15 },
+    { "need": "copy-to-copy wear (ELASTIO, STRRL)", "tag": "letterpress-wear", "kind": "engine",
+      "smallest_addition": "a glyphs 'wear' option: per-glyph seeded grow/erode, roughness and dropout", "points": 7 }
+  ],
+  "blocker": "the typeface; with no leading the letters' serifs touch between lines, so the face's shape decides the block's texture",
+  "used_trace": false,
+  "notes": "Line pitch is less than the cap height plus serifs, so lines touch: measure pitch from the baselines, not the boxes. Same newspaper and same faces as arena-1791824/26/28: one captured face would serve all four."
+}

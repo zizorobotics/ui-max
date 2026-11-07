@@ -1,0 +1,24 @@
+{
+  "id": "arena-5152529",
+  "bot": 4,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["1-bit & stipple"],
+  "what": "a crumpled mass of hundreds of small triangles turning on a draped ground, every facet and the ground filled with fine woven 1-bit GIF textures, regular rows of facets on the left, spiky shards on the right (25 frames, 50 ms)",
+  "process": "tiny 1-bit patterns are used as wrapping paper on a crumpled 3D mesh, each face printed with its pattern in its own orientation, so folds read by pattern density and direction instead of grey",
+  "systems": ["code piece: a crumpled mesh (an icosphere or folded strip with displaced, faceted vertices; flat normals) plus a draped plane", "ctx.lit with a custom fs: #include <pattern>, a pattern id and turn per face (hash of the primitive), tone from N.L, bits in face-local coordinates at 1-2 px", "camera orbit a quarter turn over the loop", "display tonemap none"],
+  "start_from": ["dither-ring", "lambeaux-scatter"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 48,
+  "confidence": "low",
+  "missing": [
+    { "need": "bitmap patterns mapped onto mesh faces in object space, one pattern per face, tone from the light, as data", "tag": "pattern-mapped-mesh", "kind": "engine",
+      "smallest_addition": "printLit style 'pattern' (the <pattern> bank in face-local uv, picked and turned per face) and a print option on instances/meshes in documents", "points": 12 },
+    { "need": "a crumpled faceted mass and a draped cloth as geometry", "tag": "crumpled-mesh", "kind": "engine",
+      "smallest_addition": "a mesh primitive 'crumple' (subdivided sheet folded by noise, flat-shaded) and 'drape' (a plane sagging over a shape)", "points": 6 }
+  ],
+  "blocker": "no way to put bitmap patterns on mesh faces without a hand-written shader and a hand-built crumpled mesh",
+  "used_trace": true,
+  "notes": "Trace: 25 frames at 50 ms, no loop found, flicker, monochrome (not exact 1-bit: the gif was downscaled so the fine patterns blend to greys). Render at 2x and downscale to get the same moire greys."
+}

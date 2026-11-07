@@ -1,0 +1,22 @@
+{
+  "id": "arena-1385018",
+  "bot": 5,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["flat editorial", "toner & grit"],
+  "what": "Kruger's photostat: a coarse halftone of Michelangelo's two nearly touching hands with plaster cracks, crossed by five black bars carrying white bold oblique sans (\"You invest in the\", \"divinity\", \"of the masterpiece\"), two bars empty, in a red frame.",
+  "process": "A found reproduction is rephotographed through a coarse halftone screen, black bars are pasted across it at fixed heights and the sentence is set in white bold oblique on them, then the paste-up is printed and framed in red.",
+  "systems": ["image: a stand-in photo, then a finish step halftone or collage fill dots with tone src (coarse screen, high contrast)", "shape: five black bars (measured), the red frame as a box stroke", "glyphs: three lines in Century Gothic bold italic on measured boxes, grow to Futura's weight", "display: flat"],
+  "start_from": ["telescope-copy", "kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 48,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the Creation of Adam hands, the picture's subject (public domain, not in the collection)", "tag": "photo-content", "kind": "content", "smallest_addition": "a public-domain photo pack (old master details, hands, faces) a bot can load as images; this one needs the Sistine detail itself", "points": 25 },
+    { "need": "Futura Bold Oblique (Century Gothic bold italic is the nearest installed; its t, y and a differ)", "tag": "typeface-missing", "kind": "content", "smallest_addition": "Century Gothic 700 italic on measured boxes with grow; or install a Futura-like open face (Jost, League Spartan) into the font set", "points": 5 }
+  ],
+  "blocker": "the photograph: the hands under divinity are the point of the work",
+  "used_trace": false,
+  "notes": "Bars, frame and type are exact as data and already carry the Kruger look; the halftone is coarse (cell ~6 px at this size) with crushed blacks. A stand-in photo through the same screen keeps the vibe but the region map stays low in the photo bands."
+}

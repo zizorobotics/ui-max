@@ -1,0 +1,24 @@
+{
+  "id": "arena-12579853",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "gif",
+  "vibe": ["dust & smoke"],
+  "what": "Film VFX gif, letterboxed: a boulder on a stony desert plain under an overcast sky sheds sand off its top, then lifts and blows apart at the camera; a second shot ends on grains against blue sky.",
+  "process": "Wind erodes a rock that was only a packed heap of sand: grains leave its top in streams, then the whole heap lifts and is blown at the lens.",
+  "systems": ["shader system: procedural overcast sky, stony brown plain and flat-topped hills (a stand-in for the filmed plate)", "particles: sand heap held to a lumpy ellipsoid by morph (band [-9, 0]), released by an inline rule; rules wind, curlFlow, drag, gravity, planeCollide", "mode streak (max 0-3 px), shade smoke, sort depth, blend premultiplied, shadow from the overcast sky with grain 0.6", "shape: feathered contact shadow under the rock", "camera dolly toward the burst; visible drivers cut to the blue-sky shot", "shape boxes for the letterbox bars; post silver grain"],
+  "start_from": ["smoke-fibres"],
+  "level": "inline",
+  "verdict": "not-yet",
+  "expected_score": 33,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the filmed desert plate and the photographic rock (most of the frame for the first half)", "tag": "video-footage", "kind": "content",
+      "smallest_addition": "a pack of public-domain landscape plates (desert, sky) loadable as an image system backdrop; the rock stays CG grains", "points": 15 },
+    { "need": "the heap erodes top-first along a moving front, then lets go as a whole", "tag": "smoke-choreography", "kind": "engine",
+      "smallest_addition": "a release rule: particles held by morph are freed where a driven front (height + noise) has passed them, with a wind kick", "points": 7 }
+  ],
+  "blocker": "live-action footage: the desert plate and a real rock are most of the picture; the engine can only make a CG stand-in",
+  "used_trace": true,
+  "notes": "320 frames at 25 fps, two shots (desert, then grains against blue sky): cut with visible drivers. The trace's three 'five-line staves' are false positives from the horizon and the letterbox; its vibe guess (colour bloom) is wrong. Letterbox bars ~45 px top and bottom at 320 px. Sand is tan, lit from a bright overcast sky: low-contrast shadow, no glow."
+}

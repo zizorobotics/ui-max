@@ -1,0 +1,24 @@
+{
+  "id": "arena-18740526",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "image",
+  "vibe": ["dust & smoke"],
+  "what": "3D render, tall 9:16: a swirl of fine grains on black curls around a dark hollow in the middle; copper, rust and peach sand on the left and bottom, pale lilac smoke-like wisps on the right.",
+  "process": "A cloud of grains is rolled by one vortex around an empty core and lit from the side, so coarse warm sand on one flank turns into fine cool smoke on the other within a single swirl.",
+  "systems": ["particles A (sand): sphere/shell emitter, rules vortexRing (axis toward the camera, centre at the hollow), curlFlow low, contain; mode streak max 0-2 (coarse dots, size 0.5), copper/rust/peach birth palette by noise", "particles B (smoke): same flow, finer and denser fibres (size 0.3, streak max 6, soft 0.4), pale lilac '#c9b6d6', born on the right flank (box emitter offset)", "both: shade smoke, sort depth, blend premultiplied, shadow light from the upper right, absorb 3, grain 0.5, thin 0.4", "display aces; width 540, height 960"],
+  "start_from": ["smoke-fibres", "smoke-rings-lit"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 66,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a colour and grain size that change across the cloud (sand on one side to smoke on the other)", "tag": "colour-by-form", "kind": "engine",
+      "smallest_addition": "a birth colour and size ramp over position (colorBy: { axis, stops }) so one system can turn from sand to smoke", "points": 3 },
+    { "need": "the exact swirl layout", "tag": "sculpt-form", "kind": "content",
+      "smallest_addition": "none: vortex placement and seed by eye", "points": 4 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "A still, 1080x1920. The dark hollow sits just below the centre; keep it empty (refuses anything in the centre). Two systems sharing one flow is simpler than one system with a ramp. Lit dust material is the engine's strong point."
+}

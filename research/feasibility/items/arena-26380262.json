@@ -1,0 +1,26 @@
+{
+  "id": "arena-26380262",
+  "bot": 3,
+  "family": "line-geometry",
+  "kind": "gif",
+  "vibe": ["dust & smoke", "noir line"],
+  "what": "Point-cloud tracking visualisation: people as white dot clouds on black, each tagged in mono type ('USER 144220', a seconds count, 'REGISTERED') and trailed by a white line of the path walked, a black-and-white camera photo hung above; the camera circles.",
+  "process": "A depth sensor sees each visitor only as a cloud of points, gives them an ID and a dwell counter, and draws the path they walked, with the photo it captured pinned overhead.",
+  "systems": ["code piece: figures as point clouds sampled from a few capsules per body (a stand-in for depth-camera people), walking along driven paths", "particles or strokes dots in world space for the points (white, 1.5-2 px, blend max)", "strokes: space 'world', the trail polylines growing with trim; projected every frame", "labels: glyphs Consolas drawn per frame at each figure's projected anchor (code piece), counters from the frame number", "image system: stand-in black-and-white photos as panels above each figure", "camera: orbit, slow; post: none, display flat"],
+  "start_from": ["ring-wave"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 38,
+  "confidence": "low",
+  "missing": [
+    { "need": "people captured as point clouds by a depth camera, and their photographs", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "none in the engine; stand-in figures from capsules and public-domain photos", "points": 12 },
+    { "need": "screen-space labels pinned to moving 3D points in a document", "tag": "world-anchored-labels", "kind": "engine",
+      "smallest_addition": "glyphs and strokes text take anchor: [x, y, z] in world space (projected each frame, size in px)", "points": 5 },
+    { "need": "a figure as a point cloud (a person, sampled)", "tag": "mesh-import", "kind": "content",
+      "smallest_addition": "a mesh loader plus an emitter on a mesh's surface", "points": 4 }
+  ],
+  "blocker": "the subject is real people seen by a sensor and photographed; the style is easy, the content is not ours",
+  "used_trace": true,
+  "notes": "50 frames at 12.5 fps, trace motion 'flow', monochrome, foreground 0.05. 500x290 and soft (video compression): no need for crisp type. The photo panels are grey photographs of passers-by."
+}

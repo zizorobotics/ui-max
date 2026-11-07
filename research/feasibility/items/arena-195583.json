@@ -1,0 +1,19 @@
+{
+  "id": "arena-195583",
+  "bot": 5,
+  "family": "score-diagram",
+  "kind": "gif",
+  "vibe": ["flat editorial"],
+  "what": "A one-frame radial graphic score: a thick circle cut into eight slices sends out eight thick spokes, each with a tick-mark ruler and a column of small black, grey and outlined squares turned to its angle, left and right spokes mirrored.",
+  "process": "Eight tick-marked rulers start at one central circle and run outward like spokes, and events are placed beside each ruler as small squares in three states, so the marks read from the middle out.",
+  "systems": ["shape: the thick ring, the eight slice lines and spokes (lines or rays from the centre 199.5, 199.5), small boxes rotated to each spoke's angle (fill black, fill grey, stroke only)", "strokes: rays generator for the tick rulers (short ticks along each spoke)", "display: flat"],
+  "start_from": ["kunst-tunnels", "fan-notes"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 85,
+  "confidence": "medium",
+  "missing": [],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Trace: monochrome, hard edges, radial about (199.5, 199.5). About 90 squares: print their boxes with boxes.py and script them into rotated box shapes per spoke (axis-aligned ones on the vertical and horizontal spokes, 45 deg on the diagonals). The ticks are 1-2 px: zoom before counting them."
+}

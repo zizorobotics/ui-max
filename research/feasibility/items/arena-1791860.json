@@ -1,0 +1,26 @@
+{
+  "id": "arena-1791860",
+  "bot": 8,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["type as matter", "paper & ink"],
+  "what": "Scan of an 1874 front page (6766x8605): under THE BROOKLYN DAILY EAGLE masthead, five dry-goods columns spell KINZEY in letters built from small type, three times taller than the masthead, over a row 767 & 769 BROADWAY & EAST 9TH ST. that runs on from VOSS' in the next ad; the rest is dense columns of small type.",
+  "process": "An advertiser has its name set from rows of small type across five front-page columns, so letters built of type outsize the masthead without one piece of display type.",
+  "systems": ["shape: column rules and the masthead's rules", "glyphs (Times New Roman Bold stand-in): masthead and dateline on measured boxes", "glyphs: KINZEY and the address row as ASCII-art lines of small capitals (one block per letter)", "glyphs: stand-in lines of small type filling every other column box at the measured pitch", "post: paper (white, grey speckle), slight blur", "display flat"],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 35,
+  "confidence": "low",
+  "missing": [
+    { "need": "a whole front page of small type (about 85 % of the area)", "tag": "page-of-text", "kind": "content",
+      "smallest_addition": "stand-in lines per measured column box; OCR with boxes would make it data", "points": 15 },
+    { "need": "giant letters built from a grid of small letters only where the big letter is", "tag": "mark-grid-from-mask", "kind": "engine",
+      "smallest_addition": "glyphs `fillMask: \"@giant\"` (one small character per cell inside a big-letter mask)", "points": 6 },
+    { "need": "the masthead's roman and the period text faces", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Times New Roman stands in", "points": 3 }
+  ],
+  "blocker": "the page is mostly body text: the KINZEY move is a small share of the picture",
+  "used_trace": false,
+  "notes": "Close to not recreation material: a page of text whose idea (KINZEY out-sizing the masthead) is reachable but small in area. If the brief allows, crop to the masthead and the KINZEY band; at full page, stand-in text texture at the right pitch and darkness is what the eye compares."
+}

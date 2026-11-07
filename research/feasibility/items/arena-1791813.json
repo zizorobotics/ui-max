@@ -1,0 +1,26 @@
+{
+  "id": "arena-1791813",
+  "bot": 8,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["type as matter", "paper & ink"],
+  "what": "Scan of a whole 1873 newspaper ad page (6722x8515): nine ruled columns of small type where giant capitals are built from rows of small letters (LACE, CORSET, PANIC), and three middle columns repeat lines like CHARLES H. SPURGEON while sharing huge letters that spell TALMAGE and SPURGEON AND BONAR across their rules.",
+  "process": "A compositor sets lines of small type and spaces so that the lit cells of each line build a giant letter, repeats the same filler lines in neighbouring ads, and lets one name run across the column rules.",
+  "systems": ["shape: the column rules and the page's top rules", "glyphs (Times New Roman stand-in, mono-width spacing): every ad as multi-line text in its measured column box; the giant letters as lines of their own small letter with spaces (ASCII-art text), one glyphs item per letter block", "post: paper (white page, grey speckle, slight skew and uneven ink)", "display flat"],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 38,
+  "confidence": "low",
+  "missing": [
+    { "need": "a whole page of period small type (thousands of words in nine columns)", "tag": "page-of-text", "kind": "content",
+      "smallest_addition": "transcribe the three middle columns and the giant letters; stand in the rest with repeated lines in each measured column box at the measured line pitch (an OCR tool would make it data)", "points": 15 },
+    { "need": "giant capitals built from a grid of small letters, only where the big letter is", "tag": "mark-grid-from-mask", "kind": "engine",
+      "smallest_addition": "glyphs `fillMask: \"@giant\"`: set one small character on a grid wherever a big-letter mask is on (asciiPass with a one-character atlas, in documents)", "points": 8 },
+    { "need": "the newspaper's old roman and its wood-type small capitals", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Times New Roman stands in for the body; the giant letters are made of capitals, so the face matters little there", "points": 3 }
+  ],
+  "blocker": "the page is mostly text content: dozens of ads to typeset or stand in",
+  "used_trace": false,
+  "notes": "Mostly not recreation material at full fidelity: it is a page of text whose idea is the cross-column name. A build should crop to the three middle columns (TALMAGE / SPURGEON AND BONAR) if the brief allows; at the full page the column texture and the giant letters carry the look. The scan is 6722x8515: work at a reduced size and keep the line pitch."
+}

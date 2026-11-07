@@ -1,0 +1,24 @@
+{
+  "id": "arena-3998074",
+  "bot": 3,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["dust & smoke", "type as matter"],
+  "what": "3D render: a capital 'A' made of grey and white particles folded like smoke on black, dense and bright at the apex and feet, ragged and dark through the middle; a faint grey triangle of light, wider than the letter, spreads down from the top centre behind it.",
+  "process": "Smoke-like dust is born inside the strokes of a letter and folded by a slow curl, lit from above, while a wider cone of faint light behind repeats the letter's outline.",
+  "systems": ["code piece: ctx.glyphs or ctx.text draws 'A' (Arial Black or Bahnschrift bold) into a texture; particles with a texture emitter over it, jitterBirth for depth", "rules: curlFlow (two scales) with small strength so the letter holds, drag, noiseDisplace light", "shade smoke, sort depth, blend premultiplied, mode streak short (fibres), shadow from the top (absorb 3, grain 0.5, thin 0.4)", "shape: a tall triangle behind with a vertical gradient fill (faint grey to black) and feather, blend add", "display aces; 640x360"],
+  "start_from": ["smoke-fibres"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 64,
+  "confidence": "medium",
+  "missing": [
+    { "need": "particles born from a glyph or mask layer in a document (today only a code piece can bind the texture emitter)", "tag": "image-emit-doc", "kind": "engine",
+      "smallest_addition": "particle systems in documents accept '@layer' / '@image' as resources, so tex: '@letter' works with the texture emitter", "points": 5 },
+    { "need": "the letter's own smoke folds (dense apex and feet, ragged middle)", "tag": "sculpt-form", "kind": "content",
+      "smallest_addition": "none: density shaped by a vertical palette alpha ramp and seed", "points": 4 }
+  ],
+  "blocker": "a code piece is needed only to bind the glyph texture to the emitter",
+  "used_trace": false,
+  "notes": "Small still (640x360). The light cone's apex sits at the top centre, its base wider than the letter; it is faint (~8-10 % grey). Smoke letters are the engine's strong suit once particles can be born from a glyph."
+}

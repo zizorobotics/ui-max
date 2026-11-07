@@ -1,0 +1,26 @@
+{
+  "id": "arena-14092141",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "link",
+  "vibe": ["dust & smoke"],
+  "what": "Instagram still, 3D render: a sea of breaking waves built from tiny beads, deep blue in the troughs and white on the crests, loose beads thrown up as spray, a white glare blowing out the top right, the foreground blurred.",
+  "process": "Tiny beads take the shape of a breaking sea and are lit from behind, so the crests catch the light white, the troughs stay deep blue and the spray glitters against the glare.",
+  "systems": ["particles: box emitter over xz with an inline emit rule lifting each bead to a wave height field (sum of a few directional waves plus fbm), a crest share thrown up as spray (velocity up, gravity)", "colour by height: inline emit rule mixing deep blue to cobalt to white with the bead's height above the local trough (or a birth palette by noise as a cruder stand-in)", "shade smoke or a small bead impostor, sort depth; shadow with the light behind (forward 0.6) for the backlit crests", "inline focus rule for the soft foreground; post bloom (threshold 0.8, strong) for the glare top right", "display aces, exposure high"],
+  "start_from": ["smoke-fibres"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 50,
+  "confidence": "low",
+  "missing": [
+    { "need": "beads lying on a wave height field", "tag": "particles-on-sdf", "kind": "engine",
+      "smallest_addition": "an emitter shape 'heightfield' (xz box, y from waves/fbm or an image)", "points": 4 },
+    { "need": "colour by height on the form: blue troughs, white crests", "tag": "colour-by-form", "kind": "engine",
+      "smallest_addition": "a birth colour ramp over height or SDF depth (colorBy: 'height' with stops)", "points": 5 },
+    { "need": "depth of field over the near water", "tag": "depth-of-field", "kind": "engine",
+      "smallest_addition": "a per-particle focus option", "points": 6 }
+  ],
+  "blocker": "the wave form, its colour by height and the macro focus all need inline rules",
+  "used_trace": false,
+  "notes": "Preview still only. No horizon, no black, no warm colour: the glare is pure white with a cyan fringe. Beads are tiny (2-4 px at 1080): bead shading matters less than the crest/trough colour."
+}

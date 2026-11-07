@@ -1,0 +1,26 @@
+{
+  "id": "arena-5973574",
+  "bot": 4,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["1-bit & stipple", "flat editorial"],
+  "what": "a club poster under a coarse halftone: a black silhouette of a man striding right through a tall orange-red door slab on a blue dotted field; '21.04' and 'ВЕЛЬВЕТ' across the top, 'VIRGIN PETE' and 'ALL NIGHT LONG' running up the sides, 'КОНТРОЛЬ' at the bottom in a squarish face",
+  "process": "flat shapes in three spot inks (blue, orange-red, black) are each screened into coarse dots and overprinted, so the flat poster gets the grain of a cheap print",
+  "systems": ["shape: the blue field (a flat tone), the door polygon (orange-red), each into its own layer", "image or shape: the striding silhouette (a mask traced from the reference's black, or capsule limbs) into the black layer, cut where it passes behind the door's edge", "glyphs: the five text lines in a squarish condensed stand-in (Bahnschrift condensed; Cyrillic included), two turned 90 deg, into the black layer", "finish per layer: halftone cell ~7 px (blue at its own angle), composited with blend multiply", "post: blur 0.6 (soft, slightly bled dots)", "display flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 66,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the striding man's silhouette (a drawn figure, not a primitive)", "tag": "traced-mask", "kind": "tool",
+      "smallest_addition": "a trace tool writing a clean silhouette mask from the reference's darkest ink, holes filled and smoothed", "points": 6 },
+    { "need": "the poster's squarish display face (Latin and Cyrillic)", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Bahnschrift condensed fitted per line box (it has Cyrillic)", "points": 4 },
+    { "need": "multi-ink halftone in one step (each ink its own screen angle, overprinted)", "tag": "multi-ink-halftone", "kind": "engine",
+      "smallest_addition": "halftone inks: [{ colour, from: '@layer', angle }] multiplied like paper's inks", "points": 3 }
+  ],
+  "blocker": "the silhouette must be traced and the face stood in; the rest is flat shapes and screens",
+  "used_trace": false,
+  "notes": "The dots are soft and slightly irregular (a low-resolution scan of a print), so finish with a small blur and do not chase exact dot edges. The black type and silhouette are screened too (dots at their edges)."
+}

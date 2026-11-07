@@ -1,0 +1,22 @@
+{
+  "id": "arena-2122734",
+  "bot": 9,
+  "family": "chroma-field",
+  "kind": "image",
+  "vibe": ["colour bloom", "paper & ink"],
+  "what": "A photographic painting on paper: inside a white border on cream, a black disc at the top centre trails a soft blue-violet column downward that fades to pink and ends in horizontal brush marks.",
+  "process": "Chromatography on wet paper: three dyes released from one disc run down the sheet by gravity, each as far as its wetness lets it (the near-black core a little, the indigo farther with a rounded end, the magenta farthest, fanning and pooling pale), over a brushed emulsion edge.",
+  "systems": ["recipe orb-bleed (one shader layer: dyes diffusing with reach growing down the run, Beer-Lambert colour) or chemigram-run (one drawn circle + one paper step with per-ink run, front, spread, density, carry)", "paper: white border, cream tone, faint fibre", "display: flat"],
+  "start_from": ["orb-bleed", "chemigram-run"],
+  "level": "recipe",
+  "verdict": "close",
+  "expected_score": 72,
+  "confidence": "high",
+  "missing": [
+    { "need": "the brushed lower edge of the emulsion (horizontal bristle marks in pink)", "tag": "brush-edge", "kind": "engine", "smallest_addition": "paper: an emulsion edge drawn with a brush (bristle streaks along a direction, ragged ends) as an option, or a strokes layer of dry-brush paths fed to the pink ink", "points": 4 },
+    { "need": "the column's blue rims and the pink pool's height (known misses of both recipes)", "tag": "dye-run-profile", "kind": "engine", "smallest_addition": "values: a narrower yellow mask or a bleed on the blue (chemigram-run's note), kMax ~6 in orb-bleed", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "This is the colour bloom calibration reference: measured 70 by eye with the hand shader (orb-bleed, 0.923 on today's comparer); chemigram-run does it as data at 0.846. A build bot starts from orb-bleed and works on the known misses (a neck under the orb, a too-dark navy end, no bristle texture at the bottom). Smooth gradients over 27 % of the picture; no grain."
+}

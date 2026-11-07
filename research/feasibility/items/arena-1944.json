@@ -1,0 +1,24 @@
+{
+  "id": "arena-1944",
+  "bot": 4,
+  "family": "pixel-1bit",
+  "kind": "image",
+  "vibe": ["1-bit & stipple", "pixel craft"],
+  "what": "a two-part comparison: MacPaint's fill-pattern palette and tool box above, two ink drawings of Memphis interiors (tables, chairs, cabinets on crackle, squiggle and terrazzo floors) below",
+  "process": "a screen grab of a paint program's 8x8 pattern palette set above pen drawings of rooms whose surfaces are filled with the same kind of bitmap laminates",
+  "systems": ["pixels (the two palette windows, transcribed with pixelgrid.py)", "strokes (the furniture and room lines in perspective)", "shader with #include <pattern> or worley (crackle, squiggle, terrazzo floors and walls clipped to polygons)", "shape (white table tops, black panels)", "display flat, onebit"],
+  "start_from": ["house-props-doc"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 40,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the two Memphis interiors: chairs, tables, cabinets and walls drawn in perspective, authored illustration", "tag": "drawn-illustration", "kind": "content",
+      "smallest_addition": "none in the engine; a bot traces the main masses as polygons from the reference (boxes.py) and accepts simplified furniture", "points": 25 },
+    { "need": "the classic MacPaint fills and Memphis laminates (crackle, squiggle, terrazzo) as named fills", "tag": "macpaint-patterns", "kind": "engine",
+      "smallest_addition": "the 38 MacPaint 8x8 patterns as <pattern> ids plus a worley 'crackle' and a 'terrazzo' fill", "points": 5 }
+  ],
+  "blocker": "half the picture is two detailed perspective drawings of furnished rooms",
+  "used_trace": false,
+  "notes": "The top half is transcription and comes out near exact (pixelgrid.py; the palettes look 1 px per bit at this size). The bottom half decides the score: mass and pattern placement can be matched, the furniture cannot in 30 minutes. A comparison sheet, not a piece: low priority."
+}

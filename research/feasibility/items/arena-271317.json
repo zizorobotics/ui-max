@@ -1,0 +1,24 @@
+{
+  "id": "arena-271317",
+  "bot": 6,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["noir line"],
+  "what": "1-bit animated gif: a 3D scan of a Roman-style portrait bust with curled locks and a cut neck, drawn only as broken white edge lines on black, turning from three-quarter view to profile to its hollow back.",
+  "process": "A turning 3D scan is passed through an edge filter that keeps only creases and silhouettes, then thresholded to one bit.",
+  "systems": ["(needs a mesh) lit mesh into depth and normals, a Sobel/crease edge pass, threshold; display tonemap none, dither 0", "stand-in only: an SDF head sculpted from primitives in a code piece, printLit 'outline' for the silhouette"],
+  "start_from": [],
+  "level": "plugin",
+  "verdict": "not-yet",
+  "expected_score": 20,
+  "confidence": "medium",
+  "missing": [
+    { "need": "load a scanned 3D model (OBJ/PLY) and draw it lit, plus a public-domain bust scan to load", "tag": "mesh-import", "kind": "engine",
+      "smallest_addition": "an OBJ/PLY loader into ctx.mesh (and an 'instances' or 'mesh' document system taking a file), with one public-domain head scan in the library", "points": 30 },
+    { "need": "edge lines from creases and silhouettes of a lit mesh (not only the outline hull)", "tag": "edge-lines", "kind": "engine",
+      "smallest_addition": "a post step 'edges' (Sobel on depth and normals, threshold, broken by noise) for anything that writes depth", "points": 10 }
+  ],
+  "blocker": "the subject is a specific scanned head; the engine has no mesh import and the collection no scan",
+  "used_trace": true,
+  "notes": "Trace (mine): 75 frames at 40 ms, 1-bit (#000000 / #eeeeee), hard edges, strokes ~2.3 px with wobble, motion read as pulse ±27% (it is a turn). With a scan and an edge pass this becomes a 75+ piece."
+}

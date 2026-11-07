@@ -1,0 +1,24 @@
+{
+  "id": "arena-258400",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "image",
+  "vibe": ["signal & glitch"],
+  "what": "Photo of prints on a wall: five white sheets covered in grids of small round dots, one colour each, running in horizontal streaks of pastel pink, blue, yellow and green; one small sheet dark green and black, another blue above green.",
+  "process": "A streaky screen image is printed pixel by pixel, each pixel as its own round dot of one ink with white paper between, so screen colour turns pastel and the rows of streaks read like cross-stitch.",
+  "systems": ["particles (stage2d) per sheet: a dot field with palette by anisotropic noise (as noise-drag), into a layer per sheet", "finish per sheet: drag mean angle 0 (horizontal streaks), amiga with the sheet's listed palette (one ink per cell), pixelate shape circle size ~9 radius ~0.8 paper white", "image systems: place the five sheets (left wide, centre column of three, right wide) with white gaps; one sheet dark green/black", "post: lens vignette, blur 0.6 at the edges (the photo's shallow focus), grade warm white", "display: flat"],
+  "start_from": ["noise-drag"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 66,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the photo's shallow focus across the wall (sharp centre, soft edges)", "tag": "depth-of-field", "kind": "engine",
+      "smallest_addition": "a blur step with a radius map from a layer or a radial falloff (blur { radiusMap: '@layer' })", "points": 2 },
+    { "need": "each sheet's own streak pattern (where pink bands sit, the blue-over-green split)", "tag": "scene-layout", "kind": "content",
+      "smallest_addition": "measure each sheet's colour bands by eye or with boxes.py colours; noise gives the rest", "points": 4 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "1000 x 667. Dot pitch ~9-10 px in the centre sheets, a little smaller on the side sheets (they are farther from the lens). Dots do not blend: amiga's listed palette (or posterize) before the circles keeps one ink per dot. Refuses glow and a black ground."
+}

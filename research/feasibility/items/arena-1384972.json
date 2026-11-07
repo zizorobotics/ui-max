@@ -1,0 +1,22 @@
+{
+  "id": "arena-1384972",
+  "bot": 5,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["flat editorial"],
+  "what": "Kosuth's photostat: a square near-black panel carrying one dictionary entry for \"Meaning\" in white old dictionary serif, justified, bold head and italic examples, photographed on a white wall.",
+  "process": "A dictionary entry is photographed, enlarged and printed as a negative photostat, so the small printed type spreads and roughens at its edges, and the sheet is mounted flat and photographed with its edge catching light.",
+  "systems": ["shape: the panel box on the white ground, a lighter edge strip right and bottom", "glyphs: one system per word (or per line) on boxes measured with boxes.py; regular, bold (Meaning) and italic (s., Double meaning, There is no meaning...)", "finish on the type layer: copyGeneration or xerox (edge rough, speckle) for the photostat's spread edges", "display: flat"],
+  "start_from": ["talk-normal"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 72,
+  "confidence": "medium",
+  "missing": [
+    { "need": "an old dictionary serif (Century Schoolbook / Clarendon-like, lining figures); Times and Georgia read lighter and narrower, Georgia's figures are old-style", "tag": "typeface-missing", "kind": "content", "smallest_addition": "check fontAvailable('Century Schoolbook') first (ships with Office); else Times New Roman with grow ~0.8 px on per-word boxes", "points": 10 },
+    { "need": "measuring ~85 word boxes of a justified block by hand is slow", "tag": "word-box-measure", "kind": "tool", "smallest_addition": "boxes.py words mode: group connected components into words by gap and print one glyphs box per word in reading order", "points": 4 }
+  ],
+  "blocker": "the dictionary typeface: the type is the whole picture, so every stand-in difference shows",
+  "used_trace": false,
+  "notes": "Transcribe the entry exactly (accents: Animo with acute A, intencion, acepcion, Ambiguedad with diaeresis, equivoco, Retruecano, chachara). Fit per word, not per line, or justified word gaps get stretched into the letters. Line breaks with hyphens (sig-/nificacion, senten-/cia, funda-/mento) are part of the look. Mostly a typesetting exercise: little process beyond the photostat edge."
+}

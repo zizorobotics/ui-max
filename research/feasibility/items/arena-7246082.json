@@ -1,0 +1,22 @@
+{
+  "id": "arena-7246082",
+  "bot": 6,
+  "family": "line-geometry",
+  "kind": "image",
+  "vibe": ["noir line", "scan & relief"],
+  "what": "3D render: folded ridges and valleys like draped cloth or brain folds fill the frame, drawn only as a white wireframe of small slightly wobbly squares on black; lines glow on the ridges and fade into the folds.",
+  "process": "A jittered grid is draped over a folding height field and each line is lit by the surface under it, with hidden lines removed, so the grid reads as gauze.",
+  "systems": ["code piece: a heightfield (domain-warped ridged noise) as a mesh drawn black into depth (ctx.mesh + ctx.lit)", "world-space strokes: the grid's u/v lines over the same heightfield with a small jitter, per-point colours from Lambert lighting, occlude: true", "camera keys at a low oblique angle", "post silver (grain 0.15 at ~1.8 px), slight blur"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "low",
+  "missing": [
+    { "need": "a lit wire surface as data: grid lines over a height field, shaded per point, hiding what is behind", "tag": "wire-surface", "kind": "engine",
+      "smallest_addition": "a world strokes generator 'surface' (heightfield layer or formula, u/v counts, jitter) with lighting per point and a depth pre-pass for hidden lines", "points": 8 }
+  ],
+  "blocker": "the fold shapes are generic noise, not the reference's; the gauze material is reachable",
+  "used_trace": true,
+  "notes": "Calibration role 'hard'. Trace: monochrome, strokes 1.44 px median (p10 0.75), medium edges (blur ≤ 0.4), grain 0.145 at ~1.8 px. Cell size ~10-14 px on screen, smaller in the distance; lines fade to grey in the valleys, not to black."
+}

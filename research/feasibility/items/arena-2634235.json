@@ -1,0 +1,27 @@
+{
+  "id": "arena-2634235",
+  "bot": 2,
+  "family": "line-geometry",
+  "kind": "image",
+  "vibe": ["paper & ink", "flat editorial"],
+  "what": "Book cover: about 30 thin black arrows, straight and curved, crossing each other in every direction over burnt-orange speckled paper; one dashed curve, a vertical line with a small bump, two arrows ending in tiny loops; no words.",
+  "process": "A diagram drawn with ruling pen and French curves, stripped of every box and label so only its arrows remain, printed in one black ink on coloured cover stock.",
+  "systems": [
+    "strokes: ~30 paths through 2-6 measured points each, smooth: 'corners' with tension for the curves, width ~1.8 px, arrow: 'end' with arrowSize ~22 and arrowAngle ~20 (open V heads)",
+    "strokes: the dashed curve in its own system with dash [7, 6]; small circles at the two looped arrow tips; the bump on the vertical line as a short arc",
+    "post: paper (invert, tone burnt orange ~#c0602e, ink #1b1712, fibre and fine noise for the stock's speckle)",
+    "display: flat"
+  ],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 80,
+  "confidence": "medium",
+  "missing": [
+    { "need": "thirty curved paths read off the cover without placing every point by eye", "tag": "line-art-vectorize", "kind": "tool",
+      "smallest_addition": "a centre-line tracer returning each arrow's path (split at crossings, joined through them) as points", "points": 5 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Arrowheads are open Vs, long and narrow, in the shaft's pen: the strokes arrow options give them. Crossings must run straight through (trace each arrow end to end before writing points). The paper is an even burnt orange with fine light speckle: paper's fibre and noise, no vignette."
+}

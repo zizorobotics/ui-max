@@ -1,0 +1,28 @@
+{
+  "id": "arena-14177961",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "image",
+  "vibe": ["dust & smoke"],
+  "what": "3D render, close-up: a sloping surface of thousands of matte dark grey beads with patches of glowing orange-red beads scattered through it like embers; the left falls into shadow, the top blurs; 'FACE' in white outlined capitals top left, 'KUMA' small bottom right.",
+  "process": "A bed of dull beads has glowing ones mixed through it in patches, so the surface is lit in places by its own matter, like embers in ash, under one raking light from the right.",
+  "systems": ["particles: box emitter with an inline emit rule lifting beads onto a gently mounded height field; custom shade: matte bead impostor (sphere shading) for grey, emissive for embers", "birth palette by noise (paletteBy noise, paletteScale ~3): dark grey vs orange-red, the orange share with brightness 3-4", "shadow: light from the right, absorb 2, so the left falls into shade; sort depth", "post: bloom (radius large, threshold on the embers) to spill their light onto neighbours; inline focus rule for the soft top", "glyphs: 'FACE' Century Gothic with outline on a measured box, 'KUMA' small; display aces"],
+  "start_from": ["smoke-fibres"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 52,
+  "confidence": "low",
+  "missing": [
+    { "need": "lit matte beads as a stock look", "tag": "lit-beads", "kind": "engine",
+      "smallest_addition": "a particle shade 'bead' (sphere impostor lit by the shadow's light, emissive by aux)", "points": 6 },
+    { "need": "ember beads lighting the beads around them (local emissive light, not screen bloom)", "tag": "emissive-light-spill", "kind": "engine",
+      "smallest_addition": "deposit emissive particles into a trailField and a colour rule that adds the field's value to each particle (rule colorByField with tex and gain)", "points": 4 },
+    { "need": "depth of field at the top of the frame", "tag": "depth-of-field", "kind": "engine",
+      "smallest_addition": "a per-particle focus option", "points": 5 },
+    { "need": "beads on a mounded height field", "tag": "particles-on-sdf", "kind": "engine",
+      "smallest_addition": "an emitter shape 'heightfield'", "points": 3 }
+  ],
+  "blocker": "the bead material, the ember light spill and the focus are each inline work",
+  "used_trace": false,
+  "notes": "2048 px still; beads ~6-8 px there, so at 1024 they are 3-4 px. 'FACE' is a geometric sans drawn as an outline (Century Gothic with outline is a fair stand-in); 'KUMA' sits bottom right at ~25 px cap height."
+}

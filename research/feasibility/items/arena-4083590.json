@@ -1,0 +1,31 @@
+{
+  "id": "arena-4083590",
+  "bot": 2,
+  "family": "zine-flyer",
+  "kind": "image",
+  "vibe": ["paper & ink", "1-bit & stipple"],
+  "what": "Scan of a photocopied ink drawing: an unfolded disk-sleeve template with flaps and fold lines, stippled hand lettering 'Leming' and 'NIPSON/FATUM', an eye in a splash of black ink, an upside-down hanging figure, hand-lettered margin slogans and an address set upside down and sideways.",
+  "process": "A scene artist's pen-and-stipple drawing laid out on the sleeve's own die-cut net, lettering and figures turned to suit each panel once folded, then photocopied.",
+  "systems": [
+    "strokes: the net (panels, flaps, fold lines) as exact polylines ~1.5 px",
+    "shape: soft tonal masses for the eye, splash and hanging figure into a layer, then finish: stipple (blue-noise dots sized by darkness) for their shading; strokes contours over them",
+    "strokes text: margin slogans, the address and credits in style hand / architect capitals with angle 90 / 180 on measured boxes; 'Leming' as hand-placed outline paths with stipple inside",
+    "post: paper (invert, white), light copy roughness; display: flat"
+  ],
+  "start_from": ["taste-rings-hands"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 40,
+  "confidence": "low",
+  "missing": [
+    { "need": "the eye in its ink splash and the hanging figure: stippled figure drawings", "tag": "figure-drawing", "kind": "content",
+      "smallest_addition": "a contour-and-tone tool that turns a drawn figure into contour strokes plus a tone layer to stipple", "points": 20 },
+    { "need": "the display lettering 'Leming' (fluent outline letters with stipple shading)", "tag": "fluent-letterforms", "kind": "content",
+      "smallest_addition": "template letters in unit space for outlined display styles, or the letters as contour strokes traced and corrected", "points": 6 },
+    { "need": "the hand lettering of the slogans in the artist's own hand (comic capitals)", "tag": "joined-script", "kind": "content",
+      "smallest_addition": "capture the capitals with tools/hand.py (clean ink print, ~25-40 px cap: should capture well)", "points": 4 }
+  ],
+  "blocker": "two stippled figure drawings carry the cover; the engine has the stipple process and the net, not the drawings",
+  "used_trace": true,
+  "notes": "Trace (collection): two tones #ffffff / #373b3d with soft edges (0.72), strokes ~3.8 px with tremor (wobble 0.63) and weight 2.3-15.5 px, 6200 strokes and 3895 junctions, no grain. The net is exact geometry: draw it first, then the turned lettering (half the panels are upside down). Stipple dots are ~2-3 px at this scan size."
+}

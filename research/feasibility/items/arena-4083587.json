@@ -1,0 +1,31 @@
+{
+  "id": "arena-4083587",
+  "bot": 2,
+  "family": "zine-flyer",
+  "kind": "image",
+  "vibe": ["paper & ink", "type as matter"],
+  "what": "Scanned black-ink sticker: graffiti bubble letters of a group name tumble toward the bottom left, the rear letter shaded with horizontal hatching, the lead letter hitting the ground in a starburst; handwritten 'there's NO medicine against!' top left, 'TM' top right, a 'STYLE BY' credit bottom right.",
+  "process": "A graffiti writer's marker sketch: bubble letters outlined with a swelling pen, shaded by horizontal hatching and speed lines, the lead letter crashing into an impact star, photocopied onto sticker paper.",
+  "systems": [
+    "strokes: the bubble letters' contours as hand-placed paths with per-point pressure (trace: width 4 px median, 1.5-9.1 px range), blend max, into coverage",
+    "strokes generate: hatch (angle 0, spacing ~5 px) clipped to the rear letter's polygon, with tremor; rays with taper for the impact star and speed lines",
+    "strokes text: the top-left line with a hand captured from it (tools/hand.py find / capture; marker print, few instances: expect slips) or style hand; TM and the credit likewise",
+    "post: paper (invert, white sticker stock, slight edge shadow of the sticker); onebit-hard edges; display: flat"
+  ],
+  "start_from": ["taste-rings-hands"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 40,
+  "confidence": "low",
+  "missing": [
+    { "need": "fluent graffiti bubble letters with swelling contours, drawn as the writer drew them", "tag": "fluent-letterforms", "kind": "content",
+      "smallest_addition": "template letters in unit space for bubble / graffiti styles, placed and deformed per letter", "points": 12 },
+    { "need": "the drawing's ~1000 pen strokes as data instead of placed point by point", "tag": "line-art-vectorize", "kind": "tool",
+      "smallest_addition": "hand.py's centre-line tracer extended to whole drawings: strokes with pressure from the ink's local width", "points": 20 },
+    { "need": "the short handwritten slogan (few instances per letter)", "tag": "joined-script", "kind": "content",
+      "smallest_addition": "capture with the base style filling missing letters", "points": 3 }
+  ],
+  "blocker": "the letters are a fluent hand drawing: the engine can lay ink and hatching, a bot cannot draw these bubble letters in 30 minutes",
+  "used_trace": true,
+  "notes": "Trace (collection): monochrome, hard edges (0.84), line_likeness 0.97, strokes ~4 px median with weight 1.5-9.1 px (pressure), 1012 strokes and 613 junctions, no grain. The composition is a diagonal tumble from upper right to lower left: get the letters' masses and the impact star in place before contour detail."
+}

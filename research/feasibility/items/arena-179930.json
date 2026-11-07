@@ -1,0 +1,21 @@
+{
+  "id": "arena-179930",
+  "bot": 5,
+  "family": "editorial-poster",
+  "kind": "gif",
+  "vibe": ["flat editorial", "op & warp"],
+  "what": "A Kab/Usine concert poster: a big X of short black dashes on a grid whose angle turns from 45 deg at the edges to vertical inside, the two fans crossing into a lattice diamond; Z and S step below; listings run sideways on both edges and 2010 upside down.",
+  "process": "A grid of short pen dashes is laid with each dash's angle set by its column (diagonal at the edges, turning upright toward the middle), mirrored into two fans that overlap as crosses, and the listings are pushed to the four edges, each turned its own way.",
+  "systems": ["shader system (inline WGSL): per grid cell, one or two short segments with exact coverage, angle a function of x and y, envelope of the X; or a script-made strokes paths list of ~2000 segments", "glyphs: Z, S (Arial Bold), the edge listings turned 90 / -90 / 180 on unrotated boxes", "shape: the one horizontal rule", "display: flat"],
+  "start_from": ["talk-normal"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 72,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a field of short dashes on a grid whose angle (and a second crossing family) follows a formula of position", "tag": "dash-field", "kind": "engine", "smallest_addition": "a strokes generator 'field': grid cells, segment length, angle and second-family formulas of (x, y), envelope polygon; exact coverage comes free", "points": 8 }
+  ],
+  "blocker": "finding the dash-angle law and the X envelope by eye from a 495 px gif",
+  "used_trace": true,
+  "notes": "Zoom the figure: cells ~6 px, dashes ~1.45 px wide (trace strokes median), dark where diagonal and grey where vertical (thin verticals land as partial pixels: gamma srgb). Inside the diamond each cell holds a / and a \\ dash (crosses). Listings: lekab.ch and 29 07 read bottom-to-top, Kab Usine top-to-bottom, 2010 upside down: glyph boxes are the unrotated ink boxes."
+}

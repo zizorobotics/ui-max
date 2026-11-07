@@ -1,0 +1,19 @@
+{
+  "id": "arena-1385053",
+  "bot": 6,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["noir line"],
+  "what": "Fred Sandback study as a negative photostat: a pale isometric grid on charcoal, three white pencil lines meeting at a room corner and a long outlined strip with quarter-circle ends, the sheet on a white mat.",
+  "process": "Pencil on isometric graph paper, photostatted as a negative so the grid and the pencil read as light lines on a charcoal field.",
+  "systems": ["shape box for the charcoal sheet on a white ground (the mat margin)", "strokes hatch x3 for the isometric grid (angles 90, 30, 150; one spacing, measured offsets so the families meet at nodes), low opacity grey", "strokes paths for the pencil lines and two arcs (circle generator start/end), tremor small", "post silver or paper dry for the pencil grain and the photostat speckle", "display flat"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 82,
+  "confidence": "medium",
+  "missing": [],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Measure the grid with boxes.py line h/v (spacing and phase of each family) and the sheet edges; the pencil lines are lighter and grainier than the grid. Keep the photostat's slight unevenness and a few light specks; no bloom. Content is all geometry, so a near copy is possible."
+}

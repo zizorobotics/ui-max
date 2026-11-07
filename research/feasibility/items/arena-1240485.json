@@ -1,0 +1,22 @@
+{
+  "id": "arena-1240485",
+  "bot": 7,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["scan & relief", "flat editorial"],
+  "what": "Photo of a square painting (Agnes Martin): a cream band and a thin ultramarine stripe across the top; below, a grey-blue wash with faint vertical brush streaks holds two equal black squares near the top-left and bottom-right corners.",
+  "process": "A grey-blue wash dragged vertically with a wide brush under a cream band and a ruled ultramarine stripe, with two equal squares painted flat black in opposite corners, photographed straight on.",
+  "systems": ["shape: cream band (y 0-35), ultramarine stripe (~35-52, #1a2a9a), grey-blue field #a8b8cc, two black squares (~30-96, 72-138 and ~295-361, 294-361), thin frame line", "shader layer: vertical brush streaks and mottling over the field (fbm stretched, +-5 %, a few darker drag marks)", "post: blur 0.5, grade (slight green in the greys)", "display: flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 83,
+  "confidence": "high",
+  "missing": [
+    { "need": "a paint wash as a fill (vertical streaks and mottling)", "tag": "paint-wash", "kind": "engine",
+      "smallest_addition": "shape fill 'wash' { angle, streak, amount, scale }; today a short shader layer", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "400 x 403. Squares are equal (~66 px) and their edges slightly soft; measure with boxes.py boxes. The wash is more mottled than 1240484's (visible vertical drags): raise the streak amount. Refuses a third block, curves and text."
+}

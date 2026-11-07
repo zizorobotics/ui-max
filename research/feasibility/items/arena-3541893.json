@@ -1,0 +1,21 @@
+{
+  "id": "arena-3541893",
+  "bot": 5,
+  "family": "glitch-signal",
+  "kind": "image",
+  "vibe": ["flat editorial", "signal & glitch"],
+  "what": "A product graphic: a cut-out Nike sneaker (black camo knit, orange tag, clear air sole) running diagonally across five horizontal bands, four orange and one teal, each band sliding the shoe sideways; hairlines and small black squares mark the band edges.",
+  "process": "A video tear is redone as clean layout: a cut-out product photo is sliced into horizontal bands, each band slid sideways over its own flat colour, and the seams are marked with hairlines and small square registration marks.",
+  "systems": ["shape: the five flat bands (orange, teal) with a faint grain, the hairlines, the small squares", "image: one stand-in cut-out photo drawn five times, each with a crop to its band and its own offset (or into a layer, then image systems per band)", "post: fine silver mono grain on the flats", "display: flat"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 38,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the product photograph (a cut-out sneaker with a clear air sole), the subject of the image", "tag": "photo-content", "kind": "content", "smallest_addition": "none that is right: a stand-in cut-out object photo; the banding and offsets are exact", "points": 30 }
+  ],
+  "blocker": "the subject is a commercial product photograph",
+  "used_trace": false,
+  "notes": "The layout half is trivial and exact (band edges, offsets, marks measured with boxes.py). Weak recreation material: the shoe is the content. The steal (slice any cut-out into sliding bands) is a good recipe for new pieces."
+}

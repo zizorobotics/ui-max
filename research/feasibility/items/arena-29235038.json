@@ -1,0 +1,22 @@
+{
+  "id": "arena-29235038",
+  "bot": 6,
+  "family": "line-geometry",
+  "kind": "image",
+  "vibe": ["noir line", "flat editorial"],
+  "what": "A cube in oblique projection divided into a ten-by-ten-by-ten grid in white line on black, one small unit cube floating at its upper left; Dupin 1827 caption.",
+  "process": "A thousand-cell cube is ruled face by face in oblique projection and one loose unit is set beside it, so size reads as a count.",
+  "systems": ["strokes (gamma srgb, ~2 px): grid generator for the front face (10x10), hatch or computed lines for the top and side parallelograms (receding lines at the oblique angle), the unit cube as a closed path plus three edges", "glyphs caption", "display flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 92,
+  "confidence": "high",
+  "missing": [
+    { "need": "the caption's grotesk face", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "a bundled open-licence grotesk loadable by glyphs", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Plate series. Four measured corners and the receding offset define the whole cube; the back face's lines step by the same ratio."
+}

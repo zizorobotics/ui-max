@@ -1,0 +1,26 @@
+{
+  "id": "arena-14469389",
+  "bot": 3,
+  "family": "chroma-field",
+  "kind": "image",
+  "vibe": ["dust & smoke", "colour bloom"],
+  "what": "Particle render (phone wallpaper): folded sheets of fine grains in orange, peach, coral, pink and crimson sweep in from the left on a pale blue-white ground; their right side ends on a clean circular arc, the bottom breaks into loose speckle.",
+  "process": "Fine powder folds like cloth inside an invisible sphere, so the sheets end exactly on its surface while the loose grains at the bottom spill out of it.",
+  "systems": ["particles: 3-5 thin box emitters (sheets) displaced by an inline emit rule (smooth noise folds), kept inside a sphere by an inline kill rule (or morph sphere band [-9, 0]) so the right side ends on the arc", "a sparse speckle emitter below the sphere's lower edge", "shade smoke, sort depth, blend premultiplied, mode streak with max 0 (dots); shadow soft (absorb 1.5, ambient 0.35) for the fold shading", "birth colour: a ramp across x/y (orange top-left to crimson bottom) via palette by noise with paletteBlend 1 and a large paletteScale, or an inline emit rule", "background '#eef4fa'; display aces with exposure for a light ground"],
+  "start_from": ["smoke-fibres"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 50,
+  "confidence": "low",
+  "missing": [
+    { "need": "powder laid on smooth cloth-like folded sheets", "tag": "particles-on-sdf", "kind": "engine",
+      "smallest_addition": "an emitter or morph on a WGSL distance function (noise-folded sheets), with a clip shape that kills outside", "points": 7 },
+    { "need": "colour as a gradient over the form (orange to crimson, pink at the folds)", "tag": "colour-by-form", "kind": "engine",
+      "smallest_addition": "a birth colour ramp over position or SDF depth (colorBy with stops)", "points": 4 },
+    { "need": "the original's exact fold layout", "tag": "sculpt-form", "kind": "content",
+      "smallest_addition": "none: folds placed by eye", "points": 5 }
+  ],
+  "blocker": "the smooth folded sheets are authored geometry the particle system cannot hold as data",
+  "used_trace": false,
+  "notes": "A light-ground dust piece: premultiplied over pale blue, no glow. The arc edge is exact (a sphere clip, not a soft wall). Grains are very fine (sub-pixel at 1920): build at 960, size 0.3 dots."
+}

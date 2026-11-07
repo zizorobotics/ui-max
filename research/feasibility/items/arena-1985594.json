@@ -1,0 +1,24 @@
+{
+  "id": "arena-1985594",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "gif",
+  "vibe": ["signal & glitch", "colour bloom"],
+  "what": "A neural-network loop: oil-painting landscapes (storm sky over rocks, a coastline, tall trees by a pond, bare winter trees) melt into one another without cuts.",
+  "process": "A generative model trained on landscape paintings walks through its latent space, so every frame is a plausible painting and each one dissolves into the next by its learned features, not by a crossfade.",
+  "systems": ["image systems: 3-4 stand-in landscapes (painted procedurally in shader layers: fbm sky, horizon, tree trunks as strokes, foliage as noise blobs)", "warp on each layer (noise field, amp rising during the transition) with a keyed crossfade (visible / opacity drivers)", "post: drag mean short (brush texture), sharpen, grade"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "not-yet",
+  "expected_score": 20,
+  "confidence": "high",
+  "missing": [
+    { "need": "the generated paintings themselves (a model's output)", "tag": "gan-imagery", "kind": "content",
+      "smallest_addition": "none in the engine; a pack of public-domain landscape paintings as stand-in images would carry the look", "points": 15 },
+    { "need": "a morph between two images that moves features instead of fading them", "tag": "image-morph", "kind": "engine",
+      "smallest_addition": "a morph step between two layers: both pushed along a shared noise flow toward each other while the mix runs (warp with two sources)", "points": 6 }
+  ],
+  "blocker": "the content is a trained model's imagery; there is no process to recreate it",
+  "used_trace": true,
+  "notes": "30 frames at 70 ms (fps 14.3, 2.1 s). Not recreation material in the engine's sense: what makes it is the model, not a physical or graphic process. A bot can only make a painterly stand-in."
+}

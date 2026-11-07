@@ -1,0 +1,22 @@
+{
+  "id": "arena-1205164",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Screenshot of a PDF page: a grey square with an ellipse beside an ellipse of tilted dashes, a justified Times paragraph about strobing a wire cube, and two red wire cubes on black spin axes with blue spin arrows, one crisp and one warped.",
+  "process": "A word-processed page: a paragraph set justified in Times between two drawn figures, the second cube's straight edges redrawn as wobbling curves to show what strobing out of phase does.",
+  "systems": ["shape: grey box with outline, black ellipse ring", "strokes: the tilted-dash ellipse as many short paths along an ellipse with an each rotate formula over i", "strokes: red cube edges (paths), the warped cube as smoothed paths with a wave offset, black axes, blue elliptical spin arrows with arrow end", "glyphs: Times New Roman paragraph (align justify, maxWidth), Bold captions, Bold Italic labels, on measured boxes, gamma srgb", "display flat"],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 80,
+  "confidence": "medium",
+  "missing": [
+    { "need": "justified lines broken exactly where the original breaks them", "tag": "text-layout-control", "kind": "engine",
+      "smallest_addition": "glyphs justify honouring explicit line breaks (a 'lines' list or justify the last line too), so each measured line spans its box", "points": 2 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Everything is legible, so it is transcription, not stand-ins: the paragraph (~80 words) set in Times New Roman, justified. A '\\n' marks a paragraph end, so a forced break is not justified: set each line as its own glyphs item on its measured box if wrapping differs. The warped cube is authoring by eye (smooth: 'smooth' with a few offset points per edge)."
+}

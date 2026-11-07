@@ -1,0 +1,32 @@
+{
+  "id": "arena-2226742",
+  "bot": 2,
+  "family": "chroma-field",
+  "kind": "image",
+  "vibe": ["paper & ink", "colour bloom"],
+  "what": "Photograph of an open score on a music stand: Dick Higgins' 'Clouds for Piano', nine grand-staff systems holding only scattered dynamics, printed over a full-bleed photo of blue sky and white clouds, in front of a grey wall.",
+  "process": "Engraved staves and dynamics printed over a cloud photograph across a two-page spread, the booklet then photographed slightly off-axis on a stand under room light.",
+  "systems": [
+    "shader: a procedural sky (blue gradient, fbm cumulus with soft lit edges) into a layer as the stand-in for the cloud photo",
+    "strokes generate: staff (treble + bass, staves 2) for the nine systems; strokes text style dynamics for the scattered marks; title, dedication and page numbers in a serif stand-in",
+    "image: the spread layer placed into the frame (rotate a fraction of a degree, scale), the gutter as a soft shadow; shape: the grey wall, the stand's black edge, the label",
+    "post: grade (cool), slight blur and grain for the camera, paper light for the falloff",
+    "display: flat"
+  ],
+  "start_from": ["fan-notes"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 45,
+  "confidence": "low",
+  "missing": [
+    { "need": "the cloud photograph itself (where each cloud lies sets the region map)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a public-domain sky photo pack, or a cloud shader matched by a few blob positions read off the picture", "points": 12 },
+    { "need": "the spread photographed off-axis (keystone, pages bowing at the gutter)", "tag": "perspective-quad", "kind": "engine",
+      "smallest_addition": "image system corners: [[x, y] x4] (a homography) so a layer lands on a measured quad", "points": 4 },
+    { "need": "the small instruction lines and the label text (under ~6 px)", "tag": "tiny-writing", "kind": "content",
+      "smallest_addition": "stand-in lines at the measured boxes", "points": 1 }
+  ],
+  "blocker": "the subject is a cloud photograph under the notation",
+  "used_trace": false,
+  "notes": "Not paper & ink at heart: a photo of a printed object. The staves and dynamics are easy and exact; the sky decides the score. A cloud shader gets the family (blue with white masses) but not this sky. Keep the wall and stand: they frame the read."
+}

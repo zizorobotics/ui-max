@@ -1,0 +1,24 @@
+{
+  "id": "arena-3998069",
+  "bot": 8,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["type as matter"],
+  "what": "Screenshot of a type tool (1024x640): two rows of white capitals on black, each built from flat segments that trail long translucent white-to-black wedges down-right at one angle; blue slider bars labelled SEGMENTE, TRANSPARENZ, GRADZAHL, STROKES, VERZCALLBACK top left and EINS, ZWEI, DREI top right.",
+  "process": "Every flat segment of each capital is swept down-right at one shared angle into a translucent wedge that fades to black, and the wedges add where they overlap, so the words turn into beams.",
+  "systems": ["shape: per letter segment a swept quad (the segment's two ends plus the same ends moved by the sweep vector), fill linear gradient white to black along the sweep, blend add, opacity ~0.6", "or glyphs (a segmented stand-in face) into a layer, then post drag (mode mean, angle about 315, length 250) for the trails (soft, loses the hard wedge sides)", "shape + glyphs (Consolas, small): the slider bars, their values and labels", "display flat"],
+  "start_from": ["kunst-tunnels", "noise-smear"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 45,
+  "confidence": "low",
+  "missing": [
+    { "need": "a mask swept at one angle into hard-sided wedges that fade with distance and add where they overlap", "tag": "mask-sweep-extrude", "kind": "engine",
+      "smallest_addition": "a post `sweep` (or drag `mode: \"sweep\"`): every pixel sums the source along the reverse direction up to `length` with a linear falloff, hard sides kept, additive", "points": 12 },
+    { "need": "the segmented capitals (which letters, their segment geometry)", "tag": "letter-segment-geometry", "kind": "content",
+      "smallest_addition": "read the letters by eye and draw each as 4-8 polygons (a vectorizer would make it data)", "points": 6 }
+  ],
+  "blocker": "the sweep per segment: either a hand-measured polygon list or a soft drag that misses the hard wedges",
+  "used_trace": false,
+  "notes": "Overlapping wedges brighten (additive), single ones are grey: keep per-wedge opacity below 1. The sweep angle is the same everywhere (measure one wedge edge). The sliders read 0.0, 0.15, 0.0, 0.0, 216.66 and 255.0 x3: set them as glyph text on measured boxes."
+}

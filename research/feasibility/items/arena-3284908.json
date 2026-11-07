@@ -1,0 +1,24 @@
+{
+  "id": "arena-3284908",
+  "bot": 8,
+  "family": "type-ascii",
+  "kind": "embed",
+  "vibe": ["type as matter", "flat editorial"],
+  "what": "One frame of a code video: the alphabet A to Z in white on black in a five-column grid, each letter in a different weight or style of a geometric sans (black, hairline, italics) plus a serif W, the cursor inside the O.",
+  "process": "Each letter picks its font from a set by its distance to the mouse, so one alphabet becomes a specimen that reshuffles as the cursor moves.",
+  "systems": ["glyphs: 26 systems (one letter each) on boxes measured with boxes.py, each with its own stand-in face: Arial Black / Segoe UI Black for the heavy ones, Century Gothic for geometric rounds, Bahnschrift Light or Segoe UI Light (or negative grow) for hairlines, italic variants, Times New Roman for the serif W", "shape: the cursor arrow", "gamma srgb, display flat"],
+  "start_from": ["talk-normal", "kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 78,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a geometric sans family with hairline to black weights and italics (the original's face)", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "mix installed faces per letter and fit each to its box; grow and negative grow set the weights", "points": 8 },
+    { "need": "a font per glyph inside one glyphs system (and, live, chosen by pointer distance)", "tag": "per-glyph-font", "kind": "engine",
+      "smallest_addition": "glyphs `glyphs: [{ font }]` per-glyph overrides (or a `fonts` list picked by a formula of i and input.pointer)", "points": 2 }
+  ],
+  "blocker": "stand-in faces: distinctive letters (the looped Q tail, the geometric G and C) will differ",
+  "used_trace": false,
+  "notes": "Only one frame of the video is on file. boxes.py boxes prints all 26 ink boxes in one call; fit each glyph to its box (as talk-normal does) and choose the face by weight first, shape second. Use gamma srgb: white type on black otherwise reads bold."
+}

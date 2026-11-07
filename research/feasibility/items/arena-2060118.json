@@ -1,0 +1,32 @@
+{
+  "id": "arena-2060118",
+  "bot": 2,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Book-page scan: a hexagram inside a dotted circle with dashed sub-triangles and dotted inner ellipses, small serif capitals set along every line and arc (some upside down), a three-line title below, and the reverse page's text showing through.",
+  "process": "Letterpress line block printed on thin book paper: ruled star lines, dotted and dashed circles, small caps set along each stroke and turned with it, the facing text of the next leaf bleeding through the sheet.",
+  "systems": [
+    "strokes: the hexagram and its sub-triangles as line paths (solid ~1.3 px, dashed with dash), the outer and inner circles and ellipses as circle generators with dash for the dotted ones",
+    "strokes text: ~45 labels in architect capitals with serif: true and a light broad nib, each on the line's midpoint with angle = the line's angle (180 + for the upside-down ones); the three-line title on measured boxes",
+    "glyphs: show-through as lines of stand-in serif text (Times) into a layer, then image flip x, blur and low opacity",
+    "post: paper (invert, grey-white tone, fibre, light age)",
+    "display: flat"
+  ],
+  "start_from": ["four-elements-written"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "medium",
+  "missing": [
+    { "need": "labels that ride an arc (IMAGINATION AND CREATION, SPHERE OF RETENTION AND MEMORY, ATTENTION AND PERCEPTION ... about 10 of 45)", "tag": "text-on-path", "kind": "engine",
+      "smallest_addition": "text generator option along: { arc: [cx, cy, r, startDeg] } or an SVG d, placing each letter on the curve and turning it to the tangent", "points": 7 },
+    { "need": "measuring dozens of turned labels quickly", "tag": "rotated-box-measure", "kind": "tool",
+      "smallest_addition": "boxes.py boxes ... --angle deg (measure ink boxes in a frame turned with the line) printing ready text items", "points": 4 },
+    { "need": "the reverse page's mirrored text showing through", "tag": "show-through", "kind": "engine",
+      "smallest_addition": "paper showThrough: '@layer' (mirror, blur and multiply a reverse-page layer under the ink); content stays stand-in text", "points": 2 }
+  ],
+  "blocker": "authoring load: ~45 small turned labels, a quarter of them on arcs, at a 7 px cap",
+  "used_trace": false,
+  "notes": "Same kind as four-elements-written but five times the labels: start from it for the pen and paper values. The geometry is exact (a regular hexagram on the circle's centre): compute it, do not trace. Labels sit at about 7 px cap height, above the tiny-writing line, so the text generator reads; upside-down labels are angle + 180. The show-through is soft and mirrored: stand-in text is fine there."
+}

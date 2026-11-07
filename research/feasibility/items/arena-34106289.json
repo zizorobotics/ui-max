@@ -1,0 +1,24 @@
+{
+  "id": "arena-34106289",
+  "bot": 7,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["scan & relief"],
+  "what": "Photocopy of a face under lace (Barbara T. Smith): an embroidered veil band across the top, a floral Chantilly lace with eyelash edges over the lower left and an embroidered strip at right frame an eye, nose and mouth peering out on grey; 'Document Carrier' printed at bottom right.",
+  "process": "Lace is pressed between the face and the copier glass, so the thread prints white and sharp in front, the face sits soft and grey behind it, and the copier's screen and light fall-off lie over everything.",
+  "systems": ["the recipe as is: shader layers 'photo' (the face as a soft tone field), 'lace' (a heightfield: honeycomb net, Chantilly flowers with cordonnet, scalloped eyelash edge, veil embroidery in polar rows, eyelets), 'page' (halftone screen 2.87 px at 25 deg, white thread, dark eyelets)", "post: relief (height @lace, low strength), gradientMap (measured luma stops), fine grain", "glyphs: 'Document Carrier' in a bold sans at its measured box (a small addition to the recipe)"],
+  "start_from": ["lace-relief"],
+  "level": "recipe",
+  "verdict": "not-yet",
+  "expected_score": 31,
+  "confidence": "high",
+  "missing": [
+    { "need": "the photographed face (eye, nose, mouth and cheek patch with their real shading)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a stand-in portrait pack; the recipe's soft blobs are the cap", "points": 20 },
+    { "need": "the lace's own motifs (this veil's scrolls and leaf sprigs, this shawl's flowers) rather than plausible ones", "tag": "lace-motifs", "kind": "content",
+      "smallest_addition": "trace the lace's thread mask off the reference into a heightfield (a tone tracer), then relief as now", "points": 8 }
+  ],
+  "blocker": "the subject is a photograph",
+  "used_trace": true,
+  "notes": "Calibration reference: lace-relief verifies at 0.868 and was scored 30 by eye; the comparer is generous because the lace texture and tones are right. A new bot reusing the recipe lands at the same place; the only cheap gain is the 'Document Carrier' label (glyphs on a measured box). Refuses deep black, colour and a camera look."
+}

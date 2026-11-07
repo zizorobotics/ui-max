@@ -1,0 +1,24 @@
+{
+  "id": "arena-1205161",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Screenshot of a PDF figure: a cardioid of small hollow dots, the same over a halftone skull on a square grid, three thick head profiles stretched step by step with arrows, a Times Bold caption.",
+  "process": "One head outline is drawn once and pushed through a strain (a stretch of the grid) in three steps, its cardioid laid in hollow dots, typeset and rendered to screen.",
+  "systems": ["shape: ring shapes at points along a cardioid (computed once by the bot), grey stroke", "strokes: grid generator for the square grid; one traced head path, its two strained copies via per-path scale/offset or recomputed points, width ~3 px; short arrows with arrow end", "glyphs: Times New Roman Bold on measured boxes for the two caption lines, gamma srgb", "display flat (a screen render: no paper, no grain)"],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the halftone skull inside the grid", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a public-domain skull engraving or photo in a stand-in pack, screened with errorDiffuse or halftone into the grid cell", "points": 12 },
+    { "need": "the clip-art head profile placed point by point by eye", "tag": "line-tracing", "kind": "tool",
+      "smallest_addition": "a centre-line tracer for scanned line art that prints strokes paths (then the strain is per-path scale)", "points": 5 }
+  ],
+  "blocker": "the skull is a halftone picture, not a drawing a bot can make from strokes",
+  "used_trace": false,
+  "notes": "Not paper: a screenshot of a PDF at ~72 dpi, so anti-aliased grey edges, gamma srgb on glyphs and shapes, no paper step. The caption is Times Bold rendered by a PDF viewer: glyphs on boxes should land almost exactly. The hollow dots are small rings (outline grey, white inside), about 4 px across."
+}

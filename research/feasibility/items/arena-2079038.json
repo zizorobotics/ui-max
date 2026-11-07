@@ -1,0 +1,32 @@
+{
+  "id": "arena-2079038",
+  "bot": 2,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink", "1-bit & stipple"],
+  "what": "Printed score page: three treble-and-bass systems timed 6\", 5\"25\" and 1\"10\"60\"; stippled blots, cross-hatch clusters, dotted ovals, a pasted strip of graph paper with a jagged trace and a black maze square sit on the staves; the middle system holds one small oval.",
+  "process": "A conventional grand staff engraved and printed, then collaged over: stippled ink blots, pen cross-hatching, a cut strip of chart paper with its recorder trace, a black stamp, the whole page offset-printed on warm paper.",
+  "systems": [
+    "strokes generate: staff staves 2, rows 3, clef [treble, bass], end bar, spacing from the trace's staves.systems (run analyze on the file path)",
+    "shape: soft blob polygons for the stippled areas into a layer, then finish: stipple (blue-noise dots, bigger where darker) into the image",
+    "strokes: cross-hatch clusters as short x marks scattered by a script; dotted ovals as circle + dots; tiny ovals with a centre dot",
+    "strokes generate: grid for the graph strip plus a jagged noise polyline for its trace; shape boxes for the maze square",
+    "strokes text: the three timings in style hand on measured boxes",
+    "post: paper (invert, warm cream tone, fibre)",
+    "display: flat"
+  ],
+  "start_from": ["fan-notes"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "medium",
+  "missing": [
+    { "need": "blots filled with stipple or speckle inside an arbitrary outline", "tag": "pattern-fill-shapes", "kind": "engine",
+      "smallest_addition": "shape fill: { pattern: 'stipple' | 'dots' | 'grain' | any <pattern> name, scale, tone } so a polygon prints as a stippled blot", "points": 5 },
+    { "need": "the big torn speckle collage in system 1 (splattered, ragged)", "tag": "torn-shreds", "kind": "content",
+      "smallest_addition": "scatter rags with a stipple fill placed over a blob", "points": 4 }
+  ],
+  "blocker": "the hand-made textures (speckle blots, splatter) are approximations of particular marks",
+  "used_trace": false,
+  "notes": "Staves first: analyze the original by its file path (an arena- id ignores -o) for staves.systems, paste rect / spacing / staves. Clefs are the only notation: no notes, no bar lines inside. The graph strip is a rectangle of fine grid (the trace is thin and dense, like a seismograph) and the maze square is solid black with white channels."
+}

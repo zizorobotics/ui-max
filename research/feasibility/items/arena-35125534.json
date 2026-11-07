@@ -1,0 +1,22 @@
+{
+  "id": "arena-35125534",
+  "bot": 9,
+  "family": "line-geometry",
+  "kind": "image",
+  "vibe": ["op & warp", "signal & glitch"],
+  "what": "A pixel render, pale cyan on black: rows of short dashes and bracket-shaped glyphs bend into one large wave around a black hollow; bottom right the rows run into a right-angled maze of small square boxes and corridors; thin yellow and green lines thread through.",
+  "process": "A heightfield swell sampled on a coarse character grid: each cell prints one tiny aliased glyph whose shape follows the local slope (dash where flat, bracket where steep), and the rows crash into a strict box-glyph maze that does not bend; the whole is upscaled about 3x.",
+  "systems": ["shader: at low resolution, per character cell (~6 x 10 px) a row index from y + h(x, y) and a glyph picked by the slope (dash, bracket, box) drawn as a procedural bitmap", "pixels or shape: the maze of boxes and corridors bottom right on its own grid, the yellow and green threads as single-pixel runs", "post: pixelScale ~3 (exact blocks), then a 0.6 px blur for the jpeg's softness", "display: flat"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 45,
+  "confidence": "low",
+  "missing": [
+    { "need": "glyphs chosen per cell by a field (slope, angle, row) instead of luma, in a document", "tag": "ascii-field-glyphs", "kind": "engine", "smallest_addition": "asciiPass as a document post step with chars from a pixel font, chosen by a layer's channel (luma, angle or an index), on pixel-exact cells", "points": 8 },
+    { "need": "the maze's exact corridors and boxes", "tag": "maze-transcription", "kind": "content", "smallest_addition": "pixelgrid.py on the downscaled maze region into a pixels sprite (rows + legend)", "points": 6 }
+  ],
+  "blocker": "the swell's shape and the maze's layout are a specific composition; glyph choice by slope has to be invented in WGSL",
+  "used_trace": true,
+  "notes": "Trace: medium edges 2.6 px (an upscaled pixel render, jpeg), full colour but nearly two tones: black, pale cyan #a8e8f0-ish, a brighter cyan, yellow, green; parallel rows at ~1 deg. pixelgrid.py may find the art pixel size (~3-4 px); work at art resolution then pixelScale. Not a facsimile route: the maze must be transcribed by eye."
+}

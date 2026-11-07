@@ -1,0 +1,26 @@
+{
+  "id": "arena-5152584",
+  "bot": 4,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["1-bit & stipple", "type as matter"],
+  "what": "a 1-bit field of fine vertical dotted lines holding a cloud of blobs and broken letters drawn in denser zigzag, diamond and horizontal-rule patterns; bold capitals 'ARS' bottom right; which fragments are readable changes every frame (25 frames, 80 ms)",
+  "process": "text and blobs exist only as a change of bitmap pattern on a ground of another pattern close in tone, and a drifting mask decides each frame which parts come through",
+  "systems": ["glyphs (bold capitals on measured boxes: 'ARS' and the fragments) into a mask layer", "shape: feathered blobs into the same layer; shader: a drifting noise threshold over it per frame (re-seeded with u32(F.frame))", "shader system with #include <pattern>: ground rules90 at 3-4 px; inside the mask zigzag (inline), diamonds or rules0 by region", "display flat, onebit"],
+  "start_from": ["lambeaux-scatter"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "low",
+  "missing": [
+    { "need": "a zigzag (chevron) bitmap fill, the gif's main letter pattern", "tag": "macpaint-patterns", "kind": "engine",
+      "smallest_addition": "add chevron / zigzag and the other MacPaint 8x8 fills to <pattern>", "points": 4 },
+    { "need": "which words the fragments spell (only 'ARS' is plain)", "tag": "hidden-text-reading", "kind": "content",
+      "smallest_addition": "none: read the fragments across all 25 frames, else stand-in words", "points": 6 },
+    { "need": "a pattern chosen per region of a mask as data (ground pattern, figure pattern) without WGSL", "tag": "pattern-by-mask", "kind": "engine",
+      "smallest_addition": "a shape or finish fill { pattern, by: '@mask', patterns: [ground, figure] }", "points": 3 }
+  ],
+  "blocker": "the hidden words and the zigzag fill; the pattern-swap process is a short shader",
+  "used_trace": true,
+  "notes": "Trace: exact 1-bit, 25 frames at 80 ms, no loop found, flow. Pattern bits are 1 px; the ground's dotted columns are ~4 px apart. The figures are close in tone to the ground on purpose: do not make them darker to help legibility."
+}

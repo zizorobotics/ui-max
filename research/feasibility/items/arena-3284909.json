@@ -1,0 +1,22 @@
+{
+  "id": "arena-3284909",
+  "bot": 8,
+  "family": "dither-1bit",
+  "kind": "embed",
+  "vibe": ["type as matter", "1-bit & stipple"],
+  "what": "One frame of a code video: a 10 by 10 grid of white periods on black, one per font, each scaled to fill its cell; most are round or oval, six are rectangles or slanted parallelograms.",
+  "process": "One period is taken from every installed font and scaled to one cell, so a hundred near-identical dots become a specimen and the few square ones break the rhythm.",
+  "systems": ["shape: 94 ellipses and 6 polygons (rectangles and parallelograms) fitted to the boxes boxes.py prints for every mark", "gamma srgb, display flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 88,
+  "confidence": "high",
+  "missing": [
+    { "need": "the slight per-font irregularities of some periods (flattened sides, faint teardrop)", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "polygons with smooth corners for the few odd ones; ellipses for the rest", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Only one frame of the video is on file. One boxes.py call gives all 100 ink boxes: an ellipse per box is nearly exact. The six square periods: measure their four corners (line h/v) for the slant."
+}

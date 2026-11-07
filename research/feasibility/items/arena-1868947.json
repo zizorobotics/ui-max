@@ -1,0 +1,24 @@
+{
+  "id": "arena-1868947",
+  "bot": 10,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["toner & grit", "1-bit & stipple"],
+  "what": "A blue riso zine spread: two small boxed photos (staring eyes, a silhouette under a beam) and the spaced words 'OF', 'THE', 'TELESCOPE' on the left page; one photo enlarged to coarse blue specks on the right",
+  "process": "photos are photocopied up generation by generation until they break into clumped toner specks, then printed in one blue riso ink beside small boxed copies and three spaced words",
+  "systems": ["image: stand-in photos", "post: copyGeneration (random screen, cell 4.5, soften [0.8, 2.2], streaks, edge 0.35)", "post: collage (paper card, blue 2 px frames, toner photos, labels on measured boxes)", "display: flat"],
+  "start_from": ["telescope-copy"],
+  "level": "recipe",
+  "verdict": "partly",
+  "expected_score": 55,
+  "confidence": "high",
+  "missing": [
+    { "need": "the zine's own three photographs (the eyes, the silhouette, the enlarged face)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a public-domain photo pack to stand in closer (a close-up face with wide eyes, a figure against a beam)", "points": 22 },
+    { "need": "the Futura-like heavy face of the labels", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "write the three labels with the strokes text generator (architect, nib, grow) instead of Arial Black on the box", "points": 2 }
+  ],
+  "blocker": "the reference's photographs are not available; stand-ins hold the region map at 0",
+  "used_trace": false,
+  "notes": "Calibration piece (toner & grit): measured 55 by eye with telescope-copy (0.648); the texture is right in round 1 with copyGeneration. A build bot should start from the recipe and spend its time on the stand-in photo choice and crop, not the texture. The recipe's stand-ins are other references (arena-1371884, arena-5328912)."
+}

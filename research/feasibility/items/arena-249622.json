@@ -1,0 +1,24 @@
+{
+  "id": "arena-249622",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "image",
+  "vibe": ["signal & glitch", "colour bloom"],
+  "what": "Slit-scan of one video shot: a wide strip of side-by-side vertical colour blocks (blue, red, green, orange, pink, yellow, red, a broad teal field) holding hourglass, diamond and swirl shapes, all in fine LED-like dots.",
+  "process": "One column of every frame of a shot is laid side by side, so each cut becomes a block edge and anything that grows or shrinks across the slit becomes a diamond or an hourglass, in the LED wall's own dot texture.",
+  "systems": ["shader system: x is time; for each x evaluate a procedural shot at t = x / W along its centre slit (scene list with cut times, colours, a disc that grows and shrinks -> diamond / hourglass, an orange spiral, a noisy teal water field)", "post: pixelate shape circle size ~3 (LED dots) or a dot screen, bloom light, blur 0.5 (the seams' softness)", "display: aces"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 55,
+  "confidence": "low",
+  "missing": [
+    { "need": "the shot's own imagery (the swirl, the teal water texture, what each block shows)", "tag": "video-footage", "kind": "content",
+      "smallest_addition": "author each block's content by eye as procedural scenes; footage would make it exact", "points": 10 },
+    { "need": "slit-scan over a real source in documents (column from every frame)", "tag": "time-displacement", "kind": "engine",
+      "smallest_addition": "a history system in documents with slitscan { line, axis, speed }; with a procedural shot the shader trick (x = time) needs none", "points": 4 }
+  ],
+  "blocker": "each block's texture is footage content; colours, block widths and the diamond/hourglass shapes can be matched by eye",
+  "used_trace": false,
+  "notes": "1255 x 297. Measure the block edges along a middle row first (they are the shot's cuts: x ~65, 270, 360, 470, 545, 610, 820, 1125). The shapes are symmetric about the strip's middle row (the slit is centred on the subject). Refuses neutral colours and type."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "arena-2868005",
+  "bot": 4,
+  "family": "particle-matter",
+  "kind": "gif",
+  "vibe": ["1-bit & stipple", "dust & smoke"],
+  "what": "a point cloud of a classical female bust with bound curls, black dots on light grey, sitting in neat columns face-on and fraying into loose scatter as the head swings to profile and back (62 frames, 70 ms)",
+  "process": "a 3D scan of a bust is sampled as points on a regular grid seen from the front and drawn as small dark dots, so the grid only lines up face-on and frays as it turns",
+  "systems": ["particles (emit once from a depth map or mesh samples, storeHome, size ~1.2 px screenSpace, shade disc, blend alpha, ink near black)", "camera orbit keyed to swing to profile and back", "rules: none (rigid), or jitterBirth for the hair's looser scatter", "display flat, background #c8c8cc"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "not-yet",
+  "expected_score": 25,
+  "confidence": "high",
+  "missing": [
+    { "need": "the bust itself: a 3D scan (or a depth map) of a classical head", "tag": "mesh-import", "kind": "content",
+      "smallest_addition": "an OBJ or PLY loader feeding a particle emitter (points on the mesh) plus a public-domain scan pack", "points": 40 },
+    { "need": "points emitted on a screen-space grid back-projected onto a surface, so they align only from the front", "tag": "grid-projected-points", "kind": "engine",
+      "smallest_addition": "an emitter shape 'depth' (image + depth map → points on a lattice in the image plane)", "points": 5 }
+  ],
+  "blocker": "no bust: the subject is a 3D scan the engine cannot load or model",
+  "used_trace": true,
+  "notes": "Trace: 62 frames, 70 ms, no loop found (swings and returns), soft edges. An SDF stand-in head reads as a generic head, not this bust; only the vibe survives."
+}

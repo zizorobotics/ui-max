@@ -1,0 +1,22 @@
+{
+  "id": "arena-549724",
+  "bot": 9,
+  "family": "fourth-wall",
+  "kind": "gif",
+  "vibe": ["op & warp", "noir line"],
+  "what": "A trefoil knot as a thick black tube with two or three white stripes running along its length, turning in front of thin horizontal white lines on black that stop at the knot's edge and show again through its loops.",
+  "process": "Two line systems disagree: lines drawn on the surface of a 3D tube follow its twist, a flat field of horizontal lines ripples behind, and the ground-black tube exists only as the boundary where one set hides the other.",
+  "systems": ["code piece: the (2, 3) torus knot as a tube mesh (ctx.primitives.tube along the knot curve), drawn ground-black with depth", "strokes space world, occlude true: 3-4 lines on the tube surface at fixed angles of a parallel-transport frame, offset a hair outward", "strokes: the background as waves rows (~42 lines, pen ~1.3 px), amplitude driven for the ripple", "camera: a slow tumble (keys on rotation); display flat"],
+  "start_from": ["ring-wave"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a tube along a 3D path (the knot) as a document system that writes depth", "tag": "tube-along-path", "kind": "engine", "smallest_addition": "instances or a mesh system with mesh: 'tube' along a path or a strokes generator (knot, spiral), radius, drawn flat with depth so strokes occlude: true hide behind it", "points": 6 },
+    { "need": "lines that run along a tube's surface (offset curves at fixed angles around the path)", "tag": "tube-surface-lines", "kind": "engine", "smallest_addition": "strokes generator knot / curve with tube: { radius, angles: [deg...] } emitting the surface lines in world space", "points": 5 }
+  ],
+  "blocker": "no document system draws a tube along a curve; the surface stripes need a frame along the knot written in code",
+  "used_trace": true,
+  "notes": "Trace: 20 frames at 30 ms (no loop found: a short excerpt), hard edges, strokes ~1.3 px, background lines horizontal ~12 px apart with slight ripples. The tube is pure black on black: only its surface lines and the gap in the background lines draw it, so occlusion is the whole effect. A shader system raymarching the tube (distance to the sampled knot curve, stripes by the angle around it) is the single-system alternative."
+}

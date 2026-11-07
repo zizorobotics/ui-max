@@ -1,0 +1,28 @@
+{
+  "id": "arena-195582",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Scan of a hand-lettered table (Cage's preparations): a vertical staff of tones down the left edge with 16va / 8va braces, columns MATERIAL, STRINGS LEFT TO RIGHT and DISTANCE FROM DAMPER listing SCREW, MED. BOLT, FURNITURE BOLT, RUBBER, PLASTIC, ERASER key by key, a tone column at the right, '*MEASURE FROM BRIDGE.' at the foot.",
+  "process": "A composer letters a parts table by hand in technical-pen capitals, one row per piano key beside a vertical staff of the keys, boxing some distances, and the sheet is photocopied.",
+  "systems": ["strokes: the vertical staff (staff generator turned 90°) with notes heads and ledger lines, the two braces (nib paths), column rules, boxes round some numbers", "strokes text: ~150 cells written with a hand captured from this sheet (tools/hand.py: SCREW, BOLT, RUBBER recur 10-20 times), placed by column x and row pitch from a transcription (a script builds the items)", "strokes text {sharp} {flat} for the tone column's accidentals", "post: paper (white, photocopy grey, slight bleed)"],
+  "start_from": ["taste-rings-hands", "fan-written"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 56,
+  "confidence": "low",
+  "missing": [
+    { "need": "~150 cells of capitals at ~6 px cap height, at the edge of what capture can read", "tag": "tiny-writing", "kind": "content",
+      "smallest_addition": "capture the hand from the larger header words and write the cells with it; below ~6 px fall back to the base style", "points": 10 },
+    { "need": "table placement: cells by column and row instead of 150 measured boxes", "tag": "table-layout", "kind": "engine",
+      "smallest_addition": "a strokes text 'table' item: column x positions, row pitch, a list of rows; each cell written at its slot", "points": 4 },
+    { "need": "the vertical staff of tones with its notes", "tag": "notation-transcription", "kind": "analysis",
+      "smallest_addition": "read the head positions off the rotated staff (staves.systems does not fit vertical staves)", "points": 3 },
+    { "need": "stacked hand fractions (1¾, 2⅛, 3⅜)", "tag": "lettering-fractions", "kind": "engine",
+      "smallest_addition": "lettering of Unicode vulgar fractions as small raised and lowered digits", "points": 2 }
+  ],
+  "blocker": "volume and size of the lettering: 150 small cells, transcription plus placement",
+  "used_trace": false,
+  "notes": "A table, so a script turns a transcription (rows of cells) into text items at column x and row y; measure only the column positions and row pitch. The repeated words are the best capture material in my slice for a print hand. Not a page of text in the bad sense: the lettering is the image."
+}

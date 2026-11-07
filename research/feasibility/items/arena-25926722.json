@@ -1,0 +1,24 @@
+{
+  "id": "arena-25926722",
+  "bot": 7,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["scan & relief", "toner & grit"],
+  "what": "Photocopy of a moved photograph (Bruno Munari, xerografia originale, 1968): an aerial view of Manhattan towers and avenues repeated in stepped, overlapping copies across the sheet, washed nearly white with black window grids and white streaks where the photo slid; pencil 'MUNARI 1968' and 'spostamenti di foto' below.",
+  "process": "The photo is slid in steps on the copier glass while the drum is exposed, so light from every position reaches the drum and only what is dark in all of them takes toner: the city repeats as stepped copies, high-key, streaked white where it slid.",
+  "systems": ["shape (into layer 'city'): stand-in aerial towers in perspective (tall boxes and setbacks with window grids by repeat, avenues, a few spires), drawn dark on light", "image systems from @city at 5-6 stepped offsets (measured from the repeated towers) combined with blend lighten (max), plus drag mean along the slide direction masked to the slide bands (white streaks)", "finish: xerox (level high, edge 1.4, space srgb) or copyGeneration high-key: black window grids, no midtones", "strokes text with a hand captured from the picture (hand.py on the pencil lines) for 'MUNARI 1968' and 'spostamenti di foto'", "post: paper (tone #f4f3ef, light ink), display flat"],
+  "start_from": ["telescope-copy"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 45,
+  "confidence": "low",
+  "missing": [
+    { "need": "the aerial photograph of Manhattan (towers, avenues, cars)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a public-domain aerial city photo in a stand-in pack; the lighten-and-toner process does the rest", "points": 18 },
+    { "need": "a copier exposure while the original moves (one copy from many positions)", "tag": "scan-sweep", "kind": "engine",
+      "smallest_addition": "copyGeneration 'moves': [[dx, dy, share], ...] that exposes the drum from each offset (lighten) and smears between them", "points": 4 }
+  ],
+  "blocker": "the city is a photograph; stand-in towers carry the stepped repeats and the high-key toner",
+  "used_trace": false,
+  "notes": "1900 x 1297. Copies step mostly sideways by ~180-250 px with a small vertical drift; the leftmost copies are the faintest. The pencil lines are ~20-25 px tall soft pencil: hand.py capture reads pencil (grain over 0.23 smooths). Refuses grey midtones and colour."
+}

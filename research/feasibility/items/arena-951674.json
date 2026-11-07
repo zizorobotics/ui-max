@@ -1,0 +1,26 @@
+{
+  "id": "arena-951674",
+  "bot": 2,
+  "family": "dither-1bit",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Photo of a brush painting: a tall white sheet covered edge to edge with black marks, flat chisel wedges, hooked hairlines and about 30 grey bands of short parallel ribs like stretched springs, scattered at every angle with no centre.",
+  "process": "A few brush gestures (a flat brush pressed and dragged into wedges, a pointed brush flicked into hooked hairlines, a dry brush stamped repeatedly into ribbed bands) repeated at every angle until the sheet is evenly covered.",
+  "systems": [
+    "strokes: ~500 gestures scattered by a script with a Poisson-disc layout and random angles: wedges as short paths with high pressure and butt caps (width 6-14 px), hairlines as thin hooked paths with taper, all blend max into coverage",
+    "strokes generate: hatch (spacing ~3 px, tremor) clipped to ~30 narrow rotated rects for the ribbed bands, at opacity 0.4-0.7 so they read grey",
+    "post: paper (invert, white, dry for the brush's skips, fibre); display: flat"
+  ],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "low",
+  "missing": [
+    { "need": "brush marks: a flat or dry brush whose stroke carries bristle streaks and ragged ends, on any path", "tag": "brush-gesture", "kind": "engine",
+      "smallest_addition": "strokes brush: { nib angle, contrast, bristles, dry } on any path (the lettering's broad nib and paper's dry, generalised), plus a gestures generator that scatters short stroke kinds over a rect", "points": 8 }
+  ],
+  "blocker": "brush material: the wedges' dry-brush streaks and ragged ends read as a painted hand, and strokes give clean pen marks",
+  "used_trace": false,
+  "notes": "An all-over field: match density, the mix of kinds (wedges, hairlines, ribbed bands) and their sizes rather than any one mark. The grey comes only from the ribbed bands (their gaps act as dither); everything else is solid black on white. No centre and no margin."
+}

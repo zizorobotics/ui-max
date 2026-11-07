@@ -1,0 +1,22 @@
+{
+  "id": "arena-1205213",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Scan of a journal figure: a flowchart of flat labelled boxes round a white 3D cube 'hypothesis generator', ripples 'sensed reality' below, a drawn martini glass 'objects explored', and a diagonal 'qualia' arrow leaving top right; a serif caption.",
+  "process": "A flowchart ruled with a technical pen: flat boxes, one cube drawn in perspective at the core, concentric ellipses for the world, one drawn object, all lettered in the journal's serif and printed.",
+  "systems": ["shape: rounded boxes (box with radius, stroke only), the vertical 'rules' box, concentric ellipse rings for the ripples", "strokes: cube edges, straight and curved arrows (arrow end, arrowFill), the martini glass as a few paths and an ellipse, the diagonal arrow", "glyphs: Times New Roman (Baskerville stand-in) labels and caption on measured boxes; 'r u l e s' stacked", "post: paper (low fibre; a light scan) or display flat"],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 80,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the journal's Baskerville-like serif", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Times New Roman or Georgia on measured boxes; a Baskerville-style face (Libre Baskerville, OFL) installed for the browser", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Every mark is a ruled line, an ellipse or a box; the martini glass is five strokes. The italic 'flagging the present?' runs along the diagonal arrow: rotate the glyphs box. The top line of body text is cut off by the crop."
+}

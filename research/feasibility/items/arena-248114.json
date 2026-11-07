@@ -1,0 +1,22 @@
+{
+  "id": "arena-248114",
+  "bot": 9,
+  "family": "chroma-field",
+  "kind": "image",
+  "vibe": ["colour bloom"],
+  "what": "A photograph of a floor: dark red-brown speckled stone crossed by one thin diagonal seam; at the top a skewed rectangle of light runs green, blue, violet to an orange-red near edge, and a larger pale cyan pool fills the bottom left.",
+  "process": "Light through a prism or dichroic glass falls on a dark speckled stone floor as hard-edged quads in perspective, so the spectrum is multiplied by the stone's grain and a tile seam runs through it; film grain over all.",
+  "systems": ["shader: the floor as dark red-brown with a speckle (worley / thresholded fbm spots) and a faint vignette into black at the top", "shape: two perspective polygons with linear gradient fills (green, blue, violet, orange-red; pale cyan), a small feather on the soft sides, into a light layer", "shader: composite floor x (ambient + light), so the speckle shows through the colour", "strokes: the diagonal seam (~1 px, dark) and a faint second joint", "post: silver grain (film), display agx"],
+  "start_from": ["chemigram-run"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "medium",
+  "missing": [
+    { "need": "light laid on a textured surface (colour multiplied by the floor's albedo, not painted over it)", "tag": "light-on-albedo", "kind": "engine", "smallest_addition": "a 'light' blend for shape systems: dst x (1 + src x gain), so coloured light patches keep the ground's texture", "points": 3 },
+    { "need": "the photographed floor's own speckle and stains", "tag": "photo-content", "kind": "content", "smallest_addition": "a procedural speckle stands in", "points": 5 }
+  ],
+  "blocker": "a photograph: the stone's exact speckle and the light's slight bleed are stand-ins, though the composition is simple and measurable",
+  "used_trace": false,
+  "notes": "Still 600 x 898. Spectrum quad corners about (155, 315), (420, 330), (520, 100), (345, 95); its near edge orange-red, far edge green; the cyan pool's top edge is ragged (light through a textured pane). The top quarter falls off to near black. Grain is film (photo scan). Mostly measurable shapes, so the region map can hold."
+}

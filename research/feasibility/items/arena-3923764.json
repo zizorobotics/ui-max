@@ -1,0 +1,24 @@
+{
+  "id": "arena-3923764",
+  "bot": 7,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["scan & relief", "toner & grit"],
+  "what": "Thread on photocopy on card (Maria Lai, Via Crucis di Ulassai, 1981): a dark grey copy of white dotted stitch lines in angular outlines, framed by two rows of zigzag machine stitching on tan cardboard; loose white threads loop and tangle across the print and trail past its edge; a pencil signature dated 81.",
+  "process": "A stitched drawing is photocopied dark, mounted on card with a zigzag machine stitch, and real thread is sewn back over the copy with its ends left hanging, so printed stitches and loose loops share one surface.",
+  "systems": ["paper: tan card (#d6ad78, fibre, a ragged top edge)", "strokes (white on black, into layer 'copy'): the drawing's dotted stitch lines as dashed polylines (dash ~4/3, width ~3) traced by eye, angular figure outlines", "finish @copy: copyGeneration (screen random, dark exposure, soften 1.5, uneven) on a mid-grey field with the lighter grey margin band -> collage onto the card", "shape: two rectangle outlines with edge zigzag [8, 6] as the machine stitch (beige thread, a few bright flecks)", "strokes (into layer 'thread'): long loose threads as smooth paths with tremor, scribble generator for the tangles (bottom right, left middle), width ~1.8, white", "post: relief from @thread (low raking light: the thread's shadow), silver light", "strokes text with the signature's hand captured (hand.py, pencil) for the date at the bottom right", "display: flat"],
+  "start_from": ["telescope-copy"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "low",
+  "missing": [
+    { "need": "loose thread as a physical strand: twist highlights, a cast shadow, loops that lie on each other", "tag": "thread-strand", "kind": "engine",
+      "smallest_addition": "strokes 'thread' look (twist highlights along the stroke, an offset soft shadow) or strokes into a height layer for relief (works today, slower to tune)", "points": 4 },
+    { "need": "the stitched drawing's own lines (which outlines, where)", "tag": "drawing-transcription", "kind": "content",
+      "smallest_addition": "trace the dotted stitch lines by eye with boxes.py line probes; a polyline tracer for light lines on dark would speed it", "points": 6 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "1686 x 2070. Trace: smooth gradients over 51 % (the toner field's mottling), edges 0.44, grain 0.033 at 2.4 px, stroke width median ~10 px (the stitch bands) with p10 1.7 (single threads). Calibration 'hard' piece. The copy is dark grey, not black; the margin band a lighter grey. Refuses colour on the copy, ink line and trimmed ends."
+}

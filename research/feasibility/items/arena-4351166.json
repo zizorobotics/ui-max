@@ -1,0 +1,19 @@
+{
+  "id": "arena-4351166",
+  "bot": 10,
+  "family": "pixel-1bit",
+  "kind": "image",
+  "vibe": ["pixel craft", "1-bit & stipple"],
+  "what": "A 1-bit 128 x 128 pixel portrait of an anime-style young space pilot with a bob haircut and a striped band over the bangs, high-collared flight suit, framed in a rounded white square; stars and a planet's edge behind; the hair filled with a fine checker dither",
+  "process": "a portrait hand-placed in black line and solid fills on 4 px art pixels, with one fine checker dither spent only on the hair as its single grey",
+  "systems": ["pixels: the portrait as one sprite at scale 4, origin (0, 3), ink white on black; the hair's checker as a where rule ((x + y) % 2) over the hair region instead of pixel by pixel; the rounded frame as runs", "display: flat, onebit"],
+  "start_from": ["house-props-doc"],
+  "level": "values",
+  "verdict": "now",
+  "expected_score": 97,
+  "confidence": "high",
+  "missing": [],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Trace: exactly 2 colours, hard edges, pixel_grid 4 px at phase (0, 3) with share 1.0: pixelgrid.py reads it directly (140 x 125 art px). Transcription; the one process worth saying as data is the checker hair (a where rule clipped by the hair outline)."
+}

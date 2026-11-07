@@ -1,0 +1,21 @@
+{
+  "id": "arena-4000934",
+  "bot": 9,
+  "family": "chroma-field",
+  "kind": "gif",
+  "vibe": ["colour bloom"],
+  "what": "Music video frames, printed and scanned: a blurred colour field under heavy speckled print grain; a navy mass at top centre, violet at left, sage green at top right, and a pink band over red below, drifting like a tide.",
+  "process": "A blurred video is printed frame by frame and scanned back, so smooth colour masses carry a fresh paper-and-toner speckle every frame while the masses drift and swell.",
+  "systems": ["shape: 5-6 feathered blobs and a band (OKLab gradients, feather 60-120 px) with noise / keys drivers on their positions, drawn at half size", "post: silver (mono-ish speckle, re-rolled every frame) at grain size ~1.4 px, a slight blur", "post: pixelScale 2 (the gif's 2 px grid); display flat"],
+  "start_from": ["chemigram-run"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 74,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the masses' drift and the pink edge's tide (timing read by eye from 29 frames)", "tag": "local-motion-map", "kind": "analysis", "smallest_addition": "analyze.py: per-region mean colour over time (a coarse grid of colour tracks) to key the blobs", "points": 4 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Trace: 29 frames at 80 ms (no loop), motion flicker (the grain changes every frame; the field drifts slowly), smooth gradients over 72 %, a 2 px grid, grain amplitude ~0.02 at 1.4 px, vivid (chroma 0.14). Colours: navy #2a2ca8, violet #7a3aa0, sage #5f9a5a, pink #e8607a, red #e0403c. Keep the grain in display space over the colour, not tinted by it."
+}

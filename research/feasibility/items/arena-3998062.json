@@ -1,0 +1,26 @@
+{
+  "id": "arena-3998062",
+  "bot": 4,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["1-bit & stipple", "type as matter"],
+  "what": "a capital Q on black built from overlapping pill-shaped stamps laid along its stroke at one fixed angle, each edged in black and filled solid white or with a coarse dot screen, so the letter reads as a ribbed lit tube",
+  "process": "a pill-shaped stamp is pressed at short intervals along the letter's centre line, each impression covering the last, inked white where the tube faces the light and screened in dots where it turns away",
+  "systems": ["a bot script writing a shape system: capsules along the Q's bowl (an ellipse) and tail, one fixed angle, fill a grey per stamp from a light direction, stroke #000 ~4 px", "finish or post: halftone cell ~7 px angle 45 deg on the grey fills only (an inline spot-function shader so black stays solid)", "display flat"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 64,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a screen or pattern fill on a shape (each stamp its own dot density, drawn in order so later stamps cover earlier ones)", "tag": "shape-pattern-fill", "kind": "engine",
+      "smallest_addition": "shape fill { pattern | screen: 'dots', cell, angle, tone } using <pattern> and the halftone spot function", "points": 8 },
+    { "need": "stamps repeated along a drawn path (positions, spacing, a fixed or path-following angle)", "tag": "stamp-along-path", "kind": "engine",
+      "smallest_addition": "shape repeat { along: path d or points, step px, orient: fixed | tangent }", "points": 4 },
+    { "need": "solid black where the screen should be solid (post halftone leaves corner specks at full ink)", "tag": "halftone-solid", "kind": "engine",
+      "smallest_addition": "halftone testing the nearest 4 cells so full ink is solid", "points": 2 }
+  ],
+  "blocker": "no per-shape screen fills: the stamps' white, dotted and black layering needs an inline shader or a careful two-layer trick",
+  "used_trace": false,
+  "notes": "Measure the stamp: length, width and angle stay constant (~110 x 34 px at about -30 deg), the spacing along the path ~14 px. Tone order is front white, sides dotted, back dense dots. The black outline of each stamp is what separates them; keep it crisp (gamma srgb)."
+}

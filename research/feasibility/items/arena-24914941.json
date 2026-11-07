@@ -1,0 +1,22 @@
+{
+  "id": "arena-24914941",
+  "bot": 6,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["noir line"],
+  "what": "A large sphere drawn only in white dashes (outline, meridian, equator) crossed by solid axes and a tilted diameter, a dashed tether to a small solid circle; Gumpach 1856 caption.",
+  "process": "A construction drawing in one pen: the body in dashes, its measuring lines solid, tethered by dashes to a small circle.",
+  "systems": ["strokes (gamma srgb, width ~2.3 px, #dcdcdc): circle generator with dash for the outline, ellipse arcs with dash for meridian and equator, lines for the axes and the tilted diameter, a dashed line and a solid circle for the moon", "glyphs caption (Arial stand-in on measured boxes)", "display flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 91,
+  "confidence": "high",
+  "missing": [
+    { "need": "the caption's grotesk face", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "a bundled open-licence grotesk loadable by glyphs", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Measured: the vertical axis is 2.26 px wide (442.87 to 445.13 on row 600), colour #dcdcdc on #000000; caption capitals 19.8 px tall, x-height ~15 px. Match the dash length and gap (~6/4 px) and its phase at the poles."
+}

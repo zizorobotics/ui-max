@@ -1,0 +1,22 @@
+{
+  "id": "arena-981117",
+  "bot": 5,
+  "family": "editorial-poster",
+  "kind": "gif",
+  "vibe": ["flat editorial"],
+  "what": "A layout-system animation: sixteen pale grey cards in a 4 x 4 grid on white, each moving bold black grotesque capitals by its own rule (TITLE CARD stacks line by line, T I T L E bobs in a wave with faint trails, a justified card spaces out, THIS IS A WAVE TITLE CARD loses letters in a wave, TYPE scatters and regroups).",
+  "process": "One typeface, one weight and one grey card, and all variety comes from a few motion rules applied per letter (type on, stack, wave, scatter, justify, drop out), each card naming the rule it performs.",
+  "systems": ["shape: sixteen grey card boxes (measured)", "glyphs: one system per card (Arial Bold for the Helvetica-like face) with motion wave, enter (stagger, order, opacity), jitter, per-glyph overrides driven by keys; visible drivers for lines that appear in turn", "lagged low-opacity copies of the wave cards for the faint trails", "fps 25, loop 120 frames (4.8 s)", "display: flat, gamma srgb"],
+  "start_from": ["talk-normal", "letters-yep-okay"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "low",
+  "missing": [
+    { "need": "each card's letter timing (which letters move, appear or drop out when) read off 120 frames", "tag": "object-tracking", "kind": "analysis", "smallest_addition": "an analyzer mode that tracks glyph-sized blobs per region over frames and prints appear, disappear and offset keys per blob", "points": 10 },
+    { "need": "faint fading trails behind moving letters (an afterimage of earlier frames)", "tag": "motion-trail", "kind": "engine", "smallest_addition": "a trail option on a layer (previous frame times decay plus the current one) usable by glyphs and image systems", "points": 5 }
+  ],
+  "blocker": "sixteen separate motion sequences to time by eye within 30 minutes",
+  "used_trace": true,
+  "notes": "Trace: 25 fps, 120 frames, no holds, medium edges 1.6 px. The still layout is easy and exact; the time goes into timing. Do the cards whose rule maps straight onto a glyph motion first (wave, enter with stagger, the stacked lines via visible keys) and approximate the scatter cards."
+}

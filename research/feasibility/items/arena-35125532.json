@@ -1,0 +1,21 @@
+{
+  "id": "arena-35125532",
+  "bot": 9,
+  "family": "chroma-field",
+  "kind": "image",
+  "vibe": ["op & warp", "colour bloom"],
+  "what": "On white, a round tangle of dozens of looping ribbons, each built from hundreds of thin square outlines stamped along a path and turning in 3D, shifting between coral red, mustard, teal and magenta, each ending in one solid square.",
+  "process": "Dozens of squares travel along looping 3D paths, turning as they go, and leave a thin outline of themselves at every step, their colour drifting along a four-stop palette, so each history becomes a ribbon and a solid square marks where it is now.",
+  "systems": ["code piece: per walker a seeded 3D loop (sums of sines on a sphere shell), a square's corners rotated along it, projected each step", "strokes: every stamped square as a closed hairline path (~0.6 px, alpha ~0.8), colour from a four-stop OKLab ramp over the walker's progress, drawn oldest first", "shape: the solid head square of each walker", "display: flat, white ground"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 58,
+  "confidence": "low",
+  "missing": [
+    { "need": "a shape stamped along a path at every step (its trail as outlines), in 2D or projected 3D", "tag": "repeat-along-path", "kind": "engine", "smallest_addition": "strokes or shape repeat along a path: { path | generator, count, align: tangent, spin: deg per step, scale, colors over the path }", "points": 6 }
+  ],
+  "blocker": "the tangle is a chance arrangement of ~40 walkers: the process and palette match, the composition cannot",
+  "used_trace": false,
+  "notes": "Still 1200 x 1200. Ribbon width comes from the square's size (~60-80 px) seen edge-on as it turns, so the twist is in the square's rotation, not the path. Outlines are hairlines in display-space alpha (Processing-like): gamma srgb. Many thousand paths: write them from the code piece, not a JSON list. Colours: coral #e0524f, mustard #d9c13a, teal #4b97c4, magenta #b03f78, blended per step."
+}

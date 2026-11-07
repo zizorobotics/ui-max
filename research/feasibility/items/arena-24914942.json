@@ -1,0 +1,22 @@
+{
+  "id": "arena-24914942",
+  "bot": 6,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["noir line"],
+  "what": "Straight white rays run from an upright ellipse at left through a twisted waist to a tilted ellipse at right; eight dashed drop-lines carry cross-sections to a row of outlines below; Tigerstedt 1906 caption.",
+  "process": "A twisted bundle of straight rays joins two ellipses, and the bundle is sliced at eight stations whose sections are dropped by dashed lines into a row.",
+  "systems": ["strokes (gamma srgb, ~1.5-2 px): two ellipses (circle generator with radius [rx, ry] and rotation; the far half dashed), ~12 rays as lines between measured end points (or computed: point k on one ellipse to point k + offset on the other), the axis line", "dashed drop lines (dash ~8/6)", "the section row: ellipses with crosses, a bar with end ticks", "glyphs caption", "display flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 86,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the caption's grotesk face", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "a bundled open-licence grotesk loadable by glyphs", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Plate series (1200x1200, #dcdcdc lines). The rays are the work: about a dozen end points on each ellipse; read them at full size or build the ruled surface in world space (two ellipses, a fixed index offset) and project. The right ellipse's hidden half is dashed."
+}

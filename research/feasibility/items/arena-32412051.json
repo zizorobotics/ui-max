@@ -1,0 +1,26 @@
+{
+  "id": "arena-32412051",
+  "bot": 8,
+  "family": "chrome-logo",
+  "kind": "image",
+  "vibe": ["chrome & bevel", "pixel craft"],
+  "what": "Demoscene pixel logo (724x566, 2 px art pixels, 16 colours): SCOOPEX in thick extruded flared-serif letters on black, cream faces shaded with a fine checker dither and teal-grey sides, each letter tipped to its own angle and overlapping the next in one long low row; a tiny M. bottom right.",
+  "process": "Each letter is a separate extruded block tipped a little differently and crowded into its neighbour, its face lit in a soft ramp that a two-colour checker dither carries, its walls in a second hue.",
+  "systems": ["image: the letters' face silhouettes thresholded from the reference into one layer per letter (or a flared serif stand-in such as Georgia or Times New Roman)", "text3d per letter (7 systems): mask of that letter, depth ~0.3, round bevel, cream plastic face material and `side` teal-grey material, its own rotate [x, y, z] and position so it overlaps the next", "post: amiga with the reference's 16 colours on 2 px cells (its ordered dither gives the checker), black ground", "display flat"],
+  "start_from": ["interference", "letters-possessed"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 52,
+  "confidence": "low",
+  "missing": [
+    { "need": "per-letter tipping inside one extruded word", "tag": "per-glyph-3d-transform", "kind": "engine",
+      "smallest_addition": "text3d `glyphs: [{ rotate, offset, scale }]` per-glyph overrides (one raymarch, letters as separate instances) instead of seven systems", "points": 4 },
+    { "need": "the hand-placed checker dither and fake-3D walls drawn in 2D (a real extrusion reads more regular)", "tag": "fake-3d-extrusion", "kind": "analysis",
+      "smallest_addition": "measure each letter's wall direction and depth by eye; amiga's ordered dither at the reference's palette", "points": 6 },
+    { "need": "the flared display face of the letters", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "face silhouettes traced from the picture (threshold the cream) rather than a font", "points": 4 }
+  ],
+  "blocker": "seven tipped extrusions matched by eye to a hand-drawn fake 3D",
+  "used_trace": true,
+  "notes": "Trace: 2 px grid at (0, 0), 16 exact colours, two tones dominate (black / #ece1cd). Faces carry a checker dither of two creams; walls are teal-grey with darker teal shading. Process route assumed; a pixel transcription (pixelgrid.py, 16 exact colours) would score near 100 as a copy."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "arena-195592",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Scan of a printed score page: a horizontal strip of chords, beams and staff fragments crosses the middle; about ten thin looping curves sweep around it, swelling into black wedges and four-pointed black knots at the turns; dashed lines drop to stray notes above and below.",
+  "process": "A strip of ordinary notation is engraved across the middle, then a pen sweeps huge loops around it, pressing into black wedges where it turns, and drops dashed leaders to a few stray notes.",
+  "systems": ["strokes: ~10 smooth looping paths with per-point pressure for the swelling wedges (width ~0.8 px up to ~8 px), taper", "shape: star n 4 with small inner ratio for the knots (or pressure spikes)", "strokes: staff fragments (staff generator, dotted ones in their own dash system), notes generator for the strip's chords and beams, text items {sharp} {flat} {natural} for accidentals, the stray notes", "strokes: dashed vertical leaders (own dash system)", "post: threshold or paper (black on white, hard)"],
+  "start_from": ["fan-notes"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 52,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the dense notation strip: chords, accidentals, beams, articulations", "tag": "notation-transcription", "kind": "analysis",
+      "smallest_addition": "an analyzer pass reading heads, stems, beams and accidentals into notes music strings", "points": 12 },
+    { "need": "ten free-hand loops with their pressure swells, placed by eye", "tag": "line-tracing", "kind": "tool",
+      "smallest_addition": "a centre-line tracer that also records stroke width along the path (pressure per point)", "points": 8 },
+    { "need": "accidentals attached to heads in the notes generator", "tag": "notes-accidentals", "kind": "engine",
+      "smallest_addition": "notes tokens with an accidental prefix drawn with the lettering's sharp, flat and natural", "points": 3 }
+  ],
+  "blocker": "the notation strip's content and the specific loops",
+  "used_trace": false,
+  "notes": "The loops cross everything and dominate the composition: get them first (smooth paths of ~8 points each, pressure rising into each wedge). The wedges are filled tapered swells, not separate triangles. Stray notes below are few and legible: transcribe those."
+}

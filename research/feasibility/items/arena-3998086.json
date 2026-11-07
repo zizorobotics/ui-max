@@ -1,0 +1,26 @@
+{
+  "id": "arena-3998086",
+  "bot": 4,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["1-bit & stipple", "flat editorial"],
+  "what": "a diagram pair on white: '9 Layers of Letters' and '9 Layers of Sounds' in bold grotesque above two perspective cubes of small black lattice dots, where some points swell into large black balls, seen head-on as receding tubes at left and as tilted slabs at right",
+  "process": "a sequence is stored as nine layers of a 3D dot lattice, filled points swollen into balls, and each cube is projected in perspective and printed in black, balls drawn back to front with a thin white rim",
+  "systems": ["a bot script projecting two lattices (~15 x 15 x 9) with two cameras and writing a shape system of circles sorted back to front: small dots for empty points, big black discs with a white outside stroke for filled ones", "glyphs for the two titles (Arial Bold or Segoe UI Bold stand-in on measured boxes, gamma srgb)", "display flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "low",
+  "missing": [
+    { "need": "which lattice points are filled, read back from two perspective views", "tag": "lattice-transcription", "kind": "analysis",
+      "smallest_addition": "none in the engine; the bot fits rows of balls by eye, accepting differences in the pattern", "points": 8 },
+    { "need": "two cameras in one frame (each cube has its own vanishing point)", "tag": "layer-camera", "kind": "engine",
+      "smallest_addition": "a camera option per world-space system (instances, strokes space world) drawing into its own layer", "points": 4 },
+    { "need": "the titles' Helvetica-like bold face", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Arial Bold with grow to match the stems", "points": 2 }
+  ],
+  "blocker": "the filled-point pattern is content encoded in 3D; a bot approximates it",
+  "used_trace": false,
+  "notes": "Projecting in the bot's own script (a few lines of perspective math) is simpler than fighting one document camera, and keeps everything flat data. The white rims between overlapping balls are what make the tubes read; draw strictly back to front."
+}

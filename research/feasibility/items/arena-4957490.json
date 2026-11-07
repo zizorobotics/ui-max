@@ -1,0 +1,26 @@
+{
+  "id": "arena-4957490",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "image",
+  "vibe": ["signal & glitch"],
+  "what": "Flatbed scan on black: a clear water bottle lying sideways appears twice, its red-and-white label and barcode at top and bottom, the ribbed plastic between smeared into bands with rainbow fringes of yellow, red and blue.",
+  "process": "The bottle is moved while the scanner's light bar sweeps down the glass, so each row records it at a different moment and the red, green and blue lamps catch moving edges at slightly different times: one object recorded twice, its ribs smeared into rainbow-fringed bands.",
+  "systems": ["code piece or shader system: a raymarched ribbed bottle (sdf: ribbed cylinder, shoulder, cap) lit from the front by a bar light, whose position is a function of the scan row (t = y / H, keyed jumps), sampled per channel at t + dc for R, G, B", "label as a texture on the cylinder: shape and glyphs into a layer (stand-in wording, barcode as rects)", "post: blur 0.6, grade (deep black), silver light", "display: flat"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "not-yet",
+  "expected_score": 28,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the scanned object itself: clear ribbed plastic's speculars and a printed label (photographic content)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a stand-in scan pack; a raymarched clear bottle is a slow and weak substitute", "points": 20 },
+    { "need": "a scanner's sweep: each row captured at its own time, R, G and B lamps at slightly different times", "tag": "scan-sweep", "kind": "engine",
+      "smallest_addition": "a scan step over a history: row y reads frame t0 + y * speed, per-channel time offsets (the slit-scan family in documents)", "points": 6 },
+    { "need": "a bottle as geometry", "tag": "mesh-import", "kind": "engine",
+      "smallest_addition": "a lathe or mesh import into the lit/instances path", "points": 4 }
+  ],
+  "blocker": "a scan of a real object with a printed label; process alone gives a ribbed blob",
+  "used_trace": false,
+  "notes": "2550 x 3300. Not recreation material in the engine's sense: the picture is the object as scanned. A bot could make the process (moving object under a sweeping bar) read on a simpler object; the bottle and label would stay stand-ins. Refuses software looks and a background."
+}

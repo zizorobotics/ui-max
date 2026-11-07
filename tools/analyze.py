@@ -498,7 +498,8 @@ def main():
         d = ROOT / e["dir"]
         try:
             t = analyze(d / e["file"]); t["id"] = e["id"]; t["family"] = e.get("family"); t["role"] = e.get("calibration")
-            (d / "trace.json").write_text(json.dumps(t, indent=1, default=_js), encoding="utf-8")
+            out = Path(a.out) if a.out and not a.calibration else d / "trace.json"  # -o also for an arena id
+            out.write_text(json.dumps(t, indent=1, default=_js), encoding="utf-8")
             print(f"{e['id']:<14} {e.get('family', ''):<17} {t['size']}  frames {t['frames']}  loop {t['loop_est']}  {'; '.join(t['hints'])[:110]}")
         except Exception as ex:
             print(f"{e['id']:<14} failed: {ex}")

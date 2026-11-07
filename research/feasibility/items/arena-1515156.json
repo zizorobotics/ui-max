@@ -1,0 +1,24 @@
+{
+  "id": "arena-1515156",
+  "bot": 8,
+  "family": "type-ascii",
+  "kind": "gif",
+  "vibe": ["type as matter", "1-bit & stipple"],
+  "what": "Looping animation (640x640, 120 frames at 33 fps): a black capital R drifts over a 32 px grid of black dots on white; wherever its edge meets a dot they fuse with a liquid neck, so every edge, counters too, is beaded.",
+  "process": "The letter's distance field and the dot lattice's distance field are smooth-unioned like two liquids and cut at zero, so as the R slides every dot it passes fuses on and lets go.",
+  "systems": ["glyphs: 'R' (Arial Bold stand-in) with output 'distance' into a layer @R, position on a keys driver (the drift and its return)", "shader system: d_dots = length(fract(p / 32) - 0.5) * 32 - r; d = smin(d_letter, d_dots, k); black where d < 0 with a 1 px anti-aliased edge", "display flat"],
+  "start_from": ["letters-yep-okay"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 78,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a smooth union of a glyph distance layer with a pattern of shapes, as data", "tag": "distance-smooth-union", "kind": "engine",
+      "smallest_addition": "a `smooth` (smin radius px) blend on the shape system that also reads a glyph distance layer (`union: \"@R\"`), or a post `metaball` step over two distance layers", "points": 5 },
+    { "need": "the letter's path over the loop", "tag": "motion-choreography-guess", "kind": "analysis",
+      "smallest_addition": "key the R's position from 4-6 frames read by eye (the trace calls it 'flow' with no drift number)", "points": 4 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Trace: 120 frames, 33 fps, screen of 32 px at 0 deg (the dot pitch), edges 0.73 (anti-aliased), five flat colours (the gif's yellow/blue edge fringes: ignore or quantize). The beading is the whole look: tune smin k against the neck width between the dots and the edge (about 10-14 px). The R sits partly off-frame in frames 1 and 4 and at the right in frame 3: it travels and returns."
+}

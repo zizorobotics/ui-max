@@ -1,0 +1,24 @@
+{
+  "id": "arena-6319988",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "image",
+  "vibe": ["signal & glitch", "op & warp"],
+  "what": "Photo of residential tower facades filling the frame edge to edge with no sky or ground: thousands of small windows in grids, walls pink above and pale sea-green below with the change at a different height on each tower, split by dark recessed slots.",
+  "process": "A long lens crops a dense estate until only facades remain, so repeated window cells flatten into one wall that reads as a screen of pixels, each tower a column with its own colour split and depth.",
+  "systems": ["shape: ~14 towers as boxes (measured x ranges), each filled pink above and sea-green below its own split height (gradient with a hard stop), farther towers greyer and with smaller windows", "shape: windows as small boxes with repeat grid [cols, rows] per tower, gap ~2 px, jitter opacity and palette (dark glass, pale frames, a few lit or open), corner columns lighter", "shape: dark recessed slots between towers (deep red-brown, vertical boxes with ledge lines)", "post: grade (soft haze, lift), sharpen light, lens vignette", "display: flat"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 57,
+  "confidence": "low",
+  "missing": [
+    { "need": "the photograph's irregularities (balconies, sills, AC units, light falloff and haze per tower)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "authored variety in the window grid (a palette of 4-6 window kinds by hash) gets part of it; the rest is the photo", "points": 10 },
+    { "need": "measuring 14 towers' edges and split heights", "tag": "measure-many", "kind": "tool",
+      "smallest_addition": "boxes.py 'columns' mode: vertical bands of a picture with their x ranges and per-band colour change heights", "points": 4 }
+  ],
+  "blocker": "a photograph, though one made almost wholly of repetition, so shapes get further than usual",
+  "used_trace": false,
+  "notes": "1000 x 667. Window pitch ~10-12 px across on near towers, ~6-8 px on far ones; the colour split heights differ per tower (from y ~290 to ~560). No sky, no ground, no people. Keep the repetition exact and the colour soft: the haze lowers contrast toward the centre."
+}

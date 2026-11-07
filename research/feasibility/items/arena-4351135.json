@@ -1,0 +1,19 @@
+{
+  "id": "arena-4351135",
+  "bot": 10,
+  "family": "pixel-1bit",
+  "kind": "image",
+  "vibe": ["pixel craft", "1-bit & stipple"],
+  "what": "A 1-bit sprite sheet, white on black, inside a double-line frame with title plates '1 bit characters' and 'pmlomb.wordpress.com': a 7-column grid of tiny heroes and monsters in four rows above a row of items (chest, heart, key, skull, padlock, sword)",
+  "process": "a working sprite sheet of one-colour icons at one tiny size is given a game-menu frame and pixel-font title plates, so the production asset becomes a poster of the whole cast",
+  "systems": ["pixels: the frame (double rects, corner notches) and plates as rects and runs, every sprite as rows at scale 3 (128 x 128 art px) placed on the 7-column grid, ink white on black", "display: flat, onebit"],
+  "start_from": ["house-props-doc"],
+  "level": "values",
+  "verdict": "now",
+  "expected_score": 97,
+  "confidence": "high",
+  "missing": [],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Our trace: pixel_grid 3 px at phase (0, 0), hard edges, black and white (3 exact colours: check for one stray), pixelgrid.py reads it directly and cuts the sprites with origins. Trap: the trace hints one five-line staff with a scan tilt: there is no staff and no tilt (it is a grid row of sprites)."
+}

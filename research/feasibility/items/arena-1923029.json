@@ -1,0 +1,23 @@
+{
+  "id": "arena-1923029",
+  "bot": 5,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["flat editorial"],
+  "what": "A photographed newspaper horoscope page (20 Minuten, 28 April 2017): twelve panels of thin black isometric line drawings, each holding one translucent colour disc, twelve star-sign texts on matching discs below, and two discs stretched into pink and green teardrops joining picture to text.",
+  "process": "A designer draws twelve isometric scenes in hairline, lays one translucent colour disc on each and the same disc under its text, stretches two of them across the grid, and the printed page is photographed with its fold and show-through.",
+  "systems": ["shape: discs with blend multiply and opacity, two capsules with r [r1, r2] for the teardrops, panel frames as box strokes, column rules", "strokes: the isometric drawings (boxes, cylinders, planks, stairs, blobs) as paths at ~0.8 px", "glyphs: masthead (29, BREAK, date), Horoskope, the twelve sign headings and numbers in circles; body text as stand-in paragraphs with maxWidth in Times or Georgia", "post: paper (newsprint tone, light falloff, fold shadow), a faint mirrored ghost layer for show-through", "display: flat"],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 52,
+  "confidence": "low",
+  "missing": [
+    { "need": "twelve isometric hairline drawings (logs, ramps, bricks, stairs, blobs) authored point by point", "tag": "iso-drawing", "kind": "engine", "smallest_addition": "a strokes generator 'iso': boxes, cylinders and planks in isometric projection with hidden lines removed, from a list of solids", "points": 14 },
+    { "need": "twelve paragraphs of small German body text (about 800 words) that cannot be transcribed in the box", "tag": "body-text", "kind": "content", "smallest_addition": "stand-in German paragraphs set with glyphs maxWidth and align justify (both exist) in the measured columns; real text only if transcribed", "points": 5 },
+    { "need": "the photographed page: fold, curl at the right edge, show-through of the next page", "tag": "page-photo", "kind": "engine", "smallest_addition": "paper light plus a feathered fold shape and a mirrored low-opacity ghost layer (doable today, slow to tune)", "points": 3 }
+  ],
+  "blocker": "the line drawings are authored content and fill most panels",
+  "used_trace": false,
+  "notes": "The discs and teardrops carry the look and are exact as shapes (a capsule with two radii is the teardrop). Disc colours: brown-grey, salmon pink, red, yellow, indigo, green, blue, orange, slate, light grey, brown; multiply over the line work. Panel grid: measure all twelve frames first."
+}

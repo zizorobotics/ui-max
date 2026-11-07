@@ -1,0 +1,28 @@
+{
+  "id": "arena-4084275",
+  "bot": 4,
+  "family": "zine-flyer",
+  "kind": "image",
+  "vibe": ["1-bit & stipple", "pixel craft"],
+  "what": "a dot-matrix printout of a cracker-scene magazine page: 'ILLEGAL !' in pixel blackletter on a sign carried by two running sprites, 'Raubkopierer Magazin', two columns of German game reviews with scores, bold pixel headlines 'THE LIVING DAYLIGHTS' and 'REBEL', pixel drawings of a 007 figure and a top-hatted animal, on yellowed paper with a coffee stain",
+  "process": "one 8-bit computer and one dot-matrix printer make the whole page: text in the printer's built-in font and bold or wide modes, headlines and drawings as bitmap graphics, all struck through one inked ribbon onto paper that later yellowed",
+  "systems": ["pixels (the masthead sprites, sign, 007 roundel, the animal: transcribed from the scan where the grid holds)", "glyphs in Consolas as a stand-in for the printer font, two columns on measured line boxes", "glyphs or pixels for the display headlines (blackletter 'ILLEGAL !', 'Crackers against AIDS')", "post: copyGeneration or toner for the ribbon's soft dots; paper (tone #efe6cc, age 0.6, foxing, a ring stain)", "display flat"],
+  "start_from": ["house-props-doc", "toner-mailer"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 40,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the printer's bitmap fonts (9-pin text, bold, double width) to set the reviews", "tag": "dot-matrix-font", "kind": "engine",
+      "smallest_addition": "a text element in the pixels system with built-in 8x8 / 9-pin bitmap fonts (C64, CP437, Epson) and bold / wide modes", "points": 15 },
+    { "need": "about 600 words of German review text, legible, to be typed in", "tag": "page-of-text", "kind": "content",
+      "smallest_addition": "none: transcription time (10-15 minutes) or same-length stand-in lines", "points": 6 },
+    { "need": "the pixel drawings and blackletter masthead read off a scan whose dot grid wanders", "tag": "pixel-art-from-scan", "kind": "tool",
+      "smallest_addition": "pixelgrid.py with a fitted, locally drifting grid (per-row phase) for scanned printouts", "points": 8 },
+    { "need": "ribbon-struck dots and the coffee ring", "tag": "dot-matrix-print", "kind": "engine",
+      "smallest_addition": "a printer pen (round dots at the head's pitch, ink fading along the ribbon) and paper stains with a tide line", "points": 4 }
+  ],
+  "blocker": "mostly a page of text in a bitmap printer font the engine does not have",
+  "used_trace": false,
+  "notes": "A page of text more than a picture: low priority for recreation. The layout (masthead, two columns, headline sizes) is easy to measure; by eye the font and the sprites decide it. Scan is 2480 x 3507: work at half size."
+}

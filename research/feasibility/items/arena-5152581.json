@@ -1,0 +1,24 @@
+{
+  "id": "arena-5152581",
+  "bot": 4,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["1-bit & stipple"],
+  "what": "'Lambeaux': a dense heap of overlapping scraps on black, rectangles, spires, scribbled strokes and flat grey shapes, each filled with a different bitmap pattern, thin dashed lines shooting out to both sides; the heap is re-thrown every frame (25 frames, 80 ms)",
+  "process": "scraps cut and torn from different 1-bit pattern sheets (and dithered photographs) are thrown into one heap, a new throw every frame, so shapes are told apart only by their pattern",
+  "systems": ["scatter (lambeaux-scatter: ~700 shapes, rect, sliver, splinter, strip, rag; fills from the <pattern> bank at 1-2 px per bit; 5 % cut from a dithered photo; reseed frame)", "fixed dashed strip at y 268", "display tonemap none, dither 0"],
+  "start_from": ["lambeaux-scatter", "lambeaux-shreds"],
+  "level": "recipe",
+  "verdict": "partly",
+  "expected_score": 55,
+  "confidence": "high",
+  "missing": [
+    { "need": "shreds that look torn from dithered pictures (curves, folds, gradients inside a scrap), not clean swatches", "tag": "torn-shreds", "kind": "engine",
+      "smallest_addition": "scatter rag and sliver outlines from a noise contour (fibrous torn edge) and fills that keep a picture's form across the scrap (fill.image with fine pattern bits, not flat blotches)", "points": 10 },
+    { "need": "the heap is busier and whiter in its core than the recipe's", "tag": "heap-density", "kind": "analysis",
+      "smallest_addition": "compare.py's region map read per ring of the heap to set count and stencil share by radius", "points": 3 }
+  ],
+  "blocker": "shreds read as swatches, not rags (measured: the calibration score)",
+  "used_trace": true,
+  "notes": "This is the 1-bit calibration reference: measured 55 by eye with lambeaux-scatter (0.849) and lambeaux-shreds (0.868). Shreds torn from a dithered photo sheet scored lower (0.827). Start from lambeaux-scatter and spend the time on the shred outlines, not the fills."
+}

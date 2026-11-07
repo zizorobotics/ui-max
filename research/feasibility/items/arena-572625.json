@@ -1,0 +1,22 @@
+{
+  "id": "arena-572625",
+  "bot": 5,
+  "family": "editorial-poster",
+  "kind": "image",
+  "vibe": ["flat editorial", "type as matter"],
+  "what": "A portfolio sheet of about sixteen black Chinese-character wordmarks on pale grey, each with a small English caption; strokes end in teardrops (THE TEAR DROP), ripple as waves (Rafting letter, the Yangtze), scatter into dots (lonely night), sprout fruit (four fruit names), and one fades through a grey gradient (Moonrise Kingdom).",
+  "process": "Each wordmark redraws the strokes of its characters so they act out the meaning: tears drip from stroke ends, river words ripple, night scatters into dots, fruit names sprout fruit.",
+  "systems": ["glyphs: stand-in characters from an installed CJK face (Microsoft YaHei or SimSun, unverified) and the English captions on measured boxes", "shape or strokes: the added marks (teardrops, dots, waves) over the stand-in strokes", "display: flat"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "not-yet",
+  "expected_score": 25,
+  "confidence": "high",
+  "missing": [
+    { "need": "about forty custom-drawn CJK characters whose strokes are rebuilt per wordmark (the whole content)", "tag": "fluent-letterforms", "kind": "content", "smallest_addition": "traced masks of each wordmark kept as recipe files (or a contour tracer that turns ink regions into shape paths); no process makes them", "points": 40 },
+    { "need": "CJK base faces for any stand-in", "tag": "typeface-missing", "kind": "content", "smallest_addition": "check fontAvailable('Microsoft YaHei') and 'SimSun' (Windows ships them)", "points": 3 }
+  ],
+  "blocker": "the content is custom lettering, one design per word",
+  "used_trace": false,
+  "notes": "Not recreation material in the engine's sense: a sheet of finished logotypes whose value is in each letterform. Individual tricks (stroke ends as teardrops, strokes as waves) are worth stealing into new pieces."
+}

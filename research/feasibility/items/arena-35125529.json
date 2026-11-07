@@ -1,0 +1,24 @@
+{
+  "id": "arena-35125529",
+  "bot": 10,
+  "family": "particle-matter",
+  "kind": "image",
+  "vibe": ["toner & grit", "flat editorial"],
+  "what": "A print on white: two tall pink bands hang from the top, sprayed soft above, foaming with bubbles in the middle, then shattered into hard orange-red shards that scatter onto a broken black dashed line",
+  "process": "one colour changes state down each column: sprayed haze fading in, then foam whose bubbles open the ink, then a hard layer cracked into shards that slide down and scatter over a broken black rule",
+  "systems": ["shape: two boxes with linear gradients (pink, spray at the top) and grain", "shader: foam as Voronoi bubbles opening the ink in the middle band, fine vertical scratches (inline)", "scatter: splinters, slivers and tilted rects in fluorescent orange-red and pink, place box per column, fly share for strays", "scatter: black strips with mottled fill along the bottom rule", "post: grain, blur 0.3", "display: flat"],
+  "start_from": ["lambeaux-scatter"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "low",
+  "missing": [
+    { "need": "shards that thin out from a packed mass to strays down the page", "tag": "scatter-density-ramp", "kind": "engine",
+      "smallest_addition": "scatter place.density: a ramp or a layer's luma that sets where shapes land and how big they are", "points": 5 },
+    { "need": "foam: round bubbles of many sizes opening the ink", "tag": "scatter-circles", "kind": "engine",
+      "smallest_addition": "a scatter kind 'disc' / 'ring' (sizes leaning small) so foam is data instead of a Voronoi shader", "points": 4 }
+  ],
+  "blocker": "the hand-placed feel of the shard mass (long vertical splinters packed edge to edge) is hard to get from one random throw",
+  "used_trace": false,
+  "notes": "Fluorescent orange-red is out of sRGB gamut on screen; use the brightest #ff3a12-ish and keep the pink bands at ~#f07a80 fading to white at the top. Shards: mostly vertical (tilt within 25 deg), lengths 40-160 px, a few pink ghosts under the red. No shading anywhere."
+}

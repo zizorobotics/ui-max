@@ -1,0 +1,24 @@
+{
+  "id": "arena-25919660",
+  "bot": 10,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["toner & grit", "colour bloom"],
+  "what": "Leslie Schiff's colour photocopy: a fan palm spreading long ribbon leaflets across the sheet in grey-green and violet, a pink-white glare behind at right, three spotted porcelain leopards walking along the bottom",
+  "process": "a palm frond and three toy leopards lie on a colour copier's glass; its shallow depth sinks everything lifted into violet shadow, the lamp burns a pink-white glare, and the colour passes give false greens and grain",
+  "systems": ["shape: violet ground gradient, pink-white glare (radial, feather, screen)", "strokes: rays from the frond's stem point (tapered blades, pressure), long curved tapered paths for the drooping ribbons, a darker midrib per blade", "shape: three leopard bodies as polygons with dot spots (stand-in figures)", "post: grade (false colour), misregister 1-2 px, silver grain, blur 0.4", "display: flat"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 40,
+  "confidence": "low",
+  "missing": [
+    { "need": "leaflets folded along a midrib and twisting like ribbons, one side lit and one dark", "tag": "lit-ribbons", "kind": "engine",
+      "smallest_addition": "a strokes option that shades across the width (light on one side of the centre line, dark on the other, swapping where the path twists), so a blade reads folded", "points": 8 },
+    { "need": "three glossy spotted porcelain leopard figurines", "tag": "silhouette-trace", "kind": "tool",
+      "smallest_addition": "a silhouette tracer (threshold a region of the reference into smoothed shape polygons) so a bot fills a measured outline with gloss and dot spots instead of drawing figures freehand", "points": 8 }
+  ],
+  "blocker": "the leaves' folded, twisting ribbon shading and the figurines are drawing, not a process the engine has",
+  "used_trace": false,
+  "notes": "The fan is the strong structure: strokes rays from the stem point bottom left (~60, 680) with 30-40 blades, reach 300-700 px, taper both ends. Colour copier look: no toner threshold here, it is continuous colour with grain; palette violet shadow, grey-green leaves, pink-white glare. Without the ribbon shading the fronds read as flat green strokes."
+}

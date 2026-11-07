@@ -1,0 +1,24 @@
+{
+  "id": "arena-1317981",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "image",
+  "vibe": ["dust & smoke"],
+  "what": "Photograph of a quarry blast frozen by a fast shutter: dozens of angular grey and rust-faced boulders and hundreds of chips hang against a pale grey sky, a white dust plume billows from the right, a pale ground strip at the bottom.",
+  "process": "A charge throws a rock face apart and a fast shutter stops it: chunks of every size fly on ballistic paths while the powder billows, all caught sharp at one instant.",
+  "systems": ["shader or shape: pale grey sky gradient and a pale ground strip", "instances: several systems of icosphere (subdivisions 0-1) and box meshes scattered in the blast volume at decreasing sizes, orient by noise flow for random turns, GGX with a soft key and env, colorJitter for grey vs rust", "particles: white dust plume, shade smoke, sort depth, shadow with grain; small dark chips as disc sprites", "post: ssao for contact darkening, silver grain"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "not-yet",
+  "expected_score": 32,
+  "confidence": "low",
+  "missing": [
+    { "need": "real rock: photographed stone with rust faces, fractures and texture", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "none in the engine; a public-domain rock-texture pack as instance albedo would help", "points": 12 },
+    { "need": "irregular chunks: per-instance random size, turn and a faceted, non-primitive shape", "tag": "instance-variation", "kind": "engine",
+      "smallest_addition": "instances take sizeJitter [min, max], rotate: 'random', and a 'rock' mesh (a noise-displaced low-poly icosphere seeded per instance)", "points": 8 }
+  ],
+  "blocker": "it is a photograph: the subject is real fractured stone; a CG stand-in keeps only the composition",
+  "used_trace": false,
+  "notes": "A Hatakeyama-style blast photograph. Composition: debris thickest lower-centre, a dark heap at left, the white plume pushing in from the right edge, chips thinning toward the top. No motion blur anywhere: everything sharp. Not recreation material in the strict sense; useful as a composition reference only."
+}

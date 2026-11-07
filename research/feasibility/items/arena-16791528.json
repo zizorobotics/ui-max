@@ -1,0 +1,23 @@
+{
+  "id": "arena-16791528",
+  "bot": 5,
+  "family": "zine-flyer",
+  "kind": "image",
+  "vibe": ["flat editorial", "toner & grit"],
+  "what": "An olive-on-lime one-ink poster: Soil is the Future in a heavy rounded 70s stencil-cut display face whose o is a stippled topsoil pie chart, a ladybird engraving, a berry sprig, six gardening photos in a grid and a tall leaf photo strip at right.",
+  "process": "A designer pastes up period display type, a textbook pie chart, an engraving and halftoned photos, and the sheet is printed in one olive ink on lime stock so every element, photo or letter, shares the same ink and screen.",
+  "systems": ["shape: lime ground, photo frames as box strokes; the pie as pie shapes with a dots or grain pattern fill and a waves stroke fill, a dashed divider", "glyphs or shape paths: the headline (no installed face matches; per-letter polygons traced from the picture)", "image + finish (gradientMap olive to lime, halftone or copyGeneration) for stand-in garden photos and the leaf strip", "strokes + stipple: a stand-in ladybird engraving", "glyphs: the italic serif caption (Georgia or Times italic) and pie labels in Arial", "display: flat"],
+  "start_from": ["telescope-copy", "toner-mailer"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 42,
+  "confidence": "medium",
+  "missing": [
+    { "need": "six gardening photos, the berry sprig and the tall leaf strip (about 45 % of the sheet)", "tag": "photo-content", "kind": "content", "smallest_addition": "a public-domain photo pack (plants, hands, gardening) run through one olive halftone finish", "points": 15 },
+    { "need": "the heavy rounded stencil-cut 70s display face of the headline", "tag": "typeface-missing", "kind": "content", "smallest_addition": "trace the 13 letters as shape polygons from the reference (a traced mask in the recipe folder), or a contour tool that prints them", "points": 12 },
+    { "need": "the stippled ladybird engraving", "tag": "engraving-figure", "kind": "content", "smallest_addition": "strokes outline plus post stipple inside a hand-drawn body; or a traced mask", "points": 4 }
+  ],
+  "blocker": "the photos and the custom headline face together are most of the sheet",
+  "used_trace": false,
+  "notes": "One ink: everything lands in olive (#6b7a1a-ish) over lime (#c6e34a-ish); a gradientMap with those two ends keeps any stand-in photo in the palette. The pie is the clever part and fully doable: half a pie of grain dots, a quarter of wavy lines, a dashed radius."
+}

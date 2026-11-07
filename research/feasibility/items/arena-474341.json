@@ -1,0 +1,21 @@
+{
+  "id": "arena-474341",
+  "bot": 5,
+  "family": "line-geometry",
+  "kind": "image",
+  "vibe": ["flat editorial", "noir line"],
+  "what": "A scanned book cover (One Hundred Patterns, Ben Barry): 37 square tiles in a five-column grid on textured ultramarine paper, each a different white line pattern in one stroke weight (stripes, petals, arcs, cubes, chevrons); title and name in empty tile slots.",
+  "process": "One square frame and one pen weight hold 37 different pattern rules: each tile is drawn from lines, arcs and circles clipped to its square, and the type takes the place of missing tiles; printed white on a textured blue stock.",
+  "systems": ["strokes: per tile a box outline and its pattern from line, circle (arc), polygon, waves, rings, rays and hatch generators, clipped by construction; one width (~2.6 px at 1487 wide)", "glyphs: One Hundred Patterns and Ben Barry (Arial or Century Gothic) on measured boxes", "paper: white ink on ultramarine (tone #2a2fd0-ish), fine fibre and grain for the stock", "display: flat"],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 56,
+  "confidence": "low",
+  "missing": [
+    { "need": "37 distinct line patterns to author point by point inside 30 minutes", "tag": "line-tracing", "kind": "tool", "smallest_addition": "a centre-line tracer for line drawings (skeleton to simplified polylines and arcs, as hand.py already does for letters) printing strokes paths per region", "points": 22 }
+  ],
+  "blocker": "authoring time: each tile is its own drawing",
+  "used_trace": false,
+  "notes": "Grid: 5 columns, square tiles ~150 px with ~95 px gutters; tiles missing at the title and name slots. Many tiles are generator-friendly (rings, rays, waves, hatch, arcs from corners): do those exactly first and approximate the fiddly ones. White lines have a slight print softness over the paper's tooth."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "arena-32412084",
+  "bot": 5,
+  "family": "chrome-logo",
+  "kind": "image",
+  "vibe": ["flat editorial", "pixel craft"],
+  "what": "A demoscene pixel logo: INTERFERENCE in angular black letters fading to grey along a white band that crosses the screen and curls once after the F, over dark red, grey and navy bars with hairlines on black.",
+  "process": "A pixel artist paints a full-width paper strip that folds over once mid-word and sets the angular letters on it as mirror-black solids fading to grey, everything else flat rectangles and hairlines in a small palette.",
+  "systems": ["recipe interference: shader backdrop (bars, panels, hairlines, the band and its fold), text3d letters with an emissive ramp, the reference's 30 colours with a 4x4 Bayer on 2 px cells"],
+  "start_from": ["interference"],
+  "level": "recipe",
+  "verdict": "close",
+  "expected_score": 74,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the hand-pixelled angular letterforms (Bahnschrift condensed stands in: the R, F and C shapes differ)", "tag": "fluent-letterforms", "kind": "content", "smallest_addition": "a traced mask of the letters kept in the recipe folder and given to text3d (maskSDF), as the recipe note suggests", "points": 10 }
+  ],
+  "blocker": "stand-in letterforms on the one element the eye reads first",
+  "used_trace": false,
+  "notes": "interference is this reference's recipe (compare 0.904 today, 0.951 when built; region 0.671). Builder D's note: everything holds except the letterforms. A build bot's 30 minutes are best spent tracing the letters into a mask."
+}

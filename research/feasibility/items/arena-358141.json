@@ -1,0 +1,24 @@
+{
+  "id": "arena-358141",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "image",
+  "vibe": ["signal & glitch", "flat editorial"],
+  "what": "Photo of a printed camera test chart on grey: spoked star wheels in the corners, grey step scales top and bottom, colour patch columns at both sides, two tilted black H shapes, numbered line wedges from 200 to 800, ring targets and a rainbow hue ring at the centre.",
+  "process": "A sheet built only from measuring marks (spoked targets for sharpness, step wedges for tone, patches and a hue ring for colour, converging line wedges for resolution) laid out so it matches itself turned upside down, then photographed flat under even light.",
+  "systems": ["shape (into layer 'half'): star wheels as rays (n ~72, duty 0.5) inside circles, ring targets as rings, grey step boxes with measured tones, colour patch boxes, H shapes as polygons rotated ~5 deg, white panels", "strokes: resolution wedges as rays from their convergence points, ticks and short rules", "glyphs: numbers 2-10, 200-800 in Arial bold on measured boxes, some rotated 90", "image system: @half turned 180 about the sheet centre for the other half (the chart's point symmetry), the centre square drawn once", "shape: hue ring as 36 arc segments with a palette (or a ring with a conic gradient quantised)", "post: lens vignette light, silver grain very light", "display: flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 70,
+  "confidence": "medium",
+  "missing": [
+    { "need": "reading many repeated primitives off the photo (star centres, radii, spoke counts, wedge convergence points)", "tag": "primitive-detection", "kind": "analysis",
+      "smallest_addition": "boxes.py or the trace lists circles with their spoke counts and ring radii, and every line fan's convergence (convergence already does the fans)", "points": 6 },
+    { "need": "time: about 150 marks to measure in 30 minutes", "tag": "measure-many", "kind": "tool",
+      "smallest_addition": "boxes.py 'shapes' mode that prints every flat mark as shape data (box, circle, polygon) ready to paste", "points": 5 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "4896 x 3264 (work at 2000 x 1333 and scale). The sheet is point-symmetric about its centre except the central square's numbers: draw half into a layer and turn it 180 with an image system (quarter turns are exact). Tiny numbers on the star wheels (10 20 30) are ~4 px at 2000 wide: stand-ins. Refuses distortion."
+}

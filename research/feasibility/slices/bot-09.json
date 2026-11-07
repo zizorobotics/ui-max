@@ -1,0 +1,1059 @@
+{
+ "bot": 9,
+ "label": "op & warp + colour bloom",
+ "count": 35,
+ "items": [
+  {
+   "id": "arena-1012019",
+   "dir": "collection/arena/1-bit-animations/1012019-pluses-optical-illusion-gif",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "size": [
+    500,
+    500
+   ],
+   "view": [],
+   "frames": [
+    "collection/arena/1-bit-animations/1012019-pluses-optical-illusion-gif/frames/001.png",
+    "collection/arena/1-bit-animations/1012019-pluses-optical-illusion-gif/frames/002.png",
+    "collection/arena/1-bit-animations/1012019-pluses-optical-illusion-gif/frames/003.png",
+    "collection/arena/1-bit-animations/1012019-pluses-optical-illusion-gif/frames/004.png"
+   ],
+   "original": "collection/arena/1-bit-animations/1012019-pluses-optical-illusion-gif/original.gif",
+   "trace": null,
+   "calibration": false,
+   "idea": {
+    "name": "Plus tiles that spin back in",
+    "see": "Animated gif: a square tiled with interlocking plus signs, alternately charcoal and white, with no gaps; in two columns a few crosses lift out, tilted, and spin while the rest of the tiling holds still.",
+    "move": "A plus looks the same after a quarter turn, so single tiles can spin out of a tight tessellation and drop back into their slot without a seam.",
+    "steal": "Tile a page with one interlocking symbol from the brand, and spin a few tiles by its symmetry angle so they pop out and click back in place.",
+    "refuses": "no gaps, no third tone, no curves",
+    "motion": "columns of tilting crosses sweep left to right, each cross spinning back into place",
+    "vibe": [
+     "op & warp",
+     "flat editorial"
+    ],
+    "palette": "charcoal grey and white"
+   }
+  },
+  {
+   "id": "arena-1072168",
+   "dir": "collection/arena/1-bit-animations/1072168-jjjjjohn-gif-find-amp-share-on-giphy",
+   "kind": "embed",
+   "family": "dither-1bit",
+   "size": [
+    500,
+    500
+   ],
+   "view": [
+    "collection/arena/1-bit-animations/1072168-jjjjjohn-gif-find-amp-share-on-giphy/preview.gif"
+   ],
+   "frames": [],
+   "original": null,
+   "trace": null,
+   "calibration": false,
+   "idea": {
+    "name": "Graph-paper room, near and far",
+    "see": "Animated gif: a room drawn as black grid lines on white in one-point perspective; floor, ceiling and left wall recede to a small gridded back wall, and a flat wall of large squares fills the right half up to one vertical seam.",
+    "move": "The room is nothing but graph-paper grid, so depth is carried by cell size and line weight, and a flat near panel cuts it off at one seam.",
+    "steal": "Set the content on a flat grid panel up front and let the same grid recede into a corridor beside it, so one page holds near and far.",
+    "refuses": "no shading, no objects, no colour",
+    "motion": "the near grid wall sweeps across the view and the corridor recentres; loops",
+    "vibe": [
+     "op & warp"
+    ],
+    "palette": "white ground, black lines"
+   }
+  },
+  {
+   "id": "arena-1111906",
+   "dir": "collection/arena/1-bit-animations/1111906-differential-line3-uniform-gif",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "size": [
+    560,
+    560
+   ],
+   "view": [],
+   "frames": [
+    "collection/arena/1-bit-animations/1111906-differential-line3-uniform-gif/frames/001.png",
+    "collection/arena/1-bit-animations/1111906-differential-line3-uniform-gif/frames/003.png",
+    "collection/arena/1-bit-animations/1111906-differential-line3-uniform-gif/frames/006.png",
+    "collection/arena/1-bit-animations/1111906-differential-line3-uniform-gif/frames/008.png",
+    "collection/arena/1-bit-animations/1111906-differential-line3-uniform-gif/frames/011.png",
+    "collection/arena/1-bit-animations/1111906-differential-line3-uniform-gif/frames/014.png"
+   ],
+   "original": "collection/arena/1-bit-animations/1111906-differential-line3-uniform-gif/original.gif",
+   "trace": null,
+   "calibration": false,
+   "idea": {
+    "name": "One loop folding into coral",
+    "see": "Code animation: one thin black closed line on white starts as a small circle and grows into a disc that nearly fills the frame, its outline folded into radial fingers at the rim and a maze of wiggles at the centre, never crossing itself.",
+    "move": "Points are added evenly along one loop while neighbours repel, so the line can only grow by folding: fingers at the rim, a maze inside.",
+    "steal": "Grow a logo outline as one loop that keeps adding points and never crosses itself, so the mark crumples into folds during a page load.",
+    "refuses": "no fill, no crossings, no second line",
+    "motion": "the circle grows and buckles into fingers until the disc nearly fills the frame",
+    "vibe": [
+     "op & warp"
+    ],
+    "palette": "white ground, one black line"
+   }
+  },
+  {
+   "id": "arena-1160619",
+   "dir": "collection/arena/1-bit-animations/1160619-tumblr-no20hkr7qe1sn5m9vo1-500-gif",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "size": [
+    500,
+    500
+   ],
+   "view": [],
+   "frames": [
+    "collection/arena/1-bit-animations/1160619-tumblr-no20hkr7qe1sn5m9vo1-500-gif/frames/001.png",
+    "collection/arena/1-bit-animations/1160619-tumblr-no20hkr7qe1sn5m9vo1-500-gif/frames/003.png",
+    "collection/arena/1-bit-animations/1160619-tumblr-no20hkr7qe1sn5m9vo1-500-gif/frames/005.png",
+    "collection/arena/1-bit-animations/1160619-tumblr-no20hkr7qe1sn5m9vo1-500-gif/frames/007.png",
+    "collection/arena/1-bit-animations/1160619-tumblr-no20hkr7qe1sn5m9vo1-500-gif/frames/009.png",
+    "collection/arena/1-bit-animations/1160619-tumblr-no20hkr7qe1sn5m9vo1-500-gif/frames/011.png"
+   ],
+   "original": "collection/arena/1-bit-animations/1160619-tumblr-no20hkr7qe1sn5m9vo1-500-gif/original.gif",
+   "trace": null,
+   "calibration": false,
+   "idea": {
+    "name": "Half rings out of phase",
+    "see": "Code animation: about 15 concentric black arcs, each exactly half a ring, on white; aligned they form a solid black semicircle split by white hairlines, then they turn at different speeds and scatter into a full circle of broken arcs before closing up again.",
+    "move": "Each ring is half a circle turning at its own speed, so the set is a solid semicircle only when all phases meet, and a broken target between.",
+    "steal": "Split a round logo into concentric half rings that turn at different speeds, so it scatters into a broken target while loading and snaps solid when ready.",
+    "refuses": "no grey, no colour, no other shape",
+    "motion": "half rings fan out at different speeds, then realign into the semicircle",
+    "vibe": [
+     "op & warp",
+     "flat editorial"
+    ],
+    "palette": "white ground, black arcs, white hairlines"
+   }
+  },
+  {
+   "id": "arena-1205215",
+   "dir": "collection/arena/diagrams-of-thought/1205215-screen-shot-2017-08-19-at-4-48-14-pm-png",
+   "kind": "image",
+   "family": "score-diagram",
+   "size": [
+    296,
+    648
+   ],
+   "view": [],
+   "frames": [],
+   "original": "collection/arena/diagrams-of-thought/1205215-screen-shot-2017-08-19-at-4-48-14-pm-png/original.png",
+   "trace": null,
+   "calibration": false,
+   "idea": {
+    "name": "Three ways equal looks unequal",
+    "see": "Scan of a journal figure: (a) photos of a café wall, black and grey tiles in offset rows, and of white tiles in staggered columns; (b) two equal lines, one ending in arrowheads, one in forks; (c) two stippled blocks, one capped by an empty box.",
+    "move": "Equal things read unequal by context alone: offset tile rows tilt straight lines, forks stretch one of two equal lines, an empty top lightens a block.",
+    "steal": "Make two equal things read unequal by context alone: add outward forks to one bar, offset alternate tile rows, or give one box an empty top.",
+    "refuses": "no colour, no labels beyond (a), (b), (c)",
+    "motion": "still",
+    "vibe": [
+     "op & warp",
+     "paper & ink"
+    ],
+    "palette": "white page, black and grey tiles, black stipple"
+   }
+  },
+  {
+   "id": "arena-1384988",
+   "dir": "collection/arena/xerographies-photostat-photocopy-xerox/1384988-anni-albers-study-for-nylon-rug-1959",
+   "kind": "image",
+   "family": "xerox-print",
+   "size": [
+    736,
+    973
+   ],
+   "view": [],
+   "frames": [],
+   "original": "collection/arena/xerographies-photostat-photocopy-xerox/1384988-anni-albers-study-for-nylon-rug-1959/original.jpg",
+   "trace": "collection/arena/xerographies-photostat-photocopy-xerox/1384988-anni-albers-study-for-nylon-rug-1959/trace.json",
+   "calibration": "easy",
+   "idea": {
+    "name": "Striped cords knotted over orange",
+    "see": "Gouache on photostat: a rectangle packed edge to edge with looping cords, each a white band striped lengthwise with black, crossing over and under one another; flat orange-red fills every gap between the loops; pencil notes and a signature sit below.",
+    "move": "Striped cords loop over and under each other until they fill the sheet; colour goes only into the gaps, so the leftover spaces form a second pattern.",
+    "steal": "Knot one striped ribbon over and under itself across an entire package, then flood every gap with a single hot colour.",
+    "refuses": "no straight runs, no loose ends, no shading",
+    "motion": "still",
+    "vibe": [
+     "op & warp",
+     "toner & grit"
+    ],
+    "palette": "orange-red ground, white cords, black stripes"
+   }
+  },
+  {
+   "id": "arena-205264",
+   "dir": "collection/arena/1-bit-animations/205264-tumblr-n17rvvdzwl1qzhwpro1-500-gif",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "size": [
+    500,
+    500
+   ],
+   "view": [],
+   "frames": [
+    "collection/arena/1-bit-animations/205264-tumblr-n17rvvdzwl1qzhwpro1-500-gif/frames/001.png"
+   ],
+   "original": "collection/arena/1-bit-animations/205264-tumblr-n17rvvdzwl1qzhwpro1-500-gif/original.gif",
+   "trace": "collection/arena/1-bit-animations/205264-tumblr-n17rvvdzwl1qzhwpro1-500-gif/trace.json",
+   "calibration": "easy",
+   "idea": {
+    "name": "Pinstripes rippling like water",
+    "see": "Animated gif: a square filled edge to edge with about 130 vertical black lines on white, each two or three pixels wide; in patches the lines kink sideways, pinch together and split apart, making ripples like wood grain.",
+    "move": "No shape is drawn: near pixel-thin parallel lines are pushed sideways by a drifting field, so pinches and gaps alone read as a rippling surface.",
+    "steal": "Cover a page in fine vertical pinstripes and push them sideways with slow noise or the cursor, so a flat cloth surface ripples without shading.",
+    "refuses": "no figure, no grey, no horizontal lines",
+    "motion": "kinks and pinches ripple in place while the lines stay upright",
+    "vibe": [
+     "op & warp",
+     "1-bit & stipple"
+    ],
+    "palette": "black lines, white ground"
+   }
+  },
+  {
+   "id": "arena-2185654",
+   "dir": "collection/arena/creative-coding-1529913592/2185654-tumblr-p5s7feldpq1x77npzo1-500-gif",
+   "kind": "gif",
+   "family": "line-geometry",
+   "size": [
+    500,
+    500
+   ],
+   "view": [],
+   "frames": [
+    "collection/arena/creative-coding-1529913592/2185654-tumblr-p5s7feldpq1x77npzo1-500-gif/frames/001.png",
+    "collection/arena/creative-coding-1529913592/2185654-tumblr-p5s7feldpq1x77npzo1-500-gif/frames/002.png",
+    "collection/arena/creative-coding-1529913592/2185654-tumblr-p5s7feldpq1x77npzo1-500-gif/frames/003.png",
+    "collection/arena/creative-coding-1529913592/2185654-tumblr-p5s7feldpq1x77npzo1-500-gif/frames/004.png"
+   ],
+   "original": "collection/arena/creative-coding-1529913592/2185654-tumblr-p5s7feldpq1x77npzo1-500-gif/original.gif",
+   "trace": "collection/arena/creative-coding-1529913592/2185654-tumblr-p5s7feldpq1x77npzo1-500-gif/trace.json",
+   "calibration": "easy",
+   "idea": {
+    "name": "Wind through a slat grid",
+    "see": "Code animation: a square grid of about 20 columns of small outlined rectangles, black line on white, like window slats; each slat tilts by its own angle and the tilts form diagonal currents across the grid.",
+    "move": "A hidden flow field is shown only by rotating identical slats in a fixed grid, so the eye reads wind from tilt alone.",
+    "steal": "Cover a page with a grid of identical small tiles and let one hidden force tilt them, so movement reads as rotation.",
+    "refuses": "no fill, no colour, no depth",
+    "motion": "tilt waves roll through the grid; slats flip at different moments",
+    "vibe": [
+     "op & warp"
+    ],
+    "palette": "white ground, black outlines"
+   }
+  },
+  {
+   "id": "arena-2254115",
+   "dir": "collection/arena/xerographies-photostat-photocopy-xerox/2254115-bruno-munari-xerografia",
+   "kind": "image",
+   "family": "xerox-print",
+   "size": [
+    600,
+    829
+   ],
+   "view": [],
+   "frames": [],
+   "original": "collection/arena/xerographies-photostat-photocopy-xerox/2254115-bruno-munari-xerografia/original.jpg",
+   "trace": null,
+   "calibration": false,
+   "idea": {
+    "name": "Dot screen folded into peaks",
+    "see": "Book cover: a photocopy of a perforated dot screen and a folded striped sheet forming four zigzag peaks, with white smears where the sheet lifted; \"BRUNO MUNARI\", \"XEROGRAFIA\" in heavy black capitals, an Italian subtitle naming Rank Xerox machines, a blue ink note dated 1970 and an owner's stamp.",
+    "move": "A dot screen and a striped sheet are folded and shifted on the copier glass, so the machine's blur and smear turn two flat patterns into relief.",
+    "steal": "Fold and drag a striped napkin and a perforated sheet across a scanner mid-scan, and set the shop name in heavy black capitals over the smeared result.",
+    "refuses": "no drawing, no photo, no second typeface",
+    "motion": "still",
+    "vibe": [
+     "op & warp",
+     "toner & grit"
+    ],
+    "palette": "black toner, grey smears, white paper, blue ink note"
+   }
+  },
+  {
+   "id": "arena-2318208",
+   "dir": "collection/arena/1-bit-animations/2318208-tumblr-nq5l8ga97j1rpco88o1-500-gif",
+   "kind": "gif",
+   "family": "line-geometry",
+   "size": [
+    500,
+    500
+   ],
+   "view": [],
+   "frames": [
+    "collection/arena/1-bit-animations/2318208-tumblr-nq5l8ga97j1rpco88o1-500-gif/frames/001.png",
+    "collection/arena/1-bit-animations/2318208-tumblr-nq5l8ga97j1rpco88o1-500-gif/frames/002.png",
+    "collection/arena/1-bit-animations/2318208-tumblr-nq5l8ga97j1rpco88o1-500-gif/frames/003.png",
+    "collection/arena/1-bit-animations/2318208-tumblr-nq5l8ga97j1rpco88o1-500-gif/frames/004.png"
+   ],
+   "original": "collection/arena/1-bit-animations/2318208-tumblr-nq5l8ga97j1rpco88o1-500-gif/original.gif",
+   "trace": null,
+   "calibration": false,
+   "idea": {
+    "name": "Sunburst cut through a tile grid",
+    "see": "Code animation: a ten-by-ten grid of black square tiles with a grainy stone texture on pale grey; white wedges radiate from one point near the centre and slice every tile into trapezoids; later the cuts curl into a ring.",
+    "move": "One white sunburst is cut through a fixed grid of tiles, so each tile keeps only its local slice and the burst exists only in the gaps.",
+    "steal": "Lay a grid of solid tiles over the page and cut one large burst of white rays through all of them, moving its centre to follow the cursor.",
+    "refuses": "no colour, no outlines, no depth",
+    "motion": "the burst's centre wanders, then the cuts swirl into a ring and back",
+    "vibe": [
+     "op & warp",
+     "1-bit & stipple"
+    ],
+    "palette": "pale grey ground, grainy black tiles, white cuts"
+   }
+  },
+  {
+   "id": "arena-23572443",
+   "dir": "collection/arena/creative-coding-hcr2se1zo8w/23572443-image-png",
+   "kind": "image",
+   "family": "editorial-poster",
+   "size": [
+    600,
+    843
+   ],
+   "view": [],
+   "frames": [],
+   "original": "collection/arena/creative-coding-hcr2se1zo8w/23572443-image-png/original.png",
+   "trace": null,
+   "calibration": false,
+   "idea": {
+    "name": "Sunburst crops around a sky window",
+    "see": "Printed poster: a patchwork of overlapping rectangles, each filled with black rays radiating from a centre off the tile, over pink, orange, red, purple or ochre; one small square holds a burst's centre; one tall tile shows blue sky with white clouds; a black band below carries Japanese festival text.",
+    "move": "Tiles cropped from sunbursts with off-tile centres clash in every direction, and one tile is swapped for blue sky with clouds, the only still spot.",
+    "steal": "Tile a page with crops of striped sunbursts in different colours, their centres scattered off-tile, and swap one tile for a flat picture of sky.",
+    "refuses": "no figures, no empty space",
+    "motion": "still",
+    "vibe": [
+     "op & warp",
+     "flat editorial"
+    ],
+    "palette": "pink, orange, red, purple, ochre, black rays, sky blue, white"
+   }
+  },
+  {
+   "id": "arena-264977",
+   "dir": "collection/arena/touchdesigner-inspiration/264977-fri1-905-jpg",
+   "kind": "image",
+   "family": "line-geometry",
+   "size": [
+    890,
+    656
+   ],
+   "view": [],
+   "frames": [],
+   "original": "collection/arena/touchdesigner-inspiration/264977-fri1-905-jpg/original.jpg",
+   "trace": null,
+   "calibration": false,
+   "idea": {
+    "name": "Line screen bent like cloth",
+    "see": "Code render: a wide band of about 25 horizontal black lines on off-white; each line swells into beads and thins to a hair, and rises and falls in waves, so dark and light patches drift across the band like a line-screen print.",
+    "move": "Each line carries two signals: width sets tone like an engraving, height bends like cloth, so the band shows shading and folds with nothing but strokes.",
+    "steal": "Render a product photo as rows of horizontal strokes whose width carries the tone, then bend the rows so the photo hangs like cloth.",
+    "refuses": "no outline, no fill, no colour",
+    "motion": "still",
+    "vibe": [
+     "op & warp",
+     "1-bit & stipple"
+    ],
+    "palette": "off-white ground, charcoal black lines"
+   }
+  },
+  {
+   "id": "arena-35125526",
+   "dir": "collection/arena/generative-art-and-design-j3huzlmjtjq/35125526-tumblr-p74cci22n51w2ypcro1-1280-jpg",
+   "kind": "image",
+   "family": "fourth-wall",
+   "size": [
+    886,
+    694
+   ],
+   "view": [],
+   "frames": [],
+   "original": "collection/arena/generative-art-and-design-j3huzlmjtjq/35125526-tumblr-p74cci22n51w2ypcro1-1280-jpg/original.jpg",
+   "trace": "collection/arena/generative-art-and-design-j3huzlmjtjq/35125526-tumblr-p74cci22n51w2ypcro1-1280-jpg/trace.json",
+   "calibration": "trio",
+   "idea": {
+    "name": "Mouse with a slinky body",
+    "see": "Vector illustration: a winking Mickey Mouse head on a tube built from hundreds of stacked offset outlines, like a slinky, looping into a cursive knot in front of a black square and a flat black mouse-ear silhouette.",
+    "move": "The character's path is drawn as hundreds of stacked copies of one outline, so its motion becomes its body, against a flat shadow that does not match.",
+    "steal": "Give a mascot a body made of its own outline repeated along a looping path, and pin a flat silhouette behind it.",
+    "refuses": "no grey, no colour, no texture",
+    "motion": "still",
+    "vibe": [
+     "op & warp",
+     "flat editorial"
+    ],
+    "palette": "white ground, black fills, white outlines"
+   }
+  },
+  {
+   "id": "arena-35125532",
+   "dir": "collection/arena/generative-art-and-design-j3huzlmjtjq/35125532-tumblr-p3fmwsbeqp1uuvxmco1-1280-jpg",
+   "kind": "image",
+   "family": "chroma-field",
+   "size": [
+    1200,
+    1200
+   ],
+   "view": [],
+   "frames": [],
+   "original": "collection/arena/generative-art-and-design-j3huzlmjtjq/35125532-tumblr-p3fmwsbeqp1uuvxmco1-1280-jpg/original.jpg",
+   "trace": null,
+   "calibration": false,
+   "idea": {
+    "name": "Squares trailing their own outlines",
+    "see": "Generative drawing: on white, a round tangle of dozens of looping ribbons, each built from hundreds of thin square outlines stamped along a path, shifting between red, yellow, blue and magenta, and ending in one solid square.",
+    "move": "Each square leaves its outline at every step of a looping path, so its history becomes a ribbon and the solid square marks where it is now.",
+    "steal": "Animate a logo mark along a looping path, leaving a thin outline of itself at every step, so the trail becomes a ribbon and the solid mark leads.",
+    "refuses": "no shading, no shadows, no straight paths",
+    "motion": "still",
+    "vibe": [
+     "op & warp",
+     "colour bloom"
+    ],
+    "palette": "white ground, coral red, mustard yellow, teal blue, magenta"
+   }
+  },
+  {
+   "id": "arena-35125534",
+   "dir": "collection/arena/generative-art-and-design-j3huzlmjtjq/35125534-tumblr-puiwwmtjmw1xs8kq9o1-1280-jpg",
+   "kind": "image",
+   "family": "line-geometry",
+   "size": [
+    1080,
+    1350
+   ],
+   "view": [],
+   "frames": [],
+   "original": "collection/arena/generative-art-and-design-j3huzlmjtjq/35125534-tumblr-puiwwmtjmw1xs8kq9o1-1280-jpg/original.jpg",
+   "trace": "collection/arena/generative-art-and-design-j3huzlmjtjq/35125534-tumblr-puiwwmtjmw1xs8kq9o1-1280-jpg/trace.json",
+   "calibration": "medium",
+   "idea": {
+    "name": "Glyph swell against a box maze",
+    "see": "Pixel code render, pale cyan on black: rows of short dashes and bracket-shaped marks bend into one large wave around a black hollow; bottom right, the rows run into a right-angled maze of small square boxes and corridors; thin yellow lines thread through.",
+    "move": "One small mark repeated along bent rows makes a swell with pixel moiré, and the swell runs into a right-angled maze that does not bend.",
+    "steal": "Fill a page with one small glyph on rows that bend into a swell, and let the swell crash into a strict grid of boxes holding the content.",
+    "refuses": "no curves in the maze, no gradients, no anti-aliasing",
+    "motion": "still",
+    "vibe": [
+     "op & warp",
+     "signal & glitch"
+    ],
+    "palette": "black ground, pale cyan, bright cyan, yellow, green"
+   }
+  },
+  {
+   "id": "arena-4083613",
+   "dir": "collection/arena/demoscene-papers/4083613-mail-madness-disk-cover-by-neelix-1997-j",
+   "kind": "image",
+   "family": "zine-flyer",
+   "size": [
+    2480,
+    3507
+   ],
+   "view": [],
+   "frames": [],
+   "original": "collection/arena/demoscene-papers/4083613-mail-madness-disk-cover-by-neelix-1997-j/original.jpg",
+   "trace": "collection/arena/demoscene-papers/4083613-mail-madness-disk-cover-by-neelix-1997-j/trace.json",
+   "calibration": "medium",
+   "idea": {
+    "name": "Every overlap flips the fill",
+    "see": "Photocopy of a hand-painted disk sleeve net: \"MAIL MADNESS\" in bold capitals crossed by wavy vertical bands that flip each letter from black to white, tangled-line doodles in the corners; below, overlapping circles whose overlaps alternate black and white; doodled cats in the margin, German folding instructions at right.",
+    "move": "Every overlap swaps black and white: wavy bands flip the title letters, and stacked circles turn into a chequer of lens shapes, like an XOR fill.",
+    "steal": "Cross a shop name with wavy bands that swap black and white wherever they overlap, and pattern the backdrop with overlapping circles filled the same way.",
+    "refuses": "no grey, no colour, no outlined shapes",
+    "motion": "still",
+    "vibe": [
+     "op & warp",
+     "toner & grit"
+    ],
+    "palette": "white paper, black toner"
+   }
+  },
+  {
+   "id": "arena-5152583",
+   "dir": "collection/arena/patterns-dithering/5152583-2012-05-26-15h40-nicolas-boillot",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "size": [
+    593,
+    335
+   ],
+   "view": [],
+   "frames": [
+    "collection/arena/patterns-dithering/5152583-2012-05-26-15h40-nicolas-boillot/frames/001.png",
+    "collection/arena/patterns-dithering/5152583-2012-05-26-15h40-nicolas-boillot/frames/002.png"
+   ],
+   "original": "collection/arena/patterns-dithering/5152583-2012-05-26-15h40-nicolas-boillot/original.gif",
+   "trace": null,
+   "calibration": false,
+   "idea": {
+    "name": "Figure drawn by stripe angle",
+    "see": "1-bit animation: diagonal black and white stripes fill the frame; a large rounded outline in the centre and a band along the bottom switch to vertical stripes, edged by white crackle lines that flicker between frames.",
+    "move": "The figure exists only as a change of stripe angle, diagonal for the ground and vertical for the form, so one line screen carries both.",
+    "steal": "Fill a page with diagonal stripes and draw the logo only by turning the stripes vertical inside it, with no outline or second colour.",
+    "refuses": "no grey, no colour, no solid areas",
+    "motion": "stripes hold their angle; crackle edges and the figure's inside flicker",
+    "vibe": [
+     "op & warp",
+     "1-bit & stipple"
+    ],
+    "palette": "black and white only"
+   }
+  },
+  {
+   "id": "arena-549724",
+   "dir": "collection/arena/1-bit-animations/549724-06-gif",
+   "kind": "gif",
+   "family": "fourth-wall",
+   "size": [
+    500,
+    500
+   ],
+   "view": [],
+   "frames": [
+    "collection/arena/1-bit-animations/549724-06-gif/frames/001.png"
+   ],
+   "original": "collection/arena/1-bit-animations/549724-06-gif/original.gif",
+   "trace": "collection/arena/1-bit-animations/549724-06-gif/trace.json",
+   "calibration": "trio",
+   "idea": {
+    "name": "Knot made of two line systems",
+    "see": "Code animation: a trefoil knot as a thick black tube, with white stripes running along its length, turns in front of thin horizontal white lines on black; the lines stop at the knot's edge and show again through its loops.",
+    "move": "Two line sets disagree: stripes along the tube follow its 3D twist, the field stays flat and horizontal, and the ground-black knot exists only as their boundary.",
+    "steal": "Cut a brand mark out of a field of flat horizontal lines, fill it with the ground colour, and draw only a few lines along its own form.",
+    "refuses": "no shading, no colour, no grey",
+    "motion": "the knot tumbles slowly while the background lines ripple",
+    "vibe": [
+     "op & warp",
+     "noir line"
+    ],
+    "palette": "black ground, white lines"
+   }
+  },
+  {
+   "id": "arena-9600275",
+   "dir": "collection/arena/tools-for-generative-design/9600275",
+   "kind": "gif",
+   "family": "type-ascii",
+   "size": [
+    720,
+    720
+   ],
+   "view": [],
+   "frames": [
+    "collection/arena/tools-for-generative-design/9600275/frames/001.png",
+    "collection/arena/tools-for-generative-design/9600275/frames/002.png",
+    "collection/arena/tools-for-generative-design/9600275/frames/003.png",
+    "collection/arena/tools-for-generative-design/9600275/frames/005.png",
+    "collection/arena/tools-for-generative-design/9600275/frames/006.png",
+    "collection/arena/tools-for-generative-design/9600275/frames/008.png"
+   ],
+   "original": "collection/arena/tools-for-generative-design/9600275/original.gif",
+   "trace": null,
+   "calibration": false,
+   "idea": {
+    "name": "Dollar sign in nested outlines",
+    "see": "Screen recording of a type tool: on a red desktop, slider panels for font size, weight, shear, x-height and margins edit a square canvas where a \"$\" sits inside about ten concentric chamfered outlines that fill the square; the bands switch from black and white to a grey ramp.",
+    "move": "A single glyph is outlined again and again with chamfered corners until its rings fill the square, so the character becomes a stepped target, then a grey relief.",
+    "steal": "Outline a single symbol over and over with clipped corners until the rings fill a square tile, then colour the rings as a grey step ramp.",
+    "refuses": "no curves, no colour on the canvas",
+    "motion": "sliders change size and weight, the nested outlines follow, then the bands turn grey",
+    "vibe": [
+     "op & warp",
+     "type as matter"
+    ],
+    "palette": "red desktop, grey panels, black, white and grey bands"
+   }
+  },
+  {
+   "id": "arena-9601218",
+   "dir": "collection/arena/tools-for-generative-design/9601218-here-today-gone-tomorrow",
+   "kind": "gif",
+   "family": "type-ascii",
+   "size": [
+    720,
+    720
+   ],
+   "view": [],
+   "frames": [
+    "collection/arena/tools-for-generative-design/9601218-here-today-gone-tomorrow/frames/001.png",
+    "collection/arena/tools-for-generative-design/9601218-here-today-gone-tomorrow/frames/002.png",
+    "collection/arena/tools-for-generative-design/9601218-here-today-gone-tomorrow/frames/003.png"
+   ],
+   "original": "collection/arena/tools-for-generative-design/9601218-here-today-gone-tomorrow/original.gif",
+   "trace": null,
+   "calibration": false,
+   "idea": {
+    "name": "Slogan pinched by one wave",
+    "see": "Screen recording of a type generator: \"HERE TODAY, GONE TOMORROW,\" repeated in about twenty rows on red, yellow, blue and white bands, mirrored top to bottom; row heights swell and pinch along a wave, so letters stretch tall or squash to slivers; a \"SPACE TYPE GENERATOR\" panel bottom right.",
+    "move": "Row heights follow one wave across the page, so a repeated sentence about vanishing thins to slivers and swells back as the wave shifts.",
+    "steal": "Repeat a slogan in coloured rows and drive every row's height with one wave across the page, so words stretch tall and pinch to slivers as it moves.",
+    "refuses": "no images, no gradients, no shadows",
+    "motion": "the wave flattens and swells again, stretching and squashing each row in turn",
+    "vibe": [
+     "op & warp",
+     "flat editorial"
+    ],
+    "palette": "red, yellow, blue and white bands; type in another band colour"
+   }
+  },
+  {
+   "id": "arena-981092",
+   "dir": "collection/arena/1-bit-animations/981092-ac74e5a5bc63be2466f63708166fdc94-optical",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "size": [
+    500,
+    750
+   ],
+   "view": [],
+   "frames": [
+    "collection/arena/1-bit-animations/981092-ac74e5a5bc63be2466f63708166fdc94-optical/frames/001.png",
+    "collection/arena/1-bit-animations/981092-ac74e5a5bc63be2466f63708166fdc94-optical/frames/002.png"
+   ],
+   "original": "collection/arena/1-bit-animations/981092-ac74e5a5bc63be2466f63708166fdc94-optical/original.gif",
+   "trace": null,
+   "calibration": false,
+   "idea": {
+    "name": "Ridge crawling under stacked lines",
+    "see": "Animated gif: about 100 thin black horizontal lines on white in a tall frame; along two parallel diagonals the lines lift into a smooth ridge, each line hiding the ones above it, like a rug rucked over a rolling pipe.",
+    "move": "Each line is filled white below, so it hides the lines above; a bump pushed along the stack becomes a solid ridge sliding under a striped sheet.",
+    "steal": "Rule a menu or statement page with stacked horizontal lines that each mask the lines above, and roll a bump under them as the visitor scrolls.",
+    "refuses": "no shading, no grey, no vertical lines",
+    "motion": "bumps roll along the two diagonal ridges, rising and sinking in a loop",
+    "vibe": [
+     "op & warp"
+    ],
+    "palette": "white ground, black lines"
+   }
+  },
+  {
+   "id": "arena-1254294",
+   "dir": "collection/arena/procedural-aesthetics-eaa2kwwgid0/1254294-jagsposter4-notype-artboard-3-copy-jpg",
+   "kind": "image",
+   "family": "chroma-field",
+   "size": [
+    724,
+    1102
+   ],
+   "view": [],
+   "frames": [],
+   "original": "collection/arena/procedural-aesthetics-eaa2kwwgid0/1254294-jagsposter4-notype-artboard-3-copy-jpg/original.jpg",
+   "trace": null,
+   "calibration": false,
+   "idea": {
+    "name": "Glossy pastel liquid, one blue ridge",
+    "see": "Poster art with the type removed: a glossy liquid surface fills the portrait frame in folds of lilac, grey-blue, yellow, orange, pink and violet, with white highlights; a blue-violet ridge curves from top centre to the bottom right.",
+    "move": "A pastel spectrum is given gloss and folds, so the gradient reads as poured liquid, and one blue ridge from top to bottom divides the field.",
+    "steal": "Fill a poster edge to edge with glossy folded liquid in the brand's colours, and let one darker ridge cross it as the layout's spine.",
+    "refuses": "no type, no objects, no hard edges, no black",
+    "motion": "still",
+    "vibe": [
+     "colour bloom"
+    ],
+    "palette": "lilac, grey-blue, yellow, orange, pink, violet, blue, white highlights"
+   }
+  },
+  {
+   "id": "arena-13137910",
+   "dir": "collection/arena/creative-technologies-4m3a2ffks9c/13137910-audio-visualizer-in-blender-react-anythi",
+   "kind": "embed",
+   "family": "chroma-field",
+   "size": [
+    480,
+    360
+   ],
+   "view": [
+    "collection/arena/creative-technologies-4m3a2ffks9c/13137910-audio-visualizer-in-blender-react-anythi/preview.jpg"
+   ],
+   "frames": [],
+   "original": null,
+   "trace": null,
+   "calibration": false,
+   "idea": {
+    "name": "One plane in three stages",
+    "see": "Video thumbnail for a Blender tutorial: three square planes on black with the same green, magenta and orange gradient, one flat, one gently bumped, one raised into tall spiky peaks; white capitals read \"AUDIO VISUALIZER\" beside the Blender logo.",
+    "move": "One coloured plane is shown in three stages, flat, bumped and spiked, so a single image explains how sound becomes height.",
+    "steal": "Show one product surface in three stages side by side, plain, half-changed and fully changed, so the page explains the effect before any text.",
+    "refuses": "no ground, no shadows, no scene around the planes",
+    "motion": "video tutorial; only the thumbnail seen",
+    "vibe": [
+     "colour bloom"
+    ],
+    "palette": "black, green, magenta, purple, orange, white type"
+   }
+  },
+  {
+   "id": "arena-170066",
+   "dir": "collection/arena/touchdesigner-inspiration/170066-dont-look-now-01",
+   "kind": "embed",
+   "family": "chroma-field",
+   "size": [
+    1280,
+    720
+   ],
+   "view": [
+    "collection/arena/touchdesigner-inspiration/170066-dont-look-now-01/preview.jpg"
+   ],
+   "frames": [],
+   "original": null,
+   "trace": null,
+   "calibration": false,
+   "idea": {
+    "name": "Open books as marbled screens",
+    "see": "Video still of an installation: about sixteen open books glow in a loose grid on a dark table; most page spreads carry swirled cyan, white and black marbling, four are flat red, mustard, blue and salmon, the salmon one with small black text.",
+    "move": "Open books are the screens: swirled marbling bends with every curved page spread, and four books in flat colour break the grid of swirls.",
+    "steal": "Map one swirl texture onto a grid of photographed real objects, such as open menus or folded shirts, and turn a few to flat colour.",
+    "refuses": "no light outside the pages, no closed books",
+    "motion": "video; only one frame seen",
+    "vibe": [
+     "colour bloom"
+    ],
+    "palette": "black room, cyan, white, red, mustard, blue, salmon"
+   }
+  },
+  {
+   "id": "arena-2030932",
+   "dir": "collection/arena/procedural-aesthetics-eaa2kwwgid0/2030932-tumblr-n39jzqxjt01qcrbv9o1-500-jpg",
+   "kind": "image",
+   "family": "chroma-field",
+   "size": [
+    500,
+    500
+   ],
+   "view": [],
+   "frames": [],
+   "original": "collection/arena/procedural-aesthetics-eaa2kwwgid0/2030932-tumblr-n39jzqxjt01qcrbv9o1-500-jpg/original.jpg",
+   "trace": null,
+   "calibration": false,
+   "idea": {
+    "name": "One blue sheet, all folds",
+    "see": "Photograph of a material: a crumpled glossy pale-blue sheet, like vinyl, fills the square frame edge to edge, with deep folds, darker blue shadows in the creases and sharp white highlights along every ridge.",
+    "move": "One colour, one material, no object: crumpled pale-blue vinyl fills the square, and white highlights on the folds do all the drawing.",
+    "steal": "Shoot the brand colour as one crumpled glossy sheet filling the frame and use it as the background, so folds and highlights replace drawn shapes.",
+    "refuses": "no second colour, no object, no edges",
+    "motion": "still",
+    "vibe": [
+     "colour bloom"
+    ],
+    "palette": "pale blue, deeper blue creases, white highlights"
+   }
+  },
+  {
+   "id": "arena-2122734",
+   "dir": "collection/arena/procedural-aesthetics/2122734-photographic-paintings",
+   "kind": "image",
+   "family": "chroma-field",
+   "size": [
+    377,
+    475
+   ],
+   "view": [],
+   "frames": [],
+   "original": "collection/arena/procedural-aesthetics/2122734-photographic-paintings/original.jpg",
+   "trace": "collection/arena/procedural-aesthetics/2122734-photographic-paintings/trace.json",
+   "calibration": "medium",
+   "idea": {
+    "name": "Black disc bleeding to pink",
+    "see": "Photographic painting on paper: inside a white border on cream paper, a black disc at the top centre trails a soft blue-violet column downward that fades to pink and ends in horizontal brush marks.",
+    "move": "One shape changes state from top to bottom: a hard black disc, a soft blue-violet column, then pink brush marks, so the making shows at the far end.",
+    "steal": "Draw one logo shape that changes state along its length, crisp solid at one end, blurred colour in the middle, raw brush marks at the other.",
+    "refuses": "no second shape, no lines, no camera image",
+    "motion": "still",
+    "vibe": [
+     "colour bloom",
+     "paper & ink"
+    ],
+    "palette": "cream paper, black-brown, ultramarine, violet, pink, white border"
+   }
+  },
+  {
+   "id": "arena-2439900",
+   "dir": "collection/arena/procedural-aesthetics-eaa2kwwgid0/2439900-daily-posters-by-baugasm",
+   "kind": "gif",
+   "family": "chroma-field",
+   "size": [
+    588,
+    588
+   ],
+   "view": [],
+   "frames": [
+    "collection/arena/procedural-aesthetics-eaa2kwwgid0/2439900-daily-posters-by-baugasm/frames/001.png",
+    "collection/arena/procedural-aesthetics-eaa2kwwgid0/2439900-daily-posters-by-baugasm/frames/002.png",
+    "collection/arena/procedural-aesthetics-eaa2kwwgid0/2439900-daily-posters-by-baugasm/frames/003.png",
+    "collection/arena/procedural-aesthetics-eaa2kwwgid0/2439900-daily-posters-by-baugasm/frames/004.png",
+    "collection/arena/procedural-aesthetics-eaa2kwwgid0/2439900-daily-posters-by-baugasm/frames/005.png"
+   ],
+   "original": "collection/arena/procedural-aesthetics-eaa2kwwgid0/2439900-daily-posters-by-baugasm/original.gif",
+   "trace": null,
+   "calibration": false,
+   "idea": {
+    "name": "Square lens over a black blob",
+    "see": "Animated poster: a light grey portrait sheet with small sans-serif type (\"Baugasm.\", \"Day 227\"); a black faceted blob drifts across it, and inside a centred square the same blob shows as a cyan, pink and violet holographic gradient, its edge cutting the square's corners.",
+    "move": "One moving shape, two renders: flat black everywhere, holographic gradient only inside a fixed centre square, so the square works as a lens that colours whatever passes.",
+    "steal": "Pin a fixed square window at the centre of a page and render whatever scrolls beneath it in full colour, while outside it everything stays a black silhouette.",
+    "refuses": "no photo, no bold type, no colour outside the square",
+    "motion": "black blob drifts and turns; the square recolours what passes through it",
+    "vibe": [
+     "colour bloom",
+     "flat editorial"
+    ],
+    "palette": "light grey, black, cyan, pink, violet, orange, white type"
+   }
+  },
+  {
+   "id": "arena-248114",
+   "dir": "collection/arena/touchdesigner-inspiration/248114-rome-c-jpg",
+   "kind": "image",
+   "family": "chroma-field",
+   "size": [
+    600,
+    898
+   ],
+   "view": [],
+   "frames": [],
+   "original": "collection/arena/touchdesigner-inspiration/248114-rome-c-jpg/original.jpg",
+   "trace": null,
+   "calibration": false,
+   "idea": {
+    "name": "Rainbow pool on a stone floor",
+    "see": "Photograph of a floor: dark red-brown speckled stone crossed by one thin diagonal seam; at the top a skewed rectangle of light runs green, blue, violet to an orange-red near edge, and a larger pale cyan pool fills the bottom left.",
+    "move": "A spectrum gradient comes as found light: a hard-edged pool on dark speckled stone, so the floor grain shows through the colour and a seam crosses it.",
+    "steal": "Cast one hard-edged rectangle of rainbow light across a dark photo of a shop floor or counter, letting its grain show through the colour.",
+    "refuses": "no objects, no people, no painted colour",
+    "motion": "still",
+    "vibe": [
+     "colour bloom"
+    ],
+    "palette": "dark red-brown floor, green, blue, violet, orange-red, pale cyan"
+   }
+  },
+  {
+   "id": "arena-29855773",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/29855773-https-fromform-nl-project-fairphone",
+   "kind": "gif",
+   "family": "chroma-field",
+   "size": [
+    600,
+    360
+   ],
+   "view": [],
+   "frames": [
+    "collection/arena/glitch-6l4oe1s6un0/29855773-https-fromform-nl-project-fairphone/frames/001.png",
+    "collection/arena/glitch-6l4oe1s6un0/29855773-https-fromform-nl-project-fairphone/frames/004.png",
+    "collection/arena/glitch-6l4oe1s6un0/29855773-https-fromform-nl-project-fairphone/frames/007.png",
+    "collection/arena/glitch-6l4oe1s6un0/29855773-https-fromform-nl-project-fairphone/frames/010.png",
+    "collection/arena/glitch-6l4oe1s6un0/29855773-https-fromform-nl-project-fairphone/frames/013.png",
+    "collection/arena/glitch-6l4oe1s6un0/29855773-https-fromform-nl-project-fairphone/frames/017.png"
+   ],
+   "original": "collection/arena/glitch-6l4oe1s6un0/29855773-https-fromform-nl-project-fairphone/original.gif",
+   "trace": "collection/arena/glitch-6l4oe1s6un0/29855773-https-fromform-nl-project-fairphone/trace.json",
+   "calibration": "trio",
+   "idea": {
+    "name": "Blur with heat-map halos",
+    "see": "Blurred motion loop: on near-black, soft hollow forms with an orange rim, a blue inner band and a dark core drift, then give way to red, lilac, blue and sage masses; a few small sharp-edged orange patches flash inside the blur.",
+    "move": "Each soft form has banded edges, orange outside, blue inside, dark at the core, so blur reads as a heat-map halo, and tiny sharp patches flash within.",
+    "steal": "Film a product far out of focus, map its tones to orange, blue and black so edges glow like a heat map, and keep one sharp detail.",
+    "refuses": "no outlines, no legible objects, no white",
+    "motion": "blurred masses drift and swap colour; small sharp patches flash and vanish",
+    "vibe": [
+     "colour bloom",
+     "signal & glitch"
+    ],
+    "palette": "near-black, orange, coral, blue, lilac, red, sage green"
+   }
+  },
+  {
+   "id": "arena-4000934",
+   "dir": "collection/arena/effects-dithering-halftone/4000934-mat-as-elichabehere-rhum",
+   "kind": "gif",
+   "family": "chroma-field",
+   "size": [
+    480,
+    270
+   ],
+   "view": [],
+   "frames": [
+    "collection/arena/effects-dithering-halftone/4000934-mat-as-elichabehere-rhum/frames/001.png",
+    "collection/arena/effects-dithering-halftone/4000934-mat-as-elichabehere-rhum/frames/002.png"
+   ],
+   "original": "collection/arena/effects-dithering-halftone/4000934-mat-as-elichabehere-rhum/original.gif",
+   "trace": "collection/arena/effects-dithering-halftone/4000934-mat-as-elichabehere-rhum/trace.json",
+   "calibration": "trio",
+   "idea": {
+    "name": "Blurred clip, printed and rescanned",
+    "see": "Music video frames, printed and scanned: a blurred colour field under heavy speckled print grain; a navy blob at top centre, violet at left, sage green at top right, and a pink band over red below.",
+    "move": "Every frame of a blurred clip is printed and scanned back, so smooth video colour carries print grain, and no shape survives the blur except colour masses.",
+    "steal": "Blur a product video until only colour masses remain, then print and rescan every frame so the motion carries real paper grain.",
+    "refuses": "no edges, no figure, no type",
+    "motion": "colour masses drift and swell; the pink edge rises and falls like a tide",
+    "vibe": [
+     "colour bloom"
+    ],
+    "palette": "navy, violet, sage green, pink, red, grain speckle"
+   }
+  },
+  {
+   "id": "arena-47743789",
+   "dir": "collection/arena/powered-by-p5-js/47743789-open-lecture-creative-coding-2020-day-2",
+   "kind": "embed",
+   "family": "chroma-field",
+   "size": [
+    480,
+    360
+   ],
+   "view": [
+    "collection/arena/powered-by-p5-js/47743789-open-lecture-creative-coding-2020-day-2/preview.jpg"
+   ],
+   "frames": [],
+   "original": null,
+   "trace": null,
+   "calibration": false,
+   "idea": {
+    "name": "Straight strokes fading hue to hue",
+    "see": "Video thumbnail for a coding lecture: on light grey, dozens of straight round-capped strokes cross at many angles, each fading from one saturated hue to another, red to cyan, green to grey, many thinning toward one end; a white title ends in \"Day2\".",
+    "move": "Every stroke is a straight capsule whose hue and width both change end to end, so a heap of plain lines reads as tapered tubes in depth.",
+    "steal": "Scatter straight capsules across a page as a backdrop, each fading between two brand hues and narrowing toward one end, so flat lines gain depth.",
+    "refuses": "no curves, no shadows, no outlines",
+    "motion": "video lecture; only the thumbnail seen",
+    "vibe": [
+     "colour bloom",
+     "flat editorial"
+    ],
+    "palette": "light grey ground, red, cyan, green, violet, yellow, blue, pink"
+   }
+  },
+  {
+   "id": "arena-47743793",
+   "dir": "collection/arena/powered-by-p5-js/47743793-open-lecture-creative-coding-2020-day-3",
+   "kind": "embed",
+   "family": "chroma-field",
+   "size": [
+    480,
+    360
+   ],
+   "view": [
+    "collection/arena/powered-by-p5-js/47743793-open-lecture-creative-coding-2020-day-3/preview.jpg"
+   ],
+   "frames": [],
+   "original": null,
+   "trace": null,
+   "calibration": false,
+   "idea": {
+    "name": "Tapered neon sticks on white",
+    "see": "Video thumbnail for a coding lecture: on pure white, dozens of straight strokes in neon magenta, yellow, green, cyan, blue and red cross at many angles, many swelling from a sharp tip to a round head as the hue shifts; a white title ends in \"Day3\".",
+    "move": "Each stroke swells from sharp tip to round head as its hue shifts, so the pile reads as thrown sticks; the white title shows mostly over them.",
+    "steal": "Spill two-hue sticks, sharp tip to round head, across a white page, and set the heading in white so only the sticks behind reveal it.",
+    "refuses": "no curves, no shadows, no grey ground",
+    "motion": "video lecture; only the thumbnail seen",
+    "vibe": [
+     "colour bloom",
+     "flat editorial"
+    ],
+    "palette": "white ground, magenta, yellow, green, cyan, blue, red, orange"
+   }
+  },
+  {
+   "id": "arena-6319978",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/6319978-spectre-colorful-energetic-warm",
+   "kind": "image",
+   "family": "chroma-field",
+   "size": [
+    426,
+    640
+   ],
+   "view": [],
+   "frames": [],
+   "original": "collection/arena/glitch-6l4oe1s6un0/6319978-spectre-colorful-energetic-warm/original.jpg",
+   "trace": "collection/arena/glitch-6l4oe1s6un0/6319978-spectre-colorful-energetic-warm/trace.json",
+   "calibration": "trio",
+   "idea": {
+    "name": "Portrait melted to warm gradients",
+    "see": "Smoothed photo portrait: a woman's head and shoulders melted into soft fields of orange, coral, peach and pale yellow; only a blue-grey eye, coral lips and an orange curl of hair stay readable, with faint ripple rings at top right.",
+    "move": "Smoothing and a warm colour map melt a photographed face into gradients, keeping only an eye, the lips and one curl, so three features hold the portrait.",
+    "steal": "Melt a staff or founder photo into smooth warm gradients, keeping only the eyes, mouth and one hair edge readable, so a few marks carry the face.",
+    "refuses": "no hard edges, no shadows, no dark tones",
+    "motion": "still",
+    "vibe": [
+     "colour bloom"
+    ],
+    "palette": "orange, coral, peach, pale yellow, lilac, blue-grey eye"
+   }
+  },
+  {
+   "id": "arena-9602123",
+   "dir": "collection/arena/tools-for-generative-design/9602123-superposition",
+   "kind": "gif",
+   "family": "chroma-field",
+   "size": [
+    720,
+    720
+   ],
+   "view": [],
+   "frames": [
+    "collection/arena/tools-for-generative-design/9602123-superposition/frames/001.png",
+    "collection/arena/tools-for-generative-design/9602123-superposition/frames/002.png",
+    "collection/arena/tools-for-generative-design/9602123-superposition/frames/003.png",
+    "collection/arena/tools-for-generative-design/9602123-superposition/frames/004.png",
+    "collection/arena/tools-for-generative-design/9602123-superposition/frames/005.png"
+   ],
+   "original": "collection/arena/tools-for-generative-design/9602123-superposition/original.gif",
+   "trace": null,
+   "calibration": false,
+   "idea": {
+    "name": "Noise cube with its sliders",
+    "see": "Screen recording of a generative tool: a left panel of sliders (Seed 4893, Threshold, Octaves, Color A to D, Grain amount) beside a turning cube of eroded noise on black, shaded in four-colour gradients, orange to white to magenta, with black holes.",
+    "move": "A noise volume cut at a threshold inside a cube is shaded through four picked colour stops, with the sliders on screen, so the palette is the variable.",
+    "steal": "Put a slider panel beside a turning 3D form, such as a coin, and let visitors pick four colours that shade it live.",
+    "refuses": "no ground, no outlines, no smooth surfaces",
+    "motion": "cube turns slowly; the palette changes as colour pickers move",
+    "vibe": [
+     "colour bloom"
+    ],
+    "palette": "black, orange, cream white, magenta, violet, cyan, grey panel"
+   }
+  },
+  {
+   "id": "arena-9602191",
+   "dir": "collection/arena/tools-for-generative-design/9602191-audio-visualizer-by-superposition",
+   "kind": "gif",
+   "family": "chroma-field",
+   "size": [
+    720,
+    720
+   ],
+   "view": [],
+   "frames": [
+    "collection/arena/tools-for-generative-design/9602191-audio-visualizer-by-superposition/frames/001.png",
+    "collection/arena/tools-for-generative-design/9602191-audio-visualizer-by-superposition/frames/002.png"
+   ],
+   "original": "collection/arena/tools-for-generative-design/9602191-audio-visualizer-by-superposition/original.gif",
+   "trace": "collection/arena/tools-for-generative-design/9602191-audio-visualizer-by-superposition/trace.json",
+   "calibration": "easy",
+   "idea": {
+    "name": "Growth pattern dripping downward",
+    "see": "Screen recording of an audio visualiser: a translucent left panel of sliders (\"feedRate: 0.0118\", c1r to c4b, \"distance: 0.9444\") over a full field of pink and lilac rounded lobes with blue streaks running down beneath them, edged in thin green and yellow fringes.",
+    "move": "A feed-rate growth pattern is pulled downward as it grows, so every rounded lobe trails a drip, and four colour stops band each edge.",
+    "steal": "Grow a pattern of rounded cells from the brand's logo, pull it downward every frame so each cell drips, and let music or scrolling feed the growth.",
+    "refuses": "no black, no hard edges, no figure",
+    "motion": "lobes swell, merge and drip downward; the field keeps rebuilding",
+    "vibe": [
+     "colour bloom"
+    ],
+    "palette": "pink, lilac, blue, violet, thin green and yellow fringes, grey panel"
+   }
+  }
+ ]
+}

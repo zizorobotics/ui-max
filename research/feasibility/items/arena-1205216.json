@@ -1,0 +1,24 @@
+{
+  "id": "arena-1205216",
+  "bot": 4,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["1-bit & stipple", "paper & ink"],
+  "what": "a scanned journal figure: an isometric folded corner whose two outer faces are ruled into eight boards, one inner face in fine vertical hatching with a black wedge at its foot, and a four-line serif caption",
+  "process": "a pen-and-ruler isometric drawing with one face screened grey by fine parallel lines, printed in a journal and scanned",
+  "systems": ["strokes (outline and board lines as paths, width ~1 px, gamma srgb)", "strokes generate hatch clipped to the inner-face polygon (angle 90, spacing ~1.6 px)", "shape polygon (the black wedge)", "glyphs, an old-style serif stand-in fitted per caption line box", "display flat"],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 80,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the caption's Baskerville-like book face", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Georgia or Times New Roman fitted per line on measured boxes (glyphs box, gamma srgb)", "points": 4 },
+    { "need": "the scan's slight grey cast and softened 1 px lines", "tag": "scan-softness", "kind": "engine",
+      "smallest_addition": "paper with tone and a 0.2-0.3 blur, already there; just measure it", "points": 1 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Small (310 x 418) and almost all straight lines: take every corner with boxes.py (line h|v gives sub-pixel edges). The grey face is a line screen, not a flat grey: hatch it, or it loses the scan's texture. Caption x-height is ~6 px: printed type, so glyphs on line boxes, not handwriting capture."
+}

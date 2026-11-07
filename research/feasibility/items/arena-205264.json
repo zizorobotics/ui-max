@@ -1,0 +1,21 @@
+{
+  "id": "arena-205264",
+  "bot": 9,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["op & warp", "1-bit & stipple"],
+  "what": "A square filled edge to edge with ~130 vertical black lines on white, 2-3 px wide; in patches the lines kink sideways, pinch together and split apart like wood grain, rippling as the field drifts.",
+  "process": "A fine vertical line screen pushed sideways by a slowly drifting noise field, so where the push changes fast the lines pinch, merge and split, and the surface ripples with no shading.",
+  "systems": ["strokes: grid generator, cols ~130 across the frame (period ~3.85 px, pen ~2 px)", "post: warp over the whole image, field noise, amp [~6, 0] px, freq [~0.02, ~0.008], speed for the drift", "post: threshold to two tones", "display: flat, dither 0"],
+  "start_from": ["letters-yep-okay"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 78,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the ripple field's scale and drift are judged by eye (the reference is texture, no shapes to measure)", "tag": "local-motion-map", "kind": "analysis", "smallest_addition": "analyze.py: the local horizontal displacement of a line screen against a straight one (phase demodulation), which is the warp field itself", "points": 4 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Trace: 14 frames at 100 ms (no loop found), hard edges, parallel 0.99 at 91 deg, strokes ~2 px (p10 1, p90 4: pinched and merged lines), motion a slow translate of the field (-3, -3 px a frame). Warp without a layer warps the whole image bilinearly, so threshold after it. A shader system with step(fract((x + A * fbm(x, y, t)) / period)) is the 5-line alternative and gives exact 1-bit edges. Keep the field's x frequency high enough that lines split, not just bend."
+}

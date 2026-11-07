@@ -1,0 +1,24 @@
+{
+  "id": "arena-4351199",
+  "bot": 4,
+  "family": "pixel-1bit",
+  "kind": "gif",
+  "vibe": ["1-bit & stipple", "pixel craft"],
+  "what": "the Return of the Obra Dinn title screen in 1 bit on a 2 px grid: a full moon over bands of ordered-dither cloud brightening toward the horizon, 'Return of the' in white and 'Obra Dinn' in black blackletter, a small ship on the horizon over a black sea split by a column of flickering white reflection streaks (120 frames, 10 fps)",
+  "process": "a moonlit scene rendered at 640 x 360 through an ordered dither: clouds drift slowly as tone under the screen, and the sea is left black but for broken horizontal glints that are re-thrown every frame",
+  "systems": ["pixels (moon, title lettering, ship, horizon: transcribed with pixelgrid.py at k 2)", "shader system: cloud bands as drifting anisotropic fbm (stretched in x, brighter toward the horizon), tone only", "finish: errorDiffuse kernel bayer scale 2 on the cloud layer", "shader system: reflection streaks, per row a hashed run length and offset re-seeded with u32(F.frame), widening toward the viewer, dithered ends", "fps 10, loop 120", "display tonemap none, dither 0"],
+  "start_from": ["house-props-doc", "dither-ring"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 72,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the sky's own cloud layout (where each band and gap sits), which a procedural fbm will not match", "tag": "cloud-layout", "kind": "analysis",
+      "smallest_addition": "a de-dithered tone map of a region (box-average the 1-bit cells) written as an image a piece can drift and re-dither", "points": 8 },
+    { "need": "a ready pixels sprite for the title and ship from pixelgrid's output", "tag": "pixelgrid-to-doc", "kind": "tool",
+      "smallest_addition": "pixelgrid.py --doc for a rect", "points": 2 }
+  ],
+  "blocker": "the clouds are half the frame and their shapes are the reference's own; the rest is exact or procedural",
+  "used_trace": true,
+  "notes": "Calibration role 'hard'. Trace: 1-bit, 2 px grid at (0, 0), 120 frames at 10 fps, flow. The title and moon never move: transcribe once. Streaks: white runs on black whose lengths flicker each frame, longest near the horizon centre, broken by dither at their ends."
+}

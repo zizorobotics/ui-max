@@ -1,0 +1,28 @@
+{
+  "id": "arena-2078931",
+  "bot": 2,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Cardew's Treatise page: thin tilted ellipses on a thick ruled line, a tall oval tied by parallel lines to a tilted pair, a grid-filled circle, small boxes and brackets, then ovals growing longer and flatter into one long arc; two empty staves below.",
+  "process": "A draughtsman's pen with compass, ellipse template and ruler on white card: one heavy rule, thin ellipses turned on it, a ruled cross-hatch cut to a circle, the page printed by offset.",
+  "systems": [
+    "strokes: the heavy rule (~3 px line), ~12 ellipses and arcs as circle items with radius [rx, ry], rotate and start/end, the parallel tie lines, boxes and brackets as polylines (~1 px, opacity ~0.85)",
+    "strokes generate: hatch cross: true clipped to a circle polygon for the gridded disc (ticks run just past its edge)",
+    "strokes generate: staff rows 2, lines 5, no clef, for the two empty staves (lighter ink)",
+    "post: paper (invert, white tone, faint fibre)",
+    "display: flat"
+  ],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 82,
+  "confidence": "medium",
+  "missing": [
+    { "need": "turning clean line art into strokes data without placing every ellipse by eye", "tag": "line-art-vectorize", "kind": "tool",
+      "smallest_addition": "a tracer (hand.py's centre-line tracing, generalised) that returns a clean drawing's strokes as lines, arcs and ellipses with widths, ready to paste as strokes paths", "points": 8 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Everything is a primitive the strokes system has: ellipses turned with rotate about their centre, partial arcs with start/end, the grid as hatch cross clipped to a circle polygon. The last long arc hooks back down at its left end: draw it as a smooth path, not an ellipse. Staves: the staff generator, ink lighter than the drawing. Keep the large empty middle of the page empty."
+}

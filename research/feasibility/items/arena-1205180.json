@@ -1,0 +1,24 @@
+{
+  "id": "arena-1205180",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Screenshot of a journal page: panels t1 and t2, each a yellow photo cut-out of a leaping cheetah over a grey circuit of two funnel 'Detectors', a delay box, a junction X and spiky bursts; italic running head, a cut-off text line at the foot.",
+  "process": "A grey schematic laid out in a drawing tool, two frames apart, with one colour photo cut-out pasted above it to show what moves.",
+  "systems": ["shape: grey trapezoid funnels (polygon), the delay box, junction dots; star shapes (outline only) for the bursts", "strokes: the circuit's wires and the dropped lines", "glyphs: Times New Roman Italic running head, a sans for 'Detectors', 'X', 'Δt', 't1', 't2' on measured boxes", "image: a stand-in cheetah cut-out if a photo pack existed", "display flat"],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 52,
+  "confidence": "medium",
+  "missing": [
+    { "need": "two yellow photo cut-outs of a leaping cheetah, the picture's focal point", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a public-domain photo pack with animal cut-outs (alpha), placed by an image system with rect and flip", "points": 20 },
+    { "need": "the half-cropped line of body text at the foot", "tag": "tiny-writing", "kind": "content",
+      "smallest_addition": "none needed: set any Times line and crop it at the frame edge", "points": 1 }
+  ],
+  "blocker": "the cheetah photos: the circuit is easy, the eye goes to the cats",
+  "used_trace": false,
+  "notes": "Everything grey is flat shapes and lines (an 80+ part); a hand-drawn cat stand-in would score below a blank. The bursts are outlined stars of ~10 points; the right panel has two of them stacked on a wire."
+}

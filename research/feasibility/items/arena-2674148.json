@@ -1,0 +1,24 @@
+{
+  "id": "arena-2674148",
+  "bot": 6,
+  "family": "line-geometry",
+  "kind": "gif",
+  "vibe": ["noir line"],
+  "what": "Fluid simulation viewport: a long strip of wavy terrain as an orange-red wireframe grid runs diagonally across black; a block of green-cyan water lines at its top end breaks loose and floods down the strip, then resets.",
+  "process": "A dam break: a block of liquid is released at the head of a wavy channel and runs down it under gravity, drawn as packed lines over the terrain's open grid.",
+  "systems": ["world-space strokes: the terrain grid (u/v lines of a height function computed by a script), orange-red, fixed camera", "particles: box emitter at the head (one-time emit), gravity tilted down the channel, an inline post rule colliding with the height function, separate for spreading, drag; mode 'segment' or 'streak', colorBySpeed blue → green → yellow-green", "loop reset: kill and re-emit at phase 0 (drivers on visible/rate)", "display flat or posterize to the gif's 5 colours"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 45,
+  "confidence": "low",
+  "missing": [
+    { "need": "a 3D liquid with a free surface that sloshes and floods (SPH or FLIP), drawn as a packed line mesh", "tag": "volume-fluid-3d", "kind": "engine",
+      "smallest_addition": "an SPH pressure/viscosity rule pair on the particles' neighbour grid (density exists) plus a surface-lines draw mode", "points": 15 },
+    { "need": "particles colliding with a terrain height field", "tag": "height-collide", "kind": "engine",
+      "smallest_addition": "a bounds rule 'heightCollide' (a height formula or a heightfield layer) next to planeCollide", "points": 5 }
+  ],
+  "blocker": "no liquid: neighbour-repelled particles read as a granular stream, not a sheet of water with a surface",
+  "used_trace": true,
+  "notes": "Black ground (the extracted frames are transparent and show white). Trace: 137 frames at 20 fps, loop ~119, five flat colours (#000000, #cb4924, #509f9f, #63bb8c, #78d477), hard edges. The 'staves' hint is a false positive (the grid)."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "arena-14483138",
+  "bot": 6,
+  "family": "particle-matter",
+  "kind": "image",
+  "vibe": ["noir line", "colour bloom"],
+  "what": "3D render: hundreds of thin light streaks curve in a wide spiral round a centre just above the frame, seen from a low angle, blue and violet with a few orange, bright dashes along them, near and far streaks out of focus.",
+  "process": "Hundreds of lights orbit a hidden axis on slowly widening paths and a long exposure keeps their streaks, with bright heads, through a lens focused on one middle band.",
+  "systems": ["world-space strokes (arcs of a spiral computed by a script, per-path colour from a blue/violet/cyan/orange palette), additive", "a second dashed system on the same arcs (dash, dashOffset) for the bright pulses", "camera low and close (keys or lookAt)", "post bloom", "depth stand-in: arcs split into 3-4 depth bands drawn into layers, each blurred by a finish system, or one shader system mixing sharp and blurred layers by screen height (a focus band)"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 55,
+  "confidence": "low",
+  "missing": [
+    { "need": "depth of field: near and far streaks blurred, one band sharp", "tag": "depth-of-field", "kind": "engine",
+      "smallest_addition": "a dof post step reading depth (strokes and particles writing depth) with focus distance and aperture; or a documented focus-band blur (tilt-shift) step in post", "points": 12 },
+    { "need": "each streak's colour and brightness ramp along its length", "tag": "colour-along-path", "kind": "engine",
+      "smallest_addition": "colorAlong: { stops } on a strokes path or generator", "points": 3 }
+  ],
+  "blocker": "no depth of field; without it the swirl reads as sharp hairlines, and banded layer blurs take careful splitting of every arc",
+  "used_trace": false,
+  "notes": "660x371 stock render. The defocus is the look: bottom streaks are wide soft bands, the top dissolves. Keep orange rare (a few streaks). No visible centre."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "arena-4083607",
+  "bot": 8,
+  "family": "zine-flyer",
+  "kind": "image",
+  "vibe": ["chrome & bevel", "colour bloom"],
+  "what": "Scan of a printed party flyer (1760x1228): Radwar in chrome bevelled letters with a white double outline and speed lines on black; below, an amber close-up of an eye behind rows of blurred light dots, horizontal hairlines, glowing rings and a large ghost of the logo; 'more than a party', 'WWW.RADWAR.COM' and '27th of may 2000' in a yellow-to-red gradient; small rivets.",
+  "process": "A close-up photograph is buried under layers of a lit screen (a grid of blurred light dots, hairlines, a faded oversized logo, glow rings) and capped by the same logo in crisp chrome, then printed and scanned.",
+  "systems": ["text3d: Radwar (a rounded squared stand-in face, or a traced mask), chrome, env stops; glyphs outline twice in white behind it; shape boxes for the speed lines", "image or shader: the eye photo stand-in (no source of its own), graded amber", "shape: the light-dot grid as feathered circles in yellow and orange, blend add; hairlines as thin boxes; glow rings as rings with feather; glyphs for the ghost logo at low opacity", "glyphs: the three text lines with a linear gradient fill (yellow to red), rivets as small shapes", "post: a light scan finish (paper grain, slight blur, saturation)", "display flat"],
+  "start_from": ["interference", "toner-mailer"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 48,
+  "confidence": "low",
+  "missing": [
+    { "need": "the photograph of the eye (the flyer's centre)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a stand-in eye photo from a public-domain pack, graded amber; procedural stand-ins will not read as an eye", "points": 12 },
+    { "need": "the flyer's rounded techno display face (Radwar, the date line)", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "a traced mask of the logo for text3d; a rounded stand-in (Bahnschrift, Century Gothic) on measured boxes for the lines", "points": 6 },
+    { "need": "gradient fills inside set type", "tag": "glyph-gradient-fill", "kind": "engine",
+      "smallest_addition": "glyphs `fill: { linear, stops }` (shape paint on glyphs) instead of a shader mask", "points": 2 }
+  ],
+  "blocker": "photo-content: the eye under the light grid",
+  "used_trace": false,
+  "notes": "Everything over the photo (dot grid, hairlines, rings, ghost logo) is data and covers much of it, which helps: a warm blurred stand-in under a strong dot grid gets the band's read. The scan is soft and slightly saturated: no hard pixel edges."
+}

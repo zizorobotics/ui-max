@@ -1,0 +1,22 @@
+{
+  "id": "arena-5329014",
+  "bot": 10,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["toner & grit", "signal & glitch"],
+  "what": "Sheridan's colour-copier print of a telecopied plant: a yellow field and a magenta field split by a ragged black edge run top to bottom; sprigs of looped leaf outlines with red, cyan and green fringes on lavender-white either side; a band of horizontal streaks across the top",
+  "process": "process inks flood the middle as two raw fields while the plant, sent through a telecopier, survives at the sides only as outlines whose colour passes no longer register; the transmission leaves streaks across the top",
+  "systems": ["shape: yellow and magenta polygons with a ragged shared edge (edge wave + rough), the magenta feathered into lavender-white at right; the black edge as a tremored stroke", "strokes: stand-in sprigs of looped leaf outlines, a dark violet blob and a green leaf as shapes", "post: misregister (r, g, b offsets 3-6 px) for the colour fringes on every edge", "post: drag (strands, angle 0) masked to the top band for the telecopier streaks", "post: grain, blur 1.1", "display: flat"],
+  "start_from": ["chemigram-run"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "low",
+  "missing": [
+    { "need": "the looped leaf outlines of the two sprigs", "tag": "line-art-trace", "kind": "tool",
+      "smallest_addition": "a centre-line tracer that writes the reference's thin outlines as strokes paths", "points": 8 }
+  ],
+  "blocker": "the sprig outlines are drawing; everything else is fields, misregistration and streaks",
+  "used_trace": true,
+  "notes": "Trap: the trace hints a fan of rays converging at (1619, 2094); there is no fan, those are the fields' long edges. Ignore it. Trace: full colour (chroma 0.08, colourfulness 92), soft edges (blur ~1.1), grain small (amplitude 0.0085, 2 px). Yellow ~#b99526 (24 %), magenta ~#d0306a. Two pencil notes at the bottom are small: stand-ins."
+}

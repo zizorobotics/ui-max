@@ -1,0 +1,24 @@
+{
+  "id": "arena-3998059",
+  "bot": 8,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["type as matter"],
+  "what": "Screen capture of a code sketch (1024x640): two rows of six capitals on white (GENERA / TYPOGR), each a tangle of hundreds of straight black and grey hairlines fanning between points on its outline, over pale grey ghost letters; a blue slider reading 70.0 at bottom left.",
+  "process": "Points are sampled along each letter's outline and joined by straight hairlines, chord after chord, so dense fans and crossing planes stand in for strokes and the ink darkens where lines bunch.",
+  "systems": ["code piece: each letter drawn to a 2D canvas in a bold serif stand-in, its outline traced to points on the CPU, chords generated between point pairs (seeded steps), fed to ctx.strokes({ paths }) as 1 px black lines with opacity 0.3-0.6 so crossings pile up", "glyphs: the ghost letters in pale grey (opacity ~0.12) under the lines", "shape: the blue slider bar; glyphs: '70.0'", "gamma srgb, display flat"],
+  "start_from": ["four-elements"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "low",
+  "missing": [
+    { "need": "a glyph's outline as points or paths inside a document", "tag": "glyph-outline-points", "kind": "engine",
+      "smallest_addition": "a strokes generator `{ shape: \"outline\", text, font, box, count }` returning each glyph's contour as a path (plus `chords: { step, count }` to join its points)", "points": 8 },
+    { "need": "the original's exact chord pattern per letter (seeded by its own program)", "tag": "generative-seed-match", "kind": "analysis",
+      "smallest_addition": "none: match density, angle spread and darkness per letter by eye; the comparer's region map will not match line for line", "points": 0 }
+  ],
+  "blocker": "outline points of a font are only reachable from code; the fan structure is random",
+  "used_trace": false,
+  "notes": "Lines are 1 px, black where many overlap and mid-grey alone: draw with gamma srgb and low per-line opacity. Read the letters first (G E N E R A / T Y P O G R); some letters lean on one point (the O's two fans meet at a vertical diameter). The ghost letters behind are a heavy serif at about 10 % grey."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "arena-2601514",
+  "bot": 7,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["scan & relief", "flat editorial"],
+  "what": "Poster: Phobos's grey cratered relief flattened into an X-shaped cut-and-fold net with red and orange edges; corners lettered 'a.' to 'e.', notches numbered 3 to 9, 'N.' and 'S.' poles, green 'm.' and 'n.' pins, a black graticule, one magenta route broken at a cut, and a scale bar.",
+  "process": "A lumpy moon's shaded relief is unwrapped onto a net that can be cut out and folded, its edges coded red and orange and lettered in matching pairs, the graticule and one route drawn across so they join once folded.",
+  "systems": ["shader system 'height': crater field (power-law sizes, raised rims, bowls, a few big craters at measured spots) plus fbm grooves", "post-like finish on @height: relief (azimuth ~315, elevation ~30), gradientMap grey", "shape: the net outline as a measured polygon (fill = the relief layer as mask; red and orange stroke segments by range), white ground", "strokes: graticule arcs and rays (rings / rays generators about the two poles, SVG paths for the long meridians), the magenta route polylines, dots at notches (white, orange, red), the scale bar", "glyphs: 'a.'-'e.' and '3.'-'9.' in Arial ~40 px, 'N.' 'S.' in a bold serif (Georgia), 'm.' 'n.' bold green #6abf6a", "display: flat"],
+  "start_from": ["fan-notes"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 63,
+  "confidence": "medium",
+  "missing": [
+    { "need": "Phobos's own relief (its real craters and grooves)", "tag": "map-data", "kind": "content",
+      "smallest_addition": "a public-domain shaded-relief or DEM image of Phobos in a content pack, loaded as the relief's height", "points": 12 },
+    { "need": "the net's long outline (~300 points) and the graticule read off the picture", "tag": "tone-trace", "kind": "tool",
+      "smallest_addition": "a tracer that prints a flat region's outline as polygon points (and its coloured edge segments) for a shape system", "points": 6 },
+    { "need": "a crater heightfield as data", "tag": "crater-field", "kind": "engine",
+      "smallest_addition": "a field generator 'craters' { count, sizes, rim, seed } writing a height layer for relief", "points": 4 }
+  ],
+  "blocker": "the relief is a real moon's surface; generic craters stand in",
+  "used_trace": false,
+  "notes": "2369 x 3145 (work at ~1500 x 2000). The outline and labels carry the layout; the relief fills ~55 % of the sheet, so the generic craters cost most. Red edges are the outer cut edges, orange the inner ones; notch dots white with orange rims. Refuses colour on the relief, a legend and a frame."
+}

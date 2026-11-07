@@ -1,0 +1,22 @@
+{
+  "id": "arena-1205218",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Scan of a 1975 journal page: a line graph of probability of response against time per picture on a log scale, a solid four-point run and a dashed four-point run overlapping side by side, open circle markers; italic margin caption, sans caption below.",
+  "process": "A plotted graph ruled in ink: axes and ticks, points as open circles, one group joined solid and the other dashed so the runs overlap instead of joining, lettered with spaced capitals.",
+  "systems": ["strokes: axes and ticks (paths), the solid run (path), the dashed run (own system, dash), open circle markers (circle generator, r ~2 px)", "glyphs: y values and x values, the rotated y title and x title in a wide-spaced bold sans (Arial Bold with letterSpacing), Palatino Linotype Italic margin caption, Arial caption and running head; measured boxes", "post: paper light or display flat"],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 86,
+  "confidence": "high",
+  "missing": [
+    { "need": "the axis titles' extended bold sans", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Arial Bold with letterSpacing and boxFit width on measured boxes", "points": 2 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Read each point off the axes (log x: 125, 167, 250, 333, 500, 1000, 2000) and measure the pixel positions with boxes.py; markers are hollow. The y title is rotated 90° counter-clockwise: measure its box with the scan turned back."
+}

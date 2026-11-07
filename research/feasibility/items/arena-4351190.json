@@ -1,0 +1,22 @@
+{
+  "id": "arena-4351190",
+  "bot": 10,
+  "family": "pixel-1bit",
+  "kind": "image",
+  "vibe": ["pixel craft", "1-bit & stipple"],
+  "what": "1-bit pixel art: an extreme crop of Alita from Battle Angel, forehead to nose tip, a flat white face on black framed by black hair; two large staring eyes with black streaks running out beneath them, the nose a single black wedge",
+  "process": "the frame is cropped to the eye band and the face left as flat white paper, so a few hand-placed black pixel marks (pupils, lashes, streaks) carry the whole stare",
+  "systems": ["pixels: the face as one sprite of 100 x 100 art px at scale 4.8 (the pixels system takes a fractional scale), ink black on white over a black ground, transcribed from a resample at the measured pitch", "post: blur 0.3 (the reference is an upscaled JPEG)", "display: flat"],
+  "start_from": ["house-props-doc"],
+  "level": "values",
+  "verdict": "close",
+  "expected_score": 80,
+  "confidence": "medium",
+  "missing": [
+    { "need": "reading art pixels at a non-integer pitch: 100 x 100 art px shown at 4.8 px each (measured with boxes.py line: edge gaps 4.8, 9.6, 14.4, 19.2 ... px), so pixelgrid.py finds no grid and takes only an integer --k", "tag": "pixelgrid-scan", "kind": "tool",
+      "smallest_addition": "pixelgrid.py with a fractional k (fitted from edge spacings) and phase, thresholding art-pixel centres to two colours", "points": 15 }
+  ],
+  "blocker": "pixelgrid.py cannot read a 4.8 px pitch; the bot must measure it and resample by its own script",
+  "used_trace": true,
+  "notes": "Trace: JPEG, monochrome, medium edges (1.6 px), pixel_grid size 1 (none found), hint '3 flat grey levels: posterize 3' is JPEG noise. Measured pitch 4.8 px from 0 (480 / 100). Once resampled it is a clean 100 x 100 transcription; with a fractional pixelgrid this is a 95."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "arena-9602191",
+  "bot": 9,
+  "family": "chroma-field",
+  "kind": "gif",
+  "vibe": ["colour bloom"],
+  "what": "Screen recording of an audio visualiser: a translucent left panel of sliders (feedRate 0.0118, c1r to c4b, distance 0.9444) over a full field of pink and lilac rounded lobes with blue streaks running down beneath them, edged in thin green and yellow fringes.",
+  "process": "A Gray-Scott growth pattern (low feed) pulled downward a little every step as it grows, so each rounded lobe trails a drip, its concentration mapped through four colour stops that band every edge; music feeds the growth.",
+  "systems": ["code piece: ctx.reaction (feed ~0.0118, kill tuned for lobes) stepped each frame plus an advect of its state downward by ~1 px per frame (fields op)", "post: gradientMap with four stops (pink, lilac, blue, violet) and thin green / yellow fringe stops at the edge values", "shape + glyphs: the translucent slider panel (rects at ~50 % alpha, Consolas labels) as a stand-in", "display: flat"],
+  "start_from": ["physarum"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 50,
+  "confidence": "low",
+  "missing": [
+    { "need": "a reaction-diffusion pattern that drifts as it grows (drips) as data", "tag": "rd-advect", "kind": "engine", "smallest_addition": "reaction system flow: [vx, vy] px per step (or a flow layer) applied between steps, so patterns drip or stream in a document", "points": 6 },
+    { "need": "the tool's translucent slider panel (about a quarter of the frame)", "tag": "ui-chrome", "kind": "content", "smallest_addition": "rects at partial alpha and mono labels as stand-ins", "points": 6 }
+  ],
+  "blocker": "the drip needs a code piece (reaction plus advect), and a quarter of the frame is UI over the pattern",
+  "used_trace": true,
+  "notes": "Trace: 52 frames at 30 ms (1.6 s, no loop), smooth gradients over 69 %, medium edges, vivid. The panel is translucent: the pattern shows through it darkened. The pattern's exact lobes come from a seed and the music: only the family can match. Calibration role 'easy' in the manifest, but the UI and the drip make it a medium build."
+}

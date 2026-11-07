@@ -1,0 +1,33 @@
+{
+  "id": "arena-6854185",
+  "bot": 2,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Walt Disney Productions' 1957 hand-lettered chart: about 40 arrows tie boxes (TV, MUSIC, 16mm FILMS, MERCHANDISE LICENSING, PUBLICATIONS, Disneyland, COMIC STRIPS ...) to a central bulb-lit marquee 'CREATIVE TALENT of STUDIO THEATRICAL FILMS', each arrow lettered along its length with its verb phrase; small Mickey, Donald, Pluto and Tinker Bell drawings perch on the boxes; cream paper with faint show-through.",
+  "process": "A draughtsman's chart in pen: boxes, ruled arrows converging on a marquee, every arrow's verb hand-lettered in capitals along the shaft and turned with it, studio cartoon spot drawings added, printed on cream stock.",
+  "systems": [
+    "strokes: boxes and the marquee (double outline with bulb dots), ~40 arrows as straight or gently curved paths with arrow: 'end' (some both), ~1.6 px",
+    "strokes text: ~45 verb phrases written with hands/tests/disney-chart.json on boxes measured with the scan turned back, angle = each arrow's angle; box titles with the same hand, larger; 'Disneyland' as a script stand-in",
+    "strokes: the eight character spots as small stand-in line drawings (or left as small blank perches)",
+    "post: paper (invert, cream tone, fibre, faint show-through of reverse text); display: flat"
+  ],
+  "start_from": ["taste-rings-hands"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 58,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the small cartoon character drawings (Mickey, Donald, Pluto, Tinker Bell)", "tag": "figure-drawing", "kind": "content",
+      "smallest_addition": "stand-in spot drawings only (studio characters cannot be recreated as such)", "points": 6 },
+    { "need": "F written as L by the captured hand (FEEDS comes back LEEDS)", "tag": "joined-script", "kind": "content",
+      "smallest_addition": "capture again with more lines holding F (25 of 133 letters were used)", "points": 4 },
+    { "need": "measuring ~45 turned phrases fast", "tag": "rotated-box-measure", "kind": "tool",
+      "smallest_addition": "boxes.py boxes ... --angle deg printing the turned label's unturned box", "points": 5 },
+    { "need": "lettering laid along the gently curved arrows", "tag": "text-on-path", "kind": "engine",
+      "smallest_addition": "text along: an SVG d", "points": 2 }
+  ],
+  "blocker": "authoring volume: ~45 turned phrases in a captured hand, plus character spots that can only be stand-ins",
+  "used_trace": false,
+  "notes": "This reference has a captured test hand (hands/tests/disney-chart.json, pen capitals ~9.6 px cap, 70 by eye; a region recreation sketches/hands-test/disney-top scored 0.78). Capture again with more lines before writing. Most arrows converge on the marquee: place it first. The marquee's bulbs are a dotted double outline."
+}

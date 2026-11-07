@@ -1,0 +1,24 @@
+{
+  "id": "arena-32412198",
+  "bot": 8,
+  "family": "chrome-logo",
+  "kind": "image",
+  "vibe": ["chrome & bevel", "noir line"],
+  "what": "Demoscene pixel logo (1280x960, mostly empty dark navy): a small ring of seven violet crystal shards pointing outward, each casting a soft shadow, above UNDERGROUND and LABEL in thin white condensed capitals split by a hairline that fades at both ends.",
+  "process": "One faceted shard is repeated around a centre, each copy casting a soft shadow on the ground behind it, so a single facet becomes a floating emblem over a quiet two-line name.",
+  "systems": ["shape: one shard as 2-3 facet polygons (violet, lilac, a bright edge) with `repeat: { count: 7, rotate: 51.43 }` about the ring's centre", "shape: the same shard in near-black navy, offset down-right with feather ~6 px, repeated the same way, drawn first (the shadows)", "glyphs: UNDERGROUND and LABEL in a thin condensed stand-in (Bahnschrift light condensed) on measured boxes, white; mode bitmap or pixelScale for the stair-stepped pixels", "shape: the hairline as a thin box with a linear gradient fading to transparent at both ends; the small signature as strokes", "display flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 76,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the thin pixel-font capitals of the name", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "a thin condensed face fitted to the boxes, or the letters as pixels rows (they are tiny and regular)", "points": 5 },
+    { "need": "hand-dithered shading inside each shard", "tag": "hand-shaded-pixels", "kind": "content",
+      "smallest_addition": "facet polygons with flat tones; amiga or posterize at the reference's few violets", "points": 4 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "No trace on file. Most of the frame is one flat navy (#20202e-ish: measure it), so the comparer's numbers will be high; judge the emblem by eye. The shards are not identical in the original (hand-drawn), but repeat gets the rhythm; jitter rotate a degree or two. The best-ready demoscene logo in this slice."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "arena-3998065",
+  "bot": 3,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["dust & smoke", "noir line"],
+  "what": "3D render: tens of thousands of small white spheres on black form a folded, looping sheet that frays into loose spray at its edges; straight white hairlines rise from both lower corners, lean together toward the top and meet two horizontal bars, an A-shaped skeleton.",
+  "process": "A few rigid wires hold the skeleton of a letter while thousands of loose beads loop through and spill past them, so the structure stays sharp while the matter flows.",
+  "systems": ["strokes: space 'world', the A's edges as straight 3D polylines (two leaning sides, two bars, a few doubled lines), width 1.2 px, white, blend max", "particles: emit on a torus and a bent ribbon around the A, rules curlFlow (low frequency, folds the sheet), attract weakly to the A's legs, drag; spray at the edges from a second sparse emitter", "custom shade: matte white bead impostor, sort depth, blend alpha; shadow from the upper left (absorb 2) for the grey folds", "camera: low, looking up the A; display aces"],
+  "start_from": ["ring-wave", "smoke-rings-lit"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 52,
+  "confidence": "low",
+  "missing": [
+    { "need": "lit matte beads as a stock look", "tag": "lit-beads", "kind": "engine",
+      "smallest_addition": "a particle shade 'bead' (lit sphere impostor writing depth)", "points": 6 },
+    { "need": "a bead sheet that folds and loops as one surface (a cloth of beads)", "tag": "particles-on-sdf", "kind": "engine",
+      "smallest_addition": "an emitter on a ribbon or WGSL surface, or a sheet constraint (spring to neighbours) so a sheet folds instead of dispersing", "points": 6 },
+    { "need": "the original's exact loops", "tag": "sculpt-form", "kind": "content",
+      "smallest_addition": "none: placed by eye", "points": 4 }
+  ],
+  "blocker": "the folded bead sheet needs inline work; the wire skeleton is data",
+  "used_trace": false,
+  "notes": "1920x1080 still; beads ~6 px there. The hairlines are perfectly straight (refuses curved lines); some are doubled, as wireframe edges of an extruded A. Strokes in world space give that exactly."
+}

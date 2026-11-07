@@ -1,0 +1,24 @@
+{
+  "id": "arena-32412062",
+  "bot": 8,
+  "family": "chrome-logo",
+  "kind": "image",
+  "vibe": ["chrome & bevel", "pixel craft"],
+  "what": "Demoscene pixel logo (640x512): 'control' in cyan chrome across a black screen spattered with grey stain texture; the outer letters are wide, clean, rounded lowercase while the middle letters swell and twist into spiky knotted forms.",
+  "process": "A clean wide face holds at both ends while only the middle letters are wrung into knotted carved metal, all in one cyan chrome reflecting a banded studio.",
+  "systems": ["shader system: the grey stain spatter as thresholded fbm noise (2-3 grey levels) on black", "image: the word's silhouette thresholded from the reference into @caps (the knotted middle comes from the picture), corrected with strokes", "text3d mask '@caps': chrome tinted cyan, round bevel, env stops in teal and white bands with a bright horizon line", "post: amiga with the reference's colours on 2 px cells", "display flat"],
+  "start_from": ["letters-possessed", "interference"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 45,
+  "confidence": "low",
+  "missing": [
+    { "need": "the knotted middle letters' internal over-and-under structure (a flat silhouette extrudes as one slab)", "tag": "fluent-letterforms", "kind": "content",
+      "smallest_addition": "draw the knot's strands as separate brush strokes into stacked layers, each extruded at its own depth (letters-possessed's stroke route)", "points": 10 },
+    { "need": "4-6 airbrushed bands per face in a single hue", "tag": "env-airbrush-bands", "kind": "engine",
+      "smallest_addition": "env stops with sharper bands within +-8 deg of the eye", "points": 4 }
+  ],
+  "blocker": "the hand-drawn knot in the middle of the word",
+  "used_trace": false,
+  "notes": "No trace on file. The clean end letters (c, o, l) are a wide rounded face: the traced mask carries them exactly. The stains are a large share of the frame: get their density and grey right with the noise threshold, they weigh in the region map. Process route assumed; a pixel copy would be near 95."
+}

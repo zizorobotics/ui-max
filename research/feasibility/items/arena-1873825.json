@@ -1,0 +1,22 @@
+{
+  "id": "arena-1873825",
+  "bot": 4,
+  "family": "chroma-field",
+  "kind": "image",
+  "vibe": ["1-bit & stipple"],
+  "what": "a yin-yang with no S-curve: a black-outlined disc screened by a halftone running diagonally from solid black at left to white at right, keeping only the white dot top left and the black dot bottom right",
+  "process": "a linear grey ramp inside a disc is printed through an AM dot screen, then the two eyes and the ink outline are laid on solid",
+  "systems": ["shape circle with a linear gradient fill (black to white, ~20 deg off horizontal) into a layer", "finish: halftone cell 8.26 angle -0.31 rad from that layer into the image", "shape: black disc behind, offset a few px left, so the outline is a crescent thicker at the right; white and black eye circles on top", "display flat"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 80,
+  "confidence": "medium",
+  "missing": [
+    { "need": "an AM screen that closes to solid black: post halftone tests only its own cell, so full ink still leaves white corner specks (~9 %)", "tag": "halftone-solid", "kind": "engine",
+      "smallest_addition": "halftone testing the 4 nearest cell centres (or the classic cosine spot function) so dots past 78 % merge and full ink prints solid", "points": 7 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Trace: screen 8.26 px at -18 deg (or 11.68 at 0.47 rad if the dots sit on the diagonals; check by eye). Ignore its 'five-line staves' (a halftone false positive). Until halftone closes, an inline shader with a spot function is a 15-line fix; or clip the solid-black end with a second ramp threshold."
+}

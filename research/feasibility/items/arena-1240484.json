@@ -1,0 +1,22 @@
+{
+  "id": "arena-1240484",
+  "bot": 7,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["scan & relief"],
+  "what": "Photo of a framed square painting (Agnes Martin, Gratitude, 2001): a pale blue wash with faint vertical brush streaks between cream strips at top and bottom; just above the middle a thin white band sits on a thin orange-red band, edge to edge.",
+  "process": "Thin acrylic washes laid with a wide brush over gesso, banded by pencil-ruled lines: a pale blue field with vertical drag marks, a white and an orange-red stripe, photographed in its frame.",
+  "systems": ["shape: canvas fills on measured edges (cream strips y 0-14 and 383-395, pale blue field #cfe6ea, white band ~183-195, orange-red band ~196-208 #f07a5e), the thin dark frame line round the square", "shader or paper step: faint vertical brush streaks (fbm stretched x 1 : y 20, +-3 %), slightly uneven density", "post: blur 0.4 (the photo), lens vignette very light", "display: flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 84,
+  "confidence": "high",
+  "missing": [
+    { "need": "a paint wash as a fill (faint brush streaks along one direction, uneven density)", "tag": "paint-wash", "kind": "engine",
+      "smallest_addition": "shape fill 'wash' { angle, streak, amount, scale } or paper 'streaks' with an angle; today a three-line shader layer", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "400 x 400. Measure the band edges with boxes.py line v 200 0 399 (the stripes' edges are soft by ~1 px, pencil-ruled). The orange band carries a faint darker lower edge. Refuses shapes, text and a second accent: nothing else in the field."
+}

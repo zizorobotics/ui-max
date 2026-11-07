@@ -1,0 +1,29 @@
+{
+  "id": "arena-704954",
+  "bot": 2,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink", "flat editorial"],
+  "what": "Scanned sheet: a key at left swaps six chess pieces for black shapes (dot, triangle, square, an L called 'Rangle', star, cross) plus special symbols; at right 'The Evolution of Chess Notation' sets one 1900 game in four columns, descriptive, algebraic, figurine and geometric, over three small boards.",
+  "process": "A typeset page pasted up from two panels: a symbol key and a comparison table in Arial and Times with chess figurines and geometric glyphs, three diagrams of boards, photocopied with grey drop shadows.",
+  "systems": [
+    "shape: the two white panels with grey drop shadows on a light grey ground; the three boards as box grids (repeat grid, alternating grey) with outlines",
+    "glyphs: the title (Times bold, underlined with a stroke), the paragraph (Times), the four move columns in Arial bold, line by line on measured boxes; figurines with a chess-symbol font (Segoe UI Symbol, not in the manual's list)",
+    "shape: the key's big symbols (circle, triangle, box, L polygon, star, cross) and the geometric column's small ones; glyphs for the pieces on the boards",
+    "post: a light copyGeneration or grain for the scan's softness; display: flat"
+  ],
+  "start_from": ["talk-normal"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 68,
+  "confidence": "medium",
+  "missing": [
+    { "need": "about 250 typeset tokens (moves, captions) read and placed in 30 minutes", "tag": "ocr-labels", "kind": "analysis",
+      "smallest_addition": "boxes.py labels: group marks into words and lines, OCR them, print glyphs items with boxes", "points": 6 },
+    { "need": "chess figurine glyphs", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "name a symbol font in the manual (Segoe UI Symbol carries the Unicode chess pieces)", "points": 2 }
+  ],
+  "blocker": "volume of typed content: the page is mostly a table of moves",
+  "used_trace": false,
+  "notes": "Everything here is type or flat shape: the work is transcription. Set each column as one multi-line glyphs block measured by its first and last line rather than token by token. The boards' pieces are letters, figurines and shapes respectively, one board per notation."
+}

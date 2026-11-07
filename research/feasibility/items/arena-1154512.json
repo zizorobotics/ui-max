@@ -1,0 +1,21 @@
+{
+  "id": "arena-1154512",
+  "bot": 5,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["flat editorial"],
+  "what": "A slide diagram in thin mint-green line: one big circle holding four nested stroked squares with sans labels, and a dashed Natural-to-Artificial arrow at left.",
+  "process": "A designer draws a slide by hand in a vector tool: one stroked circle, four stroked boxes nested toward the bottom, a dashed rule ending in an open arrowhead, and labels set in one sans, then the slide is exported small and scaled up soft.",
+  "systems": ["shape: circle stroke, four box strokes (measured rects)", "strokes: one dashed path with arrow end (open head)", "glyphs: six labels in Arial on measured boxes, gamma srgb", "post: blur ~0.3 for the upscaled softness", "display: flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 86,
+  "confidence": "high",
+  "missing": [
+    { "need": "Helvetica-like label face (Arial stands in, close)", "tag": "typeface-missing", "kind": "content", "smallest_addition": "none needed: Arial on measured glyph boxes; grow -0.2 if heavier", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Everything is measurable with boxes.py (rects of the four squares, circle from three edge points, label ink boxes). Lines are ~1.5 px soft green (#3cb36a-ish): take the exact colour from boxes.py colours. The circle line crosses the word Artificial; keep it drawn under the text. The source is an upscaled screenshot, so a light blur after drawing matches the edge softness better than sharper lines."
+}

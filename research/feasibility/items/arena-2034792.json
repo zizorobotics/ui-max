@@ -1,0 +1,24 @@
+{
+  "id": "arena-2034792",
+  "bot": 4,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["1-bit & stipple", "paper & ink"],
+  "what": "a 19th-century engraving of a bison, head down; copies of it are pulled upward into tall hatched peaks, overlapping side by side, until the animal is a jagged ridge with heads and hooves along the bottom (306 frames, 25 fps)",
+  "process": "an engraving used as terrain: copies of the print are stretched upward column by column under a peak profile that grows, so the hatching streaks into rock faces",
+  "systems": ["image (the engraving) into a layer, plus mirrored and offset copies as image systems", "post: drag mode strands angle 90 masked by a growing peaks layer (shape polygon with keyed heights), or a shader system stretching uv.y per column under a keyed profile", "threshold or onebit to keep it two-tone", "display flat"],
+  "start_from": ["noise-smear"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 58,
+  "confidence": "low",
+  "missing": [
+    { "need": "the bison engraving itself (only in the reference's own first frame)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "allow a build to take its source from the reference's frame 001, or a public-domain engraving pack", "points": 25 },
+    { "need": "a stretch that scales an image up each column under a profile (drag repeats pixels; the gif keeps stretched hatching)", "tag": "image-stretch-profile", "kind": "engine",
+      "smallest_addition": "an image system 'stretch' option: a keyed or drawn curve of height per column (curves.js), sampled in the shader", "points": 5 }
+  ],
+  "blocker": "the subject is a specific engraving; with frame 001 as the source the rest is one stretch shader and its timing",
+  "used_trace": true,
+  "notes": "Frame 001 is the bare engraving, the source for everything. Trace: 306 frames at 25 fps, no loop found, labelled flicker (the hatching shimmers as it stretches). Peaks arrive one copy at a time; read their x positions and heights off frames 5, 8 and 13."
+}

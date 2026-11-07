@@ -1,0 +1,24 @@
+{
+  "id": "arena-16798819",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "image",
+  "vibe": ["dust & smoke", "colour bloom"],
+  "what": "3D render: folded cave-like forms covered in thousands of small rectangular tiles in magenta, hot pink and purple on near-black; the tiles lean along each fold like scales, and a white-pink light glows from behind a fold at the lower centre.",
+  "process": "Thousands of small slabs settle on a folded surface and all lean the same way along it, like scales or fur, and a hidden lamp behind one fold catches their edges.",
+  "systems": ["code piece: points on a noise-folded surface (a displaced sheet seen from the front) computed in setup", "instances: mesh box (slabs ~3:1:0.4), 2-3 systems in magenta, pink and purple with colorJitter, orient along the surface by a noise flow with planar share", "lights: a point light behind the lower-centre fold (warm pink, strong), a dim cool key; env none", "post: ssao (contact darkening between tiles), bloom on the glow, silver grain light", "background near-black '#120610'"],
+  "start_from": ["glossy-lattice-cube"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 50,
+  "confidence": "low",
+  "missing": [
+    { "need": "instances placed on an arbitrary folded surface and turned to lie along it", "tag": "particles-on-sdf", "kind": "engine",
+      "smallest_addition": "instances at: { sdf: 'fn map…' | morph-style shape, count } with orient: 'surface' (tangent to the surface, leaning along a flow)", "points": 10 },
+    { "need": "the cave's own fold layout", "tag": "sculpt-form", "kind": "content",
+      "smallest_addition": "none: folds placed by eye", "points": 5 }
+  ],
+  "blocker": "placing and orienting tiles on a sculpted surface is code-piece work",
+  "used_trace": false,
+  "notes": "1200x675 still. Tiles are small (4-10 px), so their lean reads as a fur direction more than as boxes. The backlight is a bright white-pink bloom at the lower-centre fold; the rest is dim magenta on near-black."
+}

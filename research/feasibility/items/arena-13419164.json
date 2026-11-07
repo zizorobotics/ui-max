@@ -1,0 +1,22 @@
+{
+  "id": "arena-13419164",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "gif",
+  "vibe": ["dust & smoke"],
+  "what": "Glowing gold sparks on black: a ball of fine sparks, cream-bright at its rim with dark swirls inside, spins, wrings into a spiral with banded arms, spills a tail of bigger sparks downward and re-forms.",
+  "process": "Sparks held to a spinning shell are let go into a vortex, so the ball winds into a spiral and the loose ones fall out as a tail before the shell gathers them again.",
+  "systems": ["particles: shell emitter (sphere band [-0.08, 0] via morph), two kinds: fine dust (size 0.004) and bigger sparks (sizeRange 2-4x) by sizeRange", "rules: morph to sphere with strength driven by keys (hold, release, regather), vortex about the view axis with strength keys, curlFlow low, gravity only on sparks (only: 'spark'), drag, flicker", "blend additive, shade glow; birth palette cream/gold/amber; palette alpha by noise for the dark swirls", "mode streak (blur 1) for the edge-on smear of fast spin", "post: bloom threshold 0.6, silver light; display aces"],
+  "start_from": ["ring-ink", "smoke-rings-lit"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 68,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the timed choreography: ball, wring into spiral arms, tail, regather, matched to the gif's beats", "tag": "smoke-choreography", "kind": "engine",
+      "smallest_addition": "none strictly (morph and vortex strengths as keys do it); a worked recipe of a shape that releases into a vortex and regathers would save the bot most of its rounds", "points": 6 }
+  ],
+  "blocker": "authoring the morph/vortex timing to match the gif's sequence by eye",
+  "used_trace": true,
+  "notes": "100 frames at 20 fps, trace motion 'pulse', duotone gold on black, rotation ~0.2 deg/frame (spin is about the view axis, read as swirl). The bright rim is free: an additive shell is densest edge-on. Frame 5 shows an edge-on streak: streak mode with blur 1 gives it. Calibration 'trio' piece."
+}

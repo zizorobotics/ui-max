@@ -1,0 +1,26 @@
+{
+  "id": "arena-35125533",
+  "bot": 4,
+  "family": "dither-1bit",
+  "kind": "image",
+  "vibe": ["1-bit & stipple", "dust & smoke"],
+  "what": "a generative 1-bit still: thousands of small rectangles, solid black, outlined or striped, each turned along one swirling current, packed dense at lower left and centre and thinning to scattered chips at the top right",
+  "process": "cards are dropped by a density that falls off toward one corner and each is turned to the local direction of a curl-noise flow, then drawn flat in black ink, outline or stripes",
+  "systems": ["a bot script writing a shape system: ~6,000 box shapes, rotate from a curl noise field, size 3-14 px, fill #000 or stroke only or hatch", "strokes generate hatch clipped to the striped rects (or rules45/rules90 fills via scatter)", "density by a smooth ramp from lower left plus noise", "display flat"],
+  "start_from": ["lambeaux-scatter"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a 2D scatter whose shapes turn along a flow field and whose density follows a map", "tag": "flow-oriented-scatter", "kind": "engine",
+      "smallest_addition": "scatter orient: { flow: curl | noise | '@layer', scale, angle } and place.density from noise or a layer", "points": 8 },
+    { "need": "outline-only and striped rectangles in the same throw", "tag": "scatter-stroke-fill", "kind": "engine",
+      "smallest_addition": "scatter fill outline: width px (a stroked shape), next to the existing pattern fills", "points": 3 },
+    { "need": "the exact swirl (where the current bends) cannot be recovered from a still", "tag": "flow-recovery", "kind": "analysis",
+      "smallest_addition": "the analyzer's orientation field per region (a coarse grid of local angles) to steer a flow", "points": 4 }
+  ],
+  "blocker": "no 2D shape scatter turns along a flow, so the bot generates thousands of shapes from a script",
+  "used_trace": false,
+  "notes": "500 x 500 jpeg: mild ringing around the black chips. Card length varies more than width; many are 1-2 px thick slivers. Overlap order matters little by eye; density and the swirl decide it."
+}

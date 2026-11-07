@@ -1,0 +1,23 @@
+{
+  "id": "arena-2439900",
+  "bot": 9,
+  "family": "chroma-field",
+  "kind": "gif",
+  "vibe": ["colour bloom", "flat editorial"],
+  "what": "An animated daily poster: a light grey portrait sheet with small sans type (Baugasm., Day 227, a date); a black faceted blob drifts and turns across it, and inside a fixed centre square the same blob shows as a cyan, pink and violet holographic gradient whose edge cuts the square's corners.",
+  "process": "One moving 3D blob rendered twice: a flat black silhouette everywhere, and an iridescent shading by its surface normal only inside a fixed square, so the square works as a lens that colours whatever passes through it; the type inverts where the blob covers it.",
+  "systems": ["code piece or shader: a low-poly noise-displaced sphere (icosphere, flat facets) turning and drifting on keys; silhouette pass in black, normal pass mapped through a cyan-pink-violet-orange ramp", "image: the coloured render shown only inside the square (rect + crop), over the black version", "glyphs: the small type lines (Arial / Segoe UI stand-ins) turned 90 deg where the poster turns them, inverted over the blob (a shader difference composite)", "shape: the sheet and its soft shadow on white; display flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "low",
+  "missing": [
+    { "need": "a displaced 3D blob as a document system (silhouette and normals)", "tag": "sdf-document-system", "kind": "engine", "smallest_addition": "an sdf system in documents: a scene from primitives plus a displacement formula, outputs colour, silhouette or normal into layers", "points": 6 },
+    { "need": "type that inverts over the blob (difference blend)", "tag": "xor-fill", "kind": "engine", "smallest_addition": "a 'difference' blend for glyphs and shape systems", "points": 2 },
+    { "need": "the blob's exact shape and path", "tag": "local-motion-map", "kind": "analysis", "smallest_addition": "analyze.py: the silhouette's centroid, area and rotation per frame (a tracked mask) as keys", "points": 5 }
+  ],
+  "blocker": "the blob's faceted form and drift are guessed; the holographic ramp is matched by eye",
+  "used_trace": true,
+  "notes": "Trace: 50 frames at 100 ms (5 s), medium edges, light grey #e6e6e6 sheet on white with a drop shadow. The square sits at the sheet's centre (~200 px); outside it the blob is pure black, inside it never black. The type is tiny (6-10 px): stand-ins on measured boxes; the vertical 'Baugasm.' and the copyright lines are turned 90 deg counter-clockwise."
+}

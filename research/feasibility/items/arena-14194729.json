@@ -1,0 +1,26 @@
+{
+  "id": "arena-14194729",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "gif",
+  "vibe": ["dust & smoke", "colour bloom"],
+  "what": "Animated close-up at a low angle: a bumpy surface of tiny orange and sky-blue grains swirled into curling marbled bands with pale pink-grey where they mix; the bands stretch, fold and curl into new loops.",
+  "process": "Coloured grains lying on a plane are carried by a slow swirling flow, each keeping its colour, so two colours marble into folding bands while the surface stays bumpy and shadowed.",
+  "systems": ["fluid system (closed, vorticity 6-10) with a few slow driven splats, as the flow; or curlFlow restricted to the plane", "particles: box emitter flat in xz, ~1-2M grains, birth palette by noise orange / pale pink / sky blue (paletteBy noise, paletteBlend 0.3 so the pale band sits on the edges); rule flowField2D reading the fluid's velocity (resources)", "a small height jitter at birth (bumps); custom shade: matte bead impostor; sort depth; shadow from a low raking light for grain shadows", "camera: low angle preset, close; inline focus rule for the soft top", "display aces; post silver light"],
+  "start_from": ["physarum"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "medium",
+  "missing": [
+    { "need": "grains read as small lit bumps, not flat dots", "tag": "lit-beads", "kind": "engine",
+      "smallest_addition": "a particle shade 'bead' (sphere impostor lit by the shadow's light)", "points": 6 },
+    { "need": "macro depth of field at the top of the frame", "tag": "depth-of-field", "kind": "engine",
+      "smallest_addition": "a per-particle focus option", "points": 4 },
+    { "need": "the exact band shapes and their timing", "tag": "marbling", "kind": "content",
+      "smallest_addition": "none: a seeded flow gives the same family; a recorded flow cannot be recovered from the gif", "points": 4 }
+  ],
+  "blocker": "the grain material at a macro angle (bumps, shadows, focus) is inline; the marbling itself is data",
+  "used_trace": true,
+  "notes": "84 frames at 25 fps; trace motion 'translate' with flow ~4.5 px/frame, linearity 0.31 (swirl), full colour, grain amplitude 0.04 at 1 px. Grains keep their colour: never re-colour by the flow. The pale pink-grey is a third grain colour at band edges, not a blend of light."
+}

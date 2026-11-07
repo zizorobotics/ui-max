@@ -1,0 +1,29 @@
+{
+  "id": "arena-4083603",
+  "bot": 2,
+  "family": "zine-flyer",
+  "kind": "image",
+  "vibe": ["paper & ink", "type as matter"],
+  "what": "Scan of an ink-drawn disk sleeve net: on top, wildstyle graffiti letters over a skyscraper skyline and a subway train tagged PIXELPUNK and SALVA MEA; below, upside down, a dripping graffiti piece with a NEW YORK TOKYO banner; the scene runs onto the flaps; 'CUTTING PATH!' and 'FOLD' handwritten outside.",
+  "process": "A graffiti artist's black-ink drawing laid over a sleeve's die-cut net: wildstyle pieces, a ruled skyline and a tagged train, solid black fills and drips, photocopied for cutting and folding.",
+  "systems": [
+    "strokes: the net (rounded panel outlines, flaps, fold ticks) and its handwritten notes in style hand with angle",
+    "shape + strokes: the skyline as boxes with window grids (repeat grid) and hatch, the train as boxes with window rows and wheels",
+    "strokes: the graffiti letters as hand-placed outline paths with pressure, black fills as shape polygons, drips as capsules",
+    "post: paper (invert, white), slight copy roughness; display: flat"
+  ],
+  "start_from": ["toner-mailer"],
+  "level": "foundation",
+  "verdict": "not-yet",
+  "expected_score": 30,
+  "confidence": "medium",
+  "missing": [
+    { "need": "two wildstyle graffiti pieces and the tags: fluent hand-drawn letterforms that fill most of the sleeve", "tag": "fluent-letterforms", "kind": "content",
+      "smallest_addition": "template letters in unit space for graffiti styles, or a contour tool that turns drawn ink into editable strokes", "points": 25 },
+    { "need": "the drawn city and train (perspective architecture in pen)", "tag": "figure-drawing", "kind": "content",
+      "smallest_addition": "a contour tool for drawn scenes (centre lines and filled blacks as strokes and shapes)", "points": 10 }
+  ],
+  "blocker": "the piece is a graffiti drawing: letters and city are hand content the engine cannot author",
+  "used_trace": false,
+  "notes": "Only the net, the fold marks and the ruled parts of the skyline are process; everything that reads is drawing. Solid black covers ~40% of the lower panel: get those masses right before any letter detail if a bot attempts it."
+}

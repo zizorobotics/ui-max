@@ -1,0 +1,22 @@
+{
+  "id": "arena-1072168",
+  "bot": 9,
+  "family": "dither-1bit",
+  "kind": "embed",
+  "vibe": ["op & warp"],
+  "what": "A room drawn only as black graph-paper grid on white in one-point perspective: floor, ceiling and left wall recede to a small gridded back wall, and a flat near wall of large squares fills the right half; the near wall sweeps across as the view moves.",
+  "process": "A camera tracking sideways through a box whose faces are ruled as graph paper with lines of a fixed width in world units, so cells shrink and lines thin with depth, while a near panel of the same grid slides across the right of the view.",
+  "systems": ["shader: a ray-cast box room, grid lines from the hit point's world coordinates with a world-unit width and fwidth antialiasing (inline WGSL, ~30 lines)", "drivers: keys on the camera's x (the pan) and the near panel's offset", "display: flat"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 64,
+  "confidence": "low",
+  "missing": [
+    { "need": "line weight that follows depth (near lines ~2.5 px, far ~0.8 px) for world-space line work", "tag": "world-width-strokes", "kind": "engine", "smallest_addition": "strokes space 'world' with the width in world units (scaled by 1 / depth each frame), so grids, wire rooms and terrains thin with distance as data", "points": 6 },
+    { "need": "the vanishing point of a one-point perspective is not found (convergence null) and grid rules read as five-line staves", "tag": "analysis-false-staves", "kind": "analysis", "smallest_addition": "analyze.py: run convergence on grid families separately and reject staff fits where lines run edge to edge with equal spacing on both axes", "points": 2 }
+  ],
+  "blocker": "only a 23-frame preview: the camera path and the panel's sweep are guessed from a cut-up preview, and strokes cannot thin lines with depth without inline code",
+  "used_trace": true,
+  "notes": "Embed: preview.gif is 23 frames at 100 ms with no loop found; frame-to-frame change is large (a pan of ~30 px a frame), the trace's rotate and staves are false readings of grid lines. A shader box room is the short route (exact perspective weights); strokes in world space would give every line the same pixel width. Pure black on white with soft 1.6 px edges."
+}

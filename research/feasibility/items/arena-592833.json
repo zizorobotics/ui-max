@@ -1,0 +1,29 @@
+{
+  "id": "arena-592833",
+  "bot": 2,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Small printed diagram: twelve italic capitals (A, B, C, E, L, M, N, O, R, S, U, X) scattered down a tall page, joined by about thirty thin curved lines that loop and cross, each with one open arrowhead partway along.",
+  "process": "A transition graph drawn with French curves: each allowed move from letter to letter is one long curve with a single arrowhead set mid-line, the letters set in italic book type.",
+  "systems": [
+    "strokes: ~30 smooth paths (smooth: 'smooth', 4-6 measured points each), width ~0.8 px, opacity ~0.9",
+    "strokes: the mid-line arrowheads, by splitting each curve at its arrow (first part arrow: 'end', arrowSize ~5, arrowAngle ~25) or by small V paths placed on the tangent by a script",
+    "glyphs: the twelve letters in a Times italic stand-in on measured boxes (or strokes text serif with slant)",
+    "post: paper (invert, white); display: flat"
+  ],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 72,
+  "confidence": "medium",
+  "missing": [
+    { "need": "an arrowhead partway along a path", "tag": "mid-arrow", "kind": "engine",
+      "smallest_addition": "strokes arrow: { at: 0.5 } (a head placed at a share of the path's length, along its tangent)", "points": 3 },
+    { "need": "thirty crossing curves read off a small picture", "tag": "line-art-vectorize", "kind": "tool",
+      "smallest_addition": "a centre-line tracer that follows each curve through crossings and returns it as points", "points": 5 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Small picture (320 x 456): hairlines under 1 px at full ink read right. Every curve starts and ends at a letter; trace each one end to end before writing points, crossings are where bots swap curves. Arrowheads are open and small."
+}

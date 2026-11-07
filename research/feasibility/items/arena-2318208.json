@@ -1,0 +1,22 @@
+{
+  "id": "arena-2318208",
+  "bot": 9,
+  "family": "line-geometry",
+  "kind": "gif",
+  "vibe": ["op & warp", "1-bit & stipple"],
+  "what": "A ten-by-ten grid of grainy charcoal stone tiles on pale grey with a soft vignette; white wedges radiate from one wandering point near the centre and slice every tile into trapezoids; later the cuts curl into a ring and back.",
+  "process": "One white sunburst is cut through a fixed grid of solid tiles, so each tile keeps only its local slice and the burst exists only in the gaps; the burst's centre wanders and its rays twist with radius into a swirl.",
+  "systems": ["shader: one inline layer: tile mask (10 x 10, ~33 px tiles, ~9 px gaps) x (1 - wedge mask from atan2 about a driven centre, angle + k * r for the swirl) x a stone texture (fbm noise, dark grey)", "drivers: keys on the centre and on the swirl k", "background: a radial gradient from #f5f5f5 to a grey vignette (shape circle with feather, or the same shader)", "display: flat, gamma srgb"],
+  "start_from": ["kunst-tunnels"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 72,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a texture fill inside shapes (the grainy stone on every tile)", "tag": "shape-texture-fill", "kind": "engine", "smallest_addition": "shape fill: { pattern | image: '@layer' } as collage fills have, so tiles and rays stay data and carry a texture", "points": 3 },
+    { "need": "the rays bending into a swirl (angle varying with radius) as data", "tag": "rays-swirl", "kind": "engine", "smallest_addition": "shape rays: a twist (degrees per px of radius) and a drivable origin", "points": 3 }
+  ],
+  "blocker": "the centre's path and the swirl's timing are read by eye from 120 frames",
+  "used_trace": true,
+  "notes": "Trace: 120 frames at 30 ms (3.6 s loop), hard edges, two tones #f5f5f5 / #303030 plus the stone texture, a 41.5 px grid period. The 30 'staves' in the trace are the tiles' rows read as staves: ignore. Data route without code: shapes boxes in a grid into a layer, shapes rays with blend erase over it, then the stone as a multiply noise layer; the swirl phase needs the shader."
+}

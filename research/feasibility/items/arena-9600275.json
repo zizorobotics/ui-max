@@ -1,0 +1,23 @@
+{
+  "id": "arena-9600275",
+  "bot": 9,
+  "family": "type-ascii",
+  "kind": "gif",
+  "vibe": ["op & warp", "type as matter"],
+  "what": "Screen recording of a type tool on a red desktop: slider panels (font size, weight, shear, x-height, margins) edit a square canvas where a blocky $ sits inside ~10 concentric chamfered outlines that fill the square; the bands switch from black and white to a grey ramp.",
+  "process": "A single glyph is outlined again and again with clipped 45 deg corners (offsets in an octagonal metric) until the rings fill a square tile, each ring coloured from a band palette, while sliders change the glyph's size and weight and the rings follow.",
+  "systems": ["glyphs: the $ as a mask layer (a heavy stand-in face, its strokes chamfered by polygons if needed)", "automaton (inline rule) or code piece: octagonal dilation steps from the mask, the band index = the step a pixel was reached; shader maps the index to black/white or a grey ramp (keys driver on the palette)", "drivers: keys on font size and weight (grow) for the slider moves", "shape + glyphs: the tool's panels, sliders and labels as stand-in UI over #c83232", "display: flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 50,
+  "confidence": "low",
+  "missing": [
+    { "need": "offsets with chamfered corners (octagonal distance), not round Euclidean ones", "tag": "octagonal-offset", "kind": "engine", "smallest_addition": "a metric option on distance outputs (glyphs output distance, shape output field, jumpFlood): euclid | chebyshev | octagon", "points": 8 },
+    { "need": "the tool's UI: panels, slider tracks, labels and the moving cursor", "tag": "ui-chrome", "kind": "content", "smallest_addition": "shapes and small glyphs for the panels (Segoe UI stand-in), slider knobs on keys drivers", "points": 8 },
+    { "need": "the tool's blocky $ letterform", "tag": "typeface-missing", "kind": "content", "smallest_addition": "polygons from measured edges for the glyph (as kunst-tunnels did for its K)", "points": 3 }
+  ],
+  "blocker": "a screen recording: a third of most frames is the tool's UI, and the ring metric (chamfered corners) has no document route",
+  "used_trace": true,
+  "notes": "Trace: 260 frames at 30 ms (7.8 s), full colour from the red desktop and UI, the canvas itself monochrome. The 9 'staves' are UI text rows: ignore. Panels slide in and out: later frames show the canvas alone on red, so the score depends on which frames are compared. Ring width ~12 px at 720 px; bands alternate black and white, later a 4-5 step grey ramp."
+}

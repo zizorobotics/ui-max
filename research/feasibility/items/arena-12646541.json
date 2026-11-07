@@ -1,0 +1,24 @@
+{
+  "id": "arena-12646541",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "gif",
+  "vibe": ["dust & smoke"],
+  "what": "Particle render: a crumpled ball of fine gold-grey grains on black with frilled coral-like ridges, lit from the top left so the folds cast grain shadows; slow turn while the folds ripple.",
+  "process": "Millions of fine grains settle on a frilled, slowly rippling surface and are lit by one lamp through their own opacity, so the folds shade and shadow each other.",
+  "systems": ["particles: emit on a sphere, held to a skin by morph (band [-0.05, 0]) plus an inline post rule that pushes each grain to r = R(1 + a * ridged fbm(dir, t)) for the frills", "mode streak with max 0 (exact dots, size 0.3-0.4), shade smoke, sort depth, blend premultiplied", "shadow: light top-left [-0.6, 0.8, 0.3], absorb 3, grain 0.6, thin 0.3, ambient 0.02", "camera: slow orbit turns 0.05", "display aces"],
+  "start_from": ["smoke-fibres", "smoke-rings-lit"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "medium",
+  "missing": [
+    { "need": "grains settled on an arbitrary frilled surface (a ridged-noise displaced sphere), not only on sphere/box/torus", "tag": "particles-on-sdf", "kind": "engine",
+      "smallest_addition": "morph shapes take a displacement (noise amp, freq, ridged, speed) or a WGSL distance string, so a frilled skin is data", "points": 8 },
+    { "need": "the exact fold pattern of the original", "tag": "fold-pattern", "kind": "content",
+      "smallest_addition": "none: seeded noise gives the same family, not the same folds", "points": 5 }
+  ],
+  "blocker": "the frilled surface needs an inline displacement rule; morph only knows six primitives",
+  "used_trace": true,
+  "notes": "17 frames at ~16.7 fps, trace motion 'pulse' (slow change 0.033, rotation ~0), duotone, gold-grey on black, foreground share counted low (0.05) because most grains are dim. The grains are dots, not fibres: streak max 0. Warm tint by colour [0.85, 0.75, 0.6]. Calibration 'trio' piece: a good first build for the fibre material on a surface."
+}

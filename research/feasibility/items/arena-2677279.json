@@ -1,0 +1,30 @@
+{
+  "id": "arena-2677279",
+  "bot": 2,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Typewritten physics diagram: A, one gridded sheet in oblique view with two funnels (BLACK HOLE, WHITE HOLE) joined underneath by a U-shaped ribbed tube (WORMHOLE); B, three stacked sheets (OUR UNIVERSE, two PARALLEL UNIVERSE) whose funnels are joined by short straight tubes; a tiny ship top left; typed captions and a bold paragraph below.",
+  "process": "Embedding diagrams drawn as wire grids on sheets seen obliquely, each hole a funnel pulled down out of its sheet, funnels piped together by ribbed tubes, labelled on a typewriter and photocopied.",
+  "systems": [
+    "strokes: each sheet as a grid of lines on (u, v) with depth d(u, v) = funnel wells, mapped to screen by an oblique (affine) projection in a small script; outlines of the parallelograms ~1.3 px",
+    "strokes: the tubes as ribs (ellipses along the tube path) plus two outline paths; arrows: dashed leader arrows to WORMHOLE with arrow: 'end'",
+    "glyphs: labels in a bold typewriter stand-in (Courier New, not in the manual's font list) on measured boxes; the caption in typewriter roman; the bottom paragraph in bold Times",
+    "strokes: the tiny ship as a few lines",
+    "post: paper (invert, white, light toner grain); display: flat"
+  ],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 64,
+  "confidence": "low",
+  "missing": [
+    { "need": "grid lines on a curved surface (a sheet pulled into funnels) drawn as wire, in oblique or perspective view", "tag": "wire-surface", "kind": "engine",
+      "smallest_addition": "strokes generator surface: { rect, rows, cols, height: formula of (u, v) or wells: [[u, v, depth, radius]], project: oblique | camera } emitting the grid's polylines", "points": 6 },
+    { "need": "the hand-bent grid exactly as drawn (radial near the holes, cartesian far away)", "tag": "line-art-vectorize", "kind": "tool",
+      "smallest_addition": "a centre-line tracer returning the drawn grid lines as paths", "points": 5 }
+  ],
+  "blocker": "the funnel grids: a formula surface gets the idea, the drawn grid's particular bends are hand work",
+  "used_trace": false,
+  "notes": "Oblique projection, not perspective: each sheet is a parallelogram with parallel edges, so map (u, v, depth) with one affine matrix per sheet. Labels are typewriter capitals in bold; spelling as printed (PARALELL in the last label). Keep the big white margins: the diagram sits in the upper two thirds."
+}

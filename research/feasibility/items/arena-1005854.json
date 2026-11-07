@@ -1,0 +1,26 @@
+{
+  "id": "arena-1005854",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "gif",
+  "vibe": ["signal & glitch"],
+  "what": "A filmed head-and-shoulders portrait, warm skin on black, cut into vertical slats that each show a different moment; the slat count rises from two to dozens and back.",
+  "process": "Time displacement by column: every vertical strip samples the turning head at its own delay, so the outline differs strip to strip and the crown and shoulders end in jagged spikes.",
+  "systems": ["code piece or shader system: a raymarched bust (sdf: ellipsoid skull, neck, shoulders, brow, nose) whose yaw is evaluated per strip at t + delay(strip)", "drivers: strip count keys 2 -> 40 -> 2 over the 4 s loop, strip widths hashed", "post: grade (warm copper), no blur", "display: aces"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "not-yet",
+  "expected_score": 30,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the filmed face (a real man turning his head, warm-lit)", "tag": "video-footage", "kind": "content",
+      "smallest_addition": "a stand-in footage pack (public-domain portrait clips) loadable as a frame sequence in a document (an images entry with frames, sampled by time)", "points": 25 },
+    { "need": "per-strip time delay over real frames (a ring buffer of past frames read at a per-pixel delay)", "tag": "time-displacement", "kind": "engine",
+      "smallest_addition": "a timeDisplace post step / history system in documents: N past frames kept, each pixel reads frame t - delay(x, y) from a layer or a formula", "points": 8 },
+    { "need": "a head as geometry for a lit stand-in bust", "tag": "mesh-import", "kind": "engine",
+      "smallest_addition": "load a glTF/OBJ head into the instances/lit path (or bake it to an SDF with bakeSDF from a document)", "points": 7 }
+  ],
+  "blocker": "the subject is live footage of a face; a procedural bust only carries the slicing and the palette",
+  "used_trace": true,
+  "notes": "40 frames, 100 ms each (fps 10, loop 4 s), no holds. With a procedural subject the time slicing is free: evaluate the head's rotation per strip in the raymarch, no frame history needed; that is the route today. The trace's 'staff' hint is the tumblr watermark at the bottom right, ignore it. Refuses blur: keep strip edges hard."
+}

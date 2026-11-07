@@ -1,0 +1,30 @@
+{
+  "id": "arena-35125536",
+  "bot": 2,
+  "family": "particle-matter",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Holger Lippmann's DRAW2 (a storm source): big dark slate-grey loops as clouds at top left over a pale sky of sparse lines where white shows through, a black-green band with a red edge at left, an olive field of dense loops below; grey credit line under it.",
+  "process": "Pen walkers over a source photo, each coloured from it, laid more densely and in bigger loops where the photo is dark, so heavy weather piles up as dark loops and bright sky stays sparse.",
+  "systems": [
+    "strokes: ~3500 wandering paths from a script, color per path sampled from a blurred copy of the reference; path count per area rising with the source's darkness (bright sky sparse, field and clouds dense); loop size larger in the dark clouds",
+    "the dark cloud loops drawn last at width ~1.3 px so they sit on top",
+    "glyphs: the grey credit line; display: flat with gamma 'srgb' on the strokes"
+  ],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 64,
+  "confidence": "low",
+  "missing": [
+    { "need": "strokes coloured from an image where they pass", "tag": "image-sampled-color", "kind": "engine",
+      "smallest_addition": "strokes colorFrom: '@image'", "points": 6 },
+    { "need": "path density and loop size set by the source's tone", "tag": "wander-paths", "kind": "engine",
+      "smallest_addition": "strokes generator wander with density and turn read from a layer", "points": 4 },
+    { "need": "the source photograph", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a blurred copy of the reference as the source", "points": 3 }
+  ],
+  "blocker": "the big dark cloud loops are individual gestures; sampling gives the colour, not those loops",
+  "used_trace": false,
+  "notes": "Third of the DRAW2 set (with arena-35125528 and arena-35125531): one script, three sources. Here density is the move: the sky is sparse with white ground showing, the dark cloud loops are big (100-250 px) and few. Larger canvas (1222 x 971)."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "arena-1791818",
+  "bot": 1,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["paper & ink", "type as matter"],
+  "what": "Microfilm scan of an 1873 newspaper front page: under the masthead 'THE BROOKLYN DAILY EAGLE.' eight columns each open with the same ice cream 'DISSOLUTION.' notice, then repeat one word about 140 times to the foot.",
+  "process": "A compositor fills the whole front page with one advertiser's copy: the same notice atop eight columns, then one word per column set again and again down to the foot, printed letterpress and microfilmed.",
+  "systems": ["glyphs: the masthead in a stand-in heavy serif (Georgia Bold, stretch and grow) on its measured box; dateline and volume line", "glyphs: eight copies of the notice in tiny Times / Georgia (one transcription repeated), eight columns of one repeated word (~140 lines each, generated), measured pitch", "shape: column rules, the double rules under the masthead", "post: paper (bleed, dry, noise), slight blur, contrast for microfilm grey"],
+  "start_from": ["talk-normal"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 66,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the masthead's heavy wide Clarendon / Egyptian", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "install an OFL Clarendon-style heavy face for the browser; Georgia Bold with stretch and grow stands in", "points": 6 },
+    { "need": "the notices' ~5 px body type (legible only in part)", "tag": "tiny-writing", "kind": "content",
+      "smallest_addition": "transcribe the notice once where legible and repeat it; a tiny serif gives the right grey texture", "points": 4 },
+    { "need": "uneven letterpress impression from line to line", "tag": "letterpress-wear", "kind": "engine",
+      "smallest_addition": "a glyphs 'wear' option: per-glyph seeded grow/erode and dropout", "points": 3 }
+  ],
+  "blocker": "the masthead face and 8 dense notices of tiny type: the eight striped columns themselves are easy",
+  "used_trace": false,
+  "notes": "At page scale the eye reads eight tall grey stripes under one masthead: get pitch, column widths and the notices' block height right before any letter detail. 1100+ lines: generate them, one glyphs system per column with '\\n'-joined text and lineHeight measured."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "arena-195584",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink", "op & warp"],
+  "what": "Pen sketch for a pavilion (Xenakis, 'Diatope de Beaubourg 11-1-1977'): a thick curved roof outline with a pointed peak over fans of thin curved lines dotted with points, a warped crosshatched net and a hatched plane, rows of tiny people at the base, handwriting bottom left.",
+  "process": "An architect-composer builds every surface as a fan of thin ruled lines between two edge curves, holds the volume with one thick contour, and sets a strip of tiny people at the floor for scale.",
+  "systems": ["strokes: fans as families of lines between two computed edge curves (ruled surfaces), width ~0.6, max blend; dots along them", "strokes space world: the warped net as a parametric surface grid in perspective; hatch generator for the flat plane", "strokes: the thick roof contour (smooth paths, width ~3, pressure varying)", "strokes: scribble generator for the rows of tiny people; strokes text with a hand (base style hand, or captured) for the title and date", "post: paper (white, grey pencil guidelines at low opacity)"],
+  "start_from": ["fan-notes"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 54,
+  "confidence": "low",
+  "missing": [
+    { "need": "hundreds of lines in specific fans and a specific warped net, read by eye", "tag": "line-tracing", "kind": "tool",
+      "smallest_addition": "a line-family fitter: trace the scan's thin lines and group them into fans (two edge curves + count) that the strokes system can regenerate", "points": 12 },
+    { "need": "the rows of tiny people at the base", "tag": "drawn-figure", "kind": "content",
+      "smallest_addition": "a small stick-figure generator (scribble with a head dot, seeded) or traced marks", "points": 3 },
+    { "need": "the handwritten title and date in a joined italic hand", "tag": "joined-script", "kind": "content",
+      "smallest_addition": "capture with tools/hand.py (few letters: expect slips) or the base style hand", "points": 2 }
+  ],
+  "blocker": "the geometry of each fan and the net: the process is right but the drawing is dense and specific",
+  "used_trace": false,
+  "notes": "This is the process code is best at (ruled surfaces), so the family reads right quickly; matching it is reading where each fan's two edge curves run. Analyze (file-path form, -o) may give convergence points for the straight bundles on the right."
+}

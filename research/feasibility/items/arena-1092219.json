@@ -1,0 +1,26 @@
+{
+  "id": "arena-1092219",
+  "bot": 8,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["type as matter", "paper & ink"],
+  "what": "Scan of a line-printer map: a three-line legend, then New Hampshire shaded in rows of dots, 0s, Xs and #s on cream paper.",
+  "process": "A line printer types one character per cell, chosen by the value band of the place under it, so ribbon ink on paper shades a map that has no drawn line.",
+  "systems": ["glyphs: the header and the whole character grid as monospace lines (Consolas, lineHeight and letterSpacing from the measured pitch), drawn white into the ink layer", "or a code piece: value bands as shape polygons into a layer, then asciiPass with a 4-character atlas ('.', '0', 'X', '#')", "post: paper (cream tone, black ink, small bleed, dry for uneven ribbon, light skew)", "display flat"],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "medium",
+  "missing": [
+    { "need": "reading which character sits in each cell of a printed grid (about 45 rows x 50 columns)", "tag": "char-grid-transcription", "kind": "tool",
+      "smallest_addition": "tools/chargrid.py: given pitch and origin, classify each cell's ink against a small set of characters and print the rows as text for a glyphs system", "points": 10 },
+    { "need": "the line printer's own face (heavy oblique #, narrow 0)", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Consolas stands in; grow and a slight stretch bring its weight close", "points": 4 },
+    { "need": "a document-level character pass from a value layer (the map as polygons, characters chosen per cell)", "tag": "mark-grid-from-mask", "kind": "engine",
+      "smallest_addition": "asciiPass as a document post step with a custom character list and band thresholds", "points": 4 }
+  ],
+  "blocker": "transcribing the grid: the map's shape is the content, character by character",
+  "used_trace": false,
+  "notes": "Monospace pitch is fixed: measure one row's start and end with boxes.py and derive letterSpacing and lineHeight from it. Ink is uneven (ribbon), dots are faint: paper dry and a lower opacity on the dot rows. The legend text is legible and can be typed exactly."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "arena-9602196",
+  "bot": 8,
+  "family": "editorial-poster",
+  "kind": "gif",
+  "vibe": ["type as matter", "signal & glitch"],
+  "what": "Screen recording of a type tool (720x720, 120 frames at 33 fps): on black, SILENCE in bold white sans capitals rises diagonally; SIL stays clean while the later letters tear into ragged, displaced noise; blue sliders at the top and bottom, a cursor dragging them.",
+  "process": "A noise displacement ramps along the word, zero at the first letter and full at the last, so the word comes apart as it is read, re-tearing each time a slider moves.",
+  "systems": ["glyphs: SILENCE (Bahnschrift Bold or Segoe UI Bold stand-in) with output 'distance' into a layer @word, set horizontally", "finish system on @word: warp (field noise, high amp and freq so letters fold into slivers, window starting at the L so only the end is pushed, time on keys to re-tear at each drag) into @torn", "image system: @torn turned about -50 deg into place", "or a shader system (inline): displacement = ramp(along the word) * stepped noise, then a threshold of the distance", "shape: the blue slider tracks, fills and knobs; a cursor arrow", "display flat"],
+  "start_from": ["letters-yep-okay"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "low",
+  "missing": [
+    { "need": "a warp whose strength follows a ramp along the word (a mask), not a symmetric window", "tag": "warp-mask", "kind": "engine",
+      "smallest_addition": "warp `mask: \"@layer\"` (luma scales amp per pixel), as drag already has", "points": 6 },
+    { "need": "the torn texture's blocky, pixel-stepped fragments", "tag": "blocky-displace", "kind": "engine",
+      "smallest_addition": "warp `field: \"blocks\"` (noise quantized to cells of n px, mixed with smooth noise)", "points": 5 }
+  ],
+  "blocker": "the tear's character: smooth noise folds into slivers, the original breaks into blocky shards",
+  "used_trace": true,
+  "notes": "Research trace: 120 frames at 33 fps, two tones #000/#fefefe plus anti-aliasing, motion 'flow' with no drift. TRAP: the trace reports 13 five-line staves: torn letter shards, not a score; ignore. The word itself never moves; only the torn end changes when a slider is dragged: hold the noise between drags (keys with step interp on time)."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "arena-1912104",
+  "bot": 1,
+  "family": "line-geometry",
+  "kind": "gif",
+  "vibe": ["paper & ink"],
+  "what": "Scan of a printed page: three five-line staves form a large empty triangle, crossing at each corner where small clusters of note heads sit on the overlapping lines; caption '11. Összefonódott ötös hangzat'.",
+  "process": "Three straight staves are ruled as the sides of a triangle and notes are set only where two staves cross, then the page is printed and scanned to 1-bit.",
+  "systems": ["strokes: staff generator x3 (rect from the trace for the bottom staff: [22.5, 289.82, 437, 22.75], spacing 5.69; the two diagonals as the same item turned with rotate about a corner origin, ~55° and ~130° from the trace's orientation)", "strokes dots: ~10 tilted filled ellipses (size [w, h], angle) at the crossings, stems as short paths", "glyphs: Arial caption on its measured box (ö, ó are in Arial)", "post: threshold (exactly two colours)", "display flat, dither 0"],
+  "start_from": ["fan-notes"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 88,
+  "confidence": "high",
+  "missing": [],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Trace by the file-path form of analyze.py: still, 1-bit, strokes 1.17 px (p10 1.02), straight share 0.975, orientation peaks at 0°, 55°, 130°. Only the bottom staff is fitted as a comb (staves.systems); measure the diagonals' end points with boxes.py and turn copies of the same staff. Lines overshoot the crossings by a few px at each corner."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "arena-1205215",
+  "bot": 9,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["op & warp", "paper & ink"],
+  "what": "A scanned journal figure in three panels: (a) two dark halftone photographs, a cafe-wall of offset black and grey tiles and a wall of staggered white tiles with a small sign; (b) two equal vertical lines, one with arrowheads, one with forks; (c) two stippled blocks on a baseline, one capped by an empty box.",
+  "process": "A printed figure: two photographs screened for print, and line art (pen lines, a stipple fill, an outlined box) set on a white page with italic panel letters, then scanned.",
+  "systems": ["shape: the cafe-wall tiles as offset rows of boxes with a mortar line, in a dark frame", "finish: halftone or copyGeneration on the photo panels so they read as screened prints", "strokes: the two Mueller-Lyer figures and the baseline (paths from measured points)", "shape: the stippled blocks (a dots pattern fill) and the empty outlined box", "glyphs: (a) (b) (c) in an italic serif on measured boxes", "display: flat"],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 52,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the second photograph (a real wall of staggered white tiles with a hand-lettered sign) and the photographic look of the first", "tag": "photo-content", "kind": "content", "smallest_addition": "draw the tiles as shapes and pass them through a print screen; the sign and the room are stand-ins", "points": 12 },
+    { "need": "the sign's handwriting in the photo (~6 px)", "tag": "tiny-writing", "kind": "content", "smallest_addition": "a stand-in scribble at the measured box", "points": 1 }
+  ],
+  "blocker": "two of the three panels are photographs (the cafe-wall can be drawn as tiles, the second wall cannot be reproduced beyond its tile pattern)",
+  "used_trace": false,
+  "notes": "Small scan (296 x 648). Panels (b) and (c) are exact as strokes and shapes on boxes measured with boxes.py; the cafe-wall illusion itself (offset rows, grey mortar line) is the op content and is exact as shapes, the photographic dark frame and grain are not. Labels are italic serif: a Times stand-in on measured boxes. Not really op & warp material beyond panel (a)."
+}

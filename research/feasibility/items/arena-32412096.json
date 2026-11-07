@@ -1,0 +1,26 @@
+{
+  "id": "arena-32412096",
+  "bot": 8,
+  "family": "chrome-logo",
+  "kind": "image",
+  "vibe": ["chrome & bevel", "pixel craft"],
+  "what": "Demoscene pixel logo (704x556, 2 px art pixels, 29 colours): a tilted checkerboard of brown granite and blue marble tiles floats in a starfield with a blue nebula and three planets; translucent ice-blue block letters D, A, N, E stand on it with small cubes between them, the N lying on its side.",
+  "process": "A raytraced board game in space: solid translucent letters and cube full stops placed on a floating checkerboard under one light, then retouched into the screen's palette.",
+  "systems": ["shader system: starfield (hashed points, a few cross glints), fbm blue nebula, three planets as lit discs", "text3d per letter (D, A, N turned 90 deg, E): Arial Black stand-in or traced faces, material 'ice', own position and rotate; box props for the cube full stops", "the board: text3d floor with two tile colours and grain, or a code piece SDF slab with a checker material so its edges and thickness show against space", "camera keyed high and tilted (perspective down onto the board)", "post: amiga with the reference's 29 colours on 2 px cells", "display flat"],
+  "start_from": ["interference"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 52,
+  "confidence": "low",
+  "missing": [
+    { "need": "granite and marble textures on the tiles and a finite board with visible edges", "tag": "face-texture", "kind": "engine",
+      "smallest_addition": "floor `tiles: { colors, noise: { scale, veins } }` plus `size` (a finite slab with thickness)", "points": 8 },
+    { "need": "several letters as separate solids in one scene (each its own transform) with more than six props", "tag": "per-glyph-3d-transform", "kind": "engine",
+      "smallest_addition": "text3d per-glyph transforms (`glyphs: [{ rotate, offset }]`) in one raymarch", "points": 4 },
+    { "need": "the original's block letterforms and hand retouching", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Arial Black faces or traced faces; amiga at the reference's palette", "points": 4 }
+  ],
+  "blocker": "the board's stone textures and edges; otherwise this is the most raytrace-like logo of the slice",
+  "used_trace": true,
+  "notes": "Trace: 2 px grid, 29 exact colours, smooth gradients over a third (nebula, letters). Unlike the other demoscene logos this one is a real 3D scene, so the process route fits it best. The letters are translucent: the board shows through them darker; 'ice' plus low opacity in the colour. A pixel copy would be near 95."
+}

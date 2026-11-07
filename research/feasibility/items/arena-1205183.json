@@ -1,0 +1,19 @@
+{
+  "id": "arena-1205183",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Screenshot of a journal figure: a red wire cube under a blue cone with circled corners wired by leader arrows to four vertex labels and on to a green ring 'Object Label'; below, the same red corners scattered loose and wired the same way.",
+  "process": "A wire cube drawn in a drawing tool, its corners circled and wired to typed labels; the lower row copies just the corner marks, scattered, keeping every wire.",
+  "systems": ["strokes: red cube edges and the scattered red corner marks (short polylines), blue cone lines, black leader lines with arrow end, small circles (circle generator) on the corners", "shape: the green ring (ellipse stroke)", "glyphs: Times New Roman Bold labels, Bold Italic column heads and running head, on measured boxes, gamma srgb", "display flat"],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 82,
+  "confidence": "medium",
+  "missing": [],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Four inks (red, blue, black, green) on white, a screen render: gamma srgb. Labels are ~6 px Bold Times, legible; the leader lines converge on two points (the ring's left side): measure their ends with boxes.py."
+}

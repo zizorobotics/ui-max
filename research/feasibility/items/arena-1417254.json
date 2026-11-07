@@ -1,0 +1,24 @@
+{
+  "id": "arena-1417254",
+  "bot": 6,
+  "family": "score-diagram",
+  "kind": "gif",
+  "vibe": ["noir line"],
+  "what": "Animated conference diagram: nine thin white labelled circles drift on black inside dashed hulls named TALKS, WORKSHOPS, LIBRARY, SIMULATION, linked by dotted arrows; clusters merge and split.",
+  "process": "Nine labelled circles are moved through a loop of layouts and each group's dashed hull is redrawn every frame as the padded outline of its circles' union.",
+  "systems": ["code piece (definePiece): circle positions as keys per frame", "strokes circles (circle generator per node, offset per frame), width ~1.2 px, gamma srgb", "strokes text architect capitals for the circle labels and group names, moving with their circles", "hulls computed on the CPU each frame (marching squares of a smooth union of the group's circles, padded) fed to a strokes system with dash, via set({ paths })", "dotted arrows: strokes with dash [1, 4], round caps, arrow end"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 55,
+  "confidence": "low",
+  "missing": [
+    { "need": "a dashed outline that follows a moving group of circles (offset of their union), recomputed every frame", "tag": "hull-outline", "kind": "engine",
+      "smallest_addition": "a strokes generator 'hull' (circles [[x, y, r]…], pad, smooth) whose inputs take drivers and rebuild per frame, or a shape field contour output usable as a dashed path", "points": 8 },
+    { "need": "the choreography: where each of the nine circles is in each of 201 frames", "tag": "motion-tracking", "kind": "analysis",
+      "smallest_addition": "boxes.py track: fit circles (or follow marks) across a gif's frames and print them as keys per element", "points": 10 }
+  ],
+  "blocker": "the 14-second choreography of nine circles has to be read off the frames by eye; a different drift reads as a different diagram frame by frame",
+  "used_trace": true,
+  "notes": "201 frames at 70 ms (14.29 fps), no detected loop; strokes 1.19 px median. The trace's 'staves' hint is a false positive (the labels). Labels are small capitals in a thin geometric sans: the architect style is the right stand-in. Hull dashes are long and irregular, some arcs nearly solid."
+}

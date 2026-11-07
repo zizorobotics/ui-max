@@ -1,0 +1,33 @@
+{
+  "id": "arena-2078948",
+  "bot": 2,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Photocopied graphic score: about 85 small numbered shapes (rectangles and triangles part-filled black, parallelograms, dot pairs, rings with tails) in loose rings around a centre dot, inside a thin frame, signed lower right.",
+  "process": "Ink shapes drawn with ruler and template on a sheet, each numbered by hand in the order it is played, the sheet then photocopied (soft grey edges, faint toner).",
+  "systems": [
+    "shape: ~85 shards as box / polygon / circle items with stroke 1 px and fill; part-filled shards as two shapes (the black part over the outlined whole)",
+    "strokes dots: dot pairs and rings with short tails; a wavy line for the two small tremolo marks",
+    "strokes text: the ~85 numbers in style hand at ~6-7 px, jitter 1, on boxes from boxes.py",
+    "strokes text: the signature as a stand-in in style hand with slant (too little of it to capture)",
+    "post: paper (invert, grey-white tone) then a light copyGeneration or toner for the copy's soft edges",
+    "display: flat"
+  ],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "medium",
+  "missing": [
+    { "need": "turning ~85 separate flat marks into shape data (kind, corners, filled share) instead of placing each by eye", "tag": "shape-transcription", "kind": "analysis",
+      "smallest_addition": "boxes.py shapes: per mark, a polygon fit (corners), whether it is outlined or filled and where the fill splits, printed as shape items", "points": 12 },
+    { "need": "the hand-written numbers at ~6 px", "tag": "tiny-writing", "kind": "content",
+      "smallest_addition": "read them from 4x crops and write them with the hand style; capture is not possible at this size", "points": 3 },
+    { "need": "the cursive signature", "tag": "joined-script", "kind": "content",
+      "smallest_addition": "a joined-script stand-in style for one-off signatures", "points": 2 }
+  ],
+  "blocker": "volume of marks: 170 shapes and numbers to place by hand in 30 minutes",
+  "used_trace": false,
+  "notes": "Every shard is a plain polygon: the shape system draws them exactly, the time goes into measuring. Get the ring structure right first (positions from boxes.py's mark boxes), then shapes, then numbers; a bot that runs out of time should keep the numbers as stand-ins rather than drop them, the numbers are the piece's idea. The black frame lines at the sheet edge and the hatched markers at left and right edges matter for the layout."
+}

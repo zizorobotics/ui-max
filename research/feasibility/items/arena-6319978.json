@@ -1,0 +1,22 @@
+{
+  "id": "arena-6319978",
+  "bot": 9,
+  "family": "chroma-field",
+  "kind": "image",
+  "vibe": ["colour bloom"],
+  "what": "A smoothed photo portrait: a woman's head and shoulders melted into soft fields of orange, coral, peach and pale yellow; only a blue-grey eye, coral lips and an orange curl of hair stay readable, with faint ripple rings at top right.",
+  "process": "A photograph run through heavy edge-preserving smoothing and a warm colour map, so the face melts into gradients and only a few high-contrast features (an eye, the lips, one curl) survive.",
+  "systems": ["image: a portrait photo stand-in (none in the collection fits)", "post: an edge-preserving smoothing (not available: blur as a stand-in) then gradientMap through warm stops (orange, coral, peach, pale yellow, lilac)", "or shape: the figure drawn as feathered OKLab shapes (hair curl, face, shoulders) with the eye and lips as small sharper shapes", "display: flat"],
+  "start_from": ["chemigram-run"],
+  "level": "foundation",
+  "verdict": "not-yet",
+  "expected_score": 30,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the portrait itself (a photographed face)", "tag": "photo-content", "kind": "content", "smallest_addition": "none: a drawn stand-in face reads only as the vibe", "points": 25 },
+    { "need": "edge-preserving smoothing (the melt that keeps an eye and the lips sharp)", "tag": "edge-preserving-blur", "kind": "engine", "smallest_addition": "post kuwahara / bilateral (radius, sharpness) so a photo melts into flat soft fields with crisp feature edges", "points": 5 }
+  ],
+  "blocker": "the subject is a photographed person: without the photo only the warm melted vibe can be made",
+  "used_trace": true,
+  "notes": "Still 426 x 640. Trace: soft edges (5.5 px), five colour clusters, vivid warm palette, no grain. Not recreation material in a 30-minute build: the face is the content. Ripple rings at top right are the smoothing's banding."
+}

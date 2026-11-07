@@ -1,0 +1,21 @@
+{
+  "id": "arena-174106",
+  "bot": 5,
+  "family": "editorial-poster",
+  "kind": "gif",
+  "vibe": ["flat editorial", "op & warp"],
+  "what": "The KUNST sale poster gif: six black blocks on pale grey, each setting its words by its own rule (nested square frames round 14, a card stack with a giant 2, a funnel where KUNST shrinks, a hexagon tunnel round JETZT, a letter grid), then a cut to the hexagon alone turning and a blank.",
+  "process": "Six black shapes are cut and each given a type rule (shrink down a funnel, run round an edge, space into a grid, sink into nested outlines), and the poster is edited as a gif: held, blanked, the hexagon turned a quarter per frame.",
+  "systems": ["shape: blocks and nested tunnels (rings stepping by a fixed ratio), stacked cards", "glyphs on measured boxes (Arial Bold, Consolas Bold)", "image layers + one shader system for the hold, cut and quarter turns", "display: flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "recipe",
+  "verdict": "now",
+  "expected_score": 88,
+  "confidence": "high",
+  "missing": [
+    { "need": "the original's grotesque for the 2 and the mono grid letters (stand-in faces)", "tag": "typeface-missing", "kind": "content", "smallest_addition": "per-letter shape polygons from measured edges, as was done for the K", "points": 4 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "This is the flat editorial calibration reference: kunst-tunnels is its recipe (compare 0.989, 88 by eye). A build bot reuses it as is; the only visible gaps are stand-in faces and slightly round U corners."
+}

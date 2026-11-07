@@ -1,0 +1,22 @@
+{
+  "id": "arena-1890062",
+  "bot": 5,
+  "family": "line-geometry",
+  "kind": "gif",
+  "vibe": ["flat editorial"],
+  "what": "A code animation: a 10 x 8 grid of pale discs outlined in blue-violet, each over a solid blue copy of itself offset down-right by its own changing amount, flush to a third of its width.",
+  "process": "Each tile of a flat grid is a disc lifted off its own hard shadow: the outlined disc and its solid copy slide apart along one diagonal and back, each on its own clock, so the only depth cue is the unblurred offset.",
+  "systems": ["strokes: dots (solid blue copies) with each offset = +o_i, then dots in the ground colour plus circle generator outlines (~1.5 px) with each offset = -o_i, drawn in that order", "per tables: each disc's phase and amplitude (seeded, or measured from the gif); formulas with smoothstep easing in phase", "fps 25, loop 112 frames (4.48 s)", "display: flat, gamma srgb"],
+  "start_from": ["ring-wave"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 80,
+  "confidence": "medium",
+  "missing": [
+    { "need": "each disc's own timing measured from the gif (80 objects over 112 frames)", "tag": "object-tracking", "kind": "analysis", "smallest_addition": "an analyzer mode that tracks N same-coloured blobs on a grid and prints per-object offset keys, ready for per tables or keys drivers", "points": 6 },
+    { "need": "shape systems have no per-element formulas (each, per), so the natural shape route needs 80 hand-made drivers", "tag": "shape-per-element", "kind": "engine", "smallest_addition": "each and per on the shape system, as strokes already have (i, n, phase)", "points": 2 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Trace: two tones #f5f5f5 / #3a38df, hard edges 0.84, 25 fps, 112 frames, no grain. Grid pitch ~74 x 69 px, disc ~44 px across. With seeded phases the still frames match and the motion reads right; exact timing needs per-disc keys. Check whether the outline moves up-left while the copy stays put, or both move: measure two frames."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "arena-9600294",
+  "bot": 8,
+  "family": "type-ascii",
+  "kind": "gif",
+  "vibe": ["type as matter", "flat editorial"],
+  "what": "Screen recording of a drawing tool (720x720, 149 frames at 33 fps): on grey, a cursor drags looping ribbons that carry THIS & THEN in black capitals on white, a black band with Basho's haiku in Japanese, a striped racetrack band and cyan-white-navy-red gradient tapes; five swatches top left.",
+  "process": "Text is a brush: the mouse path becomes a ribbon and the words, stripes or gradient flow along its arc length, so writing a sentence and drawing a road are one gesture, stroke after stroke until the page clears.",
+  "systems": ["shape: each ribbon as an open polyline (smooth) with output 'field' into a layer (signed distance, arc length)", "glyphs: THIS & THEN repeated in one long row (Arial Black / Segoe UI Black) and the haiku (Yu Gothic Bold) as strip layers", "shader system (inline): per ribbon, sample the strip at (arc length, distance) for text, fract(distance / period) for the racetrack stripes, a ramp over arc length for the gradient tapes; cut at arc length < drawn(t) for the draw-on", "shape: the five swatches; a cursor arrow riding the drawn end", "display flat"],
+  "start_from": ["letters-yep-okay"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 58,
+  "confidence": "low",
+  "missing": [
+    { "need": "set type flowing along an arbitrary path, and bands filled along their arc length (stripes, gradients)", "tag": "text-on-path", "kind": "engine",
+      "smallest_addition": "glyphs `path: { points | svg }` placing and turning each glyph by arc length, plus a shape stroke fill `along: { stops | pattern }` over arc length", "points": 12 },
+    { "need": "the six hand-drawn ribbon centre lines and their drawing order and timing", "tag": "path-from-picture", "kind": "tool",
+      "smallest_addition": "a tool that skeletonizes a band in a frame into a smooth polyline (and dates each point by the frame it first appears)", "points": 6 },
+    { "need": "draw-on for shapes (ribbons grow as the mouse drags)", "tag": "shape-trim", "kind": "engine",
+      "smallest_addition": "`trim: [0, t]` on shape paths and polylines, as strokes have", "points": 3 }
+  ],
+  "blocker": "text along a free path needs a hand-written shader; the paths are measured by eye",
+  "used_trace": true,
+  "notes": "Trace: 149 frames at 33 fps, loop not found, medium edges, full colour (10 clusters), 'flow' motion (the draw-on). Frame 1 is the full page, frame 3 shows one ribbon being drawn: the gif starts near the end of one drawing and restarts. The haiku is Basho's samidare poem; the ribbons carry text mirrored when the path turns back (the text keeps its side of the band)."
+}

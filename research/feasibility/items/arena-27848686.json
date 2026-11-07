@@ -1,0 +1,24 @@
+{
+  "id": "arena-27848686",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "gif",
+  "vibe": ["dust & smoke"],
+  "what": "Animated gif on black: a dim sphere of grey grains lit only at its rim swells into a billowing smoke mass with a dark hollow, then reshapes into a lumpy cloud pocked with round holes, lit from below right.",
+  "process": "One self-shadowed mass of dust is turned into different shapes by rings and walls of flow while the lamp moves, so it reads as moon, cave and sponge in turn.",
+  "systems": ["recipe smoke-fibres as is: 4M streak fibres, shade smoke, sort depth, premultiplied, shadow with grain and thin, birth density by noise", "rules: morph (sphere to box and release), vortexRing x2, curlFlow, contain", "drivers: the shadow light moved by keys to follow the gif's lamp", "display aces"],
+  "start_from": ["smoke-fibres", "smoke-rings-lit", "smoke-ball"],
+  "level": "recipe",
+  "verdict": "partly",
+  "expected_score": 55,
+  "confidence": "high",
+  "missing": [
+    { "need": "the choreography: the box's hanging curtains, the swiss-cheese sheet pocked with round holes, the late big soft mass", "tag": "smoke-choreography", "kind": "engine",
+      "smallest_addition": "a hole-punch rule (kill or push grains inside driven spheres placed by noise, so a sheet tears into round holes) and an emitter over a growing mask for the late mass", "points": 12 },
+    { "need": "the lamp's path through the gif", "tag": "light-keys", "kind": "analysis",
+      "smallest_addition": "the analyzer estimates the key light direction per frame from shading (bright rim side), as keys for shadow.light", "points": 3 }
+  ],
+  "blocker": "choreography: curtains, the sheet torn into round holes, a mass that grows; the material is solved",
+  "used_trace": true,
+  "notes": "The calibration reference: measured 40, then 50 (smoke-rings-lit), then 55 (smoke-fibres, 0.715). Start from smoke-fibres; a build bot without new engine pieces will land at the measured 55. 380x380, 100 frames at 12.5 fps; frames 9-17 hold the holed sheet, the late frames a dim spread mass."
+}

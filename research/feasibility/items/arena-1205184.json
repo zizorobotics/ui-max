@@ -1,0 +1,19 @@
+{
+  "id": "arena-1205184",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Screenshot of a paper figure 'Perception of a Square': a square 'Object' sends three arrows to a circle 'Brain'; below a rule, the square becomes a fan of rotated copies ringed by curved arrows, 'Past' and 'Present' beneath; a Times caption.",
+  "process": "The same small sketch drawn twice across a rule; below, the square is redrawn as a stack of rotated copies so time is added by repetition.",
+  "systems": ["shape: boxes (stroke only), the lower one with repeat { count, rotate }; circles for 'Brain'; the rule as a box", "strokes: three-arrow groups (arrow end, arrowFill), two curved arrows round the stack (arc paths with arrow end)", "glyphs: Times New Roman Bold small labels and quoted 'Past' / 'Present'; Times caption on measured boxes, gamma srgb", "display flat"],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 88,
+  "confidence": "high",
+  "missing": [],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Count the rotated squares in the stack (about six) and their step angle; repeat about the box's own centre. A screen render: no paper, gamma srgb."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "arena-32412054",
+  "bot": 8,
+  "family": "chrome-logo",
+  "kind": "image",
+  "vibe": ["chrome & bevel", "pixel craft"],
+  "what": "Demoscene pixel logo (640x512, 2 px art pixels, 31 colours): a few letters fused into one swollen, looping sculpture of pearly chrome with pink and mint glints on purple-black; its tips break into loose square blocks, a few hairlines flick off to the upper right, a small signature bottom left.",
+  "process": "Smooth swollen chrome holds in the middle and breaks into raw square blocks at every tip, so the metal frays back into the pixel grid it was drawn on.",
+  "systems": ["image: the sculpture's silhouette (blocks included) thresholded from the reference into @caps, corrected with strokes", "text3d mask '@caps': deep round bevel (pillowy), chrome material, env stops in pearl greys with thin pink and mint bands", "strokes: the hairline flicks (3-4 tapered paths) and the signature as a few hand strokes", "post: gradientMap with the trace's 8 stops (#190f17 to #c6c2c1) only if the render drifts in hue, then amiga with the reference's 31 colours on 2 px cells", "display flat"],
+  "start_from": ["letters-possessed", "interference"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 45,
+  "confidence": "low",
+  "missing": [
+    { "need": "mottled pearl reflections (patches of pink and mint across the faces), not banded chrome", "tag": "env-airbrush-bands", "kind": "engine",
+      "smallest_addition": "env `noise: { scale, colors }` (a mottled environment) or a document `envImage` from a small painted layer", "points": 6 },
+    { "need": "the swollen fused form from a hand drawing (a flat mask extruded reads as a cookie, not a sculpture)", "tag": "fake-3d-extrusion", "kind": "analysis",
+      "smallest_addition": "a text3d `inflate` (height from the mask's distance field, a pillow) so a flat silhouette swells like the drawing", "points": 8 }
+  ],
+  "blocker": "the drawing's swollen volume and pearly mottling are hand-shaded, not lit",
+  "used_trace": true,
+  "notes": "Trace: 2 px grid, 31 exact colours, monochrome-ish tinted ramp (8 stops), soft edges (blur <= 1.1). The square blocks at the tips are part of the silhouette: keep them in the mask so they extrude as little cubes. Process route assumed; a pixel transcription would be a copy near 95 (pixelgrid merges 31 colours to 16)."
+}

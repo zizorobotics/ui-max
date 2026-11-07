@@ -1,0 +1,21 @@
+{
+  "id": "arena-29855773",
+  "bot": 9,
+  "family": "chroma-field",
+  "kind": "gif",
+  "vibe": ["colour bloom", "signal & glitch"],
+  "what": "A blurred motion loop: on near-black, soft hollow forms with an orange rim, a blue inner band and a dark core drift and merge, giving way to red, lilac, blue and sage masses; a few small sharp orange patches flash inside the blur; fine pixel grain over all.",
+  "process": "Out-of-focus moving masses read through a heat-map: the blurred intensity is mapped through a ramp that runs dark, orange, lilac, blue and back to dark, so every soft form gets banded halo edges; a few sharp patches flash and a fine sensor grain sits on top.",
+  "systems": ["shader or shape: drifting soft masses (fbm advected over time, or ~8 feathered ellipses on noise drivers) as a grey intensity field", "post: gradientMap with the trace's gradient_stops (non-monotonic: dark - coral - lilac - blue - dark core), then blur ~2.5", "shape: 2-3 small hard orange polygons with visible drivers (flashes)", "post: silver mono or dither for the fine single-pixel grain; display flat"],
+  "start_from": ["noise-smear", "chemigram-run"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 68,
+  "confidence": "medium",
+  "missing": [
+    { "need": "where each mass sits and how it drifts (the reference's choreography)", "tag": "local-motion-map", "kind": "analysis", "smallest_addition": "analyze.py: tracked blobs (centroid, size, ring colour) per frame as keys", "points": 6 }
+  ],
+  "blocker": "the masses' layout and timing are guessed; soft fields forgive it, the region map will not fully",
+  "used_trace": true,
+  "notes": "Trace: 171 frames at 100 ms, loop estimate 60 frames, dark ground #101018, soft edges (blur sigma ~4), motion flow ~7 px a frame, gradient_stops ready for gradientMap. The halo banding comes from the ramp, not from drawn rings: one intensity field, one non-monotonic map. The grain is fine and per-pixel (a sensor or gif dither), not film clumps."
+}

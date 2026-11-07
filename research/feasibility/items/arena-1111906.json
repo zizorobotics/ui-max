@@ -1,0 +1,21 @@
+{
+  "id": "arena-1111906",
+  "bot": 9,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["op & warp"],
+  "what": "One thin black closed line on white that grows from a small circle into a disc nearly filling the frame, buckled into radial fingers at the rim and a maze of wiggles inside, never crossing itself.",
+  "process": "Differential growth: a closed chain of nodes in which neighbours pull together along the chain, every node pushes away nodes within a radius, and a new node is inserted wherever an edge stretches, so the loop can only grow by folding.",
+  "systems": ["code piece (seekable: false): differential growth on the CPU each frame with a spatial hash (~3-6k nodes at the end)", "strokes: the loop as one closed path (or dots at the nodes for the beaded look), set every frame with a rebuild", "display: flat"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a growing line that never crosses itself (differential growth) as a system", "tag": "differential-growth", "kind": "engine", "smallest_addition": "a growth system: a closed polyline whose nodes repel through a grid, spring to their neighbours and split long edges each step, drawn through strokes (CPU first, compute later)", "points": 8 }
+  ],
+  "blocker": "the process must be written from scratch in a code piece; the exact fold pattern is chaotic, so only the family and the rim-fingers-over-maze structure can match",
+  "used_trace": true,
+  "notes": "Trace: 477 frames at 20 ms (9.5 s), not a loop (it grows once), hard edges, line ~2.6 px. Look at the line closely: it is beaded, nodes drawn as dots, so draw dots at the nodes rather than a smooth stroke. 'Uniform' in the title: nodes are inserted evenly along the loop, which is what folds the inside into a maze while the rim makes fingers. Capture sequentially from frame 0; strokes set({ paths }) every frame rebuilds the geometry, which is fine at this size."
+}

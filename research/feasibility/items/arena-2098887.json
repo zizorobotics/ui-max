@@ -1,0 +1,24 @@
+{
+  "id": "arena-2098887",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "gif",
+  "vibe": ["signal & glitch"],
+  "what": "Glitched video loop: a topless woman in sunglasses, arms raised behind her head, posterized into a few flat tones with stepped edges among small white blocks; it flips between dark red with black scanlines and black with white, cyan and pink.",
+  "process": "One frame is posterized to four flat tones at a coarse resolution and played through two broadcast palettes that swap every few frames, one of them striped by dark scanlines, so a held pose flickers between two channels.",
+  "systems": ["shape (into layer 'pose'): the stand-in silhouette as polygons in 4 grey tones (hair, face, sunglasses, raised arms, torso, shadows), drawn by eye from frame 001", "scatter: small white rect blocks (4-30 px) around the figure, fixed throw", "finish @pose: pixelate size 3-4 (stepped edges) -> posterize levels 4 mono -> gradientMap stops dark red / grey / white -> scanlines period 3 strength 1, visible = square lfo", "finish @pose: same chain with stops black / pink / cyan / white, no scanlines, visible = the other half", "display: flat"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 48,
+  "confidence": "low",
+  "missing": [
+    { "need": "the photographed pose (her silhouette and its tone regions)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "draw the silhouette as shape polygons by eye; a stand-in photo pack would not have this pose", "points": 12 },
+    { "need": "posterized flat-tone regions read off the reference as shape data (the pose is flat art once posterized)", "tag": "tone-trace", "kind": "tool",
+      "smallest_addition": "a tracer like boxes.py that prints each flat tone region of a frame as polygons for a shape system (what pixelgrid.py is for pixel art)", "points": 15 }
+  ],
+  "blocker": "the pose comes from a photograph; by-eye polygons lose its exact contour",
+  "used_trace": true,
+  "notes": "32 frames at 30 ms (fps 33.3, loop 30), motion flicker. Scanline spacing ~3 px (trace: 2.98). The swap is the motion: two finish systems with visible drivers, no shader. Edges are stepped at ~4 px, so pixelate before posterize. Refuses soft shading."
+}

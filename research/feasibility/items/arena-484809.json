@@ -1,0 +1,19 @@
+{
+  "id": "arena-484809",
+  "bot": 5,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["flat editorial"],
+  "what": "A research diagram of comic page layouts: twelve page wireframes lettered A to L (Grid ... Steranko), panels as thin black outlines separated by gutters, flat orange, red, blue, purple, green and yellow discs and outlined squares on gutter joints, and a nine-entry legend.",
+  "process": "Comic pages are emptied to bare panel outlines and colour is placed only on the gutter joints where the eye must choose a path, as flat discs (blockage, staggering) or outlined squares (z-paths), keyed below.",
+  "systems": ["shape: ~100 panel outlines as box or polygon strokes (~1.5 px; the curved panel in H as a polygon with an arc or a path), discs and ellipses in flat colours (multiply where they overlap, as in K), outlined squares in red, blue, purple", "glyphs: letters A-L, Grid, Steranko and the legend labels (Arial) on measured boxes", "a script: boxes.py component boxes of the panel outlines turned into rects", "display: flat, gamma srgb"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 82,
+  "confidence": "medium",
+  "missing": [],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Most panels are axis-aligned: take them straight from boxes.py component boxes. B, D, G and I have slanted gutters (polygon corners by hand). The orange entry-point discs are slightly translucent over the lines; K's red and green overlap goes black (multiply)."
+}

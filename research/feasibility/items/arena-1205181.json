@@ -1,0 +1,19 @@
+{
+  "id": "arena-1205181",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Screenshot of a paper figure: in a double-line frame, three thick black rings round a small circle 'S', labelled S+1 to S+3, tiny opposed arrow pairs crossing the borders; a five-line justified Arial caption.",
+  "process": "Concentric rings drawn with a thick pen round a centre, each border crossed by a pair of small opposed arrows, framed and captioned in a word processor.",
+  "systems": ["shape: three rings (ring, width ~4 px) and the small centre circle; the frame as a thick box stroke plus a thin inner box", "strokes: four short arrow pairs (arrow end, arrowFill) at the upper left", "glyphs: Times New Roman for S, S+1..S+3 (~6 px); Arial caption, align justify, maxWidth; measured boxes, gamma srgb", "display flat"],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 88,
+  "confidence": "high",
+  "missing": [],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Rings are off-centre by a pixel or two; measure each ring's outer edge with boxes.py line h / v rather than assuming concentric. The arrows are 3-4 px heads: arrowSize small, filled."
+}

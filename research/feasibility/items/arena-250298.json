@@ -1,0 +1,22 @@
+{
+  "id": "arena-250298",
+  "bot": 4,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["1-bit & stipple"],
+  "what": "about 1,100 fixed black dots scattered evenly on light grey; a ring wave from the centre swells them into overlapping discs until black floods the frame, then a white hole opens at the centre and spreads (64 frames, 30 ms)",
+  "process": "dots that never move, each growing and shrinking with a radial wave of tone that travels outward, so an even stipple floods to solid and drains",
+  "systems": ["shader system: tone = a radial wave of (distance from centre - speed x phase) into a layer", "finish: stipple from that layer, spacing ~15 px, minSize ~1.5, size ~20 (discs overlap), gamma 0 so every dot stays present, jitter 0.85, animate 0, ink #202020 paper #f0f0f0", "display flat"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 82,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the wave's exact profile and timing (how fast the flood spreads, when the hole opens)", "tag": "wave-profile-fit", "kind": "analysis",
+      "smallest_addition": "the analyzer's radial profile per frame (it has one for the mean) so a keyed profile can be read off", "points": 4 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Trace: 64 frames at 33 fps, loop 63, pulse +-91 %, two tones #f0f0f0 / #202020 with anti-aliased edges, ~1,115 dots, median 5 px. Stipple drops dots whose rank beats the darkness; gamma 0 (pow(d, 0) = 1) keeps all of them and lets size alone follow the wave. Dot positions will differ (seeded), which the eye forgives. Alternatively strokes dots with x, y in a per table and a width formula."
+}

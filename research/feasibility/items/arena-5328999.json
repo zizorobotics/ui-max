@@ -1,0 +1,24 @@
+{
+  "id": "arena-5328999",
+  "bot": 10,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["toner & grit"],
+  "what": "Sheridan's 'Stretched Plant 2': a colour-copier print where one leafy sprig repeats along a diagonal from lower left to upper right, alternating red and cyan, its white oval leaves outlined; long red, blue and black lines run parallel and kink sideways in steps; grainy cyan and pink ground",
+  "process": "a sprig and a few threads on the copier glass are slid one step along a diagonal between the machine's colour passes, so each ink catches them somewhere new: one plant becomes a red-and-cyan procession, black where the inks overlap",
+  "systems": ["strokes + shape: one stand-in sprig (stem, oval leaves left white with an ink rim) drawn once into a layer", "post: collage (the sprig layer pasted 6-8 times along the diagonal, alternating ink red / cyan, blend multiply)", "collage fill sheets (cloud, grain patterns) in cyan and pink for the mottled ground, multiply", "strokes: the long kinked lines, one per ink, offset pairs", "post: copyGeneration or toner speckle per ink, misregister 2-4 px, blur 1.1", "display: flat"],
+  "start_from": ["telescope-copy"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the sprig's own shape (stem, branching oval leaves)", "tag": "line-art-trace", "kind": "tool",
+      "smallest_addition": "a centre-line and silhouette tracer for a region, so the one sprig is transcribed once and the process repeats it", "points": 6 },
+    { "need": "per-ink grain: each colour pass with its own mottle and coverage", "tag": "collage-layer-misregister", "kind": "engine",
+      "smallest_addition": "collage layer misregister and a per-layer copyGeneration (today the finish step and misregister act on the whole board), so each pass keeps its own plate", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "A clean process piece: draw the plant once and let the passes repeat it. Trace: full colour (chroma 0.05, colourfulness 79), soft edges (blur ~1.1), two_tone 0.54, no grain in flat areas. Inks: red ~#e8262a, cyan ~#2a9ad6, overlap near black; paper #e7e5e4. The dark left border is the copy's edge. Pencil signature bottom right is small: stand-in."
+}

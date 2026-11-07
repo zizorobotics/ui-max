@@ -1,0 +1,22 @@
+{
+  "id": "arena-14255254",
+  "bot": 6,
+  "family": "particle-matter",
+  "kind": "image",
+  "vibe": ["noir line", "colour bloom"],
+  "what": "3D particle-flow render: a few dozen thin glowing strands swing round an open ring on black, red on the left through magenta to blue and cyan on the right, a gap at top left, a faint reflection below.",
+  "process": "Particles launched round a tilted ring by a gentle flow leave their whole paths as a long exposure, coloured by age from red to cyan, glowing.",
+  "systems": ["particles: ring emitter (tangent velocity, few dozen to a few hundred), curlFlow + drag, colorOverLife red → magenta → blue → cyan", "trailField deposit with decay 1 (keep the paths), or world-space strokes with per-point colours computed by a script", "post bloom", "image system of the ring layer flipped y, blurred through a finish system, low opacity, for the floor reflection", "shape box with a radial navy gradient for the ground"],
+  "start_from": ["ring-ink"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 65,
+  "confidence": "low",
+  "missing": [
+    { "need": "a colour ramp along each generated path (red at its start, cyan at its end) without listing per-point colours", "tag": "colour-along-path", "kind": "engine",
+      "smallest_addition": "a strokes option colorAlong: { stops } that colours any path (generated or not) by its arc length", "points": 5 }
+  ],
+  "blocker": "the strands' bundling and strays are hand-tuned flow; the ring's exact swing is guesswork",
+  "used_trace": false,
+  "notes": "A still: capture a late frame of the simulation so the exposure is full. Keep strands thin (1-2 px) with bloom halos; the right side is denser and brighter. ring-ink is an unscored recipe (no reference) but has the ring emitter, curl, trail and bloom."
+}

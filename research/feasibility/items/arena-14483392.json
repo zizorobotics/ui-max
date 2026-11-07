@@ -1,0 +1,26 @@
+{
+  "id": "arena-14483392",
+  "bot": 3,
+  "family": "chroma-field",
+  "kind": "image",
+  "vibe": ["dust & smoke", "colour bloom"],
+  "what": "3D render: a tabletop carpeted with tiny beads seen at a low angle with shallow focus; the beads carry swirling marbled bands and eddies of violet, indigo, magenta, pink and gold, sharp across the middle and blurred front and back.",
+  "process": "Coloured beads are laid on a table and stirred like marbling ink, each keeping its colour, then shot low and close so only a band across the middle is in focus.",
+  "systems": ["particles: flat box emitter, ~2M beads; colour by an inline emit rule (domain-warped fbm through a 5-stop ramp: indigo, violet, magenta, pink, gold) or a fluid system's flow advecting a palette-by-noise birth for 60-100 frames, then frozen", "custom shade: glossy bead impostor (sphere shading, small highlight), sort depth; small height jitter", "camera: low preset, fov ~35", "particles into a layer, then a shader system blurring by distance from a horizontal focus band (tilt-shift), or an inline per-particle focus rule", "display aces; colour saturated (chroma mean 0.12)"],
+  "start_from": ["physarum"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "low",
+  "missing": [
+    { "need": "beads read as small lit glossy bumps", "tag": "lit-beads", "kind": "engine",
+      "smallest_addition": "a particle shade 'bead' (sphere impostor with highlight)", "points": 6 },
+    { "need": "strong macro depth of field (front and back blurred)", "tag": "depth-of-field", "kind": "engine",
+      "smallest_addition": "a per-particle focus option, or a dof post pass once particles write depth", "points": 6 },
+    { "need": "marbled bands as a birth colour (thin stretched bands, eddies), not noise blobs", "tag": "marbling", "kind": "engine",
+      "smallest_addition": "paletteBy: 'warp' (domain-warped noise with warp amount and octaves) on emitters, so marbled colour is data", "points": 4 }
+  ],
+  "blocker": "bead material and focus are inline; the exact swirl layout is not recoverable",
+  "used_trace": true,
+  "notes": "Still; trace: full colour, chroma 0.12, ramp share 0.52 (the blur), grain size 2.2 px, linearity 0.5. Calibration 'hard' piece. Near-black shows only in the deepest indigo eddies; gold is the lightest band. The focus band runs across the middle third."
+}

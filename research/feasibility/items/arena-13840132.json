@@ -1,0 +1,26 @@
+{
+  "id": "arena-13840132",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "link",
+  "vibe": ["dust & smoke", "scan & relief"],
+  "what": "Instagram still (render with type): a pale blue-white field of fine beads heaped into soft dunes shot like a macro landscape, one band in focus, foreground and far dunes blurred; 'PARTICLE BACKGROUNDS' and '01' run down the left in thin spaced capitals, a small striped logo bottom right.",
+  "process": "Fine powder settles into soft dunes and is shot through a macro lens close to the ground, so only one band of grains is sharp and the rest dissolves into pale haze.",
+  "systems": ["particles: a box emitter whose inline emit rule lifts each grain onto a fbm heightfield (dunes), a few grains thrown above as spray", "custom shade: small bright beads with a soft highlight; blend premultiplied, sort depth; shadow with low absorb for soft dune shading", "inline update rule for depth of field: sprite size and alpha from distance to a focus plane (bokeh), or particles into a layer and a shader system blurring by a screen-y band (tilt-shift)", "strokes: text generator, architect style, angle 90, letterSpacing wide, on measured boxes for the title and '01'", "shape: the striped square logo; glyphs or strokes text for its small letters", "display: aces, low contrast, pale blue grade"],
+  "start_from": ["smoke-fibres"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 52,
+  "confidence": "low",
+  "missing": [
+    { "need": "depth of field: one sharp band, heavy blur in front and behind", "tag": "depth-of-field", "kind": "engine",
+      "smallest_addition": "a focus option on particle systems ({ distance, range, maxBlur }: each sprite grows into a soft disc and fades by its circle of confusion), or a dof post pass once particles can write depth", "points": 10 },
+    { "need": "grains settled on a dune heightfield", "tag": "particles-on-sdf", "kind": "engine",
+      "smallest_addition": "an emitter shape 'heightfield' (a box over xz with y from fbm or an image) so dunes are data", "points": 3 },
+    { "need": "the thin geometric display face of the title", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "the strokes text generator's architect capitals are a close single-line stand-in", "points": 2 }
+  ],
+  "blocker": "the macro depth of field is half the look and has no system; it must be faked inline",
+  "used_trace": false,
+  "notes": "Only a preview still: no motion to match. Palette pale blue, white, grey-blue; contrast is very low (a bot will overshoot it: keep ambient high, absorb low). The sharp band runs diagonally across the upper middle; the bottom third is pure blur."
+}

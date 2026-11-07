@@ -1,0 +1,31 @@
+{
+  "id": "arena-4083588",
+  "bot": 2,
+  "family": "zine-flyer",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Scanned letter on demoscene stationery: the crackle-textured 'Scoopex' logo runs sideways up the whole left margin under a ram skull with curled horns; top right a tilted 'KARPOW' rubber stamp with a pencilled date; about 25 lines of grey pencil handwriting ('Hi Risk!'); a fold across the middle.",
+  "process": "A photocopied letterhead (pen-and-ink logo pillar with crackle fills and a ram skull) stamped with a rubber stamp, then written on by hand in soft pencil, folded for the post and scanned.",
+  "systems": [
+    "strokes text: the letter written with hands/tests/karpow-pencil.json (60 by eye after the capture fixes) on line boxes from hand.py find, the words read off the scan; width = pen.px, ink grey",
+    "strokes + shader: the Scoopex pillar as contour strokes with the crackle fills from a worley2 pattern clipped to the letter shapes; the ram skull as contour strokes and hatching (stand-in)",
+    "glyphs: KARPOW in a distressed heavy stand-in (Impact, grow) between two rules, turned ~-30 deg, with toner rough edges",
+    "post: paper (invert, white, fibre, a fold crease as a light line with a soft shadow, faint show-through), display: flat"
+  ],
+  "start_from": ["taste-rings-hands", "toner-mailer"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 45,
+  "confidence": "low",
+  "missing": [
+    { "need": "the logo pillar and ram skull: a detailed pen-and-ink drawing with crackle fills", "tag": "figure-drawing", "kind": "content",
+      "smallest_addition": "a contour tool that turns drawn ink into editable strokes and shapes; crackle as a named pattern (worley edges) for fills", "points": 15 },
+    { "need": "soft pencil grain: the captured copy writes solid where the pencil is grainy", "tag": "pencil-grain", "kind": "engine",
+      "smallest_addition": "strokes grain from the hand's recorded pen.grain (0.33 here): coverage broken by a paper-tooth noise", "points": 6 },
+    { "need": "letter slips in the captured hand ('tost')", "tag": "joined-script", "kind": "content",
+      "smallest_addition": "more captured lines (only 9 of ~25 are in karpow-pencil.lines.json)", "points": 3 }
+  ],
+  "blocker": "the left third is a detailed ink drawing; the handwriting reads but writes solid instead of grainy",
+  "used_trace": false,
+  "notes": "This reference has a captured test hand (hands/tests/karpow-pencil.json, 41 letters from 9 lines, check F 0.57). Capture again with all ~25 lines for more instances before writing. The writing is grey (pencil), not black; the stamp and logo are black toner. The page is 2550 x 3507: work at half size and keep the margins."
+}

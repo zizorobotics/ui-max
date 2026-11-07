@@ -1,0 +1,23 @@
+{
+  "id": "arena-1385328",
+  "bot": 5,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["flat editorial", "toner & grit"],
+  "what": "Charlesworth's erased front page: the Il Messaggero blackletter masthead with its two edizione straordinaria boxes and tiny price tables, everything else white, and one grey newsprint photo lower left (Moro under the Brigate Rosse banner).",
+  "process": "A newspaper front page is photostatted with every word below the masthead masked out, so only the masthead and the one photograph stay at their printed size and place on an empty sheet.",
+  "systems": ["shape: rules of the masthead, the photo box", "glyphs: Il Messaggero in a blackletter face, edizione straordinaria and the dateline line in Times bold on measured boxes", "strokes text or tiny glyphs: the 4 px tables as stand-in lines", "image + finish (copyGeneration or halftone, grey newsprint) for a stand-in photo; glyphs + shape star in circle for the BRIGATE ROSSE banner inside it", "display: flat"],
+  "start_from": ["telescope-copy"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 40,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the news photograph of a real person under the banner, the only image and the point of the work", "tag": "photo-content", "kind": "content", "smallest_addition": "none that is right: a stand-in grey newsprint photo; the banner lettering and star can be drawn into it", "points": 20 },
+    { "need": "a blackletter masthead face", "tag": "typeface-missing", "kind": "content", "smallest_addition": "check fontAvailable('Old English Text MT') (Office); else a traced mask of the masthead as a recipe file", "points": 6 },
+    { "need": "masthead price tables and fine print under 6 px", "tag": "tiny-writing", "kind": "content", "smallest_addition": "stand-in lines of tiny glyphs at the measured boxes", "points": 3 }
+  ],
+  "blocker": "the photograph's subject (a real person in a news photo) cannot be recreated, only stood in for",
+  "used_trace": false,
+  "notes": "Two thirds of the sheet is white, so layout alone scores something; keep the photo box at its exact size and place (x ~90-708, y ~500-1318 at 1144 x 1500). Weak recreation material: the work is an erasure of a found page and its one news photo."
+}

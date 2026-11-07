@@ -1,0 +1,26 @@
+{
+  "id": "arena-32412050",
+  "bot": 8,
+  "family": "chrome-logo",
+  "kind": "image",
+  "vibe": ["chrome & bevel", "pixel craft"],
+  "what": "Demoscene pixel logo (640x512, 2 px art pixels, 16 colours): 'rebels' as thick extruded block letters in khaki grey with a maze texture on their faces, standing on a pale tilted cog over a flat dark grey ground with a soft shadow.",
+  "process": "Fake 3D drawn pixel by pixel: block letters extruded down and left, shaded in a handful of flat tones from one tinted ramp, a maze texture laid on the faces, standing on one large machine part.",
+  "systems": ["image: a silhouette mask of the letters' front faces thresholded from the reference (as letters-possessed's logo-mask) into a layer @caps", "text3d mask '@caps' (depth ~0.35, bevel small, chamfer, matte material) turned a few degrees so the lower-left walls show", "shape: a gear (star or polygon with square teeth) into @cog; a second text3d mask '@cog' tilted back under the letters", "text3d floor for the contact shadow, dark grey ground", "post: gradientMap with the trace's 8 stops (#2f2f2e to #e9e9e2), then amiga with the reference's 16 colours on 2 px cells", "display flat"],
+  "start_from": ["interference", "letters-possessed"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 45,
+  "confidence": "low",
+  "missing": [
+    { "need": "the maze texture hand-drawn on the letter faces", "tag": "face-texture", "kind": "engine",
+      "smallest_addition": "text3d `face: { pattern | \"@layer\", scale }` (a texture on the front faces in face space), here a maze from a tiny automaton or a shader layer", "points": 6 },
+    { "need": "matching a hand-drawn fake 3D (extrusion direction, depth, the cog's tilt) with a real camera", "tag": "fake-3d-extrusion", "kind": "analysis",
+      "smallest_addition": "measure the extrusion vector from two front/back corner pairs and set rotate and depth from it; an orthographic camera option for text3d", "points": 5 },
+    { "need": "hand-placed tone areas instead of lit shading (pixel craft)", "tag": "hand-shaded-pixels", "kind": "content",
+      "smallest_addition": "amiga with the reference's 16 colours on 2 px cells; posterize the render to the ramp before quantizing", "points": 4 }
+  ],
+  "blocker": "a raytrace reads smoother and more regular than hand-placed tones and textures",
+  "used_trace": true,
+  "notes": "Trace: 2 px grid at phase (0, 0), 16 exact colours, one tinted duotone ramp (gradient stops ready for gradientMap). Process route assumed (as the chrome calibration did): about 45. A transcription route exists: pixelgrid.py reads all 16 colours exactly and a pixels system would reproduce it near 100, but that copies the picture rather than recreating it; see the report."
+}

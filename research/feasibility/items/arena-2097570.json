@@ -1,0 +1,24 @@
+{
+  "id": "arena-2097570",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "gif",
+  "vibe": ["signal & glitch"],
+  "what": "Glitched render loop: on grainy black, a stack of horizontal slabs of mixed thickness, lit cyan-white at the left and fading to grey and black at the right, with streaked ragged edges; the bottom slabs dim teal.",
+  "process": "A solid lit from the left is cut into horizontal slabs that each slide sideways by their own amount, as a video tear would, and every edge is streaked along the scan direction.",
+  "systems": ["shape (into layer 'solid'): the lit stack as boxes with linear gradient fills (#bfefff -> #5ab8e0 -> #3a3a3a -> black, left to right) and a lighter top face band per slab", "image systems: one per slab, src @solid, crop = the slab's band, offset x = a noise or keys driver per slab (out of step, settling back)", "post: drag mode strands angle 180 length ~40 (streaked edges), drag random short for the ragged left edges, silver mono grain amount ~1, crystals 4", "display: aces"],
+  "start_from": ["noise-smear"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 68,
+  "confidence": "medium",
+  "missing": [
+    { "need": "one layer cut into many bands that each move on their own, in one system", "tag": "layer-slices", "kind": "engine",
+      "smallest_addition": "image system 'slices' { rows: [[y0, y1], ...] | count, offset: a formula of i, n, phase } instead of one image system per band", "points": 3 },
+    { "need": "streaks that start at edges only (the slabs' faces stay clean while their ends smear)", "tag": "edge-smear", "kind": "engine",
+      "smallest_addition": "drag mask from an edge detector (a 'mask: edges' option) so the drag runs only off edges", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "60 frames at 30 ms (fps 33.3, 1.8 s), motion translate. Grain amplitude ~0.016 at 1 px: fine film grain over the black. Slab thickness varies 15-60 px; the top two thirds bright cyan, the bottom slab dim teal. Refuses warm colour and curves."
+}

@@ -1,0 +1,30 @@
+{
+  "id": "arena-375292",
+  "bot": 2,
+  "family": "line-geometry",
+  "kind": "image",
+  "vibe": ["paper & ink", "op & warp"],
+  "what": "Small photo of a hand-drawn chart on graph paper: eight circled row numbers at left, each row's crossing diagonals drawn alone in black beside them; the wide middle a dense diamond lattice of green, blue, violet, red, orange and yellow diagonals; handwritten colour and angle labels down the right.",
+  "process": "Each rule (a family of diagonals at one angle and spacing) drawn once in black, written out in words, and overlaid with all the others in coloured felt pen, so the lattice carries its own key.",
+  "systems": [
+    "strokes generate: grid (pale blue-grey) for the graph paper; the left margin's rule lines and eight circles with digits",
+    "strokes generate: hatch per colour family (green, blue, violet, red, orange, yellow) with angle and -angle (or cross) and its spacing, clipped to the middle rect, one system each, width ~1.2 px, blend multiply over the paper",
+    "strokes generate: hatch in black per row strip at left showing that row's rule alone",
+    "strokes text: the eight right-hand labels in style hand as stand-ins at ~4 px (GREEN 45 ANGLE ...)",
+    "post: paper light (white, slight warm light falloff for the photo); display: flat"
+  ],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 66,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the right-hand labels written at ~4 px", "tag": "tiny-writing", "kind": "content",
+      "smallest_addition": "hand-style stand-ins on the measured boxes", "points": 3 },
+    { "need": "felt-pen colour where lines cross (pens stack and darken, the green is wider than the rest)", "tag": "ink-stacking", "kind": "engine",
+      "smallest_addition": "paper with three-plus inks (inks: ['#..' x6] from several masks) so crossings darken like felt pen; today: blend multiply per system", "points": 2 }
+  ],
+  "blocker": "a small, dense picture: the lattice's exact angles and spacings decide whether the diamonds land where they do",
+  "used_trace": false,
+  "notes": "The lattice is periodic: measure one diamond per colour (angle from its sides, spacing from the repeat) and let hatch do the rest. The top row of large blue diamonds with green outlines is the clearest read: match it first. Green lines are thicker and lighter than the others."
+}

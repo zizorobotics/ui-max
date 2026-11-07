@@ -1,0 +1,26 @@
+{
+  "id": "arena-9601857",
+  "bot": 8,
+  "family": "editorial-poster",
+  "kind": "gif",
+  "vibe": ["type as matter", "op & warp"],
+  "what": "Screen recording of a type tool (720x720, 72 frames at 33 fps): on black, POST - SPACE in hairline condensed outline capitals repeats in mirrored rows that shrink and multiply toward the middle until tiny text forms an elliptical moire lens; sliders COLUMNWIDTH, ROWS, LETTERHOLDER, SLOPEFACTOR, TRACKING, LETSTROKE along the bottom.",
+  "process": "Each row repeats the same words more times at a smaller height toward the centre (heights falling by a slope factor, mirrored below), stretched to one column width, so type compresses into a lens, and dragging the sliders re-lays the rows.",
+  "systems": ["code piece (or a script writing one glyphs system per row): row k height h0 * slope^k, the phrase repeated n_k times and box-fitted to the column width, mirrored rows below", "glyphs: condensed face (Bahnschrift condensed light or Arial Narrow) with fill 0 and outline ~1.5 px for the hairline outlines; mode 'bitmap' for the tiny centre rows so they alias into moire as Processing's do", "keys drivers for ROWS and SLOPEFACTOR (the cursor's drags), the layout rebuilt per frame in the code piece", "shape + glyphs: the slider bars, values, labels and the NIGHTMODE toggle", "display flat"],
+  "start_from": ["talk-normal"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "low",
+  "missing": [
+    { "need": "rows of set type whose height and repeat count follow a rule (geometric heights, doubling repeats), re-laid per frame from a slider", "tag": "glyph-line-formulas", "kind": "engine",
+      "smallest_addition": "glyphs `each` formulas reading line and lines for scale, offset and stretch, plus a `repeat` count per line (text rebuilt only when the count changes)", "points": 6 },
+    { "need": "the original's moire inside the lens (tiny text point-sampled by Processing)", "tag": "tiny-text-moire", "kind": "engine",
+      "smallest_addition": "glyphs mode 'bitmap' at 1-4 px rows; match the lens's outline, accept a different interference inside", "points": 5 },
+    { "need": "the hairline condensed display face", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Bahnschrift condensed light outlined, box-fitted per row", "points": 3 }
+  ],
+  "blocker": "the lens's moire comes from how a different renderer drew tiny text",
+  "used_trace": true,
+  "notes": "Research trace: 72 frames at 33 fps, monochrome with 3 grey levels, strokes ~1.8 px, motion 'pulse' (the slider changes). TRAP: it reports 24 five-line staves: those are the tiny text rows, not a score; ignore. Slider values on screen: COLUMNWIDTH 600, ROWS 27 then 57, LETTERHOLDER 150, SLOPEFACTOR 0.50 then 0.47, TRACKING 0.30, LETSTROKE 1.50."
+}

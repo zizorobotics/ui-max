@@ -1,0 +1,22 @@
+{
+  "id": "arena-177496",
+  "bot": 6,
+  "family": "line-geometry",
+  "kind": "gif",
+  "vibe": ["noir line", "1-bit & stipple"],
+  "what": "1-bit code animation: several hundred single white pixels fill a disc, dense at the centre, lined up into about twenty curved spiral arms that turn rigidly.",
+  "process": "Drops land one per tick from a nozzle riding outward over a slowing turntable, so the dots line up into arms that multiply toward the rim, and the print spins.",
+  "systems": ["strokes dots: the drop list computed by a script (radius and angle per drop, arms ~16 → 32 outward)", "each: rotate '=360 * phase' about the measured centre (159.5, 127.5), 13.33° per frame, 27 frames at 10 fps", "post onebit or threshold; display tonemap none, dither 0", "or a code piece drawing rounded pixels on a source2d canvas (sketches/line-geometry/406-dot-swirl already does exactly this)"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 80,
+  "confidence": "medium",
+  "missing": [
+    { "need": "dots that land on whole pixels, as the 1-bit gif's do (anti-aliased dots thresholded at 0.5 vanish or double between pixels)", "tag": "pixel-snap", "kind": "engine",
+      "smallest_addition": "a dots option snap: 1 that rounds each dot to the pixel grid after its motion (1-bit art)", "points": 5 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Trace: 1-bit, single pixels, arm count rising 16→32 outward, rigid rotation 13.33° per frame, 27 frames at 10 fps. An existing code piece for this reference sits in sketches/line-geometry/406-dot-swirl (spin-art drip, Canvas2D, onebit); it has no recorded score. A golden-angle phyllotaxis reads close but gives Fibonacci arm counts, not 16→32."
+}

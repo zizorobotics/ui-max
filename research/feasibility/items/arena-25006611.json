@@ -1,0 +1,22 @@
+{
+  "id": "arena-25006611",
+  "bot": 6,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["noir line"],
+  "what": "A thick white circle split by a dashed horizontal diameter; eight thin straight chords cross it at shallow slants, each strung with small evenly spaced dots; Todd 1898 caption.",
+  "process": "Each passage across the disc is a straight chord with a dot at every equal step, so length is read by counting dots.",
+  "systems": ["strokes (gamma srgb): the circle (~4-5 px), the dashed diameter (dash ~10/6), eight chords (~1.2 px) between measured rim points", "strokes dots along each chord: first dot and step measured, the list computed by a script", "glyphs caption", "display flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 91,
+  "confidence": "high",
+  "missing": [
+    { "need": "the caption's grotesk face", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "a bundled open-licence grotesk loadable by glyphs", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Plate series. Dots are ~6 px discs at a constant step per chord; boxes.py boxes over a chord lists them directly."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "arena-4279939",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "gif",
+  "vibe": ["signal & glitch"],
+  "what": "Glitched video loop: side view of commuters walking over a zebra crossing; horizontal bands at foot level slip and smear sideways, so feet trail into long flat runners, a red handbag stretches into a slab, and the buildings behind blur into stripes.",
+  "process": "Horizontal bands of the frame are played a few frames behind the rest and smeared along the walk, so everything moving at foot level stretches into a runner and every step becomes a glide.",
+  "systems": ["shader system: stand-in street (asphalt, white crossing stripes, a building band) and walking figures as 2D capsule people moving left to right by keys", "code piece instead for the lag: ctx.history() ring of ~6 frames, rows inside the foot band read frame t - k", "post: drag mean angle 180 masked to the foot band and the building band, grade cool", "display: aces"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "not-yet",
+  "expected_score": 22,
+  "confidence": "high",
+  "missing": [
+    { "need": "the street footage (dozens of real commuters, coats, bags)", "tag": "video-footage", "kind": "content",
+      "smallest_addition": "a stand-in footage pack loadable as a frame sequence in documents", "points": 30 },
+    { "need": "bands of rows played at a delay (a frame ring read per row)", "tag": "time-displacement", "kind": "engine",
+      "smallest_addition": "a history system in documents: N past frames kept, rows or a mask read frame t - delay", "points": 6 }
+  ],
+  "blocker": "the content is street footage; there is nothing procedural to recreate",
+  "used_trace": true,
+  "notes": "32 frames at 70 ms (fps 14.3, 2.24 s), motion flow. Not recreation material without footage: the smear only reads because real people walk through it."
+}

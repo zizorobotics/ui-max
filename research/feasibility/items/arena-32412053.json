@@ -1,0 +1,24 @@
+{
+  "id": "arena-32412053",
+  "bot": 8,
+  "family": "chrome-logo",
+  "kind": "image",
+  "vibe": ["chrome & bevel", "pixel craft"],
+  "what": "Demoscene pixel logo (640x512): four tall, narrow script letters with salmon faces and deep red extrusions squeezed side by side into one small square block (about 200x170 px) in the centre of an otherwise empty near-black green screen.",
+  "process": "A short word is condensed until its letters overlap into one extruded emblem, faces lit salmon and walls in deep reds, left small in a large empty field so it reads as a seal.",
+  "systems": ["image: the salmon face silhouettes thresholded from the reference into a layer @faces (the hand-drawn script comes from the picture, not a font)", "text3d mask '@faces': depth ~0.4, round bevel, salmon matte face, `side` crimson-to-maroon material, turned a few degrees so the walls show to the right", "post: amiga with the reference's colours on 2 px cells; background #0f1c1a-ish (measure it)", "display flat"],
+  "start_from": ["letters-possessed"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 50,
+  "confidence": "low",
+  "missing": [
+    { "need": "overlapping letters as separate extrusions (the back letters' hidden parts are invented)", "tag": "fake-3d-extrusion", "kind": "analysis",
+      "smallest_addition": "extrude the union of the faces as one block and accept merged walls, or split the mask per letter by hand", "points": 6 },
+    { "need": "the fluent narrow script letterforms where the silhouette threshold fails (thin joins, overlaps)", "tag": "fluent-letterforms", "kind": "content",
+      "smallest_addition": "correct the traced mask with strokes (black strokes cut, white strokes add), as letters-possessed does", "points": 6 }
+  ],
+  "blocker": "a small hand-drawn emblem: the traced silhouette carries it, the drawn walls do not quite match a real extrusion",
+  "used_trace": false,
+  "notes": "No trace on file; the picture is clear: art pixels look 2 px, the field is one flat colour, so the comparer's numbers will flatter it (most pixels are ground). Judge by eye on the emblem. Process route assumed; pixel transcription would be near 100 as a copy."
+}

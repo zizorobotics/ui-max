@@ -1,0 +1,24 @@
+{
+  "id": "arena-32412064",
+  "bot": 8,
+  "family": "chrome-logo",
+  "kind": "image",
+  "vibe": ["chrome & bevel", "pixel craft"],
+  "what": "Demoscene pixel logo (412x332) in one mauve-sepia ramp on black: 'desire' in a bevelled stone plaque, each letter filled with a different pattern (knots, drops, bubbles), a bevelled pipe linking it to a lower frame that holds a realistic human eye, a drop hanging from that frame.",
+  "process": "A word plaque and a picture frame are drawn as bevelled stone joined by pipes, every surface hand-shaded in one ramp, so word and eye read as one machine.",
+  "systems": ["shape: the plaque and the eye frame as boxes with distance-gradient bevels (fill { distance: [0, 6], stops }) and speckle; the pipes as thick polylines with a cross gradient", "glyphs: 'desire' in a heavy rounded stand-in face, bevel by outline and glow, pattern fills from <pattern> (dots, bricks) via a shader layer clipped to the glyph layer", "image or a stand-in: the eye (no source of its own)", "post: gradientMap through the mauve-sepia ramp (sampled from the reference), amiga on its palette", "display flat"],
+  "start_from": ["interference"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 35,
+  "confidence": "low",
+  "missing": [
+    { "need": "a realistic hand-pixelled human eye (a quarter of the picture)", "tag": "painted-illustration", "kind": "content",
+      "smallest_addition": "none: a crude stand-in eye (ellipses, iris rings, lash strokes) caps it", "points": 15 },
+    { "need": "hand-drawn pattern fills inside each letter (knots, drops, bubbles)", "tag": "face-texture", "kind": "engine",
+      "smallest_addition": "glyphs `fill: { pattern, scale }` per glyph (the 17 bitmap fills inside set type) without a shader", "points": 5 }
+  ],
+  "blocker": "the eye is a drawing: content no process here makes",
+  "used_trace": false,
+  "notes": "Small picture, no trace; looks drawn at 1 px. One ramp everywhere: render in grey and map once. The plaque's speckle and bevel are easy; the eye and the knot fills are illustration. Pixel transcription would copy it, recreating nothing."
+}

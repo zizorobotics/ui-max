@@ -1,0 +1,24 @@
+{
+  "id": "arena-19801172",
+  "bot": 7,
+  "family": "particle-matter",
+  "kind": "gif",
+  "vibe": ["signal & glitch", "dust & smoke"],
+  "what": "Screen recording of a Unity game view: a LiDAR point cloud of a street on black, concentric scan rings on the floor around an empty centre, kerbs, walls, parked cars and people as point shells coloured purple near to red far; editor toolbar along the top.",
+  "process": "A spinning sensor fires rings of laser channels at a street; every return becomes a point coloured by its distance through a rainbow ramp, so the floor shows concentric rings and every object only the shell facing the sensor.",
+  "systems": ["particles (3D, camera fixed behind and above the sensor, fov ~60): one emitter per frame re-populated (reseed per scan), inline emit rule that sphere-traces a ray per particle (channel elevation x azimuth step) against an SDF street (ground plane, kerbs, two building walls, 8-10 parked car boxes, 2-3 capsule people, tree blobs) and places the particle at the hit", "inline update rule: colour = rainbow ramp of hit distance (purple -> blue -> cyan -> green -> yellow -> red)", "shade square, size ~1.5-2 px screenSpace, blend alpha", "glyphs: the toolbar line ('Display 1', 'Free Aspect', 'Scale', '1x', 'Maximize On Play', 'Mute Audio', 'Stats', 'Gizmos') in Segoe UI ~10 px, grey", "drivers: car and pedestrian positions as keys over the loop"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "medium",
+  "missing": [
+    { "need": "points born where a sensor's rays hit a scene (a LiDAR scan pattern)", "tag": "lidar-scan-emitter", "kind": "engine",
+      "smallest_addition": "emitter shape 'raycast' { origin, elevations [...], steps, scene: SDF primitives as data } plus a colour-by-distance rule (colorRamp over distance from a point)", "points": 10 },
+    { "need": "the street's own layout (which cars, walls, trees and people stand where)", "tag": "scene-layout", "kind": "content",
+      "smallest_addition": "author boxes and capsules by eye from frame 001; a depth-from-colour reading of the reference would place them", "points": 6 }
+  ],
+  "blocker": "no ray-hit emitter: the scan pattern and the scene are inline WGSL",
+  "used_trace": true,
+  "notes": "68 frames at 120 ms (fps 8.33). Colour is distance, so the ramp's stops can be read straight off the rings (innermost ring violet, then blue, cyan...). The empty centre is the sensor's own blind cone: no channel points steeper than ~-25 deg. The toolbar is 9-10 px UI type: glyphs fitted to measured boxes, not tiny-writing. Points are square, aliased, ~2 px: no bloom."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "arena-1791820",
+  "bot": 8,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["type as matter", "paper & ink"],
+  "what": "Screenshot of an 1873 front page (3000x1618): masthead, dateline, and five FREDERICK LOESER & CO. columns each holding a giant L built from small Ls, a centre spine of short rules, sparse small lines and one word built of small letters (SILKS, KID, BERLIN, BEAD, LACES), between columns of dense text.",
+  "process": "One ad template (a giant initial set from small copies of itself, a dashed centre spine, a built product word) is set five times side by side with only the word swapped, so the page reads as five banners.",
+  "systems": ["shape: column rules, the double rules under the masthead, the centre spines as stacks of short boxes", "glyphs (Times New Roman Bold stand-in): masthead, dateline, the ad headers and small centred lines on measured boxes", "glyphs (monospaced placement): each giant L and each built word as ASCII-art lines of its own small capital", "glyphs: the left and right text columns as stand-in lines at the measured pitch", "post: paper (white, slight grey speckle)", "display flat"],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 48,
+  "confidence": "low",
+  "missing": [
+    { "need": "the dense text columns at left and right (about a third of the picture)", "tag": "page-of-text", "kind": "content",
+      "smallest_addition": "stand-in lines in each measured column box; transcription or OCR for real words", "points": 10 },
+    { "need": "giant letters and words built from small letters only where a big letter is", "tag": "mark-grid-from-mask", "kind": "engine",
+      "smallest_addition": "glyphs `fillMask: \"@giant\"` (one small character on a grid inside a big-letter mask), so a built word is one item instead of typed ASCII-art rows", "points": 8 },
+    { "need": "the masthead's Clarendon-style roman and the small wood-type capitals", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Times New Roman Bold on measured boxes with grow for weight", "points": 4 }
+  ],
+  "blocker": "the template columns are reachable; the surrounding text is content",
+  "used_trace": false,
+  "notes": "Build one LOESER column as a group (a layer) and repeat it four times with the word swapped: the move is the repetition. Built words differ in width (KID vs BERLIN), so set each word's letter cells on the measured row. Grey speckle is light; no paper colour."
+}

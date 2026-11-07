@@ -1,0 +1,24 @@
+{
+  "id": "arena-1686887",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Scan of a printed cosmology diagram on cream paper: a thick spiral of octaves ticked like a ruler, split by a vertical 'INERTIA LINE' with dots at each crossing, plus-minus signs growing outward, an inset spiral of the inner octaves, lettered text boxes above and below, a serif caption.",
+  "process": "A draughtsman swings a compass in half-turns of growing radius to make the spiral, ticks it like a rule, pins it with one vertical line, letters the text boxes by hand and the page is printed on cream stock that shows the next page through.",
+  "systems": ["strokes: the spiral as half-circle arcs of growing radius (or the spiral generator), width ~3 px; ticks as short normals at computed arc-length steps; the inertia line; dots at the crossings", "strokes: plus-minus signs (bars and crosses) at growing sizes; the inset spiral and its box", "glyphs: Times New Roman Bold for the octave labels, Book Antiqua capitals for the caption; the two text blocks in a stand-in face, justified", "image: a mirrored faint text layer for show-through", "post: paper (cream tone, age 0.3, fibre)"],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 66,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the text blocks' 1920s hand-lettered text face", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "capture it as a hand with tools/hand.py (it is lettering, ~8 px caps) or accept a serif stand-in", "points": 6 },
+    { "need": "ticks along a curved path at even arc length", "tag": "path-ticks", "kind": "engine",
+      "smallest_addition": "a strokes option ticks: { every, length, side } on any path (normals at arc-length steps); today the bot computes them", "points": 2 }
+  ],
+  "blocker": "the two lettered text blocks (~120 words) in a face we do not have",
+  "used_trace": false,
+  "notes": "The spiral is built from semicircles about two alternating centres on the inertia line (a compass construction), not an Archimedean formula: fit radii from the crossings with the vertical line. Ticks get denser on the outer turns. Faint reversed text from the next page shows through everywhere: opacity ~0.06."
+}

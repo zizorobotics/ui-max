@@ -1,0 +1,24 @@
+{
+  "id": "arena-195589",
+  "bot": 6,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["noir line"],
+  "what": "Negative video still of a hand-marked score: two five-line staves across black, about thirty notes with sharps, flats and ledger lines, each inside a wobbly hand-drawn loop tagged with a handwritten number.",
+  "process": "Free-floating notes are engraved on two staves, then a hand rings each with a quick loop and writes a number beside it; the page is filmed as a negative.",
+  "systems": ["strokes staff generator (two staves, rect and spacing measured)", "strokes dots (tilted ellipses) for note heads, short paths for ledger lines (no stems)", "strokes text music signs {sharp} {flat} {natural} at each note", "handCircle per note (high wobble, overshoot) for the loops", "strokes text style hand (or a hand captured with hand.py) for the numbers", "post blur ~0.6 and silver grain for the video softness"],
+  "start_from": ["fan-notes"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 55,
+  "confidence": "low",
+  "missing": [
+    { "need": "about thirty free note heads, accidentals and ledger lines placed where the picture has them", "tag": "notation-transcription", "kind": "content",
+      "smallest_addition": "a boxes-style reader that lists note heads (filled blobs) and accidentals with their staff step, ready for notes or dots", "points": 10 },
+    { "need": "irregular bean-shaped loops drawn fast by hand (not near-circles)", "tag": "hand-loops", "kind": "engine",
+      "smallest_addition": "a handCircle option (or a 'loop' generator) that bends the loop toward a given ellipse or polygon of control points with wobble", "points": 4 }
+  ],
+  "blocker": "placing thirty hand-ringed notes and numbers is transcription; at 440x332 and blurred the numbers are readable but every loop has its own shape",
+  "used_trace": false,
+  "notes": "A Cage-style score filmed as a negative (soft, low resolution). The numbers are ~10 px, above the 6 px limit, so hand.py could capture them, but on a white-on-black blurred still that is untested. Notes have no stems or beams by refusal."
+}

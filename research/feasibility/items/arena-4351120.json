@@ -1,0 +1,19 @@
+{
+  "id": "arena-4351120",
+  "bot": 10,
+  "family": "pixel-1bit",
+  "kind": "image",
+  "vibe": ["pixel craft", "1-bit & stipple"],
+  "what": "1-bit pixel art: an upright wolf-headed beast with clawed hands spread and snout raised howls at a small hollow circle that hangs under a stat block of icons and pip rows; a 'VV' box bottom right",
+  "process": "a figure, a stat block and a ring are hand-placed in the same 4 px art pixels, so a mark of the interface doubles as the moon the beast howls at",
+  "systems": ["pixels: the beast, the stat block, the ring and the VV box as sprites at scale 4 (160 x 160 art px), ink black on white", "display: flat, onebit"],
+  "start_from": ["house-props-doc"],
+  "level": "values",
+  "verdict": "now",
+  "expected_score": 97,
+  "confidence": "high",
+  "missing": [],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Calibration 'easy' piece. Trace: exactly 2 colours, hard edges, pixel_grid 4 px at phase (0, 0). Trap: the trace hints 'swirling, curving structure: curl / flow field' (linearity 0.37); that is the figure's outline, not a flow: transcribe, do not simulate."
+}

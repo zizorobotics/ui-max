@@ -1,0 +1,22 @@
+{
+  "id": "arena-4084237",
+  "bot": 10,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["pixel craft", "1-bit & stipple"],
+  "what": "Scan of a black square demoscene sticker: a white pixel icon of a boxy compact computer whose screen shows one square-wave pulse; below, two rows of eight chunky pixel digits with slashed zeros, '00000D55' over '00002014'",
+  "process": "a small pixel icon and a 5 x 7 pixel font are printed white on a black vinyl sticker and scanned: the pixel grid survives, softened at the edges, with dust specks and glossy streaks from the scanner",
+  "systems": ["pixels: the icon as one sprite (transcribed), the six distinct digit glyphs as sprites placed with copies (scale ~8.6 px: the pixels system takes a fractional scale, nearest per document pixel)", "shape: the sticker as a black box with slightly rounded corners on white paper", "post: blur 0.7, silver grain, a few white specks (scatter or dots)", "display: flat"],
+  "start_from": ["house-props-doc"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 80,
+  "confidence": "medium",
+  "missing": [
+    { "need": "reading the art pixels off a scanned print: non-integer pitch (~8-9 px) and a slight tilt", "tag": "pixelgrid-scan", "kind": "tool",
+      "smallest_addition": "pixelgrid.py with a fractional k and a fitted rotation (or a --box mode that resamples one sprite's ink box to a given art size), so printed pixel art transcribes like screen art", "points": 8 }
+  ],
+  "blocker": "transcribing by eye: pixelgrid finds no grid in the scan",
+  "used_trace": true,
+  "notes": "Our trace: monochrome scan (#13191d black, chroma 0.01), medium edges (blur <= 0.7), pixel_grid size 1 (no grid found: the print is ~8.6 px per art pixel and slightly tilted). Trap: the trace hints 14 five-line staves; those are the digit rows. The content is tiny: one ~32 x 40 icon and 6 distinct glyphs (slashed 0, D, 5, 2, 1, 4); transcribe from zoomed crops and place with copies."
+}

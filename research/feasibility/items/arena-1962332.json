@@ -1,0 +1,33 @@
+{
+  "id": "arena-1962332",
+  "bot": 2,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["paper & ink", "colour bloom"],
+  "what": "Mixed-media collage: a cream sheet stained with grey, black, teal and rust washes, netted by straight cream paper strips and black hairlines, with black cut-paper coastlines laid on top and running past the sheet's edges onto the white ground.",
+  "process": "Wet dye pooled and wicked on a cream sheet, then straight paper strips and ruled hairlines glued across it, then black paper cut along a fractal coastline and pasted over everything.",
+  "systems": [
+    "shape: the cream sheet as a box inset on a white ground (slight shadow)",
+    "shader: fbm masks for three washes (r grey-black, g teal, b rust), drawn into a layer",
+    "finish: paper with inks [grey-black, teal, rust], per-ink bleed / spread, fibre; drawn into the image before the strips",
+    "strokes: about 70 straight cream strips (a 1 px darker stroke under a 3-4 px cream one) and about 25 black hairlines at opacity 0.3-0.6",
+    "image: the coastline silhouettes as a mask traced from the reference (threshold the black, keep the large components), filled black",
+    "display: flat"
+  ],
+  "start_from": ["chemigram-run"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 52,
+  "confidence": "low",
+  "missing": [
+    { "need": "watercolour wash texture: salt blooms, granulation, white spatter drops and dark drip spots inside the washes", "tag": "wet-wash-texture", "kind": "engine",
+      "smallest_addition": "paper gains per-ink granulate (pigment settling in the fibre) and salt (white starbursts where the wash is wet) plus a spatter emitter of drops", "points": 10 },
+    { "need": "fractal cut-paper coastlines without tracing the reference", "tag": "fractal-outline", "kind": "engine",
+      "smallest_addition": "shape polygon edge: { fractal: [depth, octaves, seed] } (midpoint displacement along the outline) so a bot can cut new coastlines", "points": 4 },
+    { "need": "the web of ~95 strips and hairlines placed as in the picture", "tag": "line-web-transcription", "kind": "analysis",
+      "smallest_addition": "an analyzer pass that returns long straight segments (Hough) with end points and widths, ready to paste as strokes paths", "points": 6 }
+  ],
+  "blocker": "the wash texture: half the picture is salt-bloomed, granulated watercolour that paper's bleed and run only approximate",
+  "used_trace": false,
+  "notes": "Trace the black coastlines from the reference (they are exact cut paper, the biggest read); threshold misses nothing but also catches the dark drip spots lower left, so keep only components over ~2k px. Draw the washes before the strips: strips are lighter than the wash, so they cannot go through the same paper step as ink coverage. Three coastlines cross the sheet's edges onto white: the white ground must be part of the frame."
+}

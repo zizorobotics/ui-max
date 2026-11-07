@@ -1,0 +1,26 @@
+{
+  "id": "arena-2034785",
+  "bot": 4,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["1-bit & stipple", "paper & ink"],
+  "what": "a textbook stipple plate in motion: ink-outlined dotted spheres fall onto a stack of soft wavy slabs, the slabs press flat into dark dotted strata and the pile settles into a striped mountain (223 frames, 20 fps)",
+  "process": "lit soft bodies drop, squash and compact under gravity, drawn every frame as pen stipple (dots denser in shadow) with an ink contour",
+  "systems": ["shader system: SDF spheres and wavy slabs (smooth union), heights and squash keyed over the loop, lit from the upper left, outline where |d| < 1 px", "finish or post: stipple spacing ~3 px, size ~1 px, minSize ~0.5, jitter 0.85", "strokes waves for the strata lines in the mountain", "display flat"],
+  "start_from": ["dither-ring"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 42,
+  "confidence": "low",
+  "missing": [
+    { "need": "the choreography: balls drop, flatten into layers, layers compact and harden into a mountain over 11 s", "tag": "shape-choreography", "kind": "engine",
+      "smallest_addition": "an sdf system as data: primitives with keyed params, smooth unions and a morph between shape lists (like the particles morph rule, for surfaces)", "points": 12 },
+    { "need": "stipple that rides moving forms instead of swimming in screen space (printLit is code-only)", "tag": "print-on-forms-doc", "kind": "engine",
+      "smallest_addition": "a print option on the instances and sdf systems (printLit stipple, hatch, outline as data)", "points": 6 },
+    { "need": "the plate's drawn character: uneven outline weight, dots clustered along contours", "tag": "fluent-letterforms", "kind": "content",
+      "smallest_addition": "stroke tremor and pressure on SDF contours exported as paths; a contour-density term in stipple", "points": 4 }
+  ],
+  "blocker": "the eleven-second change of form (fall, squash, compaction, mountain) has to be authored as keyed SDF code",
+  "used_trace": true,
+  "notes": "Trace: not 1-bit (soft 1.9 px edges), translate 2.1 px/frame (the falling), no loop found; it is long (223 frames), so capture spot frames across the whole run. Calibration role 'hard'. Screen-space stipple with animate 0 makes falling balls slide under fixed dots: re-scatter each frame (animate 1) reads closer to a drawn-per-frame plate."
+}

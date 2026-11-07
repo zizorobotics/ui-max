@@ -1,0 +1,22 @@
+{
+  "id": "arena-23225891",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "link",
+  "vibe": ["dust & smoke", "noir line"],
+  "what": "TouchDesigner GLSL render, still preview: on black, a dense cloud of fine white grains forms translucent veils twisting into a rough three-lobed swirl, bright creases where the veils fold edge-on, faint blue and amber fringes at the edges.",
+  "process": "Fine grains spread as thin sheets are twisted by a smooth flow, and because they add up as light, every place a sheet turns edge-on draws itself as a bright line.",
+  "systems": ["particles: 1-2M grains born on 2-3 thin discs or a shell (sheets), rules vortex about two axes plus curlFlow at low frequency (smooth, so the sheets stay sheets), drag", "blend additive, shade point or soft with tiny size (screenSpace 0.4-0.6 px), colour [0.8, 0.82, 0.85] low alpha; mode streak short for the threads", "post: lens (chroma 0.006) for the blue and amber fringes, bloom very low, silver light grain", "display aces"],
+  "start_from": ["ring-ink"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 68,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the exact three-lobed twist (a 'propeller' deformation) of the original", "tag": "sculpt-form", "kind": "content",
+      "smallest_addition": "none: a vortex per lobe placed by eye", "points": 5 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Only a preview still (the post is a video). Glowing additive grains are the engine's strong suit: edge-on brightening comes for free with additive sheets. Keep the flow low-frequency or the sheets turn to noise. 640x640."
+}

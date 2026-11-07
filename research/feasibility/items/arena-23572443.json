@@ -1,0 +1,24 @@
+{
+  "id": "arena-23572443",
+  "bot": 9,
+  "family": "editorial-poster",
+  "kind": "image",
+  "vibe": ["op & warp", "flat editorial"],
+  "what": "A Japanese festival poster: a patchwork of ~25 overlapping rectangles, each a crop of black rays from a centre off the tile over pink, orange, red, purple or ochre; one small square holds a burst's centre, one tall tile is blue sky with airbrushed clouds; a black band below carries the festival's Japanese text.",
+  "process": "Crops of striped sunbursts with scattered centres are pasted edge to edge like a collage of cut paper, so the rays clash in every direction, and one tile is swapped for a flat picture of sky.",
+  "systems": ["shape: per tile a colour box plus its ray wedges clipped to the tile (polygons written by a small script from measured rect, centre, ray count and phase)", "shape: the sky tile as a linear gradient with clouds as feathered ellipses and a violet underside", "shape: the black band; glyphs: the Japanese lines in a system Japanese face (Yu Gothic / Meiryo) on measured boxes", "display: flat, gamma srgb"],
+  "start_from": ["kunst-tunnels", "talk-normal"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 64,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a sunburst confined to its tile (shapes cannot clip to a rect)", "tag": "shape-clip", "kind": "engine", "smallest_addition": "a clip: rect | polygon key on any shape (rays inside a box become one shape instead of 20 clipped wedges)", "points": 5 },
+    { "need": "each tile's burst centre, ray count and phase must be measured by hand for ~25 tiles", "tag": "local-convergence", "kind": "analysis", "smallest_addition": "boxes.py or analyze.py: convergence per region (inside a given rect), returning centre, ray count and duty", "points": 5 },
+    { "need": "the Japanese title face and the small body lines", "tag": "typeface-missing", "kind": "content", "smallest_addition": "a system Japanese face fitted to measured boxes (the manual lists no CJK fonts: check Yu Gothic / Meiryo)", "points": 2 },
+    { "need": "airbrushed clouds with violet shading in the sky tile", "tag": "airbrush-clouds", "kind": "content", "smallest_addition": "feathered ellipses with a violet gradient underside, placed by eye", "points": 2 }
+  ],
+  "blocker": "measuring ~25 overlapping tiles (rect, colour, burst centre, ray count) fills the 30 minutes; misplaced tiles move the region map",
+  "used_trace": false,
+  "notes": "Printed poster scan (600 x 843): flat colours with slight print grain; rays are black over the tile colour, duty near 0.5, centres often outside the tile. Tiles overlap: draw them in the poster's stacking order (later tiles cut earlier ones). The small square with the visible burst centre (pink, lower middle) is the anchor to measure first. Text band ~70 px tall at the bottom."
+}

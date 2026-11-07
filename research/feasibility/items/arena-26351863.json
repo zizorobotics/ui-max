@@ -1,0 +1,28 @@
+{
+  "id": "arena-26351863",
+  "bot": 4,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["1-bit & stipple", "paper & ink"],
+  "what": "a phone photo of a book page, 'fig 6': three dot-matrix plots, a disc of wandering dotted loops, a disc of dense radial hatched fans, and a big flower of ~16 tapered hatched petals overlapping round a ringed centre with tiny labels at the tips; two typed lines top right",
+  "process": "a pen plotter or dot-matrix printer lays each petal of a flattened surface as a hatched wedge of dotted lines, overlapping like film so stacked petals print darker, and the page is photographed",
+  "systems": ["strokes generate hatch clipped to each petal polygon (one angle per petal, spacing ~4 px, blend additive so overlaps darken, dash [0.6, 1.4] round caps for the printer dots)", "strokes rings and rays dotted for the ringed centre and spokes", "strokes flow or noise contours (dotted) clipped to a disc for the loops plot", "strokes rays per wedge for the radial-fan disc", "strokes text for 'fig 6' and the two typed lines on measured boxes", "post: paper (grey tone, light falloff toward the right, skew), blur 0.6", "display flat"],
+  "start_from": ["fan-notes"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 58,
+  "confidence": "low",
+  "missing": [
+    { "need": "the dot-matrix line itself: every line a row of overlapping printer dots on a fixed pitch", "tag": "dot-matrix-print", "kind": "engine",
+      "smallest_addition": "a strokes 'printer' pen: dots at a fixed pitch along each path, snapped to a dpi grid, with ribbon ink variation", "points": 5 },
+    { "need": "tiny labels at the petal tips and axis ends (unreadable at this size)", "tag": "tiny-writing", "kind": "content",
+      "smallest_addition": "stand-in scribbles of the right length on measured boxes", "points": 3 },
+    { "need": "the photographed page: keystone, page curl and falling light", "tag": "page-photo", "kind": "engine",
+      "smallest_addition": "a 4-corner perspective transform on the image system plus paper light", "points": 3 },
+    { "need": "16 overlapping petals placed and angled as in the plot: a lot of measuring", "tag": "dense-diagram-authoring", "kind": "tool",
+      "smallest_addition": "boxes.py tracing each petal's outline as a polygon from a dark-region mask", "points": 6 }
+  ],
+  "blocker": "authoring three dense plots (16 petals with their own hatch angles, two filled discs) within 30 minutes",
+  "used_trace": false,
+  "notes": "Phone photo at 2598 x 2196: work at half size. The convergence point of the flower's spokes is the analyzer's job (run analyze.py with the file path and -o). Overlaps must stack (additive coverage into paper), otherwise the film-like darkening is lost. The left discs carry little weight by eye; the flower decides the score."
+}

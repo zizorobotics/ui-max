@@ -1,0 +1,22 @@
+{
+  "id": "arena-4351174",
+  "bot": 10,
+  "family": "pixel-1bit",
+  "kind": "image",
+  "vibe": ["pixel craft", "1-bit & stipple"],
+  "what": "1-bit pixel art like a woven rug, mirrored top to bottom: two columns of three hatched figures in headdresses lying sideways, stepped checkerboard pyramids, zigzag bands, triangles, fishbone arrows, a circle at the left edge and diamond borders; cropped at the right",
+  "process": "the pixel grid is treated as a loom: stepped diagonals, a mirror fold about the horizontal centre and banded borders of tiny repeated motifs follow weaving rules",
+  "systems": ["pixels: one sprite at scale ~2.735 (the pixels system takes a fractional scale), transcribed from a resample at the measured pitch; or said as structure: mirrorY about the centre, the figures and pyramids as copies, checker pyramids and zigzag bands as where rules", "post: blur 0.3 (the reference is a resampled JPEG)", "display: flat"],
+  "start_from": ["house-props-doc"],
+  "level": "values",
+  "verdict": "close",
+  "expected_score": 74,
+  "confidence": "low",
+  "missing": [
+    { "need": "reading art pixels at a non-integer pitch: the art is scaled ~2.735 px per art pixel (measured: zigzag stripes 5.5 / 8.2 px = 2 / 3 art px, checker blocks 68.4 px = 25 art px), so pixelgrid.py finds no grid and takes only an integer --k", "tag": "pixelgrid-scan", "kind": "tool",
+      "smallest_addition": "pixelgrid.py with a fractional k (fitted from edge spacings) and phase, sampling each art pixel's centre and thresholding to two colours", "points": 18 }
+  ],
+  "blocker": "pixelgrid.py cannot read a fractional pitch; the bot must measure the pitch and write its own resampler, or say the rug by structure",
+  "used_trace": true,
+  "notes": "Our trace: monochrome JPEG, medium edges (1.6 px), pixel_grid size 1 (none found). Pitch measured with boxes.py line: ~2.735 px (about 395 x 440 art px). Trap: the trace hints 70 five-line staves in 56 systems and '3 flat grey levels: posterize 3': both are hatching and JPEG, ignore. The mirror fold and the repeated figures are real structure worth saying as data."
+}

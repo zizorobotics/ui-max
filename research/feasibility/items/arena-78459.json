@@ -1,0 +1,27 @@
+{
+  "id": "arena-78459",
+  "bot": 2,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Cardew's Treatise page: under a ruled line numbered 2, 8, 3, two overlapping circles hold a bass clef, two flats and a note; a thick bent line and short staff lines run out of them into open brackets; a shallow arc mid-page, crossing hairlines top right; two empty staves below.",
+  "process": "A draughtsman's ink drawing with compass and ruler: a circle as a window onto a scrap of ordinary notation, its lines leaving the circle as bare strokes and brackets; offset-printed.",
+  "systems": [
+    "strokes: the top rule, two circles (one thin, one with a heavy arc), the thick bent line (~3 px, round corner), the short staff lines and the bracket polylines, the shallow arc, the crossing hairlines",
+    "strokes text: {bass}, two {flat} and a note head (dot plus stem) inside the circle on the staff grid; the numbers 2, 8, 3 in a serif stand-in",
+    "strokes generate: staff rows 2, lines 5, no clef, for the empty staves",
+    "post: paper (invert, white); display: flat"
+  ],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 82,
+  "confidence": "medium",
+  "missing": [
+    { "need": "clean line art read off the page as data", "tag": "line-art-vectorize", "kind": "tool",
+      "smallest_addition": "a centre-line tracer returning lines, arcs and circles with widths", "points": 4 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Few elements, all primitives: the lettering's music signs ({bass}, {flat}) sit on a cap height of one staff, so size them to the circle's little staff. The heavy line turns a rounded corner (smooth: 'corners' with a small tension). Leave the page's wide white space."
+}

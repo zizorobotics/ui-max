@@ -1,0 +1,24 @@
+{
+  "id": "arena-1800008",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "embed",
+  "vibe": ["paper & ink"],
+  "what": "A video frame (480x360, pillarboxed) of a square painting: a grey band outlined in ochre folds back and forth down a cream canvas, black strokes, wedges and dots run along each fold, ochre bars and grey shards float at the edges, pale lilac inside the band.",
+  "process": "A painter lays a grey ribbon zigzagging down the canvas, edges it in ochre, then brushes black bars, wedges and dots along each fold like notation on bent staves.",
+  "systems": ["shape: the band as one smooth polygon (~20 points) with an ochre stroke align outside and a grey fill; lilac patches with feather and multiply; ochre bars and grey shards as polygons", "shape or strokes: ~50 black wedges, bars and dots (polygons, tapered strokes)", "shader system: noise mottling inside the band for the painted surface (or paper age/foxing)", "shape: black pillarbox bars; post: paper (cream tone, fibre), slight blur and JPEG softness"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 50,
+  "confidence": "low",
+  "missing": [
+    { "need": "dozens of free-form black marks and the band's folds, placed by eye", "tag": "line-tracing", "kind": "tool",
+      "smallest_addition": "a vectoriser that turns each colour region of the picture into shape polygons (posterise, then trace outlines)", "points": 12 },
+    { "need": "the painted surface: brush streaks and uneven coverage in the grey and cream", "tag": "paint-texture", "kind": "engine",
+      "smallest_addition": "a shape fill option 'paint' (directional brush streaks, coverage noise, dry edges) or a canvas preset for paper", "points": 6 }
+  ],
+  "blocker": "a painting of many free-form marks: composition by eye from a 480x360 frame",
+  "used_trace": false,
+  "notes": "Only one frame of the video is known (a still painting over audio), so recreate the still and hold it. The preview is low-res JPEG: the marks' edges are soft; do not over-sharpen. Not notation in the engine's sense (no staff or notes generator applies)."
+}

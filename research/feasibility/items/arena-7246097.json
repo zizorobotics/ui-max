@@ -1,0 +1,22 @@
+{
+  "id": "arena-7246097",
+  "bot": 6,
+  "family": "fourth-wall",
+  "kind": "image",
+  "vibe": ["noir line", "op & warp"],
+  "what": "Screenshot of a wireframe cloth: a square phosphor-green grid of about 30 by 30 cells on black, stretched flat at three corners while the fourth is gathered into a tight twisted bunch with long fold ridges running from it.",
+  "process": "A square cloth pinned at three corners has its fourth corner gathered and twisted, and the mass-spring grid settles into folds that run from the knot.",
+  "systems": ["code piece: Verlet mass-spring cloth on the CPU (31x31 points, structural and shear springs, three pinned corners, the fourth pulled toward a point and twisted)", "world-space strokes of the settled rows and columns, green #2b5b3b-ish, ~2.3 px", "camera fixed (measured view), post blur ~0.5", "display flat"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 70,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a cloth (mass-spring grid) as a system", "tag": "cloth-sim", "kind": "engine",
+      "smallest_addition": "a 'cloth' document system (grid size, pins, pulls with drivers, iterations) whose rows and columns feed a strokes system", "points": 6 }
+  ],
+  "blocker": "the fold pattern depends on the pull; matching the twisted bunch at lower left takes a few rounds",
+  "used_trace": true,
+  "notes": "Calibration role 'easy'. Trace: duotone #295a39 → #000000 (gradient stops for gradientMap), strokes 2.3 px, medium-soft edges (0.48, 2.5 px): a video-grab softness. About 30 cells each way."
+}

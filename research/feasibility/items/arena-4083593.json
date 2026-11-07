@@ -1,0 +1,21 @@
+{
+  "id": "arena-4083593",
+  "bot": 5,
+  "family": "zine-flyer",
+  "kind": "image",
+  "vibe": ["flat editorial"],
+  "what": "A scanned green-ink sticker sheet: top row three identical Hitmen in a fat brush script in thick ruled frames; bottom row three identical HITMEN in tall condensed flared capitals, the H standing taller with 1996 tucked above the other letters.",
+  "process": "One name is lettered in two opposite faces, a fat brush script and tall condensed flared capitals, each boxed in a thick rule and printed three times in one green ink as a sticker sheet, then scanned.",
+  "systems": ["shape: six thick frame strokes (~13 px, green), white ground", "glyphs: Hitmen in a heavy script stand-in with grow, HITMEN per letter on measured boxes (H taller), 1996 in a light flared face; one sticker authored, then drawn three times (a layer and image systems with offsets)", "post: slight ink unevenness and scan softness", "display: flat"],
+  "start_from": ["talk-normal"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 64,
+  "confidence": "low",
+  "missing": [
+    { "need": "the fat brush script of Hitmen and the condensed flared capitals of HITMEN (display letterforms)", "tag": "fluent-letterforms", "kind": "content", "smallest_addition": "check fontAvailable('Brush Script MT'), 'Onyx', 'Copperplate Gothic Light' (Office); or trace one sticker's letters into a mask kept in the recipe folder and draw it three times", "points": 18 }
+  ],
+  "blocker": "the two lettering styles are the whole content",
+  "used_trace": false,
+  "notes": "The three copies in each row are identical: author one sticker into a layer and place it three times with image systems (offsets measured; the scan shifts them by a few px). Green #1aa05a-ish on white. With a traced letter mask this is an 85."
+}

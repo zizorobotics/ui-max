@@ -1,0 +1,24 @@
+{
+  "id": "arena-14871647",
+  "bot": 4,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["1-bit & stipple"],
+  "what": "a chunky 8x8-Bayer-dithered torus turning once about its vertical axis, black on putty grey, 54 frames",
+  "process": "a torus lit from the lower left is raymarched at ~77 px across, then screened through an 8x8 Bayer lattice and enlarged so each cell is 7-9 px",
+  "systems": ["shader (raymarched torus, one light, no ambient)", "post: errorDiffuse kernel bayer scale 7.79 ink #000 paper #b4ae9e", "post: blur 0.25", "display: tonemap none, dither 0"],
+  "start_from": ["dither-ring"],
+  "level": "recipe",
+  "verdict": "now",
+  "expected_score": 86,
+  "confidence": "high",
+  "missing": [
+    { "need": "the gif's soft resampled cell edges and its 7-colour edge blends exactly", "tag": "upscale-softness", "kind": "engine",
+      "smallest_addition": "a pixelScale step with a bilinear option (render at 77 px, enlarge with the gif's filter) instead of blur 0.25", "points": 2 },
+    { "need": "the exact light direction and phase per frame (region map 0.70)", "tag": "light-fit", "kind": "analysis",
+      "smallest_addition": "the analyzer fitting a lit primitive's light vector and phase from the dark-side share per frame", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "This is the dither-ring recipe's own reference (verified 0.865; region 0.70). Reuse it as is; tune only the light vector and the start phase against frames 1, 7 and 14 (the slit). Keep display tonemap none and dither 0; drop the blur for a pure two-colour gif."
+}

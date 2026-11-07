@@ -1,0 +1,30 @@
+{
+  "id": "arena-35125531",
+  "bot": 2,
+  "family": "particle-matter",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Holger Lippmann's DRAW2 (another source): thousands of looping lines on white form a plum sky with tight white cloud scribbles, a pale lilac band, and a yellow-olive field of wide loose loops with knotted red tangles at left; loops spill past the rectangle.",
+  "process": "Pen walkers over a source photo whose turning tightens where the photo has detail and loosens where it is even, each line coloured from the photo, so clouds and red flowers knot while the field stays open.",
+  "systems": [
+    "strokes: ~3000 wandering paths from a script: random walk with momentum whose turn rate and step follow the local detail (gradient magnitude) of a blurred copy of the reference; color per path sampled at its start",
+    "a second, smaller set of tight knots seeded where the reference is red or white (clouds, flowers)",
+    "glyphs: the grey credit line; display: flat with gamma 'srgb' on the strokes"
+  ],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "low",
+  "missing": [
+    { "need": "strokes coloured from an image where they pass", "tag": "image-sampled-color", "kind": "engine",
+      "smallest_addition": "strokes colorFrom: '@image' (sample at start / mean / per point)", "points": 6 },
+    { "need": "loops that knot where the picture has detail and open where it is even", "tag": "wander-paths", "kind": "engine",
+      "smallest_addition": "strokes generator wander with turn and step read from a layer (turnFrom: '@detail'), so loop size follows the source", "points": 5 },
+    { "need": "the source photograph", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a blurred copy of the reference as the colour and detail source", "points": 3 }
+  ],
+  "blocker": "the knots' placement (white cloud scribbles, red tangles) is what reads, and it comes from the hidden photo's detail",
+  "used_trace": false,
+  "notes": "Same piece as arena-35125528 and arena-35125536 with a different source and denser white knots: build one generator script and reuse it. Detail-driven turning is the move here: the white cloud knots are tight loops of 5-15 px, the field's loops 60-150 px."
+}

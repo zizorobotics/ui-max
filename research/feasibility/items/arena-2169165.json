@@ -1,0 +1,32 @@
+{
+  "id": "arena-2169165",
+  "bot": 2,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink", "flat editorial"],
+  "what": "Poster: a grey crayon line strings 'less 少', 'is', 'more 多', 'more or less' with specks, one big dot, a scatter of dots and a scribbled solid disc around a typeset gallery poster (a pale grooved painting with a red loop), a small teal painting and a card with a pen Venn diagram.",
+  "process": "A typeset poster and two photographed paintings pasted on a pale sheet, then a wax crayon drawn round them in one continuous line, writing the motto and pressing dots whose count says less or more.",
+  "systems": [
+    "strokes text: the crayon words written with hands/tests/less-is-more-crayon.json (pick typical) on the word boxes it holds; the connecting line as one smooth path with tremor and taper",
+    "strokes dots: specks, the big dot and the scatter; strokes generate: scribble (dense loops) for the solid disc",
+    "glyphs: the poster's type in an Arial stand-in on measured boxes (names, dates, address, YveYANG)",
+    "shape + strokes generate: flow (fine spacing) over pale blocks for the grooved painting, a red handCircle-like loop; the teal painting as a crosshatch stand-in; the Venn card as a pale box with two pen ovals and two hand-style words",
+    "post: paper light (off-white, no bleed); display: flat"
+  ],
+  "start_from": ["taste-rings-hands", "talk-normal"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 55,
+  "confidence": "low",
+  "missing": [
+    { "need": "wax crayon grain: the line breaks into grey speckle on the paper's tooth (the captured copy is a clean line)", "tag": "pencil-grain", "kind": "engine",
+      "smallest_addition": "strokes grain: { amount, scale } from a paper-tooth noise, driven by the hand's recorded pen.grain", "points": 7 },
+    { "need": "the two photographed paintings (pale fingerprint grooves, the teal crackle)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "process stand-ins: flow lines over pale blocks with relief for the big one; a pattern fill for the teal one", "points": 6 },
+    { "need": "the poster's neo-grotesk face", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Arial stand-in fitted to boxes with grow; install a neo-grotesk", "points": 2 }
+  ],
+  "blocker": "crayon grain and the painting photos: the hand reads but the material and the large painting are stand-ins",
+  "used_trace": false,
+  "notes": "This reference has a captured test hand (hands/tests/less-is-more-crayon.json, 72 by eye after the capture fixes, 少 and 多 included): copy it into the piece and write each word on its own box. The disc is a dense scribble, darkest at its centre, edges ragged. The big painting fills a third of the poster: its fine concentric grooves read best as a flow-line field, not as a flat fill."
+}

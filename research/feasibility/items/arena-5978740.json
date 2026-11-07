@@ -1,0 +1,24 @@
+{
+  "id": "arena-5978740",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "image",
+  "vibe": ["signal & glitch", "1-bit & stipple"],
+  "what": "Digital illustration: a rounded TV-screen shape with wobbly edges on black, filled with wavy worm-like lines in lavender on blue-violet with pink and cyan fringes; a face in three-quarter view surfaces where the lines bend and darken, beside dark vertical bands.",
+  "process": "A TV still is redrawn as one field of short vertical worms that swell, thin and bend along its edges, so the face only appears through the field's density and direction, then printed in two inks slightly out of register inside a hand-cut screen shape.",
+  "systems": ["shader system 'still': stand-in tone field (three-quarter face: brow, socket, nose, cheek, jaw; dark doorway bands at right) into a layer", "shader system: worm field = threshold(sin(x * k + phase(x, y)) + tone bias), phase from fbm stretched vertically plus the still's gradient (lines bend at edges), broken by a second noise", "post: gradientMap stops #3a40a0 blue-violet -> #c8c0f0 lavender, misregister (pink and cyan fringes ~2 px), silver grain 0.06 at 1.3 px", "shape: the screen as a rounded box with edge wave (wobbly hand-cut outline) as a mask over black", "display: flat"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 48,
+  "confidence": "low",
+  "missing": [
+    { "need": "a worm or line field steered by an image (density from tone, direction bending at its edges)", "tag": "worm-line-field", "kind": "engine",
+      "smallest_addition": "reaction system 'vary' and anisotropy read from a layer ('@still' sets feed/kill and a diffusion direction), or hatch 'break' (lines cut into worms by noise) with direction from the image gradient", "points": 8 },
+    { "need": "the TV still's face (likeness, the doorway behind)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a stand-in portrait pack; the worm field abstracts it, so blobs stand in fairly", "points": 12 }
+  ],
+  "blocker": "the worm field steered by a picture is hand WGSL, and the picture is a photograph",
+  "used_trace": true,
+  "notes": "1792 x 1412. Trace: line-like marks ~9.5 px median (p10 4.3), linearity 0.55, parallel 0.79, edges 0.70, grain 0.064 at 1.3 px, 10 colour clusters. The worms run mostly vertical and break every 10-30 px; the face is darker and more curved. The screen's edge is hand-drawn: a rounded box with a low wave, not a perfect rectangle."
+}

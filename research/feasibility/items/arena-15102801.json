@@ -1,0 +1,26 @@
+{
+  "id": "arena-15102801",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "image",
+  "vibe": ["dust & smoke", "flat editorial"],
+  "what": "3D render: on a pale mint ground, hundreds of rectangular blocks in orange, navy, white and teal swirl in one curling stream from a thin tail at the lower left to a dense mass at the right, motion-blurred and threaded with thin orange and yellow lines.",
+  "process": "Solid blocks are swept along one curl current and photographed with a slow shutter, so heavy flat-coloured boxes smear along the flow while hairline streaks trace it.",
+  "systems": ["code piece: points along a curl stream computed in setup with ctx.noise.curl3 (a seeded tail widening into a mass)", "instances: mesh box, 3-4 systems (orange, navy, white, teal) at those points, orient by curl flow, streamline steps 3-5 overlapping for the smear, flat-ish lighting (key from the front, high ambient)", "particles: thin hairlines in orange and yellow, mode streak (long fibres, max 30+), blend alpha over the light ground, following the same curl", "post: drag mode mean along the stream's mean angle, masked to the blocks layer, for the motion blur", "background '#e6fbf6'; display flat-ish (aces low contrast)"],
+  "start_from": ["glossy-lattice-cube", "flow-lattice-cube"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "low",
+  "missing": [
+    { "need": "blocks of many sizes and per-block colours from a palette in one system", "tag": "instance-variation", "kind": "engine",
+      "smallest_addition": "instances take sizeJitter [min, max] and palette + paletteBy (random | noise) like emitters", "points": 5 },
+    { "need": "motion blur of solid instances along their flow", "tag": "motion-blur", "kind": "engine",
+      "smallest_addition": "instances blur: { shutter, samples } drawing each instance smeared along its flow direction, or a velocity-buffer blur post", "points": 6 },
+    { "need": "instances placed along one stream (a tail that widens into a mass)", "tag": "stream-placement", "kind": "engine",
+      "smallest_addition": "instances at: { stream: { from, steps, spread, flow } } seeding points along an integrated curl streamline", "points": 3 }
+  ],
+  "blocker": "the stream layout and the motion blur on solid blocks are code-piece work",
+  "used_trace": false,
+  "notes": "Still image, 891x963. A thin green strip runs down the right edge (a crop artefact of the original). Blocks are lit simply: one lighter face per box; the blur is directional along the swirl. No black ground, no glow, no round dots."
+}

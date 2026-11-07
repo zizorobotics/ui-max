@@ -1,0 +1,22 @@
+{
+  "id": "arena-1506973",
+  "bot": 5,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["flat editorial"],
+  "what": "A flat event poster: a green pitch in white lines extended into the layout grid, red and blue player discs over it, STRELKA, 28.05, 21:00 and a Cyrillic title set in the cells, two sponsor logos, one diagonal line top right.",
+  "process": "A designer extends the pitch markings into the page grid in a vector tool and drops flat discs for players, then sets date, time and title inside the cells the lines make.",
+  "systems": ["shape: green ground, discs (circle), white grid lines as boxes, centre circle and penalty arcs as ring/arc, the diagonal as line; order discs then lines as measured", "glyphs: STRELKA, 28.05, 21:00, the Cyrillic title (Arial has Cyrillic), the small address lines, on measured boxes, gamma srgb", "shape star + glyphs: stand-in sponsor marks (starball of 8 stars, a star and a serif wordmark)", "display: flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 83,
+  "confidence": "high",
+  "missing": [
+    { "need": "two trademark logos (UEFA starball with its serif lettering, the Heineken mark)", "tag": "logo-content", "kind": "content", "smallest_addition": "stand-ins from shape stars and a serif glyphs line at the measured boxes", "points": 4 },
+    { "need": "the poster's geometric grotesque (Arial or Century Gothic stand in)", "tag": "typeface-missing", "kind": "content", "smallest_addition": "Arial on measured boxes with grow to weight", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Lines are ~3 px white on #0b6b2e-ish green; discs ~78 px across in #ff0000 and #1438a0 (sample with boxes.py colours). Check by zoom whether lines pass over or under each disc and keep that order. Everything else is grid arithmetic."
+}

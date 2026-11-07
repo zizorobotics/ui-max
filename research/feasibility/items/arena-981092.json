@@ -1,0 +1,22 @@
+{
+  "id": "arena-981092",
+  "bot": 9,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["op & warp"],
+  "what": "About 100 thin black horizontal lines on white in a tall frame; along zigzag diagonals each line lifts into a smooth bump and hides the lines above it, so the stack reads as a rug rucked over a pipe rolling beneath it.",
+  "process": "A stack of ruled lines, each filled white below itself and drawn back to front, with a bump pushed along a zigzag path under the stack, so one bump per line becomes a solid ridge sliding under a striped sheet.",
+  "systems": ["shader: per pixel, loop over the ~100 lines front to back; y_k(x) = base_k - A * bump(x - c_k(t)); the frontmost line whose fill covers the pixel decides black (within the pen's half width) or white (inline WGSL, ~20 lines)", "drivers: keys on the bump centres c_k along the zigzag (per line from a formula of k and phase)", "display: flat, gamma srgb"],
+  "start_from": ["ring-wave"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 76,
+  "confidence": "medium",
+  "missing": [
+    { "need": "lines that hide the lines behind them (each path filled white below itself, in order)", "tag": "hidden-line-stack", "kind": "engine", "smallest_addition": "strokes fill: 'below' (or 'above'): each path paints the ground colour under itself before its line, in document order, so later paths occlude earlier ones", "points": 6 },
+    { "need": "points of a line displaced by a formula each frame (bumps rolling along the stack)", "tag": "stroke-vertex-displace", "kind": "engine", "smallest_addition": "strokes displace: a formula of (x, y, i, n, phase) applied to every point on the GPU each frame, so line fields bend as data", "points": 5 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Trace: 30 frames at 70 ms (2.1 s), strokes exactly ~2 px, hard black on white. Lines are ~7.5 px apart. The ridges follow a Z path (top right down to the left edge, back to the right, then left again) with one more bump at the bottom: measure the crest positions per line on two or three frames. A code piece with shapes (a white polygon under each line, then an open polyline) recomputed every frame is the non-shader route."
+}

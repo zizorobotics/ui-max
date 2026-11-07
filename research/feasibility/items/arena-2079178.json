@@ -1,0 +1,22 @@
+{
+  "id": "arena-2079178",
+  "bot": 6,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["noir line", "flat editorial"],
+  "what": "Vector graphic score: thin navy horizontal rails across white, threaded through large circles drawn solid, dashed and dotted (one dashed orange), tiny squares, red dots and pale blue-grey leaf shapes along the rails, a long dashed loop round most of it.",
+  "process": "A plan drawn in one thin navy pen: rails and orbits laid first, each layer given its own line style (solid, dashed, dotted), then small marks and leaves scattered along the tracks.",
+  "systems": ["strokes (gamma srgb, ~1 px navy): rails as lines, circles via circle generator with dash [6, 4] or dotted [0.1, 3] round caps, the dashed outer loop as an svg path", "shape system: tiny squares (box), red and navy dots (circle), leaf shapes as polygon or capsule with pale blue-grey fill and navy outline", "white background, display flat"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 66,
+  "confidence": "medium",
+  "missing": [
+    { "need": "hundreds of tiny marks (squares, dots) placed as in the picture", "tag": "marks-to-data", "kind": "tool",
+      "smallest_addition": "a boxes.py flag that writes each measured mark straight out as a shape item (box, circle or dot by size and aspect, with its colour)", "points": 6 }
+  ],
+  "blocker": "the number of small marks; the big structure measures fast, the scatter takes transcription or a seeded stand-in",
+  "used_trace": false,
+  "notes": "Light ground despite the noir tag. Measure rails and circles with boxes.py line h/v; the scatter can be a seeded stand-in along the rails if time runs out (costs ~8 points). The orange dashed circle at lower right and the red dots are the only colour."
+}

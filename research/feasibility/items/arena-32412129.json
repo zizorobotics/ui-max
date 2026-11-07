@@ -1,0 +1,24 @@
+{
+  "id": "arena-32412129",
+  "bot": 8,
+  "family": "chrome-logo",
+  "kind": "image",
+  "vibe": ["chrome & bevel", "pixel craft"],
+  "what": "Demoscene pixel logo (736x566): a graffiti wildstyle word in pale aqua extruded letters with arrows, spikes, dots and two jigsaw pieces breaking off it, on a dark teal band whose edges crumble into large square blocks over navy-black; 'nose' signed small below.",
+  "process": "Spray-paint wildstyle is rebuilt as hand-shaded pixel sculpture, its stray parts cut as jigsaw pieces, on a backing band that crumbles into the screen's own big squares.",
+  "systems": ["pixels or shape: the teal band and its crumbling square blocks on a coarse grid (scale ~32 px), a lighter strip under the word", "image: the word's silhouette (arrows, dots, jigsaw pieces included) thresholded from the reference into @tag, corrected with strokes", "text3d mask '@tag': pale aqua plastic face, darker teal `side`, round bevel, turned so the walls show down-right", "glyphs: the 'nose' signature (a condensed face, small)", "post: amiga with the reference's palette on 2 px cells", "display flat"],
+  "start_from": ["letters-possessed", "interference"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 48,
+  "confidence": "low",
+  "missing": [
+    { "need": "the wildstyle's overlapping letter parts drawn at different depths (a single silhouette extrudes as one slab)", "tag": "fluent-letterforms", "kind": "content",
+      "smallest_addition": "split the traced mask into 3-5 depth layers by hand (stacked text3d systems), or strokes per letter part", "points": 10 },
+    { "need": "hand-shaded tones on the faces (soft dithered highlights)", "tag": "hand-shaded-pixels", "kind": "content",
+      "smallest_addition": "amiga with ordered dither at the reference's palette; a ramp on the faces", "points": 4 }
+  ],
+  "blocker": "the wildstyle drawing itself: overlaps and depth are drawn, not modelled",
+  "used_trace": false,
+  "notes": "No trace on file; art pixels look 2 px. The square-block band is exact as data and covers much of the frame: measure the block grid first (pixelgrid.py on a region). Process route assumed; a pixel copy would be near 95."
+}

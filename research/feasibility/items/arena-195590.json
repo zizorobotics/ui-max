@@ -1,0 +1,24 @@
+{
+  "id": "arena-195590",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Small scan (350x237) of a Cage score on graph paper: two systems of about twenty-five thin horizontal bars of different lengths, each opened by a short vertical tick, stepping down the rows; tiny handwritten marks below them, a column of letters at the left, one tall vertical line.",
+  "process": "Graph paper is the clock: each sound is a thin bar ruled along a row and measured in squares, opened by a tick, and the bars step down the rows like a staircase.",
+  "systems": ["strokes: grid generator at the measured pitch (grey, light), a heavier rule every system", "strokes: ~25 bars as paths snapped to grid rows and columns, each with its opening tick and the small flag hooks; the tall vertical line", "strokes text style hand: the left letter column and the marks under the bars (stand-ins at ~4 px)", "post: paper (grey-white photocopy, slight blur)"],
+  "start_from": ["fan-notes"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 76,
+  "confidence": "medium",
+  "missing": [
+    { "need": "tiny handwritten letters and marks (~4 px)", "tag": "tiny-writing", "kind": "content",
+      "smallest_addition": "stand-in strokes text on measured boxes", "points": 4 },
+    { "need": "a bigger source: at 350x237 the grid pitch is ~6 px and bar ends are uncertain by a pixel", "tag": "low-res-source", "kind": "content",
+      "smallest_addition": "a larger scan in the collection", "points": 2 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Everything snaps to the grid: measure the grid's pitch and origin once (boxes.py line h / v on a clean row and column), then every bar is cell coordinates. Draw at the source size."
+}

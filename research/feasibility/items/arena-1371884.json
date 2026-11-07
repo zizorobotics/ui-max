@@ -1,0 +1,24 @@
+{
+  "id": "arena-1371884",
+  "bot": 10,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["toner & grit"],
+  "what": "Warhol's 1969 photostat self-portrait: a face in profile turned right, eyes closed, fingers at the jaw, white where it touched the glass and sinking into black grain, a blue ballpoint dedication",
+  "process": "a face pressed to the copier glass: skin in contact prints white and sharp, everything lifting away falls into dense black toner grain; a blue ballpoint dedication is written over the print",
+  "systems": ["image: a stand-in face photo", "finish: copyGeneration (random screen, fine cell ~2 px, soften, exposure set so only the contact plane stays white)", "strokes: text (style hand, blue ballpoint) for 'To Don', a heart and the date", "display: flat"],
+  "start_from": ["telescope-copy"],
+  "level": "values",
+  "verdict": "not-yet",
+  "expected_score": 25,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the face and hand themselves: one particular photographed head in profile", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a public-domain profile portrait photo in the stock pack (or a ruling that a bot may trace a tone mask from the reference)", "points": 22 },
+    { "need": "the ballpoint signature 'Andy Warhol' over grain (joined, ~20 px, blue on grey)", "tag": "joined-script", "kind": "content",
+      "smallest_addition": "hand capture that separates coloured ink from grey grain by hue before tracing (hand tests scored a ballpoint signature on a photostat 20)", "points": 4 }
+  ],
+  "blocker": "the subject is one photographed face; a stand-in face is a different picture",
+  "used_trace": false,
+  "notes": "Trap: telescope-copy loads THIS reference's original.png as its stand-in photo (images.face). A bot starting from it must swap the photo, or it is copying the reference; the integrator should rule whether that is allowed. The process route without a photo is a head mesh's distance from the glass mapped to toner (needs mesh-import). Blue dedication: 'To Don' and the date write fine with the strokes text generator in a hand style; the signature is joined script."
+}

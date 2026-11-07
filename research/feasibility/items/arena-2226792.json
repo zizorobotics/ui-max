@@ -1,0 +1,28 @@
+{
+  "id": "arena-2226792",
+  "bot": 2,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Roland Kayn's Allotropie score reproduced small: grey pointed spires, each filled with fine horizontal staff lines and black note dots, rise from and hang below a long horizontal rule; rows numbered 1-6 in groups v, x, y, z down the left; a two-line caption below.",
+  "process": "Staff lines ruled only where notes fall and trimmed to pointed silhouettes, so the bursts across the rows stack into a mirrored skyline of grey spires, printed small in an LP insert.",
+  "systems": [
+    "strokes generate: hatch angle 0, spacing ~1.6 px, opacity ~0.45, clipped to the spire polygons (a list of rings, even-odd)",
+    "strokes dots: black note dots scattered inside the spires by a script (denser near the axis)",
+    "strokes: the long horizontal rule, the short bracket marks (t'') and ladder ticks; strokes text or glyphs: row digits and v x y z",
+    "glyphs: the caption in an Arial stand-in (bold name, regular rest) on measured boxes",
+    "post: paper (invert, white, faint grain); display: flat"
+  ],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 66,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the spires' outlines as polygons (about a dozen irregular pointed silhouettes)", "tag": "region-trace", "kind": "tool",
+      "smallest_addition": "a tool that thresholds a tone region of the reference and prints its contours as polygon rings (simplified), ready for hatch polygon or shape polygon", "points": 8 }
+  ],
+  "blocker": "tracing a dozen irregular silhouettes by eye; their outline is the whole composition",
+  "used_trace": false,
+  "notes": "The grey is not a tint: it is dense horizontal hairlines. Hatch clipped to the spires gives it exactly; set the spacing from a zoom (about 1.5-2 px at 343 px wide). The caption is readable printed text (Roland Kayn, score for Allotropie, ...): set it, do not stand in. Small picture: keep pens under 1 px and opacity low."
+}

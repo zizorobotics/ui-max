@@ -1,0 +1,26 @@
+{
+  "id": "arena-4083589",
+  "bot": 4,
+  "family": "zine-flyer",
+  "kind": "image",
+  "vibe": ["1-bit & stipple", "toner & grit"],
+  "what": "a scanned fold-over disk cover: top, a printer-dithered photo of a singer with open mouth and round earring under white stencil capitals 'ACTIVE' and white rounded 'Jazzgossen prv.'; bottom, upside down, 'Active Homepage', a URL, a credit line and a rough thresholded drawing of a face",
+  "process": "a photo is printed through a printer's ordered screen with the name knocked out in white, the back panel set upside down for folding, then the sheet is scanned",
+  "systems": ["image (a stand-in singer photo) into a layer", "finish: errorDiffuse kernel bayer scale ~2 (or halftone cell 5.66 at -45 deg) into the top panel", "glyphs: 'ACTIVE' in Stencil, 'Jazzgossen prv.' in a rounded heavy face, white, on measured boxes", "a second layer with the back panel (glyphs in Times New Roman and Arial, the face as strokes thresholded and bayer-dithered) drawn into an image system rotated 180", "post: paper (scan white, faint skew), threshold", "display flat"],
+  "start_from": ["toner-mailer", "telescope-copy"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 50,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the singer photograph (open mouth, earring, curtain behind)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a public-domain portrait pack in the collection to stand in", "points": 20 },
+    { "need": "the rough drawn face on the back panel", "tag": "drawn-illustration", "kind": "content",
+      "smallest_addition": "strokes traced over the reference's blobs by eye; boxes.py for its extents", "points": 6 },
+    { "need": "the stencil serif and the rounded heavy display face", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Stencil and Arial Rounded MT Bold if installed (check), else Impact cut with strokes for the stencil gaps", "points": 4 }
+  ],
+  "blocker": "the singer photo is the subject of the top half",
+  "used_trace": true,
+  "notes": "Calibration trio item. Trace: hard edges, 3 grey levels, regular screen 5.66 px at -45 deg (8 px at 0 deg on the diagonals): a printer's ordered dither, so bayer at a 2-3 px bit beats halftone. Layout and type can be near exact; the photo caps it like the riso zine (55)."
+}

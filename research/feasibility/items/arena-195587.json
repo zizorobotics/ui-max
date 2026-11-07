@@ -1,0 +1,24 @@
+{
+  "id": "arena-195587",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Scan of a printed score page (Cage, Imaginary Landscape No. 3): four blocks of percussion staves under the lettered title and signature, hundreds of straight black hairlines running from one point beside the title to note heads in every block.",
+  "process": "Every note is tied by a ruled hairline to one pin beside the title, so the score becomes a fan of strings over a lettered, engraved percussion part.",
+  "systems": ["recipe fan-written as is: staff and notes generators from the trace's staves.systems with a percussion clef per staff, the fan as rays from the trace's convergence, ray ends as dots, title block, headings and annotations written with strokes text architect style on measured boxes", "post: paper"],
+  "start_from": ["fan-written", "fan-notes"],
+  "level": "recipe",
+  "verdict": "close",
+  "expected_score": 69,
+  "confidence": "high",
+  "missing": [
+    { "need": "the rhythms and note positions in four blocks of staves (picked, not read)", "tag": "notation-transcription", "kind": "analysis",
+      "smallest_addition": "an analyzer pass reading heads, stems and beams on fitted staves into notes music strings", "points": 10 },
+    { "need": "the cursive signature (11 px) and 3-6 px annotations", "tag": "tiny-writing", "kind": "content",
+      "smallest_addition": "none at this size; the signature could be captured from a larger scan", "points": 4 }
+  ],
+  "blocker": "notation content: rhythms are picked unless transcribed",
+  "used_trace": false,
+  "notes": "Judged from the calibration record, not by re-reading its trace. The calibration reference for paper & ink: measured 66 (fan-notes) and 69 (fan-written, 0.913, region 0.793) by eye. A build bot should re-run fan-written and spend its time only on transcription if anything."
+}

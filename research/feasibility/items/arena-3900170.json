@@ -1,0 +1,24 @@
+{
+  "id": "arena-3900170",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "gif",
+  "vibe": ["signal & glitch", "colour bloom"],
+  "what": "Video of a CRT screen: a rainbow spiral (blue, green, orange, pink, violet) fills the rounded tube, its whole surface made of fine wavy ridges like a fingerprint; the colours cycle round the centre.",
+  "process": "A synthesizer feeds the tube a hue that turns with the angle round one centre and twists with the radius, cycling over time, while the raster carries a fine wavy ridge pattern that gives the swirl its form; the set is filmed with its curved corners.",
+  "systems": ["shader system: hue = fract(atan2(p - c) / TAU + twist * r + phase) through a rainbow ramp; brightness = 0.55 + 0.45 * sin(k * y + warp(p)) with warp from fbm and the swirl (ridges ~6 px apart)", "drivers: phase over the loop (one colour cycle), centre drifting a little", "post: crt (curve 0.06, mask 0.2, lines ~240), bloom light, blur 0.5", "display: aces"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a hue that turns round a centre and twists with radius, as data", "tag": "spiral-gradient", "kind": "engine",
+      "smallest_addition": "conic gradient 'twist' (degrees per px of radius) on shape fills; its angle already takes a driver", "points": 4 },
+    { "need": "a fine wavy ridge texture that modulates a colour field (fingerprint, moire)", "tag": "line-field-texture", "kind": "engine",
+      "smallest_addition": "a pattern id 'ridges' (period, wobble, angle field) usable in shader extra and collage fills, or strokes flow lines drawn into a multiply layer", "points": 4 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "39 frames at 60 ms (fps 16.7), motion pulse (the colour cycle), centre ~(250, 184) of 500 x 369, linearity 0.66, parallel 0.74. The ridges run mostly horizontal with a wobble and bend into the swirl; their spacing and wobble carry the look more than the exact colour placement. Refuses flat colour and straight lines."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "arena-5966399",
+  "bot": 4,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["1-bit & stipple"],
+  "what": "a thick ring of near-black 1 px specks on pale grey with soft grainy edges; one arc of it thins to a loose spray and that thin arc travels round until the ring closes, then opens again (17 frames, 100 ms)",
+  "process": "a soft ring of tone, thinned along one travelling arc, is thresholded through white noise so density alone draws the form",
+  "systems": ["shader system: tone = a ring (radius ~240, width ~120, gaussian falloff at both edges) times an angular dip whose angle and depth are keyed over the loop", "finish: errorDiffuse kernel random (or bluenoise), scale 1, ink #171717 paper #e8e8e8, animate 1 (a new grain each frame)", "fps 10, loop 17", "display tonemap none, dither 0"],
+  "start_from": ["dither-ring"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 84,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the dip's path and depth per frame (where the thin arc is, how far it opens)", "tag": "wave-profile-fit", "kind": "analysis",
+      "smallest_addition": "the analyzer's angular density profile per frame (darkness by angle on the ring) to key the dip", "points": 4 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Calibration trio item. Trace: exact two colours #e8e8e8 / #171717, hard 0.8 px edges, 17 frames at 100 ms, pulse. Grain is white noise (clumps), not blue noise: try random first. If the reference's specks hold still between frames, use animate 0."
+}

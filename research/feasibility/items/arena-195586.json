@@ -1,0 +1,22 @@
+{
+  "id": "arena-195586",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Pen drawing of a score page: beside the label 'AY', two treble and two bass clefs on short staves joined by double-headed arrows, then dozens of small rectangles lying flat or standing up, overlapping in one block, each holding a handwritten digit.",
+  "process": "Sound events are drawn as numbered rectangles with a ruler and pen, laid over each other like a street plan, with a small key of clefs and range arrows at the left.",
+  "systems": ["shape: ~60 boxes with white fill and black stroke drawn in order so later boxes hide earlier lines, on measured rects", "strokes text: a digit in each box, hand captured from the sheet (digits recur many times) or style hand; 'AY' likewise", "strokes: four short staves (staff generator), strokes text {treble} {bass} clefs, double-headed arrows (arrow both)", "post: paper (white, light bleed)"],
+  "start_from": ["fan-written"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 70,
+  "confidence": "medium",
+  "missing": [
+    { "need": "~60 overlapping rectangles placed by eye (their outlines cross, so boxes.py cannot separate them)", "tag": "line-tracing", "kind": "tool",
+      "smallest_addition": "a rectangle detector for line art (axis-aligned boxes from line segments) that prints shape rects in drawing order", "points": 8 }
+  ],
+  "blocker": "authoring ~60 rectangles and their stacking order by eye",
+  "used_trace": false,
+  "notes": "White-filled boxes drawn in order give the occlusion seen in the picture (lines stop at the box in front). Digits are ~8 px handwritten; the clefs are drawn small and loose, so a broad-nib lettering clef is close."
+}

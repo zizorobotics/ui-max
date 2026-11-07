@@ -1,0 +1,22 @@
+{
+  "id": "arena-24977579",
+  "bot": 6,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["noir line"],
+  "what": "A white wave of two and a half cycles with straight flanks above a row of about 55 thin vertical lines that crowd into three dense clusters, like a barcode; Miller 1916 caption.",
+  "process": "One sound drawn twice at one width: as a wave, and as vertical lines spaced closer where the wave rises.",
+  "systems": ["strokes (gamma srgb, ~2 px): the wave as one path with smooth 'corners' and tension (straight flanks, round crests), the bars as vertical lines at x positions measured with boxes.py line h", "glyphs caption", "display flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 92,
+  "confidence": "high",
+  "missing": [
+    { "need": "the caption's grotesk face", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "a bundled open-licence grotesk loadable by glyphs", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Plate series. One boxes.py line h across the bars gives every bar's x to a fraction of a pixel; the dense clusters have bars ~2-3 px apart, so keep the srgb gamma or they merge too bright."
+}

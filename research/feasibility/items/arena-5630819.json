@@ -1,0 +1,24 @@
+{
+  "id": "arena-5630819",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "image",
+  "vibe": ["dust & smoke"],
+  "what": "Photograph: a burst of tan sand frozen against black; a dense ribbon of grains runs from the upper left and bends down into a hook right of centre, wrapped in a fine haze of spray that thins toward the edges.",
+  "process": "A handful of sand is thrown in an arc and frozen mid-flight, so its path becomes one hooked brushstroke: packed grains along the core, loose spray feathering the edges.",
+  "systems": ["particles: a small sphere emitter whose centre is driven along the hook by keys (smooth interp), rate high, velocity random with spread (the spray), speed low; drag, curlFlow low; freeze by capturing the frame where the hook reads", "a second sparse emitter with larger spread for the haze", "shade smoke, sort depth, blend premultiplied, mode streak short (grains slightly smeared), shadow light from the upper left (absorb 2.5, grain 0.6)", "colour tan '#c9a26b' with palette by noise for gold and dark grains; display aces"],
+  "start_from": ["smoke-fibres"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 68,
+  "confidence": "medium",
+  "missing": [
+    { "need": "an emitter along a drawn path (the hook), not a moving point", "tag": "path-emitter", "kind": "engine",
+      "smallest_addition": "an emitter shape 'path' taking points (with smooth/tension as strokes paths do) and births along its length with a radius profile", "points": 4 },
+    { "need": "the photograph's own grain detail (real sand)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "none: CG grains read as sand at this size", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "A stock photo, 564x376, but its subject is a process the engine does well. Trace: duotone (tan on black), still, grain size 2 px, foreground 0.09, linearity 0.43. Calibration 'trio' piece. The hook bends down just right of centre; the spray fans up-right."
+}

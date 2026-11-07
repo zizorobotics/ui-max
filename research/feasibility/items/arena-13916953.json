@@ -1,0 +1,26 @@
+{
+  "id": "arena-13916953",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "image",
+  "vibe": ["dust & smoke", "colour bloom"],
+  "what": "3D render, macro: a lumpy folded mass of tiny lilac-grey beads streaked with lime and cobalt blue fills the frame, wrapped in a clear glass skin that bulges at the left and bends the beads behind it; vertical credit text up the left edge, a faint logo tiled on the light grey ground.",
+  "process": "Tiny beads are poured into a clear bag shaped like the form, so the skin shows only where it bulges away from them and refracts the beads behind it.",
+  "systems": ["particles (or instances) on a folded SDF mass: lit bead impostor shade, sort depth; birth palette lilac-grey with lime and cobalt by anisotropic noise (paletteBy noise, stretched paletteScale) for streaks", "draw the beads into a layer (draw.into 'beads')", "shader system: the glass skin as a 2D height/normal field over the bulge (feathered shapes or noise), refracting '@beads' by the normal, plus a fresnel rim and a soft specular streak", "glyphs: Arial small, rotate -90, for the credit; a faint tiled logo as shape data", "post: blur 0.3 at the frame's back (soft focus), silver"],
+  "start_from": ["smoke-fibres"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 45,
+  "confidence": "low",
+  "missing": [
+    { "need": "a clear glass skin that refracts what is behind it and shows only as bulges and highlights", "tag": "glass-refraction", "kind": "engine",
+      "smallest_addition": "a refract step: a layer seen through a height field or SDF skin (uv offset by its normal, fresnel rim, env highlight), as a post step with params", "points": 10 },
+    { "need": "lit glossy beads as a stock look", "tag": "lit-beads", "kind": "engine",
+      "smallest_addition": "a particle shade 'bead' (lit sphere impostor writing depth)", "points": 5 },
+    { "need": "beads packed on an arbitrary folded mass", "tag": "particles-on-sdf", "kind": "engine",
+      "smallest_addition": "morph or an emitter takes a WGSL distance function", "points": 5 }
+  ],
+  "blocker": "the refracting glass skin, which is the piece's idea, has no system",
+  "used_trace": false,
+  "notes": "Beads are ~6 px at 1080 and fill the frame edge to edge: no empty space. The lime and blue run in streaks along the folds, not as round patches: stretch the palette noise along one axis. The glass is visible mostly at the left bulge and the upper-left rim."
+}

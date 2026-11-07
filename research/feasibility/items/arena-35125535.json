@@ -1,0 +1,22 @@
+{
+  "id": "arena-35125535",
+  "bot": 6,
+  "family": "line-geometry",
+  "kind": "image",
+  "vibe": ["noir line", "type as matter"],
+  "what": "Specimen grid: 100 cells of a ten-by-ten grid on charcoal, each holding one white pen gesture like a letter of an unknown script, every stroke a chain of dots that spreads apart on fast flicks and fuses on slow curves.",
+  "process": "Each gesture is a few overlapping quick pen movements sampled at equal time steps, so the dot spacing records the pen's speed.",
+  "systems": ["code piece using pen.js: a random plan of 2-5 sigma-lognormal movements per cell (random targets), runPlan with dt (equal time steps) → points", "strokes dots (~3 px) at those points, one gesture per cell", "strokes grid generator (10x10) in grey hairlines", "background charcoal (#1e1e1e), display flat", "document route: strokes text with movement: { dots: N } writing random letters per cell (reads as Latin letters, not an unknown script)"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 68,
+  "confidence": "medium",
+  "missing": [
+    { "need": "pen movement (sigma-lognormal, dots at equal times) on any gesture, not only on the text generator's letters", "tag": "pen-gesture", "kind": "engine",
+      "smallest_addition": "a strokes generator 'gesture' (seeded random movement plans, count, size, overlap, dots) or movement: {…} accepted on any path", "points": 8 }
+  ],
+  "blocker": "the hundred gestures are random; a re-run reads as the same specimen but no cell matches",
+  "used_trace": false,
+  "notes": "The engine already has the exact process (movement dots in lettering.js / pen.js: 'dots spread apart on fast strokes and fuse on slow curves'), but only inside the text generator. Cells are 128 px; gestures fill about two thirds of a cell and often end in a fast dotted flick."
+}

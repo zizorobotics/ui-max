@@ -1,0 +1,22 @@
+{
+  "id": "arena-24914943",
+  "bot": 6,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["noir line"],
+  "what": "About 55 white dots in three sizes where thin white circles cross: a family of loops through the centre, rings about it, four large arcs making a four-lobed outline on a crosshair; Bragg 1915 caption.",
+  "process": "Spots are strung on circles that all pass through one centre point and on rings about it, so the scatter becomes a four-fold rosette.",
+  "systems": ["strokes (gamma srgb, ~1 px): rings generator with measured radii, circles through the centre computed by a script (centre c, radius |c|) in four-fold symmetry, the four large arcs (circle start/end), the crosshair lines", "strokes dots (or shape circles) in three sizes at the measured crossings", "glyphs caption", "display flat"],
+  "start_from": ["ring-wave"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 80,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the caption's grotesk face", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "a bundled open-licence grotesk loadable by glyphs", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Plate series. Measure one quadrant (about 14 dots, their sizes, the ring radii) and mirror it four ways; the through-centre circles must pass exactly through the dots, so derive them from the dots rather than drawing them by eye. The hyperbola-like spokes near the centre are arcs of those circles."
+}

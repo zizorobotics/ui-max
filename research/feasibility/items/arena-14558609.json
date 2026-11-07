@@ -1,0 +1,26 @@
+{
+  "id": "arena-14558609",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "image",
+  "vibe": ["dust & smoke"],
+  "what": "3D render: thousands of matte white beads on black pile into a four-legged animal rearing up out of a heap of the same beads; its head and top scatter into loose single beads, a thin line of beads trails down from the chest.",
+  "process": "Beads rise out of a heap and hold the form of a rearing animal like a breaking wave, thinning to spray at its head.",
+  "systems": ["code piece: a silhouette mask of the animal traced from the reference (threshold of the bright beads, cleaned) loaded with ctx.image", "particles: texture emitter on that mask (texMin/texMax over the frame) with a z jitter for depth; a box emitter for the heap along the bottom", "density thinning toward the head: inline emit rule (alpha/kill by height and noise) plus loose spray particles above", "custom shade: matte bead impostor, sort depth; shadow from the upper left (absorb 2) for the dark gaps", "display aces"],
+  "start_from": ["smoke-ball"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 52,
+  "confidence": "low",
+  "missing": [
+    { "need": "the animal as a 3D form beads can fill", "tag": "mesh-import", "kind": "content",
+      "smallest_addition": "a mesh loader (OBJ/GLB) plus an emitter in a mesh's volume, or bakeSDF of an imported mesh exposed to documents", "points": 8 },
+    { "need": "particles born from an image or mask in a document (today only a code piece can bind one)", "tag": "image-emit-doc", "kind": "engine",
+      "smallest_addition": "particle systems in documents accept '@image' / '@layer' resources, so the texture emitter and imageForce2D work as data", "points": 4 },
+    { "need": "lit matte beads as a stock look", "tag": "lit-beads", "kind": "engine",
+      "smallest_addition": "a particle shade 'bead' (lit sphere impostor writing depth)", "points": 5 }
+  ],
+  "blocker": "the figure is content: no animal mesh, so the form comes from a mask traced off the reference",
+  "used_trace": false,
+  "notes": "Beads ~6-8 px at 1400, matte (no highlights), lit from the upper left with soft dark gaps. Black ground everywhere. The heap runs the full width along the bottom; the figure stands right of centre."
+}

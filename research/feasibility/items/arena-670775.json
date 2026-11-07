@@ -1,0 +1,25 @@
+{
+  "id": "arena-670775",
+  "bot": 2,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Printed diagram of the four elements: a square with a diamond inscribed on its side midpoints; AIR, FIRE, EARTH, WATER at the corners in capitals set diagonally, Hot, Dry, Cold, Fluid (moist) at the midpoints in a bold old-style serif, side labels turned along the edges.",
+  "process": "A letterpress line block: ruled square and inscribed diamond, labels set in bold old-style type and turned to the corners, printed and scanned.",
+  "systems": [
+    "recipe four-elements-written as is: strokes figure (square and diamond, ~2.3 px, miter joins), the nine labels written with strokes text (architect, serif: true, nib { angle -30, contrast 0.5 }, pen 1.6 px) on boxes measured with the scan turned back, angle 45 / -45 / 90",
+    "post: paper (as in the recipe); display: flat"
+  ],
+  "start_from": ["four-elements-written", "four-elements"],
+  "level": "recipe",
+  "verdict": "now",
+  "expected_score": 86,
+  "confidence": "high",
+  "missing": [
+    { "need": "the labels' bold old-style serif face (the written letters are lighter and more geometric)", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "a bold old-style face (Caslon, Bookman bold) for glyphs on the same boxes, or heavier serif strokes in the lettering's serif style", "points": 4 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "This is the calibration easy reference: both recipes were built on it (four-elements 0.918 with Times labels, four-elements-written 0.915 with written labels). A build bot reuses one and spends its time on the labels' weight. Trace (collection): two colours #ffffff / #090909, edges 0.74, strokes ~2.8 px (2.1-4.9), concentric about (200, 192)."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "arena-78464",
+  "bot": 2,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Cardew's Treatise page 75: one thick line crosses the page; thin horizontal strokes branch off it and jog up or down in right-angled steps, a column of five small rings, a chain link, two circles at the left (one heavy with a diagonal); two empty staves and the page number below.",
+  "process": "A ruling pen drawing one spine and thin track lines that peel off it, step at right angles and merge back, like a switching yard; offset-printed with faint show-through.",
+  "systems": [
+    "strokes: the thick spine (~2.5 px), ~20 thin polylines with right-angle jogs (join miter), the small rings as circles, the chain link as two small ellipses, the two left circles (one ~2.5 px) with the diagonal and hook lines",
+    "strokes generate: staff rows 2, lines 5, no clef; text: the page number 75 in a hand-style stand-in",
+    "post: paper (invert, white, very faint show-through); display: flat"
+  ],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 84,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the track lines read off the page as data", "tag": "line-art-vectorize", "kind": "tool",
+      "smallest_addition": "a tracer for rectilinear line art (segments with their end points and widths)", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Sparse and rectilinear: every element is a polyline or circle; measure end points with boxes.py line h|v. Thin lines are ~1 px at full ink, the spine and the heavy circle ~2.5 px. The faint ghost marks are show-through: keep them very light or leave them out."
+}

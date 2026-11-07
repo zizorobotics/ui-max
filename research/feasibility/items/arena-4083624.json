@@ -1,0 +1,24 @@
+{
+  "id": "arena-4083624",
+  "bot": 10,
+  "family": "zine-flyer",
+  "kind": "image",
+  "vibe": ["toner & grit", "dust & smoke"],
+  "what": "A printed card on maroon backing: a high-contrast grey picture of a mushroom cloud at the end of a night road, its dashed centre line leading in, trees and houses as jagged white edges either side, white star dots above; 'STARS' in black rounded capitals inside the cloud's white cap",
+  "process": "an airbrushed night scene is printed in one grey ink at high contrast, so the blast's glow keeps soft sprayed edges while trees and houses snap into jagged white threshold shapes, and the name is set in the brightest shape",
+  "systems": ["shape: grey card on a maroon box; cloud cap as a polygon with zigzag edge and feather (white), stem capsule and base ring feathered, road polygon in perspective", "strokes: dashed centre line, star dots", "shader: foliage and houses as a thresholded fbm band along both sides (white jagged edges on grey) (inline)", "glyphs: 'STARS' in Arial Black with grow (rounded corners) fitted to its box, letter-spaced", "post: grain, blur 0.4", "display: flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "low",
+  "missing": [
+    { "need": "the trees' and houses' exact jagged white edges (a threshold of a found night photo)", "tag": "silhouette-trace", "kind": "tool",
+      "smallest_addition": "a silhouette tracer that turns a region's white shapes into shape polygons, so the threshold edges are data instead of a noise stand-in", "points": 8 },
+    { "need": "the rounded black capitals", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "glyphs grow on a heavy stand-in face rounds the corners; a rounded face would be exact", "points": 3 }
+  ],
+  "blocker": "the jagged foliage edges are found picture content; noise gives the family, not the shapes",
+  "used_trace": false,
+  "notes": "Two tones plus soft spray: the glow of the cap and stem ramps grey to white (feather 20-40 px) while foliage edges are hard. Measure the cap outline as a polygon of ~16 spikes. The maroon backing shows on all four edges (card slightly rotated)."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "arena-489960",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "gif",
+  "vibe": ["signal & glitch"],
+  "what": "Datamoshed video loop: three walkers in shirts and trousers cross grass beside trees and a pale stream; their bodies turn see-through and fill with the green leaf and grass pixels around them while the background smears into horizontal streaks.",
+  "process": "Keyframes are dropped, so the walkers' motion vectors keep moving the landscape's old pixels: each body becomes a moving cut-out made of the grass and trees it passes.",
+  "systems": ["code piece: a stand-in landscape (fbm greens, tree trunks, a pale stream band) and walkers as capsule figures, rendered into a layer", "ctx.history(): advect the previous frame by a per-block motion field taken from the walkers' motion (blocks of 8-16 px), never refreshed inside the bodies", "post: drag mean angle 180 short (the streaked background), grade green", "display: aces"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "not-yet",
+  "expected_score": 18,
+  "confidence": "high",
+  "missing": [
+    { "need": "the footage (three real walkers in a landscape)", "tag": "video-footage", "kind": "content",
+      "smallest_addition": "a stand-in footage pack loadable as a frame sequence in documents", "points": 25 },
+    { "need": "datamosh: motion vectors applied to stale pixels (P-frames without keyframes)", "tag": "datamosh", "kind": "engine",
+      "smallest_addition": "a mosh step in documents: keep the previous output, advect it by a block motion field (from a source's frame difference or a layer), refresh only where told", "points": 10 }
+  ],
+  "blocker": "footage plus a process the engine lacks; nothing here survives a procedural stand-in",
+  "used_trace": true,
+  "notes": "27 frames at 100 ms (fps 10, 2.7 s), motion pulse. Not recreation material until footage and a mosh step exist."
+}

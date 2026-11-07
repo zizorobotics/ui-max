@@ -1,0 +1,26 @@
+{
+  "id": "arena-3998071",
+  "bot": 8,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["type as matter", "op & warp"],
+  "what": "Poster (1200x1680): GEN-, ERATIVE, TYPOG-, RAPHY in four rows of white block capitals on black; inside each letter, patches of tiny white squares curl out into swirling dotted sheets and moire ripples while the rest stays flat; a caption top left and a Processing code listing top right.",
+  "process": "Each letter image is rebuilt as one tiny square per pixel and every square is pushed toward a perspective camera by its pixel's brightness, so patches of the letters lift and curl into sheets of squares whose grid beats into moire.",
+  "systems": ["glyphs: the four lines (Arial Black stand-in) into a layer @caps; a shader layer @height of brightness patterns (rings, gradients) inside the letters", "particles: texture emitter on @caps, one particle per 2-3 px cell with storeHome, shade square, screenSpace size ~1, an inline update rule setting pos.z from @height (the lift), a perspective camera at the poster's centre", "glyphs (small Consolas / Arial): the caption and the code listing on measured boxes", "display flat"],
+  "start_from": ["smoke-ball"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 50,
+  "confidence": "low",
+  "missing": [
+    { "need": "squares on a letter's pixels lifted along z by a second image's brightness (a heightfield of particles)", "tag": "heightfield-lift", "kind": "engine",
+      "smallest_addition": "a particle rule `lift: { tex: \"@height\", amount }` on storeHome particles (or instances `at: { image }` with `lift`)", "points": 6 },
+    { "need": "the original's particular curls and sheets (its source images and mouse position)", "tag": "generative-seed-match", "kind": "analysis",
+      "smallest_addition": "none: place lifted patches by eye per letter; region map will differ", "points": 0 },
+    { "need": "the poster's heavy block face", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Arial Black or Impact fitted to measured boxes", "points": 3 }
+  ],
+  "blocker": "the curls are generated from unseen source images: only the family of shapes is reachable",
+  "used_trace": false,
+  "notes": "The code listing in the corner tells the process: one rect per pixel, translate z = mouseX / width * brightness, P3D perspective. The flat parts of each letter show the square grid as a light grey texture: particles at a 2-3 px pitch, not a solid fill. The code text is legible at full size: type it, it is the caption."
+}

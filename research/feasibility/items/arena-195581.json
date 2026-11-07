@@ -1,0 +1,26 @@
+{
+  "id": "arena-195581",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Scan of a printed score page on cream paper: six blocks lettered N, G, K, M, B, each its own notation: a page-wide grand staff of scattered notes, zigzags strung through looped note groups, giant clefs over a column of boxes, tangled wavy lines over a staff, a dense chromatic cluster.",
+  "process": "Six unrelated ways of writing music are engraved on one page like a type specimen, each block tagged with a capital, and printed on cream stock.",
+  "systems": ["strokes: staff generator per block (positions from analyze's staves.systems), notes generator for scattered heads, stems and ledger lines; text items {sharp} {flat} {natural} and clefs {treble} {bass} at size for the giant clefs", "strokes: zigzag and loop paths through the note heads (G and B blocks), tangled smooth wavy paths (M), boxes and rhombi in the K column (or shape)", "glyphs or strokes text serif: the block letters N, G, K, M, B and small printed directions", "post: paper (cream tone, light fibre)"],
+  "start_from": ["fan-notes", "fan-written"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 48,
+  "confidence": "medium",
+  "missing": [
+    { "need": "hundreds of specific notes, accidentals and beams read off the scan", "tag": "notation-transcription", "kind": "analysis",
+      "smallest_addition": "an analyzer pass that reads note heads, stems and accidentals on fitted staves into notes generator music strings", "points": 18 },
+    { "need": "accidentals attached to note heads in the notes generator", "tag": "notes-accidentals", "kind": "engine",
+      "smallest_addition": "notes tokens with an accidental prefix (e.g. '#q@4', 'bq@2', 'nq@5') drawn with the lettering's sharp, flat and natural", "points": 4 },
+    { "need": "the tangled wavy lines and loop zigzags placed by eye", "tag": "line-tracing", "kind": "tool",
+      "smallest_addition": "a centre-line tracer for scanned line art that prints strokes paths", "points": 4 }
+  ],
+  "blocker": "dense engraved notation: the content has to be transcribed, and picked rhythms will not read as these blocks",
+  "used_trace": false,
+  "notes": "Run analyze (file-path form, -o) for staves.systems before anything; the dense cluster at the bottom right defeats a bot in 30 minutes, so pick a seeded cluster there. The giant clefs in block K are three staff-heights tall: strokes text {treble} with size at that cap height."
+}

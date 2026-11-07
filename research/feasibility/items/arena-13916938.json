@@ -1,0 +1,24 @@
+{
+  "id": "arena-13916938",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "link",
+  "vibe": ["dust & smoke"],
+  "what": "Instagram still, 3D render: a lumpy column of blocky masses packed from thousands of equal pale-yellow balls with faint green rims, on a pale blue-to-lilac ground, cropped by every edge.",
+  "process": "Equal balls are poured into a stack of blocky moulds and settle tight, so a heavy column is drawn as a soft countable heap under soft daylight.",
+  "systems": ["instances: mesh sphere, one system per block (5-8 boxes stacked as ledges), at lattice [n, n, n] in each box with jitter 0.4-0.5 for a loose close packing, radius equal everywhere", "material albedo pale yellow, roughness 0.45; lights: soft key from the upper left, fill, a green-tinted rim for the rims; env studio low", "post: ssao (radius ~1 ball, strength 1) for the dark contacts, then a light silver grain", "shape or shader system: pale blue to lilac linear gradient background (drawn first)", "camera: low, close, fov ~35"],
+  "start_from": ["glossy-lattice-cube"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 66,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a random close packing of equal balls inside a union of blocks (a cubic lattice shows rows even with jitter)", "tag": "sphere-packing", "kind": "engine",
+      "smallest_addition": "instances at: { pack: { boxes | sdf, radius } } placing non-overlapping balls by dart throwing plus a few relax steps", "points": 5 },
+    { "need": "the soft translucent look of the balls (light through them, green fringe)", "tag": "subsurface", "kind": "engine",
+      "smallest_addition": "a wrap/translucency term in the lit material (material.translucency, colour)", "points": 2 }
+  ],
+  "blocker": "the sculpture's block layout is placed by eye; lattice rows may show",
+  "used_trace": false,
+  "notes": "Only a preview still. The balls are big against the form (~40 px at 1080): count them and set radius from it. No scatter: every ball sits in a mass. ssao is what makes it read; without it the heap goes flat."
+}

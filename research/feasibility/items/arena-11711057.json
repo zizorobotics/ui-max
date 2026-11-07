@@ -1,0 +1,24 @@
+{
+  "id": "arena-11711057",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "image",
+  "vibe": ["signal & glitch"],
+  "what": "A photographed CRT split by one vertical hairline: a teal figure in profile torn by horizontal block offsets on the left, a false-colour close-up face (orange, pink, deep blue, cyan) on the right, black bezel.",
+  "process": "Two video feeds share one tube: a dim teal wide shot passes through a block-tearing decoder fault, a close-up passes through a false-colour key, and the tube's beam, phosphor mask and curvature are photographed through the glass.",
+  "systems": ["shader systems into layers 'wide' and 'close': stand-in tone fields (soft blobs for head, hair, shoulder; brow, eye, nose, lips)", "finish @wide: gradientMap stops dark teal -> cyan -> pale, glitch (blocks 30, shift 0.05, amount 0.4)", "finish @close: gradientMap stops orange, hot pink, deep blue, cyan (map by luma, no quantize)", "shape: 1 px seam at x 718, rounded-box bezel (black, radius ~60)", "post: crt (lines ~300, mask 0.3, curve 0.03), lens vignette, silver grain"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 42,
+  "confidence": "low",
+  "missing": [
+    { "need": "the two photographed people (a curly-haired figure in profile, a face close-up)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a public-domain stand-in photo pack (portraits, profiles) loadable as images in documents", "points": 18 },
+    { "need": "the false-colour key follows facial planes (cheek, nose shadow) that a blob field gets wrong", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "same pack; with a real face the gradientMap does the rest", "points": 0 }
+  ],
+  "blocker": "both halves are photographs of people; stand-in blobs carry the palette and the split, not the faces",
+  "used_trace": false,
+  "notes": "Composition is exact data: seam at x ~718 of 1280, tube inner edge ~45 px from the bezel, left half dark teal, right half saturated. Run glitch only on the left layer (finish system), not in post. The right half's thin vertical lines are the aperture grille: crt mask, no scanlines pass. No colour blend across the seam."
+}

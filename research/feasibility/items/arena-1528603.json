@@ -1,0 +1,24 @@
+{
+  "id": "arena-1528603",
+  "bot": 4,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["1-bit & stipple"],
+  "what": "a grey photo of the head of Michelangelo's David being error-diffused to 1 bit top to bottom: a hard line sweeps down, specks above, the untouched photo below, then the frame holds dithered (25 frames, 150 ms, first and last held 300 ms)",
+  "process": "an error-diffusion scan shown mid-pass: the photo is dithered in reading order and each frame reveals the rows done so far over the grey original",
+  "systems": ["image (the photo) into a layer", "finish: errorDiffuse kernel atkinson or floyd, scale 1, curve/exposure for the bleached highlights, into the image", "image system over it showing only the rows below the sweep (rect y and crop v0 driven by keys over the 25 frames)", "fps 6.67, loop 25 with the 300 ms holds as keys", "display tonemap none, dither 0"],
+  "start_from": ["dither-ring"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 80,
+  "confidence": "medium",
+  "missing": [
+    { "need": "which kernel and tone curve the gif used (bleached, clipped highlights, chunky darks)", "tag": "dither-kernel-fit", "kind": "analysis",
+      "smallest_addition": "the analyzer dithering a grey region of the reference with each kernel and reporting the closest (texture statistics of runs and isolated dots)", "points": 5 },
+    { "need": "a straight wipe between two layers as one option instead of a cropped image system", "tag": "layer-wipe", "kind": "engine",
+      "smallest_addition": "a mask or window option on the finish system ([x0, y0, x1, y1], drivable) so it dithers only above a line", "points": 1 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "The photo is in the reference itself: frame 001 is the grey original with only the top rows dithered, and those rows are above the line in every later frame, so frame 001 is a complete source. If a build may not take its source from the reference's own frames, this drops to photo-content (~35 with a stand-in statue). Error diffusion is causal, so the dithered rows never change once the line has passed: use tile 0 on the full photo."
+}

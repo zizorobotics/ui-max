@@ -1,0 +1,24 @@
+{
+  "id": "arena-1240494",
+  "bot": 10,
+  "family": "glitch-signal",
+  "kind": "image",
+  "vibe": ["pixel craft", "signal & glitch"],
+  "what": "Diane Meyer's 'New Jersey I': a snapshot of orange pumpkins on dry grass before dark trees, a blond child and a red cart among them, with three patches of cross-stitch pixel blocks sewn over the child, one pumpkin and a corner of trees",
+  "process": "a censor mosaic is sewn by hand into a printed snapshot: each block a cluster of cross-stitches in the thread colour nearest the average of the photo beneath",
+  "systems": ["image: a stand-in snapshot (or instances spheres as pumpkins on a noise field)", "shader: inside three rect masks, block-average the photo (pixelate, ~16 px blocks), quantise to a thread palette, draw each block as cross stitches (<pattern> crosses) with thread sheen and slight jitter (inline)", "post: grade to faded 1990s print colour, grain", "display: flat"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "not-yet",
+  "expected_score": 30,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the snapshot itself: pumpkins, the child, the cart, the trees", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a public-domain snapshot pack (outdoor family photos) to stitch over; nothing in the engine paints a photograph", "points": 25 },
+    { "need": "blocks drawn as cross-stitch thread over a photo", "tag": "cross-stitch", "kind": "engine",
+      "smallest_addition": "a post 'stitch' step: block-average a masked region, quantise to a thread palette, draw X stitches with sheen per block (pixelate + crosses pattern + light)", "points": 4 }
+  ],
+  "blocker": "85 % of the picture is a snapshot we do not have",
+  "used_trace": false,
+  "notes": "The stitched patches are the idea and the easy part (one inline shader); the photo is the piece. Patch blocks are ~16 px, about 9 x 8 blocks each, colours are the photo's own averages quantised to a few thread colours."
+}

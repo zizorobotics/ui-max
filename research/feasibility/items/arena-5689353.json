@@ -1,0 +1,21 @@
+{
+  "id": "arena-5689353",
+  "bot": 5,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["flat editorial", "paper & ink"],
+  "what": "Romina Malta's SWIMS whirl: two flattened spiral whirls of thin, broken, tapering black strokes with a few jagged sawtooth edges, in a thin square frame on pale grey; the letters S W I M S sit spaced around the upper rim, the lower whirl its left-right mirror with letters reversed.",
+  "process": "A whirl is drawn as many short tapering arcs on a flattened spiral, broken where the pen lifts and roughened near the eye, the word's letters are caught one by one on its rim in spin order, and the whole whirl is mirrored below.",
+  "systems": ["strokes: arcs along a flattened log spiral (a script computing points with pressure for the lens-shaped taper, random breaks), scale y ~0.33, a few zigzag sawtooth paths near the centre; width ~0.8 px with taper", "glyphs: S W I M S in a small bold italic sans (Arial Bold Italic) on measured boxes", "layer + image system with flip x for the mirrored lower whirl (letters reversed come free)", "shape: the thin frame; paper: pale grey with a faint grain", "display: flat"],
+  "start_from": ["ring-wave", "four-elements"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "low",
+  "missing": [
+    { "need": "the exact arcs of the whirl (about 60 broken tapered strokes) instead of a lookalike", "tag": "line-tracing", "kind": "tool", "smallest_addition": "a centre-line tracer printing each stroke as a path with per-point pressure from its local width", "points": 14 }
+  ],
+  "blocker": "authoring dozens of individually placed arcs; a generated spiral reads as the same family, not the same drawing",
+  "used_trace": false,
+  "notes": "Draw the upper whirl only, into a layer, and place it twice (the lower copy flipped in x and shifted; check whether it is also rotated a few degrees). The strokes are lens-shaped (thick middle, sharp ends): taper both ends or use pressure, not a constant width."
+}

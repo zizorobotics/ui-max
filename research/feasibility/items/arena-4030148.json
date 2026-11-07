@@ -1,0 +1,26 @@
+{
+  "id": "arena-4030148",
+  "bot": 4,
+  "family": "dither-1bit",
+  "kind": "embed",
+  "vibe": ["1-bit & stipple", "type as matter"],
+  "what": "one frame of a lettering video: condensed black capitals 'EN' cropped on white, each in a soft halo spreading left, all of it error-diffused to one ink at a coarse dot size so the halo turns into round specks and worms while some edges stay sharp",
+  "process": "sharp letters are smeared into a one-sided halo, the tone is error-diffused on a coarse grid and each cell's dot spreads and is re-cut like a photocopy, then clipped by the letters' hard edges",
+  "systems": ["glyphs (condensed grotesque stand-in: Bahnschrift condensed 700, fitted to measured boxes) into a layer", "finish: drag mode mean angle 180 length ~120 plus blur (the halo leaning left)", "finish: copyGeneration screen floyd, cell ~10 px, soften ~2, edge 0 (round dots and worms)", "shader composite: clip the dithered ink by the letters' hard right edges (a hard drag of the glyph layer as mask)", "post: paper (light grey print, faint light falloff)", "display flat"],
+  "start_from": ["telescope-copy"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 64,
+  "confidence": "low",
+  "missing": [
+    { "need": "the condensed display face (Knockout or Tungsten-like)", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Bahnschrift condensed or Haettenschweiler fitted per letter box with grow", "points": 5 },
+    { "need": "only one frame of the video is on file; its motion is unknown", "tag": "video-footage", "kind": "content",
+      "smallest_addition": "none: recreate the preview frame as a still", "points": 0 },
+    { "need": "a mask input on finish or a clip step, so the dithered halo is cut by the letters' crisp edges without inline WGSL", "tag": "finish-mask", "kind": "engine",
+      "smallest_addition": "finish system mask: '@layer' (luma, invert) multiplying its result", "points": 3 }
+  ],
+  "blocker": "a stand-in condensed face and the exact halo shape; the texture itself is copyGeneration's",
+  "used_trace": false,
+  "notes": "The dots are round and about 10-12 px with worm links: floyd on coarse cells, then spread and re-cut (copyGeneration), not plain errorDiffuse squares. Inside the letters the tone is ~85 %, so white specks remain there too. Recreate the frame only."
+}

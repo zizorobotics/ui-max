@@ -1,0 +1,24 @@
+{
+  "id": "arena-5915492",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "link",
+  "vibe": ["dust & smoke"],
+  "what": "Web page (pointcloud.garden), animated preview: a colour point-cloud scan of a garden on black; yellow-green leaves fill the centre, purple flowers at the left, dark red foliage top right, a pale grey band of points winding across the right side; black between the points.",
+  "process": "A real garden is scanned into coloured points and flown through slowly, so foliage reads as a pointillist painting at night with black between the dots.",
+  "systems": ["code piece: particles with a texture emitter from a colour image (texColor 1), with depth from luminance or a guessed height map for parallax", "shade point or disc, size 1-1.5 px, blend alpha, sort depth", "camera: slow dolly drift for the parallax", "stand-in content: a procedural garden (noise clusters in olive, yellow-green, purple, dark red) if no scan is available"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "not-yet",
+  "expected_score": 30,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the scanned garden itself (a coloured 3D point cloud)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a point-cloud loader (PLY/XYZ with colour) as a particle emitter; no procedural stand-in reads as this garden", "points": 20 },
+    { "need": "particles born from an image in a document", "tag": "image-emit-doc", "kind": "engine",
+      "smallest_addition": "document particle systems accept '@image' resources for the texture emitter", "points": 3 }
+  ],
+  "blocker": "the subject is a real garden captured by a scanner; the engine has no point-cloud import",
+  "used_trace": false,
+  "notes": "Preview gif only (480x444), from a web project. Re-emitting points from the preview frame itself would copy it, not make it. Not recreation material in the strict sense: the scan is the work."
+}

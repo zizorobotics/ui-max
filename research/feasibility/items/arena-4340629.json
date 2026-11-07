@@ -1,0 +1,24 @@
+{
+  "id": "arena-4340629",
+  "bot": 4,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["1-bit & stipple"],
+  "what": "a 3D man in shirt and trousers in a default rig pose, arms angled down and out, turning on the spot as a white 1-bit figure on black; his unlit side survives only as stray white pixels fraying off the outline (30 frames, 30 ms)",
+  "process": "a lit 3D figure on a turntable is rendered small, thresholded through a noisy screen so only the lit faces keep white pixels, and enlarged",
+  "systems": ["shader system: an SDF mannequin (capsules for torso, arms angled ~40 deg down, legs, a sphere head; smooth unions), turned by phase, one key light from the upper front-left, no ambient", "post: errorDiffuse kernel random or bluenoise, scale ~6, ink #fff on #000 (or floyd for the edge fizz)", "post: blur 0.5 (the soft upscale)", "fps 33.3, loop 30", "display tonemap none, dither 0"],
+  "start_from": ["dither-ring"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 45,
+  "confidence": "low",
+  "missing": [
+    { "need": "the man himself: a rigged human mesh with clothes, not a capsule mannequin", "tag": "mesh-import", "kind": "content",
+      "smallest_addition": "an OBJ/glTF loader for instances or sdf (bakeSDF from positions and indices already exists in code) plus a public-domain figure", "points": 25 },
+    { "need": "the art pixel size of an upscaled, softened 1-bit render (the analyzer reports pixel_grid size 1)", "tag": "soft-pixel-grid", "kind": "analysis",
+      "smallest_addition": "pixel_grid detection on a thresholded copy, so a blurred upscale still reports its ~6 px cells", "points": 3 }
+  ],
+  "blocker": "no human figure: an SDF mannequin carries the pose and the turn but not the body",
+  "used_trace": true,
+  "notes": "Trace: 30 frames at 30 ms (one turn in 0.9 s), white 1 % of the frame, soft 3 px edges from an upscale; ignore the 'six staves' (dither rows). Because so little of the figure survives, a decent mannequin reads surprisingly close; match the light so the shoulders and one leg carry the white."
+}

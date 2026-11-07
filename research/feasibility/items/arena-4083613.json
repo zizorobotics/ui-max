@@ -1,0 +1,24 @@
+{
+  "id": "arena-4083613",
+  "bot": 9,
+  "family": "zine-flyer",
+  "kind": "image",
+  "vibe": ["op & warp", "toner & grit"],
+  "what": "A photocopied, hand-painted disk sleeve net: MAIL MADNESS in painted capitals crossed by wavy vertical bands that flip each letter black to white, tangled-line doodles in the corners; below, overlapping circles whose overlaps alternate black and white; a black band with a jagged edge, doodled cats and a face in the margin, dotted fold lines and German folding instructions turned on their side.",
+  "process": "Ink painted by the rule that every overlap swaps black and white (an even-odd fill by hand), on a folding net, then photocopied, so the toner mottles the solid blacks.",
+  "systems": ["shape: the circles as one polygon with many circular contours, filled even-odd (exact XOR)", "glyphs + shape: the title (stand-in heavy capitals, reversed N) and the wavy bands in two layers, a shader system composing them as XOR", "strokes: the dotted fold lines (dash), the corner tangles as clipped scribble / flow stand-ins, the margin doodles", "strokes text and glyphs: 'by Mr. Quark/Willow', 'Cover by Neelix. 17.11.97', the turned German lines (Times italic) on measured boxes", "finish: copyGeneration for the toner mottle in the blacks (start from toner-mailer)", "display: flat"],
+  "start_from": ["toner-mailer", "telescope-copy"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 52,
+  "confidence": "medium",
+  "missing": [
+    { "need": "an XOR (difference) composite across systems: bands flipping letters", "tag": "xor-fill", "kind": "engine", "smallest_addition": "a 'difference' blend for shape and glyphs systems (or an even-odd fill across all of a shape system's contours)", "points": 4 },
+    { "need": "the hand-painted title capitals (stencil-like, a reversed N)", "tag": "fluent-letterforms", "kind": "content", "smallest_addition": "trace the letters into a mask layer (image) and XOR it with the bands", "points": 6 },
+    { "need": "the corner tangles and the doodled cats and face in the margin", "tag": "figure-drawing", "kind": "content", "smallest_addition": "stand-in scribbles clipped to the corner triangles; the doodles as a few strokes paths traced by eye", "points": 6 },
+    { "need": "the small turned instructions and credits", "tag": "tiny-writing", "kind": "content", "smallest_addition": "Times italic glyphs on measured boxes, turned 90 deg", "points": 2 }
+  ],
+  "blocker": "most of the page's surface is hand-drawn content (title, tangles, doodles); only the circle XOR panel and the net are exact",
+  "used_trace": true,
+  "notes": "Trace: 2480 x 3507 A4 scan, three grey levels (paper, toner ~#3a3a3a with mottle, a mid grey), medium 1.6 px edges. Work at half size and scale up, or compare at the trace size. The circle panel is the op content: one polygon with ~25 circle contours and fill-rule even-odd is a facsimile; measure the circles with boxes.py. The jagged lower edge of the black band is a polygon."
+}

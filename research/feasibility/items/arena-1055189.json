@@ -1,0 +1,24 @@
+{
+  "id": "arena-1055189",
+  "bot": 4,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["1-bit & stipple", "flat editorial"],
+  "what": "a Labanotation sheet: two framed blocks of three rows x 15 columns, each column a flag or notched block, a tall bar and a split diamond, filled solid, hatched or dotted, under two lines of mono capitals",
+  "process": "a printed score: each column is one movement sign set from a small kit (outline for direction, fill for level), stamped along ruled rows inside drawn frames",
+  "systems": ["shape (frames, double rules, solid blocks, outlined bars, triangles and split diamonds as polygons, centre dots)", "strokes generate hatch clipped to each hatched polygon (angle 45, spacing ~3 px)", "glyphs or strokes text architect for SITE MOVEMENT INSTRUCTIONS / DURATION : 90 SECONDS on measured boxes", "display flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 72,
+  "confidence": "medium",
+  "missing": [
+    { "need": "reading 270 signs off the sheet (which flag, which fill, which diamond half) into a table", "tag": "notation-transcription", "kind": "tool",
+      "smallest_addition": "boxes.py grouping repeated marks on a grid and classifying each by outline and ink share (solid / hatched / dotted) into a legend table a bot pastes", "points": 10 },
+    { "need": "the sheet's geometric monospace capitals", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Consolas fitted to the measured boxes, or strokes text architect with jitter 0", "points": 2 }
+  ],
+  "blocker": "transcribing 90 columns of signs by hand in 30 minutes; the drawing kit itself is all there",
+  "used_trace": false,
+  "notes": "Everything is exact flat geometry: measure the frame rects, the column pitch (~44 px) and one sign of each kind with boxes.py, then generate the 270 shapes from a per-column string table with a small script. Hatching is the strokes hatch generator clipped to the polygon, not a shape fill (shapes have no pattern fill). A wrong sign here and there costs little by eye; a random sequence costs about 10."
+}

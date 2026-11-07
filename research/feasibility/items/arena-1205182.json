@@ -1,0 +1,22 @@
+{
+  "id": "arena-1205182",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Screenshot of a journal page: a clip-art striped cat seen from behind looks up a triangle of dashed rows ('Texture Gradient') to a ground line A-D with a mouse at C, the line also the x-axis of a rising V_Min curve; margin line numbers and a Times caption.",
+  "process": "A cartoon cat and mouse pasted into a hand-ruled chart: the cat's view cone is ruled as rows of dashes that shorten with distance and ends on the axis of the plot above.",
+  "systems": ["shape: the cat as smoothed polygons (head, ears, body, tail) with black filled stripe crescents; the tiny mouse", "strokes: axes with ticks, the rising curve (smooth), the view triangle, dashed rows (each row its own segments, computed), the label arrow", "glyphs: Times New Roman labels A-D, h, V_Min (subscript as a second box), 'Texture Gradient', line numbers 1511-1514, header and caption; measured boxes, gamma srgb", "display flat"],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 64,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the clip-art cat (a third of the picture) and mouse, outlines and filled stripes", "tag": "line-tracing", "kind": "tool",
+      "smallest_addition": "a vectoriser for the scan's ink: solid regions to shape path d (potrace-like), centre lines to strokes paths", "points": 14 }
+  ],
+  "blocker": "drawing the cat's silhouette and stripes by eye",
+  "used_trace": false,
+  "notes": "The chart part (axes, ticks, curve, dashed triangle, labels, caption) is 85+ work on its own. Dashes shorten row by row down the cone: one strokes system per dash size, or compute each row's segments as separate paths in one system. The header is cut off at the right edge: crop, do not fit."
+}

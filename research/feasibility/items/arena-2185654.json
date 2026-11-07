@@ -1,0 +1,22 @@
+{
+  "id": "arena-2185654",
+  "bot": 9,
+  "family": "line-geometry",
+  "kind": "gif",
+  "vibe": ["op & warp"],
+  "what": "A square grid of ~20 columns by ~50 rows of small outlined rectangles, black line on white like window slats; each slat tilts by its own angle and the tilts form diagonal currents that roll through the grid.",
+  "process": "A fixed grid of identical slats, each turned about its centre by a hidden flow field that drifts over the loop, so the wind is read from tilt alone.",
+  "systems": ["strokes: ~1000 closed rectangle paths on the grid (written by a script, or svg rects), pen ~2 px", "each: rotate = a formula of noise(col, row, a loop circle in phase) with col = mod(i, cols), row = floor(i / cols)", "display: flat, gamma srgb"],
+  "start_from": ["ring-wave"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 66,
+  "confidence": "medium",
+  "missing": [
+    { "need": "each slat's tilt per frame is not measured, so the reference's currents are guessed with noise", "tag": "local-motion-map", "kind": "analysis", "smallest_addition": "analyze.py: per-cell orientation over time on a detected grid (a per table of angles per frame) that a formula can read", "points": 12 },
+    { "need": "per-copy motion on a shape repeat (outlined boxes in a grid turned by a field)", "tag": "shape-per-copy-motion", "kind": "engine", "smallest_addition": "each / per formulas reading i, n, col, row on shape repeat copies, as strokes have", "points": 2 }
+  ],
+  "blocker": "the exact flow cannot be recovered: tilts follow a guessed noise field, so the currents sit in different places",
+  "used_trace": true,
+  "notes": "Trace: 100 frames at 40 ms, loops (99), hard edges, strokes ~2.1 px, a regular 8.9 px vertical period (the rows). Formulas have noise(x, y, z), mod and floor, so one strokes system with one each.rotate formula carries the whole grid; for a seamless loop move the noise along a circle in phase. Some slats flip past vertical: allow angles beyond +-90 deg. Slats keep their grid centres; nothing translates."
+}

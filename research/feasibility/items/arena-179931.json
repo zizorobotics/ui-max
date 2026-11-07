@@ -1,0 +1,22 @@
+{
+  "id": "arena-179931",
+  "bot": 5,
+  "family": "editorial-poster",
+  "kind": "gif",
+  "vibe": ["flat editorial"],
+  "what": "A Kab/Usine concert poster: bold black grotesque lines with every a missing (C sp r Brötzm nn, M ss ker, Ultr -Cult, Deutschl nd), the a's tumbling down as tilted italics until a whole Renaissance!, then an empty engraved baroque frame over small serif listings.",
+  "process": "The lines are set in a bold grotesque, every a is knocked out of its word and dropped down the page as a loose italic copy at its own tilt, and an old engraved frame is pasted in empty below.",
+  "systems": ["glyphs: each word fragment on its measured box (Arial Bold for the Helvetica-like face), gamma srgb", "glyphs: one system or per-glyph overrides for the falling a's (Arial Bold Italic, each with its own rotate, unrotated boxes)", "image or strokes: the baroque frame (a traced mask as a recipe file, or a dense ornament band as stand-in)", "glyphs: two lines of small Times listings", "display: flat"],
+  "start_from": ["talk-normal"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 74,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the engraved baroque picture frame (fine scrolls and leaves, about 15 % of the sheet)", "tag": "ornament-engraving", "kind": "content", "smallest_addition": "a traced mask of the frame kept in the recipe folder and drawn by an image system; otherwise a stand-in ornament band of strokes scrolls", "points": 12 },
+    { "need": "Helvetica Bold (Arial Bold stands in; R, G, a differ slightly)", "tag": "typeface-missing", "kind": "content", "smallest_addition": "Arial Bold on measured boxes with grow to the stem weight", "points": 2 }
+  ],
+  "blocker": "the engraved frame is drawn content, not process",
+  "used_trace": true,
+  "notes": "The type half is talk-normal territory (near facsimile). Count the falling a's (about 12) and give each its own box and angle; keep the gaps in the names exactly as wide as an a. The trace's curvy strokes and 430 junctions come from the frame engraving."
+}

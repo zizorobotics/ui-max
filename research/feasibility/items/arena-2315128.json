@@ -1,0 +1,22 @@
+{
+  "id": "arena-2315128",
+  "bot": 6,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["noir line", "dust & smoke"],
+  "what": "1-bit animated gif: inside a thin white frame on black, hundreds of thin white trails run top to bottom, braiding and splitting like rivulets on glass, dense near the top and breaking into specks lower down.",
+  "process": "Points dropped along the top run down a hidden height field, sliding toward its valleys, so their trails pile into shared channels; each frame shows a new sprinkle of specks on the same channels.",
+  "systems": ["particles: line emitter along the top, gravity down, an inline update rule descending the gradient of a fixed snoise2 height field (or imageForce2D with negative strength over a noise layer), drag, fade with depth", "trailField deposit (slow decay) for the channels, live particles as 1 px sprites for the flickering specks", "strokes rect for the white frame line", "post threshold/onebit; display tonemap none, dither 0"],
+  "start_from": ["physarum"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "low",
+  "missing": [
+    { "need": "trails that converge into braided drainage channels (a downhill flow), as a documented rule", "tag": "drainage-flow", "kind": "engine",
+      "smallest_addition": "a particles rule 'downhill' (descend a noise height field: scale, octaves, strength) or a document example binding a noise layer to imageForce2D", "points": 6 }
+  ],
+  "blocker": "tuning the field so channels braid and split like the reference takes rounds; the exact channel map is not recoverable",
+  "used_trace": true,
+  "notes": "Trace: 20 frames at 40 ms (0.8 s loop), motion flicker, orientation 90° dominant (parallel 0.63), strokes ~1 px, two tones. The 'staves' hint is a false positive. Trails hold their courses across frames; only specks change."
+}

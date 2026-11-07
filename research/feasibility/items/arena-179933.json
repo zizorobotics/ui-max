@@ -1,0 +1,21 @@
+{
+  "id": "arena-179933",
+  "bot": 5,
+  "family": "editorial-poster",
+  "kind": "gif",
+  "vibe": ["flat editorial"],
+  "what": "A Kab/Usine concert poster: a giant condensed N and O at the two edges holding a tiny serif WAVE, a thick rule, talk normal in heavy lowercase force-justified with uneven gaps, 19.04, Usine and small listings.",
+  "process": "Every line is force-justified to the full measure, so the letters of a short line drift apart at uneven gaps, and two giant condensed capitals hold a tiny serif word between them.",
+  "systems": ["glyphs per fragment on measured boxes (Bahnschrift condensed, Impact, Times New Roman)", "shader: paper and the rule", "display: flat"],
+  "start_from": ["talk-normal"],
+  "level": "recipe",
+  "verdict": "now",
+  "expected_score": 90,
+  "confidence": "high",
+  "missing": [
+    { "need": "the original condensed grotesque and the heavy lowercase (stand-ins fitted to boxes)", "tag": "typeface-missing", "kind": "content", "smallest_addition": "none needed beyond grow on the stand-ins", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "talk-normal is this reference's recipe (0.939 today, 0.975 when built; near a facsimile by eye). Reuse as is; its drift param gives a kinetic version."
+}

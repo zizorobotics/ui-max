@@ -1,0 +1,19 @@
+{
+  "id": "arena-1205162",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Screenshot of two PDF figures: dashed arrows bursting from one point under a zigzag mountain horizon with a yellow spark, and the same burst on a runway in perspective beside a hangar; Times Bold captions.",
+  "process": "A draughtsman sets the heading point and rules dashed arrows out of it with a straightedge, longer toward the bottom, over a few plain contour lines.",
+  "systems": ["strokes: rays generator from the measured origin (angles with per-ray reach), arrow end, dash, one system per figure", "strokes: polylines for the mountain horizon, runway edges and the hangar's arcs and box", "shape: a small yellow star with a little feather for the spark", "glyphs: Times New Roman Bold captions on measured boxes, gamma srgb", "display flat"],
+  "start_from": ["fan-notes", "four-elements"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 84,
+  "confidence": "medium",
+  "missing": [],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Run the analyzer's convergence (file-path form with -o) to get each burst's origin and ray angles exactly; fan-notes shows rays from a convergence. The dash pattern is one per strokes system (dashA/dashB are system uniforms), so the arrows and the solid contours are separate systems. A screen render: gamma srgb, no paper."
+}

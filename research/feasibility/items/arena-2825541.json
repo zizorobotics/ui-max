@@ -1,0 +1,28 @@
+{
+  "id": "arena-2825541",
+  "bot": 10,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["toner & grit", "1-bit & stipple"],
+  "what": "Paolozzi's 1953 paper collage on black card: a printed border of square cells (white, black, hatched, stippled, crossed) frames a photo of a warped dot mesh, a smaller photo of a lettered sign inside, an octagonal mottled slab overlapping the bottom, a torn name label",
+  "process": "printed textures are cut smaller and smaller and laid inside each other on black card, each a different print process (cell border, dot mesh photo, sign photo, mottled slab), the last piece breaking the nesting",
+  "systems": ["pixels: the border as a cell map (one art pixel per cell, palette index = cell type) into a layer", "shader: reads the cell map and fills each cell with its <pattern> (checker, rules45, rules90, crosses, grain, cloud); a warped dot lattice for the mesh photo (inline)", "image: a stand-in photo for the sign and white forms", "post: collage (black card with fibre, the nested cuts with rect masks, the octagon cut, the torn label, small shadows)", "strokes: text (hand) 'E PAOLOZZI 1953' on the label box", "display: flat"],
+  "start_from": ["lambeaux-shreds"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 50,
+  "confidence": "low",
+  "missing": [
+    { "need": "the border's cell layout: ~600 cells each of one print texture, in a running key pattern", "tag": "pattern-cell-grid", "kind": "analysis",
+      "smallest_addition": "pixelgrid.py at cell size that classifies each cell by texture (flat ink, flat paper, rules at an angle, cross, mottle) and prints a grid of fill names", "points": 8 },
+    { "need": "bitmap pattern fills on shapes (a cell, an octagon)", "tag": "shape-pattern-fill", "kind": "engine",
+      "smallest_addition": "shape paint fill { pattern, scale, tone, ink, paper } through <pattern>, as collage fill already does", "points": 4 },
+    { "need": "the inner photo: 'MARRIOTT MOTOR HOTEL' sign over white rounded sculptures", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a stand-in from a public-domain photo pack, with the sign written as a label on its box", "points": 6 },
+    { "need": "the octagon's small drawn figure (a horned head) at its lower right", "tag": "line-art-trace", "kind": "tool",
+      "smallest_addition": "a centre-line tracer that writes a region's pen drawing as strokes paths", "points": 2 }
+  ],
+  "blocker": "transcribing the border's 600 textured cells by eye takes most of the box",
+  "used_trace": false,
+  "notes": "The warped dot mesh is a process: an oval dot lattice displaced by a slow field until it moirés, threshold with soft grey photo tones. The mottled slab: cloud or grain pattern thresholded, darker toward its edge. Cells are ~30 px at 2000 px wide; the side columns repeat a key motif, so say one repeat and copy it."
+}

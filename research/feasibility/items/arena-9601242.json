@@ -1,0 +1,22 @@
+{
+  "id": "arena-9601242",
+  "bot": 8,
+  "family": "type-ascii",
+  "kind": "gif",
+  "vibe": ["type as matter", "op & warp"],
+  "what": "Screen recording of a warp tool (720x720): YEP. OKAY! in seven rows of heavy white capitals on a blue square between two thin sliders; the block starts flat, then letters bulge, twist and narrow into blades while red striped echo outlines ripple out from every letter.",
+  "process": "A flat block of repeated words is twisted row by row like ribbons while each letter's history is echoed outward in red and blue stripes, so the distortion leaves contour ripples in the gaps.",
+  "systems": ["recipe letters-yep-okay as is: glyphs (Segoe UI Black, box [99, 106, 646, 620]) with output 'distance' into @text, one warp step (noise, amp riding a keys driver) with echo (32 copies, red and blue bands), the slider UI as a shader layer", "alternative for the ribbon look: text3d deform twist with side.stripes (sketches/demo/letters-twist), which narrows rows into spindles"],
+  "start_from": ["letters-yep-okay", "yep-okay-warp"],
+  "level": "recipe",
+  "verdict": "partly",
+  "expected_score": 46,
+  "confidence": "high",
+  "missing": [
+    { "need": "each row twisting like a ribbon about its own axis while the block keeps its outline (mirrored letters edge-on along spines)", "tag": "ribbon-twist", "kind": "engine",
+      "smallest_addition": "a per-row twist warp: glyph rows as distance layers turned about each row's horizontal axis (or text3d deform twist per line, keeping the row's height), drivable by a slider", "points": 25 }
+  ],
+  "blocker": "ribbon-twist: the noise warp swirls where the original twists",
+  "used_trace": true,
+  "notes": "This is the type-as-matter calibration reference: measured 45 (0.834) on the first try and 45 again (0.826) with letters-yep-okay. A rebuild from the recipe lands at 45-48. The fine red stripes everywhere read dark purple at a distance: keep band at 2 and copies at 32."
+}

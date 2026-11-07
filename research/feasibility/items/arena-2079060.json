@@ -1,0 +1,30 @@
+{
+  "id": "arena-2079060",
+  "bot": 2,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink", "flat editorial"],
+  "what": "Printed form chart PERSONAE (1990): a 0-1380 scale over three lanes SOLO VL / ENSEMBLE / TAPE, numbered section boxes split into thin sub-boxes, and solid, dashed and dash-dot lines projecting box corners from one lane to a stretched or squeezed copy in another.",
+  "process": "A composer's form plan drafted with ruler and typeset numbers: boxes on a time scale per lane, corner-to-corner projection lines in three dash styles, printed in a book.",
+  "systems": [
+    "strokes: boxes and sub-box dividers as polylines (~1 px), lane brackets, the two arrows (arrow: end)",
+    "strokes x3: the projection lines in three systems, solid, dash [6, 4] and dash-dot [9, 3, 1.5, 3] (dash is per system)",
+    "glyphs: ~110 numbers and the scale in a Times stand-in on boxes measured with boxes.py; the title PERSONAE italic + (1990) roman; the lane names turned -90 in italic capitals",
+    "post: paper (invert, warm white, light fibre)",
+    "display: flat"
+  ],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "medium",
+  "missing": [
+    { "need": "reading ~110 typeset numbers with their boxes in one go", "tag": "ocr-labels", "kind": "analysis",
+      "smallest_addition": "boxes.py labels: group marks into words, OCR them (or let the bot read crops) and print glyphs items with their measured boxes", "points": 8 },
+    { "need": "rectilinear line work (boxes, projection lines, their dash style) as data", "tag": "line-art-vectorize", "kind": "tool",
+      "smallest_addition": "a vectorizer for clean line art returning straight segments, rectangles and dash patterns as strokes paths", "points": 7 }
+  ],
+  "blocker": "authoring volume: ~110 numbers, ~60 boxes and ~25 projection lines measured by hand",
+  "used_trace": false,
+  "notes": "Flat print: no tremor, pen ~1 px at opacity ~0.9. The projection lines are the piece's idea: get every corner-to-corner line right before the small numbers. A Times stand-in reads as the original's book face; the numbers in parentheses are the section lengths. Dash style is a system setting, so group lines by style into three strokes systems."
+}

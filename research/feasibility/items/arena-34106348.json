@@ -1,0 +1,24 @@
+{
+  "id": "arena-34106348",
+  "bot": 7,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["scan & relief", "toner & grit"],
+  "what": "Comb-bound book spread of photocopies (Barbara T. Smith): left, a smiling blonde woman in a white wrap dress on a grey dotted ground; right, grey scalloped marbling runs straight through the pale outline of a nude body in profile; white plastic comb binding between the pages.",
+  "process": "A dressed photo and a marbled sheet with a body's outline laid over it are photocopied and bound facing each other, so the second body exists only as a faint contour the pattern runs through.",
+  "systems": ["collage: black ground, grey cover board at left, two cream pages, the comb as a column of white rounded boxes with shadows", "left page: stand-in figure (shape polygons: hair, face, dress folds, legs, soft fills) -> finish copyGeneration (screen bayer cell ~4: the visible dot ground, exposure high-key)", "right page: shader marbling (rows of nested U-arches drifting down, combed), body outline as a white polyline with soft edge and a little fill tint -> finish copyGeneration", "post: paper (tone cream), lens vignette light", "display: flat"],
+  "start_from": ["telescope-copy", "toner-mailer"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 38,
+  "confidence": "low",
+  "missing": [
+    { "need": "the photographed dressed woman (pose, face, dress folds)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a stand-in photo pack; the toner steps then carry it", "points": 18 },
+    { "need": "comb marbling (scalloped nested arches) as a process", "tag": "marbling", "kind": "engine",
+      "smallest_addition": "a marbling field: drops of paint then tine and comb strokes as analytic displacements (mathematical marbling), output as an ink layer", "points": 8 }
+  ],
+  "blocker": "half the spread is a photograph of a person",
+  "used_trace": false,
+  "notes": "1200 x 898. The right page alone could reach ~60: arches ~30-40 px wide in rows ~25 px apart, nested 3-5 lines deep. The left page's ground is a coarse dot screen (visible cells ~4 px): copyGeneration screen bayer or a dots fill. Refuses colour and deep black."
+}

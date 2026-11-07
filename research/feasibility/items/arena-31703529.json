@@ -1,0 +1,24 @@
+{
+  "id": "arena-31703529",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "gif",
+  "vibe": ["dust & smoke"],
+  "what": "3D animation, greyscale: a sneaker cut off by the top edge lifts off a sand dune, seen from sand level against a cloudy sky; its laced upper looks packed from the same grey sand, and streams of grains pour off its sole and heel.",
+  "process": "A shoe packed from the dune it stands on lifts away in slow motion, and part of it pours back down as sand from its edges.",
+  "systems": ["shader system: a cloudy grey sky (fbm) as a stand-in for the plate", "particles: the dune as grains on a height field near the camera (inline emit), footprint dents by a driven repel", "the shoe: a stand-in solid (text3d with a drawn side-view mask, or instances), sand-textured by a grain overlay", "particles: rate emitters along the sole and heel, gravity, drag, mode streak (falling fibres), shade smoke, shadow soft", "camera low at sand level; slow motion fps; display aces, monochrome grade"],
+  "start_from": ["smoke-fibres"],
+  "level": "inline",
+  "verdict": "not-yet",
+  "expected_score": 30,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the sneaker: a modelled product with laces and stitching", "tag": "mesh-import", "kind": "content",
+      "smallest_addition": "a mesh loader (OBJ/GLB) with an emitter on its surface; no stand-in reads as this shoe", "points": 15 },
+    { "need": "the cloudy sky plate", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a public-domain sky plate as an image backdrop", "points": 4 }
+  ],
+  "blocker": "the subject is a modelled sneaker; without the model the piece is only falling sand",
+  "used_trace": true,
+  "notes": "52 frames at 25 fps, trace motion 'flow', monochrome. The sand streams are the easy part (gravity fibres). The upper is cut off by the top edge; only the forefoot, laces and sole show."
+}

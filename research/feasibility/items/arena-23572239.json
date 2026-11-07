@@ -1,0 +1,22 @@
+{
+  "id": "arena-23572239",
+  "bot": 5,
+  "family": "editorial-poster",
+  "kind": "image",
+  "vibe": ["flat editorial", "chrome & bevel"],
+  "what": "Kamekura's Top Office '70 poster: on pale grey, a tall cluster of blocky rectilinear fragments, each with a red face fading to pink at its lower edge and a deep black oblique extrusion down-right; small red and black Japanese and English lines bottom right.",
+  "process": "Every flat fragment gets the same red-to-pink fade and is swept along one oblique vector into a black solid, so scattered pieces lock into one tower seen in cabinet projection.",
+  "systems": ["shape: per fragment a black polygon with repeat { count ~40, step [0.9, 0.9] } (the oblique sweep), then the face polygon on top with a linear gradient (red #e8203c to pink #e9a0c0 near the bottom)", "glyphs: the Japanese lines (Yu Gothic or Meiryo, unverified) and the condensed English line on measured boxes, red and black", "post: paper light for the photographed print, display flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 77,
+  "confidence": "medium",
+  "missing": [
+    { "need": "an oblique extrusion of a flat shape (its sweep along one vector) without stacking dozens of copies", "tag": "shape-extrude", "kind": "engine", "smallest_addition": "extrude: { by: [dx, dy], fill } on a shape: draw the Minkowski sweep of the outline behind it", "points": 4 },
+    { "need": "1970 Japanese gothic for the credits (small)", "tag": "typeface-missing", "kind": "content", "smallest_addition": "check fontAvailable('Yu Gothic') / 'Meiryo'; Windows ships them", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "About 12 fragments, all axis-aligned rectilinear: measure each face's corners with boxes.py, then one shared sweep vector (~35 px down-right at 700 px). The fade sits in the lowest third of each face, not across the whole face. Repeat copies stack anti-aliased edges: set the step to whole pixels or accept a slightly soft extrusion edge."
+}

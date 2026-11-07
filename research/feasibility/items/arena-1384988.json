@@ -1,0 +1,23 @@
+{
+  "id": "arena-1384988",
+  "bot": 9,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["op & warp", "toner & grit"],
+  "what": "Anni Albers' rug study: a rectangle packed with looping cords, each a white band striped lengthwise with three black lines, crossing over and under one another, flat orange-red in every gap, ragged photostat edges, pencil notes below.",
+  "process": "One long cord laid by hand in loops until it fills the sheet, woven over and under at every crossing, its stripes printed by photostat (ragged toner edges), and the gaps flooded with one flat orange.",
+  "systems": ["strokes: each cord path (smooth, measured turning points) drawn as a stack of alternating white and black strokes of decreasing width so the stripes run lengthwise", "strokes: cords split into segments between crossings, drawn in an over-under order worked out by a small script", "tremor or a noise threshold on the coverage for the ragged photostat edge", "background #e8542a, display flat", "strokes text: the pencil notes as tiny stand-ins"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 48,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a cord striped lengthwise (a wide stroke split into parallel bands)", "tag": "stroke-stripes", "kind": "engine", "smallest_addition": "strokes stripes: { count, colors, widths } that splits a stroke's width into lengthwise bands (the across-stroke coordinate is already computed for coverage)", "points": 5 },
+    { "need": "over-under weaving at every crossing", "tag": "over-under-weave", "kind": "engine", "smallest_addition": "strokes weave: true: find the crossings of the paths and alternate which one lies on top, as depth per segment", "points": 10 },
+    { "need": "the cords' centre lines are not readable from the picture; tracing ~20 loops by eye eats the 30 minutes", "tag": "centreline-trace", "kind": "tool", "smallest_addition": "a tool that skeletonises bands in a picture into smoothed centre-line paths with widths (hand.py's letter tracer, generalised to any mark)", "points": 10 }
+  ],
+  "blocker": "the weave: without over-under crossings and the traced cord layout it reads as striped spaghetti on orange, not Albers' knot",
+  "used_trace": true,
+  "notes": "Trace: medium edges, clean flat areas, full colour (orange ground, white, near-black). The orange is a flat fill of the gaps, so draw it as the background. Stripes: white edge, black, white, black, white, black, white across a ~22 px cord at 736 px wide. The edge roughness is the photostat's, not a hand tremor: a noise threshold on the coverage reads better than strokes tremor. The pencil notes and signature under the image are tiny writing (stand-ins)."
+}

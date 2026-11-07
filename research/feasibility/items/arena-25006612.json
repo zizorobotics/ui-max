@@ -1,0 +1,22 @@
+{
+  "id": "arena-25006612",
+  "bot": 6,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["noir line"],
+  "what": "Six circles in two rows of three, each crossed by three parallel bands with a small arrow, an axis stub, a pole dot and tick marks; only the axis tilt changes, so the bands go from tilted arcs to level arcs to straight diagonals; Guillemin 1867 caption.",
+  "process": "One banded sphere is drawn six times with its axis tilted further each time; the latitude bands are the visible halves of its latitude circles in projection.",
+  "systems": ["strokes world space: a sphere generator per globe (meridians 0, parallels at the measured latitudes) with a transform for each tilt, hidden halves removed by occlude: true against a black sphere drawn first (instances mesh sphere), or the visible ellipse arcs computed in 2D", "strokes circles (~3 px) for the outlines, short lines for axis stubs and ticks, arrows with arrow: 'end', dots for the poles", "glyphs caption (four lines)", "display flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 86,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the caption's grotesk face", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "a bundled open-licence grotesk loadable by glyphs", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Plate series. Computing the arcs from one sphere and six tilts keeps all six consistent; measure each globe's axis angle from its stubs. The third column's bands are edge-on (straight lines)."
+}

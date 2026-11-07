@@ -1,0 +1,26 @@
+{
+  "id": "arena-859600",
+  "bot": 7,
+  "family": "fourth-wall",
+  "kind": "gif",
+  "vibe": ["signal & glitch", "op & warp"],
+  "what": "Greyscale footage of a computer screen: over a code editor, one small app window with a black pane leaves hundreds of copies of itself as it moves in a loop, and the stacked copies build a thick twisted ring.",
+  "process": "The desktop never repaints: a window dragged round a loop is painted on top of every old copy of itself, so a flat box stacks into a deep ring whose edges read as a twisted ribbon, filmed off the screen in grey.",
+  "systems": ["code piece: ctx.history() holding the screen; each frame draw the window (grey frame, title bar with two marks, black pane) at path(t) over the previous frame without clearing; path traced from the frames as keys (the window's top-left over the loop)", "or a shader system that loops over k = 0..n(frame) copies at path(t_k) and composites oldest first", "background: shape panels (editor), code lines as short grey boxes (tiny text stand-ins), a second small window at top left", "post: blur 0.8 (filmed off a screen), grade monochrome, silver grain, lens vignette", "display: flat"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a layer that is never cleared, so drawn copies stack in paint order (no-erase trails that occlude)", "tag": "persistent-layer", "kind": "engine",
+      "smallest_addition": "a document layer option 'keep': true (not cleared between frames; systems draw over it in order), reset at frame 0 for a seekable loop", "points": 8 },
+    { "need": "the window's path over the loop, read off the frames", "tag": "object-track", "kind": "analysis",
+      "smallest_addition": "the trace tracks the largest moving rectangle per frame (box per frame) so the path pastes as keys", "points": 4 },
+    { "need": "the code editor's text", "tag": "tiny-writing", "kind": "content",
+      "smallest_addition": "short grey boxes as line stand-ins; the text is ~4 px and unreadable", "points": 2 }
+  ],
+  "blocker": "no never-cleared layer in documents: the stacking is code-piece history or a shader loop",
+  "used_trace": true,
+  "notes": "68 frames at 60 ms (fps 16.7), monochrome; motion reads as flicker because the camera and the stack change every frame. The ring's depth comes from the copies' frame lines: draw the window frame 1 px darker on its right and bottom edges. The ring is already full in frame 001: pre-roll a whole earlier lap of copies before frame 0 so the loop shows only the newest copies arriving on top."
+}

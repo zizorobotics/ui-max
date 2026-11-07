@@ -1,0 +1,21 @@
+{
+  "id": "arena-35125530",
+  "bot": 5,
+  "family": "particle-matter",
+  "kind": "image",
+  "vibe": ["flat editorial", "op & warp"],
+  "what": "A generative render on white: thousands of thin flat red slivers and quads with hairline white edges fill a ragged square, nearly all leaning one diagonal, fine and dense at top left, larger toward bottom right, turning orange along the bottom.",
+  "process": "Thousands of thin flat quads are scattered through a block of 3D space, all tilted near one direction, seen in perspective from one corner so they grow toward the near corner, each filled in a red picked by height and drawn with a white outline back to front.",
+  "systems": ["a node script or code piece: slivers in a 3D box (shared tilt plus jitter, a few empty horizontal layers), projected with a perspective camera, sorted far to near, emitted as shape polygons with fill (crimson to scarlet, orange low) and a white stroke ~0.5 px", "shape system (10k polygons draw in ~0.2 ms)", "display: flat"],
+  "start_from": ["lambeaux-scatter"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "low",
+  "missing": [
+    { "need": "a scatter of flat outlined shapes whose size, density and tilt follow a gradient across the field (or perspective), as data", "tag": "scatter-gradient", "kind": "engine", "smallest_addition": "scatter options sizeBy / densityBy (a linear or radial gradient over place.box) and a stroke per shape; or an outline option on instances", "points": 8 }
+  ],
+  "blocker": "no document system draws a perspective cloud of outlined flat quads; it is a script or code piece",
+  "used_trace": false,
+  "notes": "The white outlines are what keep the dense corner pink-white instead of solid red: do not skip them. Gaps run as white horizontal bands (layers of the block). Palette: #c8001a to #ff1a0a, orange #e86010 in the bottom rows, white ground; no blur, no shading beyond per-quad colour."
+}

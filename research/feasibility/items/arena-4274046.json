@@ -1,0 +1,26 @@
+{
+  "id": "arena-4274046",
+  "bot": 4,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["1-bit & stipple", "type as matter"],
+  "what": "one interlocking monogram of thick rounded strokes fitted into a rounded square on black; every stroke is an open channel with a white rim in front and inner walls shaded by fine grainy stipple from white at the rim to black in the depth",
+  "process": "the glyph is cut as a deep hole in a black slab and seen from the front in perspective, so its walls recede toward one point and fall from lit to dark, and the light is printed as random grain",
+  "systems": ["image: a traced glyph mask (threshold of the rim's interior) into a layer", "text3d mask '@glyph' inverted (a slab with the glyph as a hole), depth ~1, perspective camera on the glyph's centre, walls white at the front fading to black (side stripes in grey steps, or a depth fog)", "or a shader system tracing the walls in 2D toward the vanishing point (inline WGSL)", "finish: errorDiffuse kernel random or bluenoise, scale 1 (the grain)", "strokes or jumpFlood: the white rim (~12 px) along the glyph's outline", "display flat"],
+  "start_from": ["letters-possessed"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "low",
+  "missing": [
+    { "need": "walls shaded along depth (white at the front to black deep) on an extrusion whose mask is a hole", "tag": "hollow-extrusion", "kind": "engine",
+      "smallest_addition": "text3d mask invert plus side.ramp along depth (stops front to back)", "points": 8 },
+    { "need": "a clean mask of the custom monogram traced from the picture", "tag": "traced-mask", "kind": "tool",
+      "smallest_addition": "a trace tool writing a smoothed, hole-filled mask PNG for a region (threshold, fill, small blur) into the piece", "points": 6 },
+    { "need": "the monogram's own letterform (custom lettering, not a font)", "tag": "fluent-letterforms", "kind": "content",
+      "smallest_addition": "none if traced; remixes need the strokes-into-a-layer route", "points": 3 }
+  ],
+  "blocker": "the hollow perspective walls need inline WGSL or an unusual text3d setup; the glyph must be traced",
+  "used_trace": false,
+  "notes": "The vanishing point sits near the glyph's centre (walls show on the sides facing away from it). The grain is fine white-noise stipple, densest mid-wall; the rim is pure white and crisp. Keep it two-tone at the end (dither 0)."
+}

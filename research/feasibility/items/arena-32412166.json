@@ -1,0 +1,26 @@
+{
+  "id": "arena-32412166",
+  "bot": 8,
+  "family": "chrome-logo",
+  "kind": "image",
+  "vibe": ["chrome & bevel", "pixel craft"],
+  "what": "Demoscene pixel logo (640x512): a word turned on its side and stacked into a tall column of cream marble letters, seen from below as it rises and narrows into a lavender sky of clouds, stars and a cratered moon; dark leaf silhouettes frame the lower corners; FAIRFAX bottom left.",
+  "process": "The word is set vertically and extruded deep into one solid pillar, shot from the ground with a wide lens so it narrows upward into a painted sky.",
+  "systems": ["shader system: lavender sky gradient, fbm clouds in 3-4 dithered tones, stars, a cratered moon disc", "text3d: the word (traced faces or a heavy slab stand-in) rotated 90 deg, depth large (a pillar), cream matte material, camera low and close looking up (wide fov)", "shape: the dark olive leaf silhouettes as polygons at both lower corners", "glyphs: FAIRFAX small", "post: amiga with a palette read off the reference on 2 px cells", "display flat"],
+  "start_from": ["interference"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 42,
+  "confidence": "low",
+  "missing": [
+    { "need": "marble veins painted on the pillar's faces", "tag": "face-texture", "kind": "engine",
+      "smallest_addition": "text3d `face`/`side` noise veins (`marble: { scale, color }`) or a painted layer mapped on the faces", "points": 6 },
+    { "need": "hand-painted dithered clouds and a cratered moon", "tag": "painted-illustration", "kind": "content",
+      "smallest_addition": "fbm clouds thresholded into the reference's 3-4 cloud tones with an ordered dither; crater rings on the moon", "points": 6 },
+    { "need": "the letterforms (which word, which face) read off a steep perspective", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "read the letters by eye; a heavy slab or block face stand-in", "points": 4 }
+  ],
+  "blocker": "painted sky and marble; the pillar itself is a plain extrusion",
+  "used_trace": false,
+  "notes": "No trace on file. The pillar's perspective (wide near the bottom, narrow at the top) needs a wide lens close to the base, not a long lens. The word reads bottom to top. A pixel copy would be near 95."
+}

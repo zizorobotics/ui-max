@@ -1,0 +1,24 @@
+{
+  "id": "arena-1371812",
+  "bot": 10,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["toner & grit"],
+  "what": "Bearden's photostat of a photo collage: a street crowd cut from ~40 photographs at clashing scales, a guitarist at the centre, giant faces bottom right, all on one warm-grey print",
+  "process": "photographs are cut with scissors at clashing scales, pasted edge to edge into one crowd and rephotographed, so every seam and fragment lies on one continuous-tone grey print",
+  "systems": ["images: stand-in photos from /collection", "post: collage (rect-cut layers with crop, rect, rotate; no shadow; grey photo tones)", "post: grade to warm grey, silver grain, blur 0.3", "display: flat"],
+  "start_from": ["toner-mailer"],
+  "level": "foundation",
+  "verdict": "not-yet",
+  "expected_score": 28,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the crowd itself: about forty photographic fragments of particular people, faces, hands, stairs and a trestle", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a pack of public-domain street and portrait photographs (1930s-60s, greyscale) under /collection/stock to cut as collage layers", "points": 20 },
+    { "need": "fragments cut along irregular straight-edged polygons, not rectangles", "tag": "collage-polygon-cut", "kind": "engine",
+      "smallest_addition": "collage layer mask { polygon: [[x, y], ...] } with the rect mask's scissor edge, instead of a shape system drawing one mask layer per fragment", "points": 5 }
+  ],
+  "blocker": "the whole picture is photographs of particular people; stand-ins give only the process and the grey",
+  "used_trace": false,
+  "notes": "This is a photostat (continuous-tone silver print), not toner grit: no copyGeneration, keep greys smooth with a warm grade and fine silver grain. Only stand-in photos exist (Warhol arena-1371884, Sheridan arena-5328912 / 5328957 faces), so a bot would get a mosaic of the same few faces at mismatched scales. Pencil signature bottom left is ~6 px: stand-in. Forty hand-placed layers is most of a 30-minute box."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "arena-13917109",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "image",
+  "vibe": ["dust & smoke"],
+  "what": "3D render, wide: on black, a thick pale grey ring emblem with three round holes around a dark centre sits in focus inside a burst of white smoke-like grains and gold dust that streams out to blurred edges; the ring's rim crumbles into the same white grains.",
+  "process": "A plaster emblem crumbles at its rim into its own white grains while a charge of gold dust blows out through its holes, caught half-formed with a shallow focus.",
+  "systems": ["shape into a layer: the ring with three holes and the centre hole (even-odd contours); text3d with mask '@emblem', depth and bevel, matte off-white material, a warm key from the top", "particles A (white grains): emit on a torus round the rim plus a ring emitter, rules curlFlow, radial push, drag; shade smoke, sort depth, shadow with grain", "particles B (gold dust): emitters at the holes, velocity direction toward the camera and outward, additive small sparks with flicker; post glint for a few sparkles", "split each particle system into behind and in front of the emblem (document order), since document particles do not depth-test", "post: bloom low, a vignette blur stand-in for depth of field (shader system blurring by distance from the centre)"],
+  "start_from": ["smoke-fibres", "interference"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 48,
+  "confidence": "low",
+  "missing": [
+    { "need": "shallow depth of field with bokeh: only the emblem's front is sharp", "tag": "depth-of-field", "kind": "engine",
+      "smallest_addition": "a dof post pass from the frame's depth (text3d writes it) plus a per-particle focus option for the grains", "points": 8 },
+    { "need": "grains in front of and behind a solid, occluded correctly", "tag": "particle-depth-occlusion", "kind": "engine",
+      "smallest_addition": "document particle systems take depthTest: true and draw against the depth a text3d, instances or sdf system wrote earlier in the frame", "points": 6 },
+    { "need": "the solid's rim turning into its own grains (born on its surface where a noise front has passed)", "tag": "particles-on-sdf", "kind": "engine",
+      "smallest_addition": "an emitter on a text3d mask or SDF surface, gated by a noise threshold", "points": 5 }
+  ],
+  "blocker": "the solid and its grains must occlude each other and share one shallow focus; neither is data in a document today",
+  "used_trace": false,
+  "notes": "2560x1440 still; build at 1280x720. The emblem is a simple mark: ring, three round holes on the upper half, a dark centre with a notch. White grains read as smoke (soft, clumped), gold as fine specks; gold is densest in the holes and above the ring."
+}

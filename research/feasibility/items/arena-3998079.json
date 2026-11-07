@@ -1,0 +1,22 @@
+{
+  "id": "arena-3998079",
+  "bot": 6,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["noir line", "type as matter"],
+  "what": "Eight letters, A B C D over E F G H, on black, each spun from dozens of thin straight cyan threads between points on a fattened outline, so the alphabet collapses into a triangle, squares and circles told apart by small counters and notches.",
+  "process": "Each letter is grown fat until its counters nearly close, points are pinned round its outline and inside, and straight threads are strung between pins wherever they stay inside the letter.",
+  "systems": ["code piece: each letter drawn heavy on a source2d canvas (Arial Black, grown), outline and interior pins sampled from its pixels", "threads: chords between random pin pairs kept when the segment stays inside the mask", "strokes paths, cyan, ~0.8 px, additive (crossings brighten), gamma srgb", "display flat"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "low",
+  "missing": [
+    { "need": "a letter's outline and interior as points or contours (geometry), not only as a mask or distance field", "tag": "glyph-outline-geometry", "kind": "engine",
+      "smallest_addition": "a strokes generator 'glyphPoints' (text, font, box, grow, count on the outline and inside) or glyphs output: 'contours' as paths", "points": 10 }
+  ],
+  "blocker": "letter geometry has to be pulled out of a canvas by hand-written code; the thread rule is guessed",
+  "used_trace": false,
+  "notes": "835x480. The letters are not a known face: they are a heavy sans grown until it is nearly geometric (A a triangle, C and G circles). Threads are straight and fine, densest along the outlines."
+}

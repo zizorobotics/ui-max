@@ -1,0 +1,26 @@
+{
+  "id": "arena-3998075",
+  "bot": 8,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["type as matter", "noir line"],
+  "what": "Type specimen (1200x750): the alphabet A to Z in three rows of white capitals on black, each letter hatched with dozens of straight strokes at mixed angles, every stroke a line of overlapping translucent circles that swell from pinpoints to fat discs.",
+  "process": "Straight strokes are laid inside each letter at random angles and each is stamped as a row of translucent circles that grow along its length, so faint dotted scratches sit beside a few fat bright bars.",
+  "systems": ["code piece: each letter's mask on a 2D canvas (Arial Bold stand-in) to pick random segments whose ends fall inside it; each segment stamped as 15-40 dots with radius growing from ~0.5 to 3-14 px", "strokes `dots` (exact-area discs) with per-dot size and opacity ~0.25-0.5, blend additive, white on black", "display flat"],
+  "start_from": ["ring-wave"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a stroke drawn as a row of stamped translucent circles that grow along its length", "tag": "stamped-stroke", "kind": "engine",
+      "smallest_addition": "a strokes `stamp: { spacing, size: [from, to], opacity }` option (each path drawn as dots), so a hatch is data", "points": 6 },
+    { "need": "a hatch generator clipped to a glyph's shape", "tag": "glyph-outline-points", "kind": "engine",
+      "smallest_addition": "strokes `hatch` taking `glyph: { text, font, box }` as its polygon (or a mask layer), with `angles` and `count` seeded", "points": 4 },
+    { "need": "the original's exact strokes (random per letter)", "tag": "generative-seed-match", "kind": "analysis",
+      "smallest_addition": "none: match stroke counts, angle spread and the share of fat strokes per letter", "points": 0 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Most strokes are faint (small discs, low opacity); 1-3 per letter are fat and bright: keep that ratio or the letters read as solid. Strokes do not follow the letter's skeleton; they are clipped scratches at mixed angles, so the letter is read from where they fall."
+}

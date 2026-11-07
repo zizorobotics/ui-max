@@ -1,0 +1,29 @@
+{
+  "id": "arena-2226798",
+  "bot": 2,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Klaus Huber's 'Ascensus' as one circle like a moon map: small rings, starbursts, hatched strokes and dotted wandering lines inside; three instrument rules stop at the rim lettered A and D; a dashed arc B and a dash-dot line C cross it; a German caption below.",
+  "process": "A technical pen with compass and templates drawing events as craters, rays and dotted paths inside one ruled circle, instrument lines ending at its rim, lettered with a stencil and printed in a book.",
+  "systems": [
+    "strokes: the circle (~1.5 px), the six instrument rules, the dashed arc B (dash system) and dash-dot line C (dash [8, 3, 1, 3]) in their own systems",
+    "strokes: dotted wandering lines as smooth paths with dash [0.1, 3.5] and round caps; small rings as circle items; starbursts as rays around a ring; short hatched patches with hatch in small polygons; the cigar as a polygon with hatch; a scribble for the stippled oval",
+    "strokes text: A B C D in architect capitals, Fl. Vcl. Klav. and 'attacca' small; glyphs: the caption in an Arial stand-in on measured boxes",
+    "post: paper (invert, warm white, light fibre); display: flat"
+  ],
+  "start_from": ["four-elements-written"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 72,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the wandering dotted paths and scattered small marks placed as drawn", "tag": "line-art-vectorize", "kind": "tool",
+      "smallest_addition": "a centre-line tracer returning paths (and dot chains) from clean line art as strokes data", "points": 6 },
+    { "need": "faint text from the reverse page at upper right", "tag": "show-through", "kind": "engine",
+      "smallest_addition": "paper showThrough: '@layer'", "points": 1 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "A dotted line is a dash with a near-zero on length and round caps: the dots stay round at any angle. Dash style is per system: one system each for dashed, dash-dot and dotted. The caption is readable German text: set it in Arial on its boxes (two lines plus the cut-off third). The paper is warm (yellowed print)."
+}

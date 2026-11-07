@@ -1,0 +1,19 @@
+{
+  "id": "arena-4351117",
+  "bot": 10,
+  "family": "pixel-1bit",
+  "kind": "image",
+  "vibe": ["pixel craft", "1-bit & stipple"],
+  "what": "1-bit pixel art: a tree with a twisting black trunk, its crown a pile of white rectangular blocks outlined in black, its roots below a rocky clump straightening into circuit-board traces with angled bends that run off the bottom edge; 'VV' box bottom right",
+  "process": "a tree is hand-placed in 4 px art pixels as machine parts: a crown of stacked boxes and roots that turn into 45-degree circuit traces",
+  "systems": ["pixels: the tree and the VV box as sprites at scale 4 (160 x 160 art px), ink black on white; the circuit traces can be line elements (Bresenham, 45-degree bends) and the crown blocks rects", "display: flat, onebit"],
+  "start_from": ["house-props-doc"],
+  "level": "values",
+  "verdict": "now",
+  "expected_score": 97,
+  "confidence": "high",
+  "missing": [],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Our trace: exactly 2 colours, hard edges, pixel_grid 4 px at phase (0, 0): pixelgrid.py reads it directly. Transcribe the trunk and rocks; say the traces (parallel lines with 45-degree steps, each running off the bottom) and crown boxes as structure if time allows. Trap: the trace hints 2 five-line staves (parallel traces): ignore."
+}

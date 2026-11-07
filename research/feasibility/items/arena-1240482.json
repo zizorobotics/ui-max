@@ -1,0 +1,24 @@
+{
+  "id": "arena-1240482",
+  "bot": 4,
+  "family": "dither-1bit",
+  "kind": "image",
+  "vibe": ["1-bit & stipple", "op & warp"],
+  "what": "a photo of Struycken's Computerstructuur 4A: a ~52 x 52 grid of black and white cells, white dashes in black at left, a lattice of single black squares at right, diagonal stair-steps between",
+  "process": "a program sets each cell of a fixed square grid black or white by a left-to-right tone with neighbour rules, painted flat on a panel and photographed",
+  "systems": ["pixels (the cell grid as rows, ~24.6 px per cell, transcribed)", "shader or paper light (the photo's grey cast, the dark strip down the left edge, slight falloff)", "display flat"],
+  "start_from": ["house-props-doc"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 82,
+  "confidence": "medium",
+  "missing": [
+    { "need": "reading a photographed cell grid whose pitch is not a whole number of pixels (~24.6 px)", "tag": "fractional-grid-reader", "kind": "tool",
+      "smallest_addition": "pixelgrid.py --k accepting a fractional pitch and a phase per axis (sample cell centres at phase + (i + 0.5) * k)", "points": 6 },
+    { "need": "the panel photo's uneven grey whites and soft cell edges", "tag": "photo-cast", "kind": "engine",
+      "smallest_addition": "paper light plus a 0.4 blur over the pixels layer; values only", "points": 2 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Transcribe, do not invent: a rule-made grid lands at ~55 (right family, wrong steps). Without a fractional pitch in pixelgrid.py a 10-line sampler at measured cell centres does it; check the lattice on the right (every other cell) to find the phase. The pixels sprite scale is the cell pitch; if it must be whole, draw at 1 px per cell and enlarge with an image system."
+}

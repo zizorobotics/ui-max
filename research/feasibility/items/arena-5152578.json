@@ -1,0 +1,24 @@
+{
+  "id": "arena-5152578",
+  "bot": 4,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["1-bit & stipple", "op & warp"],
+  "what": "a frame-filling lattice of tiny pixel crosses in olive, brown, red and green; a large faint oval of warmer red sits in the centre inside a darker ring, and grey-blue patches drift slowly across the top (25 frames, 80 ms)",
+  "process": "a soft colour field (a warm oval, a dark ring, drifting cool patches) is seen only through a fixed woven screen of tiny crosses, each bit coloured from the field by a coarse colour dither",
+  "systems": ["shape: a feathered ellipse (warm red), a feathered ring (darker) on an olive-brown ground, into a layer", "shader system: drifting fbm patches (grey-blue) over it, slow drift by phase", "shader system: the weave mask, an X of pixels per cell on a 45-deg lattice of ~5.25 px (#include <pattern> or inline), multiplied over the field", "post: errorDiffuse mono 0 kernel bayer levels 2-3, or amiga with the measured palette", "display tonemap none"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "low",
+  "missing": [
+    { "need": "the weave itself: a fixed lattice of pixel crosses that screens a colour field", "tag": "weave-screen", "kind": "engine",
+      "smallest_addition": "a <pattern> 'weave' (X crosses on a diagonal lattice) usable as a screen in errorDiffuse or amiga ('screen': pattern name)", "points": 6 },
+    { "need": "the faint oval and patches are found by squinting: their exact hue and placement are hard to read", "tag": "field-recovery", "kind": "analysis",
+      "smallest_addition": "a low-pass colour map of the reference (blur past the screen period) printed as a few feathered shapes", "points": 4 }
+  ],
+  "blocker": "the woven screen and its colour mixing are inline WGSL",
+  "used_trace": true,
+  "notes": "Trace: 25 frames at 80 ms, full colour (19 clusters), soft edges 2.7 px (a resampled gif), screen 5.25 px at -45 deg. Ignore its '12 staves' (the weave rows). Motion is slow drift only; the weave never moves."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "arena-32412179",
+  "bot": 4,
+  "family": "chrome-logo",
+  "kind": "image",
+  "vibe": ["1-bit & stipple", "type as matter"],
+  "what": "a demoscene pixel logo, 'SNORK' in tall melting light-grey letters on black, one colour only, folds and drips cut as thin black slits, the lower third empty (640 x 512, Amiga screen)",
+  "process": "a pixel artist draws melting letters in one colour on a low-resolution screen and carves every fold as a one-pixel slit of background through the shape",
+  "systems": ["pixels (the logo transcribed with pixelgrid.py: rows or runs per art row, ink #e0e0e0-ish on black)", "pixelScale if the art pixels are 1 x 2 (Amiga interlace)", "display flat, onebit"],
+  "start_from": ["house-props-doc"],
+  "level": "values",
+  "verdict": "now",
+  "expected_score": 90,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a straight path from pixelgrid.py's output to a pixels system for a large irregular region (~600 x 360 art pixels)", "tag": "pixelgrid-to-doc", "kind": "tool",
+      "smallest_addition": "pixelgrid.py --doc writing a ready pixels sprite (runs per row, palette, origin) for a rect", "points": 3 },
+    { "need": "new words in this melting hand (a remix, not this reference)", "tag": "fluent-letterforms", "kind": "content",
+      "smallest_addition": "none for the recreation; for remixes, letters drawn as strokes into a layer and thresholded", "points": 0 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Pixel art: transcribe, don't redraw (the house sheet went to 0 pixels different this way). Check the art pixel size and aspect first (pixelgrid.py reports k and phase); the exact grey of the ink with boxes.py colours. Recreation is near exact; drawing melting letters from scratch would fall to ~35."
+}

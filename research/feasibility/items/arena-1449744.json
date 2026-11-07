@@ -1,0 +1,22 @@
+{
+  "id": "arena-1449744",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Scan of a 1960 technical figure 'Organization of the Mark I Perceptron': two dotted plates in perspective, loose crossing wires through a column of small circles to eight staggered 1/0 boxes R1-R8, braces and dimension brackets lettered with a Leroy guide.",
+  "process": "A draughtsman rules the units in straight rows and columns, then draws the wires freehand and crossing, and letters every label with a Leroy template and a technical pen.",
+  "systems": ["strokes: the two slabs (polygon outlines with edge thickness), their dot grids (dots at skewed grid points), the circle column (circle generator), ~40 wires as smooth paths between measured end points (seeded control points if not traced)", "shape: the eight 1/0 boxes (box stroke, divider)", "strokes: the brace over S-units, the dimension brackets with ticks and arrow ends", "strokes text: style architect, jitter 0, pressure 0 for every label and the figure title, on boxes from boxes.py; R1-R8 subscripts as their own boxes", "post: paper (light fibre, grey ink of a 1960 print)"],
+  "start_from": ["four-elements-written", "fan-written"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 70,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the exact tangle of ~40 loose wires (a seeded tangle reads as the same idea, not the same drawing)", "tag": "line-tracing", "kind": "tool",
+      "smallest_addition": "a centre-line tracer for scanned line art that follows crossings straight through and prints strokes paths", "points": 10 }
+  ],
+  "blocker": "the wire tangle: forty crossing curves placed by eye",
+  "used_trace": false,
+  "notes": "The lettering is a Leroy lettering guide, exactly what strokes text style 'architect' is: use it, not a font. Wire end points sit on the plates' dots and the circle column: measure those first, then each wire is a smooth path with 2-3 interior points. The scan is grey-black on white, slight blur: paper with low bleed."
+}

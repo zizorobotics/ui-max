@@ -1,0 +1,19 @@
+{
+  "id": "arena-4351144",
+  "bot": 10,
+  "family": "pixel-1bit",
+  "kind": "image",
+  "vibe": ["pixel craft"],
+  "what": "A 1-bit game asset sheet: a house in handheld-RPG cheat view, tiled roof from above over a porch with posts, railings, shuttered windows, a barred door and steps; below, two character sprites, a bush, a stump, a round tree and grass tufts",
+  "process": "the handheld-RPG cheat: the roof drawn from above and the front straight on in one 1-bit drawing, the brick roof as a running bond on a 2:1 shear, the porch a half and its mirror, the props as sprites at the same scale",
+  "systems": ["pixels: one system, the house on 3 px art pixels (roof bonds as where rules, porch mirror, balustrade copies), the props as 4 px sprites at their own origins", "display: flat, onebit"],
+  "start_from": ["house-props-doc"],
+  "level": "recipe",
+  "verdict": "now",
+  "expected_score": 100,
+  "confidence": "high",
+  "missing": [],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Calibration piece (pixel craft): house-props-doc renders it with 0 pixels different (compare 1.000) as pure data. Nothing to build; it is the template for the other pixel sheets in this slice."
+}

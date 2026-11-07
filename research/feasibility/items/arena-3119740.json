@@ -1,0 +1,26 @@
+{
+  "id": "arena-3119740",
+  "bot": 6,
+  "family": "chroma-field",
+  "kind": "gif",
+  "vibe": ["noir line", "chrome & bevel"],
+  "what": "Old-OpenGL data visualisation: a white wireframe grid box on black filled with thousands of small blue arrows and blobby cyan isosurfaces; where blobs reach the screen they are cut into flat dark faces showing green, yellow and red bursts of radiating lines.",
+  "process": "A changing scalar field is drawn as a shaded isosurface clipped by the near plane, inside a ruled box, with a vector field as arrow glyphs and line bursts from sources inside the blobs.",
+  "systems": ["code piece: ctx.sdf with map() = a noise isosurface, cyan Phong/Gouraud-like material, the march started at the near plane so a ray that starts inside paints the flat dark teal cap", "world-space strokes with occlude: thousands of short arrow segments plus two head segments each (computed), blue", "world-space strokes rays for the bursts, colour by length green → yellow → red", "world-space strokes grid on three walls and the floor, tiny tick numbers (strokes text)", "camera keys; 24 frames at 120 ms"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 40,
+  "confidence": "low",
+  "missing": [
+    { "need": "arrowheads on world-space strokes (heads are drawn only in pixel space today)", "tag": "world-arrows", "kind": "engine",
+      "smallest_addition": "arrow: 'end' for space: 'world' strokes, the head built in the screen plane after projection", "points": 4 },
+    { "need": "a vector field as a lattice of arrow glyphs", "tag": "vector-glyphs", "kind": "engine",
+      "smallest_addition": "a world strokes generator 'arrows' (lattice, flow: curl | noise | radial, length by magnitude) that can drift with the loop", "points": 4 },
+    { "need": "flat caps where the near plane cuts an SDF surface", "tag": "sdf-clip-caps", "kind": "engine",
+      "smallest_addition": "a clip option on ctx.sdf scenes (near plane or any plane) that shades the cut face with its own material", "points": 4 }
+  ],
+  "blocker": "a dense, specific old-GL look built from four separate systems in raw code; the blob shapes and camera change a lot between frames",
+  "used_trace": true,
+  "notes": "Trace (mine): 24 frames at 120 ms (2.88 s), full colour, hard edges, smooth gradients over 40% (the shaded blobs). The 'staves' hint is a false positive (the grid walls). Frames jump far apart: treat it as a slideshow of states, not smooth motion."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "arena-1456716",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Patent drawing FIG. 39 of US 6,938,209 B2: a square crossed by dashed arrowed axes Still-Active and Rhythm-Melody holding ten overlapping freehand outlines around groups of adjectives, reference numerals with leader lines, the patent header turned 90 degrees.",
+  "process": "A patent draughtsman lays two dashed axes over a square, draws a freehand closed outline round each cluster of emotion words, letters them with a CAD stroke font and adds numbered leaders.",
+  "systems": ["strokes: ten closed smooth paths (smooth: 'smooth', ~10 points each) for the territories, the frame, dashed axes in their own system with arrow both, curved leaders for 703/704/730 with an open arrow", "strokes text: style architect, jitter 0, for the ~25 label lines, axis words and numerals, each on its measured box; 'FIG. 39' slanted with nib", "glyphs: Times New Roman Bold header rotated 90° (or strokes text serif)", "post: paper light (a clean black scan) or threshold"],
+  "start_from": ["four-elements-written"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 76,
+  "confidence": "medium",
+  "missing": [
+    { "need": "ten freehand territory outlines matched by eye", "tag": "line-tracing", "kind": "tool",
+      "smallest_addition": "a centre-line tracer for scanned line art that prints smooth strokes paths per closed outline", "points": 6 }
+  ],
+  "blocker": "authoring volume: ten outlines plus ~25 measured label boxes in 30 minutes",
+  "used_trace": false,
+  "notes": "Large and clean (1802x1344): every word is legible, so it is transcription, and the CAD lettering is close to the architect style (upright single-stroke capitals and lowercase, an even pen ~3 px at this scale). Outlines cross each other freely; draw each as its own closed path, max blend."
+}

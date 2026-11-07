@@ -1,0 +1,24 @@
+{
+  "id": "arena-1791824",
+  "bot": 1,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["paper & ink", "type as matter"],
+  "what": "Close-up of an 1873 newspaper ad: a drop-cap 'WHAT CAN BE HAD AT', 'E. LEWIS'S DRY GOODS STORE,' fifteen times in heavy slab capitals stacked into a black brick, the address, 'SO WELL KNOWN TO ALL BROOKLYN LADIES.' five times; worn letters differ copy to copy.",
+  "process": "Fifteen identical lines of heavy Antique capitals are set flush and tight so the letters align in columns, printed letterpress with uneven ink, and the microfilm enlarged until its pixels show.",
+  "systems": ["glyphs: each line on its measured box (boxFit width), a stand-in heavy serif (Georgia Bold with grow); the drop cap W on its own box", "shape: the short rule", "post: paper (bleed 0.8, dry 0.4, noise), then render small and pixelScale up with a blur for the enlarged microfilm look"],
+  "start_from": ["talk-normal"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 50,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the heavy bracketed-slab 'Antique' capitals that fill the frame", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "a type-capture tool (cut each capital's instances from the scan, average, vectorise into a glyph atlas the glyphs system reads), or an OFL Clarendon installed for the browser", "points": 16 },
+    { "need": "every copy worn differently: blotted E's that read as B, broken serifs", "tag": "letterpress-wear", "kind": "engine",
+      "smallest_addition": "a glyphs 'wear' option: per-glyph seeded grow/erode noise, edge roughness and dropout", "points": 8 }
+  ],
+  "blocker": "the typeface: in a close-up the letterforms are the picture, and no installed face is a slab of this weight",
+  "used_trace": false,
+  "notes": "The structure is trivial (15 + 5 identical lines, flush, measured pitch); everything rides on the face and the wear. The scan is an enlarged low-res microfilm with JPEG blocks: draw at about a third of the size and pixelScale up, not a smooth render."
+}

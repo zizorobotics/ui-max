@@ -1,0 +1,22 @@
+{
+  "id": "arena-2031053",
+  "bot": 6,
+  "family": "fourth-wall",
+  "kind": "gif",
+  "vibe": ["noir line"],
+  "what": "Code animation: a dense white wireframe sheet tumbles on black, refolding between a smooth shell, a rolled cone and a curled pod, one half crinkled into jagged ridges; 'PI-SLICES' bottom right.",
+  "process": "A parametric sheet is rolled and twisted over time and one half of it is displaced by noise; its u and v lines are drawn with nothing hidden, so overlapping folds pack solid white.",
+  "systems": ["code piece: the surface's u/v isolines (~120 each way) computed per frame on the CPU (rolled and twisted sheet, noise on u > 0.5)", "world-space strokes rebuilt per frame through set({ paths }), width ~1 px, additive or max, white", "camera tumbling (keys) about the sheet", "glyphs or strokes text for 'PI-SLICES' (a light sans)", "display flat"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 45,
+  "confidence": "low",
+  "missing": [
+    { "need": "a wire surface as data: u/v isolines of a parametric or noise-displaced surface that can deform over the loop", "tag": "wire-surface", "kind": "engine",
+      "smallest_addition": "a world-space strokes generator 'surface' (u/v line counts, a formula or a heightfield layer for the position, drivers on its parameters, optional half-domain noise)", "points": 10 }
+  ],
+  "blocker": "the sheet's folding sequence is an unknown parametric family; a bot gets the material (dense wire, half crinkled) but not the shapes it passes through",
+  "used_trace": true,
+  "notes": "Calibration role 'hard'. Trace: 60 frames at 33.3 fps (1.8 s), rotation ~0.7° per frame, monochrome, 21 grey levels; the strokes measure fails here (line_likeness 0.06) because the mesh packs solid. Two thin fins trail off the sheet."
+}

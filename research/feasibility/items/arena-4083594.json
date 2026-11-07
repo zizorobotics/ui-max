@@ -1,0 +1,24 @@
+{
+  "id": "arena-4083594",
+  "bot": 10,
+  "family": "zine-flyer",
+  "kind": "image",
+  "vibe": ["toner & grit"],
+  "what": "Photocopy of a disk-sleeve net: a spiked armoured dragon illustration on the top flap, signed 'A 89'; the bottom panel upside down, a glowing figure with spread arms among ringed planets, boxed by 'IRRESISTIBLE TRADING COMPANY' above and below in outline capitals and 'A+P+D+C' down both flaps",
+  "process": "two found illustrations are pasted into a sleeve net whose credits frame the lower panel on four sides, then the whole sheet is photocopied, greys dropping into grit",
+  "systems": ["image: stand-in illustrations", "post: collage (net with rounded top corners, the two pictures cut and pasted, toner tone)", "glyphs: the company name twice in an outlined serif capital, upside down, on measured boxes; 'A+P+D+C' stacked down both flaps", "post: toner speckle", "display: flat"],
+  "start_from": ["toner-mailer"],
+  "level": "foundation",
+  "verdict": "not-yet",
+  "expected_score": 28,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the two found illustrations: a detailed spiked dragon and a cosmic figure among planets", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a stock pack of public-domain fantasy and space illustrations; nothing in the engine draws a dragon this dense", "points": 25 },
+    { "need": "the outlined serif capitals of the company name", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "a glyphs outline on a serif stand-in face fitted to the measured boxes", "points": 2 }
+  ],
+  "blocker": "most of the sheet is two dense found illustrations",
+  "used_trace": false,
+  "notes": "The idea that matters (credits as the frame) is easy: four text lines on boxes measured with boxes.py. Everything else is the pictures. Not worth a build until a stock illustration pack exists."
+}

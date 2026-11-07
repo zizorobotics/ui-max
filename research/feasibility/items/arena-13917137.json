@@ -1,0 +1,24 @@
+{
+  "id": "arena-13917137",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "image",
+  "vibe": ["dust & smoke", "colour bloom"],
+  "what": "3D render: twisting ribbons and tendrils of glossy beads hang in a misty blue-grey space flecked with dust, each ribbon shifting colour along its length from purple through orange and yellow to lime; one purple ribbon in the centre sharp, the rest blurred.",
+  "process": "Beads are released from a few points into a slow curl current like ink dropped in water, and each one changes colour with age, so every ribbon runs through the palette along its length.",
+  "systems": ["particles: 4-6 point emitters with rate, life long; rules curlFlow (two scales), drag, a weak gravity; colorRamp over life (three stops: purple, orange, lime; yellow falls between), or an inline rule for all five stops", "freeze at a chosen frame (still): capture the frame where the ribbons read", "custom shade: glossy bead impostor (sphere shading, highlight), sort depth, blend alpha", "inline focus rule: size and alpha by distance to the focal plane (the centre ribbon sharp)", "background: shader gradient blue-grey with a misty glow; a second sparse particle system of white dust specks", "display aces"],
+  "start_from": ["ring-ink"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 50,
+  "confidence": "low",
+  "missing": [
+    { "need": "lit glossy beads as a stock look", "tag": "lit-beads", "kind": "engine",
+      "smallest_addition": "a particle shade 'bead' (sphere impostor with highlight, writing depth)", "points": 7 },
+    { "need": "macro depth of field across the whole cloud", "tag": "depth-of-field", "kind": "engine",
+      "smallest_addition": "a per-particle focus option (circle of confusion grows the sprite and lowers its alpha)", "points": 8 }
+  ],
+  "blocker": "the glossy bead material and the depth of field are both inline work; the ribbon flow itself is data",
+  "used_trace": false,
+  "notes": "Still image. Colour along each ribbon is age: colorRamp over life does it. Beads vary in size (sizeRange 0.6-1.4). The purple ribbon in the centre is the only sharp element; everything else is soft, with a few big out-of-focus beads in front."
+}

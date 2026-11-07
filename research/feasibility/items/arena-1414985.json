@@ -1,0 +1,24 @@
+{
+  "id": "arena-1414985",
+  "bot": 4,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["1-bit & stipple"],
+  "what": "a 1-bit close-up of a snake's head, tongue out, held still while its scale markings morph from pale to dark crown to white plates in a black net (50 frames, 25 fps)",
+  "process": "several detailed snake-head images (photo or engraving) registered on one pose and cross-faded, each frame thresholded and diffused to one bit",
+  "systems": ["image systems (the head images, cross-faded by drivers on opacity)", "finish: errorDiffuse floyd scale 1 tile 32 (still parts stay still) or threshold", "display tonemap none, dither 0"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "not-yet",
+  "expected_score": 22,
+  "confidence": "high",
+  "missing": [
+    { "need": "the snake head itself, in several skins on one pose: a photograph or engraving subject the engine cannot draw", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "public-domain snake-head plates in the collection pack (registered to one outline) to stand in", "points": 35 },
+    { "need": "a morph between two textures that keeps the outline (the change happens only on the skin)", "tag": "texture-morph", "kind": "engine",
+      "smallest_addition": "an image system with a second src and a noise-thresholded dissolve driver, already sayable as a shader system", "points": 5 }
+  ],
+  "blocker": "the subject is a detailed snake head in several skins: content, not process",
+  "used_trace": true,
+  "notes": "The trace calls it pulse and finds '5 five-line staves' in the scales: a false positive, ignore it. 1-bit exact, hard edges; per-frame change ~5 %. A stand-in reptile from noise (Voronoi scales on a head silhouette) would only carry the vibe."
+}

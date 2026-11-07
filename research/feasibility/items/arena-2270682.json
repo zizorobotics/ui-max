@@ -1,0 +1,26 @@
+{
+  "id": "arena-2270682",
+  "bot": 8,
+  "family": "type-ascii",
+  "kind": "gif",
+  "vibe": ["type as matter", "1-bit & stipple"],
+  "what": "Looping animation (800x600, 60 frames at 33 fps): rows of THANKS2000 in wide heavy capitals climb a white frame, squashed near the top and bottom like print on a turning drum; low rows are outlines, middle rows black below a split line, top rows solid and clipped.",
+  "process": "One word is printed in rows round a turning drum seen front-on, and a hard line fills each row's letters black from the bottom up as the row climbs, so two-tone type is shaded without grey.",
+  "systems": ["glyphs: one row of THANKS2000 (Arial Black italic stand-in, stretch about [1.35, 1]) with output 'distance' into a layer @row", "shader system: per screen y, theta = asin(y / R); row = floor((theta + speed * time) / pitch); sample @row at (x, v within the row); outline where abs(d) < w, black where d < 0 and v below the row's fill level (a function of theta)", "display flat (two tones plus anti-aliasing)"],
+  "start_from": ["letters-yep-okay"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 65,
+  "confidence": "medium",
+  "missing": [
+    { "need": "letters filled black up to a moving split line, outline above it", "tag": "glyph-partial-fill", "kind": "engine",
+      "smallest_addition": "a glyphs `fillLevel` (share of the cap height filled from the baseline, outline above), drivable per line by a formula", "points": 6 },
+    { "need": "rows of set type wrapped on a horizontal drum (squashed toward the edges, scrolling)", "tag": "drum-wrap", "kind": "engine",
+      "smallest_addition": "a glyphs `cylinder: { axis: \"x\", radius, turn }` placement (per-line stretch by cos theta), or document text3d `bendAxis: \"x\"` for flat-shaded rows", "points": 5 },
+    { "need": "the wide extended heavy italic face", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Arial Black italic stretched wide; measure one row's ink box", "points": 4 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Research trace: 60 frames at 33 fps, loop about 10 frames (a row climbs one pitch), translate -10 px/frame, two tones #fff/#0a0a0a plus anti-aliasing. TRAP: the analyzer reports 35 five-line staves: those are the squashed letter outlines, not a score; ignore that hint. Top rows are solid and clipped by the frame; the bottom row is a pure outline."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "arena-4083609",
+  "bot": 4,
+  "family": "zine-flyer",
+  "kind": "image",
+  "vibe": ["1-bit & stipple", "flat editorial"],
+  "what": "a printed postcard on pale blue-grey card: a shaggy-haired man's head as a coarse grid of black dots, a glossy yellow sine wave across his eyes, 'sceen' in square letters inside a radiating burst top right, and a yellow line plus four white lines of genres in a bold extended sans at the bottom",
+  "process": "a portrait photo is screened into a coarse square dot grid in one dark ink on tinted card, then a single bright waveform is printed across the eyes as a raised gloss line, with the masthead and genre list set around it",
+  "systems": ["image (a stand-in portrait) into a layer", "finish: halftone cell ~8 px angle 0, ink #1a1a1a, paper transparent over the card colour (multiply)", "shader or shape: card #a9b8c4 with faint print grain", "strokes: the sine as a path (12 cycles, width ~5, #f2d630) plus a thin pale highlight stroke offset up-left for the gloss", "strokes rays for the burst (4 lobes of uneven rays) and glyphs for 'sceen' (a square techno stand-in)", "glyphs: genre lines in a bold extended sans stretched to measured boxes, yellow and white", "display flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 52,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the man's portrait (hair, nose, mouth, stubble)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a public-domain portrait pack to stand in", "points": 22 },
+    { "need": "the extended bold grotesque of the genre list and the square 'sceen' letters", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Arial Black stretched to boxes (glyphs box), Bahnschrift for 'sceen'", "points": 4 }
+  ],
+  "blocker": "the portrait photo is two thirds of the card",
+  "used_trace": false,
+  "notes": "Halftone is the right step here (square-ish AM dots on a 0 deg grid). The yellow wave is the one colour on the face; get its stroke weight and gloss edge right, by eye it is the hook. Text lines: measure each line's box with boxes.py; letterspacing is wide."
+}

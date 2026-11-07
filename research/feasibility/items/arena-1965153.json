@@ -1,0 +1,24 @@
+{
+  "id": "arena-1965153",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "image",
+  "vibe": ["signal & glitch", "noir line"],
+  "what": "Black-and-white photo of a screen: a man's head and shoulders drawn only by bent horizontal scan lines; left of the face the lines smear flat, right of it they peel into dozens of curling white ribbons.",
+  "process": "A scan processor (Rutt-Etra) lifts every horizontal raster line by the brightness under it, so the face appears as relief in the lines; past the face the lines are carried by a flow into long curling ribbons, and on the other side the raster is smeared flat.",
+  "systems": ["shader system 'face': stand-in tone field (3/4 head: brow and socket shadows, nose, mouth, ear, neck, shoulder) into a layer", "shader system: ~110 raster lines; per pixel loop over nearby lines k, y_k - amp * luma(@face) plus a curl/fbm displacement that grows past the face's right edge; line brightness from luma, width 3-10 px", "post: drag mean angle 180 masked to the left third (the flat smear), blur 1.1 (the photo's softness), silver mono grain", "display: flat, grade saturation 0"],
+  "start_from": ["noise-smear"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 42,
+  "confidence": "low",
+  "missing": [
+    { "need": "the photographed man's face the lines carry", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a stand-in portrait pack loadable as images; the lines read their luma", "points": 15 },
+    { "need": "raster lines displaced by an image's brightness (Rutt-Etra) without hand WGSL", "tag": "scanline-displace", "kind": "engine",
+      "smallest_addition": "a strokes generator 'raster' { rows, spacing, height: '@layer', amp, flow } whose points sample a layer, or a scanDisplace post step", "points": 8 }
+  ],
+  "blocker": "the face is a photograph and the line displacement is hand WGSL today",
+  "used_trace": true,
+  "notes": "Trace: monochrome, edges soft (hardness 0.35, blur sigma ~1.8), orientation 177 deg, linearity 0.75, stroke width median ~11 px (p10 3.9). The ribbons are the hard part: they thin, overlap and curl at their right ends; a flow that only bends lines gives parallel waves. Reuse noise-smear's drag only for the flat left smear."
+}

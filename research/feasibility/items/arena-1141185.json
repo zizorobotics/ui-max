@@ -1,0 +1,26 @@
+{
+  "id": "arena-1141185",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "gif",
+  "vibe": ["paper & ink"],
+  "what": "Scanned 1-bit book figure: a wire egg-shaped torus, solid in front and dashed behind, arrowed loops through a centre dot 'Beginning/End', a dot 'Here & Now', a key 'Time' / 'Space'.",
+  "process": "A technical pen draws a hollow egg and its loops in perspective, solid where seen and dashed where hidden, a letraset sans labels it, and the page is copied to 1-bit.",
+  "systems": ["strokes: circle generator ellipses for the shell, equator and top opening; ~15 traced loop paths, solid and dashed (dash) segments, arrow end + arrowFill split at each mid-curve head", "strokes dots for 'Beginning/End' and 'Here & Now'", "glyphs: Arial on boxes measured with boxes.py (Helvetica stand-in), gamma srgb", "post: threshold (the scan is exactly 2 colours)", "display flat, tonemap none, dither 0"],
+  "start_from": ["four-elements", "four-elements-written"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 72,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the loops' exact curves: every point placed by eye from the picture", "tag": "line-tracing", "kind": "tool",
+      "smallest_addition": "a centre-line tracer for scanned line art (like hand.py's letter tracing) that prints strokes paths with width, dash pattern and arrowhead positions", "points": 10 },
+    { "need": "arrowheads in the middle of a curve, not at its ends", "tag": "mid-path-arrows", "kind": "engine",
+      "smallest_addition": "strokes arrow positions along arc length, e.g. arrowAt: [0.35, 0.8]; today: split the path at each head", "points": 2 },
+    { "need": "Helvetica-like letraset labels", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Arial on measured boxes is close enough at 8-9 px; no addition needed", "points": 1 }
+  ],
+  "blocker": "authoring ~15 freehand 3D loops by eye, each switching solid to dashed where it goes behind",
+  "used_trace": true,
+  "notes": "Trace taken with the file-path form of analyze.py (the arena-id form ignores -o and writes into collection/). Single frame, exactly #ffffff/#000000, strokes median 1.59 px (p90 3.1: the heavier front loops), wobble 0.36 (steady pen, little tremor). End with threshold so edges come out 1-bit like the scan. The dashes are hand-inked: uneven dash lengths; tremor + a dash list of 4 pairs helps."
+}

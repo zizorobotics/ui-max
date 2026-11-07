@@ -1,0 +1,22 @@
+{
+  "id": "arena-195591",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Printed score sheet 'SCORE FOR TWO POINTS IN SPACE': a grand staff running off the page, a coastline map with piers and a clock dial marked 0 to 55 overlap; vertical lines drop from times along the top (0'00 to 7'25) to red-numbered points joined by straight lines.",
+  "process": "A map, a clock and a staff are drawn over each other, and vertical drop lines turn each numbered point on the map into a time and a pitch.",
+  "systems": ["strokes: staff generator for the two long staves (lines run past the frame), strokes text {treble} {bass} clefs", "strokes: the dial (circle generator), its ticks (rays with start and reach), the numbers (glyphs Arial); vertical drop lines; straight lines between the points; short dashes", "strokes: the coastline and piers as traced paths (by eye unless a tracer exists)", "glyphs: Arial title, the time labels with primes, red point numbers on measured boxes", "post: paper (white, very light) or display flat"],
+  "start_from": ["fan-notes"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 54,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a specific coastline with piers and harbour detail (~a third of the ink)", "tag": "line-tracing", "kind": "tool",
+      "smallest_addition": "a centre-line tracer for scanned line art that prints strokes paths (a map is the same problem as a figure)", "points": 16 }
+  ],
+  "blocker": "the coastline: geographic content drawn by eye from the scan",
+  "used_trace": false,
+  "notes": "The rest is exact data: dial centre and radius, tick angles every minute, drop lines at the time labels' x. Red numbers are the only colour. The staves extend off the right edge: crop, do not end them. Large source (827x1170), so measurement is easy."
+}

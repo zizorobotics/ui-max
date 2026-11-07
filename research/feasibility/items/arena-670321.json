@@ -1,0 +1,24 @@
+{
+  "id": "arena-670321",
+  "bot": 3,
+  "family": "line-geometry",
+  "kind": "gif",
+  "vibe": ["dust & smoke", "colour bloom"],
+  "what": "Fractal render gif: branching fronds like frost or fern tips, gold and cream with orange veins, packed around deep black gaps; the top left blurs out of focus like a macro photo; the camera drifts and one stretch turns teal and orange.",
+  "process": "A self-similar 3D fractal is lit hard and shot like a macro specimen, close with a shallow focus, so endless branching reads as frost or lichen while the camera drifts across it.",
+  "systems": ["code piece: ctx.sdf with a fractal distance estimator in map() (Mandelbulb or a kaleidoscopic IFS), orbit-trap colouring in material() through gold, cream, orange (teal in one stretch by a driver)", "lights: one hard key, soft shadows, ao true", "camera: keys drifting slowly over the surface", "depth of field faked: a screen pass blurring by the sdf's depth around a focus distance (inline WGSL)", "display aces"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 42,
+  "confidence": "low",
+  "missing": [
+    { "need": "depth of field over a raymarched surface", "tag": "depth-of-field", "kind": "engine",
+      "smallest_addition": "a dof post pass from the frame's depth (sdf and text3d write it), with focus distance and aperture as drivable params", "points": 7 },
+    { "need": "the original's exact fractal formula and camera path", "tag": "fractal-formula", "kind": "content",
+      "smallest_addition": "a small library of fractal distance estimators (mandelbulb, mandelbox, kifs) as sdf primitives, so a bot picks and tunes instead of writing one", "points": 8 }
+  ],
+  "blocker": "an unknown fractal formula: the family is reachable, these fronds are not",
+  "used_trace": true,
+  "notes": "72 frames at ~33 fps, trace motion 'pulse' with heavy change (0.17) and flow 5 px/frame: the camera moves fast across the surface. Full colour, chroma 0.07. 480x480, gif-dithered. Not particles at all: the dust & smoke tag is by feel."
+}

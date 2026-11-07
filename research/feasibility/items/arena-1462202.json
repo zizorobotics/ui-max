@@ -1,0 +1,22 @@
+{
+  "id": "arena-1462202",
+  "bot": 5,
+  "family": "chroma-field",
+  "kind": "image",
+  "vibe": ["flat editorial", "colour bloom"],
+  "what": "A riso tour poster: a grainy rainbow field arcing orange, yellow, pink and blue under a grey slab-serif header, and a twelve-row date table whose leaning column rules run up through the colour.",
+  "process": "A soft rainbow is printed in riso inks through a stochastic grain, then a second pass in grey ink lays a hand-ruled table and spaced slab capitals over it, the rules drawn loosely so they lean and run on up through the colour.",
+  "systems": ["shape: one box with a radial gradient in OKLab (centre below the frame: white, light blue, pink, yellow, orange) clipped to the colour panel", "shader or finish: riso-like stochastic grain (bluenoise or random dither per channel, or silver mono) on the colour only", "strokes: the table's frame and row rules and the leaning column rules as measured paths, grey, ~1.2 px", "glyphs: header and rows in a slab serif with letterSpacing, grey, a little rough (grow, slight jitter)", "post: a few dust specks", "display: flat"],
+  "start_from": ["chemigram-run"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a wide letterpress slab serif in spaced capitals (Rockwell / Clarendon-like)", "tag": "typeface-missing", "kind": "content", "smallest_addition": "check fontAvailable('Rockwell') (Office); else Courier New bold with stretch and letterSpacing", "points": 6 },
+    { "need": "about 80 small table fragments to measure and place", "tag": "word-box-measure", "kind": "tool", "smallest_addition": "boxes.py words mode printing one glyphs box per word, row by row", "points": 6 }
+  ],
+  "blocker": "the amount of small table type to set within 30 minutes",
+  "used_trace": false,
+  "notes": "The colour bands are arcs about a centre below the panel (around x 390, y 900 of 750 x 1159), not straight bands: a radial gradient with 5-6 stops gets the bend. Grain is visible at full size (2-3 px stochastic). The column rules are not parallel: measure both ends of each. Type is grey ink (#9a9a9a-ish) on off-white."
+}

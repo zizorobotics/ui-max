@@ -1,0 +1,24 @@
+{
+  "id": "arena-32412052",
+  "bot": 8,
+  "family": "chrome-logo",
+  "kind": "image",
+  "vibe": ["chrome & bevel", "pixel craft"],
+  "what": "Demoscene pixel logo (640x512): Possessed in spiky gothic chrome letters with thorn flourishes over a capsule-shaped window holding a purple dusk sky, a pale moon, a hollow black box and a dark peak; horizontal streaks trail left; black all around.",
+  "process": "Hand-lettered calligraphy rendered as airbrushed chrome that reflects the same lilac dusk the capsule window shows, so letters and sky read as one material, finished in the screen's own small palette.",
+  "systems": ["recipe letters-possessed as is: backdrop shader (capsule sky, haze, ridge), traced capitals in @caps corrected by strokes, lowercase brush calligraphy as strokes into @ink, two text3d extrusions (grow 3) on a chrome band prop, env stops (airbrushed bands with a hard horizon line), amiga with the reference's 26 colours on 2 px cells"],
+  "start_from": ["letters-possessed", "possessed"],
+  "level": "recipe",
+  "verdict": "partly",
+  "expected_score": 40,
+  "confidence": "high",
+  "missing": [
+    { "need": "fluent hand-drawn gothic calligraphy with thorns (letters placed stroke by stroke come out cleaner and more legible)", "tag": "fluent-letterforms", "kind": "content",
+      "smallest_addition": "a calligraphy capture like the hand capture (trace the letter skeletons and nib widths from the picture into strokes), or a vectorized silhouette per letter instead of the blobby traced mask", "points": 15 },
+    { "need": "4-6 airbrushed chrome bands per face, crisper than today's env stops give", "tag": "env-airbrush-bands", "kind": "engine",
+      "smallest_addition": "env stops with per-band hardness and a bevel-only highlight band", "points": 6 }
+  ],
+  "blocker": "fluent-letterforms: the P is a traced blob and the lowercase is too clean",
+  "used_trace": true,
+  "notes": "This is the chrome & bevel calibration reference: measured 25 first, 38 with letters-possessed (0.858). Rebuilding from the recipe lands at 38-42. The hollow black box behind the letters and the purple capsule are already in the recipe."
+}

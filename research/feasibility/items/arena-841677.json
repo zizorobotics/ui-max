@@ -1,0 +1,19 @@
+{
+  "id": "arena-841677",
+  "bot": 6,
+  "family": "line-geometry",
+  "kind": "gif",
+  "vibe": ["noir line", "op & warp"],
+  "what": "Code animation: about 20 thin white concentric circles on black form a disc, gaps shrinking toward the rim where the rings crowd into a bright edge, like a dome's contour lines; the rings sway with a lag.",
+  "process": "The latitude rings of a sphere seen from its pole hang on springs: the pole is pushed sideways once a loop and each ring follows the one inside it later.",
+  "systems": ["strokes rings generator with the 20 measured radii", "each: offset formula reading per tables (amplitude, lag, drift per ring)", "width 1.33 px, gamma srgb, rim thicker", "post posterize to 8 levels; display dither 0"],
+  "start_from": ["ring-wave"],
+  "level": "recipe",
+  "verdict": "now",
+  "expected_score": 94,
+  "confidence": "high",
+  "missing": [],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "This is the noir line calibration reference: ring-wave (compare 0.983, 94 by eye) was built on it. Reuse the recipe as is; the only known error is the outer five rings' sway extrapolated (~2 px at the rim on some frames)."
+}

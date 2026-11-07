@@ -1,0 +1,22 @@
+{
+  "id": "arena-47743793",
+  "bot": 9,
+  "family": "chroma-field",
+  "kind": "embed",
+  "vibe": ["colour bloom", "flat editorial"],
+  "what": "A coding lecture's video thumbnail: on pure white between black letterbox bars, about 35 straight strokes in neon magenta, yellow, green, cyan, blue and red cross at many angles, many swelling from a sharp tip to a round head as the hue shifts; a white title ending in Day3 shows only where it crosses the sticks.",
+  "process": "Two-hue sticks spilled across a white page, each a straight capsule that swells from a sharp tip to a round head while its hue shifts, drawn one over another; the title is set in white so only the sticks behind reveal it.",
+  "systems": ["shape: ~35 capsules with r: [~0.5, r2] (sharp tip to round head) and a linear gradient fill along each (OKLab), in stacking order", "shape: the letterbox bars", "glyphs: 'Creative Coding 2020: Day3' in white, rounded sans stand-in, on a measured box", "display: flat, gamma srgb"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 70,
+  "confidence": "medium",
+  "missing": [
+    { "need": "measuring ~35 tapered sticks (ends, radii, end colours) by hand", "tag": "segment-detect", "kind": "analysis", "smallest_addition": "a tool that fits straight tapered segments and prints them as shape capsules", "points": 8 },
+    { "need": "the title's rounded face", "tag": "typeface-missing", "kind": "content", "smallest_addition": "a rounded sans stand-in on the measured box", "points": 2 }
+  ],
+  "blocker": "authoring time: every stick is measured by eye",
+  "used_trace": false,
+  "notes": "Embed thumbnail 480 x 360, the companion of arena-47743789 (Day2): one capsule recipe built for either serves both. Ground pure white; neon hues; tips are sharp points, heads round (capsule r: [tip, head]). Build one, keep it as a recipe, derive the other."
+}

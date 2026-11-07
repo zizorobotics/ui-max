@@ -1,0 +1,22 @@
+{
+  "id": "arena-28239883",
+  "bot": 6,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["noir line"],
+  "what": "Two points on a dashed horizontal axis: solid white circles of several sizes all pass through both points, while dashed circles nest round each point and widen into arcs off the edges; J.J. Thomson 1897 caption.",
+  "process": "Two pins order the page: the circles through both pins and the Apollonian circles round each pin, crossing at right angles.",
+  "systems": ["strokes (gamma srgb, ~2.6 px, #dadada): solid circles with centres on the vertical axis through both points, dashed Apollonian circles round each point computed by a script, clipped to the plate's width, dashed axes", "glyphs caption (four lines)", "display flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 90,
+  "confidence": "high",
+  "missing": [
+    { "need": "the caption's grotesk face", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "a bundled open-licence grotesk loadable by glyphs", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Calibration role 'trio'. Trace: two colours #000000 / #dadada, strokes 2.6 px straight-edged, hard edges. Both families follow from the two points' positions: measure the points and each circle's crossing on the axis, compute the rest. The large dashed arcs are clipped at x ~185 and ~1015."
+}

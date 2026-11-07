@@ -1,0 +1,22 @@
+{
+  "id": "arena-25006606",
+  "bot": 6,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["noir line"],
+  "what": "A circle at left, its right half split by about twenty rays from the centre; horizontal lines carry each ray's end across to one cycle of a wave whose two lobes are filled with a fine grid; Mary Adams 1914 caption.",
+  "process": "A circle is unrolled into a sine curve by construction: each ray's height is carried by a horizontal line to the wave, and the lobes are ruled.",
+  "systems": ["strokes (gamma srgb, ~2.2 px): circle, rays generator over span [-90, 90] from the centre, horizontal carry lines and the sine wave computed by a script from the measured centre, radius, wave start and period", "hatch generator angle 90 clipped to each lobe's polygon for the fine vertical rules", "glyphs caption", "display flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 88,
+  "confidence": "high",
+  "missing": [
+    { "need": "the caption's grotesk face", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "a bundled open-licence grotesk loadable by glyphs", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Plate series. Everything follows from four measured numbers (centre, radius, wave x0, period), so compute it instead of measuring each line; check where the carry lines stop on the wave against the picture."
+}

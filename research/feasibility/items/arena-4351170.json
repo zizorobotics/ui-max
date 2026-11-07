@@ -1,0 +1,22 @@
+{
+  "id": "arena-4351170",
+  "bot": 10,
+  "family": "pixel-1bit",
+  "kind": "image",
+  "vibe": ["pixel craft", "1-bit & stipple"],
+  "what": "1-bit pixel art: a tight crop of Genos from One Punch Man, head bowed on black; shaggy white hair drawn with black pixel strokes, a solid black band of shadow across the eyes, only nose, closed mouth and chin lit, shoulders cut by the bottom edge",
+  "process": "no dither at all: hair and shadow are hand-placed black pixel strokes like manga ink on 6 px art pixels, and one black band hides the eyes so the mouth carries the face",
+  "systems": ["pixels: the portrait as one sprite at scale 6 (100 x 100 art px), ink black on white over a black ground", "display: flat, onebit"],
+  "start_from": ["house-props-doc"],
+  "level": "values",
+  "verdict": "now",
+  "expected_score": 96,
+  "confidence": "high",
+  "missing": [
+    { "need": "a clean two-colour read of a JPEG'd 1-bit image (pixelgrid median-cuts the 29 noisy colours into 16 greys)", "tag": "pixelgrid-palette", "kind": "tool",
+      "smallest_addition": "pixelgrid.py --colours 2 (threshold the art-pixel centres to ink and paper) for 1-bit art saved as JPEG", "points": 2 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Trace: JPEG source, 29 exact colours but two tones (91 %) plus edge blends, hard edges, pixel_grid 6 px at phase (0, 0), share 1.0. Threshold the art-pixel centres at 0.5 and transcribe; the result is exactly two colours, which the reference only approximates (its JPEG ringing is not worth copying)."
+}

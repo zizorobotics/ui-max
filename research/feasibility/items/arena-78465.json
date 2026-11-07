@@ -1,0 +1,27 @@
+{
+  "id": "arena-78465",
+  "bot": 2,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Photo of Cardew's Treatise page 17: a bundle of four parallel lines bends up from lower left, runs right with staggered ends and a sharp hook, and arches over a circle; staggered short rules around it, a faint grey diamond showing through the paper; two empty staves and the page number.",
+  "process": "A ruling pen moving four parallel lines as one flexible ribbon that keeps its spacing through a smooth corner and over a circle, printed on grey stock and photographed under uneven light.",
+  "systems": [
+    "strokes: the four-line bundle as four offset paths (a script offsets one spine by k x spacing; smooth corners), ends staggered, the hook as a short sharp turn",
+    "strokes: the circle, the long top rule, the staggered short rules; faint show-through (the diamond and its hatching) at opacity ~0.1",
+    "strokes generate: staff rows 2, lines 5, no clef; text: the page number 17",
+    "post: paper (invert, grey tone ~#d8d6d0, light: { angle, amount } for the photographed falloff, fibre); display: flat"
+  ],
+  "start_from": ["four-elements"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 80,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a ribbon of parallel lines that keeps its spacing through curves (offset curves from one spine)", "tag": "line-bundle", "kind": "engine",
+      "smallest_addition": "strokes generator bundle: { spine (points or svg d), count, spacing, ends: [[start, end] per line] }", "points": 4 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Photographed, not scanned: grey paper with a light falloff (paper's light option), slightly soft edges. Offsetting a smooth spine gives the bundle exactly; drawing four free curves by eye drifts apart at the corner. The show-through diamond is a faint large square turned 45 deg at right."
+}

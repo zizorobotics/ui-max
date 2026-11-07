@@ -1,0 +1,22 @@
+{
+  "id": "arena-2886122",
+  "bot": 6,
+  "family": "fourth-wall",
+  "kind": "gif",
+  "vibe": ["noir line", "chrome & bevel"],
+  "what": "3D render: a cube built from a grid of short silver strands floats on black; the strands bend into swirls and vortices across its faces like combed fur, rows of dots where they point at the camera; the cube turns.",
+  "process": "Strand roots hold a rigid cube lattice but each strand bends along one swirling flow that ignores the faces, so the block combs itself.",
+  "systems": ["instances: capsule lattice 16³ oriented by a curl flow with drift and planar damping, 2-step streamlines, glossy white material, overhead key, studio env", "a second sparse instances layer of long thin hairs", "camera orbit (yaw -28°, turning -40° over the loop)", "post ssao, fxaa, grade to grey, blur 0.2"],
+  "start_from": ["glossy-lattice-cube"],
+  "level": "recipe",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "high",
+  "missing": [
+    { "need": "the reference's own flow (where each vortex sits and turns) instead of a seeded curl", "tag": "flow-fit", "kind": "analysis",
+      "smallest_addition": "an analyzer measure of the per-region strand orientation over frames that a curl field's seed and offsets can be fitted to", "points": 8 }
+  ],
+  "blocker": "the exact flow cannot be recovered; rods thinner and sheets smaller than the reference's",
+  "used_trace": false,
+  "notes": "This is the op & warp calibration reference: glossy-lattice-cube was built on it (compare 0.833, 60 by eye, about +2 with ssao). Start from the recipe; little is left to gain in 30 minutes without a fitted flow. Fatter rods and larger, brighter sheets are the known by-eye corrections."
+}

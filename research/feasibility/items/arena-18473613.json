@@ -1,0 +1,24 @@
+{
+  "id": "arena-18473613",
+  "bot": 5,
+  "family": "zine-flyer",
+  "kind": "image",
+  "vibe": ["flat editorial", "1-bit & stipple"],
+  "what": "A brand identity board in cream on dark olive brown: WOODEN SPOON HERBS in a flared serif curling into a spiral that continues inward as a small-capitals manifesto, surrounded by stippled botanical engravings, a daisy on a photo of Earth, a computer sprouting mushrooms, a tag, serif and outline headlines cut off at the edges.",
+  "process": "A designer winds the brand name along the outer turn of a spiral and lets the mission statement keep winding inward in small capitals, then scatters stippled engravings, cut-out photos and headlines in one cream ink on a dark ground.",
+  "systems": ["glyphs: WOODEN SPOON HERBS with per-glyph overrides (offset, rotate) computed along an Archimedean spiral by a script; a serif stand-in with grow", "strokes text (architect, small capitals) with each offset and rotate formulas of letter along the inner spiral, or a second glyphs system with per-glyph overrides", "glyphs: the condensed serif headlines, outline sans (outline option, fill 0), small captions, the turned tag; strokes for the curved arrows (arrow end)", "image + finish stipple or onebit (cream on brown) for stand-in engravings and Earth photos", "display: flat"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 40,
+  "confidence": "medium",
+  "missing": [
+    { "need": "six stippled botanical engravings, the mushroom computer and the sun (about 40 % of the board)", "tag": "engraving-figure", "kind": "content", "smallest_addition": "a public-domain botanical engraving pack loadable as images, then a cream-on-brown onebit or stipple finish", "points": 18 },
+    { "need": "type laid along a spiral (glyphs follow a path by arc length, turning with its tangent)", "tag": "type-on-path", "kind": "engine", "smallest_addition": "a glyphs motion 'path' (polyline or spiral r(theta) = a + b theta, start, spacing) generalising the existing 'arc' motion", "points": 6 },
+    { "need": "the flared 70s display serif and the condensed text serif", "tag": "typeface-missing", "kind": "content", "smallest_addition": "Cooper Black (Office) or Georgia bold with grow for the spiral name; Times New Roman stretched for the headlines", "points": 6 },
+    { "need": "two photos of Earth", "tag": "photo-content", "kind": "content", "smallest_addition": "a shaded sphere with noise clouds through the same finish", "points": 3 }
+  ],
+  "blocker": "the engravings: most of the board is drawn content",
+  "used_trace": false,
+  "notes": "The spiral itself is the move and is doable today with a script computing per-glyph offset and rotate (the 'arc' motion only does one circle). The spiral turns clockwise inward, letters upright to the tangent; the outer turn is the big name, about 1.5 turns of small capitals inside."
+}

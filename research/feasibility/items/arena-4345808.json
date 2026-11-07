@@ -1,0 +1,24 @@
+{
+  "id": "arena-4345808",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "gif",
+  "vibe": ["signal & glitch", "colour bloom"],
+  "what": "Glitched video loop: a tall frame of wavy brown and pale aqua stripes like sandstone strata, with a dark brown face in blocky patches at the centre right; rows to its left are torn into horizontal streaks and a dark blob sits bottom left.",
+  "process": "A photo's smooth light tones are mapped through a palette that alternates two earth colours many times, so every gentle gradient becomes thin contour strata while the deep shadows keep the face, and some rows tear sideways.",
+  "systems": ["shader system 'tone': stand-in luma field (smooth fbm gradients for the light areas; the face as dark blocky blobs: brow, eye, nose, lips, chin, upturned profile)", "post: gradientMap with stops alternating #b0ddd8 aqua and #b08a6a tan every ~0.04 above 0.35, dark umber #3a2416 below", "post: drag strands angle 180 masked to torn rows (row mask by hash per 4 px row, left half), glitch blocks 40 amount 0.2", "display: flat"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 45,
+  "confidence": "low",
+  "missing": [
+    { "need": "the photographed face (an upturned profile in shadow)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a stand-in portrait pack; the strata come from any smooth photo through the map", "points": 15 },
+    { "need": "a ramp that repeats (contour bands) without listing every stop", "tag": "contour-bands", "kind": "engine",
+      "smallest_addition": "gradientMap 'repeat' n (cycle the stops n times over a luma range)", "points": 2 }
+  ],
+  "blocker": "the face is a photograph; the strata themselves are easy",
+  "used_trace": true,
+  "notes": "7 frames at 100 ms (fps 10, 0.7 s), motion flow; the trace's line spacing ~4 px is the strata. The strata follow the photo's smooth gradients, so their curvature is set by the tone field: shape it with a few broad blobs, not fine noise. Refuses bright colour and hard outlines."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "arena-179932",
+  "bot": 5,
+  "family": "editorial-poster",
+  "kind": "gif",
+  "vibe": ["flat editorial"],
+  "what": "A Kab/Usine concert poster: ZENI in tall condensed capitals top right, GEVA in huge condensed capitals clipped at the bottom, the venue split into Usi and ne in a wide bold face, the date 20.04 sheared almost flat and stretched across the middle, small listings between.",
+  "process": "Band name and venue are each broken in two and pinned far apart, and the date is pulled through an extreme shear and stretch so its digits become long slanted bars across the white middle.",
+  "systems": ["glyphs: ZENI and GEVA (Bahnschrift condensed or Impact, stretched to measured boxes, GEVA clipped by the frame), Usi / ne (Arial Black stretched wide), small Arial listings, gamma srgb", "glyphs into a layer + a shader system reading it through a sheared uv (inline WGSL) for 20.04", "display: flat"],
+  "start_from": ["talk-normal"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 76,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a shear on type: the date is skewed far past what rotate plus stretch can give", "tag": "type-shear", "kind": "engine", "smallest_addition": "skew: [degx, degy] on the glyphs block and on the image system (one 2x2 matrix in their vertex shaders)", "points": 6 },
+    { "need": "a wide extended bold grotesque for Usi / ne and a condensed black for ZENI / GEVA", "tag": "typeface-missing", "kind": "content", "smallest_addition": "Arial Black stretched on its box; Bahnschrift condensed 700 with grow", "points": 4 }
+  ],
+  "blocker": "the sheared date needs inline shader code today",
+  "used_trace": true,
+  "notes": "Fit the date before shearing: lay 20.04 upright in a layer at the stretch that, sheared, gives the measured bar slant (~20 deg off horizontal) and length, then shear in the shader (uv.x += k * uv.y). GEVA's letters are cut off at the bottom edge: fit to the ink box as if whole and let the frame clip."
+}

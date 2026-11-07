@@ -1,0 +1,23 @@
+{
+  "id": "arena-13137910",
+  "bot": 9,
+  "family": "chroma-field",
+  "kind": "embed",
+  "vibe": ["colour bloom"],
+  "what": "A Blender tutorial's video thumbnail: three square planes on black with the same green, magenta and orange gradient, one flat, one gently bumped, one raised into tall spiky peaks; white capitals AUDIO VISUALIZER beside the Blender logo and a channel badge.",
+  "process": "One coloured plane displaced by a noise heightfield at three strengths (none, gentle, spiky), lit and seen in perspective, so one image explains how sound becomes height.",
+  "systems": ["code piece: three plane meshes displaced on the CPU by fbm at three amplitudes (or a shader system raymarching three heightfields), vertex colour from a green-magenta-orange gradient, a key light", "glyphs: AUDIO / VISUALIZER in a bold sans stand-in (Segoe UI Black, Bahnschrift) on measured boxes", "shape: stand-in logo marks (no brand copies)", "display: agx"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 45,
+  "confidence": "low",
+  "missing": [
+    { "need": "a displaced plane (heightfield mesh) as a document system", "tag": "heightfield-mesh", "kind": "engine", "smallest_addition": "a surface system: a grid mesh displaced by a height layer or a noise formula, lit like instances, coloured by a gradient over position or height", "points": 10 },
+    { "need": "the video itself (the visualiser in motion) is not in the collection", "tag": "video-footage", "kind": "content", "smallest_addition": "none: only the thumbnail can be recreated", "points": 0 },
+    { "need": "the Blender logo and the channel badge", "tag": "brand-marks", "kind": "content", "smallest_addition": "neutral stand-in marks; a brand's logo is not copied", "points": 4 }
+  ],
+  "blocker": "it is a tutorial thumbnail: the subject (a moving visualiser) is unseen and a share of the frame is brand marks and title type",
+  "used_trace": false,
+  "notes": "Embed, 480 x 360 thumbnail only. Not good recreation material: a YouTube cover with a product logo. If built, the three planes are the piece: perspective from above-front, the spiky one peaks ~110 px high, colours saturated green #3cff3c, magenta #e040e0, orange; black ground, no shadows."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "arena-3284907",
+  "bot": 8,
+  "family": "line-geometry",
+  "kind": "embed",
+  "vibe": ["type as matter", "flat editorial"],
+  "what": "One frame of a code-sketch video: a five-by-five grid of white letter Os on black; far from the cursor (bottom right) identical wide heavy ovals, near it Os that are tall, thin, round or slanted.",
+  "process": "Each O's width, weight and slant are parameters set by its distance to the cursor, so identical letters far away break into a spread of shapes near the pointer.",
+  "systems": ["shape: per O an outer white ellipse and an inner black counter ellipse (r [rx, ry], rotate for slant, offset counter for stress), 25 pairs measured with boxes.py", "shape: the small cursor arrow as a polygon", "gamma srgb, display flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 82,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the Os' exact letterforms (some are font Os with stress and slight irregularity, not pure ellipses)", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "outer and counter ellipses fitted per O; a polygon with smooth corners for the irregular ones", "points": 4 },
+    { "need": "for the live version: each shape's parameters as a formula of its distance to the pointer", "tag": "per-shape-formulas", "kind": "engine",
+      "smallest_addition": "shape `each` / `per` formulas reading i, n and input.pointer (as strokes have), so one expression reshapes the grid", "points": 0 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "Only one frame is on file: recreate that frame. Ten Os near the cursor differ; the other fifteen are one shape repeated (shape repeat grid). Measure each differing O's outer and counter boxes; the slanted ones are rotated ellipses with an off-centre counter."
+}

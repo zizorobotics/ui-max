@@ -1,0 +1,26 @@
+{
+  "id": "arena-13916992",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "image",
+  "vibe": ["dust & smoke", "colour bloom"],
+  "what": "3D render, close-up: glossy translucent beads in one-colour masses on a dark ground: an orange-red wave arching across the top, a purple mound in the middle, a green-teal band below, pink and yellow beads scattered at the left; shallow focus.",
+  "process": "Beads of each colour are poured as separate heaps over each other, mixing only where they meet, and shot close with a shallow focus.",
+  "systems": ["particles: one emitter per heap (a torus arc or bent box for the wave, an ellipsoid mound, a flat box band, a loose scatter at the left), each its own colour with slight palette variation", "morph per heap (band [-9, 0]) and a little curlFlow/noiseDisplace for the wave's ripple; settled, then frozen", "custom shade: translucent glossy bead (sphere impostor, bright specular, darker core, coloured rim), sort depth, blend alpha", "inline focus rule: size and alpha by distance to the focal plane for the blurred foreground and back", "shader system: dark ground with a soft grey glow top-right", "display aces"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 48,
+  "confidence": "low",
+  "missing": [
+    { "need": "lit glossy translucent beads as a stock look", "tag": "lit-beads", "kind": "engine",
+      "smallest_addition": "a particle shade 'bead' (sphere impostor lit by a key, specular, optional translucency, writing depth)", "points": 8 },
+    { "need": "macro depth of field", "tag": "depth-of-field", "kind": "engine",
+      "smallest_addition": "a per-particle focus option on particle systems (circle of confusion grows the sprite and lowers its alpha)", "points": 7 },
+    { "need": "heaps that pile over each other and only mix at their edges", "tag": "granular-pile", "kind": "engine",
+      "smallest_addition": "collideParticles plus gravity and planeCollide settle heaps; a worked recipe for pouring and freezing heaps would make it data", "points": 3 }
+  ],
+  "blocker": "the glossy bead material and the macro depth of field both need inline code",
+  "used_trace": false,
+  "notes": "Still image, 640 px. Beads ~10-14 px: translucency shows as a lighter rim and a bright highlight per bead. The black ground lifts to grey at the top right. Colours are saturated: keep chroma high, no grain."
+}

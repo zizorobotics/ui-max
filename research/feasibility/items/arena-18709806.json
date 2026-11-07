@@ -1,0 +1,22 @@
+{
+  "id": "arena-18709806",
+  "bot": 5,
+  "family": "glitch-signal",
+  "kind": "image",
+  "vibe": ["flat editorial", "signal & glitch"],
+  "what": "A Japanese TV drama poster (Elpis): three actors photographed on grey, broken up by horizontal stacks of paper, files and folders of uneven length with pink and green sticky tabs; thin white katakana title and credits.",
+  "process": "A horizontal-tear glitch is staged with real stacked paper photographed in rows of uneven length, composited with studio portraits so each torn row is a sheet or file edge.",
+  "systems": ["image: stand-in portraits (none are right)", "scatter or shape repeat: rows of thin grey, white and beige strips of random length with a few pink and green tab boxes, ordered as stacks", "glyphs: katakana title (Yu Gothic Light or Meiryo, unverified) and the credit lines", "display: flat"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "not-yet",
+  "expected_score": 18,
+  "confidence": "high",
+  "missing": [
+    { "need": "photographs of three real actors (the faces are the poster)", "tag": "photo-content", "kind": "content", "smallest_addition": "none appropriate: real people's portraits cannot be recreated, only stood in for", "points": 30 },
+    { "need": "photographed paper stacks with real edges, shadows and texture", "tag": "photo-content", "kind": "content", "smallest_addition": "a scatter of strips with a shader texture per strip (paper fibre, file edges) as a stand-in", "points": 6 }
+  ],
+  "blocker": "the subject is a photograph of real people",
+  "used_trace": false,
+  "notes": "Not recreation material: a commercial photo poster of real actors. The idea (a glitch tear built from stacked objects) is worth stealing as a scatter of strips in a new piece, not as a recreation of this one."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "arena-179929",
+  "bot": 5,
+  "family": "editorial-poster",
+  "kind": "gif",
+  "vibe": ["flat editorial"],
+  "what": "A Kab/Usine concert poster on off-white: a thin double-line frame with fretwork corners, old-style serif band names tapering down past its lower corner, a heavy black ribbon folded into a rhombus over \"solo\", a ring of growing dots, a small ring of squares, small sans listings.",
+  "process": "A designer draws a traditional ornamental frame, then sets the band names so they spill out of its corner and lays one heavy folded black band over the last word, the rest pushed to the margins in small type.",
+  "systems": ["strokes: the frame's double rules and the four fret corners (one corner as polylines, the others by each rotate or scale -1 about the frame centre)", "shape: the folded ribbon as three or four black polygons with the white fold gap; the spinner dots as circles of growing r; the square-dot ring", "glyphs: the serif lines (Times New Roman stand-in, italic for Liz Allbee solo) and the sans listings on measured boxes, gamma srgb", "display: flat"],
+  "start_from": ["talk-normal"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 80,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the old-style serif of the band names (Garamond / Sabon-like); Times is narrower and darker", "tag": "typeface-missing", "kind": "content", "smallest_addition": "check fontAvailable('Garamond') (Office); else Times New Roman per line on measured boxes with grow -0.3", "points": 5 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Same series and size as talk-normal (495 x 700, monochrome, edges ~1.5 px): copy its paper shader and fitting habits. The fret corners are the slow part: measure one corner's polyline at 2x zoom and mirror it. The ribbon is flat black with a thin white gap where it folds, no shading."
+}

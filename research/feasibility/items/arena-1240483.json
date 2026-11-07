@@ -1,0 +1,24 @@
+{
+  "id": "arena-1240483",
+  "bot": 4,
+  "family": "glitch-signal",
+  "kind": "image",
+  "vibe": ["1-bit & stipple", "signal & glitch"],
+  "what": "a photo of Agnes Martin's White Flower: a dark umber square covered, inside a thin margin, by a hand-painted grid of hundreds of tiny white dashes, with faint darker and lighter patches",
+  "process": "a brush lays one small white mark in every cell of a pencil grid over an umber ground, each mark slipping a little, and the ground's uneven wash shows through",
+  "systems": ["shader ground (umber with low-frequency fbm patches and a canvas weave)", "strokes generate grid or dots per cell (short white dashes, tremor, jitter, opacity per mark from noise)", "shape (the thin light frame and margin)", "post: blur 0.4 (the photo's softness)", "display flat"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 70,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the painted canvas ground: weave and brushy wash under the marks", "tag": "canvas-ground", "kind": "engine",
+      "smallest_addition": "paper with a canvas fibre option (two crossed fibre angles) or a short shader layer", "points": 4 },
+    { "need": "the exact mark shape and per-mark slips are tiny (3-4 px at this size)", "tag": "tiny-marks", "kind": "analysis",
+      "smallest_addition": "boxes.py on a crop to measure mark pitch, length and lean, then a per-mark jitter from those numbers", "points": 3 }
+  ],
+  "blocker": "the reference is only 400 px, so the marks and their slips are near the resolution limit; a bot matches the texture, not each mark",
+  "used_trace": false,
+  "notes": "Measure the grid pitch first (columns and rows differ); the faint patches are the main visual event, so fit them with a blurred fbm and compare the region map. White marks are not pure white: opacity 0.5-0.8 over the umber. Not 1-bit at all despite the vibe tag."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "arena-2559816",
+  "bot": 7,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["signal & glitch", "dust & smoke"],
+  "what": "Animated static: on black noise, a face built only from denser white grains (pale forehead, dark eye sockets, nose shadow) grows and changes into a wider head, while a small bright dot stays fixed at the top edge.",
+  "process": "A weak signal: every frame each pixel lights at random with a probability that follows a soft face's brightness, so the portrait exists only as grain density and boils as the face slowly morphs into another.",
+  "systems": ["shape (into layer 'face'): the face as feathered ellipses and capsules (forehead, cheeks, chin bright; sockets, nose shadow, mouth dark; feather 20-40 px); centres and radii keyed from face A to face B over the loop", "finish @face: blur 3, errorDiffuse kernel random, animate 1, levels 3, mono, scale 1.4 (grey and white grains); low floor so the black ground still sparkles", "shape: the fixed bright dot at the top edge, a few hot pixels", "display: flat"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the two faces' features (a specific likeness under the grain)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "feathered shapes by eye stand in well here because the grain hides detail; a stand-in portrait pack would add likeness", "points": 8 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "63 frames at 30 ms (fps 33.3, ~1.9 s), monochrome, grain amplitude 0.088 at ~1.4 px, motion pulse. The background is not black: it carries sparse grain everywhere (the noise floor), so put a small constant under the face before the screen. Refuses edges and lines: no sharpen, no threshold."
+}

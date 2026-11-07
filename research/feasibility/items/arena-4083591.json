@@ -1,0 +1,21 @@
+{
+  "id": "arena-4083591",
+  "bot": 5,
+  "family": "zine-flyer",
+  "kind": "image",
+  "vibe": ["flat editorial"],
+  "what": "A scanned black-printed sticker (Italian Spreading Service, 198x): the initials ISS as thick slabs in steep one-point perspective, top faces solid black, front faces empty white boxes outlined in black, ITALIAN SPREADING SERVICE in wide spaced capitals below, maroon backing at the edges.",
+  "process": "A monogram is extruded into low walls seen in steep perspective, only the top faces inked and the fronts left as outlined white boxes, then printed in one rough black ink on a sticker and scanned on its backing.",
+  "systems": ["shape: maroon ground, the white sticker (slightly off-square polygon), black top-face polygons measured corner by corner, front boxes as white fill with black strokes (~2.5 px)", "glyphs: the wide capitals (Arial Black stretched to the box, or Bahnschrift with letterSpacing)", "finish on the ink layer: xerox or copyGeneration with speckle and rough edges (toner on a cheap press), a few white specks in the black", "display: flat"],
+  "start_from": ["kunst-tunnels", "telescope-copy"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 77,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the wide extended capitals of the name (rough, possibly hand-cut)", "tag": "typeface-missing", "kind": "content", "smallest_addition": "Arial Black stretched wide on per-word boxes with the same rough finish", "points": 4 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "All edges are straight: measure the slab corners with boxes.py line h/v at a few rows, the perspective lines converge high above the centre. The black is not solid: keep the speckle and the soft rough edge of a cheap print; the sticker paper is warm white with smudges."
+}

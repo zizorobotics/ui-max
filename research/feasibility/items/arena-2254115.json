@@ -1,0 +1,23 @@
+{
+  "id": "arena-2254115",
+  "bot": 9,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["op & warp", "toner & grit"],
+  "what": "Bruno Munari's Xerografia cover: a photocopy of a perforated dot screen and a pleated striped sheet folded into four zigzag peaks, with white smears where the sheet lifted off the glass; heavy black XEROGRAFIA, a subtitle, a blue ink note dated 1970 and a blue owner's stamp.",
+  "process": "A perforated sheet and a pleated striped sheet are laid, folded and dragged on a copier's glass, so the copy's blur, smear and light leaks turn two flat patterns into relief, then the cover is set in heavy grotesque capitals.",
+  "systems": ["shape: the dot screen as a repeat grid of circles (slightly bent by a warp to follow the sheet)", "strokes: hatch inside four peak polygons for the folded stripes", "post: drag (mean) masked to the lifted zones and a blur where the sheet left the glass, brighter there", "finish: copyGeneration or xerox for toner clumps on the navy-black", "glyphs: XEROGRAFIA in Arial Black, the subtitle in Arial Bold, BRUNO MUNARI on measured boxes", "strokes text (hand style, blue): the note and stamp lines as stand-ins", "display: flat"],
+  "start_from": ["telescope-copy", "toner-mailer"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 50,
+  "confidence": "low",
+  "missing": [
+    { "need": "the copier's own smears and light leaks of a moving, lifted original (where they fall is chance)", "tag": "copier-motion-smear", "kind": "engine", "smallest_addition": "a copyGeneration option for an original that moves or lifts during the scan: a mask of lift (light, blurred) and a drag along the paper path inside it", "points": 6 },
+    { "need": "the heavy grotesque of the title and subtitle", "tag": "typeface-missing", "kind": "content", "smallest_addition": "Arial Black / Arial Bold on measured boxes with grow to the stems", "points": 3 },
+    { "need": "the blue ballpoint note and the small stamp lettering", "tag": "tiny-writing", "kind": "content", "smallest_addition": "strokes text in hand style on measured boxes (stamp: architect capitals)", "points": 2 }
+  ],
+  "blocker": "the smears and the folded sheet's relief are photographic accidents: the patterns are exact, where light and blur fall is guessed",
+  "used_trace": false,
+  "notes": "Book cover photographed: dark navy toner (#1d2340-ish), not pure black. The dot screen reads as holes in a sheet (dark dots on white) in rows that bend and blur toward the top; the stripes are ~45 deg rules folded at the peak ridges, with a white smear trailing up and right from each fold. Start from telescope-copy's copyGeneration for the toner, and leave grain at the copier's scale."
+}

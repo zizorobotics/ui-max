@@ -1,0 +1,19 @@
+{
+  "id": "arena-4351112",
+  "bot": 10,
+  "family": "pixel-1bit",
+  "kind": "image",
+  "vibe": ["pixel craft", "1-bit & stipple"],
+  "what": "1-bit pixel art: a two-legged walking robot with a visored head, backpack and a raised arm cannon trailing a curl of smoke, standing on a black ground line; a small stat block of glyphs and pip rows above it; a 'VV' signature box bottom right",
+  "process": "a sprite and its game stat block are hand-placed in the same 4 px art pixels, black on white, so one figure reads as a playable unit card",
+  "systems": ["pixels: the robot, the stat block and the VV box as sprites at scale 4 (160 x 160 art px), ink black on white; pip rows as copies", "display: flat, onebit"],
+  "start_from": ["house-props-doc"],
+  "level": "values",
+  "verdict": "now",
+  "expected_score": 97,
+  "confidence": "high",
+  "missing": [],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Our trace: exactly 2 colours, hard edges, pixel_grid 4 px at phase (0, 0): pixelgrid.py reads it directly. Transcription, then say the little structure there is (pip rows as copies, the ground line as a run). Trap: the trace hints 3 five-line staves (the visor and leg stripes): ignore."
+}

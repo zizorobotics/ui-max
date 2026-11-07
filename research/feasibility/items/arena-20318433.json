@@ -1,0 +1,24 @@
+{
+  "id": "arena-20318433",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "image",
+  "vibe": ["dust & smoke", "flat editorial"],
+  "what": "AI-generated image: a folded skin-like surface of thousands of tiny round beads in peach, lilac, blue and cream, with holes showing fine diagonal dark-green and red stripes beneath; a flat blue-and-black rounded card cuts in at the left edge, a yellow one at the bottom right.",
+  "process": "A skin of beads is draped over a striped under-layer and torn into holes where it thins, and flat colour cards are laid over its edges, so three layers of depth sit in one frame.",
+  "systems": ["shader system: the under-layer of fine diagonal stripes (rules45 pattern or a sine in WGSL) in dark green, red and black", "particles: a flat box emitter lifted onto a soft fbm height field (inline emit), killed where a second noise is low (the holes); birth palette peach/lilac/blue/cream by noise, paletteBlend 0.6", "custom shade: small lit bead impostor; sort depth; shadow soft (fold shading); camera front, near-orthographic", "shape: two rounded boxes (radius ~18 px), the left one a hard blue-to-black split, the right a yellow gradient, no shadow, gamma srgb", "display aces"],
+  "start_from": ["kunst-tunnels"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 50,
+  "confidence": "low",
+  "missing": [
+    { "need": "lit beads as a stock look", "tag": "lit-beads", "kind": "engine",
+      "smallest_addition": "a particle shade 'bead' (lit sphere impostor)", "points": 6 },
+    { "need": "beads on a folded height field with holes", "tag": "particles-on-sdf", "kind": "engine",
+      "smallest_addition": "an emitter shape 'heightfield' with a hole threshold (kill where a noise falls below it)", "points": 4 }
+  ],
+  "blocker": "the bead skin is inline work; the image has no process of its own (AI-generated), so its layout is arbitrary",
+  "used_trace": false,
+  "notes": "1280x720 AI image: no physical logic to recover; match the layout by eye. The cards are exact flat shapes (shape system, measured with boxes.py). Beads are ~6-8 px and densely packed; the stripes show only through the holes."
+}

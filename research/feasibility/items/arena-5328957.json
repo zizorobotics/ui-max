@@ -1,0 +1,24 @@
+{
+  "id": "arena-5328957",
+  "bot": 10,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["toner & grit", "colour bloom"],
+  "what": "Sheridan's colour-copier transparencies sewn into a grid: a long-haired bearded man, eyes closed, one arm raised, in false colours on cyan and green, split across rectangular film panels joined by black zigzag-stitched seams; the film wrinkles and shines",
+  "process": "a figure larger than the copier glass is copied panel by panel, each pass with its own colour drift and misfit, and the films are sewn back together with black thread so the machine's page size becomes a grid",
+  "systems": ["image: a stand-in figure photo", "post: collage (one layer per panel: crop of the figure, 3-8 px offsets, own grade and misregister per panel)", "post: gradientMap / grade to false colour (cyan and green grounds, red-violet shadows)", "shape: seams as black bands with edge zigzag (overlocked stitch)", "post: relief on a noise wrinkle heightfield with sheen (film)", "post: grain, blur 0.8", "display: flat"],
+  "start_from": ["chemigram-run"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 42,
+  "confidence": "low",
+  "missing": [
+    { "need": "the figure: a long-haired bearded man with a raised arm", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a public-domain figure photo (torso and raised arm) in the stock pack", "points": 22 },
+    { "need": "per-panel colour drift: each panel a separate colour-copier pass with its own channel offsets", "tag": "collage-layer-misregister", "kind": "engine",
+      "smallest_addition": "collage layer option misregister { r, g, b } (today it is one step for the finished board), so each pasted piece keeps its own plates", "points": 3 }
+  ],
+  "blocker": "the subject is a photographed figure; the grid, seams and film sheen are easy",
+  "used_trace": true,
+  "notes": "Trace: smooth gradients over 55%, medium edges (blur <= 1.1), full colour (chroma 0.05, colourfulness 70), gradient_stops ready for gradientMap. Seams: 3 columns x 5 rows, ~8 px black bands with zigzag edge; panels misfit by a few px across each seam. Wrinkle sheen sits mostly in the centre column."
+}

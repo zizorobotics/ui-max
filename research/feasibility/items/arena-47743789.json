@@ -1,0 +1,22 @@
+{
+  "id": "arena-47743789",
+  "bot": 9,
+  "family": "chroma-field",
+  "kind": "embed",
+  "vibe": ["colour bloom", "flat editorial"],
+  "what": "A coding lecture's video thumbnail: on light grey between black letterbox bars, about 35 straight round-capped strokes cross at many angles, each fading from one saturated hue to another (red to cyan, green to grey) and many thinning toward one end; a white title ends in Day2.",
+  "process": "Straight capsules thrown across a page, each with a hue ramp and a width taper from end to end, drawn one over another, so a heap of plain lines reads as tapered tubes in depth.",
+  "systems": ["shape: ~35 capsules with from / to, r: [r1, r2] and a linear gradient fill along the segment (OKLab), in the thumbnail's stacking order", "shape: the black letterbox bars", "glyphs: 'Creative Coding 2020: Day2' in a rounded sans stand-in on a measured box", "display: flat, gamma srgb"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 70,
+  "confidence": "medium",
+  "missing": [
+    { "need": "measuring ~35 capsules (ends, end widths, end colours) by hand", "tag": "segment-detect", "kind": "analysis", "smallest_addition": "a tool that fits straight tapered segments in a picture and prints each one's ends, radii and end colours as shape capsules", "points": 8 },
+    { "need": "the title's rounded face", "tag": "typeface-missing", "kind": "content", "smallest_addition": "a rounded sans stand-in (Segoe UI / Century Gothic) on the measured box", "points": 2 }
+  ],
+  "blocker": "authoring time: every capsule is measured by eye; misplaced ones move the region map",
+  "used_trace": false,
+  "notes": "Embed thumbnail 480 x 360, letterboxed (black bars top and bottom ~45 px). Capsule shape exists exactly: { shape: capsule, from, to, r: [r1, r2], fill: { linear: [ends], stops: [c1, c2] } }. Hues are fully saturated sRGB primaries and secondaries; the ground #f2f2f2. The thumbnail is the artwork here; the lecture video is not."
+}

@@ -1,0 +1,23 @@
+{
+  "id": "arena-9601218",
+  "bot": 9,
+  "family": "type-ascii",
+  "kind": "gif",
+  "vibe": ["op & warp", "flat editorial"],
+  "what": "Screen recording of a type generator: HERE TODAY. GONE TOMORROW. repeated in ~22 rows on red, yellow, blue and white bands, mirrored top to bottom; in every letter-wide column the row heights swell and pinch along one wave, so letters stretch tall or squash to slivers in a staircase; slider panels at left and a SPACE TYPE GENERATOR box bottom right.",
+  "process": "A grid of letter cells whose row heights, column by column, follow one travelling wave across the page (each column still fills the page), so every letter is stretched to its own cell and the sentence thins and swells as the wave moves.",
+  "systems": ["glyphs: the rows of the slogan with their band fills drawn into a layer at even row heights (a condensed stand-in face: Bahnschrift condensed or Arial Narrow)", "shader: an inverse remap per letter-column: the column's cumulative wave heights map screen y back to the source row and its v, sampled from the layer (inline WGSL)", "drivers: the wave's phase over the loop", "shape + glyphs: stand-in slider panel and the generator's text box", "display: flat, gamma srgb"],
+  "start_from": ["talk-normal", "letters-yep-okay"],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "medium",
+  "missing": [
+    { "need": "row heights that follow a wave per column, letters stretched to their cells", "tag": "row-height-wave", "kind": "engine", "smallest_addition": "a glyphs grid layout with per-column (or per-row) cell sizes from a formula, glyphs fitted to their cells; or an image-system remap by cumulative heights per column", "points": 8 },
+    { "need": "the tool's slider panel and text box", "tag": "ui-chrome", "kind": "content", "smallest_addition": "small shapes and Consolas glyphs as stand-ins", "points": 3 },
+    { "need": "the generator's narrow grotesque", "tag": "typeface-missing", "kind": "content", "smallest_addition": "Bahnschrift condensed fitted to measured boxes", "points": 3 }
+  ],
+  "blocker": "the column-wise height remap must be written in WGSL; the wave's exact shape and speed are read from 97 frames",
+  "used_trace": true,
+  "notes": "Trace: 97 frames at 30 ms (2.9 s), no holds, medium edges (screen capture softness), full colour from four flat band colours (#ff2a1a-ish red, #ffe600 yellow, #1a2ad6 blue, white). The page is mirrored about its middle row (the white bands meet there), which halves the work. Columns step per letter cell, not per pixel: quantise x to the letter width before evaluating the wave."
+}

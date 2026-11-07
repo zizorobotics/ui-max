@@ -1,0 +1,30 @@
+{
+  "id": "arena-2079149",
+  "bot": 2,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink", "type as matter"],
+  "what": "Two stacked ink drawings: on the tall upper sheet hundreds of tiny handwritten notes tilted along sweeping arcs under looping bundles of thin lines; on the lower sheet thin red lines fan from hatched cocoons speared by arrows to a curve of notes.",
+  "process": "A fine pen writing hundreds of small annotations, each turned to follow a few sweeping guide arcs, with bundles of looping lines drawn over them; on the second sheet hatched cocoons and a red fan ruled to a curve of notes.",
+  "systems": [
+    "strokes text: several hundred stand-in annotations (style hand, 2-4 px, jitter) each turned to the tangent of a guide arc, placed by a script along 20-30 arcs",
+    "strokes: the looping bundles as one path family offset per path with each/per (a smooth spline repeated 40-80 times with drift)",
+    "strokes generate: hatch in ellipse polygons for the cocoons, line + arrow for the spears, rays (red, 0.5 px) from the cocoons to the note curve",
+    "shape: the two sheets on a white ground; post: paper (invert, cool white, thin black and one red ink)",
+    "display: flat"
+  ],
+  "start_from": ["taste-rings-hands"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 45,
+  "confidence": "low",
+  "missing": [
+    { "need": "hundreds of handwritten notes at 2-4 px: unreadable, so only stand-ins", "tag": "tiny-writing", "kind": "content",
+      "smallest_addition": "a 'texture of writing' mode: the hand style writing seeded pseudo-words at a given size and slant along a path, so stand-ins read like the writer's rhythm", "points": 8 },
+    { "need": "writing laid along curves (each note turned to its arc)", "tag": "text-on-path", "kind": "engine",
+      "smallest_addition": "text generator along: an SVG d or a circle arc, turning each word (or letter) to the tangent", "points": 5 }
+  ],
+  "blocker": "the content is hundreds of tiny handwritten notes: stand-ins can match the grain, not the writing",
+  "used_trace": false,
+  "notes": "At 525 px wide the notes are texture: match their density, tilt and grey, not their words. The big read is the composition: the fan of tilted notes filling the upper middle, the looping bundles across the top, the dense cocoon lower right of the upper sheet, and the red fan on the lower one. Lines are hairlines at opacity 0.2-0.5."
+}

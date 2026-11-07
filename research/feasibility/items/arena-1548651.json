@@ -1,0 +1,19 @@
+{
+  "id": "arena-1548651",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Pen drawing in a hand-drawn frame: three nested off-centre circles with leader lines to felt-pen capitals, three lines of backslanted handwriting underneath about taste and pretension.",
+  "process": "A felt pen draws three nested rings freehand, rules a leader to each label, and the writer letters the capitals and writes the rule between rings in their own hand.",
+  "systems": ["recipe taste-rings-hands as is: strokes rings and leaders, strokes text with the two hands captured from this picture (taste-rings-caps, taste-rings-lower), every word on its measured box and baseline", "post: paper", "display flat"],
+  "start_from": ["taste-rings-hands"],
+  "level": "recipe",
+  "verdict": "now",
+  "expected_score": 86,
+  "confidence": "high",
+  "missing": [],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "This is the calibration reference itself: measured 86 by eye (compare 0.949, region 0.923 after the capture fixes). A build bot should only re-run the recipe; remaining differences are letter instances (the hand's picks), not process."
+}

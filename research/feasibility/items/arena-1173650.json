@@ -1,0 +1,24 @@
+{
+  "id": "arena-1173650",
+  "bot": 6,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["noir line"],
+  "what": "A sheet of patent-style white line figures on black: a paint tool palette, hands with keyboard letters, FIG. 1A/1B pinch gestures, a man with a tablet before a projected frame, a stylus hand, a Macintosh saying hello.",
+  "process": "One even technical pen redraws every interface and hand as a patent figure in white line on black, with lettered labels, no fill.",
+  "systems": ["strokes (paths and svg at the reference's pixels, gamma srgb, one pen ~1.6 px)", "strokes text (architect style) for FIG. 1A, FIG. 1B, the axis letters and the keyboard letters on the fingers", "shape boxes for the tool palette grid and the Mac case, keyboard grid via strokes grid", "hand captured for the one script word (tools/hand.py on 'hello')", "display flat"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 38,
+  "confidence": "low",
+  "missing": [
+    { "need": "figurative line drawings (hands, a man with a tablet, a man with a football) traced from the picture as centre-line paths", "tag": "line-art-capture", "kind": "tool",
+      "smallest_addition": "generalise hand.py's centre-line tracing to a whole line drawing: tools/lines.py capture arena-<id> --out lines.json → strokes paths with the measured pen width", "points": 40 },
+    { "need": "the joined script word 'hello' on the Mac screen", "tag": "joined-script", "kind": "content",
+      "smallest_addition": "capture it with tools/hand.py from the picture and write it back on its own box (one word, so it reads as a copy)", "points": 2 }
+  ],
+  "blocker": "most of the sheet is figurative drawing (hands, people) that a bot cannot draw convincingly point by point; the geometric parts (palette, Mac, keyboard, labels) are easy",
+  "used_trace": false,
+  "notes": "Clean white-on-black line art at 600x507: an ideal case for a skeleton tracer. Without one, measure the layout with boxes.py (every vignette's ink box) and draw the machines exactly; the hands and figures will be crude stand-ins and cap it. The pen is one even width (~1.5-2 px) with round joins."
+}

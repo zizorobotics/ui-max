@@ -1,0 +1,24 @@
+{
+  "id": "arena-5152579",
+  "bot": 4,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["1-bit & stipple", "colour bloom"],
+  "what": "a fixed fine lattice of tiny pixel crosses over churning blotches of red, green, blue, ochre and pink; the whole field swings from mottled to ochre and back while the weave never moves (25 frames, 80 ms)",
+  "process": "a colour field churned by evolving noise is seen through a locked woven screen, so the motion is only hue moving through a grid that stays still",
+  "systems": ["shader system: a multi-hue field from two or three fbm layers evolving over the loop, with a keyed overall shift toward ochre and dark", "shader system: the weave mask (X crosses on a 45-deg lattice of 5.25 px), multiplied over the field", "post: errorDiffuse mono 0 kernel bayer levels 2-3 (per-channel coarse colour dither), or amiga with a measured palette", "display tonemap none"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "close",
+  "expected_score": 64,
+  "confidence": "low",
+  "missing": [
+    { "need": "the weave screen (same as its sibling 5152578)", "tag": "weave-screen", "kind": "engine",
+      "smallest_addition": "a <pattern> 'weave' usable as the screen of errorDiffuse or amiga", "points": 6 },
+    { "need": "the field's swing (mottled, then ochre, then dark) over the loop", "tag": "palette-keys", "kind": "analysis",
+      "smallest_addition": "the analyzer's mean colour per frame as keys a grade or gradientMap driver can follow", "points": 3 }
+  ],
+  "blocker": "the weave is inline WGSL; the churn is free noise, which the eye accepts",
+  "used_trace": true,
+  "notes": "Trace: 25 frames at 80 ms, full colour, screen cell 5.25, flicker (frames jump). Build it together with 5152578: one weave shader, two fields. Blotch placement is free; the hue swing over the loop is what reads."
+}

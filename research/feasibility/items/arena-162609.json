@@ -1,0 +1,24 @@
+{
+  "id": "arena-162609",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "gif",
+  "vibe": ["signal & glitch"],
+  "what": "Slit-scan loop of a woman in a yellow bikini skipping rope before a teal-grey backdrop, split down the middle; the gap between her halves is wavy bands of skin, black hair and two yellow stripes.",
+  "process": "The frame's centre column is written into a history every frame and scrolled outward both ways, so the halves are pushed apart and the gap between them charts every jump of the body over time as a striped wave.",
+  "systems": ["code piece: a stand-in jumper (2D SDF figure: legs, torso, yellow bikini bands, black hair) bouncing on a skip rhythm, drawn into a layer", "ctx.history(): a custom centre slit-scan pass (copy column x = W/2 into the history's centre, shift left half left and right half right by 1 px a frame)", "composite: left and right halves of the live frame at the edges, the history between", "post: grade, silver light grain"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "not-yet",
+  "expected_score": 28,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the footage: a real woman skipping rope in a studio", "tag": "video-footage", "kind": "content",
+      "smallest_addition": "a stand-in footage pack loadable as a frame sequence in documents", "points": 30 },
+    { "need": "slit-scan from a centre line outward (and any slit placement) in documents", "tag": "time-displacement", "kind": "engine",
+      "smallest_addition": "a history system in documents with slitscan { line, axis, direction: 'out' | 'left' | 'right', speed }", "points": 6 }
+  ],
+  "blocker": "the subject is live footage; a procedural jumper gives the process and only a cartoon of the content",
+  "used_trace": true,
+  "notes": "34 frames at 40 ms (fps 25, 1.36 s). The bands only look like this because a real body moves organically through the slit: a stand-in's bounce must carry several frequencies (knees, bust, hair) or the bands come out as clean sines. Keep the halves live (they keep skipping)."
+}

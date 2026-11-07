@@ -1,0 +1,32 @@
+{
+  "id": "arena-35657371",
+  "bot": 2,
+  "family": "particle-matter",
+  "kind": "gif",
+  "vibe": ["paper & ink", "dust & smoke"],
+  "what": "Macro footage, greyscale, 48 frames at 40 ms: a lens racks from full blur into focus on a white grained surface strewn with hair-fine black marks that branch like trees and spread in radial bursts around bare white centres, with shallow focus keeping the edges soft.",
+  "process": "Ink or soot pushed outward from a few centres into hair-fine branching streaks on a paper surface, filmed through a macro lens on a slant whose focus is pulled from blur to sharp.",
+  "systems": [
+    "strokes or particles: radial bursts of hair-fine marks (rays with jitter, taper and tremor, branching by spawnOnDeath-style forks, or particles flowing out of each centre and depositing into a trail field) drawn into a layer as ink coverage",
+    "post: paper (fibre, grain) on the layer for the surface, relief for the paper's tooth under a raking light",
+    "shader: a depth-of-field blur on a tilted plane (blur radius by distance from a focus line), its focus distance driven by keys over the loop (the rack)",
+    "post: silver mono grain (~2.7 px), gradientMap with the trace's 8 stops, slight warm tint; fps 25, loop 48",
+    "display: flat"
+  ],
+  "start_from": ["physarum"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 38,
+  "confidence": "low",
+  "missing": [
+    { "need": "the filmed material itself: a real macro surface of ink bursts", "tag": "video-footage", "kind": "content",
+      "smallest_addition": "none in the engine: a process stand-in only matches the family", "points": 15 },
+    { "need": "a lens with shallow depth of field and a focus pull", "tag": "depth-of-field", "kind": "engine",
+      "smallest_addition": "post lens dof: { focus, range, maxBlur, plane: tilt angle | depth: '@z' } with drivable focus, gathering blur by circle of confusion", "points": 8 },
+    { "need": "hair-fine marks pushed into branching trees and radial bursts", "tag": "ink-bursts", "kind": "engine",
+      "smallest_addition": "a branching rays generator (rays whose strands fork and thin outward) or a radial DLA rule depositing into a trail", "points": 5 }
+  ],
+  "blocker": "it is footage of a physical surface: the engine can make the family (bursts, grain, focus rack), not this surface",
+  "used_trace": true,
+  "notes": "Trace (analyzed by file path): 800x600, 48 frames at 40 ms, motion 'pulse' (the focus rack: the foreground breathes 57%), duotone #eeeeed to #1a191c with 8 gradient stops, edges soft (sigma ~2.4), grain 0.022 at 2.7 px. Only two frames are in the collection folder (blurred and sharp): use the gif's own frames for timing. No depth of field exists in the engine today (no dof/bokeh/focus pass in lib/engine)."
+}

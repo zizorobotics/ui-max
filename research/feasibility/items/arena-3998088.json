@@ -1,0 +1,24 @@
+{
+  "id": "arena-3998088",
+  "bot": 4,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["1-bit & stipple", "type as matter"],
+  "what": "a variation sheet: 77 renderings of one white letter O on black in 11 columns and 7 rows, each built from a different module (faint dot grids, horizontal bars, stacked diamonds with an X counter, scattered squares, swollen bubbles), neighbours stepping from sparse to solid and back",
+  "process": "one parametric letter-from-modules system is run 77 times while its module, density and size step across a grid, and every trial is kept on one sheet",
+  "systems": ["glyphs output distance for one 'O' into a layer (or an SDF ring per cell)", "shader system tiling 11 x 7 cells: per cell a module SDF (dot, bar, diamond, square, bubble), grid pitch, size falloff and threshold from the cell index (keys or a per-cell table)", "display flat"],
+  "start_from": ["letters-yep-okay"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 50,
+  "confidence": "low",
+  "missing": [
+    { "need": "77 distinct trials: which module, pitch and density each cell uses", "tag": "variation-sheet", "kind": "content",
+      "smallest_addition": "a per-cell parameter table the bot fills by eye (module, pitch, size, threshold); about 20 s per cell, more than a 30-minute box", "points": 12 },
+    { "need": "a grid of modules sized by a distance layer as data", "tag": "module-halftone", "kind": "engine",
+      "smallest_addition": "shape repeat grid with scaleBy: '@layer' and a module choice per repeat", "points": 6 }
+  ],
+  "blocker": "the sheet's content is 77 hand-picked parameter sets; the system that makes one cell is a short shader",
+  "used_trace": false,
+  "notes": "Rows share a family (row 3 swollen white blocks with an X counter, row 6 bars, row 7 bubbles), so a per-row module with per-column density steps gets most of the read. Keep the O's proportions and the sheet's pitch exact; that is what the eye checks first."
+}

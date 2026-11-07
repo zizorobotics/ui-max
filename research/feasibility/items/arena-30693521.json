@@ -1,0 +1,21 @@
+{
+  "id": "arena-30693521",
+  "bot": 5,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["flat editorial", "type as matter"],
+  "what": "A vector graphic on orange: a grid of thin black outlined circles with irregular gaps; some circles are half-filled black, each half-disc's straight edge turned to its own angle, lining up into stems and curves of cropped letters.",
+  "process": "Strokes of letters are drawn on a circle grid by half-filling the cells along each stroke and turning every half-disc to follow the stroke's direction, while cells off the letters are left empty or removed.",
+  "systems": ["shape: circle strokes (~1.2 px) at the grid positions that exist, pie shapes (sweep 180) at their measured start angles in black, orange ground", "a python script over the reference: grid pitch, which cells exist, each half-disc's chord angle (moments of the black region per cell)", "display: flat, gamma srgb"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 80,
+  "confidence": "medium",
+  "missing": [
+    { "need": "reading a grid of cells (present or not, half-fill angle) off the picture", "tag": "cell-grid-read", "kind": "analysis", "smallest_addition": "a boxes.py cells mode: given a pitch and origin, print per cell presence, fill share and the fill's chord angle", "points": 4 }
+  ],
+  "blocker": null,
+  "used_trace": false,
+  "notes": "The crop shows parts of letters, so there is no word to set: the cells are the data. Pitch ~52 px at 680; circles touch. About 150 outlines and 45 half-discs: script them rather than typing. Orange #e8652e-ish, flat."
+}

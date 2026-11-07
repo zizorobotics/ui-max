@@ -1,0 +1,26 @@
+{
+  "id": "arena-13903673",
+  "bot": 3,
+  "family": "particle-matter",
+  "kind": "image",
+  "vibe": ["dust & smoke"],
+  "what": "3D render: a twisted, perforated sheet with curled lips and tunnels built from thousands of small lit balls, turquoise with orange-red patches, floating on mid-grey; its outer edges loosen into scattered balls; a small white credit line at the bottom.",
+  "process": "Small balls pack onto a twisting perforated sheet, a second colour spreads over it in patches by noise, and the balls at the sheet's ragged edges come loose and drift off.",
+  "systems": ["code piece or inline rule: a WGSL distance function for the sheet (a noise-warped gyroid slab clipped by a sphere) that particles settle on (gradient descent in a post rule)", "particles: custom shade drawing a lit sphere impostor (diffuse + small specular), sort depth, blend alpha; birth palette turquoise/teal/orange by noise (paletteBy noise, paletteScale ~4) for the patches", "shadow: absorb 2-3 so the tunnels go dark, ambient 0.15", "inline: grains past a noise edge threshold are released and drift (curl, drag)", "alternative: instances sphere mesh at points computed from the same SDF in setup, two systems split by the patch noise, post ssao", "background #808080 to #9a9a9a; glyphs Arial small spaced capitals for the credit"],
+  "start_from": ["glossy-lattice-cube", "smoke-rings-lit"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 52,
+  "confidence": "low",
+  "missing": [
+    { "need": "balls packed on an arbitrary twisted, perforated surface", "tag": "particles-on-sdf", "kind": "engine",
+      "smallest_addition": "morph or an emitter takes a WGSL distance function (fn map(p) -> f32) and settles particles on its zero set", "points": 8 },
+    { "need": "lit glossy beads as a stock look: sphere shading, highlight, contact darkening", "tag": "lit-beads", "kind": "engine",
+      "smallest_addition": "a particle shade 'bead' (a sphere impostor lit by the shadow's light, specular, writing depth so ssao applies)", "points": 7 },
+    { "need": "the sculpture's own form (twists, curled lips, tunnel placement)", "tag": "sculpt-form", "kind": "content",
+      "smallest_addition": "none: a seeded SDF gives the family, not this sculpture", "points": 8 }
+  ],
+  "blocker": "no stock way to pack lit beads on an arbitrary surface; the specific sculpted form is authored",
+  "used_trace": false,
+  "notes": "The orange patches run across the form as one pattern: a birth palette by noise does exactly this. Beads ~6-10 px at 1920; render at 960 and keep beads 3-5 px. Grey ground has a soft vertical gradient. Not a gif: no motion."
+}

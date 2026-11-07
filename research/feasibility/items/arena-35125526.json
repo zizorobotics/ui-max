@@ -1,0 +1,22 @@
+{
+  "id": "arena-35125526",
+  "bot": 9,
+  "family": "fourth-wall",
+  "kind": "image",
+  "vibe": ["op & warp", "flat editorial"],
+  "what": "A winking Mickey Mouse head on a tube built from hundreds of stacked white outlines with black edges, like a slinky, looping into a cursive knot in front of a black square and a flat black mouse-ear silhouette of the same path.",
+  "process": "An Illustrator-style blend: one outline is stamped hundreds of times along a looping spine, back to front, white with a black edge, so the path becomes a body; a flat black copy of the same body with ears sits behind, offset, and does not match.",
+  "systems": ["shape: ~300 ellipses (white fill, black stroke ~2 px) placed along a smoothed spine by a script (curves.js pathCurve), drawn tail first", "shape: the black square and the silhouette (a wide capsule-like polygon along the offset spine plus two ear circles)", "shape + strokes: a stand-in cartoon mouse head (ellipses, closed eye, wink line, nose)", "shape: the small diamond logo top right", "display: flat, gamma srgb"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 62,
+  "confidence": "medium",
+  "missing": [
+    { "need": "copies of one shape stamped along a curved path (a blend along a spine)", "tag": "repeat-along-path", "kind": "engine", "smallest_addition": "shape repeat: { path: [...points] | d: SVG, count, align: tangent, scale: [from, to] } placing copies along a drawn curve", "points": 5 },
+    { "need": "the character's head (Mickey, a winking cartoon face)", "tag": "figure-drawing", "kind": "content", "smallest_addition": "a traced vector of the head as a polygon/path (image → contour tool) or a stand-in drawn from ellipses", "points": 8 }
+  ],
+  "blocker": "the head is a drawn character: a stand-in face reads as a mouse, not as this Mickey",
+  "used_trace": true,
+  "notes": "Trace: hard edges, three flat tones (white, black, a little grey at the edges), strokes ~5.7 px median because stacked outlines merge. The stacked rings are ellipses about 110 x 60 px seen edge-on, spacing ~3-4 px along the spine; which copy is on top flips where the path loops over itself (draw the spine's later part last). The silhouette is the same cursive path offset up-left, solid black with ears, behind a black square ~450 x 515."
+}

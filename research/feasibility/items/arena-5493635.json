@@ -1,0 +1,19 @@
+{
+  "id": "arena-5493635",
+  "bot": 6,
+  "family": "line-geometry",
+  "kind": "image",
+  "vibe": ["noir line"],
+  "what": "Screenshot of a 3D wireframe view: thousands of thin white lines, arcs and circles on black pile into a sphere that goes solid white at its centre; a ticked horizontal line crosses the middle; a tiny numeric readout bottom right.",
+  "process": "Thousands of rings and lines are drawn through a sphere with nothing hidden, so overlap alone shades it solid at the core and sparse at the edge.",
+  "systems": ["world-space strokes: a few thousand circles of random orientation and radius inside a sphere (computed by a script), plus great circles and the outline, 1 px, additive or max", "a second layer of large random circles and long straight lines filling the frame", "strokes for the ticked horizontal line (tick marks as short paths)", "strokes text for the tiny readout", "display flat, 1920x1150"],
+  "start_from": ["ring-wave"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 68,
+  "confidence": "low",
+  "missing": [],
+  "blocker": "a chaotic tangle: density and the distribution of big circles are tuned by eye and no line matches",
+  "used_trace": false,
+  "notes": "The solid white core comes from overlap counts: use additive coverage (not max) and count lines until the core clips. A bright vertical line runs through the centre top to bottom; the sphere outline is crisp."
+}

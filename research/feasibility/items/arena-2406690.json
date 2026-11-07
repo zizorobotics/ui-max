@@ -1,0 +1,22 @@
+{
+  "id": "arena-2406690",
+  "bot": 6,
+  "family": "line-geometry",
+  "kind": "gif",
+  "vibe": ["noir line"],
+  "what": "Code animation: an iris of several hundred thin white wavy lines from a round black pupil out to an even rim, many ending in a small dot; the fibres waver and the pupil widens and narrows.",
+  "process": "Hundreds of dots each walk outward from a hole with a wobble and leave their path; the hole breathes, eating into the fibres and letting them out again.",
+  "systems": ["strokes rays from the trace's convergence (250, 249): ~400 angles with jitter, start = pupil radius, reach per ray as a list (~200-212 px)", "tremor (amp ~2-3 px, wavelength ~40, boil for the wavering) or explicit walked paths from a script", "dots at each ray's end (same list)", "each: trim ['=(pupil(phase) - start) / len', 1] with len from a per table, so the pupil grows into the fibres (pulse ±18%)", "gamma srgb, display flat"],
+  "start_from": ["ring-wave"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 75,
+  "confidence": "medium",
+  "missing": [
+    { "need": "fibres greyer near the pupil and brighter outward (a tone ramp along each generated ray)", "tag": "colour-along-path", "kind": "engine",
+      "smallest_addition": "colorAlong / opacityAlong on strokes paths and generators", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Trace: 80 frames at 20 fps (loop 79), motion pulse ±18%, strokes 1.47 px median, starburst of at least 86 separate rays reaching 205 px (p90 212). The fibres bundle and cross more than independent tremor gives; a walked path with drift reads closer."
+}

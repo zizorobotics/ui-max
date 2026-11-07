@@ -1,0 +1,24 @@
+{
+  "id": "arena-3737617",
+  "bot": 10,
+  "family": "zine-flyer",
+  "kind": "image",
+  "vibe": ["toner & grit", "paper & ink"],
+  "what": "Gary Panter's photocopied Screamers poster: a black block with a screaming face left as bare paper, one round eye, teeth, hair spikes shooting out through the top edge; 'SCREAMERS' in condensed bold capitals over a rule; 'G. PANTER' handwritten down the corner",
+  "process": "one black panel is printed in toner and the face is the paper left unprinted inside it, its hair spikes running out through the panel's edge; the copy mottles the black and roughens every edge",
+  "systems": ["shape: the black block; the face, hair spikes, eye, mouth and shoulders as paper-coloured polygons (blend erase or paper fill)", "glyphs: 'SCREAMERS' in Haettenschweiler (or condensed Bahnschrift) fitted to its measured box with grow", "shape: the rule", "strokes: text (hand capitals) 'G. PANTER' turned 90 deg on its box", "post: copyGeneration or toner on the black (mottle, speckle, rough edge)", "post: paper (cream)", "display: flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 45,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the screaming face: ~30 hard-edged bare-paper shapes (hair spikes, brow, eye, teeth, chin, neck)", "tag": "silhouette-trace", "kind": "tool",
+      "smallest_addition": "a silhouette tracer (threshold a region of the reference into smoothed shape polygons, potrace-like) so a flat two-tone figure is pasted as shape data the way pixelgrid.py makes pixel art data", "points": 30 },
+    { "need": "the poster's own condensed display face for SCREAMERS", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Haettenschweiler fitted per glyph to measured boxes, grow to the stem weight", "points": 3 }
+  ],
+  "blocker": "the face is a drawn figure; placing its polygons by eye in 30 minutes gives a crude stand-in",
+  "used_trace": false,
+  "notes": "Everything except the face is easy and exact: block, rule, SCREAMERS on its box, the toner mottle of the black. With a traced silhouette this would be an 80+ piece; without it the face decides the score. No grey tones: threshold the mottle, keep paper cream (#f1ece0-ish)."
+}

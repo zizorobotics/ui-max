@@ -1,0 +1,22 @@
+{
+  "id": "arena-4083592",
+  "bot": 10,
+  "family": "zine-flyer",
+  "kind": "image",
+  "vibe": ["toner & grit"],
+  "what": "Photocopy of a demoscene disk-sleeve paste-up: clipped space paintings (a cylinder craft with a dish, a tank-laden station over a planet) patched with visible seams under the strip 'Go where the spirit leads you...'; below, a pen-ruled flap net round a space-station scene, upside-down 'IRRESISTIBLE TRADING COMPANY', 'RX7 '89' and 'I.T.C '89' written sideways",
+  "process": "printed space paintings are cut up and re-pasted into a sleeve net with seams and patches left showing, a found headline strip is pasted on as the slogan, and the sheet is photocopied flat",
+  "systems": ["instances: a stand-in station of capsules and cylinders lit over an sdf planet, dots for stars (rendered into a layer as the 'painting')", "post: collage (the painting cut into patched rect pieces with offsets, the headline strip as a white-on-black text card, rounded top corners)", "strokes: the ruled flap net with tremor; text (hand) 'RX7 '89', 'I.T.C '89' turned 90 deg", "glyphs: the upside-down company name with outline", "finish: toner on the pasted pictures", "display: flat"],
+  "start_from": ["toner-mailer"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 40,
+  "confidence": "low",
+  "missing": [
+    { "need": "the two found space paintings (cylinder craft with dish, station with tanks, spaceplane, planet)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a stock pack of public-domain space art (NASA 1970s colony and station paintings are public domain) to cut as collage layers", "points": 20 }
+  ],
+  "blocker": "the sleeve's pictures are found paintings; a rendered stand-in station is a different picture",
+  "used_trace": false,
+  "notes": "The layout is cheap and exact (white sheet, net lines, strip, labels on boxes.py boxes); the two pictures decide the score. A rendered stand-in (instances capsules and cylinders, lit planet, starfield) through toner keeps the family. Seams: offset the patched pieces 2-6 px with rect masks so the cut lines show."
+}

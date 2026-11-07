@@ -1,0 +1,24 @@
+{
+  "id": "arena-195588",
+  "bot": 1,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Scan of a printed score page (Cage, Ryoanji, percussion): 'RYOANJI' and 'JOHN CAGE' at the top, about twenty single-line staves each filled with evenly spaced small notes and rests, bar lines at uneven places with tiny numbers above them.",
+  "process": "A percussion part is engraved on one-line staves holding only quarter notes and rests at even spacing, broken by bar lines wherever the count changes, so the page reads as a raked field of ticks.",
+  "systems": ["strokes: staff generator with lines 1, rows ~20, gap measured, bars one list per row (x positions from boxes.py), the opening repeat sign", "strokes: notes generator on the same layout, music per row with q and qr tokens at step 0, stem up (picked with pick if not transcribed)", "glyphs: title in Times New Roman (light roman capitals), 'JOHN CAGE' small caps, tiny bar numbers", "post: paper (white, light) or display flat"],
+  "start_from": ["fan-notes"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 70,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the exact sequence of ~320 notes and rests (picked sequences differ in place)", "tag": "notation-transcription", "kind": "analysis",
+      "smallest_addition": "an analyzer pass reading heads and rests on fitted one-line staves into notes music strings", "points": 8 },
+    { "need": "bar numbers at ~4 px", "tag": "tiny-writing", "kind": "content",
+      "smallest_addition": "stand-in digits in Times at their box height", "points": 3 }
+  ],
+  "blocker": "transcription of the note/rest sequence in 30 minutes at 282x400",
+  "used_trace": false,
+  "notes": "Run analyze (file-path form, -o) to see whether staves.systems fits one-line staves (it fits five-line combs; likely not): measure the row pitch by hand on a clean column. Even spacing means a fixed advance per symbol, independent of duration: check how notes spaces quarters vs rests."
+}

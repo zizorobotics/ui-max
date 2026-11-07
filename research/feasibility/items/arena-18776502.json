@@ -1,0 +1,24 @@
+{
+  "id": "arena-18776502",
+  "bot": 3,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["dust & smoke", "scan & relief"],
+  "what": "TouchDesigner particle gif on pale grey: a square carved mask with angular eyes and a wide open mouth builds itself from fine grey and white grains, from a sparse outline to a solid sandy block, while the camera pushes in; curled grain blobs float nearby.",
+  "process": "Grains pour onto the carved surfaces of a mask and settle until the sparse outline fills to a solid sandy block, lit hard from one side while the camera moves closer.",
+  "systems": ["a relief for the mask: shapes (block, brows, eye slots, mouth) drawn into a height layer, or a WGSL distance function of a carved block in an inline rule", "particles: grains settled on that relief (inline post rule: descend the SDF; or a code piece texture emitter over the height layer with z from it), emit rate rising so the outline fills in", "mode streak max 0 (dots), shade smoke, sort depth; shadow hard (absorb 4, grain 0.7, ambient 0.1) from the upper left", "extra blobs: small sphere emitters with noiseDisplace", "camera dolly in; background pale grey; display aces, monochrome"],
+  "start_from": ["smoke-fibres"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 40,
+  "confidence": "low",
+  "missing": [
+    { "need": "the carved mask as a 3D model the grains can settle on", "tag": "mesh-import", "kind": "content",
+      "smallest_addition": "a mesh loader with bakeSDF exposed to documents (sdfAttract onto an imported model)", "points": 10 },
+    { "need": "grains on an arbitrary relief (a height layer or an SDF)", "tag": "particles-on-sdf", "kind": "engine",
+      "smallest_addition": "an emitter shape 'heightfield' reading a layer, or morph on a WGSL distance function", "points": 6 }
+  ],
+  "blocker": "the carved face is sculpted content; a bot would model it by hand as a crude relief",
+  "used_trace": true,
+  "notes": "75 frames at 25 fps, trace motion 'pulse' (the fill and the push-in), monochrome, foreground 0.38. The ground is pale grey and the shadows go near-black: lit grains, not glow. Several separate objects (mask, blobs) at different depths."
+}

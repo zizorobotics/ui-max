@@ -1,0 +1,21 @@
+{
+  "id": "arena-1385001",
+  "bot": 5,
+  "family": "xerox-print",
+  "kind": "image",
+  "vibe": ["flat editorial"],
+  "what": "A sepia photostat of a gouache textile design: a cream 13-petal star flower with a grey scalloped centre over a dark scalloped flower, leaves, cloud shapes and black stripes in four flat tones, three swatch squares bottom right.",
+  "process": "A designer paints flat gouache shapes in four mixed tones, back to front, cropped by the square, and the sheet is photographed onto sepia paper, so each flat tone keeps a faint brushy mottle and the print a warm cast.",
+  "systems": ["shape: star n=13 (inner ~0.6) for the petals, circles with edge scallop for the centre and the dark flower, polygons with smooth for leaves, clouds as polygons with edge scallop, boxes for stripes, border and the three swatches; painted back to front, clipped by the panel", "shader or paper step: low-frequency mottle in the flat tones (gouache) and the sepia print (paper tone, light falloff, age)", "display: flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 64,
+  "confidence": "medium",
+  "missing": [
+    { "need": "outlines of ~35 free-form leaves and clouds placed by eye are slow and drift; the region map punishes it", "tag": "shape-tracing", "kind": "tool", "smallest_addition": "boxes.py contours mode: threshold one tone band of the reference and print each region's outline as simplified points (Douglas-Peucker) for a shape polygon with smooth", "points": 15 }
+  ],
+  "blocker": "authoring the free-form leaf and cloud outlines by hand within 30 minutes",
+  "used_trace": false,
+  "notes": "Four tones: black ~#2a2826, dark grey ~#6b665d, warm grey ~#a8a293, cream ~#ddd6c4 on a sepia border (take exact colours with boxes.py colours). The scallop edge on shapes is exactly the cloud and centre language: count bumps per shape. Paint the big dark ground first, then light shapes, then the flower; keep the faint vertical crease top-centre and the brush mottle low (no grain). The swatches are the scale's key: dark grey, cream, cream."
+}

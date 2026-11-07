@@ -1,0 +1,22 @@
+{
+  "id": "arena-1489014",
+  "bot": 5,
+  "family": "zine-flyer",
+  "kind": "image",
+  "vibe": ["flat editorial"],
+  "what": "Both sides of a one-ink royal-blue riso flyer on black: PALM in heavy wide capitals edge to edge, SHADOW EXPERT TOUR WITH and Palberta in a soft serif on the front; a grainy blue photo of a sunlit room, a 23-row date table and a vertical URL on the back.",
+  "process": "A two-sided flyer is printed in one riso blue: type and a photo screened into the same ink, so rank comes only from size and a typeface switch, then both sides are photographed slightly askew on black.",
+  "systems": ["shape: black ground, two white cards (polygons for the slight skew)", "glyphs: PALM (Arial Black, stretched), SHADOW EXPERT TOUR / WITH (Arial Bold), Palberta (soft serif stand-in), the small blurbs, the table as four multi-line column systems with measured lineHeight, the URL turned 90 deg", "image + finish copyGeneration (ink #2f3fd6-ish, random screen) for a stand-in room photo", "collage tone or a shader layer: riso ink unevenness and slight misregistration speckle", "display: flat"],
+  "start_from": ["telescope-copy", "talk-normal"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 66,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the grainy blue photo of a sunlit room on the back (about a tenth of the picture)", "tag": "photo-content", "kind": "content", "smallest_addition": "a stand-in interior photo through copyGeneration in the blue ink; at this grain it reads as light and window bars", "points": 6 },
+    { "need": "a soft display serif for Palberta (Cooper / Recoleta-like) and a wide heavy grotesque for PALM", "tag": "typeface-missing", "kind": "content", "smallest_addition": "check fontAvailable('Cooper Black') (Office) with negative grow; Arial Black stretched on the measured box for PALM", "points": 6 }
+  ],
+  "blocker": "stand-in faces for the two display words that carry the front",
+  "used_trace": false,
+  "notes": "Set the table as one glyphs system per column (dates, cities, venues, months) with \"\\n\" breaks and a measured lineHeight rather than 70 boxes. The cards are not square to the frame: measure their four corners. Ink is one blue everywhere, including the photo."
+}

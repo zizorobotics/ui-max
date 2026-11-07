@@ -1,0 +1,24 @@
+{
+  "id": "arena-5152539",
+  "bot": 4,
+  "family": "dither-1bit",
+  "kind": "gif",
+  "vibe": ["1-bit & stipple", "op & warp"],
+  "what": "a block of ~30 spheres stacked in a staggered lattice on black, each shaded with fine dots of blue, sky blue, orange and yellow on a regular pixel grid; as the block turns, the rows shift between offset and aligned (25 frames, 70 ms)",
+  "process": "a 3D crate of spheres lit by warm and cool lights turns slowly and is screened to a six-colour palette by an ordered dither, so shading becomes coloured dot mixtures",
+  "systems": ["instances: mesh sphere, at lattice ~[4, 8, 2] with a half-cell stagger (or points), material matte", "lights: a warm key (orange) from the left, a cool fill (blue) from the right, a yellow rim; no ambient; background black", "camera orbit a small arc over the loop", "post: amiga colors ['#010101', '#185ff9', '#10bcf7', '#e54c06', '#f3c40f', '#f77a10'], dither bayer4, cell 2", "display tonemap none, dither 0"],
+  "start_from": ["glossy-lattice-cube", "dither-ring"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 66,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the dot texture: each coloured bit a small dot with black around it, not a filled cell", "tag": "dot-cell-screen", "kind": "engine",
+      "smallest_addition": "amiga (or errorDiffuse) 'dot' option drawing each cell as a disc of the cell's colour on the ground colour", "points": 5 },
+    { "need": "the exact turn and stagger timing (frames jump: the gif skips)", "tag": "frame-skip-timing", "kind": "analysis",
+      "smallest_addition": "the analyzer estimating rotation per frame for 3D lattices (it reports flicker here)", "points": 3 }
+  ],
+  "blocker": null,
+  "used_trace": true,
+  "notes": "Trace: 25 frames at 70 ms, six exact colours (listed above), hard 1 px edges, labelled flicker because consecutive frames differ a lot. Ignore its '22 staves' (dither rows) and its stroke numbers. The rows snapping between staggered and square is just the lattice seen from a turning camera."
+}

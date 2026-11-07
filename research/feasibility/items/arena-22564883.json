@@ -1,0 +1,24 @@
+{
+  "id": "arena-22564883",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "image",
+  "vibe": ["scan & relief", "signal & glitch"],
+  "what": "Photo: a fighter pilot seen from behind in a cockpit, wearing a pale grey helmet studded with about forty small domed studs (each with a dark centre), a dark tinted visor, olive flight suit and harness; the black canopy frame curves at right over blurred tarmac.",
+  "process": "Identical tracking sensors are spread loosely over one smooth shell, so a working helmet reads as a skin of domes, photographed in daylight against a blurred runway.",
+  "systems": ["code piece: ctx.sdf helmet (ellipsoid shell, brim, visor as a tinted reflective cap), ~40 studs as small spheres with a dark centre placed by jittered Fibonacci points over the upper shell, smooth-union fillets", "lights: sun from the upper left, soft shadows, ao; env 'studio' for the visor", "shape: stand-in suit, harness and canopy frame as flat shaded polygons; background tarmac as a blurred gradient with stripes", "post: ssao, blur on the background layer only, grade warm", "display: aces"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "not-yet",
+  "expected_score": 25,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the photograph's subject: a pilot, flight suit, harness, cockpit, runway", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "none in the engine; a stand-in photo pack would not have this scene", "points": 20 },
+    { "need": "a helmet and cockpit as geometry", "tag": "mesh-import", "kind": "engine",
+      "smallest_addition": "glTF/OBJ import into the lit path (the studs as instances on its surface)", "points": 6 }
+  ],
+  "blocker": "a press photograph: only the studded shell is a process",
+  "used_trace": false,
+  "notes": "1170 x 879. Not recreation material as a whole: the idea (domes repeated over one shell) is the stealable part; a piece on that idea alone would be a good SDF exercise. Refuses glitch, graphics and bright colour."
+}

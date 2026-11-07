@@ -1,0 +1,30 @@
+{
+  "id": "arena-78462",
+  "bot": 2,
+  "family": "score-diagram",
+  "kind": "image",
+  "vibe": ["paper & ink"],
+  "what": "Cardew's Treatise page 183: dozens of clefs, flats and naturals ride nested arcs rippling from black dots, a fan of bent parallel lines, a coil and a hanging chain, around one thick ruled line; two empty staves and the page number below.",
+  "process": "Old notation signs bolted onto a drawn machine: nested compass arcs around ink dots, a ruled bundle bent at its corners, a coil and a chain, each sign hung on a line like a fitting; offset-printed.",
+  "systems": [
+    "strokes generate: rings / circle arcs (start, end) for the nested ripples around each dot (radii measured), dots for the black centres",
+    "strokes: the thick rule (~3 px), the bent bundle as polylines (parallel, corners), the coil as a spiral, the chain as small ellipses, the curved containers",
+    "strokes text: dozens of {treble} {bass} {flat} {natural} signs at their measured sizes and places",
+    "strokes generate: staff rows 2, lines 5, no clef; text: the page number",
+    "post: paper (invert, white); display: flat"
+  ],
+  "start_from": ["fan-notes"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "low",
+  "missing": [
+    { "need": "~150 placed arcs, lines and signs read off a dense page", "tag": "line-art-vectorize", "kind": "tool",
+      "smallest_addition": "a centre-line tracer that returns arcs (centre, radius, span), lines and polylines with widths, and flags sign-sized blobs for the bot to label", "points": 15 },
+    { "need": "a bundle of parallel lines bent at shared corners", "tag": "line-bundle", "kind": "engine",
+      "smallest_addition": "strokes generator bundle: { spine, count, spacing } producing offset polylines that turn together", "points": 3 }
+  ],
+  "blocker": "density: the engine has every primitive, a 30-minute build cannot place this many",
+  "used_trace": false,
+  "notes": "The densest of the Treatise pages in this slice. Spend the time on the big structures (the thick rule, the three ripple systems, the bundle fan, the right-hand hanging chain) and treat the small signs as a second pass. Ripples are concentric arcs about each black dot: rings with measured radii, cut by start / end."
+}

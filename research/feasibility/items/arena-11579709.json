@@ -1,0 +1,24 @@
+{
+  "id": "arena-11579709",
+  "bot": 8,
+  "family": "type-ascii",
+  "kind": "image",
+  "vibe": ["type as matter", "flat editorial"],
+  "what": "Type specimen: LEO, GEMINI, ARIES in three centred lines of serif pixel capitals on off-white, every pixel a thin-outlined four-pointed star touching its neighbours tip to tip.",
+  "process": "A pixel typeface is set whose only pixel is a concave four-pointed star outline, stamped once per lit cell (some on half steps for diagonals), so the words are made of what they name.",
+  "systems": ["shape: off-white ground #faf8f6 and a faint white box per letter cell", "shape: one `path` astroid (four concave arcs, stroke 1.2 px, no fill) placed per lit cell; each distinct letter (L E O G M I N A R S) listed once and repeated with translate", "or pixels sprites (one per letter, on a half-pitch grid) into a layer, then a shader system stamping the astroid outline on every lit cell", "gamma srgb, display flat"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 72,
+  "confidence": "medium",
+  "missing": [
+    { "need": "each lit pixel of a bitmap letter drawn as a chosen mark (a star outline) instead of a square", "tag": "mark-grid-from-mask", "kind": "engine",
+      "smallest_addition": "a `mark` option on pixels sprites (draw every art pixel as a shape: star, astroid, circle, dash, with stroke width), or shape repeat with a sample layer", "points": 8 },
+    { "need": "the letters' star bitmaps (about 350 star positions, some on half steps)", "tag": "letter-bitmap-transcription", "kind": "content",
+      "smallest_addition": "transcribe the ten distinct letters once as rows on a half-pitch grid and reuse them; pixelgrid.py cannot read outlined marks", "points": 6 }
+  ],
+  "blocker": "transcribing the star positions of ten distinct letters by eye",
+  "used_trace": true,
+  "notes": "Trace: monochrome, hard edges, strokes 1.2 px curvy (the star arcs). Star tips reach half the pitch so neighbours touch; the shape star (straight sides) is wrong, use a path with four concave arcs. Each letter sits on a barely whiter cell than the ground: keep those boxes. Repeated letters (E x3, I x3) cut the transcription to ten bitmaps."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "arena-4147437",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "gif",
+  "vibe": ["signal & glitch"],
+  "what": "Glitched video loop on white: a woman's head-and-shoulders portrait (hair pulled back, dark collar) appears out of blank white through a pale half-transparent stage split by a vertical seam into misaligned halves with blocky smears, holds one clean moment, then drops back to white.",
+  "process": "A codec transition used as a fade: the face is rebuilt from white by motion-compensated blocks that smear along stale motion vectors, two halves arriving out of register, until one clean frame lands and the stream cuts back to white.",
+  "systems": ["shader system 'face': stand-in tone field (pale skin, brown hair pulled back, grey-blue eyes, black collar) into a layer", "shader system: block smear (8-16 px blocks displaced along per-block vectors that decay to 0 by the clean frame, a vertical seam offsetting the halves), mixed toward white by keys", "drivers: keys for the white -> smear -> clean -> white timeline with the reference's hold", "display: flat"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "not-yet",
+  "expected_score": 28,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the filmed woman (likeness, hair, collar)", "tag": "video-footage", "kind": "content",
+      "smallest_addition": "a stand-in footage or portrait pack loadable in documents", "points": 25 },
+    { "need": "motion-compensated block smears (datamosh) as a transition", "tag": "datamosh", "kind": "engine",
+      "smallest_addition": "a macroblock step with per-block motion vectors and a stale source (a layer or the previous frame), drivable from 0 (clean) to 1 (moshed)", "points": 8 }
+  ],
+  "blocker": "the subject is a filmed face; a blob face with block smears reads as a generic glitch fade",
+  "used_trace": true,
+  "notes": "36 frames, 100 ms each (fps 10, loop 35, 4.5 s) with a hold at frame 0: capture the trace's starts. The trace calls it 1-bit/duotone only because most frames are blank white: it is full colour while the face shows. Refuses a background and colour beyond skin and hair."
+}

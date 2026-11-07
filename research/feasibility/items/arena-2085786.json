@@ -1,0 +1,24 @@
+{
+  "id": "arena-2085786",
+  "bot": 7,
+  "family": "glitch-signal",
+  "kind": "image",
+  "vibe": ["signal & glitch"],
+  "what": "Screenshot of a broken video frame: a dim close-up face in a dark room with a doorway at right, rebuilt from square compression blocks of mixed sizes in mauve, grey and brown, blocks from different moments side by side.",
+  "process": "A decoder that lost its keyframe rebuilds the picture from macroblocks of mixed sizes, some updated from the current frame and some left stale from earlier moments, each block keeping only its coarse tones, so the face survives as an offset patchwork.",
+  "systems": ["shader system 'face': stand-in tone field (close-up face: brow, eye sockets, glasses, nose, mouth; dark room, lit doorway at right) into a layer", "shader system 'blocks': quadtree split by hash (32 / 16 / 8 / 4 px), each block samples @face at its own hashed offset (a stale moment) and keeps a mean plus a gradient (low frequencies only)", "post: grade (desaturated mauve, lift), silver grain light", "display: flat"],
+  "start_from": [],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 36,
+  "confidence": "low",
+  "missing": [
+    { "need": "macroblocks from different moments (quadtree of stale and fresh blocks, each flattened to low frequencies)", "tag": "datamosh", "kind": "engine",
+      "smallest_addition": "a macroblock post step: quadtree sizes by detail or hash, per block a source (current, stale layer, or an offset) and a DCT-like flatten", "points": 12 },
+    { "need": "the photographed face in its room", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "a stand-in portrait pack loadable as images", "points": 15 }
+  ],
+  "blocker": "the face is a photograph; blocks over a blob face read as a generic glitch",
+  "used_trace": false,
+  "notes": "415 x 429 px. Block sizes cluster at ~8, ~16 and ~32 px; palette dim mauve, grey, brown, one fleck of cyan at the bottom right. Refuses saturation and fine detail: no sharpen."
+}
