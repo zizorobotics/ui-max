@@ -1,0 +1,293 @@
+{
+ "name": "cage-column",
+ "width": 56,
+ "height": 153,
+ "fps": 30,
+ "loop": 1,
+ "seed": 1,
+ "background": "#000000",
+ "ref": "arena-195582",
+ "note": "Test of the handwriting system on a reference it was not built on: arena-195582 region 216,17,272,170, every captured word written back by hands/tests/cage-table.json (tools/hand.py capture, no tuning) on its box and baseline.",
+ "systems": {
+  "writing": {
+   "type": "strokes",
+   "color": [
+    1,
+    1
+   ],
+   "blend": "max",
+   "cap": "round",
+   "join": "round",
+   "width": 1.58,
+   "generate": [
+    {
+     "shape": "text",
+     "text": "SCREW",
+     "hand": "file:cage-table.json",
+     "box": [
+      8.0,
+      4.75,
+      36.0,
+      13.75
+     ],
+     "boxFit": "width",
+     "at": [
+      8.0,
+      12.25
+     ],
+     "size": 6.5,
+     "slant": 0.5,
+     "seed": 10
+    },
+    {
+     "shape": "text",
+     "text": "MED.",
+     "hand": "file:cage-table.json",
+     "box": [
+      4.0,
+      19.25,
+      21.0,
+      27.5
+     ],
+     "boxFit": "width",
+     "at": [
+      4.0,
+      25.61
+     ],
+     "size": 5.86,
+     "slant": -0.38,
+     "seed": 11
+    },
+    {
+     "shape": "text",
+     "text": "BOLT",
+     "hand": "file:cage-table.json",
+     "box": [
+      25.75,
+      18.5,
+      47.0,
+      27.0
+     ],
+     "boxFit": "width",
+     "at": [
+      25.75,
+      26.28
+     ],
+     "size": 5.86,
+     "slant": -0.38,
+     "seed": 12
+    },
+    {
+     "shape": "text",
+     "text": "SCREW",
+     "hand": "file:cage-table.json",
+     "box": [
+      7.75,
+      30.75,
+      36.75,
+      40.5
+     ],
+     "boxFit": "width",
+     "at": [
+      7.75,
+      39.65
+     ],
+     "size": 7.65,
+     "slant": 1.5,
+     "seed": 13
+    },
+    {
+     "shape": "text",
+     "text": "SCREW",
+     "hand": "file:cage-table.json",
+     "box": [
+      6.5,
+      45.0,
+      35.75,
+      54.0
+     ],
+     "boxFit": "width",
+     "at": [
+      6.5,
+      52.65
+     ],
+     "size": 7.4,
+     "slant": 0.5,
+     "seed": 14
+    },
+    {
+     "shape": "text",
+     "text": "SCREW",
+     "hand": "file:cage-table.json",
+     "box": [
+      7.5,
+      57.5,
+      34.5,
+      66.75
+     ],
+     "boxFit": "width",
+     "at": [
+      7.5,
+      65.71
+     ],
+     "size": 7.41,
+     "slant": 0.5,
+     "seed": 15
+    },
+    {
+     "shape": "text",
+     "text": "SM.",
+     "hand": "file:cage-table.json",
+     "box": [
+      4.75,
+      70.0,
+      18.0,
+      79.5
+     ],
+     "boxFit": "width",
+     "at": [
+      4.75,
+      78.48
+     ],
+     "size": 7.77,
+     "slant": -0.38,
+     "seed": 16
+    },
+    {
+     "shape": "text",
+     "text": "BOLT",
+     "hand": "file:cage-table.json",
+     "box": [
+      21.25,
+      69.75,
+      44.25,
+      79.5
+     ],
+     "boxFit": "width",
+     "at": [
+      21.25,
+      78.31
+     ],
+     "size": 7.77,
+     "slant": -0.38,
+     "seed": 17
+    },
+    {
+     "shape": "text",
+     "text": "SCREW",
+     "hand": "file:cage-table.json",
+     "box": [
+      9.0,
+      83.0,
+      38.5,
+      94.0
+     ],
+     "boxFit": "width",
+     "at": [
+      9.0,
+      92.15
+     ],
+     "size": 7.9,
+     "slant": -1.5,
+     "seed": 18
+    },
+    {
+     "shape": "text",
+     "text": "SCREW",
+     "hand": "file:cage-table.json",
+     "box": [
+      10.5,
+      111.75,
+      38.25,
+      121.75
+     ],
+     "boxFit": "width",
+     "at": [
+      10.5,
+      120.2
+     ],
+     "size": 7.95,
+     "slant": -0.38,
+     "seed": 19
+    },
+    {
+     "shape": "text",
+     "text": "SCREW",
+     "hand": "file:cage-table.json",
+     "box": [
+      9.0,
+      125.0,
+      37.0,
+      134.25
+     ],
+     "boxFit": "width",
+     "at": [
+      9.0,
+      133.31
+     ],
+     "size": 7.51,
+     "slant": -1.5,
+     "seed": 20
+    },
+    {
+     "shape": "text",
+     "text": "MED.",
+     "hand": "file:cage-table.json",
+     "box": [
+      3.75,
+      139.25,
+      21.25,
+      147.75
+     ],
+     "boxFit": "width",
+     "at": [
+      3.75,
+      147.23
+     ],
+     "size": 7.44,
+     "slant": -1.5,
+     "seed": 21
+    },
+    {
+     "shape": "text",
+     "text": "BOLT",
+     "hand": "file:cage-table.json",
+     "box": [
+      27.0,
+      138.75,
+      48.75,
+      148.25
+     ],
+     "boxFit": "width",
+     "at": [
+      27.0,
+      147.19
+     ],
+     "size": 7.44,
+     "slant": -1.5,
+     "seed": 22
+    }
+   ]
+  }
+ },
+ "post": [
+  [
+   "paper",
+   {
+    "tone": "#fefefe",
+    "ink": "#242424",
+    "fibre": 0,
+    "vignette": 0,
+    "mottle": 0,
+    "tooth": 0,
+    "bleed": 0,
+    "noise": 0,
+    "seed": 1
+   }
+  ]
+ ],
+ "display": {
+  "tonemap": "none",
+  "exposure": 1
+ }
+}

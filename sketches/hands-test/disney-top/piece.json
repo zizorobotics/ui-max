@@ -1,0 +1,298 @@
+{
+ "name": "disney-top",
+ "width": 420,
+ "height": 62,
+ "fps": 30,
+ "loop": 1,
+ "seed": 1,
+ "background": "#000000",
+ "ref": "arena-6854185",
+ "note": "Test of the handwriting system on a reference it was not built on: arena-6854185 region 340,28,760,90, every captured word written back by hands/tests/disney-chart.json (tools/hand.py capture, no tuning) on its box and baseline.",
+ "systems": {
+  "writing": {
+   "type": "strokes",
+   "color": [
+    1,
+    1
+   ],
+   "blend": "max",
+   "cap": "round",
+   "join": "round",
+   "width": 1.9,
+   "generate": [
+    {
+     "shape": "text",
+     "text": "FEEDS",
+     "hand": "file:disney-chart.json",
+     "box": [
+      22.0,
+      8.67,
+      84.0,
+      21.0
+     ],
+     "boxFit": "width",
+     "at": [
+      22.0,
+      19.32
+     ],
+     "size": 9.57,
+     "slant": 0.38,
+     "seed": 10
+    },
+    {
+     "shape": "text",
+     "text": "RECORD",
+     "hand": "file:disney-chart.json",
+     "box": [
+      90.67,
+      9.33,
+      143.33,
+      20.67
+     ],
+     "boxFit": "width",
+     "at": [
+      90.67,
+      20.04
+     ],
+     "size": 9.57,
+     "slant": 0.38,
+     "seed": 11
+    },
+    {
+     "shape": "text",
+     "text": "MATERIAL",
+     "hand": "file:disney-chart.json",
+     "box": [
+      148.0,
+      10.0,
+      212.33,
+      22.0
+     ],
+     "boxFit": "width",
+     "at": [
+      148.0,
+      20.82
+     ],
+     "size": 9.57,
+     "slant": 0.38,
+     "seed": 12
+    },
+    {
+     "shape": "text",
+     "text": "(TUNES",
+     "hand": "file:disney-chart.json",
+     "box": [
+      217.0,
+      7.67,
+      266.67,
+      25.0
+     ],
+     "boxFit": "width",
+     "at": [
+      217.0,
+      21.51
+     ],
+     "size": 9.57,
+     "slant": 0.38,
+     "seed": 13
+    },
+    {
+     "shape": "text",
+     "text": "AND",
+     "hand": "file:disney-chart.json",
+     "box": [
+      272.0,
+      11.67,
+      297.33,
+      22.67
+     ],
+     "boxFit": "width",
+     "at": [
+      272.0,
+      22.04
+     ],
+     "size": 9.57,
+     "slant": 0.38,
+     "seed": 14
+    },
+    {
+     "shape": "text",
+     "text": "TALENT)",
+     "hand": "file:disney-chart.json",
+     "box": [
+      303.0,
+      9.0,
+      361.0,
+      25.0
+     ],
+     "boxFit": "width",
+     "at": [
+      303.0,
+      22.62
+     ],
+     "size": 9.57,
+     "slant": 0.38,
+     "seed": 15
+    },
+    {
+     "shape": "text",
+     "text": "PUBLICIZES",
+     "hand": "file:disney-chart.json",
+     "box": [
+      132.0,
+      35.0,
+      210.0,
+      49.25
+     ],
+     "boxFit": "width",
+     "at": [
+      132.0,
+      47.42
+     ],
+     "size": 9.39,
+     "slant": -0.12,
+     "seed": 16
+    },
+    {
+     "shape": "text",
+     "text": "PRODUCTS",
+     "hand": "file:disney-chart.json",
+     "box": [
+      218.0,
+      39.5,
+      288.5,
+      53.25
+     ],
+     "boxFit": "width",
+     "at": [
+      218.0,
+      50.84
+     ],
+     "size": 9.39,
+     "slant": -0.12,
+     "seed": 17
+    },
+    {
+     "shape": "text",
+     "text": "OF",
+     "hand": "file:disney-chart.json",
+     "box": [
+      294.25,
+      43.0,
+      312.5,
+      53.25
+     ],
+     "boxFit": "width",
+     "at": [
+      294.25,
+      52.93
+     ],
+     "size": 9.39,
+     "slant": -0.12,
+     "seed": 18
+    },
+    {
+     "shape": "text",
+     "text": "MUSIC",
+     "hand": "file:disney-chart.json",
+     "box": [
+      318.5,
+      44.0,
+      360.25,
+      56.5
+     ],
+     "boxFit": "width",
+     "at": [
+      318.5,
+      54.51
+     ],
+     "size": 9.39,
+     "slant": -0.12,
+     "seed": 19
+    },
+    {
+     "shape": "text",
+     "text": "DIV.",
+     "hand": "file:disney-chart.json",
+     "box": [
+      367.25,
+      44.0,
+      387.5,
+      57.0
+     ],
+     "boxFit": "width",
+     "at": [
+      367.25,
+      56.07
+     ],
+     "size": 9.39,
+     "slant": -0.12,
+     "seed": 20
+    }
+   ]
+  },
+  "lines": {
+   "type": "strokes",
+   "color": [
+    1,
+    1
+   ],
+   "blend": "max",
+   "cap": "round",
+   "join": "round",
+   "width": 1.6,
+   "paths": [
+    [
+     [
+      364,
+      14.5
+     ],
+     [
+      420,
+      16.200000000000003
+     ]
+    ],
+    [
+     [
+      0,
+      34.5
+     ],
+     [
+      127,
+      36.5
+     ]
+    ],
+    [
+     [
+      391,
+      51.5
+     ],
+     [
+      420,
+      52.5
+     ]
+    ]
+   ]
+  }
+ },
+ "post": [
+  [
+   "paper",
+   {
+    "tone": "#d4d1c5",
+    "ink": "#33352c",
+    "fibre": 0,
+    "vignette": 0,
+    "mottle": 0,
+    "tooth": 0,
+    "bleed": 0,
+    "noise": 0,
+    "seed": 1
+   }
+  ]
+ ],
+ "display": {
+  "tonemap": "none",
+  "exposure": 1
+ }
+}

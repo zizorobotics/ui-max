@@ -19,4 +19,6 @@ node tools/hand.mjs check hands/<name>.json --sheet side.png
 node tools/hand.mjs specimen hands/<name>.json --out specimen.png --text "any words"
 ```
 
-`docs/engine-for-bots.md` (Strokes: Handwriting) says how to write with one.
+`docs/engine-for-bots.md` (Strokes: Handwriting) says how to write with one. `tests/` holds seven hands captured from
+references the system was not built on, with how well each came back (clean ink capitals and lettering work, from ~9 px
+cap; pencil, ink on a textured ground, and small script with one or two instances per letter do not yet).

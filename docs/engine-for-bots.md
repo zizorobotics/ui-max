@@ -535,6 +535,10 @@ lines.set({ each: { offset: (i, n, t) => [0, 6 * Math.sin(TAU * (t.phase - i / n
   again): `taste-rings-lower` (a backslanted print hand with very tall ascenders: check F 0.83, typical 0.84, base style 0.72),
   `taste-rings-caps` (felt-pen capitals: 0.72, typical 0.79, base 0.75: write capitals with `pick: "typical"`), `chromance-letter`
   (a joined European hand, 46 letters: 0.55, typical 0.60, base 0.48). `recipes/score-diagram/taste-rings-hands.json` uses two.
+  Tested on seven references it was not built on (`hands/tests/README.md`): clean ink lettering and print hands come back as the
+  same writer (Disney chart capitals 70 by eye, marker lettering 65, crayon with Chinese characters 60); it fails on soft pencil
+  (grain breaks the strokes: 30), coloured ink on a grainy ground (capture finds no clean ink) and a small script with one or two
+  instances per letter (10). Keep boxes clear of rules and arrow lines: a line touching a letter becomes part of it.
 - **A pen in motion** (`movement`, lib/engine/pen.js): `"movement": true` (on by default with a hand) writes every stroke the way
   a hand moves. Each centre line becomes a plan of quick pen movements toward virtual targets (the kinematic theory of rapid
   movements, Plamondon's sigma-lognormal model: each movement's speed a lognormal curve in time, its direction turning along an
