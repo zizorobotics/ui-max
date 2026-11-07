@@ -294,6 +294,15 @@ Every tier has a spec sheet; a request past it is refused before anything is all
 | master | 16M | 8 GB | 16384 | 13 ms |
 | web | 2M | 1.5 GB | 8192 | 12 ms |
 | mobile | 300k | 384 MB | 4096 | 24 ms |
+| bot caps (over any tier) | 6M | 4 GB | 4096 | 13 ms |
+
+Captures run under the bot caps unless the integrator lifts them (`--caps none`): the lower of the tier and the caps wins,
+and `quality.heavy` does not lift them. The card is also protected by the machine, not by you: one browser on the GPU at
+a time (`tools/.gpu.lock`: every capture, inspect and test waits its turn; a holder is stopped after 20 minutes), one
+capture is at most 120 frames (`--allow-long` is the integrator's), a capture whose frames take over 600 ms of GPU time
+three times in a row is stopped with the reason (cut particles, taps, passes or resolution), unbounded WGSL loops are
+refused at compile time, and three device resets within a minute stop a piece. A refused budget comes back as a
+`BudgetError` with the numbers: fit the piece, do not fight the guard.
 Size systems from `ctx.q.particles` with `quality.particles: { master, web, mobile }`; a master piece that truly needs
 more says why: `quality: { heavy: "30M grains of sand for a capture" }` (caps ×2). A live piece running past 3× its
 frame budget draws every other frame; a frame past 200 ms pauses it with a note (space resumes). A WGSL `loop {}` or

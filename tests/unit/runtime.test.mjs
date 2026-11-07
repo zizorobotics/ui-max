@@ -1,9 +1,13 @@
 // The runtime guard and the inputs module: pure parts (node --test tests/unit/runtime.test.mjs)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { Guard, BudgetError, checkLoops, BUDGETS } from '../../lib/engine/guard.js';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { Guard, BudgetError, checkLoops, BUDGETS, CAPS } from '../../lib/engine/guard.js';
 import { Inputs, inputUniforms, analyseAudio } from '../../lib/engine/inputs.js';
 import { DriverSet } from '../../lib/engine/drivers.js';
+import { withGpuLock } from '../../tools/gpu-lock.mjs';
 
 const near = (a, b, eps = 1e-6) => Math.abs(a - b) <= eps;
 const fakeEngine = () => ({ limits: { maxTextureDimension2D: 8192 } });
@@ -44,6 +48,31 @@ test('watchdog: throttles after a run of slow frames, pauses past 200 ms, never 
   g.resume(); assert.equal(g.frame(1), 'run');
   const c = new Guard(fakeEngine(), { tier: 'web' });
   assert.equal(c.frame(900, { capture: true }), 'run'); assert.equal(c.report().slowFrames, 1); assert.equal(c.report().worstMs, 900);
+});
+
+test('caps: a ceiling over the tier that heavy cannot lift; a capture stops after three frames far over budget', () => {
+  const g = new Guard(fakeEngine(), { tier: 'master' }).cap('bot');
+  assert.equal(g.budget.particles, CAPS.bot.particles); assert.equal(g.budget.textureSize, 4096); assert.equal(g.where, 'master tier under bot caps');
+  assert.throws(() => g.admitParticles(CAPS.bot.particles + 1, 'dust'), /over budget \(master tier under bot caps\).*caps allow 6,000,000/);
+  g.setTier('master', { heavy: 'a justified heavy piece' }); assert.equal(g.budget.particles, CAPS.bot.particles, 'heavy does not lift the caps');
+  assert.equal(new Guard(fakeEngine(), { tier: 'mobile' }).cap('bot').budget.particles, BUDGETS.mobile.particles, 'the lower number wins');
+  assert.throws(() => g.cap('nope'), /no caps "nope"/);
+  assert.equal(g.report().caps, 'bot');
+  const c = new Guard(fakeEngine());
+  assert.equal(c.frame(700, { capture: true }), 'run'); assert.equal(c.frame(700, { capture: true }), 'run');
+  assert.equal(c.frame(700, { capture: true }), 'pause'); assert.equal(c.state, 'stopped');
+  assert.match(c.messages.at(-1), /3 frames in a row took over 600 ms of GPU time in a capture/);
+  const d = new Guard(fakeEngine());
+  d.frame(700, { capture: true }); d.frame(700, { capture: true }); d.frame(20, { capture: true });
+  assert.equal(d.frame(700, { capture: true }), 'run', 'a fast frame in between resets the count');
+});
+
+test('gpu-lock: a holder past holdMs is stopped and the lock released; a quick holder returns its value', async () => {
+  const file = join(tmpdir(), `uimax-lock-test-${process.pid}.lock`);
+  await assert.rejects(withGpuLock('slow capture', () => new Promise((r) => setTimeout(r, 2000)), { holdMs: 200, file }), /"slow capture" held the GPU for 0\.2 s and was stopped/);
+  assert.ok(!existsSync(file), 'the lock file is gone');
+  assert.equal(await withGpuLock('quick', async () => 7, { holdMs: 5000, file }), 7);
+  assert.ok(!existsSync(file));
 });
 
 test('device loss: the third reset within a minute stops the piece', () => {

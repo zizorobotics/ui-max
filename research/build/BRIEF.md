@@ -100,7 +100,10 @@ public-domain material already in the repo), said so in `notes`.
 ## Rules (hard)
 - GPU: `tools/capture.mjs` and `tools/compare.py` only; the GPU lock queues captures across bots. Never run
   `tools/test-gpu.mjs`, `recipes.mjs verify`, `library.mjs previews`, the preview tool or a browser; never `about:gpucrash`.
-  Budgets: particle capacity ≤ 4,000,000 at master, textures ≤ 4096², captures ≤ 120 frames.
+  The machine enforces the budgets (the manual's "Budgets"): every capture runs under the bot caps (6M particles, 4 GB,
+  4096 px textures), at most 120 frames, one browser on the GPU at a time, a holder stopped after 20 minutes, a capture
+  stopped when its frames take over 600 ms of GPU time three times running. A `BudgetError` or a stopped capture is the
+  card saying no: fit the piece (fewer particles, taps, passes, pixels), never work around it.
 - Write only your own folders: your pieces, your recipes, your plugins, your result files, your report, `library/notes/`.
   Never edit `lib/`, `tools/`, `tests/`, `docs/`, `library/index.*`, `library/curated.json`, other bots' folders.
 - git is read-only (no add, commit, stash, reset, checkout, switch, branch). The integrator commits between waves.

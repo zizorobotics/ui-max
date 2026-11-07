@@ -198,7 +198,7 @@ search is one flat loop). Keep both. Never test device loss with `about:gpucrash
 
 ## Status
 
-Built and tested on the RTX 5090: 194 GPU tests and 139 unit tests green (`npm test` also runs the 36 python tests: the comparer's 23 and the handwriting capture's 13). The library (`node tools/library.mjs check`) indexes 170 atoms, 35 templates and 1 plugin. Demos: `particle-field` (code piece), `sdf-eye`,
+Built and tested on the RTX 5090: 194 GPU tests and 141 unit tests green (`npm test` also runs the 36 python tests: the comparer's 23 and the handwriting capture's 13). The library (`node tools/library.mjs check`) indexes 170 atoms, 35 templates and 1 plugin. Demos: `particle-field` (code piece), `sdf-eye`,
 `ink-fluid`, `lit-tube`, `physarum` (document), `_template` (document), and per system: `strokes-wire`, `strokes-motion`,
 `strokes-ring-wave`, `strokes-score`, `strokes-lettering` (document), `strokes-text-score`, `strokes-text-elements`, `strokes-hand-taste` (two captured hands), `paper-sheet`, `chrome-showcase`, `letters-*`, `stipple-form`, `dither-kernels`,
 `collage-board`, `print-*`, `finish-*`, `smoke-*`, `systems-*`, plus the recreations behind each recipe (`*-doc` runs a
