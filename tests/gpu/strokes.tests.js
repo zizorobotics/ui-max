@@ -75,6 +75,16 @@ const v = (rb, x, y, c = 0) => texel(rb, x, y)[c];
 const colSum = (rb, x, c = 0) => { let s = 0; for (let y = 0; y < rb.height; y++) s += v(rb, x, y, c); return s; };
 const rowSum = (rb, y, c = 0) => { let s = 0; for (let x = 0; x < rb.width; x++) s += v(rb, x, y, c); return s; };
 const maxOf = (rb, c = 0) => { let m = -Infinity; for (let i = c; i < rb.data.length; i += 4) m = Math.max(m, rb.data[i]); return m; };
+// the sub-pixel ink box of a region, as tools/boxes.py measures a reference: the edge pixels count by their coverage
+function inkBox(rb, x0, y0, x1, y1, c = 0) {
+  const cols = [], rows = [];
+  for (let x = x0; x < x1; x++) { let m = 0; for (let y = y0; y < y1; y++) m = Math.max(m, v(rb, x, y, c)); cols.push(m); }
+  for (let y = y0; y < y1; y++) { let m = 0; for (let x = x0; x < x1; x++) m = Math.max(m, v(rb, x, y, c)); rows.push(m); }
+  const xs = cols.flatMap((m, k) => (m > 0.02 ? [k] : [])), ys = rows.flatMap((m, k) => (m > 0.02 ? [k] : []));
+  if (!xs.length) return [NaN, NaN, NaN, NaN];
+  const a = xs[0], b = xs[xs.length - 1], p = ys[0], q = ys[ys.length - 1];
+  return [x0 + a + 1 - Math.min(cols[a], 1), y0 + p + 1 - Math.min(rows[p], 1), x0 + b + Math.min(cols[b], 1), y0 + q + Math.min(rows[q], 1)];
+}
 const f3 = (x) => (+x).toFixed(3);
 
 export const tests = {
@@ -525,6 +535,109 @@ export const tests = {
     assert(near(v(full, 32, 30), 1, 0.002), `a fully covered pixel stays 1: ${f3(v(full, 32, 30))}`);
     const half = await draw(e, { paths: [[[32.5, 4], [32.5, 60]]], width: 1, cap: 'butt', gamma: 'srgb', color: [1, 1, 1], opacity: 0.5 });
     assert(near(v(half, 32, 30), lin1(0.5), 0.003), `opacity acts in display space too: ${f3(v(half, 32, 30))}`);
+  },
+
+  async 'strokes: text lands its written ink in the measured box within a pixel (architect with serifs, a hand, dynamics, thin and heavy pens, a box by its height)'() {
+    const e = await engine(192, 64);
+    for (const [label, item, width, box] of [
+      ['architect, serifs, 0.8 px', { text: 'IMAGINARY NO. 3', serif: true }, 0.8, [10.3, 8.7, 150.6, 21.2]],
+      ['hand, 2.2 px', { text: 'John Cage', style: 'hand', seed: 4 }, 2.2, [20.5, 26.2, 120.3, 52.8]],
+      ['dynamics, 1.5 px', { text: 'sfz', style: 'dynamics' }, 1.5, [140.2, 30.4, 180.7, 55.1]],
+    ]) {
+      const rb = await draw(e, { generate: [{ shape: 'text', ...item, box }], width, blend: 'max' }, { w: 192, h: 64 });
+      const ink = inkBox(rb, 0, 0, 192, 64);
+      const off = ink.map((q, k) => q - box[k]);
+      assert(off.every((d) => Math.abs(d) <= 1), `${label}: ink ${ink.map((q) => q.toFixed(2))} vs box ${box} (off by ${off.map((d) => d.toFixed(2))})`);
+    }
+    const rb = await draw(e, { generate: [{ shape: 'text', text: 'Fluid', box: [10, 20, 180, 44], boxFit: 'height', align: 'center' }], width: 1.2, blend: 'max' }, { w: 192, h: 64 });
+    const ink = inkBox(rb, 0, 0, 192, 64);
+    assert(Math.abs(ink[1] - 20) <= 1 && Math.abs(ink[3] - 44) <= 1 && Math.abs((ink[0] + ink[2]) / 2 - 95) <= 1 && ink[2] - ink[0] < 120, `boxFit height: the box's height, the letters' own width, centred: ${ink.map((q) => q.toFixed(2))}`);
+  },
+
+  async 'strokes: written text is seeded on the GPU: one seed draws the same pixels twice, another seed another hand'() {
+    const e = await engine(160, 48);
+    const sys = (seed) => ({ generate: [{ shape: 'text', text: 'Written hand', style: 'hand', size: 18, at: [8, 32], seed }], width: 1.3, tremor: { amp: 0.3, wavelength: 20 }, blend: 'max' });
+    const a = await draw(e, sys(5), { w: 160, h: 48 }), b = await draw(e, sys(5), { w: 160, h: 48 }), c = await draw(e, sys(6), { w: 160, h: 48 });
+    let same = 0, apart = 0;
+    for (let i = 0; i < a.data.length; i += 4) { same = Math.max(same, Math.abs(a.data[i] - b.data[i])); apart = Math.max(apart, Math.abs(a.data[i] - c.data[i])); }
+    assert(same === 0 && apart > 0.3 && maxOf(a) > 0.9, `seed 5 twice: max difference ${same}; seed 6: ${f3(apart)}`);
+  },
+
+  async 'strokes: a broad nib writes thick or thin by direction; the pen lands and lifts lighter; dots are the pen pressed'() {
+    const e = await engine(96, 64);
+    // pen 6 px, nib contrast 0.8 with its edge at −30°: a vertical stroke 0.2 + 0.8·sin 120° of the pen, a horizontal one 0.6
+    const nib = { size: 40, jitter: 0, pressure: 0, nib: { angle: -30, contrast: 0.8 } };
+    const rb = await draw(e, { generate: [{ shape: 'text', text: '|', at: [20, 50], ...nib }, { shape: 'text', text: '-', at: [50, 50], ...nib }], width: 6, cap: 'butt', blend: 'max' }, { w: 96, h: 64 });
+    const vert = rowSum(rb, 30) - (() => { let s = 0; for (let x = 40; x < 96; x++) s += v(rb, x, 30); return s; })();
+    let horiz = 0; for (let y = 0; y < 64; y++) horiz += v(rb, 56, y);
+    assert(near(vert, 6 * (0.2 + 0.8 * Math.sin(2 * Math.PI / 3)), 0.12) && near(horiz, 6 * 0.6, 0.12), `nib: | ${f3(vert)} px (${f3(6 * (0.2 + 0.8 * Math.sin(2 * Math.PI / 3)))}), - ${f3(horiz)} px (3.6)`);
+    // pressure 0.3: the stroke lands at 0.7 of the pen and reaches it 1.5 units (6 px at 40 px) in
+    const lands = await draw(e, { generate: [{ shape: 'text', text: 'I', at: [30, 54], size: 40, jitter: 0, pressure: 0.3 }], width: 6, cap: 'butt', blend: 'max' }, { w: 96, h: 64 });
+    const wAt = (y) => { let s = 0; for (let x = 20; x < 40; x++) s += v(lands, x, y); return s; };
+    assert(wAt(15) < 0.85 * wAt(34) && near(wAt(34), 6, 0.1), `lighter where it lands: ${f3(wAt(15))} px at the top, ${f3(wAt(34))} in the middle`);
+    const dots = await draw(e, { generate: [{ shape: 'text', text: '.', at: [48, 32], size: 20, jitter: 0 }], width: 4, cap: 'butt', blend: 'max' }, { w: 96, h: 64 });
+    let area = 0; for (let i = 0; i < dots.data.length; i += 4) area += dots.data[i];
+    assert(near(area, Math.PI * (0.5 * 4 * 1.25) ** 2, 0.4), `a full stop is a round dot 1.25 × the pen even under butt caps: ${f3(area)} px² (${f3(Math.PI * 6.25)})`);
+  },
+
+  async 'strokes: clefs open each staff (treble past both ends, bass with its dots on the F line, percussion bars); a document moves written letters one by one'() {
+    const e = await engine(96, 96);
+    const { strokesSystem } = await lib();
+    const { DriverSet } = await import('../../lib/engine/drivers.js');
+    // three staves 4 px apart (16 px tall), 30 px between them; the clefs written 0.45 of a space in from x 8
+    const rb = await draw(e, { generate: [{ shape: 'staff', rect: [8, 16, 80, 76], staves: 3, spacing: 4, measures: 2, clef: ['treble', 'bass', 'percussion'] }], cap: 'round', blend: 'max' }, { w: 96, h: 96 });
+    const region = (x0, y0, x1, y1) => { let s = 0; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) s += v(rb, x, y); return s; };
+    assert(region(9, 6, 21, 13) > 2 && region(9, 33, 21, 40) > 2, `the treble clef reaches above the staff (${f3(region(9, 6, 21, 13))}) and below it (${f3(region(9, 33, 21, 40))})`);
+    const fx = 8 + 0.45 * 4 + 6.7 * 1.6;   // the bass clef's dots: 6.7 units across, 1.25 and 3.75 down (1.6 px a unit)
+    assert(v(rb, Math.floor(fx), 46 + 2) > 0.3 && v(rb, Math.floor(fx), 46 + 6) > 0.3 && v(rb, Math.floor(fx), 46 + 4) < 0.6, `bass clef dots straddle the F line: ${f3(v(rb, Math.floor(fx), 48))}, ${f3(v(rb, Math.floor(fx), 52))} round ${f3(v(rb, Math.floor(fx), 50))}`);
+    assert(v(rb, 9, 76 + 8) > 0.9 && v(rb, 12, 76 + 8) > 0.9 && v(rb, 9, 76 + 1) < 0.55, `percussion: two bars from the second line to the fourth: ${f3(v(rb, 9, 84))}, ${f3(v(rb, 12, 84))}; above them ${f3(v(rb, 9, 77))}`);
+    // a written word in a document: each letter moved by a formula of its letter number
+    const D = new DriverSet({ seed: 1 });
+    const spec = { generate: [{ shape: 'text', text: 'III', size: 20, at: [20, 40], jitter: 0, pressure: 0 }], width: 2, cap: 'butt', blend: 'max', each: { offset: [0, '=letter * 12 * phase'] } };
+    const t0 = { frame: 0, time: 0, phase: 0, params: {} }, t1 = { frame: 15, time: 0.5, phase: 0.5, params: {} };
+    const sys = strokesSystem({ engine: e, baseWidth: 96, baseHeight: 96, drivers: D }, D.resolve(spec, t0), { name: 'letters', raw: spec, t0 });
+    const bottomOf = (r, x) => { let y1 = -1; for (let y = 0; y < 96; y++) if (v(r, x, y) > 0.5) y1 = y; return y1; };
+    const xs = sys.strokes.elements.map((el) => Math.floor(el.pivot[0]));
+    const still = await drawSys(e, sys, t0, { w: 96, h: 96 }), moved = await drawSys(e, sys, t1, { w: 96, h: 96 });
+    const drops = xs.map((x) => bottomOf(moved, x) - bottomOf(still, x));
+    assert(xs.length === 3 && drops[0] === 0 && drops[1] === 6 && drops[2] === 12, `letters 0, 1, 2 drop 0, 6, 12 px at phase 0.5: ${drops} (stems at x ${xs})`);
+    sys.destroy();
+  },
+
+  async 'strokes: a captured hand writes on the GPU: its ink lands in a box within a pixel, or side to side on a baseline (boxFit width), the same pixels for the same seed'() {
+    const e = await engine(256, 64);
+    const hand = await (await fetch(new URL('../../hands/taste-rings-lower.json', import.meta.url))).text();
+    const pen = JSON.parse(hand).pen.px * 1.5;
+    const box = [12.4, 6.2, 240.7, 58.6];
+    const rb = await draw(e, { generate: [{ shape: 'text', text: 'outer rings differentiate', hand, box, seed: 3 }], width: pen, blend: 'max' }, { w: 256, h: 64 });
+    const ink = inkBox(rb, 0, 0, 256, 64), off = ink.map((q, k) => q - box[k]);
+    assert(off.every((d) => Math.abs(d) <= 1), `stretch: ink ${ink.map((q) => q.toFixed(2))} vs box ${box} (off ${off.map((d) => d.toFixed(2))})`);
+    // side to side on the box, on the baseline at the size: the x-letters' bottoms sit on the baseline
+    const wide = await draw(e, { generate: [{ shape: 'text', text: 'one more', hand, box: [20.5, 0, 230.3, 64], boxFit: 'width', at: [0, 44.5], size: 40, seed: 3 }], width: pen, blend: 'max' }, { w: 256, h: 64 });
+    const wink = inkBox(wide, 0, 0, 256, 64);
+    // (the letters' ink, not their centre lines, ends on the baseline as captured: a wider pen reaches a little below it)
+    assert(Math.abs(wink[0] - 20.5) <= 1 && Math.abs(wink[2] - 230.3) <= 1 && Math.abs(wink[3] - 44.5) <= pen / 2 + 1, `boxFit width: ink ${wink.map((q) => q.toFixed(2))} (x 20.5..230.3, bottom on 44.5 ± half the pen ${f3(pen)} + 1)`);
+    const again = await draw(e, { generate: [{ shape: 'text', text: 'outer rings differentiate', hand, box, seed: 3 }], width: pen, blend: 'max' }, { w: 256, h: 64 });
+    let same = 0; for (let i = 0; i < rb.data.length; i += 4) same = Math.max(same, Math.abs(rb.data[i] - again.data[i]));
+    assert(same === 0 && maxOf(rb) > 0.9, `seeded: max difference ${same}`);
+  },
+
+  async 'strokes: a pen in motion on the GPU: seeded strokes, another seed another hand, and dots that spread apart where the pen moves fast'() {
+    const e = await engine(160, 64);
+    const sys = (seed) => ({ generate: [{ shape: 'text', text: 'Moving hand', style: 'hand', size: 22, at: [8, 44], seed, movement: true }], width: 1.6, blend: 'max' });
+    const a = await draw(e, sys(5), { w: 160, h: 64 }), b = await draw(e, sys(5), { w: 160, h: 64 }), c = await draw(e, sys(6), { w: 160, h: 64 });
+    let same = 0, apart = 0;
+    for (let i = 0; i < a.data.length; i += 4) { same = Math.max(same, Math.abs(a.data[i] - b.data[i])); apart = Math.max(apart, Math.abs(a.data[i] - c.data[i])); }
+    assert(same === 0 && apart > 0.3 && maxOf(a) > 0.9, `seed 5 twice: max difference ${same}; seed 6: ${f3(apart)}`);
+    // one straight stroke as equal-time marks: crowded where it starts and stops, spread in the middle
+    // a dash 3 units long at 200 px: 60 px, its line 4.4 units over the baseline (y 120 − 88 = 32)
+    const dots = await draw(e, { generate: [{ shape: 'text', text: '-', size: 200, at: [10, 120], jitter: 0, pressure: 0, movement: { dots: 10, place: 0 } }], width: 2, blend: 'max' }, { w: 160, h: 64 });
+    const row = []; for (let x = 0; x < 160; x++) { let m = 0; for (let y = 0; y < 64; y++) m = Math.max(m, v(dots, x, y)); row.push(m); }
+    const marks = []; for (let x = 1; x < 159; x++) if (row[x] > 0.5 && row[x] >= row[x - 1] && row[x] > row[x + 1]) marks.push(x);
+    const gaps = marks.slice(1).map((x, i) => x - marks[i]);
+    // (marks closer than the pen at the very ends run together: those gaps do not show)
+    const mid = gaps.slice(1, -1);
+    assert(marks.length >= 6 && Math.max(...mid) >= 2.5 * Math.min(gaps[0], gaps[gaps.length - 1]), `marks at ${marks} (gaps ${gaps}): wider apart mid-stroke`);
   },
 
   async 'paper: bare paper equals tone within 1e-3 when fibre and vignette are 0; the default sheet has texture round that tone'() {

@@ -1,0 +1,48 @@
+{
+ "name": "strokes-lettering",
+ "width": 640,
+ "height": 400,
+ "fps": 30,
+ "loop": 90,
+ "seed": 5,
+ "background": [0, 0, 0],
+ "systems": {
+  "caps": {
+   "type": "strokes", "color": [1, 1, 1], "blend": "max", "width": 1.1,
+   "generate": [
+    { "shape": "text", "text": "IMAGINARY LANDSCAPE NO. 3", "style": "architect", "serif": true, "size": 18, "at": [24, 44], "seed": 1 },
+    { "shape": "text", "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789", "style": "architect", "size": 11, "at": [24, 70], "seed": 2 },
+    { "shape": "text", "text": "abcdefghijklmnopqrstuvwxyz .,:;!?'\"-()[]/&+=*#%$@", "style": "architect", "size": 11, "at": [24, 92], "seed": 3 }
+   ]
+  },
+  "hand": {
+   "type": "strokes", "color": [1, 1, 1], "blend": "max", "width": 1.3, "tremor": { "amp": 0.15, "wavelength": 30, "jitter": 0.2 },
+   "generate": [
+    { "shape": "text", "text": "The quick brown fox jumps over the lazy dog, 1942.", "style": "hand", "size": 14, "at": [24, 130], "seed": 4 },
+    { "shape": "text", "text": "John Cage", "style": "hand", "size": 22, "at": [24, 170], "seed": 7, "nib": 0.5 },
+    { "shape": "text", "text": "pp  mf  f  sfz", "style": "dynamics", "size": 13, "at": [200, 170], "seed": 8 }
+   ]
+  },
+  "score": {
+   "type": "strokes", "color": [1, 1, 1], "blend": "max", "cap": "round",
+   "generate": [
+    { "shape": "notes", "staff": true, "rect": [24, 206, 380, 8], "spacing": 2.5, "clef": "treble", "measures": 4, "music": "q@6 q@5 [e@4 e@3] q@2 | h@4 q@6 qr | [e@7 e@6 e@5 e@4] h@3 | w@4" },
+    { "shape": "notes", "staff": true, "rect": [24, 236, 380, 8], "spacing": 2.5, "clef": "bass", "measures": 4, "music": "h@2 h@4 | q@6 q@4 h@2 | R | w@0" },
+    { "shape": "notes", "staff": true, "rect": [24, 266, 380, 8], "spacing": 2.5, "clef": "percussion", "measures": 4, "music": "[e e e e] [e e e e] | q q q q | [s s s s] q h | w" },
+    { "shape": "text", "text": "F♯  B♭  A♮  {treble}", "style": "architect", "size": 12, "at": [430, 222], "seed": 9 }
+   ]
+  },
+  "writeOn": {
+   "type": "strokes", "color": [1, 1, 1], "blend": "max", "width": 1.4, "stagger": 1, "pace": "length",
+   "trim": [0, { "driver": "keys", "keys": [[0, 0], [0.7, 1, "inOut"], [1, 1]] }],
+   "generate": [{ "shape": "text", "text": "written with a pen", "style": "hand", "size": 20, "at": [24, 330], "seed": 11 }]
+  },
+  "wave": {
+   "type": "strokes", "color": [1, 1, 1], "blend": "max", "width": 1.2,
+   "generate": [{ "shape": "text", "text": "LETTER BY LETTER", "style": "architect", "size": 16, "at": [330, 330], "seed": 12 }],
+   "each": { "offset": [0, "=-3 * sin(TAU * (phase - letter / letters))"], "rotate": "=4 * sin(TAU * (phase - letter / letters) + 1)" }
+  }
+ },
+ "post": [["paper", { "tone": "#efe8d8", "ink": "#1b1712", "bleed": 0.25, "fibre": 0.25, "age": 0.15, "noise": 0.004, "seed": 2 }]],
+ "display": { "flat": true }
+}

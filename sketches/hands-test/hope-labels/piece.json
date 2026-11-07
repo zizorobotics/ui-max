@@ -1,0 +1,103 @@
+{
+ "name": "hope-labels",
+ "width": 1890,
+ "height": 145,
+ "fps": 30,
+ "loop": 1,
+ "seed": 1,
+ "background": "#000000",
+ "ref": "arena-4083595",
+ "note": "Test of the handwriting system on a reference it was not built on: arena-4083595 region 280,1095,2170,1240, every captured word written back by hands/tests/hope-votesheet.json (tools/hand.py capture, no tuning) on its box and baseline.",
+ "systems": {
+  "writing": {
+   "type": "strokes",
+   "color": [
+    1,
+    1
+   ],
+   "blend": "max",
+   "cap": "round",
+   "join": "round",
+   "width": 9.48,
+   "generate": [
+    {
+     "shape": "text",
+     "text": "GROUPS",
+     "hand": "file:hope-votesheet.json",
+     "box": [
+      51.0,
+      45.0,
+      511.0,
+      122.0
+     ],
+     "boxFit": "width",
+     "at": [
+      51.0,
+      110.12
+     ],
+     "size": 61.25,
+     "slant": -1.12,
+     "seed": 10
+    },
+    {
+     "shape": "text",
+     "text": "GRAPHICIANS",
+     "hand": "file:hope-votesheet.json",
+     "box": [
+      677.0,
+      33.0,
+      1217.0,
+      120.0
+     ],
+     "boxFit": "width",
+     "at": [
+      677.0,
+      107.36
+     ],
+     "size": 59.36,
+     "slant": -0.12,
+     "seed": 11
+    },
+    {
+     "shape": "text",
+     "text": "SWAPPERS",
+     "hand": "file:hope-votesheet.json",
+     "box": [
+      1409.0,
+      25.0,
+      1856.0,
+      103.0
+     ],
+     "boxFit": "width",
+     "at": [
+      1409.0,
+      96.14
+     ],
+     "size": 58.02,
+     "slant": -0.5,
+     "seed": 12
+    }
+   ]
+  }
+ },
+ "post": [
+  [
+   "paper",
+   {
+    "tone": "#ffffff",
+    "ink": "#282828",
+    "fibre": 0,
+    "vignette": 0,
+    "mottle": 0,
+    "tooth": 0,
+    "bleed": 0,
+    "noise": 0,
+    "seed": 1
+   }
+  ]
+ ],
+ "display": {
+  "tonemap": "none",
+  "exposure": 1
+ }
+}

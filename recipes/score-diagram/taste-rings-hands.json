@@ -1,0 +1,864 @@
+{
+ "name": "taste-rings-hands",
+ "width": 648,
+ "height": 517,
+ "fps": 30,
+ "loop": 1,
+ "seed": 1,
+ "background": "#000000",
+ "note": "The taste-rings diagram (arena-1548651): frame, rings and leader lines as measured; every word written by the two hands captured from the picture itself (hands/taste-rings-caps.json, hands/taste-rings-lower.json: tools/hand.py capture), each word side to side on its measured box, on its baseline at its line's cap height.",
+ "systems": {
+  "frame": {
+   "type": "strokes",
+   "color": [
+    1,
+    1
+   ],
+   "blend": "max",
+   "cap": "round",
+   "join": "round",
+   "width": 2.11,
+   "tremor": {
+    "amp": 0.35,
+    "wavelength": 90,
+    "jitter": 0.2
+   },
+   "seed": 3,
+   "paths": [
+    [
+     [
+      13.5,
+      12.03
+     ],
+     [
+      632.5,
+      16.01
+     ]
+    ],
+    [
+     [
+      632.0,
+      16.5
+     ],
+     [
+      630.3,
+      503.5
+     ]
+    ],
+    [
+     [
+      14.5,
+      502.23
+     ],
+     [
+      631.5,
+      498.55
+     ]
+    ],
+    [
+     [
+      19.46,
+      3.5
+     ],
+     [
+      18.15,
+      503.5
+     ]
+    ]
+   ]
+  },
+  "rings": {
+   "type": "strokes",
+   "color": [
+    1,
+    1
+   ],
+   "blend": "max",
+   "cap": "round",
+   "join": "round",
+   "width": 1.96,
+   "generate": [
+    {
+     "shape": "handCircle",
+     "center": [
+      187.65,
+      183.07
+     ],
+     "radius": 118.71,
+     "overshoot": 0.02,
+     "wobble": 0.008,
+     "seed": 4
+    },
+    {
+     "shape": "handCircle",
+     "center": [
+      219.12,
+      200.33
+     ],
+     "radius": 70.85,
+     "overshoot": 0.02,
+     "wobble": 0.008,
+     "seed": 5
+    },
+    {
+     "shape": "handCircle",
+     "center": [
+      242.21,
+      210.12
+     ],
+     "radius": 36.11,
+     "overshoot": 0.02,
+     "wobble": 0.01,
+     "seed": 6
+    }
+   ]
+  },
+  "leaders": {
+   "type": "strokes",
+   "color": [
+    1,
+    1
+   ],
+   "blend": "max",
+   "cap": "round",
+   "join": "round",
+   "width": 1.96,
+   "tremor": {
+    "amp": 0.25,
+    "wavelength": 60,
+    "jitter": 0.2
+   },
+   "seed": 7,
+   "paths": [
+    [
+     [
+      240.5,
+      72.14
+     ],
+     [
+      431.5,
+      73.23
+     ]
+    ],
+    [
+     [
+      270.5,
+      145.91
+     ],
+     [
+      421.5,
+      146.2
+     ]
+    ],
+    [
+     [
+      280.5,
+      198.93
+     ],
+     [
+      349.5,
+      198.42
+     ]
+    ]
+   ]
+  },
+  "capitals": {
+   "type": "strokes",
+   "color": [
+    1,
+    1
+   ],
+   "blend": "max",
+   "cap": "round",
+   "join": "round",
+   "width": 2.25,
+   "generate": [
+    {
+     "shape": "text",
+     "text": "MAINSTREAM",
+     "hand": "file:taste-rings-hands/taste-rings-caps.json",
+     "box": [
+      442.5,
+      62.5,
+      565.5,
+      80.0
+     ],
+     "boxFit": "width",
+     "at": [
+      442.5,
+      77.0
+     ],
+     "size": 11.5,
+     "slant": -0.62,
+     "seed": 100,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "TASTE",
+     "hand": "file:taste-rings-hands/taste-rings-caps.json",
+     "box": [
+      477.0,
+      82.5,
+      536.0,
+      96.0
+     ],
+     "boxFit": "width",
+     "at": [
+      477.0,
+      94.5
+     ],
+     "size": 11.0,
+     "slant": -2.0,
+     "seed": 101,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "MAINSTREAM",
+     "hand": "file:taste-rings-hands/taste-rings-caps.json",
+     "box": [
+      450.0,
+      123.33,
+      561.0,
+      138.67
+     ],
+     "boxFit": "width",
+     "at": [
+      450.0,
+      137.0
+     ],
+     "size": 11.67,
+     "slant": -2.0,
+     "seed": 102,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "INDIE,",
+     "hand": "file:taste-rings-hands/taste-rings-caps.json",
+     "box": [
+      434.0,
+      143.67,
+      481.67,
+      159.0
+     ],
+     "boxFit": "width",
+     "at": [
+      434.0,
+      155.23
+     ],
+     "size": 10.56,
+     "slant": -0.5,
+     "seed": 103,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "INDIE",
+     "hand": "file:taste-rings-hands/taste-rings-caps.json",
+     "box": [
+      487.67,
+      140.67,
+      527.67,
+      155.67
+     ],
+     "boxFit": "width",
+     "at": [
+      487.67,
+      154.57
+     ],
+     "size": 10.56,
+     "slant": -0.5,
+     "seed": 104,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "ROCK,",
+     "hand": "file:taste-rings-hands/taste-rings-caps.json",
+     "box": [
+      535.67,
+      142.0,
+      579.0,
+      157.67
+     ],
+     "boxFit": "width",
+     "at": [
+      535.67,
+      153.8
+     ],
+     "size": 10.56,
+     "slant": -0.5,
+     "seed": 105,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "TWEE",
+     "hand": "file:taste-rings-hands/taste-rings-caps.json",
+     "box": [
+      481.33,
+      160.33,
+      532.67,
+      174.33
+     ],
+     "boxFit": "width",
+     "at": [
+      481.33,
+      173.08
+     ],
+     "size": 12.08,
+     "slant": -2.0,
+     "seed": 106,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "POPTIMISTS,",
+     "hand": "file:taste-rings-hands/taste-rings-caps.json",
+     "box": [
+      361.0,
+      188.33,
+      457.67,
+      207.33
+     ],
+     "boxFit": "width",
+     "at": [
+      361.0,
+      202.58
+     ],
+     "size": 12.19,
+     "slant": -0.5,
+     "seed": 107,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "CLASSICS",
+     "hand": "file:taste-rings-hands/taste-rings-caps.json",
+     "box": [
+      366.0,
+      210.0,
+      435.0,
+      224.5
+     ],
+     "boxFit": "width",
+     "at": [
+      366.0,
+      222.5
+     ],
+     "size": 9.5,
+     "slant": -0.75,
+     "seed": 108,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "SNOBS",
+     "hand": "file:taste-rings-hands/taste-rings-caps.json",
+     "box": [
+      378.0,
+      226.5,
+      439.5,
+      241.0
+     ],
+     "boxFit": "width",
+     "at": [
+      378.0,
+      240.3
+     ],
+     "size": 12.3,
+     "slant": -2.0,
+     "seed": 109,
+     "pick": "typical"
+    }
+   ]
+  },
+  "writing": {
+   "type": "strokes",
+   "color": [
+    1,
+    1
+   ],
+   "blend": "max",
+   "cap": "round",
+   "join": "round",
+   "width": 1.84,
+   "generate": [
+    {
+     "shape": "text",
+     "text": "outer",
+     "hand": "file:taste-rings-hands/taste-rings-lower.json",
+     "box": [
+      104.67,
+      322.33,
+      151.0,
+      352.33
+     ],
+     "boxFit": "width",
+     "at": [
+      104.67,
+      349.96
+     ],
+     "size": 26.13,
+     "slant": -7.5,
+     "seed": 150,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "rings",
+     "hand": "file:taste-rings-hands/taste-rings-lower.json",
+     "box": [
+      163.33,
+      341.33,
+      205.67,
+      361.67
+     ],
+     "boxFit": "width",
+     "at": [
+      163.33,
+      349.26
+     ],
+     "size": 26.13,
+     "slant": -7.5,
+     "seed": 151,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "perceive",
+     "hand": "file:taste-rings-hands/taste-rings-lower.json",
+     "box": [
+      219.0,
+      339.67,
+      290.33,
+      367.67
+     ],
+     "boxFit": "width",
+     "at": [
+      219.0,
+      348.38
+     ],
+     "size": 26.13,
+     "slant": -7.5,
+     "seed": 152,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "inner",
+     "hand": "file:taste-rings-hands/taste-rings-lower.json",
+     "box": [
+      303.67,
+      340.33,
+      342.67,
+      348.67
+     ],
+     "boxFit": "width",
+     "at": [
+      303.67,
+      347.55
+     ],
+     "size": 26.13,
+     "slant": -7.5,
+     "seed": 153,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "rings",
+     "hand": "file:taste-rings-hands/taste-rings-lower.json",
+     "box": [
+      358.33,
+      339.0,
+      400.33,
+      359.67
+     ],
+     "boxFit": "width",
+     "at": [
+      358.33,
+      346.83
+     ],
+     "size": 26.13,
+     "slant": -7.5,
+     "seed": 154,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "as",
+     "hand": "file:taste-rings-hands/taste-rings-lower.json",
+     "box": [
+      416.67,
+      340.33,
+      435.0,
+      348.67
+     ],
+     "boxFit": "width",
+     "at": [
+      416.67,
+      346.24
+     ],
+     "size": 26.13,
+     "slant": -7.5,
+     "seed": 155,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "pretentious;",
+     "hand": "file:taste-rings-hands/taste-rings-lower.json",
+     "box": [
+      446.33,
+      316.0,
+      532.0,
+      360.33
+     ],
+     "boxFit": "width",
+     "at": [
+      446.33,
+      345.46
+     ],
+     "size": 26.13,
+     "slant": -7.5,
+     "seed": 156,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "inner",
+     "hand": "file:taste-rings-hands/taste-rings-lower.json",
+     "box": [
+      114.0,
+      398.33,
+      159.0,
+      406.67
+     ],
+     "boxFit": "width",
+     "at": [
+      114.0,
+      404.97
+     ],
+     "size": 27.51,
+     "slant": -6.0,
+     "seed": 157,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "rings",
+     "hand": "file:taste-rings-hands/taste-rings-lower.json",
+     "box": [
+      175.0,
+      395.33,
+      221.0,
+      417.33
+     ],
+     "boxFit": "width",
+     "at": [
+      175.0,
+      403.95
+     ],
+     "size": 27.51,
+     "slant": -6.0,
+     "seed": 158,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "differentiate",
+     "hand": "file:taste-rings-hands/taste-rings-lower.json",
+     "box": [
+      234.0,
+      364.33,
+      345.67,
+      405.67
+     ],
+     "boxFit": "width",
+     "at": [
+      234.0,
+      402.53
+     ],
+     "size": 27.51,
+     "slant": -6.0,
+     "seed": 159,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "themselves",
+     "hand": "file:taste-rings-hands/taste-rings-lower.json",
+     "box": [
+      355.0,
+      369.33,
+      432.33,
+      403.0
+     ],
+     "boxFit": "width",
+     "at": [
+      355.0,
+      400.87
+     ],
+     "size": 27.51,
+     "slant": -6.0,
+     "seed": 160,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "from",
+     "hand": "file:taste-rings-hands/taste-rings-lower.json",
+     "box": [
+      440.33,
+      366.67,
+      479.0,
+      401.33
+     ],
+     "boxFit": "width",
+     "at": [
+      440.33,
+      399.87
+     ],
+     "size": 27.51,
+     "slant": -6.0,
+     "seed": 161,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "their",
+     "hand": "file:taste-rings-hands/taste-rings-lower.json",
+     "box": [
+      491.67,
+      371.33,
+      527.33,
+      402.0
+     ],
+     "boxFit": "width",
+     "at": [
+      491.67,
+      399.06
+     ],
+     "size": 27.51,
+     "slant": -6.0,
+     "seed": 162,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "closest",
+     "hand": "file:taste-rings-hands/taste-rings-lower.json",
+     "box": [
+      103.33,
+      422.0,
+      158.0,
+      452.67
+     ],
+     "boxFit": "width",
+     "at": [
+      103.33,
+      451.39
+     ],
+     "size": 27.11,
+     "slant": -6.62,
+     "seed": 163,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "outer",
+     "hand": "file:taste-rings-hands/taste-rings-lower.json",
+     "box": [
+      182.0,
+      425.67,
+      231.67,
+      452.0
+     ],
+     "boxFit": "width",
+     "at": [
+      182.0,
+      451.4
+     ],
+     "size": 27.11,
+     "slant": -6.62,
+     "seed": 164,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "neighbor",
+     "hand": "file:taste-rings-hands/taste-rings-lower.json",
+     "box": [
+      251.33,
+      426.33,
+      320.33,
+      467.67
+     ],
+     "boxFit": "width",
+     "at": [
+      251.33,
+      451.42
+     ],
+     "size": 27.11,
+     "slant": -6.62,
+     "seed": 165,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "in",
+     "hand": "file:taste-rings-hands/taste-rings-lower.json",
+     "box": [
+      336.0,
+      448.0,
+      349.0,
+      454.0
+     ],
+     "boxFit": "width",
+     "at": [
+      336.0,
+      451.43
+     ],
+     "size": 27.11,
+     "slant": -6.62,
+     "seed": 166,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "order",
+     "hand": "file:taste-rings-hands/taste-rings-lower.json",
+     "box": [
+      365.0,
+      427.0,
+      407.67,
+      454.0
+     ],
+     "boxFit": "width",
+     "at": [
+      365.0,
+      451.43
+     ],
+     "size": 27.11,
+     "slant": -6.62,
+     "seed": 167,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "to",
+     "hand": "file:taste-rings-hands/taste-rings-lower.json",
+     "box": [
+      420.67,
+      425.33,
+      435.33,
+      452.0
+     ],
+     "boxFit": "width",
+     "at": [
+      420.67,
+      451.44
+     ],
+     "size": 27.11,
+     "slant": -6.62,
+     "seed": 168,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "signal",
+     "hand": "file:taste-rings-hands/taste-rings-lower.json",
+     "box": [
+      452.67,
+      421.33,
+      497.0,
+      463.67
+     ],
+     "boxFit": "width",
+     "at": [
+      452.67,
+      451.45
+     ],
+     "size": 27.11,
+     "slant": -6.62,
+     "seed": 169,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "taste",
+     "hand": "file:taste-rings-hands/taste-rings-lower.json",
+     "box": [
+      508.67,
+      422.0,
+      546.67,
+      453.67
+     ],
+     "boxFit": "width",
+     "at": [
+      508.67,
+      451.46
+     ],
+     "size": 27.11,
+     "slant": -6.62,
+     "seed": 170,
+     "pick": "typical"
+    }
+   ]
+  }
+ },
+ "post": [
+  [
+   "paper",
+   {
+    "tone": "#ffffff",
+    "ink": "#141414",
+    "fibre": 0,
+    "vignette": 0,
+    "mottle": 0,
+    "tooth": 0,
+    "bleed": 0,
+    "noise": 0,
+    "seed": 1
+   }
+  ]
+ ],
+ "display": {
+  "tonemap": "none",
+  "exposure": 1
+ },
+ "recipe": {
+  "family": "score-diagram",
+  "vibe": [
+   "paper & ink"
+  ],
+  "reference": "arena-1548651",
+  "note": "A hand-drawn diagram whose words are written by the writer's own hands, captured from the picture itself. `python tools/hand.py capture arena-1548651 --lines hands/taste-rings-caps.lines.json` (and -lower) reads each line's box and text, finds the slant, cuts words and letters, traces every letter's centre line and keeps the instances that agree: the felt-pen capitals (17 letters, 69 instances) and the backslanted print hand with very tall ascenders (20 letters, 124 instances, x-height 0.26 of the ascender). Every word is a strokes `text` item with that `hand`, `boxFit: \"width\"` on its measured box, standing on its baseline at its line's cap height and slant, `pick: \"typical\"` (each letter's most typical instance), drawn as a pen in motion (a hand's default: overlapping lognormal movements). Frame (four overshooting lines), rings (`handCircle` fitted to the skeleton) and leader lines as measured; pens 0.9 of the ink measured (area over centre line). Limits: the rings are smoother than the drawn ones; a few letters keep a segmentation slip (an R's bowl); the comparer's colour term counts the reference's anti-aliased greys as two more colours.",
+  "verified": "2026-11-07",
+  "metrics": {
+   "overall": 0.949,
+   "ink": 0.997,
+   "cover": 0.997,
+   "detail": 0.898,
+   "scale": 0.959,
+   "radial": 0.97,
+   "layout": 0.967,
+   "palette": 0.976,
+   "fg": 0.965,
+   "edges": 0.889,
+   "orientation": 0.984,
+   "colour": 0.912,
+   "strokes": 0.957,
+   "grain": 1.0,
+   "region": 0.923
+  },
+  "rounds": 3,
+  "derivedFrom": null,
+  "comparer": "region map (day 3)",
+  "capture": {
+   "frames": "0"
+  }
+ }
+}

@@ -18,7 +18,9 @@ derive from; code is the escape hatch. Both run, capture, inspect and compress t
    measured). Pixel art: `python tools/pixelgrid.py arena-<id>` prints the art pixels, row runs and sprites with origins.
    Flat pieces: `python tools/boxes.py arena-<id> boxes [x0 y0 x1 y1]` prints every mark's sub-pixel ink box (for a glyph
    `box` or a shape `rect`), `line h|v <pos> <a> <b>` the sub-pixel edges along a row or column, `colours` the exact
-   colours. A gif's `timing` (durations, held frames, where each gif frame starts) is in the trace too.
+   colours. A gif's `timing` (durations, held frames, where each gif frame starts) is in the trace too. Handwriting:
+   `python tools/hand.py find arena-<id> --sheet lines.png` numbers its lines on a contact sheet; read them, then
+   `python tools/hand.py capture arena-<id> --line "x0,y0,x1,y1:the words" … --out hand.json` captures the writer's hand.
 2. Write the piece as a **process** that produces the look (a sprinkler on a turntable, toner on a drum,
    slime mould on agar), not a formula that paints it. Keep irregularities. Messy art, clean engine.
 3. `node tools/capture.mjs sketches/<family>/<piece> --frames 0:12` → `renders/frame_*.png` + `render.gif`, on the GPU.
@@ -83,10 +85,18 @@ the reference's whole length (`node tools/recipes.mjs verify` re-measures; a cod
   93, twenty systems). Strokes hairlines with `blend: "max"`; against Processing or Canvas references keep the trace's width
   and set `gamma: "srgb"`; `each` + `per` + a formula for a lag across many paths. Wire globes and knots: `generate: sphere |
   knot` in world space.
-- **paper & ink**: `fan-notes` (0.913, 66: staves and notation as `notes`, the fan as `rays` from the trace's `convergence`,
-  ray ends as `dots`), `four-elements` (0.918), `fan-score` (0.891, 60). Ink coverage drawn white on black, then `paper`
-  (Beer–Lambert, fibre, skew, `light` for a photographed sheet). A lone hairline in a scan is only 0.1–0.2 of full ink: set
-  opacity, not just width. The cap: hand lettering, clefs and annotations; rhythms are picked unless transcribed.
+- **paper & ink**: `taste-rings-hands` (0.949, 86: a hand-drawn diagram whose capitals and three lines of handwriting are
+  written by the two hands captured from the picture itself, every word on its measured box and baseline), `fan-written` (0.913,
+  69: `fan-notes` with its title block, signature, headings and the panels' small annotations written as strokes `text` on
+  measured boxes, a percussion clef on every staff), `four-elements-written` (0.915: the labels written with serifs and a broad
+  nib, turned 45° on boxes measured with the scan turned back), `fan-notes` (0.913, 66: staves and notation as `notes`, the fan
+  as `rays` from the trace's `convergence`, ray ends as `dots`), `four-elements` (0.918, labels in Times), `fan-score` (0.891, 60).
+  Ink coverage drawn white on black, then `paper` (Beer–Lambert, fibre, skew, `light` for a photographed sheet). **Handwriting in
+  the reference: capture the writer's hand** (`tools/hand.py find` → `capture` → `node tools/hand.mjs check`, below under
+  Strokes) and write every word with it; lettering and labels with the `text` styles on boxes measured with boxes.py; never a
+  handwriting font. A lone hairline in a scan is only 0.1–0.2 of full ink: set opacity, not just width. The cap: words too small
+  to read (under ~6 px) cannot be captured or transcribed, so they are stand-ins; joined writing captures with slips (an e that
+  keeps its outgoing join); letters a picture lacks come from the base style; rhythms are picked unless transcribed.
 - **toner & grit**: `telescope-copy` (0.648, 55: the copier texture in one `copyGeneration` step, labels on measured boxes),
   `toner-mailer` (0.711: its stand-in photos hold the region map at 0), `telescope-riso` (0.580, stand-in photos). `collage` (cut, torn, keyed, pattern-filled and text
   layers, shadows, misregistration) with `toner` / `xerox`; scans in one line from `/collection`. After a blur the 50 % point
@@ -512,8 +522,82 @@ lines.set({ each: { offset: (i, n, t) => [0, 6 * Math.sin(TAU * (t.phase - i / n
 - Generators (`listGenerators()`): line, circle (ellipse, arc), polygon, star, spiral, rose, lissajous, harmonograph, waves, rings
   (`radii: [r…]` as measured), **rays** (a fan from `origin`: `angles: [deg | [deg, reach] | [deg, reach, start]]` or `count` over `span`;
   `reach` px, [min, max] seeded or one per ray; `start`; `jitter`; the trace's `convergence` gives the origin), **dot**, hatch (rect or
-  polygon, `cross`), grid, **staff**, **notes**, flow (evenly spaced streamlines), handCircle, scribble; 3D: sphere, knot. Angles in
-  degrees, clockwise on screen. A path's own `cap` beats the system's.
+  polygon, `cross`), grid, **staff**, **notes**, **text** (below), flow (evenly spaced streamlines), handCircle, scribble; 3D: sphere,
+  knot. Angles in degrees, clockwise on screen. A path's own `cap` beats the system's.
+- **Lettering: write titles, labels and annotations with a pen** (`text`, lib/engine/lettering.js), never a handwriting font:
+  ```json
+  "lettering": { "type": "strokes", "color": [1, 1, 1], "blend": "additive", "width": 0.55, "opacity": 0.95, "generate": [
+    { "shape": "text", "text": "IMAGINARY LANDSCAPE NO. 3", "serif": true, "box": [73.4, 99.6, 183.6, 108.8] },
+    { "shape": "text", "text": "John Cage", "style": "hand", "box": [61.5, 234.5, 97, 245.5], "seed": 4, "width": 0.7 },
+    { "shape": "text", "text": "AIR", "box": [26.3, 14.8, 57.6, 29.1], "angle": 45, "nib": 0.5, "jitter": 0 } ] }
+  ```
+  Single-stroke letters (capitals, lowercase, digits, punctuation, accents through Unicode: é, ñ, ç …) as centre lines, written in the
+  order a hand writes them (a `trim` with `stagger: 1, pace: "length"` writes the text on). `style`: **architect** (upright capitals, an
+  even technical pen: lettering guides, Leroy, plotters), **hand** (a looser slanted print hand), **dynamics** (p, mf, sfz: swung, with
+  a broad nib). **`box: [x0, y0, x1, y1]` is the ink box measured in the reference** (`python tools/boxes.py arena-<id> boxes …`): the
+  written ink, the pen's width included, lands on it within a pixel, letters stretched to fit (`boxFit: "height"` keeps their own
+  width, placed by `align`). Without a box: `at` = the first baseline [x, y], `size` = the cap height px, `align` left | center | right,
+  `lineHeight` × size, "\n" breaks lines, `letterSpacing` px. `angle` turns the block (degrees, clockwise) about the box's centre: for
+  turned labels measure the box with the scan turned back (the unturned ink box, centred where the label sits).
+  The hand, seeded per letter (`seed`): `jitter` (a number × the style's variation, 0 = mechanical, as for printed type; or
+  `{ size, baseline, rotate, slant, spacing, wobble, weight }`), `pressure` (how much lighter a stroke lands and lifts; 0 for type),
+  `nib: contrast 0..1` or `{ angle: -30, contrast }` (thick or thin by direction: old-style and italic stress), `serif: true` (serifs
+  where stems meet the guide lines: Leroy roman, letterpress), `slant` degrees, `stretch` (letter width ×), `xHeight` (share of the cap),
+  `case: "upper"`; the system's `tremor` and `taper` apply too. Music signs in text: `{treble}` `{bass}` `{percussion}` `{sharp}`
+  `{flat}` `{natural}` (or ♯ ♭ ♮ 𝄞 𝄢), on a grid where the cap height is one five-line staff. Each stroke is an element that turns
+  about its letter's middle, and formulas read `letter`, `letters`, `line`, `lines`: `"each": { "offset": [0, "=-3 * sin(TAU * (phase -
+  letter / letters))"] }` waves a word letter by letter. Pen: a scanned 6 px title is a thin dark line (0.5–0.6 px at opacity ~0.95),
+  not a wide grey one; bold type at 12 px cap height is ~1.6 px with `nib: 0.5`. `sketches/demo/strokes-lettering` is the specimen;
+  `recipes/score-diagram/fan-written.json` and `four-elements-written.json` use it on references.
+- **Handwriting: capture the writer's hand from the picture, then write with it** (`hand`; tools/hand.py, tools/hand.mjs). No
+  font and no hand-drawn alphabet: the letters come from the reference, so any handwriting in the collection can be written again.
+  1. **Find**: `python tools/hand.py find arena-<id> --sheet lines.png` lists candidate lines of writing (box, letter size, slant,
+     pen, how joined) and numbers them on a contact sheet. Look at it and read the words; fix a box that merges two lines.
+  2. **Capture**: `python tools/hand.py capture arena-<id> --line "x0,y0,x1,y1:outer rings perceive" … --name <name> --out
+     hand.json --sheet sheet.png` (or `--lines lines.json`: `[{ "box", "text" }]`). A line's box holds all of its ink, ascenders
+     and descenders too; its text is what is written there, one space for every gap (a comma standing alone between gaps is its
+     own word). It finds the passage's slant, cuts the words where the gaps suit the words' widths, matches each word's marks
+     (pen-down groups; a dot or an accent rides on the mark under it) to its letters: a letter can be several marks, one mark can
+     hold several joined letters (cut where the skeleton is thinnest near where each should end), a speck can be nothing. Then it
+     traces each letter's centre line (strokes run straight through crossings) and keeps up to 4 instances per letter that sit
+     where that letter sits and agree with each other. hand.json holds the letters (upright centre lines on the cap grid with the
+     pen's relative width), the writer's lines (`xHeight`, `ascender`, `descender` of the cap height, `slant`, `gap`, `space`,
+     `lineHeight`), `pen` (`px`: ink area over centre-line length, or twice the distance to the stroke's edge when that is wider,
+     as for a heavy marker; `ink`, `paper`; `grain`: over 0.23 the line is pencil, wax or toner, which capture smooths over
+     before deciding what is ink), `jitter`, `joins`, and every word's ink box and baseline on the page. The sheet colours
+     each letter, marks where letters joined (red) or the pen lifted (blue), and shows every kept instance: check it before
+     writing.
+  3. **Check**: `node tools/hand.mjs check hand.json --sheet side.png` writes the captured lines back with the hand and scores
+     them against the picture (recall, precision and F of the centre lines, within half a pen plus 5 % of the cap height), and
+     prints the same with each letter's most typical instance and with the base style at the same measures (what the captured
+     letters add). `node tools/hand.mjs specimen hand.json --out s.png --text "…"` shows it writing anything (grey: letters the
+     hand lacks, written by its base style).
+  4. **Write**: `{ "shape": "text", "text": "…", "hand": "file:hand.json" }` (the file next to piece.json; a recipe keeps it in
+     `<recipe>/`), the system's `width` = `pen.px`. To recreate a reference word for word: `box` = the word's box in hand.json,
+     `boxFit: "width"` (side to side on the box), `at: [box[0], baseline]`, `size` = its line's `cap`, `slant` = its line's,
+     `pick: "typical"` for the closest copy (default: one of the writer's real instances at random, as the writer varies). New
+     text: `at` + `size` (the cap height; the hand's x-height and line height follow). Letters the hand lacks come from its base
+     style set to its lines; accents are added by the writer.
+  `hands/` holds the captured ones, each with the `.lines.json` it was captured from (`--lines hands/<name>.lines.json` captures it
+  again): `taste-rings-lower` (a backslanted print hand with very tall ascenders: check F 0.85, typical 0.85, base style 0.73),
+  `taste-rings-caps` (felt-pen capitals: 0.76, typical 0.84, base 0.77: write capitals with `pick: "typical"`), `chromance-letter`
+  (a joined European hand, 46 letters: 0.60, typical 0.63, base 0.50). `recipes/score-diagram/taste-rings-hands.json` uses two.
+  Tested on seven references it was not built on (`hands/tests/README.md`, by eye): clean ink lettering and print hands come back
+  as the same writer (crayon with Chinese characters 72, Disney chart capitals 70, marker lettering 70), soft pencil reads
+  (60: strokes whole, the copy solid where the pencil is grainy); a signature in ballpoint on a photostat (20) and a small
+  script with one or two instances per letter (15) do not yet. Capture smooths over grain, reads coloured ink by its colour,
+  cuts straight rules and arrow lines that run out of a word's box before cutting letters (a line that stays inside the box
+  still joins the letter it touches), and sizes a line with fewer than three letters from its ink box.
+- **A pen in motion** (`movement`, lib/engine/pen.js): `"movement": true` (on by default with a hand) writes every stroke the way
+  a hand moves. Each centre line becomes a plan of quick pen movements toward virtual targets (the kinematic theory of rapid
+  movements, Plamondon's sigma-lognormal model: each movement's speed a lognormal curve in time, its direction turning along an
+  arc), overlapping so the pen cuts corners and slows into cusps; the plan is fitted so the path retraces the letter (within ~1 %
+  of the cap), then repeated with a hand's seeded errors (the targets a little elsewhere, drifting together; each movement a
+  little early or late) and the line thins where the pen is fast. `{ overlap: 0.45 (0: stops at every target; 0.7: fast and round),
+  sigma, stop, place, time, turn, spread (the errors), speed (the thinning), dots, reach }`. `dots: 8` writes marks at equal times
+  instead of a line: they spread apart on fast strokes and fuse on slow curves (pen-speed drawings). `joins: 0..1` joins two
+  letters of a word where one's stroke ends near the next one's start (a hand's own share by default). The pen has its own seeded
+  stream: movement changes the strokes, not where the letters go.
 - **Scores.** `staff`: `rect: [x, y, w, h]` is one system (x and the first staff's top line; w the staff length; h down to the last
   staff's bottom line), `lines` 5, `spacing` px, `staves` per system, `rows` systems `gap` px apart, bar lines through the system at
   `bars: [x…]` (or one list per row) or every 1/`measures`, `end: 'final'`; engraving weights from the spacing (lines 0.13, bars 0.16 of a
@@ -521,8 +605,10 @@ lines.set({ each: { offset: (i, n, t) => [0, 6 * Math.sin(TAU * (t.phase - i / n
   by `|`, tokens `w h q e s t` + `.` dotted + `r` rest + `@n` the staff step (0 the bottom line, 1 the space above, 8 the top line of five;
   `@2,6` a chord), `[ … ]` beams a group (eighths and shorter beam per beat by default), `R` a whole-measure rest, `?` or a missing
   measure one drawn from `pick` (seeded), `-` empty; `range: [lo, hi]` walks unpitched heads, `stem: 'up'`, `staff: true` draws the
-  staff too. Heads are tilted filled ellipses (open for h, w), with stems, beams, flags, rests, dots and ledger lines. Measure a scan's
-  staves on clean columns: the lines sit on pixel rows (a row profile shows every second row dark); put rect there.
+  staff too. Heads are tilted filled ellipses (open for h, w), with stems, beams, flags, rests, dots and ledger lines. `clef: 'treble' |
+  'bass' | 'percussion'` (or one per staff) opens every staff with its clef, written with a broad nib, and the first measure starts
+  after it. Measure a scan's staves on clean columns: the lines sit on pixel rows (a row profile shows every second row dark); put rect
+  there. Dynamics and directions are `text` items (`style: "dynamics"` for f, mf, pp).
 - The hand: `tremor` { amp px, wavelength, jitter, weight, boil fps }, `taper`, per-point pressure, `smooth` corners | smooth | fit with
   `tension` (curves.js: draw a line by its turning points). Draw-on: `trim`, `stagger` 1 (one path after another), `pace` 'length' (a
   plotter), or a `trim` formula per path for any order and timing.
@@ -792,7 +878,8 @@ brush.render(graph, { target: hdr, depth: graph.depthTexture('z'), mask: inkHand
     Century Gothic, Franklin Gothic Medium, Arial Narrow; text faces Arial (the nearest Helvetica stand-in), Consolas (mono);
     Helvetica, Akzidenz and Futura are not installed;
   - calligraphic: Gabriola, French Script MT;
-  - handwriting: Ink Free, Segoe Print.
+  - handwriting: Ink Free, Segoe Print; but a hand, a lettering guide or a plotter is written, not set: the strokes `text`
+    generator (Strokes) draws single-stroke letters with the pen, and its ink can feed `text3d` through a layer.
 - Python can't reach the system fonts (the shell guard refuses paths outside the project): draw masks in the browser.
 
 **Warped type with an echo** (`recipes/type-ascii/letters-yep-okay.json`):
