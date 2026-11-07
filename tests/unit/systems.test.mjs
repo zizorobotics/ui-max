@@ -32,6 +32,24 @@ test('shapes: affine maps compose, invert and report their stretch', () => {
   assert.throws(() => S.aff.invert([1, 0, 0, 0, 0, 0]), /flattens the shape/);
 });
 
+test('shapes: the WGSL library is #include <shapes>: a module without imports, registered with its dependencies, once per shader', async () => {
+  const { WGSL } = await import('../../lib/engine/wgsl/lib.js');
+  const pure = await import('../../lib/engine/wgsl/shapes.js');
+  const { Shaders } = await import('../../lib/engine/shader.js');
+  assert.equal(S.SHAPES_WGSL, pure.SHAPES_WGSL, 'shapes.js re-exports the library string');
+  assert.ok(WGSL.shapes.endsWith(pure.SHAPES_WGSL) && /#include <math>/.test(WGSL.shapes) && /#include <sdf>/.test(WGSL.shapes), 'registered after math and sdf');
+  // nothing imported, so wgsl/lib.js loads it without the cycle lib.js → shapes.js → strokes.js → shader.js → lib.js
+  assert.ok(!/^\s*import\b/m.test(readFileSync(new URL('lib/engine/wgsl/shapes.js', ROOT), 'utf8')), 'wgsl/shapes.js imports nothing');
+  const count = (code, fn) => code.split(`fn ${fn}(`).length - 1;
+  const code = Shaders.prototype.preprocess.call(null, '#include <sdf>\n#include <shapes>\n#include <shapes>\n@fragment fn fs() {}');
+  for (const fn of ['sd2_circle', 'sd2_box', 'shp_circle', 'shp_box', 'shp_edge_cov', 'shp_cov', 'shp_rays']) assert.equal(count(code, fn), 1, `${fn} once`);
+  // the shape system's own shader takes the library through the include, every shp_ function it calls defined once
+  const sys = Shaders.prototype.preprocess.call(null, S.SHAPES_SYSTEM_WGSL);
+  const called = new Set([...sys.matchAll(/\b(shp_\w+)\(/g)].map((m) => m[1]));
+  for (const fn of called) assert.equal(count(sys, fn), 1, `${fn} defined once in the system shader`);
+  assert.ok(called.size >= 10, `the system shader calls ${called.size} shp_ functions`);
+});
+
 test('shapes: the quad covers stroke, feather, the edge\'s bumps and the fringe; repeats and palettes expand', () => {
   const b = S.buildShapes({ stage: [200, 100], shapes: [{ shape: 'circle', at: [50, 50], r: 10, stroke: '#fff', strokeWidth: 4, align: 'outside', feather: 3, edge: { scallop: [5, 2] }, fringe: { length: 6 } }] });
   const p = S.packShapes(b, { scale: 1, width: 200, height: 100 });

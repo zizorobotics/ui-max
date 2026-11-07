@@ -538,4 +538,63 @@ export const tests = {
     const gl = await meanLuma('linear'), gs = await meanLuma('srgb');
     assert(gs < gl - 0.005, `glyphs: mean display value over "HI" ${f3(gs)} with srgb, ${f3(gl)} linear (srgb lays dark type on heavier)`);
   },
+
+  async 'shape: #include <shapes> gives any shader the library: arc length and exact edge coverage in a screen pass and in a document shader system'() {
+    const W = 64, H = 32, e = await engine(W, H);
+    const { Texture, screenPass } = await import('../../lib/engine/index.js');
+    const out = new Texture(e, { label: 'include-shapes', width: W, height: H, format: 'rgba32float' });
+    const g = e.beginFrame({ frame: 0, time: 0, seed: 1, phase: 0 }, null, { width: W, height: H, offscreen: true });
+    // r, g: a circle's distance and arc length; b: the share of a pixel left of x = 20.25; a: inside a 30° edge through (44, 16)
+    screenPass(g, { name: 'include-shapes', out: g.import('out', out), extra: '#include <shapes>', fs: `@fragment fn fs(i: VSOut) -> @location(0) vec4f {
+  let c = shp_circle(i.pos.xy - vec2f(16.0, 16.0), 9.0);
+  let n = vec2f(cos(0.5235988), sin(0.5235988));
+  return vec4f(c.x, c.y, shp_edge_cov(20.25 - i.pos.x, vec2f(1.0, 0.0)), shp_edge_cov(-dot(i.pos.xy - vec2f(44.0, 16.0), n), n));
+}` });
+    const rb = e.readback(out, { raw: true });
+    e.endFrame(g); await e.shaders.check();
+    const r = await rb; out.destroy();
+    let worstD = 0, worstS = 0;
+    for (const [x, y] of [[16, 3], [25, 16], [16, 28], [5, 16], [21, 10], [12, 22]]) {
+      const vx = x + 0.5 - 16, vy = y + 0.5 - 16;
+      let a = Math.atan2(vx, -vy); if (a < 0) a += 2 * Math.PI;           // clockwise from 12 o'clock, y down
+      worstD = Math.max(worstD, Math.abs(v(r, x, y, 0) - (Math.hypot(vx, vy) - 9)));
+      worstS = Math.max(worstS, Math.abs(v(r, x, y, 1) - a * 9));
+    }
+    assert(worstD < 1e-4 && worstS < 2e-3, `shp_circle: distance off by ${worstD.toExponential(1)} px, arc length by ${worstS.toExponential(1)} px`);
+    assert(near(v(r, 19, 5, 2), 1, 1e-6) && near(v(r, 20, 5, 2), 0.25, 1e-5) && near(v(r, 21, 5, 2), 0, 1e-6),
+      `shp_edge_cov at x = 20.25: pixels 19, 20, 21 cover ${f3(v(r, 19, 5, 2))}, ${f3(v(r, 20, 5, 2))}, ${f3(v(r, 21, 5, 2))} (1, 0.25, 0)`);
+    // the slanted edge against the exact area: the pixel square clipped by the half plane (Sutherland–Hodgman), shoelace
+    const nx = Math.cos(Math.PI / 6), ny = Math.sin(Math.PI / 6);
+    const side = (p) => -((p[0] - 44) * nx + (p[1] - 16) * ny);
+    const area = (x, y) => {
+      const sq = [[x, y], [x + 1, y], [x + 1, y + 1], [x, y + 1]], poly = [];
+      sq.forEach((p, k) => {
+        const q = sq[(k + 1) % 4], a = side(p), b = side(q);
+        if (a >= 0) poly.push(p);
+        if ((a >= 0) !== (b >= 0)) { const t = a / (a - b); poly.push([p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])]); }
+      });
+      let s = 0; poly.forEach((p, k) => { const q = poly[(k + 1) % poly.length]; s += p[0] * q[1] - q[0] * p[1]; });
+      return Math.abs(s) / 2;
+    };
+    let worst = 0, edgePixels = 0;
+    for (let y = 0; y < H; y++) for (let x = 28; x < W; x++) {
+      const want = area(x, y);
+      if (want > 1e-6 && want < 1 - 1e-6) edgePixels++;
+      worst = Math.max(worst, Math.abs(v(r, x, y, 3) - want));
+    }
+    assert(edgePixels > 30 && worst < 1e-4, `a 30° edge: ${edgePixels} edge pixels, the worst within ${worst.toExponential(1)} of the exact area`);
+    // a document's shader system includes it in its fs: a box of fractional edges as a product of two slabs
+    const { pieceFromDocument } = await import('../../lib/engine/document.js');
+    const { runPiece } = await import('../../lib/engine/sketch.js');
+    const doc = { name: 'include-shapes', width: 32, height: 32, fps: 30, loop: 1, seed: 1, background: [0, 0, 0], display: { tonemap: 'none', dither: 0 },
+      systems: { box: { type: 'shader', blend: 'alpha', fs: `#include <shapes>
+@fragment fn fs(i: VSOut) -> @location(0) vec4f {
+  let p = i.pos.xy; let x = vec2f(1.0, 0.0); let y = vec2f(0.0, 1.0);
+  let a = shp_edge_cov(p.x - 4.5, x) * shp_edge_cov(20.75 - p.x, x) * shp_edge_cov(p.y - 3.25, y) * shp_edge_cov(9.5 - p.y, y);
+  return vec4f(1.0, 1.0, 1.0, a);
+}` } } };
+    const api = await runPiece(pieceFromDocument(doc), { canvas: canvas(32, 32), mode: 'capture' });
+    const s = await api.passStats(0, ['hdr']);
+    assert(near(s.hdr.mean, (16.25 * 6.25) / 1024, 2e-5), `the box [4.5, 3.25] – [20.75, 9.5] lays exactly its area: mean ${s.hdr.mean} (want ${((16.25 * 6.25) / 1024).toFixed(5)})`);
+  },
 };

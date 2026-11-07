@@ -52,6 +52,12 @@ Reading the numbers (`tools/metrics.py` has every definition):
 - `convergence.points`: where many straight lines meet (a score's fan, a starburst, perspective): `x`, `y`, `rays` (the
   separate rays an arc about the point cuts; bundles count as one), `span` [a0, a1] in screen degrees (0 = right,
   counter-clockwise; [0, 360] for a starburst), `reach` p50 / p90 / max px. Draw the rays from that exact point.
+- `staves.systems` (a score): five-line staves fitted as combs, joined into systems where bar lines cross between them, in the
+  `staff` / `notes` generators' words: `rect` [x, y, w, h] (x and the first staff's top line, the length, down to the last
+  staff's bottom line; pixel centres, so a line on row 56 is 56.5), `staves`, `spacing`, `bars` [x…], `tops` per staff,
+  `drift` (px the lines fall left to right: a scan's tilt; past 0.5, one item per staff), `ink` (the lines' darkness: set
+  opacity). Under a dense crossing (a fan through the staves) staves come out in pieces: take the tops and spacing, check
+  extents and systems on the picture.
 - compare: the weights are in `metrics.json` `"weights"` (the region map counts most); `region.worst` names where the shape
   differs (ΔE 0.1 clear, 0.2+ a different shape). Scores from before this comparer (day 2) are not comparable with these.
 
@@ -126,7 +132,8 @@ the reference's whole length (`node tools/recipes.mjs verify` re-measures; a cod
   (strokes are placed point by point; template letters in unit space help).
 - **flat editorial**: `kunst-tunnels` (0.989, 88: blocks and nested tunnels as `shape` data, every letter a `glyphs` box,
   the gif's hold, cut and quarter turns in one shader), `talk-normal` (0.939). Measure every edge off the reference; nested
-  outlines often step by a fixed ratio (a tunnel). `glyphs` fitted to measured boxes, fragment by fragment; blocks, rays, rules,
+  outlines often step by a fixed ratio (a tunnel). `glyphs` fitted to measured boxes, fragment by fragment (`grow` gives a
+  lighter stand-in face the original's weight); a group turned or moved as a whole: a layer and an `image` system; blocks, rays, rules,
   stars, arcs and dotted grids as `shape` data with exact edges; `display: flat`.
 - **op & warp**: `glossy-lattice-cube` (0.833, 60: an `instances` lattice combed by a curl flow, with `ssao`),
   `flow-lattice-cube` (0.786, 55, a code piece). Strokes `waves`, `hatch`, `flow` for line fields.
@@ -179,7 +186,8 @@ runDocumentAt(new URL('piece.json', import.meta.url));   // also loads "file:…
 - Systems draw in document order (later over earlier). `"into": "name"` (particles: `"draw": { "into": "name" }`) draws
   into a layer instead of the image; `"@name"` in post params or another system's options reads that layer, or an image
   declared at the top: `"images": { "scan": "scan.jpg" }` (relative to the document). A layer starts transparent and holds
-  premultiplied colour (composite it as `src + dst · (1 − src.a)`). `"visible"` (a number or a driver) on any system hides
+  premultiplied colour (composite it as `src + dst · (1 − src.a)`; an `image` system with `"src": "@layer"` does, and turns,
+  scales or moves it: see the image system under Print). `"visible"` (a number or a driver) on any system hides
   it for a frame while it keeps its state: a held poster, a cut, a blink. A `shader` system's array params arrive as
   vectors (`"centre": [440.5, 395.5]` is `U.centre`).
 - `{ "type": "shader", "fs": "@fragment fn fs(i: VSOut) -> @location(0) vec4f { … }", "params": { "k": 1 }, "inputs": { "src": "@layer" }, "blend": "alpha" }`
@@ -261,8 +269,10 @@ captures use the script, the preview uses the real page:
 "spin": { "driver": "keys", "keys": [[0, 0], [1, 6.28]], "over": "input.scroll.progress" }
 ```
 Audio from a file is analysed per frame offline in captures (deterministic) and live in the browser (after a click).
-Record a real session in the preview console (`__piece.inputs.record()` … `JSON.stringify(__piece.inputs.recording())`),
-save it next to the piece and replay it: `node tools/capture.mjs <piece> --inputs rec.json`.
+Record a real session with the preview's record button (its inputs panel shows the frames as they come; save recording
+writes the JSON) or in the console (`__piece.inputs.record()` … `JSON.stringify(__piece.inputs.recording())`), save it next
+to the piece and replay it: `node tools/capture.mjs <piece> --inputs rec.json`. A reload (tier, seed, a saved file) ends a
+recording; the panel keeps its frames for save recording until the next one starts.
 
 ## Budgets
 Every tier has a spec sheet; a request past it is refused before anything is allocated, with the numbers:
@@ -325,6 +335,10 @@ WGSL has `#include <math>` (`PI`, `TAU`, `INV_PI`, rot2, sat3, remap, smootherst
 rand1/2/3, hash12/13/22/33, ign), `<noise>` (snoise2/3, fbm2/3, curl3, worley2), `<color>` (luma, srgb, tonemap_agx/aces, oklab),
 `<sdf>` (the distance-field library: `sd_*` 3D, `sd2_*` 2D shapes such as sd2_circle, sd2_box, `op_*`). Screen passes, `shader`
 systems and SDF passes include all five; particle shaders include all but `<sdf>` (add `#include <sdf>` in `extraWGSL`).
+`#include <shapes>` (on its own line in `fs` or `extra`) adds the shape system's library: `shp_circle`, `shp_box`, `shp_arc`,
+`shp_rays` return (distance, arc length along the edge), plus `shp_round_box`, `shp_ellipse`, `shp_capsule`, `shp_pie`, and
+`shp_edge_cov(d, n)`, the exact share of a pixel whose centre is `d` px inside a straight edge of unit normal `n` (a box of
+fractional edges is the product of four: exact).
 Don't redeclare their names (a second `PI` is a compile error). Two traps on this GPU: inside non-uniform control flow (an
 `if` that depends on the pixel) sample with `textureSampleLevel`, not `textureSample`; and don't index a uniform vector's
 components with a runtime value (`U.v[i]`): unroll it or use a `switch`.
@@ -607,8 +621,9 @@ lines.set({ each: { offset: (i, n, t) => [0, 6 * Math.sin(TAU * (t.phase - i / n
   measure one drawn from `pick` (seeded), `-` empty; `range: [lo, hi]` walks unpitched heads, `stem: 'up'`, `staff: true` draws the
   staff too. Heads are tilted filled ellipses (open for h, w), with stems, beams, flags, rests, dots and ledger lines. `clef: 'treble' |
   'bass' | 'percussion'` (or one per staff) opens every staff with its clef, written with a broad nib, and the first measure starts
-  after it. Measure a scan's staves on clean columns: the lines sit on pixel rows (a row profile shows every second row dark); put rect
-  there. Dynamics and directions are `text` items (`style: "dynamics"` for f, mf, pp).
+  after it. The trace's `staves.systems` gives each system's `rect`, `staves`, `spacing` and `bars` ready to paste (`python
+  tools/analyze.py arena-<id>`); the lines sit on pixel rows (a row profile shows every second row dark at spacing 2), so measure by
+  hand only on clean columns. Dynamics and directions are `text` items (`style: "dynamics"` for f, mf, pp).
 - The hand: `tremor` { amp px, wavelength, jitter, weight, boil fps }, `taper`, per-point pressure, `smooth` corners | smooth | fit with
   `tension` (curves.js: draw a line by its turning points). Draw-on: `trim`, `stagger` 1 (one path after another), `pace` 'length' (a
   plotter), or a `trim` formula per path for any order and timing.
@@ -777,6 +792,12 @@ post.copyGeneration(graph, photo, { cell: 4.5, screen: 'random', soften: [0.8, 2
   within ±1; h 0 from the aspect; a negative w or h mirrors); `fit` cover | contain | stretch; `align` which part stays when cover
   crops; `crop` [u0, v0, u1, v1] the part of the image used (uv, or its px when any value is above 1): an enlarged detail is a crop
   in a big rect; `flip` 'x' | 'y' | 'xy'.
+- **A layer as a group, turned and moved**: draw the group into a layer, then `{ "type": "image", "src": "@hex", "rotate": 90,
+  "origin": [440.5, 395.5], "offset": [4, -3], "scale": 1 }` lays it on the image turned (degrees, clockwise) and scaled about
+  `origin` (document px; default the rect's centre), then moved by `offset`; every number takes a driver (quarter turns per frame:
+  `"rotate": { "driver": "expr", "expr": "90 * frame" }`). Quarter turns are exact (each pixel a texel moved, no blur) when the
+  origin sits on pixel centres (440.5) or corners (440) in both axes and the offset is whole px; other angles are bilinear with
+  anti-aliased edges. A layer composites as premultiplied colour, a loaded image with its straight alpha.
 
 **Scatter: a heap of shapes.**
 ```json
@@ -812,6 +833,7 @@ post.copyGeneration(graph, photo, { cell: 4.5, screen: 'random', soften: [0.8, 2
 ```js
 const L = ctx.layoutText({ text: 'talk normal', font: '400 120px Impact', maxWidth: 400, align: 'center' }); // glyphs[i]: ch, x, y (baseline), advance, bbox
 const word = ctx.glyphLayer({ text: 'talk', font: '400 160px Impact', box: [128, 232, 365, 310], color: '#000' }); // ink fitted to a box measured in the reference
+// grow: 2 (px, negative thins): a stand-in face as heavy as the original, its ink still filling the box
 word.glyph(2, { rotate: 12, offset: [0, -20], opacity: 0.6 });   // one glyph (ink glyphs; spaces skipped)
 word.render(graph, { target: hdr });                              // pixels, y down, over what is there
 // motion: [{ type: 'wave', amp: [0, 20], cycles: 1 }, { type: 'enter', progress, stagger: 0.5, from: [0, 80], opacity: 0 },
@@ -868,6 +890,11 @@ brush.render(graph, { target: hdr, depth: graph.depthTexture('z'), mask: inkHand
   - `{ "type": "glyphs", "text": "…", "font": "…", "box": [x0, y0, x1, y1], "motion": [...] }`; the box is the **unrotated**
     ink box (a `rotate` turns it about its centre afterwards: for a word turned on screen, convert the on-screen box first);
     `"gamma": "srgb"` for type from a 2D tool; `python tools/boxes.py arena-<id> boxes x0 y0 x1 y1` prints the boxes;
+  - `"grow": 2` (px on screen, negative thins) weights a stand-in face to the original's stems: every edge moves out along the
+    glyph's distance field, and with a `box` the fit shrinks by 2 × grow so the grown ink still fills the measured box (measure
+    a stem, grow by half the difference). The field's reach follows the fit, so a 400 px face fitted to a 40 px box grows as far
+    as a 40 px one (up to 128 atlas px; a driver on grow rebuilds the field a few times as it outgrows it). Canvas's ink box
+    runs a pixel or so wide on some faces (Arial Black), so a plain fit can sit that much inside the box; grow keeps that offset;
   - `{ "type": "text3d", "text": "HAVOK", "font": "…", "material": { "preset": "chrome" }, "env": { "preset": "chrome90s" } }`,
     with `"mask": "@logo"` (an image) or `"mask": "@ink"` (a layer drawn earlier in the document).
   - Complete ones: `recipes/chrome-logo/interference.json`, `recipes/editorial-poster/talk-normal.json`, `sketches/demo/letters-doc`.
@@ -952,5 +979,7 @@ colour bands: kinetic type) · `display` (tone map + sRGB + dither, to the canva
 `node tools/inspect.mjs <piece> --frame 40` dumps every pass; `--stats` numbers only. `node tools/evalpiece.mjs <piece> --tier master
 "await __piece.seekTo(80); return await __piece.state.ps.counts()"` runs any snippet against a loaded piece. The preview
 (`node tools/serve.mjs`, then `http://127.0.0.1:8417/tools/preview/?piece=sketches/<family>/<piece>`) has params as sliders,
-a timeline, tier and seed, per-pass GPU ms, live reload. `npm test` and `npm run test:gpu` must stay green; every GPU tool
+a timeline, tier and seed, per-pass GPU ms, the inputs as they arrive, the guard's budgets and slow frames, live reload. A
+preview in a hidden tab or pane gets no animation frames from the browser and stands still: step it (◀ ▶, `__piece.step()`).
+A browser may quantize GPU times (the app's browser pane: 0.066 ms steps), so a light pass reads 0. `npm test` and `npm run test:gpu` must stay green; every GPU tool
 waits for the GPU lock, so run them one at a time.

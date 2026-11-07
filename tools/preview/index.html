@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>preview</title>
+<link rel="icon" href="data:,">
 <style>
   :root { --bg: #0b0b0b; --panel: #121212; --line: #2a2a2a; --ink: #e8e8e8; --dim: #8a8a8a; --acc: #7dff8a; --warn: #ffb347; }
   * { box-sizing: border-box; }
@@ -57,6 +58,8 @@ const q = new URLSearchParams(location.search);
 let pieceDir = q.get('piece') || '';
 const frame = $('#frame');
 let api = null, schema = {}, live = {};
+let kept = null;   // a recording a reload ended (tier, seed, reload, a file saved): still there for "save recording"
+const setRec = (on) => { $('#rec').classList.toggle('on', on); $('#rec').textContent = on ? 'recording… (stop)' : 'record'; };
 
 function pieceURL() {
   const u = new URL(`/${pieceDir}/index.html`, location.origin);
@@ -69,6 +72,9 @@ function pieceURL() {
 async function load({ keep = true } = {}) {
   if (!pieceDir) return;
   const state = keep && api ? { frame: api.frame, playing: !$('#play').classList.contains('paused') } : null;
+  // a recording belongs to the run that made it: the reload ends it, and what it holds stays for "save recording"
+  if (api?.inputs?.recOn) { const r = api.inputs.recording(); if (r?.frames.length) kept = r; }
+  setRec(false);
   api = null;
   frame.src = pieceURL();
   await new Promise((ok) => { frame.onload = ok; });
@@ -117,10 +123,11 @@ $('#shot').onclick = async () => { const b64 = await api.renderFrame(api.frame);
 $('#copy').onclick = () => navigator.clipboard.writeText(pieceURL().replace('&preview=1', ''));
 $('#pieces').onchange = (e) => { pieceDir = e.target.value; live = {}; load({ keep: false }); };
 // inputs: record a real session (pointer, scroll, audio) and save it next to the piece for `capture --inputs rec.json`
-$('#rec').onclick = () => { if (!api?.inputs) return; const on = $('#rec').classList.toggle('on'); api.inputs.record(on); $('#rec').textContent = on ? 'recording… (stop)' : 'record'; };
+$('#rec').onclick = () => { if (!api?.inputs) return; const on = !$('#rec').classList.contains('on'); api.inputs.record(on); setRec(on); if (on) kept = null; };
 $('#saveRec').onclick = () => {
-  const r = api?.inputs?.recording(); if (!r || !r.frames.length) { $('#hud').textContent = 'nothing recorded yet'; return; }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(r)], { type: 'application/json' })); a.download = `${api.info().name}-inputs.json`; a.click();
+  const now = api?.inputs?.recording();
+  const r = now?.frames.length ? now : kept; if (!r || !r.frames.length) { $('#hud').textContent = 'nothing recorded yet'; return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(r)], { type: 'application/json' })); a.download = `${api?.info().name ?? pieceDir.split('/').pop()}-inputs.json`; a.click();
 };
 // piece list
 fetch('/__list').then((r) => r.json()).then((list) => {
@@ -142,7 +149,9 @@ setInterval(() => {
   $('#stats').innerHTML = `<tr><td>gpu</td><td>${info.gpu?.vendor ?? '?'} ${info.gpu?.architecture ?? ''}</td></tr><tr><td>passes</td><td>${st.passes ?? 0} (+${st.culled ?? 0} culled)</td></tr><tr><td>draws</td><td>${st.draws ?? 0}</td></tr><tr><td>cpu frame</td><td>${(api.engine?.profiler?.cpu?.frame ?? 0).toFixed(2)} ms</td></tr><tr><td>pool</td><td>${((api.engine?.pool?.stats?.bytes ?? 0) / 1048576).toFixed(1)} MB</td></tr>` +
     (g ? `<tr><td>budget</td><td>${g.tier}${g.heavy ? ' (heavy)' : ''} · ${g.state}</td></tr><tr><td>gpu memory</td><td>${mb(g.used.gpuBytes)} / ${mb(g.budgets.gpuBytes)} MB</td></tr><tr><td>particles</td><td>${g.used.particles.toLocaleString()} / ${g.budgets.particles.toLocaleString()}</td></tr><tr><td>slow frames</td><td>${g.slowFrames} (worst ${g.worstMs} ms, budget ${g.budgets.frameMs})</td></tr>` : '');
   const s = api.inputs?.state;
-  if (s) $('#inputs').innerHTML = `<tr><td>source</td><td>${api.inputs.source}${api.inputs.recOn ? ' · recording ' + (api.inputs.rec?.frames.length ?? 0) : ''}</td></tr><tr><td>pointer</td><td>${s.pointer.x.toFixed(3)}, ${s.pointer.y.toFixed(3)} ${s.pointer.down ? 'down' : ''} v ${s.pointer.speed.toFixed(2)}/s</td></tr><tr><td>scroll</td><td>${s.scroll.progress.toFixed(3)} (page ${s.scroll.page.toFixed(3)})</td></tr><tr><td>audio</td><td>${s.audio.level.toFixed(2)} · ${s.audio.bass.toFixed(2)} ${s.audio.mid.toFixed(2)} ${s.audio.treble.toFixed(2)}</td></tr>`;
+  if (s) $('#inputs').innerHTML = `<tr><td>source</td><td>${api.inputs.source}${api.inputs.recOn ? ' · recording ' + (api.inputs.rec?.frames.length ?? 0) : ''}</td></tr>` +
+    (kept && !api.inputs.recOn ? `<tr><td>kept</td><td>${kept.frames.length} frames from before the reload</td></tr>` : '') +
+    `<tr><td>pointer</td><td>${s.pointer.x.toFixed(3)}, ${s.pointer.y.toFixed(3)}${s.pointer.inside ? '' : ' out'}${s.pointer.down ? ' down' : ''}</td></tr><tr><td>motion</td><td>${s.pointer.speed.toFixed(2)}/s, clicks ${s.pointer.clicks}</td></tr><tr><td>scroll</td><td>${s.scroll.progress.toFixed(3)} (page ${s.scroll.page.toFixed(3)})</td></tr><tr><td>audio</td><td>${s.audio.level.toFixed(2)} · ${s.audio.bass.toFixed(2)} ${s.audio.mid.toFixed(2)} ${s.audio.treble.toFixed(2)}</td></tr>`;
 }, 250);
 // live reload
 const es = new EventSource('/__events');

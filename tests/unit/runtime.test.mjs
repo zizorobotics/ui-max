@@ -82,6 +82,29 @@ test('replay: a recording plays back frame by frame and holds its last frame', (
   assert.throws(() => new Inputs({ source: 'replay' }), /replay needs a recording/);
 });
 
+test('record: record() keeps every sampled frame, recording() hands them back (the preview saves it), and they replay', () => {
+  const D = new DriverSet({ seed: 1 });
+  const script = { pointer: { x: { driver: 'keys', keys: [[0, 0], [1, 1]], interp: 'linear' }, y: 0.5 } };
+  D.prepare(script);
+  const clock = (f) => ({ frame: f, time: f / 30, dt: 1 / 30, phase: (f % 30) / 30, fps: 30, loop: 30, params: {} });
+  for (const opts of [{}, { recording: null }]) {                 // with or without a replay option: recording() is the method
+    const inp = new Inputs({ fps: 30, source: 'script', script, drivers: D, ...opts });
+    assert.equal(typeof inp.recording, 'function', 'recording() is not hidden by an option');
+    assert.equal(inp.recording(), null, 'nothing recorded yet');
+    inp.sample(0, clock(0));
+    inp.record(true);
+    for (let f = 1; f <= 6; f++) inp.sample(f, clock(f));
+    inp.record(false);
+    inp.sample(7, clock(7));                                         // stopped: not kept
+    const rec = inp.recording();
+    assert.equal(rec.fps, 30);
+    assert.equal(rec.frames.length, 6);
+    assert.ok(near(rec.frames[2].pointer.x, 0.1) && rec.frames[2].pointer.y === 0.5, `frame 3 recorded: ${JSON.stringify(rec.frames[2].pointer)}`);
+    const again = new Inputs({ fps: 30, source: 'replay', recording: JSON.parse(JSON.stringify(rec)) });
+    assert.deepEqual(again.sample(2, {}), rec.frames[2], 'the saved recording replays');
+  }
+});
+
 test('audio analysis: a bass tone lights the bass band, a hiss the treble, silence nothing', () => {
   const sr = 44100, N = 2048;
   const tone = (hz, amp) => Float32Array.from({ length: N }, (_, i) => amp * Math.sin((2 * Math.PI * hz * i) / sr));

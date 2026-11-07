@@ -67,8 +67,10 @@ lib/engine/
   registry.js     resource registry: create / track / recreate
   resources.js    Buffer, Texture, TexturePool, UniformRing, samplers, bind-group layout cache, explicit buffer init
   shader.js       WGSL preprocessor (#include), module + pipeline caches, compile diagnostics
-  wgsl/lib.js     shared WGSL: math, hash, noise (simplex, fbm, curl, worley), colour, tonemap, frame, fullscreen, sdf
+  wgsl/lib.js     shared WGSL: math, hash, noise (simplex, fbm, curl, worley), colour, tonemap, frame, fullscreen, sdf, shapes
   wgsl/sdf.js     the distance-field library (primitives, operators, march, normal, AO, soft shadow, baked sampler)
+  wgsl/shapes.js  the <shapes> library: 2D shapes with arc length along the edge, exact box-filtered edge coverage (no imports:
+                  shapes.js re-exports it, wgsl/lib.js registers it)
   graph.js        FrameGraph: texture(), pass(), compute(), transfer(), pin(), find(), execute(); lifetimes; Profiler
   math.js         vec3 / quat / mat4 (Float32Array, column-major), reversed-Z projection
   camera.js       Camera (perspective / reversed-Z ortho), orbit / dolly / preset / stage2d / keys helpers, OrbitControls, CameraPath
@@ -80,7 +82,7 @@ lib/engine/
   feedback.js     History (ping-pong), Accumulator, trail / slitscan passes
   sdf.js          sdfPass (raymarch with camera, depth, lights), bakeSDF (mesh → 3D texture)
   shading.js      litPipeline, lights, LIT_WGSL, the procedural environment (env_sample, presets, stops: airbrushed bands by elevation) and envImage
-  text.js         textTexture, glyphAtlas, asciiPass, textOverlay, layoutText (per-glyph metrics, kerning, wrap), glyphLayer (instanced, per-glyph transforms; output coverage or signed distance)
+  text.js         textTexture, glyphAtlas, asciiPass, textOverlay, layoutText (per-glyph metrics, kerning, wrap), glyphLayer (instanced, per-glyph transforms; output coverage or signed distance; grow along the field, the box fit kept)
   textsdf.js      jumpFlood / jumpFloodSDF (GPU distance fields from masks), textSDF, maskSDF, text3d (extruded bevelled letters via sdfPass, from fonts, images or layers every frame; grow, deform, side stripes), glint, amiga
   warp.js         warp: a layer (or the image) pushed through a seekable noise or curl field, windowed, with echo copies at earlier times in colour bands
   shapes.js       2D shapes as data: one instanced quad per shape, signed distance + arc length per pixel, exact box-filtered coverage,
@@ -116,7 +118,9 @@ lib/engine/
   scatter.js      many shapes thrown into a heap (rect, sliver, splinter, strip, rag), bitmap fills or cut from an image; a pure
                   layout per (seed, throw), one instanced draw, display-space composition; the document system "scatter"
   image.js        loadImage / loadImages (fetch → ImageBitmap → texture, sRGB or data, mips), imagePass (cover / contain /
-                  stretch, align, crop, flip), imageSystem (the document "image"), resolveImageRefs
+                  stretch, align, crop, flip; rotate / scale about an origin and offset, exact texel moves for quarter turns,
+                  anti-aliased edges; straight or premultiplied alpha), imageSystem (the document "image": an image or a layer,
+                  in document px), resolveImageRefs
   post.js         screenPass, display/blit/tone/onebit/silver/blur/bloom/dither/halftone/xerox/crt/lens, fxaa, chain, grade, sharpen, pixelate, posterize, threshold, scanlines, vhs, glitch
   params.js       packParams: JS object → WGSL uniform struct
   random.js       seeded CPU rng and noise (simplex; smooth noise3d with its gradient; curl3)
@@ -143,7 +147,8 @@ tools/
   analyze.py, compare.py   reference analysis (trace.json: measures, hints in the foundation's words, vibe guess) and
                   comparison (sims, an 8×8 OKLab ΔE region map, deltas: what to change, most important first)
   metrics.py      the comparer's measures for both: edge hardness, orientation, palette, strokes, grain, pixel grid,
-                  print screen, gradient stops, motion type
+                  print screen, gradient stops, motion type, convergence; staves (a score's five-line combs, systems, bar
+                  lines; analyze only)
   pixelgrid.py    pixel art as data: the art pixels as ASCII, row runs, sprites with their origins
   boxes.py        flat pieces measured: every mark's sub-pixel ink box (for glyph boxes and shape rects), sub-pixel edges
                   along a row or column, the exact colours

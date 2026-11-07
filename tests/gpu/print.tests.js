@@ -1,5 +1,5 @@
 // print.js and image.js on the GPU. Every name starts with "print:" (node tools/test-gpu.mjs --module print).
-import { engine, assert } from './harness.js';
+import { engine, canvas, assert } from './harness.js';
 
 const P = await import('../../lib/engine/print.js');
 const I = await import('../../lib/engine/image.js');
@@ -30,6 +30,7 @@ const mismatches = (a, b) => { let d = 0; for (let i = 0; i < a.length; i++) if 
 const inkIn = (rb, x0 = 0, y0 = 0, x1 = rb.width, y1 = rb.height) => { let s = 0; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const i = (y * rb.width + x) * 4; s += (0.2126 * rb.data[i] + 0.7152 * rb.data[i + 1] + 0.0722 * rb.data[i + 2]) < 0.5 ? 1 : 0; } return s / ((x1 - x0) * (y1 - y0)); };
 const meanInk = (rb, x0 = 0, y0 = 0, x1 = rb.width, y1 = rb.height) => { let s = 0; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) s += 1 - rb.data[(y * rb.width + x) * 4]; return s / ((x1 - x0) * (y1 - y0)); };
 const at = (rb, x, y) => { const i = (y * rb.width + x) * 4; return [rb.data[i], rb.data[i + 1], rb.data[i + 2]]; };
+const f3 = (x) => (+x).toFixed(3);
 const PATTERN = 'let p = i.pos.xy; let v = 0.5 + 0.35 * sin(p.x * 0.11) * cos(p.y * 0.07) + 0.1 * sin((p.x + p.y) * 0.031); return vec4f(vec3f(v * v), 1.0);';
 const lumaAt = (rb, x, y) => { const i = (y * rb.width + x) * 4; return 0.2126 * rb.data[i] + 0.7152 * rb.data[i + 1] + 0.0722 * rb.data[i + 2]; };
 const srgbToLinear = (s) => (s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4));
@@ -529,6 +530,78 @@ export const tests = {
     const neg = await run({ rect: [W, 0, -W, H] });         // a negative width: the same place, mirrored
     assert(neg(2, 4) === 250 && neg(61, 4) === 10, `negative width: left ${neg(2, 4)} right ${neg(61, 4)}, expected 250 | 10`);
     URL.revokeObjectURL(url);
+  },
+
+  async 'print: the image system turns, scales and moves a layer about an origin, exact for quarter turns; drivers turn it; a layer composites premultiplied'() {
+    const W = 48, H = 32, e = await engine(W, H);
+    // a layer (premultiplied, as documents keep them) drawn by srcFs, turned into a cleared target; raw floats back
+    const run = async (opts, srcFs) => {
+      const g = e.beginFrame({ frame: 0, time: 0 });
+      const src = g.texture('layer', { format: 'rgba16float', width: W, height: H });
+      screenPass(g, { name: 'layer', out: src, fs: `@fragment fn fs(i: VSOut) -> @location(0) vec4f { ${srcFs} }` });
+      const out = g.texture('turned', { format: 'rgba16float', width: W, height: H });
+      g.pass('clear', { color: [{ handle: out, clear: { r: 0, g: 0, b: 0, a: 0 } }] }, () => {});
+      I.imagePass(g, src, { out, alpha: 'premultiplied', ...opts });
+      g.pin(out); const rb = e.readback(out, { raw: true }); e.endFrame(g); await e.shaders.check();
+      return rb;
+    };
+    // every texel its own value (r = x / 64, g = y / 64: exact in half floats); a quarter turn must move texels, not blend them
+    const ID = 'return vec4f(floor(i.pos.x) / 64.0, floor(i.pos.y) / 64.0, 0.25, 1.0);';
+    for (const t of [{ rotate: 90, origin: [24, 16] }, { rotate: 180, origin: [24.5, 16.5], offset: [3, -2] }, { rotate: 270, origin: [10, 20] },
+      { rotate: -90, origin: [24, 16] }, { rotate: 450, origin: [24.5, 16.5], offset: [-5, 1] }, { rotate: 0, origin: [0, 0], offset: [5, 4] }]) {
+      const d = await run(t, ID);
+      const n = ((Math.round(t.rotate / 90) % 4) + 4) % 4, [cs, sn] = [[1, 0], [0, 1], [-1, 0], [0, -1]][n], off = t.offset ?? [0, 0];
+      let bad = 0, shown = 0, first = '';
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const u = x + 0.5 - t.origin[0] - off[0], v = y + 0.5 - t.origin[1] - off[1];
+        const tx = Math.floor(t.origin[0] + cs * u + sn * v), ty = Math.floor(t.origin[1] - sn * u + cs * v);   // Rᵀ: the texel this pixel shows
+        const inside = tx >= 0 && ty >= 0 && tx < W && ty < H, want = inside ? [tx / 64, ty / 64, 0.25, 1] : [0, 0, 0, 0];
+        const got = Array.from(d.data.slice((y * W + x) * 4, (y * W + x) * 4 + 4));
+        if (inside) shown++;
+        if (got.some((g, i) => g !== want[i])) { bad++; first ||= `(${x}, ${y}) ${got.map(f3)} want ${want.map(f3)}`; }
+      }
+      assert(bad === 0 && shown > 200, `rotate ${t.rotate} about ${t.origin}${t.offset ? ` offset ${t.offset}` : ''}: ${bad} of ${W * H} pixels are not the exact texel (${shown} shown) ${first}`);
+    }
+    // a 16 × 16 square turned 30° about another point: its area kept, its centre where the turn puts it
+    const BOX = 'let p = i.pos.xy; return select(vec4f(0.0), vec4f(1.0), p.x > 16.0 && p.x < 32.0 && p.y > 8.0 && p.y < 24.0);';
+    const moments = (d) => { let m = 0, mx = 0, my = 0; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const a = d.data[(y * W + x) * 4 + 3]; m += a; mx += a * (x + 0.5); my += a * (y + 0.5); } return [m, mx / m, my / m]; };
+    const [m30, cx30, cy30] = moments(await run({ rotate: 30, origin: [16, 12] }, BOX));
+    const a30 = Math.PI / 6, wantX = 16 + 8 * Math.cos(a30) - 4 * Math.sin(a30), wantY = 12 + 8 * Math.sin(a30) + 4 * Math.cos(a30);
+    assert(Math.abs(m30 - 256) < 2.6 && Math.abs(cx30 - wantX) < 0.05 && Math.abs(cy30 - wantY) < 0.05,
+      `rotate 30 about (16, 12): area ${f3(m30)} (256), centre (${f3(cx30)}, ${f3(cy30)}), want (${f3(wantX)}, ${f3(wantY)})`);
+    // scale 2 about the centre of an 8 × 8 square: 16 × 16, its edges crossing ½ at x 16 and 32
+    const d2 = await run({ scale: 2, origin: [24, 16] }, 'let p = i.pos.xy; return select(vec4f(0.0), vec4f(1.0), p.x > 20.0 && p.x < 28.0 && p.y > 12.0 && p.y < 20.0);');
+    const [m2] = moments(d2);
+    const row = (x) => d2.data[(16 * W + x) * 4 + 3];
+    const cross = (x0) => { for (let x = x0; x < W - 1; x++) if ((row(x) - 0.5) * (row(x + 1) - 0.5) <= 0 && row(x) !== row(x + 1)) return x + 0.5 + (0.5 - row(x)) / (row(x + 1) - row(x)); return NaN; };
+    const left = cross(8), right = cross(24);
+    assert(Math.abs(m2 - 256) < 5 && Math.abs(left - 16) < 0.1 && Math.abs(right - 32) < 0.1, `scale 2: area ${f3(m2)} (256), edges at x ${f3(left)} and ${f3(right)} (16, 32)`);
+    for (const [bad, re] of [[{ rotate: 'x' }, /rotate must be a number/], [{ scale: 0 }, /scale must be a non-zero number/], [{ origin: [1] }, /origin must be \[x, y\]/]]) {
+      let threw = null; try { await run(bad, ID); } catch (err) { threw = err; }
+      assert(threw && re.test(threw.message), `${JSON.stringify(bad)} should fail with ${re}, got ${threw?.message}`);
+    }
+    // a document: a half-covered white box in a layer, turned a quarter more every frame by a driver, moved on frame 3
+    const { pieceFromDocument } = await import('../../lib/engine/document.js');
+    const { runPiece } = await import('../../lib/engine/sketch.js');
+    const doc = { name: 'turn-doc', width: 32, height: 32, fps: 10, loop: 4, seed: 1, background: [0, 0, 0], display: { tonemap: 'none', dither: 0 },
+      systems: {
+        hex: { type: 'shape', into: 'hex', shapes: [{ shape: 'box', rect: [4, 6, 10, 4], fill: [1, 1, 1, 0.5] }] },
+        turn: { type: 'image', src: '@hex', rotate: { driver: 'expr', expr: '90 * frame' }, origin: [16, 16], offset: [{ driver: 'expr', expr: 'frame == 3 ? 2 : 0' }, 0] },
+      } };
+    const api = await runPiece(pieceFromDocument(doc), { canvas: canvas(32, 32), mode: 'capture' });
+    for (let f = 0; f < 4; f++) {
+      const px = await api.pixels(f);
+      const [cs, sn] = [[1, 0], [0, 1], [-1, 0], [0, -1]][f], dx = f === 3 ? 2 : 0;
+      let bad = 0, lit = 0;
+      for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
+        const u = x + 0.5 - 16 - dx, v = y + 0.5 - 16, qx = 16 + cs * u + sn * v, qy = 16 - sn * u + cs * v;
+        const inside = qx > 4 && qx < 14 && qy > 6 && qy < 10, got = px.data[(y * 32 + x) * 4];
+        if (inside) lit++;
+        // linear 0.5 over black shows sRGB 188; a layer's colour multiplied by its alpha again would show 137
+        if (inside ? Math.abs(got - 188) > 1 : got !== 0) bad++;
+      }
+      assert(lit === 40 && bad === 0, `frame ${f} (rotate ${90 * f}${dx ? `, offset ${dx}` : ''}): ${bad} pixels off of ${lit} in the turned box`);
+    }
   },
 
   async 'print: scatter — a fixed shred prints its pattern bit for bit (supersample 1); display space makes a 50 % white shred over black a 50 % display grey; shapes stay in their heap'() {

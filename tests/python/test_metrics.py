@@ -515,6 +515,92 @@ def convergence_finds_a_fan_and_not_staves_or_rings():
     assert M.convergence(1 - rings) is None, "rings converge nowhere"
 
 
+# ---------------------------------------------------------------- staves
+
+def _score():
+    """a synthetic score page (darkness 0..1, H × W) and what is on it: systems side by side, one under them that drifts,
+    a tiny staff of 1 px lines 2 px apart, note heads and stems on the staves, rays crossing a system, and two decoys: nine
+    ruled lines and a four-line group"""
+    H, W = 360, 520
+    ys, xs = np.mgrid[0:H, 0:W].astype(np.float32)
+    ink = np.zeros((H, W), np.float32)
+
+    def hline(x0, x1, yc, w=1.0, slope=0.0):
+        cx = np.clip(np.minimum(xs + 1, x1) - np.maximum(xs, x0), 0, 1)
+        y = yc + slope * (xs + 0.5 - x0)
+        ink[:] = np.maximum(ink, 0.84 * cx * np.clip(np.minimum(ys + 1, y + w / 2) - np.maximum(ys, y - w / 2), 0, 1))
+
+    def vline(xc, y0, y1, w=1.2):
+        cy = np.clip(np.minimum(ys + 1, y1) - np.maximum(ys, y0), 0, 1)
+        ink[:] = np.maximum(ink, 0.84 * cy * np.clip(np.minimum(xs + 1, xc + w / 2) - np.maximum(xs, xc - w / 2), 0, 1))
+
+    def staff(x0, x1, top, s, w=1.0, slope=0.0):
+        for k in range(5):
+            hline(x0, x1, top + k * s, w, slope)
+
+    rng = np.random.default_rng(5)
+    systems = [dict(x=(30, 230), tops=[40.5, 80.5, 120.5], s=6, bars=[30.5, 90.5, 160.5, 229.5]),
+               dict(x=(270, 490), tops=[40.5, 80.5], s=6, bars=[270.5, 380.5, 489.5]),
+               dict(x=(30, 490), tops=[200.5], s=8, bars=[30.5, 489.5], slope=1.2 / 460),
+               dict(x=(30, 250), tops=[260.5], s=2, bars=[30.5, 249.5], w=1.0)]
+    for sy in systems:
+        x0, x1 = sy["x"]
+        for top in sy["tops"]:
+            staff(x0, x1, top, sy["s"], sy.get("w", 1.0), sy.get("slope", 0.0))
+        bot = sy["tops"][-1] + 4 * sy["s"]
+        for b in sy["bars"]:
+            off = sy.get("slope", 0.0) * (b - x0)
+            vline(b, sy["tops"][0] - 0.5 + off, bot + 0.5 + off)
+        if sy["s"] >= 6:                                   # notes: heads on lines and spaces, stems up
+            for top in sy["tops"]:
+                for nx in rng.uniform(x0 + 12, x1 - 12, 7):
+                    if any(abs(nx - b) < 6 for b in sy["bars"]):
+                        continue
+                    ny = top + sy["s"] * rng.integers(0, 9) / 2
+                    head = ((xs + 0.5 - nx) / 3.4) ** 2 + ((ys + 0.5 - ny) / 2.4) ** 2
+                    ink[:] = np.maximum(ink, 0.84 * np.clip((1.15 - head) * 3, 0, 1))
+                    vline(nx + 3.0, ny - 3.5 * sy["s"], ny, 1.0)
+    for k in range(6):                                     # rays crossing the first system
+        hline(0, 240, 10 + 25 * k, 1.2, slope=0.35 + 0.05 * k)
+    for k in range(9):                                     # ruled lines: not a staff
+        hline(300, 480, 300.5 + 5 * k)
+    for k in range(4):                                     # four lines: not a staff
+        hline(30, 200, 310.5 + 6 * k)
+    return (0.94 - ink).astype(np.float32), systems
+
+
+@test
+def staves_fit_combs_systems_and_bars():
+    import analyze
+    img, truth = _score()
+    st = M.staves(img)
+    assert st, "no staves found"
+    got = st["systems"]
+    assert st["count"] == 7 and len(got) == 4, [(g["rect"], g["staves"]) for g in got]
+    for want in truth:
+        g = next((g for g in got if abs(g["rect"][1] - want["tops"][0]) < 1 and abs(g["rect"][0] - (want["x"][0] + 0.5)) < 2), None)
+        assert g, f"no system at x {want['x']}, top {want['tops'][0]}: {[g['rect'] for g in got]}"
+        s, n = want["s"], len(want["tops"])
+        x0, x1 = want["x"][0] + 0.5, want["x"][1] - 0.5
+        rect = [x0, want["tops"][0], x1 - x0, want["tops"][-1] + 4 * s - want["tops"][0]]
+        drift = want.get("slope", 0.0) * (x1 - x0)
+        mid = (x0 + x1) / 2 - want["x"][0]
+        rect[1] += want.get("slope", 0.0) * mid                 # the reported top is the staff's at its middle
+        assert g["staves"] == n and abs(g["spacing"] - s) < 0.1, (g, want)
+        assert all(abs(a - b) < tol for a, b, tol in zip(g["rect"], rect, (0.6, 0.35, 1.2, 0.5))), f"rect {g['rect']} want {[round(v, 2) for v in rect]}"
+        assert len(g["bars"]) == len(want["bars"]) and all(abs(a - b) < 0.6 for a, b in zip(g["bars"], want["bars"])), f"bars {g['bars']} want {want['bars']}"
+        near(g["drift"], drift, 0.4, f"drift of the system at {want['x']}")
+    assert not any(290 <= g["rect"][1] <= 345 for g in got), "ruled lines or a four-line group read as a staff"
+    # nothing to find: a blank page, ruled paper
+    assert M.staves(np.full((200, 300), 0.94, np.float32)) is None
+    ruled = np.full((200, 300), 0.94, np.float32)
+    ruled[10:190:8, 10:290] = 0.2
+    assert M.staves(ruled) is None, "ruled paper is not a staff"
+    # the trace says it in the staff generator's words
+    hint = " | ".join(analyze.measure_hints({"staves": st}))
+    assert "7 five-line staves in 4 systems" in hint and '"shape": "staff"' in hint and "staves.systems" in hint, hint
+
+
 @test
 def boxes_measure_marks_and_edges_to_a_fraction_of_a_pixel():
     import boxes as B
