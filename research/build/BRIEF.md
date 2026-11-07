@@ -34,6 +34,32 @@ Only when the searches come back empty for the reference's core process (or for 
 which cannot be inline) do you make a plugin. Write down every search you ran and what it returned in your result file:
 a plugin whose result file shows no search, or a search that found the thing, is removed.
 
+## Going down to the atoms: your own rules, emitters and shades (rare, and allowed)
+The bottom of the pyramid is open to you. Most references never need it: the foundation has 47 rules, 10 emitter shapes
+with 6 velocity modes, 7 shades, 22 generators and 37 finishing passes, and the templates combine them. But when three
+searches find nothing for the reference's core process (a researcher's verdict of `partly` or `not-yet` with a tag like
+`particles-on-sdf`, `lit-beads`, `smoke-choreography` is the usual sign), you write the atom yourself. It is rare; it is
+not forbidden; a reference that needs it and gets a stand-in instead is the worse outcome.
+- **A rule** is one WGSL snippet with a phase and its numbers: `{ phase: 'update', doc, params: { k: 1 }, wgsl: 'p.vel +=
+  … * R.k * dt;' }`. The composer (`lib/engine/rules.js`, read its header) gives you `p` (pos, vel, life, color, aux, misc,
+  kind), `R.name` for every param (live, no recompile), `$name` for private locals, `dt`, `F.time`, `rnd`, and the noise and
+  sdf helpers. Phases: `emit` (once at birth, after the emitter placed it), `update` (every frame), `neighbor` (`pre` /
+  `each` / `post` with `params.radius`: flocking, pressure, interaction), `death`, `post` (constraints after the step).
+  `node tools/library.mjs show rules/curl` and `show rules/vortexRing` print real ones; `plugins/rule/sway/` is the
+  worked example of one as a plugin.
+- **An emitter of your own is an `emit`-phase rule.** The engine's emitter shapes are a fixed set (point, sphere, shell,
+  disc, ring, box, line, torus, texture, cone); a new place of birth is a rule that runs at birth and moves `p.pos` where
+  you want it: onto a distance function, a height field, a path, a lattice, the frilled skin of a shape (`morph`'s `shapeDistance`
+  helpers are there), with `p.vel`, `p.color`, `p.life` set to match. That is how "grains on an arbitrary surface" gets built.
+- **A shade** is how one particle's pixels look (`fn shade(p: Particle, uv: vec2f, depthFade: f32) -> vec4f`): a lit bead,
+  a cross, a ring, a streaked grain. Shades, generators and system types cannot be inline, so they are always plugins.
+- **Inline first, plugin when it will be needed again.** A one-off rule lives inside the piece (`{ "rule": { "phase",
+  "params", "wgsl" } }` in the document, or `"file:rule.wgsl"`), costs nothing and needs no gate. The moment the same rule
+  would serve a second reference, or the researcher's gap tag names it, it becomes a plugin (`node tools/plugins.mjs new
+  rule/<name> …`, the design note, one test, `check --gpu`), so the next bot finds it in the library in vermilion.
+- Every loop bounded, every number a param (not a literal), one line of doc that says when to reach for it. Changing the
+  foundation's own rules is never the answer: replace by name through a plugin's `"replaces"` only with the reason written down.
+
 ## Your batch
 Your prompt names your lane and your batch (`research/build/lanes/<vibe-slug>.json`, items by `order`). Each item carries
 its feasibility verdict: `verdict` (now / close / partly / not-yet), `expected` (0–100 by eye, what a 30-minute build was
@@ -89,8 +115,8 @@ is a result, not a failure.
   `by_eye` is your honest 0–100: would someone who knows the reference accept this as a recreation (100 a facsimile, 90 near
   one, 70 the same piece with visible differences, 50 the right process but the composition or content off, 30 only the vibe).
 
-## Using the reference itself   [DECISION PENDING — the integrator confirms the policy before the first wave]
-Default policy: you may take geometry and content from the reference (traced lines and masks, transcribed pixels, the
+## Using the reference itself   (the policy approved with this brief, 2026-11-08)
+You may take geometry and content from the reference (traced lines and masks, transcribed pixels, the
 reference's own photograph or footage as a source layer) as the manual's side door, while every process (paper, toner,
 dither, motion, light, shading) stays the engine's. Record what you took in `piece.json` as `"source": ["reference: traced
 mask of the figure", …]` and in the result file's `source`, so a score with borrowed content is never mistaken for a process

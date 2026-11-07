@@ -1,4 +1,4 @@
-# The build run: structure, bots and waves (proposed 2026-11-07, waiting for the user's check)
+# The build run: structure, bots and waves (approved by the user 2026-11-08; wave 1 is a 3-bot test, see the end)
 
 Everything a bot reads is `BRIEF.md` (this folder). This file is for the user and the integrator: how the run is cut.
 
@@ -57,6 +57,28 @@ they should). The run of the collection is re-cut from what wave 1 shows.
 | pixel craft | arena-4351144 (100, the house sheet) | arena-4351174 (74, the woven-rug pixel art) | — |
 | scan & relief | arena-1240484 (84, Agnes Martin's Gratitude, framed) | arena-3923764 (60, Maria Lai's thread on photocopy) | arena-1965622 (52, folded walls, a 3D render) |
 
+## The launch prompt (what each bot is started with; the brief holds the rest)
+```
+You are build bot <lane>-<shift> (your name for everything you sign: "by": "<lane>-<shift>") in the UI Max project,
+working folder C:\Users\ASUS\Documents\Claude\UI-Design. Your lane is <vibe> and your batch is these <n> references, in
+this order: <arena-ids>. Their verdicts, processes and nearest templates are in research/build/lanes/<vibe-slug>.json.
+
+Read research/build/BRIEF.md first and follow it exactly. Then read docs/engine-for-bots.md ("The loop you work in",
+"Choosing", "By vibe: where to start" for <vibe>, and the system sections your vibe uses) and the <vibe> rows of
+docs/vibes.md. Then run node tools/library.mjs list --vibe "<vibe>" once, so you know what the library already holds
+for your lane before the first reference.
+
+Per reference: the verdict file, the library search three ways, reuse before making, the loop in its box, the result
+file as soon as the box ends. What the library lacks you make as a plugin or a template, tagged bot-made with your
+name, through the tools and their gates. When nothing in the library carries the reference's core process (rare: a
+partly or not-yet verdict is the usual sign), you may go down to the atoms and write your own rule, emitter (an
+emit-phase rule) or shade, inline first and as a plugin when it will be needed again, as the brief says. The rules in
+the brief are hard: the GPU tools only, your own folders only, git read-only, a refused command is final.
+
+Finish with research/build/reports/<lane>-<shift>.md and a final message of at most 12 lines: per reference the by-eye
+score against its prediction, what you added to the library, the report's path.
+```
+
 ## What the user decides before wave 1
 1. The brief (`BRIEF.md`): its emphasis (library first, make your own only after), the time box, what is saved.
 2. The structure: 13 lanes by vibe, shifts of 7, 8 at a time; wave 1 as the check wave of 13 × 3.
@@ -64,6 +86,15 @@ they should). The run of the collection is re-cut from what wave 1 shows.
    transcribe and use the reference's own photograph with `"source"` recorded; real people and products stay stand-ins.
 4. Who reviews plugins: the gate is mechanical (`plugins check`); the integrator reviews between waves; bots use their own
    plugins at once without waiting.
+
+## As approved (2026-11-08): wave 1 is a test of three bots
+The user approved the brief and the structure with one change: before the 13-bot check wave, three bots run as a test,
+three lanes, each on its lane's first three references (the wave-1 picks). The operator session (Fox) starts them as
+viewable Claude Code sessions nested under it, titled `Bot 1: <vibe>` with the vibe in two or three words, in the main
+checkout (no worktrees: the GPU lock, the library and the result files are shared, and the integrator commits). Suggested
+three, one of each character: `Bot 1: Paper & Ink` (the biggest lane), `Bot 2: Dust & Smoke` (the atom-level path: its
+references need rules and emitters of their own), `Bot 3: Noir Line` (the reuse path: templates carry it). The 13-bot
+check wave and the shifts follow what the test shows.
 
 ## Where things land
 - pieces `sketches/<family>/<id>-<name>/`, templates `recipes/`, plugins `plugins/`, notes `library/notes/`
