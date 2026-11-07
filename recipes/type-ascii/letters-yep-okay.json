@@ -139,6 +139,8 @@
   "vibe": [
    "type as matter"
   ],
+  "origin": "foundation",
+  "by": "build 2026-11-04",
   "reference": "arena-9601242",
   "note": "Kinetic warped type with an echo, as data: a glyphs system writes the set text as a distance layer (output 'distance'), one warp step pushes it through a windowed noise whose strength rides a keys driver and draws 32 copies at earlier field times (lag in seconds of the clock) behind it in ground-blue and red bands, so the warp's history reads as contour stripes; edges stay crisp at any magnification without a re-sharpening trick. H's hand-written shader, reproduced as one post step. What does not: the original twists each row like a ribbon (spines of mirrored letters, fine stripes everywhere reading dark purple); a 2D noise warp swirls instead. text3d's deform (twist about each word column's vertical axis) with sliced side stripes has that process but turns whole rows, so the block narrows into spindles: sketches/demo/letters-twist. Change: amp [x, y] and freq for the warp's character, lag x copies for the echo's depth, band for stripe width, blur for the screen's softness.",
   "verified": "2026-11-04",

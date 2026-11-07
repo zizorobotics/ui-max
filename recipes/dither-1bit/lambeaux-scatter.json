@@ -210,6 +210,8 @@
   "vibe": [
    "1-bit & stipple"
   ],
+  "origin": "foundation",
+  "by": "build 2026-11-04",
   "reference": "arena-5152581",
   "note": "A heap of shreds thrown on black, a new throw every frame (reseed frame, 25 throws at 12.5 fps): one scatter system instead of an inline shader. 700 shapes: ragged rect blocks (5-75 px), slivers, splinters (45 % fly out of the heap, 3-8 px wide and pointed, mostly sideways), a few long strips, torn rags (some flat grey), and 5 % blocks cut from a dithered photograph (fill.image, bayer and grain screening the photo: curved forms and gradients). Fills from the <pattern> bank (checker, bayer, diamonds, bricks, crosses, rules45 and rules-45, grain, gradient, cloud) at 1-2 px per bit, jittered 10 % so bits come out irregular; half the sheets print the negative, 30 % are stencils (only the white bits land), 60-100 % opaque, composed in display values (the greys of the gif). One fixed dashed strip at y 268 in every throw. 2 x 2 samples a pixel. By eye still swatches more than rags: the reference is busier and whiter in the core. Needs the scatter system type (lib/engine/scatter.js; registered in document.js).",
   "verified": "2026-11-04",

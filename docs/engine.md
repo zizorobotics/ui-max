@@ -131,7 +131,16 @@ lib/engine/
   curves.js       graphCurve (value curves), pathCurve (stroke paths), corners, fit, sample, easeCurve: pure, node-tested
   inputs.js       Inputs (live / script / replay snapshots), inputUniforms, analyseAudio, analyseAudioFile
   guard.js        Guard (budgets per tier, watchdog, device-loss limit), BudgetError, BUDGETS, checkLoops (WGSL)
+  plugins.js      bot-made additions in plugins/<kind>/<name>/: validatePlugin (shape, bounded loops), installPlugin (registers
+                  rules, shades, effects, generators, system types with their modules), loadPlugins (a document's "plugins": [...])
+plugins/          the plugins themselves (plugin.json, index.js, DESIGN.md, test.mjs, example/); rule/sway is the worked example
+library/          the library: index.json + index.data.js (generated), index.html (the page), curated.json (vibes, importance and
+                  "when" for every foundation atom), notes/ (free notes per entry), previews/ (small pictures of templates and plugins)
 tools/
+  library.mjs     the library index over the engine's source, recipes/ and plugins/: build, search, list, show, check, previews
+  plugins.mjs     new (a plugin folder from a stub, refusing names the library has), check (the gate: manifest, design note,
+                  definitions, the plugin's test, the example; --gpu captures it), list
+  thumb.py        a small preview PNG from a frame (PIL)
   serve.mjs       static server + live reload (SSE on file change)
   preview/        the preview tool page: load any piece, params, timeline, profiler overlay
   capture.mjs     headless capture on the real GPU (puppeteer-core) → PNG frames → ffmpeg
@@ -189,7 +198,7 @@ search is one flat loop). Keep both. Never test device loss with `about:gpucrash
 
 ## Status
 
-Built and tested on the RTX 5090: 192 GPU tests and 129 unit tests green (`npm test` also runs the 36 python tests: the comparer's 23 and the handwriting capture's 13). Demos: `particle-field` (code piece), `sdf-eye`,
+Built and tested on the RTX 5090: 194 GPU tests and 139 unit tests green (`npm test` also runs the 36 python tests: the comparer's 23 and the handwriting capture's 13). The library (`node tools/library.mjs check`) indexes 170 atoms, 35 templates and 1 plugin. Demos: `particle-field` (code piece), `sdf-eye`,
 `ink-fluid`, `lit-tube`, `physarum` (document), `_template` (document), and per system: `strokes-wire`, `strokes-motion`,
 `strokes-ring-wave`, `strokes-score`, `strokes-lettering` (document), `strokes-text-score`, `strokes-text-elements`, `strokes-hand-taste` (two captured hands), `paper-sheet`, `chrome-showcase`, `letters-*`, `stipple-form`, `dither-kernels`,
 `collage-board`, `print-*`, `finish-*`, `smoke-*`, `systems-*`, plus the recreations behind each recipe (`*-doc` runs a

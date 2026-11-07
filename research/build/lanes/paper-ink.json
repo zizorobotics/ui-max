@@ -1,0 +1,2915 @@
+{
+ "vibe": "paper & ink",
+ "slug": "paper-ink",
+ "count": 84,
+ "wave1": [
+  "arena-1205181",
+  "arena-2226792",
+  "arena-6854185"
+ ],
+ "verdicts": {
+  "now": 20,
+  "close": 38,
+  "partly": 25,
+  "not-yet": 1
+ },
+ "mean_expected": 64.9,
+ "items": [
+  {
+   "id": "arena-1205181",
+   "dir": "collection/arena/diagrams-of-thought/1205181-screen-shot-2017-08-19-at-4-39-52-pm-png",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "now",
+   "expected": 88.0,
+   "confidence": "high",
+   "level": "foundation",
+   "what": "Screenshot of a paper figure: in a double-line frame, three thick black rings round a small circle 'S', labelled S+1 to S+3, tiny opposed arrow pairs crossing the borders; a five-line justified Arial caption.",
+   "process": "Concentric rings drawn with a thick pen round a centre, each border crossed by a pair of small opposed arrows, framed and captioned in a word processor.",
+   "systems": [
+    "shape: three rings (ring, width ~4 px) and the small centre circle; the frame as a thick box stroke plus a thin inner box",
+    "strokes: four short arrow pairs (arrow end, arrowFill) at the upper left",
+    "glyphs: Times New Roman for S, S+1..S+3 (~6 px); Arial caption, align justify, maxWidth; measured boxes, gamma srgb",
+    "display flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-1205181.json",
+   "notes": "Rings are off-centre by a pixel or two; measure each ring's outer edge with boxes.py line h / v rather than assuming concentric. The arrows are 3-4 px heads: arrowSize small, filled.",
+   "wave": 1,
+   "order": 1
+  },
+  {
+   "id": "arena-2226792",
+   "dir": "collection/arena/notations-graphic-scores/2226792-42ed4ada94b07a0f1aa5a3eb94e4fa807d727ca5",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 66.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Roland Kayn's Allotropie score reproduced small: grey pointed spires, each filled with fine horizontal staff lines and black note dots, rise from and hang below a long horizontal rule; rows numbered 1-6 in groups v, x, y, z down the left; a two-line caption below.",
+   "process": "Staff lines ruled only where notes fall and trimmed to pointed silhouettes, so the bursts across the rows stack into a mirrored skyline of grey spires, printed small in an LP insert.",
+   "systems": [
+    "strokes generate: hatch angle 0, spacing ~1.6 px, opacity ~0.45, clipped to the spire polygons (a list of rings, even-odd)",
+    "strokes dots: black note dots scattered inside the spires by a script (denser near the axis)",
+    "strokes: the long horizontal rule, the short bracket marks (t'') and ladder ticks; strokes text or glyphs: row digits and v x y z",
+    "glyphs: the caption in an Arial stand-in (bold name, regular rest) on measured boxes",
+    "post: paper (invert, white, faint grain); display: flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "region-trace"
+   ],
+   "blocker": "tracing a dozen irregular silhouettes by eye; their outline is the whole composition",
+   "verdict_file": "research/feasibility/items/arena-2226792.json",
+   "notes": "The grey is not a tint: it is dense horizontal hairlines. Hatch clipped to the spires gives it exactly; set the spacing from a zoom (about 1.5-2 px at 343 px wide). The caption is readable printed text (Roland Kayn, score for Allotropie, ...): set it, do not stand in. Small picture: keep pens under 1 px and opacity low.",
+   "wave": 1,
+   "order": 2
+  },
+  {
+   "id": "arena-6854185",
+   "dir": "collection/arena/diagrams-of-thought/6854185-1957-walt-disney-flywheel",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 58.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Walt Disney Productions' 1957 hand-lettered chart: about 40 arrows tie boxes (TV, MUSIC, 16mm FILMS, MERCHANDISE LICENSING, PUBLICATIONS, Disneyland, COMIC STRIPS ...) to a central bulb-lit marquee 'CREATIVE TALENT of STUDIO THEATRICAL FILMS', each arrow lettered along its length with its verb phrase; small Mickey, Donald, Pluto and Tinker Bell drawings perch on the boxes; cream paper with faint show-through.",
+   "process": "A draughtsman's chart in pen: boxes, ruled arrows converging on a marquee, every arrow's verb hand-lettered in capitals along the shaft and turned with it, studio cartoon spot drawings added, printed on cream stock.",
+   "systems": [
+    "strokes: boxes and the marquee (double outline with bulb dots), ~40 arrows as straight or gently curved paths with arrow: 'end' (some both), ~1.6 px",
+    "strokes text: ~45 verb phrases written with hands/tests/disney-chart.json on boxes measured with the scan turned back, angle = each arrow's angle; box titles with the same hand, larger; 'Disneyland' as a script stand-in",
+    "strokes: the eight character spots as small stand-in line drawings (or left as small blank perches)",
+    "post: paper (invert, cream tone, fibre, faint show-through of reverse text); display: flat"
+   ],
+   "start_from": [
+    "taste-rings-hands"
+   ],
+   "missing": [
+    "figure-drawing",
+    "joined-script",
+    "rotated-box-measure",
+    "text-on-path"
+   ],
+   "blocker": "authoring volume: ~45 turned phrases in a captured hand, plus character spots that can only be stand-ins",
+   "verdict_file": "research/feasibility/items/arena-6854185.json",
+   "notes": "This reference has a captured test hand (hands/tests/disney-chart.json, pen capitals ~9.6 px cap, 70 by eye; a region recreation sketches/hands-test/disney-top scored 0.78). Capture again with more lines before writing. Most arrows converge on the marquee: place it first. The marquee's bulbs are a dotted double outline.",
+   "wave": 1,
+   "order": 3
+  },
+  {
+   "id": "arena-1205184",
+   "dir": "collection/arena/diagrams-of-thought/1205184-screen-shot-2017-08-19-at-4-37-42-pm-png",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "now",
+   "expected": 88.0,
+   "confidence": "high",
+   "level": "foundation",
+   "what": "Screenshot of a paper figure 'Perception of a Square': a square 'Object' sends three arrows to a circle 'Brain'; below a rule, the square becomes a fan of rotated copies ringed by curved arrows, 'Past' and 'Present' beneath; a Times caption.",
+   "process": "The same small sketch drawn twice across a rule; below, the square is redrawn as a stack of rotated copies so time is added by repetition.",
+   "systems": [
+    "shape: boxes (stroke only), the lower one with repeat { count, rotate }; circles for 'Brain'; the rule as a box",
+    "strokes: three-arrow groups (arrow end, arrowFill), two curved arrows round the stack (arc paths with arrow end)",
+    "glyphs: Times New Roman Bold small labels and quoted 'Past' / 'Present'; Times caption on measured boxes, gamma srgb",
+    "display flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-1205184.json",
+   "notes": "Count the rotated squares in the stack (about six) and their step angle; repeat about the box's own centre. A screen render: no paper, gamma srgb.",
+   "wave": null,
+   "order": 4
+  },
+  {
+   "id": "arena-1912104",
+   "dir": "collection/arena/notations-graphic-scores/1912104-imaginary-music11-gif",
+   "kind": "gif",
+   "family": "line-geometry",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "now",
+   "expected": 88.0,
+   "confidence": "high",
+   "level": "foundation",
+   "what": "Scan of a printed page: three five-line staves form a large empty triangle, crossing at each corner where small clusters of note heads sit on the overlapping lines; caption '11. Összefonódott ötös hangzat'.",
+   "process": "Three straight staves are ruled as the sides of a triangle and notes are set only where two staves cross, then the page is printed and scanned to 1-bit.",
+   "systems": [
+    "strokes: staff generator x3 (rect from the trace for the bottom staff: [22.5, 289.82, 437, 22.75], spacing 5.69; the two diagonals as the same item turned with rotate about a corner origin, ~55° and ~130° from the trace's orientation)",
+    "strokes dots: ~10 tilted filled ellipses (size [w, h], angle) at the crossings, stems as short paths",
+    "glyphs: Arial caption on its measured box (ö, ó are in Arial)",
+    "post: threshold (exactly two colours)",
+    "display flat, dither 0"
+   ],
+   "start_from": [
+    "fan-notes"
+   ],
+   "missing": [],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-1912104.json",
+   "notes": "Trace by the file-path form of analyze.py: still, 1-bit, strokes 1.17 px (p10 1.02), straight share 0.975, orientation peaks at 0°, 55°, 130°. Only the bottom staff is fitted as a comb (staves.systems); measure the diagonals' end points with boxes.py and turn copies of the same staff. Lines overshoot the crossings by a few px at each corner.",
+   "wave": null,
+   "order": 5
+  },
+  {
+   "id": "arena-195580",
+   "dir": "collection/arena/graphic-notation/195580-url-7-jpeg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "now",
+   "expected": 87.0,
+   "confidence": "high",
+   "level": "foundation",
+   "what": "Pen drawing of a score page: a box labelled 'BB' holds twelve black dots; five straight lines in five dash patterns (solid, dotted, dashed, dot-dash, long dash) cross it, each with the same hand-lettered letter at both ends: A, D, F, O, S.",
+   "process": "A composer rules five lines across a box of dropped dots with a straightedge, each in its own dash pattern, and letters both ends of each line by hand.",
+   "systems": [
+    "strokes: the box (closed path); five systems, one per dash pattern (dash is per system: [ ] solid, [1, 3] dotted, [6, 4] dashed, [8, 3, 1, 3] dot-dash, [10, 4] long dash), each line from its measured end points",
+    "strokes dots: twelve filled discs at measured centres, size ~5 px",
+    "strokes text: the ten end letters and 'BB' in a hand captured with tools/hand.py (each letter appears twice) or style hand with jitter, on measured boxes",
+    "post: paper (white, light bleed)"
+   ],
+   "start_from": [
+    "fan-written"
+   ],
+   "missing": [],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-195580.json",
+   "notes": "Everything is measurable: line ends by boxes.py, dot centres, dash lengths counted off the scan. Only two instances per letter, so a captured hand will lean on the base style; letters are simple capitals at ~10 px, so style 'hand' with low jitter is a fine stand-in.",
+   "wave": null,
+   "order": 6
+  },
+  {
+   "id": "arena-1205218",
+   "dir": "collection/arena/diagrams-of-thought/1205218-screen-shot-2017-08-19-at-4-51-26-pm-png",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "now",
+   "expected": 86.0,
+   "confidence": "high",
+   "level": "foundation",
+   "what": "Scan of a 1975 journal page: a line graph of probability of response against time per picture on a log scale, a solid four-point run and a dashed four-point run overlapping side by side, open circle markers; italic margin caption, sans caption below.",
+   "process": "A plotted graph ruled in ink: axes and ticks, points as open circles, one group joined solid and the other dashed so the runs overlap instead of joining, lettered with spaced capitals.",
+   "systems": [
+    "strokes: axes and ticks (paths), the solid run (path), the dashed run (own system, dash), open circle markers (circle generator, r ~2 px)",
+    "glyphs: y values and x values, the rotated y title and x title in a wide-spaced bold sans (Arial Bold with letterSpacing), Palatino Linotype Italic margin caption, Arial caption and running head; measured boxes",
+    "post: paper light or display flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-1205218.json",
+   "notes": "Read each point off the axes (log x: 125, 167, 250, 333, 500, 1000, 2000) and measure the pixel positions with boxes.py; markers are hollow. The y title is rotated 90° counter-clockwise: measure its box with the scan turned back.",
+   "wave": null,
+   "order": 7
+  },
+  {
+   "id": "arena-1548651",
+   "dir": "collection/arena/diagrams-of-thought/1548651",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "now",
+   "expected": 86.0,
+   "confidence": "high",
+   "level": "recipe",
+   "what": "Pen drawing in a hand-drawn frame: three nested off-centre circles with leader lines to felt-pen capitals, three lines of backslanted handwriting underneath about taste and pretension.",
+   "process": "A felt pen draws three nested rings freehand, rules a leader to each label, and the writer letters the capitals and writes the rule between rings in their own hand.",
+   "systems": [
+    "recipe taste-rings-hands as is: strokes rings and leaders, strokes text with the two hands captured from this picture (taste-rings-caps, taste-rings-lower), every word on its measured box and baseline",
+    "post: paper",
+    "display flat"
+   ],
+   "start_from": [
+    "taste-rings-hands"
+   ],
+   "missing": [],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-1548651.json",
+   "notes": "This is the calibration reference itself: measured 86 by eye (compare 0.949, region 0.923 after the capture fixes). A build bot should only re-run the recipe; remaining differences are letter instances (the hand's picks), not process.",
+   "wave": null,
+   "order": 8
+  },
+  {
+   "id": "arena-670775",
+   "dir": "collection/arena/notations-graphic-scores/670775-tumblr-obe84jfo7g1sn9lg7o1-400-jpg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "now",
+   "expected": 86.0,
+   "confidence": "high",
+   "level": "recipe",
+   "what": "Printed diagram of the four elements: a square with a diamond inscribed on its side midpoints; AIR, FIRE, EARTH, WATER at the corners in capitals set diagonally, Hot, Dry, Cold, Fluid (moist) at the midpoints in a bold old-style serif, side labels turned along the edges.",
+   "process": "A letterpress line block: ruled square and inscribed diamond, labels set in bold old-style type and turned to the corners, printed and scanned.",
+   "systems": [
+    "recipe four-elements-written as is: strokes figure (square and diamond, ~2.3 px, miter joins), the nine labels written with strokes text (architect, serif: true, nib { angle -30, contrast 0.5 }, pen 1.6 px) on boxes measured with the scan turned back, angle 45 / -45 / 90",
+    "post: paper (as in the recipe); display: flat"
+   ],
+   "start_from": [
+    "four-elements-written",
+    "four-elements"
+   ],
+   "missing": [
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-670775.json",
+   "notes": "This is the calibration easy reference: both recipes were built on it (four-elements 0.918 with Times labels, four-elements-written 0.915 with written labels). A build bot reuses one and spends its time on the labels' weight. Trace (collection): two colours #ffffff / #090909, edges 0.74, strokes ~2.8 px (2.1-4.9), concentric about (200, 192).",
+   "wave": null,
+   "order": 9
+  },
+  {
+   "id": "arena-1205162",
+   "dir": "collection/arena/diagrams-of-thought/1205162-screen-shot-2017-08-19-at-4-30-40-pm-png",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "now",
+   "expected": 84.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Screenshot of two PDF figures: dashed arrows bursting from one point under a zigzag mountain horizon with a yellow spark, and the same burst on a runway in perspective beside a hangar; Times Bold captions.",
+   "process": "A draughtsman sets the heading point and rules dashed arrows out of it with a straightedge, longer toward the bottom, over a few plain contour lines.",
+   "systems": [
+    "strokes: rays generator from the measured origin (angles with per-ray reach), arrow end, dash, one system per figure",
+    "strokes: polylines for the mountain horizon, runway edges and the hangar's arcs and box",
+    "shape: a small yellow star with a little feather for the spark",
+    "glyphs: Times New Roman Bold captions on measured boxes, gamma srgb",
+    "display flat"
+   ],
+   "start_from": [
+    "fan-notes",
+    "four-elements"
+   ],
+   "missing": [],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-1205162.json",
+   "notes": "Run the analyzer's convergence (file-path form with -o) to get each burst's origin and ray angles exactly; fan-notes shows rays from a convergence. The dash pattern is one per strokes system (dashA/dashB are system uniforms), so the arrows and the solid contours are separate systems. A screen render: gamma srgb, no paper.",
+   "wave": null,
+   "order": 10
+  },
+  {
+   "id": "arena-1205179",
+   "dir": "collection/arena/diagrams-of-thought/1205179-screen-shot-2017-08-19-at-4-40-01-pm-png",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "now",
+   "expected": 84.0,
+   "confidence": "high",
+   "level": "foundation",
+   "what": "Screenshot of a paper figure: inside a shadowed frame, two tone-pattern trees from N3 through N2 and N1 to eight tone numbers, split by a thick black bar; small Times labels and a justified Arial caption below.",
+   "process": "Two trees ruled as straight segments from each node to its children, the same eight leaves in two orders, boxed in a word processor frame and captioned.",
+   "systems": [
+    "strokes: straight node-to-node segments (paths), width ~1 px",
+    "shape: the thick bar (box), the frame (box stroke) and its grey offset shadow (box with feather)",
+    "glyphs: Times New Roman for N1-N3, the tone numbers with their primes and the two pattern titles; Arial caption, align justify, maxWidth; all on measured boxes, gamma srgb",
+    "display flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-1205179.json",
+   "notes": "All straight lines from node to node: measure the node points with boxes.py and the trees are exact. The leaf labels are ~6 px typeset Times (a font is right here, unlike handwriting). The caption is Arial (a Helvetica-like screen face) justified over three lines.",
+   "wave": null,
+   "order": 11
+  },
+  {
+   "id": "arena-78464",
+   "dir": "collection/arena/graphic-notation/78464-treatisepage75-jpg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "now",
+   "expected": 84.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Cardew's Treatise page 75: one thick line crosses the page; thin horizontal strokes branch off it and jog up or down in right-angled steps, a column of five small rings, a chain link, two circles at the left (one heavy with a diagonal); two empty staves and the page number below.",
+   "process": "A ruling pen drawing one spine and thin track lines that peel off it, step at right angles and merge back, like a switching yard; offset-printed with faint show-through.",
+   "systems": [
+    "strokes: the thick spine (~2.5 px), ~20 thin polylines with right-angle jogs (join miter), the small rings as circles, the chain link as two small ellipses, the two left circles (one ~2.5 px) with the diagonal and hook lines",
+    "strokes generate: staff rows 2, lines 5, no clef; text: the page number 75 in a hand-style stand-in",
+    "post: paper (invert, white, very faint show-through); display: flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "line-art-vectorize"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-78464.json",
+   "notes": "Sparse and rectilinear: every element is a polyline or circle; measure end points with boxes.py line h|v. Thin lines are ~1 px at full ink, the spine and the heavy circle ~2.5 px. The faint ghost marks are show-through: keep them very light or leave them out.",
+   "wave": null,
+   "order": 12
+  },
+  {
+   "id": "arena-1205163",
+   "dir": "collection/arena/diagrams-of-thought/1205163-screen-shot-2017-08-19-at-4-30-09-pm-png",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "now",
+   "expected": 82.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Screenshot of a PDF figure 'Construction of a Hologram': triple arrows of laser light from both sides, three bars of plane waves, a slab plate fronted by stacked wave arcs, a tiny prism and ring as the scene, Times Bold labels.",
+   "process": "A diagram drawn in a word processor's drawing layer: each kind of light gets its own stock mark (triple arrows, bars, stacked arcs) set around one shaded slab, then rendered to screen.",
+   "systems": [
+    "strokes: three-arrow groups (paths with arrow end + arrowFill), three bars, the turned object-wave arrows",
+    "strokes: rows of cup arcs (arc generator or short paths) in front of the plate",
+    "shape: the plate as two polygons (face and edge), grey-blue fill with a dark outline; ring + dot and a small polygon prism for the scene",
+    "glyphs: Times New Roman Bold labels on measured boxes, 'Object Wave' rotated about its box",
+    "display flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-1205163.json",
+   "notes": "A screen render of a PDF: gamma srgb on glyphs, shapes and strokes, no paper. Labels are ~8 px Times Bold, legible, so glyphs on boxes fit them closely. Measure the plate's two faces with boxes.py colours; the arcs are small and many (3 rows of 3), so place them with an each formula over i.",
+   "wave": null,
+   "order": 13
+  },
+  {
+   "id": "arena-1205183",
+   "dir": "collection/arena/diagrams-of-thought/1205183-screen-shot-2017-08-19-at-4-39-12-pm-png",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "now",
+   "expected": 82.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Screenshot of a journal figure: a red wire cube under a blue cone with circled corners wired by leader arrows to four vertex labels and on to a green ring 'Object Label'; below, the same red corners scattered loose and wired the same way.",
+   "process": "A wire cube drawn in a drawing tool, its corners circled and wired to typed labels; the lower row copies just the corner marks, scattered, keeping every wire.",
+   "systems": [
+    "strokes: red cube edges and the scattered red corner marks (short polylines), blue cone lines, black leader lines with arrow end, small circles (circle generator) on the corners",
+    "shape: the green ring (ellipse stroke)",
+    "glyphs: Times New Roman Bold labels, Bold Italic column heads and running head, on measured boxes, gamma srgb",
+    "display flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-1205183.json",
+   "notes": "Four inks (red, blue, black, green) on white, a screen render: gamma srgb. Labels are ~6 px Bold Times, legible; the leader lines converge on two points (the ring's left side): measure their ends with boxes.py.",
+   "wave": null,
+   "order": 14
+  },
+  {
+   "id": "arena-2078931",
+   "dir": "collection/arena/notations-graphic-scores/2078931-6b0c53c95e2a8369-jpg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "now",
+   "expected": 82.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Cardew's Treatise page: thin tilted ellipses on a thick ruled line, a tall oval tied by parallel lines to a tilted pair, a grid-filled circle, small boxes and brackets, then ovals growing longer and flatter into one long arc; two empty staves below.",
+   "process": "A draughtsman's pen with compass, ellipse template and ruler on white card: one heavy rule, thin ellipses turned on it, a ruled cross-hatch cut to a circle, the page printed by offset.",
+   "systems": [
+    "strokes: the heavy rule (~3 px line), ~12 ellipses and arcs as circle items with radius [rx, ry], rotate and start/end, the parallel tie lines, boxes and brackets as polylines (~1 px, opacity ~0.85)",
+    "strokes generate: hatch cross: true clipped to a circle polygon for the gridded disc (ticks run just past its edge)",
+    "strokes generate: staff rows 2, lines 5, no clef, for the two empty staves (lighter ink)",
+    "post: paper (invert, white tone, faint fibre)",
+    "display: flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "line-art-vectorize"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-2078931.json",
+   "notes": "Everything is a primitive the strokes system has: ellipses turned with rotate about their centre, partial arcs with start/end, the grid as hatch cross clipped to a circle polygon. The last long arc hooks back down at its left end: draw it as a smooth path, not an ellipse. Staves: the staff generator, ink lighter than the drawing. Keep the large empty middle of the page empty.",
+   "wave": null,
+   "order": 15
+  },
+  {
+   "id": "arena-674134",
+   "dir": "collection/arena/notations-graphic-scores/674134-slack-imgs-com-jpeg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "op & warp"
+   ],
+   "verdict": "now",
+   "expected": 82.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Penrose diagram: a diamond on its tip filled with a curved grid that pinches into all four corners, labelled TIMELIKE INFINITY, SPACELIKE INFINITY, DISTANT FUTURE, DISTANT PAST, DISTANT SPACETIME and 'LIGHTLIKE INFINITY'; a PHOTON RAY arrow climbs at 45 degrees; italic time and space axes outside.",
+   "process": "Endless flat spacetime squeezed into a closed diamond by a conformal map (arctan of t + r and t - r), so lines of constant time and constant place bunch toward the corners; drawn as a clean line figure with sans labels.",
+   "systems": [
+    "strokes: the grid generated by a script from the exact map, T = atan(t + r) + atan(t - r), R = atan(t + r) - atan(t - r), for ~9 constant-t and ~9 constant-r curves, scaled into the diamond, width ~0.9 px",
+    "strokes: the diamond's edges (dense where the curves converge), the photon arrow (arrow: 'end'), the axes with arrows",
+    "glyphs: the labels in an Arial stand-in on measured boxes; time and space in a bold italic serif",
+    "post: paper (invert, white), slight JPEG softness (blur 0.3); display: flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "param-curve"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-674134.json",
+   "notes": "The grid is a known formula, not a drawing: generate it and it lands exactly. Count the curves on the picture (constant-t curves bow up and down, constant-r curves bow left and right) and set the spacing in t and r to match where they cross the middle. Labels are a plain sans: Arial on boxes reads as the original.",
+   "wave": null,
+   "order": 16
+  },
+  {
+   "id": "arena-78459",
+   "dir": "collection/arena/graphic-notation/78459-218917459-640-jpg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "now",
+   "expected": 82.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Cardew's Treatise page: under a ruled line numbered 2, 8, 3, two overlapping circles hold a bass clef, two flats and a note; a thick bent line and short staff lines run out of them into open brackets; a shallow arc mid-page, crossing hairlines top right; two empty staves below.",
+   "process": "A draughtsman's ink drawing with compass and ruler: a circle as a window onto a scrap of ordinary notation, its lines leaving the circle as bare strokes and brackets; offset-printed.",
+   "systems": [
+    "strokes: the top rule, two circles (one thin, one with a heavy arc), the thick bent line (~3 px, round corner), the short staff lines and the bracket polylines, the shallow arc, the crossing hairlines",
+    "strokes text: {bass}, two {flat} and a note head (dot plus stem) inside the circle on the staff grid; the numbers 2, 8, 3 in a serif stand-in",
+    "strokes generate: staff rows 2, lines 5, no clef, for the empty staves",
+    "post: paper (invert, white); display: flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "line-art-vectorize"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-78459.json",
+   "notes": "Few elements, all primitives: the lettering's music signs ({bass}, {flat}) sit on a cap height of one staff, so size them to the circle's little staff. The heavy line turns a rounded corner (smooth: 'corners' with a small tension). Leave the page's wide white space.",
+   "wave": null,
+   "order": 17
+  },
+  {
+   "id": "arena-1205164",
+   "dir": "collection/arena/diagrams-of-thought/1205164-screen-shot-2017-08-19-at-4-30-46-pm-png",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "now",
+   "expected": 80.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Screenshot of a PDF page: a grey square with an ellipse beside an ellipse of tilted dashes, a justified Times paragraph about strobing a wire cube, and two red wire cubes on black spin axes with blue spin arrows, one crisp and one warped.",
+   "process": "A word-processed page: a paragraph set justified in Times between two drawn figures, the second cube's straight edges redrawn as wobbling curves to show what strobing out of phase does.",
+   "systems": [
+    "shape: grey box with outline, black ellipse ring",
+    "strokes: the tilted-dash ellipse as many short paths along an ellipse with an each rotate formula over i",
+    "strokes: red cube edges (paths), the warped cube as smoothed paths with a wave offset, black axes, blue elliptical spin arrows with arrow end",
+    "glyphs: Times New Roman paragraph (align justify, maxWidth), Bold captions, Bold Italic labels, on measured boxes, gamma srgb",
+    "display flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "text-layout-control"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-1205164.json",
+   "notes": "Everything is legible, so it is transcription, not stand-ins: the paragraph (~80 words) set in Times New Roman, justified. A '\\n' marks a paragraph end, so a forced break is not justified: set each line as its own glyphs item on its measured box if wrapping differs. The warped cube is authoring by eye (smooth: 'smooth' with a few offset points per edge).",
+   "wave": null,
+   "order": 18
+  },
+  {
+   "id": "arena-1205213",
+   "dir": "collection/arena/diagrams-of-thought/1205213-screen-shot-2017-08-19-at-4-48-34-pm-png",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "now",
+   "expected": 80.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Scan of a journal figure: a flowchart of flat labelled boxes round a white 3D cube 'hypothesis generator', ripples 'sensed reality' below, a drawn martini glass 'objects explored', and a diagonal 'qualia' arrow leaving top right; a serif caption.",
+   "process": "A flowchart ruled with a technical pen: flat boxes, one cube drawn in perspective at the core, concentric ellipses for the world, one drawn object, all lettered in the journal's serif and printed.",
+   "systems": [
+    "shape: rounded boxes (box with radius, stroke only), the vertical 'rules' box, concentric ellipse rings for the ripples",
+    "strokes: cube edges, straight and curved arrows (arrow end, arrowFill), the martini glass as a few paths and an ellipse, the diagonal arrow",
+    "glyphs: Times New Roman (Baskerville stand-in) labels and caption on measured boxes; 'r u l e s' stacked",
+    "post: paper (low fibre; a light scan) or display flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-1205213.json",
+   "notes": "Every mark is a ruled line, an ellipse or a box; the martini glass is five strokes. The italic 'flagging the present?' runs along the diagonal arrow: rotate the glyphs box. The top line of body text is cut off by the crop.",
+   "wave": null,
+   "order": 19
+  },
+  {
+   "id": "arena-2079155",
+   "dir": "collection/arena/notations-graphic-scores/2079155-0d5e011bdc9f277fcf08612a8746ea06-jpg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "op & warp"
+   ],
+   "verdict": "now",
+   "expected": 80.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Cardew's Treatise page 42: dozens of parallel lines enter from the left in a rounded tip, pass a vertical bar with three small boxes, then swell into a wide flare around one thick line; two empty staves and the page number below, on cream paper.",
+   "process": "A ruling pen drawing one bundle of parallel lines whose spacing is held tight at a gate and then let out, so the bundle flares like a field of flow; offset-printed on cream stock.",
+   "systems": [
+    "strokes: ~40 lines generated by a script as y_k(x) = centre + k * spacing(x) (spacing tight until the gate, then a smooth flare), starts staggered on a half-circle for the rounded tip, a few lines broken and ending early",
+    "strokes: the thick centre line (~2.5 px), the gate bar with three small boxes, the short heavy strokes upper left",
+    "strokes generate: staff rows 2, lines 5, no clef; text: the page number 42 in a serif stand-in",
+    "post: paper (invert, cream tone #efe9dc, faint fibre)",
+    "display: flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "line-bundle"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-2079155.json",
+   "notes": "The flare is a formula, not a drawing: the bot should fit spacing(x) to the outer lines at three or four x positions and generate everything. Line ends on the right are ragged (they stop at a slanted front), the left tip is rounded. Lines are about 1 px, the centre one heavier. Check the right-hand ends are not cut square.",
+   "wave": null,
+   "order": 20
+  },
+  {
+   "id": "arena-2634235",
+   "dir": "collection/arena/design-data-visualization-infographics/2634235-front-theoryartpract-d7e3c6669313ebd34d3",
+   "kind": "image",
+   "family": "line-geometry",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "flat editorial"
+   ],
+   "verdict": "now",
+   "expected": 80.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Book cover: about 30 thin black arrows, straight and curved, crossing each other in every direction over burnt-orange speckled paper; one dashed curve, a vertical line with a small bump, two arrows ending in tiny loops; no words.",
+   "process": "A diagram drawn with ruling pen and French curves, stripped of every box and label so only its arrows remain, printed in one black ink on coloured cover stock.",
+   "systems": [
+    "strokes: ~30 paths through 2-6 measured points each, smooth: 'corners' with tension for the curves, width ~1.8 px, arrow: 'end' with arrowSize ~22 and arrowAngle ~20 (open V heads)",
+    "strokes: the dashed curve in its own system with dash [7, 6]; small circles at the two looped arrow tips; the bump on the vertical line as a short arc",
+    "post: paper (invert, tone burnt orange ~#c0602e, ink #1b1712, fibre and fine noise for the stock's speckle)",
+    "display: flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "line-art-vectorize"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-2634235.json",
+   "notes": "Arrowheads are open Vs, long and narrow, in the shaft's pen: the strokes arrow options give them. Crossings must run straight through (trace each arrow end to end before writing points). The paper is an even burnt orange with fine light speckle: paper's fibre and noise, no vignette.",
+   "wave": null,
+   "order": 21
+  },
+  {
+   "id": "arena-78465",
+   "dir": "collection/arena/graphic-notation/78465-treatisepage017-png",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "now",
+   "expected": 80.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Photo of Cardew's Treatise page 17: a bundle of four parallel lines bends up from lower left, runs right with staggered ends and a sharp hook, and arches over a circle; staggered short rules around it, a faint grey diamond showing through the paper; two empty staves and the page number.",
+   "process": "A ruling pen moving four parallel lines as one flexible ribbon that keeps its spacing through a smooth corner and over a circle, printed on grey stock and photographed under uneven light.",
+   "systems": [
+    "strokes: the four-line bundle as four offset paths (a script offsets one spine by k x spacing; smooth corners), ends staggered, the hook as a short sharp turn",
+    "strokes: the circle, the long top rule, the staggered short rules; faint show-through (the diamond and its hatching) at opacity ~0.1",
+    "strokes generate: staff rows 2, lines 5, no clef; text: the page number 17",
+    "post: paper (invert, grey tone ~#d8d6d0, light: { angle, amount } for the photographed falloff, fibre); display: flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "line-bundle"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-78465.json",
+   "notes": "Photographed, not scanned: grey paper with a light falloff (paper's light option), slightly soft edges. Offsetting a smooth spine gives the bundle exactly; drawing four free curves by eye drifts apart at the corner. The show-through diamond is a faint large square turned 45 deg at right.",
+   "wave": null,
+   "order": 22
+  },
+  {
+   "id": "arena-1205217",
+   "dir": "collection/arena/diagrams-of-thought/1205217-screen-shot-2017-08-19-at-4-51-19-pm-png",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "1-bit & stipple"
+   ],
+   "verdict": "close",
+   "expected": 76.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Scan of a 1975 journal page: 'The Visual Field for Both Eyes', a polar chart of rings 10-90 and spokes every 10 degrees inside a dashed oval, grey stipple on both flanks, the shared centre white; italic margin note, sans caption, running head.",
+   "process": "A polar grid ruled in ink, the two eyes' limits drawn over it, the area only one eye sees screened with a stipple tint, and degree numbers lettered round the rim.",
+   "systems": [
+    "strokes: rings generator (radii measured), rays generator (36 spokes, reach per ray), the dashed oval (ellipse, dash, own system), the thick binocular outline (two traced smooth paths), the centre dot",
+    "shape: the two flank regions filled grey into a layer; finish system: stipple on that layer (blue-noise pen dots)",
+    "glyphs: ~40 degree numbers, each on its own box rotated to the rim (positions computed by the bot); Palatino Linotype Italic margin note; Arial caption and running head",
+    "post: paper light (a clean scan) or display flat"
+   ],
+   "start_from": [
+    "fan-notes",
+    "four-elements"
+   ],
+   "missing": [
+    "line-tracing",
+    "text-on-path"
+   ],
+   "blocker": "authoring time: ~40 rotated rim numbers and the stipple boundary",
+   "verdict_file": "research/feasibility/items/arena-1205217.json",
+   "notes": "Palatino Linotype is installed and matches the italic margin note. The rim numbers run 10-90 twice and 100-170 down the sides, each turned to the radius. The stipple is grey fine dots, densest at the outer edge: drive stipple tone by a radial gradient on the flank fill.",
+   "wave": null,
+   "order": 23
+  },
+  {
+   "id": "arena-1456716",
+   "dir": "collection/arena/notations-graphic-scores/1456716-us-6-938-209-b2",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 76.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Patent drawing FIG. 39 of US 6,938,209 B2: a square crossed by dashed arrowed axes Still-Active and Rhythm-Melody holding ten overlapping freehand outlines around groups of adjectives, reference numerals with leader lines, the patent header turned 90 degrees.",
+   "process": "A patent draughtsman lays two dashed axes over a square, draws a freehand closed outline round each cluster of emotion words, letters them with a CAD stroke font and adds numbered leaders.",
+   "systems": [
+    "strokes: ten closed smooth paths (smooth: 'smooth', ~10 points each) for the territories, the frame, dashed axes in their own system with arrow both, curved leaders for 703/704/730 with an open arrow",
+    "strokes text: style architect, jitter 0, for the ~25 label lines, axis words and numerals, each on its measured box; 'FIG. 39' slanted with nib",
+    "glyphs: Times New Roman Bold header rotated 90° (or strokes text serif)",
+    "post: paper light (a clean black scan) or threshold"
+   ],
+   "start_from": [
+    "four-elements-written"
+   ],
+   "missing": [
+    "line-tracing"
+   ],
+   "blocker": "authoring volume: ten outlines plus ~25 measured label boxes in 30 minutes",
+   "verdict_file": "research/feasibility/items/arena-1456716.json",
+   "notes": "Large and clean (1802x1344): every word is legible, so it is transcription, and the CAD lettering is close to the architect style (upright single-stroke capitals and lowercase, an even pen ~3 px at this scale). Outlines cross each other freely; draw each as its own closed path, max blend.",
+   "wave": null,
+   "order": 24
+  },
+  {
+   "id": "arena-195590",
+   "dir": "collection/arena/graphic-notation/195590-cage-jpg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 76.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Small scan (350x237) of a Cage score on graph paper: two systems of about twenty-five thin horizontal bars of different lengths, each opened by a short vertical tick, stepping down the rows; tiny handwritten marks below them, a column of letters at the left, one tall vertical line.",
+   "process": "Graph paper is the clock: each sound is a thin bar ruled along a row and measured in squares, opened by a tick, and the bars step down the rows like a staircase.",
+   "systems": [
+    "strokes: grid generator at the measured pitch (grey, light), a heavier rule every system",
+    "strokes: ~25 bars as paths snapped to grid rows and columns, each with its opening tick and the small flag hooks; the tall vertical line",
+    "strokes text style hand: the left letter column and the marks under the bars (stand-ins at ~4 px)",
+    "post: paper (grey-white photocopy, slight blur)"
+   ],
+   "start_from": [
+    "fan-notes"
+   ],
+   "missing": [
+    "tiny-writing",
+    "low-res-source"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-195590.json",
+   "notes": "Everything snaps to the grid: measure the grid's pitch and origin once (boxes.py line h / v on a clean row and column), then every bar is cell coordinates. Draw at the source size.",
+   "wave": null,
+   "order": 25
+  },
+  {
+   "id": "arena-559816",
+   "dir": "collection/arena/creative-coding-1529913592/559816-f03-no-stop-city70-jpg",
+   "kind": "image",
+   "family": "line-geometry",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 74.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Archizoom's No-Stop City typewriter drawing (1970): rows of typed short dashes, dots and tiny circles run edge to edge on grey-white paper, with small boxed grid codes at even steps; about 30 thick black S-curves and hooks lie loose on top.",
+   "process": "A typewriter repeating a few keys into an endless grid (dash rows, dot and o rows, a boxed coordinate every few columns), then thick curves drawn over it with a circle template, ignoring the rows.",
+   "systems": [
+    "strokes: the typed rows as short vertical lines (~1 x 7 px) on a grid by a script, with per-strike jitter in position (±0.3 px) and opacity (0.6-1) like a typewriter; dots and tiny circles in their rows",
+    "shape + glyphs: the boxed codes as small stroked boxes with stand-in typed codes (Consolas / Courier New at ~4 px) every n columns and rows",
+    "strokes: ~30 thick curves (width ~3 px, round caps) each as a chain of circle arcs (start / end) or a smooth path through measured points",
+    "post: paper (invert, grey-white tone, faint grain); display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "typewriter-strike",
+    "line-art-vectorize",
+    "tiny-writing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-559816.json",
+   "notes": "The grid is a rule: measure the row pitch and the column pitch once (dash rows alternate with dot / o rows) and generate it. The curves are made of circular arcs of two or three radii (a circle template), so arcs fit them better than free splines. The codes are typed mirrored-looking small labels in boxes: their spacing (every ~145 px) matters more than their letters.",
+   "wave": null,
+   "order": 26
+  },
+  {
+   "id": "arena-1141185",
+   "dir": "collection/arena/notations-graphic-scores/1141185-fig015-02-gif",
+   "kind": "gif",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 72.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Scanned 1-bit book figure: a wire egg-shaped torus, solid in front and dashed behind, arrowed loops through a centre dot 'Beginning/End', a dot 'Here & Now', a key 'Time' / 'Space'.",
+   "process": "A technical pen draws a hollow egg and its loops in perspective, solid where seen and dashed where hidden, a letraset sans labels it, and the page is copied to 1-bit.",
+   "systems": [
+    "strokes: circle generator ellipses for the shell, equator and top opening; ~15 traced loop paths, solid and dashed (dash) segments, arrow end + arrowFill split at each mid-curve head",
+    "strokes dots for 'Beginning/End' and 'Here & Now'",
+    "glyphs: Arial on boxes measured with boxes.py (Helvetica stand-in), gamma srgb",
+    "post: threshold (the scan is exactly 2 colours)",
+    "display flat, tonemap none, dither 0"
+   ],
+   "start_from": [
+    "four-elements",
+    "four-elements-written"
+   ],
+   "missing": [
+    "line-tracing",
+    "mid-path-arrows",
+    "typeface-missing"
+   ],
+   "blocker": "authoring ~15 freehand 3D loops by eye, each switching solid to dashed where it goes behind",
+   "verdict_file": "research/feasibility/items/arena-1141185.json",
+   "notes": "Trace taken with the file-path form of analyze.py (the arena-id form ignores -o and writes into collection/). Single frame, exactly #ffffff/#000000, strokes median 1.59 px (p90 3.1: the heavier front loops), wobble 0.36 (steady pen, little tremor). End with threshold so edges come out 1-bit like the scan. The dashes are hand-inked: uneven dash lengths; tremor + a dash list of 4 pairs helps.",
+   "wave": null,
+   "order": 27
+  },
+  {
+   "id": "arena-2226798",
+   "dir": "collection/arena/notations-graphic-scores/2226798-1ebe8c664bf81515b67ff9aad9c4c779d1fb91de",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 72.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Klaus Huber's 'Ascensus' as one circle like a moon map: small rings, starbursts, hatched strokes and dotted wandering lines inside; three instrument rules stop at the rim lettered A and D; a dashed arc B and a dash-dot line C cross it; a German caption below.",
+   "process": "A technical pen with compass and templates drawing events as craters, rays and dotted paths inside one ruled circle, instrument lines ending at its rim, lettered with a stencil and printed in a book.",
+   "systems": [
+    "strokes: the circle (~1.5 px), the six instrument rules, the dashed arc B (dash system) and dash-dot line C (dash [8, 3, 1, 3]) in their own systems",
+    "strokes: dotted wandering lines as smooth paths with dash [0.1, 3.5] and round caps; small rings as circle items; starbursts as rays around a ring; short hatched patches with hatch in small polygons; the cigar as a polygon with hatch; a scribble for the stippled oval",
+    "strokes text: A B C D in architect capitals, Fl. Vcl. Klav. and 'attacca' small; glyphs: the caption in an Arial stand-in on measured boxes",
+    "post: paper (invert, warm white, light fibre); display: flat"
+   ],
+   "start_from": [
+    "four-elements-written"
+   ],
+   "missing": [
+    "line-art-vectorize",
+    "show-through"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-2226798.json",
+   "notes": "A dotted line is a dash with a near-zero on length and round caps: the dots stay round at any angle. Dash style is per system: one system each for dashed, dash-dot and dotted. The caption is readable German text: set it in Arial on its boxes (two lines plus the cut-off third). The paper is warm (yellowed print).",
+   "wave": null,
+   "order": 28
+  },
+  {
+   "id": "arena-592833",
+   "dir": "collection/arena/notations-graphic-scores/592833-image-s2-l01-038-jpg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 72.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Small printed diagram: twelve italic capitals (A, B, C, E, L, M, N, O, R, S, U, X) scattered down a tall page, joined by about thirty thin curved lines that loop and cross, each with one open arrowhead partway along.",
+   "process": "A transition graph drawn with French curves: each allowed move from letter to letter is one long curve with a single arrowhead set mid-line, the letters set in italic book type.",
+   "systems": [
+    "strokes: ~30 smooth paths (smooth: 'smooth', 4-6 measured points each), width ~0.8 px, opacity ~0.9",
+    "strokes: the mid-line arrowheads, by splitting each curve at its arrow (first part arrow: 'end', arrowSize ~5, arrowAngle ~25) or by small V paths placed on the tangent by a script",
+    "glyphs: the twelve letters in a Times italic stand-in on measured boxes (or strokes text serif with slant)",
+    "post: paper (invert, white); display: flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "mid-arrow",
+    "line-art-vectorize"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-592833.json",
+   "notes": "Small picture (320 x 456): hairlines under 1 px at full ink read right. Every curve starts and ends at a letter; trace each one end to end before writing points, crossings are where bots swap curves. Arrowheads are open and small.",
+   "wave": null,
+   "order": 29
+  },
+  {
+   "id": "arena-1449744",
+   "dir": "collection/arena/notations-graphic-scores/1449744-1-perceptron-manual-1960-e1507627803236",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 70.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Scan of a 1960 technical figure 'Organization of the Mark I Perceptron': two dotted plates in perspective, loose crossing wires through a column of small circles to eight staggered 1/0 boxes R1-R8, braces and dimension brackets lettered with a Leroy guide.",
+   "process": "A draughtsman rules the units in straight rows and columns, then draws the wires freehand and crossing, and letters every label with a Leroy template and a technical pen.",
+   "systems": [
+    "strokes: the two slabs (polygon outlines with edge thickness), their dot grids (dots at skewed grid points), the circle column (circle generator), ~40 wires as smooth paths between measured end points (seeded control points if not traced)",
+    "shape: the eight 1/0 boxes (box stroke, divider)",
+    "strokes: the brace over S-units, the dimension brackets with ticks and arrow ends",
+    "strokes text: style architect, jitter 0, pressure 0 for every label and the figure title, on boxes from boxes.py; R1-R8 subscripts as their own boxes",
+    "post: paper (light fibre, grey ink of a 1960 print)"
+   ],
+   "start_from": [
+    "four-elements-written",
+    "fan-written"
+   ],
+   "missing": [
+    "line-tracing"
+   ],
+   "blocker": "the wire tangle: forty crossing curves placed by eye",
+   "verdict_file": "research/feasibility/items/arena-1449744.json",
+   "notes": "The lettering is a Leroy lettering guide, exactly what strokes text style 'architect' is: use it, not a font. Wire end points sit on the plates' dots and the circle column: measure those first, then each wire is a smooth path with 2-3 interior points. The scan is grey-black on white, slight blur: paper with low bleed.",
+   "wave": null,
+   "order": 30
+  },
+  {
+   "id": "arena-195578",
+   "dir": "collection/arena/graphic-notation/195578-cage-score2-jpg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 70.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Small scan (320x240) of a Cage score page: two systems of eight numbered lanes, long thin wedges pointing left or right each tagged with a tiny handwritten abbreviation, hatched blocks in lane 8, a vertical line at the top right.",
+   "process": "Every sound is ruled as a thin wedge on one of eight numbered lanes, its taper the swell or fade, tagged with a pencilled abbreviation, and the page is photocopied.",
+   "systems": [
+    "strokes: lane lines (paths per lane, measured y), lane numbers in strokes text style hand",
+    "shape: ~40 thin triangles (polygon) or strokes paths with taper for the wedges, on boxes measured with boxes.py",
+    "strokes: hatch generator in lane 8 rects; the vertical line",
+    "strokes text style hand: stand-in abbreviations at ~3 px cap height on their boxes",
+    "post: paper (grey-white, light bleed)"
+   ],
+   "start_from": [
+    "fan-written"
+   ],
+   "missing": [
+    "tiny-writing",
+    "low-res-source"
+   ],
+   "blocker": "the tiny handwritten tags (stand-ins), and the low resolution",
+   "verdict_file": "research/feasibility/items/arena-195578.json",
+   "notes": "Mostly geometry: wedges are long thin triangles whose wide end shows direction; measure each wedge's box and point side. At this size the result should be drawn at 320x240 (not upscaled) so stand-in tags blur the way the scan's do.",
+   "wave": null,
+   "order": 31
+  },
+  {
+   "id": "arena-195586",
+   "dir": "collection/arena/graphic-notation/195586-url-4-jpeg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 70.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Pen drawing of a score page: beside the label 'AY', two treble and two bass clefs on short staves joined by double-headed arrows, then dozens of small rectangles lying flat or standing up, overlapping in one block, each holding a handwritten digit.",
+   "process": "Sound events are drawn as numbered rectangles with a ruler and pen, laid over each other like a street plan, with a small key of clefs and range arrows at the left.",
+   "systems": [
+    "shape: ~60 boxes with white fill and black stroke drawn in order so later boxes hide earlier lines, on measured rects",
+    "strokes text: a digit in each box, hand captured from the sheet (digits recur many times) or style hand; 'AY' likewise",
+    "strokes: four short staves (staff generator), strokes text {treble} {bass} clefs, double-headed arrows (arrow both)",
+    "post: paper (white, light bleed)"
+   ],
+   "start_from": [
+    "fan-written"
+   ],
+   "missing": [
+    "line-tracing"
+   ],
+   "blocker": "authoring ~60 rectangles and their stacking order by eye",
+   "verdict_file": "research/feasibility/items/arena-195586.json",
+   "notes": "White-filled boxes drawn in order give the occlusion seen in the picture (lines stop at the box in front). Digits are ~8 px handwritten; the clefs are drawn small and loose, so a broad-nib lettering clef is close.",
+   "wave": null,
+   "order": 32
+  },
+  {
+   "id": "arena-195588",
+   "dir": "collection/arena/graphic-notation/195588-cage-1-jpg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 70.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Scan of a printed score page (Cage, Ryoanji, percussion): 'RYOANJI' and 'JOHN CAGE' at the top, about twenty single-line staves each filled with evenly spaced small notes and rests, bar lines at uneven places with tiny numbers above them.",
+   "process": "A percussion part is engraved on one-line staves holding only quarter notes and rests at even spacing, broken by bar lines wherever the count changes, so the page reads as a raked field of ticks.",
+   "systems": [
+    "strokes: staff generator with lines 1, rows ~20, gap measured, bars one list per row (x positions from boxes.py), the opening repeat sign",
+    "strokes: notes generator on the same layout, music per row with q and qr tokens at step 0, stem up (picked with pick if not transcribed)",
+    "glyphs: title in Times New Roman (light roman capitals), 'JOHN CAGE' small caps, tiny bar numbers",
+    "post: paper (white, light) or display flat"
+   ],
+   "start_from": [
+    "fan-notes"
+   ],
+   "missing": [
+    "notation-transcription",
+    "tiny-writing"
+   ],
+   "blocker": "transcription of the note/rest sequence in 30 minutes at 282x400",
+   "verdict_file": "research/feasibility/items/arena-195588.json",
+   "notes": "Run analyze (file-path form, -o) to see whether staves.systems fits one-line staves (it fits five-line combs; likely not): measure the row pitch by hand on a clean column. Even spacing means a fixed advance per symbol, independent of duration: check how notes spaces quarters vs rests.",
+   "wave": null,
+   "order": 33
+  },
+  {
+   "id": "arena-2226666",
+   "dir": "collection/arena/notations-graphic-scores/2226666-25abb42d90fcabbf-jpg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "op & warp"
+   ],
+   "verdict": "close",
+   "expected": 70.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Printed score page 18: a frequency scale 100-1300 up the left and time marks below; rows of thin black horizontal spindles and wedges crowd the upper half and thin out to a few long needles lower right; faint grey show-through.",
+   "process": "Every tone drawn as one black spindle placed by pitch and time, its loudness envelope drawn as thickness (swell, peak, fade), the page printed by offset on thin paper.",
+   "systems": [
+    "strokes: ~150 spindles, each a 3-4 point path with per-point pressure (0 at the ends, 1 at the peak) and width = the measured thickness; positions from boxes.py's mark boxes converted by a small script (rows snap to the scale's pitches)",
+    "strokes: the two axes with tick marks; glyphs or strokes text: the axis numbers (small italic digits) and the page number 18",
+    "glyphs: show-through as faint mirrored stand-in staves and text, blurred, at low opacity",
+    "post: paper (invert, off-white, faint fibre)",
+    "display: flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "shape-transcription",
+    "show-through"
+   ],
+   "blocker": "the dense upper-left cluster where spindles merge: measuring them one by one",
+   "verdict_file": "research/feasibility/items/arena-2226666.json",
+   "notes": "A spindle is a pen with pressure: [[x0, y, 0], [xp, y, 1], [x1, y, 0]] with butt caps, so the tips come to a point. Many are wedges (peak at one end). Rows sit on the frequency scale's ticks: snap y to them. Lower right the needles are long and very thin, swelling only at their right end.",
+   "wave": null,
+   "order": 34
+  },
+  {
+   "id": "arena-375286",
+   "dir": "collection/arena/graphic-notation/375286",
+   "kind": "image",
+   "family": "line-geometry",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "op & warp"
+   ],
+   "verdict": "close",
+   "expected": 70.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Framed hand-drawn chart on graph paper: nine vertical columns of a dozen thin coloured lines, every row numbered in tiny ink; small squares in a rainbow cycle step in and out along each column, tracing chains of lenses and diamonds with pale tints inside and stacking into rainbow bars where paths cross; an eight-colour key top right.",
+   "process": "A counted score executed by hand: per numbered row, coloured squares step one cell sideways and bounce at the column's edges, colour cycling through eight felt pens, the lines between them tinted, on graph paper.",
+   "systems": [
+    "strokes generate: grid (cols and rows at the paper's cell, very pale green-grey) for the graph paper",
+    "strokes: per column ~12 vertical lines in their pens (blue, red, green ...) at opacity 0.6; shape polygons with opacity ~0.15 for the pale lens tints",
+    "shape: the stepping squares (~8 px boxes) generated by a script per column: offset(row) = a triangle wave with the column's period and phase, colour = palette[(row + k) % 8]; or a pixels system with where rules per column",
+    "strokes text: tiny row numbers as hand-style stand-ins down each column's left edge; the key's squares and its two handwritten lines",
+    "shape: the white frame and mat; post: paper (white, faint fibre); display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "tiny-writing",
+    "rule-reading"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-375286.json",
+   "notes": "This is a rule, so write the rule: a triangle-wave offset per column and a colour index cycling per row; do not place squares one by one. Columns differ in period (long lenses in 1, 3, 6; short diamonds in 2, 5, 8) and the ninth column is shorter and starts lower. Where two walkers cross they stack into a short rainbow bar: that falls out of the rule if both are drawn.",
+   "wave": null,
+   "order": 35
+  },
+  {
+   "id": "arena-195587",
+   "dir": "collection/arena/graphic-notation/195587-url-3-jpeg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 69.0,
+   "confidence": "high",
+   "level": "recipe",
+   "what": "Scan of a printed score page (Cage, Imaginary Landscape No. 3): four blocks of percussion staves under the lettered title and signature, hundreds of straight black hairlines running from one point beside the title to note heads in every block.",
+   "process": "Every note is tied by a ruled hairline to one pin beside the title, so the score becomes a fan of strings over a lettered, engraved percussion part.",
+   "systems": [
+    "recipe fan-written as is: staff and notes generators from the trace's staves.systems with a percussion clef per staff, the fan as rays from the trace's convergence, ray ends as dots, title block, headings and annotations written with strokes text architect style on measured boxes",
+    "post: paper"
+   ],
+   "start_from": [
+    "fan-written",
+    "fan-notes"
+   ],
+   "missing": [
+    "notation-transcription",
+    "tiny-writing"
+   ],
+   "blocker": "notation content: rhythms are picked unless transcribed",
+   "verdict_file": "research/feasibility/items/arena-195587.json",
+   "notes": "Judged from the calibration record, not by re-reading its trace. The calibration reference for paper & ink: measured 66 (fan-notes) and 69 (fan-written, 0.913, region 0.793) by eye. A build bot should re-run fan-written and spend its time only on transcription if anything.",
+   "wave": null,
+   "order": 36
+  },
+  {
+   "id": "arena-1791815",
+   "dir": "collection/arena/early-ascii-art-in-brooklyn-daily-eagle-1873-74/1791815-the-brooklyn-daily-eagle-sat-feb-15-1873",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "type as matter"
+   ],
+   "verdict": "close",
+   "expected": 68.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Microfilm scan of an 1873 newspaper column under 'CHINA, GLASSWARE, &c.': one sentence runs down the page with every phrase printed five times in centred bold capitals, short rules between groups, slivers of neighbouring columns at both edges.",
+   "process": "A compositor sets each phrase of one advertising sentence five times in the same small bold capitals, centred, with a short rule between groups, and the page is printed letterpress and later microfilmed.",
+   "systems": [
+    "glyphs: ~105 centred lines generated by the bot (each phrase x5), Georgia Bold or Century as the stand-in for the period bold capitals, measured line pitch; the drop-cap 'DECORATED' and the heading on their own boxes",
+    "shape: short rules between groups, column rules at both edges",
+    "glyphs: stand-in tiny body text for the cropped neighbouring columns",
+    "post: paper (bleed 0.6, dry 0.3, noise) then a slight blur and a contrast curve for the microfilm grey"
+   ],
+   "start_from": [
+    "talk-normal",
+    "telescope-copy"
+   ],
+   "missing": [
+    "typeface-missing",
+    "letterpress-wear",
+    "tiny-writing"
+   ],
+   "blocker": "the period typeface and the microfilm wear: the structure itself is trivial as data",
+   "verdict_file": "research/feasibility/items/arena-1791815.json",
+   "notes": "Generate the line list with a script (phrase list x5, a rule after each group) rather than typing 105 items. Lines are centred on one axis; group pitch is constant. The scan is microfilm: soft grey, speckle, a vertical crease at the right; no colour.",
+   "wave": null,
+   "order": 37
+  },
+  {
+   "id": "arena-309229",
+   "dir": "collection/arena/graphic-notation/309229-3c31dd53e2356ed0d228bdd0cd3f99b7-jpg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 68.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Stegall's graphic score Dappled Fields (1967): black and outlined squares, circles and triangles in many sizes, spiky ink starbursts along the top and right, rows of squiggles with arrow ends in the centre, thick diagonal bars and small zigzag clusters, with a small-caps caption.",
+   "process": "Six stock marks (square, circle, triangle, starburst, squiggle, bar) stamped and inked filled or open in many sizes, each kind gathered in its own zone, printed in one black.",
+   "systems": [
+    "shape: ~90 squares, circles and triangles (box, circle, ngon n 3 with rotate) filled black or stroked ~1.5 px, sizes and centres from boxes.py's mark boxes",
+    "shape: the thick diagonal bars as rotated boxes or capsules; strokes: the thin diagonal lines with their tiny text",
+    "strokes generate: waves (short wavelength) for the ~25 squiggles, each with an arrowhead at one end and a small square or circle at the other; zigzag clusters as short vertical strokes",
+    "shape star (n 18-30, inner 0.3-0.5) with edge zigzag and jitter for the ~16 spiky starbursts, or strokes rays with taper around a filled core",
+    "glyphs: the caption in a serif small-caps stand-in plus italic title; display: flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "shape-transcription",
+    "ink-splat"
+   ],
+   "blocker": "volume of marks to place; the starbursts are approximations",
+   "verdict_file": "research/feasibility/items/arena-309229.json",
+   "notes": "Zones matter more than single marks: triangles lower left, squares and circles centre and lower right, bursts along the top and right, squiggles in a wedge in the middle. The bars are solid and thick (~6 px). The tiny text along the thin diagonals is a texture line: a dotted or hand-style stand-in is fine.",
+   "wave": null,
+   "order": 38
+  },
+  {
+   "id": "arena-704954",
+   "dir": "collection/arena/graphic-scores-and-experimental-notation/704954-geometric-chess-notation",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 68.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Scanned sheet: a key at left swaps six chess pieces for black shapes (dot, triangle, square, an L called 'Rangle', star, cross) plus special symbols; at right 'The Evolution of Chess Notation' sets one 1900 game in four columns, descriptive, algebraic, figurine and geometric, over three small boards.",
+   "process": "A typeset page pasted up from two panels: a symbol key and a comparison table in Arial and Times with chess figurines and geometric glyphs, three diagrams of boards, photocopied with grey drop shadows.",
+   "systems": [
+    "shape: the two white panels with grey drop shadows on a light grey ground; the three boards as box grids (repeat grid, alternating grey) with outlines",
+    "glyphs: the title (Times bold, underlined with a stroke), the paragraph (Times), the four move columns in Arial bold, line by line on measured boxes; figurines with a chess-symbol font (Segoe UI Symbol, not in the manual's list)",
+    "shape: the key's big symbols (circle, triangle, box, L polygon, star, cross) and the geometric column's small ones; glyphs for the pieces on the boards",
+    "post: a light copyGeneration or grain for the scan's softness; display: flat"
+   ],
+   "start_from": [
+    "talk-normal"
+   ],
+   "missing": [
+    "ocr-labels",
+    "typeface-missing"
+   ],
+   "blocker": "volume of typed content: the page is mostly a table of moves",
+   "verdict_file": "research/feasibility/items/arena-704954.json",
+   "notes": "Everything here is type or flat shape: the work is transcription. Set each column as one multi-line glyphs block measured by its first and last line rather than token by token. The boards' pieces are letters, figurines and shapes respectively, one board per notation.",
+   "wave": null,
+   "order": 39
+  },
+  {
+   "id": "arena-1686887",
+   "dir": "collection/arena/diagrams-of-thought/1686887-ac96c39942ae9b4d93c836c79a753ed1-jpg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 66.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Scan of a printed cosmology diagram on cream paper: a thick spiral of octaves ticked like a ruler, split by a vertical 'INERTIA LINE' with dots at each crossing, plus-minus signs growing outward, an inset spiral of the inner octaves, lettered text boxes above and below, a serif caption.",
+   "process": "A draughtsman swings a compass in half-turns of growing radius to make the spiral, ticks it like a rule, pins it with one vertical line, letters the text boxes by hand and the page is printed on cream stock that shows the next page through.",
+   "systems": [
+    "strokes: the spiral as half-circle arcs of growing radius (or the spiral generator), width ~3 px; ticks as short normals at computed arc-length steps; the inertia line; dots at the crossings",
+    "strokes: plus-minus signs (bars and crosses) at growing sizes; the inset spiral and its box",
+    "glyphs: Times New Roman Bold for the octave labels, Book Antiqua capitals for the caption; the two text blocks in a stand-in face, justified",
+    "image: a mirrored faint text layer for show-through",
+    "post: paper (cream tone, age 0.3, fibre)"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "typeface-missing",
+    "path-ticks"
+   ],
+   "blocker": "the two lettered text blocks (~120 words) in a face we do not have",
+   "verdict_file": "research/feasibility/items/arena-1686887.json",
+   "notes": "The spiral is built from semicircles about two alternating centres on the inertia line (a compass construction), not an Archimedean formula: fit radii from the crossings with the vertical line. Ticks get denser on the outer turns. Faint reversed text from the next page shows through everywhere: opacity ~0.06.",
+   "wave": null,
+   "order": 40
+  },
+  {
+   "id": "arena-1791818",
+   "dir": "collection/arena/early-ascii-art-in-brooklyn-daily-eagle-1873-74/1791818-the-brooklyn-daily-eagle-fri-may-9-1873",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "type as matter"
+   ],
+   "verdict": "close",
+   "expected": 66.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Microfilm scan of an 1873 newspaper front page: under the masthead 'THE BROOKLYN DAILY EAGLE.' eight columns each open with the same ice cream 'DISSOLUTION.' notice, then repeat one word about 140 times to the foot.",
+   "process": "A compositor fills the whole front page with one advertiser's copy: the same notice atop eight columns, then one word per column set again and again down to the foot, printed letterpress and microfilmed.",
+   "systems": [
+    "glyphs: the masthead in a stand-in heavy serif (Georgia Bold, stretch and grow) on its measured box; dateline and volume line",
+    "glyphs: eight copies of the notice in tiny Times / Georgia (one transcription repeated), eight columns of one repeated word (~140 lines each, generated), measured pitch",
+    "shape: column rules, the double rules under the masthead",
+    "post: paper (bleed, dry, noise), slight blur, contrast for microfilm grey"
+   ],
+   "start_from": [
+    "talk-normal"
+   ],
+   "missing": [
+    "typeface-missing",
+    "tiny-writing",
+    "letterpress-wear"
+   ],
+   "blocker": "the masthead face and 8 dense notices of tiny type: the eight striped columns themselves are easy",
+   "verdict_file": "research/feasibility/items/arena-1791818.json",
+   "notes": "At page scale the eye reads eight tall grey stripes under one masthead: get pitch, column widths and the notices' block height right before any letter detail. 1100+ lines: generate them, one glyphs system per column with '\\n'-joined text and lineHeight measured.",
+   "wave": null,
+   "order": 41
+  },
+  {
+   "id": "arena-375292",
+   "dir": "collection/arena/graphic-notation/375292",
+   "kind": "image",
+   "family": "line-geometry",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "op & warp"
+   ],
+   "verdict": "close",
+   "expected": 66.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Small photo of a hand-drawn chart on graph paper: eight circled row numbers at left, each row's crossing diagonals drawn alone in black beside them; the wide middle a dense diamond lattice of green, blue, violet, red, orange and yellow diagonals; handwritten colour and angle labels down the right.",
+   "process": "Each rule (a family of diagonals at one angle and spacing) drawn once in black, written out in words, and overlaid with all the others in coloured felt pen, so the lattice carries its own key.",
+   "systems": [
+    "strokes generate: grid (pale blue-grey) for the graph paper; the left margin's rule lines and eight circles with digits",
+    "strokes generate: hatch per colour family (green, blue, violet, red, orange, yellow) with angle and -angle (or cross) and its spacing, clipped to the middle rect, one system each, width ~1.2 px, blend multiply over the paper",
+    "strokes generate: hatch in black per row strip at left showing that row's rule alone",
+    "strokes text: the eight right-hand labels in style hand as stand-ins at ~4 px (GREEN 45 ANGLE ...)",
+    "post: paper light (white, slight warm light falloff for the photo); display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "tiny-writing",
+    "ink-stacking"
+   ],
+   "blocker": "a small, dense picture: the lattice's exact angles and spacings decide whether the diamonds land where they do",
+   "verdict_file": "research/feasibility/items/arena-375292.json",
+   "notes": "The lattice is periodic: measure one diamond per colour (angle from its sides, spacing from the repeat) and let hatch do the rest. The top row of large blue diamonds with green outlines is the clearest read: match it first. Green lines are thicker and lighter than the others.",
+   "wave": null,
+   "order": 42
+  },
+  {
+   "id": "arena-1205182",
+   "dir": "collection/arena/diagrams-of-thought/1205182-screen-shot-2017-08-19-at-4-38-21-pm-png",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 64.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Screenshot of a journal page: a clip-art striped cat seen from behind looks up a triangle of dashed rows ('Texture Gradient') to a ground line A-D with a mouse at C, the line also the x-axis of a rising V_Min curve; margin line numbers and a Times caption.",
+   "process": "A cartoon cat and mouse pasted into a hand-ruled chart: the cat's view cone is ruled as rows of dashes that shorten with distance and ends on the axis of the plot above.",
+   "systems": [
+    "shape: the cat as smoothed polygons (head, ears, body, tail) with black filled stripe crescents; the tiny mouse",
+    "strokes: axes with ticks, the rising curve (smooth), the view triangle, dashed rows (each row its own segments, computed), the label arrow",
+    "glyphs: Times New Roman labels A-D, h, V_Min (subscript as a second box), 'Texture Gradient', line numbers 1511-1514, header and caption; measured boxes, gamma srgb",
+    "display flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "line-tracing"
+   ],
+   "blocker": "drawing the cat's silhouette and stripes by eye",
+   "verdict_file": "research/feasibility/items/arena-1205182.json",
+   "notes": "The chart part (axes, ticks, curve, dashed triangle, labels, caption) is 85+ work on its own. Dashes shorten row by row down the cone: one strokes system per dash size, or compute each row's segments as separate paths in one system. The header is cut off at the right edge: crop, do not fit.",
+   "wave": null,
+   "order": 43
+  },
+  {
+   "id": "arena-2677279",
+   "dir": "collection/arena/diagrams-of-thought/2677279-large-608eae34025da54bec6cd7647d97616d-j",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 64.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Typewritten physics diagram: A, one gridded sheet in oblique view with two funnels (BLACK HOLE, WHITE HOLE) joined underneath by a U-shaped ribbed tube (WORMHOLE); B, three stacked sheets (OUR UNIVERSE, two PARALLEL UNIVERSE) whose funnels are joined by short straight tubes; a tiny ship top left; typed captions and a bold paragraph below.",
+   "process": "Embedding diagrams drawn as wire grids on sheets seen obliquely, each hole a funnel pulled down out of its sheet, funnels piped together by ribbed tubes, labelled on a typewriter and photocopied.",
+   "systems": [
+    "strokes: each sheet as a grid of lines on (u, v) with depth d(u, v) = funnel wells, mapped to screen by an oblique (affine) projection in a small script; outlines of the parallelograms ~1.3 px",
+    "strokes: the tubes as ribs (ellipses along the tube path) plus two outline paths; arrows: dashed leader arrows to WORMHOLE with arrow: 'end'",
+    "glyphs: labels in a bold typewriter stand-in (Courier New, not in the manual's font list) on measured boxes; the caption in typewriter roman; the bottom paragraph in bold Times",
+    "strokes: the tiny ship as a few lines",
+    "post: paper (invert, white, light toner grain); display: flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "wire-surface",
+    "line-art-vectorize"
+   ],
+   "blocker": "the funnel grids: a formula surface gets the idea, the drawn grid's particular bends are hand work",
+   "verdict_file": "research/feasibility/items/arena-2677279.json",
+   "notes": "Oblique projection, not perspective: each sheet is a parallelogram with parallel edges, so map (u, v, depth) with one affine matrix per sheet. Labels are typewriter capitals in bold; spelling as printed (PARALELL in the last label). Keep the big white margins: the diagram sits in the upper two thirds.",
+   "wave": null,
+   "order": 44
+  },
+  {
+   "id": "arena-35125528",
+   "dir": "collection/arena/generative-art-and-design-j3huzlmjtjq/35125528-tumblr-pdrrnwepgz1tepriwo3-1280-jpg",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 64.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Holger Lippmann's DRAW2: thousands of thin looping lines fill a rectangle on white and spill past its edges, coloured in landscape bands: maroon and navy at the top, a white streak, a pale lilac band, olive, ochre and yellow below, red tangles at left; a small grey credit line under it.",
+   "process": "Thousands of pen walkers wander with momentum over a hidden source photograph, each line taking its colour from the photo where it starts, so a tangle of thread rebuilds the landscape.",
+   "systems": [
+    "strokes: ~3000 wandering paths generated by a script (random walk with momentum and curvature noise, 40-150 points, smooth), width 0.8-1.2 px, each path's color sampled from a blurred copy of the reference at its start (Python or Node over original.jpg), blend alpha on white",
+    "a few denser, darker passes for the top-right maroon block and lower-left black tangle (more paths where the source is dark)",
+    "glyphs: the credit line in grey Arial at ~7 px",
+    "display: flat, gamma: 'srgb' on the strokes (a Processing drawing)"
+   ],
+   "start_from": [],
+   "missing": [
+    "image-sampled-color",
+    "wander-paths",
+    "photo-content"
+   ],
+   "blocker": "the particular tangle: colour bands come back from sampling, the individual loops (red knots, the white streak's flow) do not",
+   "verdict_file": "research/feasibility/items/arena-35125528.json",
+   "notes": "Processing-style anti-aliased lines: set gamma 'srgb'. Colour each path once from the blurred reference at its start; per-point colour would blur the bands. Loops spill a little past the rectangle on every side. Thousands of paths make a big document: keep points sparse and let smooth curves do the rest. The three DRAW2 references (35125528, 35125531, 35125536) share one piece with different sources and loop sizes.",
+   "wave": null,
+   "order": 45
+  },
+  {
+   "id": "arena-35125536",
+   "dir": "collection/arena/generative-art-and-design-j3huzlmjtjq/35125536-tumblr-pdrrnwepgz1tepriwo4-1280-jpg",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 64.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Holger Lippmann's DRAW2 (a storm source): big dark slate-grey loops as clouds at top left over a pale sky of sparse lines where white shows through, a black-green band with a red edge at left, an olive field of dense loops below; grey credit line under it.",
+   "process": "Pen walkers over a source photo, each coloured from it, laid more densely and in bigger loops where the photo is dark, so heavy weather piles up as dark loops and bright sky stays sparse.",
+   "systems": [
+    "strokes: ~3500 wandering paths from a script, color per path sampled from a blurred copy of the reference; path count per area rising with the source's darkness (bright sky sparse, field and clouds dense); loop size larger in the dark clouds",
+    "the dark cloud loops drawn last at width ~1.3 px so they sit on top",
+    "glyphs: the grey credit line; display: flat with gamma 'srgb' on the strokes"
+   ],
+   "start_from": [],
+   "missing": [
+    "image-sampled-color",
+    "wander-paths",
+    "photo-content"
+   ],
+   "blocker": "the big dark cloud loops are individual gestures; sampling gives the colour, not those loops",
+   "verdict_file": "research/feasibility/items/arena-35125536.json",
+   "notes": "Third of the DRAW2 set (with arena-35125528 and arena-35125531): one script, three sources. Here density is the move: the sky is sparse with white ground showing, the dark cloud loops are big (100-250 px) and few. Larger canvas (1222 x 971).",
+   "wave": null,
+   "order": 46
+  },
+  {
+   "id": "arena-963429",
+   "dir": "collection/arena/notations-graphic-scores/963429-j-cage-jpg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 64.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Print on cream paper of a John Cage score: two blocks of six rows, each row three ruled boxes split by dashed lines into 5, 7 and 5 beats; tiny coloured sketches of birds, trees, hills and a hand sit in the boxes, dynamics such as ppp and mf below, small numbers above; a pencilled inscription lower right.",
+   "process": "A haiku's 5-7-5 count ruled as three boxes of beats per row, small found sketches (Thoreau's drawings) dropped in as the sounds, each given a loudness, printed in black with touches of colour.",
+   "systems": [
+    "strokes: 36 boxes as rect polylines (~0.9 px) in two blocks of 6 x 3, generated from the measured grid; the beat dividers in a second system with dash [4, 3]",
+    "strokes text: dynamics under each box in style dynamics (ppp, mf, f ...) and numbers above in style hand at ~5 px",
+    "strokes: ~40 tiny sketches as small stand-in drawings (a few paths each: a bird, a tree crown as scribble, hills as arcs), coloured where the original is (red, orange, yellow, blue)",
+    "strokes text: the pencilled inscription as a hand-style stand-in, grey",
+    "post: paper (invert with three inks for black plus the colours, cream tone, faint fibre); display: flat"
+   ],
+   "start_from": [
+    "fan-written"
+   ],
+   "missing": [
+    "figure-drawing",
+    "tiny-writing"
+   ],
+   "blocker": "the sketches are particular small drawings; the grid, beats and dynamics are exact",
+   "verdict_file": "research/feasibility/items/arena-963429.json",
+   "notes": "The grid is a rule: two blocks, six rows, three boxes per row, beats 5 / 7 / 5 (dashed lines inside each box). Generate it from four measurements. Dynamics are the dynamics style's job (ppp, mf, f with the swung broad nib). Sketches are small and sparse: match their size, colour and box, not their drawing.",
+   "wave": null,
+   "order": 47
+  },
+  {
+   "id": "arena-1205161",
+   "dir": "collection/arena/diagrams-of-thought/1205161-screen-shot-2017-08-19-at-4-30-55-pm-png",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Screenshot of a PDF figure: a cardioid of small hollow dots, the same over a halftone skull on a square grid, three thick head profiles stretched step by step with arrows, a Times Bold caption.",
+   "process": "One head outline is drawn once and pushed through a strain (a stretch of the grid) in three steps, its cardioid laid in hollow dots, typeset and rendered to screen.",
+   "systems": [
+    "shape: ring shapes at points along a cardioid (computed once by the bot), grey stroke",
+    "strokes: grid generator for the square grid; one traced head path, its two strained copies via per-path scale/offset or recomputed points, width ~3 px; short arrows with arrow end",
+    "glyphs: Times New Roman Bold on measured boxes for the two caption lines, gamma srgb",
+    "display flat (a screen render: no paper, no grain)"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "photo-content",
+    "line-tracing"
+   ],
+   "blocker": "the skull is a halftone picture, not a drawing a bot can make from strokes",
+   "verdict_file": "research/feasibility/items/arena-1205161.json",
+   "notes": "Not paper: a screenshot of a PDF at ~72 dpi, so anti-aliased grey edges, gamma srgb on glyphs and shapes, no paper step. The caption is Times Bold rendered by a PDF viewer: glyphs on boxes should land almost exactly. The hollow dots are small rings (outline grey, white inside), about 4 px across.",
+   "wave": null,
+   "order": 48
+  },
+  {
+   "id": "arena-2060118",
+   "dir": "collection/arena/diagrams-of-thought/2060118-chaosophia218",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Book-page scan: a hexagram inside a dotted circle with dashed sub-triangles and dotted inner ellipses, small serif capitals set along every line and arc (some upside down), a three-line title below, and the reverse page's text showing through.",
+   "process": "Letterpress line block printed on thin book paper: ruled star lines, dotted and dashed circles, small caps set along each stroke and turned with it, the facing text of the next leaf bleeding through the sheet.",
+   "systems": [
+    "strokes: the hexagram and its sub-triangles as line paths (solid ~1.3 px, dashed with dash), the outer and inner circles and ellipses as circle generators with dash for the dotted ones",
+    "strokes text: ~45 labels in architect capitals with serif: true and a light broad nib, each on the line's midpoint with angle = the line's angle (180 + for the upside-down ones); the three-line title on measured boxes",
+    "glyphs: show-through as lines of stand-in serif text (Times) into a layer, then image flip x, blur and low opacity",
+    "post: paper (invert, grey-white tone, fibre, light age)",
+    "display: flat"
+   ],
+   "start_from": [
+    "four-elements-written"
+   ],
+   "missing": [
+    "text-on-path",
+    "rotated-box-measure",
+    "show-through"
+   ],
+   "blocker": "authoring load: ~45 small turned labels, a quarter of them on arcs, at a 7 px cap",
+   "verdict_file": "research/feasibility/items/arena-2060118.json",
+   "notes": "Same kind as four-elements-written but five times the labels: start from it for the pen and paper values. The geometry is exact (a regular hexagram on the circle's centre): compute it, do not trace. Labels sit at about 7 px cap height, above the tiny-writing line, so the text generator reads; upside-down labels are angle + 180. The show-through is soft and mirrored: stand-in text is fine there.",
+   "wave": null,
+   "order": 49
+  },
+  {
+   "id": "arena-2079060",
+   "dir": "collection/arena/notations-graphic-scores/2079060-cc2d2877ad2ca4f65a294da382e28e0759b54d42",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Printed form chart PERSONAE (1990): a 0-1380 scale over three lanes SOLO VL / ENSEMBLE / TAPE, numbered section boxes split into thin sub-boxes, and solid, dashed and dash-dot lines projecting box corners from one lane to a stretched or squeezed copy in another.",
+   "process": "A composer's form plan drafted with ruler and typeset numbers: boxes on a time scale per lane, corner-to-corner projection lines in three dash styles, printed in a book.",
+   "systems": [
+    "strokes: boxes and sub-box dividers as polylines (~1 px), lane brackets, the two arrows (arrow: end)",
+    "strokes x3: the projection lines in three systems, solid, dash [6, 4] and dash-dot [9, 3, 1.5, 3] (dash is per system)",
+    "glyphs: ~110 numbers and the scale in a Times stand-in on boxes measured with boxes.py; the title PERSONAE italic + (1990) roman; the lane names turned -90 in italic capitals",
+    "post: paper (invert, warm white, light fibre)",
+    "display: flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "ocr-labels",
+    "line-art-vectorize"
+   ],
+   "blocker": "authoring volume: ~110 numbers, ~60 boxes and ~25 projection lines measured by hand",
+   "verdict_file": "research/feasibility/items/arena-2079060.json",
+   "notes": "Flat print: no tremor, pen ~1 px at opacity ~0.9. The projection lines are the piece's idea: get every corner-to-corner line right before the small numbers. A Times stand-in reads as the original's book face; the numbers in parentheses are the section lengths. Dash style is a system setting, so group lines by style into three strokes systems.",
+   "wave": null,
+   "order": 50
+  },
+  {
+   "id": "arena-2422385",
+   "dir": "collection/arena/creative-coding-1529913592/2422385-nsc06-jpg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Archizoom's No-Stop City plan: an even grid of small circles (every fourth black) edge to edge, tables ringed by chairs, boxes and spoked wheels at loose angles, screened grey wall bands ending in crossed boxes, and a braided river with islands crossing everything and fraying into a delta at left.",
+   "process": "An architect's plan drawn on an endless grid with templates and screen tone, furniture stamped at loose angles, a hand-drawn river laid across it without moving anything, the sheet then photocopied.",
+   "systems": [
+    "shape: the column grid as ring circles with repeat: { grid }, and a second grid at 4x the step filled black",
+    "shape: wall bands as boxes with a mid-grey fill, their ends as boxes with an X; strokes: the chair icons along the white wall segments",
+    "strokes svg: ~70 furniture symbols (table with chairs, box, spoked wheel) drawn once as path data and placed with rect + rotate by a script at positions read off the picture",
+    "shape polygon: the river channels as white fills with a black stroke, islands as holes (even-odd), traced or drawn through measured points",
+    "post: copyGeneration (light, random screen) for the copy's mottled grey and soft edges",
+    "display: flat"
+   ],
+   "start_from": [
+    "telescope-copy"
+   ],
+   "missing": [
+    "region-trace",
+    "symbol-stamp"
+   ],
+   "blocker": "the river: a long irregular braided outline that sets the composition",
+   "verdict_file": "research/feasibility/items/arena-2422385.json",
+   "notes": "The grid and walls are exact data; get them first (the grid runs edge to edge with no frame break). The wall bands are a screened grey, not solid: a copyGeneration over the whole sheet gives their mottle. Furniture placement can be approximate; the river cannot.",
+   "wave": null,
+   "order": 51
+  },
+  {
+   "id": "arena-35125531",
+   "dir": "collection/arena/generative-art-and-design-j3huzlmjtjq/35125531-tumblr-pdrrnwepgz1tepriwo1-1280-jpg",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Holger Lippmann's DRAW2 (another source): thousands of looping lines on white form a plum sky with tight white cloud scribbles, a pale lilac band, and a yellow-olive field of wide loose loops with knotted red tangles at left; loops spill past the rectangle.",
+   "process": "Pen walkers over a source photo whose turning tightens where the photo has detail and loosens where it is even, each line coloured from the photo, so clouds and red flowers knot while the field stays open.",
+   "systems": [
+    "strokes: ~3000 wandering paths from a script: random walk with momentum whose turn rate and step follow the local detail (gradient magnitude) of a blurred copy of the reference; color per path sampled at its start",
+    "a second, smaller set of tight knots seeded where the reference is red or white (clouds, flowers)",
+    "glyphs: the grey credit line; display: flat with gamma 'srgb' on the strokes"
+   ],
+   "start_from": [],
+   "missing": [
+    "image-sampled-color",
+    "wander-paths",
+    "photo-content"
+   ],
+   "blocker": "the knots' placement (white cloud scribbles, red tangles) is what reads, and it comes from the hidden photo's detail",
+   "verdict_file": "research/feasibility/items/arena-35125531.json",
+   "notes": "Same piece as arena-35125528 and arena-35125536 with a different source and denser white knots: build one generator script and reuse it. Detail-driven turning is the move here: the white cloud knots are tight loops of 5-15 px, the field's loops 60-150 px.",
+   "wave": null,
+   "order": 52
+  },
+  {
+   "id": "arena-1205185",
+   "dir": "collection/arena/diagrams-of-thought/1205185-screen-shot-2017-08-19-at-4-38-03-pm-png",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Screenshot of a journal proof page: hollow-dot cardioids, one over a halftone skull, three thick head profiles joined by arrows, a horizon of peaks with radiating arrows, two justified Times columns, margin line numbers 331-358 and a faint diagonal watermark.",
+   "process": "An uncorrected proof typeset in two justified columns with numbered lines, figures dropped between them, and a grey 'proof' watermark printed diagonally across.",
+   "systems": [
+    "shape: ring shapes along two cardioids; the watermark as glyphs (outline, light grey) rotated ~-50°",
+    "strokes: the three head profiles (~4 px pen), arrows, the zigzag peaks and the radiating arrow fan (rays from the convergence point, arrow end)",
+    "glyphs: Times New Roman body text in two columns (align justify, maxWidth), line numbers, header, captions with italics and the V∝1/D² formula; measured boxes, gamma srgb",
+    "display flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "photo-content",
+    "line-tracing",
+    "text-layout-control"
+   ],
+   "blocker": "half the page is body text: transcription and line-for-line justification eat the 30 minutes",
+   "verdict_file": "research/feasibility/items/arena-1205185.json",
+   "notes": "Mostly a page of text: legible, so transcribable, but slow; a bot short on time should set filler Times text in the measured column boxes (the eye reads columns, not words, at this scale) and spend the time on the figures. The watermark is very faint (grey outline letters): opacity ~0.15.",
+   "wave": null,
+   "order": 53
+  },
+  {
+   "id": "arena-1791821",
+   "dir": "collection/arena/early-ascii-art-in-brooklyn-daily-eagle-1873-74/1791821-screen-shot-2018-02-20-at-6-39-06-pm-png",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "type as matter"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Screenshot of an 1873 newspaper front page (top half): masthead, dateline, seven columns of ads where shop lines repeat two to five times stepping sideways into diagonal staircases ('FINE CHINA,', 'FURMAN T. NUTT', '300 FULTON ST.', 'DIFFERENT'), 'PIANOS' and '$5 to $20' built from small letters; dense body-text ads on the left.",
+   "process": "Compositors repeat each ad line and indent every copy a step further, so plain body type zigzags down the column, and build big words out of rows of small letters, then the page is printed and microfilmed.",
+   "systems": [
+    "glyphs: the masthead and dateline in a stand-in heavy serif on measured boxes",
+    "glyphs: the staircase columns as generated lines (text, x offset per copy measured, constant pitch), Georgia Bold small caps stand-in; 'PIANOS' and '$5 to $20' as their rows of small letters, transcribed",
+    "glyphs: stand-in tiny body text for the dense left columns on measured column boxes",
+    "shape: column rules, the masthead's rules",
+    "post: paper (bleed, dry, noise), blur, contrast for microfilm"
+   ],
+   "start_from": [
+    "talk-normal"
+   ],
+   "missing": [
+    "tiny-writing",
+    "typeface-missing",
+    "letterpress-wear"
+   ],
+   "blocker": "volume: ~400 lines across seven columns, half of it unreadable body text",
+   "verdict_file": "research/feasibility/items/arena-1791821.json",
+   "notes": "Half of it is a page of text; the recreation-worthy part is the four staircase columns on the right (two identical hat columns: build one, copy it). The step per copy is a fixed indent (~3 characters): measure it once per column with boxes.py. The 'PIANOS' block is text set in rows (PPPPP II A NNN ...), so it is transcription, not an ASCII render.",
+   "wave": null,
+   "order": 54
+  },
+  {
+   "id": "arena-195585",
+   "dir": "collection/arena/graphic-notation/195585-url-10-jpeg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Graph-paper sketch with a printed caption (Xenakis, Pithoprakta bars 52-59): hundreds of short straight pen lines at many slopes cross in one band that swells and pinches, handwritten labels down the left, 'ΠΙΘΟΠΡΑΚΤΑ' at the top, a circled 'α=35°'.",
+   "process": "Each sliding string note is ruled as one straight segment on graph paper, slope by speed, and hundreds of them pile into a single cloud whose envelope swells and thins over eight bars.",
+   "systems": [
+    "strokes: grid generator for the graph paper (grey, ~0.5 px)",
+    "strokes: hundreds of straight segments generated by a seeded process: start points inside a measured envelope per column, slopes from a distribution, lengths of 1-3 grid cells; hairline 0.7 px with opacity, some heavier",
+    "strokes text style hand: the left labels, bar numbers, the circled annotation (stand-ins at that size); the Greek title written letter by letter",
+    "glyphs: Times New Roman Italic and roman for the printed caption on measured boxes",
+    "post: paper (white, light bleed), slight blur"
+   ],
+   "start_from": [
+    "fan-notes"
+   ],
+   "missing": [
+    "line-tracing",
+    "tiny-writing",
+    "lettering-greek"
+   ],
+   "blocker": "hundreds of specific crossing segments: the process is right, the drawing can only be matched statistically",
+   "verdict_file": "research/feasibility/items/arena-195585.json",
+   "notes": "Existing trace (calibration 'hard'): monochrome, strokes median 2.27 px but p10 0.73 (the hairlines), straight share 0.45 (grid plus segments), orientation peaks at 0° and 90° from the grid. Measure the band's top and bottom per grid column first; it is the envelope the eye reads. Graph grid is grey and lighter than the ink.",
+   "wave": null,
+   "order": 55
+  },
+  {
+   "id": "arena-2078948",
+   "dir": "collection/arena/notations-graphic-scores/2078948-notations-jpg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Photocopied graphic score: about 85 small numbered shapes (rectangles and triangles part-filled black, parallelograms, dot pairs, rings with tails) in loose rings around a centre dot, inside a thin frame, signed lower right.",
+   "process": "Ink shapes drawn with ruler and template on a sheet, each numbered by hand in the order it is played, the sheet then photocopied (soft grey edges, faint toner).",
+   "systems": [
+    "shape: ~85 shards as box / polygon / circle items with stroke 1 px and fill; part-filled shards as two shapes (the black part over the outlined whole)",
+    "strokes dots: dot pairs and rings with short tails; a wavy line for the two small tremolo marks",
+    "strokes text: the ~85 numbers in style hand at ~6-7 px, jitter 1, on boxes from boxes.py",
+    "strokes text: the signature as a stand-in in style hand with slant (too little of it to capture)",
+    "post: paper (invert, grey-white tone) then a light copyGeneration or toner for the copy's soft edges",
+    "display: flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "shape-transcription",
+    "tiny-writing",
+    "joined-script"
+   ],
+   "blocker": "volume of marks: 170 shapes and numbers to place by hand in 30 minutes",
+   "verdict_file": "research/feasibility/items/arena-2078948.json",
+   "notes": "Every shard is a plain polygon: the shape system draws them exactly, the time goes into measuring. Get the ring structure right first (positions from boxes.py's mark boxes), then shapes, then numbers; a bot that runs out of time should keep the numbers as stand-ins rather than drop them, the numbers are the piece's idea. The black frame lines at the sheet edge and the hatched markers at left and right edges matter for the layout.",
+   "wave": null,
+   "order": 56
+  },
+  {
+   "id": "arena-2079038",
+   "dir": "collection/arena/notations-graphic-scores/2079038-956dfa8eeea774b95a4bfe43ecdeeebf-jpg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "1-bit & stipple"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Printed score page: three treble-and-bass systems timed 6\", 5\"25\" and 1\"10\"60\"; stippled blots, cross-hatch clusters, dotted ovals, a pasted strip of graph paper with a jagged trace and a black maze square sit on the staves; the middle system holds one small oval.",
+   "process": "A conventional grand staff engraved and printed, then collaged over: stippled ink blots, pen cross-hatching, a cut strip of chart paper with its recorder trace, a black stamp, the whole page offset-printed on warm paper.",
+   "systems": [
+    "strokes generate: staff staves 2, rows 3, clef [treble, bass], end bar, spacing from the trace's staves.systems (run analyze on the file path)",
+    "shape: soft blob polygons for the stippled areas into a layer, then finish: stipple (blue-noise dots, bigger where darker) into the image",
+    "strokes: cross-hatch clusters as short x marks scattered by a script; dotted ovals as circle + dots; tiny ovals with a centre dot",
+    "strokes generate: grid for the graph strip plus a jagged noise polyline for its trace; shape boxes for the maze square",
+    "strokes text: the three timings in style hand on measured boxes",
+    "post: paper (invert, warm cream tone, fibre)",
+    "display: flat"
+   ],
+   "start_from": [
+    "fan-notes"
+   ],
+   "missing": [
+    "pattern-fill-shapes",
+    "torn-shreds"
+   ],
+   "blocker": "the hand-made textures (speckle blots, splatter) are approximations of particular marks",
+   "verdict_file": "research/feasibility/items/arena-2079038.json",
+   "notes": "Staves first: analyze the original by its file path (an arena- id ignores -o) for staves.systems, paste rect / spacing / staves. Clefs are the only notation: no notes, no bar lines inside. The graph strip is a rectangle of fine grid (the trace is thin and dense, like a seismograph) and the maze square is solid black with white channels.",
+   "wave": null,
+   "order": 57
+  },
+  {
+   "id": "arena-78462",
+   "dir": "collection/arena/graphic-notation/78462-treatisepage183-jpg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Cardew's Treatise page 183: dozens of clefs, flats and naturals ride nested arcs rippling from black dots, a fan of bent parallel lines, a coil and a hanging chain, around one thick ruled line; two empty staves and the page number below.",
+   "process": "Old notation signs bolted onto a drawn machine: nested compass arcs around ink dots, a ruled bundle bent at its corners, a coil and a chain, each sign hung on a line like a fitting; offset-printed.",
+   "systems": [
+    "strokes generate: rings / circle arcs (start, end) for the nested ripples around each dot (radii measured), dots for the black centres",
+    "strokes: the thick rule (~3 px), the bent bundle as polylines (parallel, corners), the coil as a spiral, the chain as small ellipses, the curved containers",
+    "strokes text: dozens of {treble} {bass} {flat} {natural} signs at their measured sizes and places",
+    "strokes generate: staff rows 2, lines 5, no clef; text: the page number",
+    "post: paper (invert, white); display: flat"
+   ],
+   "start_from": [
+    "fan-notes"
+   ],
+   "missing": [
+    "line-art-vectorize",
+    "line-bundle"
+   ],
+   "blocker": "density: the engine has every primitive, a 30-minute build cannot place this many",
+   "verdict_file": "research/feasibility/items/arena-78462.json",
+   "notes": "The densest of the Treatise pages in this slice. Spend the time on the big structures (the thick rule, the three ripple systems, the bundle fan, the right-hand hanging chain) and treat the small signs as a second pass. Ripples are concentric arcs about each black dot: rings with measured radii, cut by start / end.",
+   "wave": null,
+   "order": 58
+  },
+  {
+   "id": "arena-951674",
+   "dir": "collection/arena/patterns-dithering/951674-accdc8d0846fb78e356190f0ab266f83-jpg",
+   "kind": "image",
+   "family": "dither-1bit",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Photo of a brush painting: a tall white sheet covered edge to edge with black marks, flat chisel wedges, hooked hairlines and about 30 grey bands of short parallel ribs like stretched springs, scattered at every angle with no centre.",
+   "process": "A few brush gestures (a flat brush pressed and dragged into wedges, a pointed brush flicked into hooked hairlines, a dry brush stamped repeatedly into ribbed bands) repeated at every angle until the sheet is evenly covered.",
+   "systems": [
+    "strokes: ~500 gestures scattered by a script with a Poisson-disc layout and random angles: wedges as short paths with high pressure and butt caps (width 6-14 px), hairlines as thin hooked paths with taper, all blend max into coverage",
+    "strokes generate: hatch (spacing ~3 px, tremor) clipped to ~30 narrow rotated rects for the ribbed bands, at opacity 0.4-0.7 so they read grey",
+    "post: paper (invert, white, dry for the brush's skips, fibre); display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "brush-gesture"
+   ],
+   "blocker": "brush material: the wedges' dry-brush streaks and ragged ends read as a painted hand, and strokes give clean pen marks",
+   "verdict_file": "research/feasibility/items/arena-951674.json",
+   "notes": "An all-over field: match density, the mix of kinds (wedges, hairlines, ribbed bands) and their sizes rather than any one mark. The grey comes only from the ribbed bands (their gaps act as dither); everything else is solid black on white. No centre and no margin.",
+   "wave": null,
+   "order": 59
+  },
+  {
+   "id": "arena-195582",
+   "dir": "collection/arena/graphic-notation/195582-url-12-jpeg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 56.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Scan of a hand-lettered table (Cage's preparations): a vertical staff of tones down the left edge with 16va / 8va braces, columns MATERIAL, STRINGS LEFT TO RIGHT and DISTANCE FROM DAMPER listing SCREW, MED. BOLT, FURNITURE BOLT, RUBBER, PLASTIC, ERASER key by key, a tone column at the right, '*MEASURE FROM BRIDGE.' at the foot.",
+   "process": "A composer letters a parts table by hand in technical-pen capitals, one row per piano key beside a vertical staff of the keys, boxing some distances, and the sheet is photocopied.",
+   "systems": [
+    "strokes: the vertical staff (staff generator turned 90°) with notes heads and ledger lines, the two braces (nib paths), column rules, boxes round some numbers",
+    "strokes text: ~150 cells written with a hand captured from this sheet (tools/hand.py: SCREW, BOLT, RUBBER recur 10-20 times), placed by column x and row pitch from a transcription (a script builds the items)",
+    "strokes text {sharp} {flat} for the tone column's accidentals",
+    "post: paper (white, photocopy grey, slight bleed)"
+   ],
+   "start_from": [
+    "taste-rings-hands",
+    "fan-written"
+   ],
+   "missing": [
+    "tiny-writing",
+    "table-layout",
+    "notation-transcription",
+    "lettering-fractions"
+   ],
+   "blocker": "volume and size of the lettering: 150 small cells, transcription plus placement",
+   "verdict_file": "research/feasibility/items/arena-195582.json",
+   "notes": "A table, so a script turns a transcription (rows of cells) into text items at column x and row y; measure only the column positions and row pitch. The repeated words are the best capture material in my slice for a print hand. Not a page of text in the bad sense: the lettering is the image.",
+   "wave": null,
+   "order": 60
+  },
+  {
+   "id": "arena-2169165",
+   "dir": "collection/arena/design-data-visualization-infographics/2169165-7-less-is-more-more-or-less-2x-jpg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "flat editorial"
+   ],
+   "verdict": "partly",
+   "expected": 55.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Poster: a grey crayon line strings 'less 少', 'is', 'more 多', 'more or less' with specks, one big dot, a scatter of dots and a scribbled solid disc around a typeset gallery poster (a pale grooved painting with a red loop), a small teal painting and a card with a pen Venn diagram.",
+   "process": "A typeset poster and two photographed paintings pasted on a pale sheet, then a wax crayon drawn round them in one continuous line, writing the motto and pressing dots whose count says less or more.",
+   "systems": [
+    "strokes text: the crayon words written with hands/tests/less-is-more-crayon.json (pick typical) on the word boxes it holds; the connecting line as one smooth path with tremor and taper",
+    "strokes dots: specks, the big dot and the scatter; strokes generate: scribble (dense loops) for the solid disc",
+    "glyphs: the poster's type in an Arial stand-in on measured boxes (names, dates, address, YveYANG)",
+    "shape + strokes generate: flow (fine spacing) over pale blocks for the grooved painting, a red handCircle-like loop; the teal painting as a crosshatch stand-in; the Venn card as a pale box with two pen ovals and two hand-style words",
+    "post: paper light (off-white, no bleed); display: flat"
+   ],
+   "start_from": [
+    "taste-rings-hands",
+    "talk-normal"
+   ],
+   "missing": [
+    "pencil-grain",
+    "photo-content",
+    "typeface-missing"
+   ],
+   "blocker": "crayon grain and the painting photos: the hand reads but the material and the large painting are stand-ins",
+   "verdict_file": "research/feasibility/items/arena-2169165.json",
+   "notes": "This reference has a captured test hand (hands/tests/less-is-more-crayon.json, 72 by eye after the capture fixes, 少 and 多 included): copy it into the piece and write each word on its own box. The disc is a dense scribble, darkest at its centre, edges ragged. The big painting fills a third of the poster: its fine concentric grooves read best as a flow-line field, not as a flat fill.",
+   "wave": null,
+   "order": 61
+  },
+  {
+   "id": "arena-1791828",
+   "dir": "collection/arena/early-ascii-art-in-brooklyn-daily-eagle-1873-74/1791828-screen-shot-2018-02-20-at-6-24-57-pm-png",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 54.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Close-up of an 1873 newspaper ad 'CANDIES AND ICE CREAM.': blocks of identical lines split by short rules, the address five times, Court Street five, 'FRENCH BROKEN CANDY' three, 'PURE MIXED CANDY' two, 'A 5 LB. BOX PURE MIXED CANDY' ten.",
+   "process": "Repeat count does the job of type size: the compositor sets each offer as many times as it matters, all in the same Antique capitals and bold lowercase, between short rules, printed letterpress.",
+   "systems": [
+    "glyphs: 25 generated lines in five blocks on measured boxes (caps and the 'cents per lb.' lowercase), stand-in Georgia Bold with grow; the drop cap C",
+    "shape: short rules, the column frame lines",
+    "post: paper (bleed, dry, noise), render small and pixelScale up, blur"
+   ],
+   "start_from": [
+    "talk-normal"
+   ],
+   "missing": [
+    "typeface-missing",
+    "letterpress-wear"
+   ],
+   "blocker": "the typeface, then the wear: the structure is a list of counts",
+   "verdict_file": "research/feasibility/items/arena-1791828.json",
+   "notes": "Block counts 5, 5, 3, 2, 10 and centred blocks with different widths; the 10-line block is flush left and right. The ten copies of one line are ideal capture material: every capital appears 10+ times.",
+   "wave": null,
+   "order": 62
+  },
+  {
+   "id": "arena-195584",
+   "dir": "collection/arena/graphic-notation/195584-url-22-jpeg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "op & warp"
+   ],
+   "verdict": "partly",
+   "expected": 54.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Pen sketch for a pavilion (Xenakis, 'Diatope de Beaubourg 11-1-1977'): a thick curved roof outline with a pointed peak over fans of thin curved lines dotted with points, a warped crosshatched net and a hatched plane, rows of tiny people at the base, handwriting bottom left.",
+   "process": "An architect-composer builds every surface as a fan of thin ruled lines between two edge curves, holds the volume with one thick contour, and sets a strip of tiny people at the floor for scale.",
+   "systems": [
+    "strokes: fans as families of lines between two computed edge curves (ruled surfaces), width ~0.6, max blend; dots along them",
+    "strokes space world: the warped net as a parametric surface grid in perspective; hatch generator for the flat plane",
+    "strokes: the thick roof contour (smooth paths, width ~3, pressure varying)",
+    "strokes: scribble generator for the rows of tiny people; strokes text with a hand (base style hand, or captured) for the title and date",
+    "post: paper (white, grey pencil guidelines at low opacity)"
+   ],
+   "start_from": [
+    "fan-notes"
+   ],
+   "missing": [
+    "line-tracing",
+    "drawn-figure",
+    "joined-script"
+   ],
+   "blocker": "the geometry of each fan and the net: the process is right but the drawing is dense and specific",
+   "verdict_file": "research/feasibility/items/arena-195584.json",
+   "notes": "This is the process code is best at (ruled surfaces), so the family reads right quickly; matching it is reading where each fan's two edge curves run. Analyze (file-path form, -o) may give convergence points for the straight bundles on the right.",
+   "wave": null,
+   "order": 63
+  },
+  {
+   "id": "arena-195591",
+   "dir": "collection/arena/graphic-notation/195591-url-9-jpeg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 54.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Printed score sheet 'SCORE FOR TWO POINTS IN SPACE': a grand staff running off the page, a coastline map with piers and a clock dial marked 0 to 55 overlap; vertical lines drop from times along the top (0'00 to 7'25) to red-numbered points joined by straight lines.",
+   "process": "A map, a clock and a staff are drawn over each other, and vertical drop lines turn each numbered point on the map into a time and a pitch.",
+   "systems": [
+    "strokes: staff generator for the two long staves (lines run past the frame), strokes text {treble} {bass} clefs",
+    "strokes: the dial (circle generator), its ticks (rays with start and reach), the numbers (glyphs Arial); vertical drop lines; straight lines between the points; short dashes",
+    "strokes: the coastline and piers as traced paths (by eye unless a tracer exists)",
+    "glyphs: Arial title, the time labels with primes, red point numbers on measured boxes",
+    "post: paper (white, very light) or display flat"
+   ],
+   "start_from": [
+    "fan-notes"
+   ],
+   "missing": [
+    "line-tracing"
+   ],
+   "blocker": "the coastline: geographic content drawn by eye from the scan",
+   "verdict_file": "research/feasibility/items/arena-195591.json",
+   "notes": "The rest is exact data: dial centre and radius, tick angles every minute, drop lines at the time labels' x. Red numbers are the only colour. The staves extend off the right edge: crop, do not end them. Large source (827x1170), so measurement is easy.",
+   "wave": null,
+   "order": 64
+  },
+  {
+   "id": "arena-1205180",
+   "dir": "collection/arena/diagrams-of-thought/1205180-screen-shot-2017-08-19-at-4-39-22-pm-png",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 52.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Screenshot of a journal page: panels t1 and t2, each a yellow photo cut-out of a leaping cheetah over a grey circuit of two funnel 'Detectors', a delay box, a junction X and spiky bursts; italic running head, a cut-off text line at the foot.",
+   "process": "A grey schematic laid out in a drawing tool, two frames apart, with one colour photo cut-out pasted above it to show what moves.",
+   "systems": [
+    "shape: grey trapezoid funnels (polygon), the delay box, junction dots; star shapes (outline only) for the bursts",
+    "strokes: the circuit's wires and the dropped lines",
+    "glyphs: Times New Roman Italic running head, a sans for 'Detectors', 'X', 'Δt', 't1', 't2' on measured boxes",
+    "image: a stand-in cheetah cut-out if a photo pack existed",
+    "display flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "photo-content",
+    "tiny-writing"
+   ],
+   "blocker": "the cheetah photos: the circuit is easy, the eye goes to the cats",
+   "verdict_file": "research/feasibility/items/arena-1205180.json",
+   "notes": "Everything grey is flat shapes and lines (an 80+ part); a hand-drawn cat stand-in would score below a blank. The bursts are outlined stars of ~10 points; the right panel has two of them stacked on a wire.",
+   "wave": null,
+   "order": 65
+  },
+  {
+   "id": "arena-1791826",
+   "dir": "collection/arena/early-ascii-art-in-brooklyn-daily-eagle-1873-74/1791826-screen-shot-2018-02-20-at-6-25-16-pm-png",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 52.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Close-up of an 1873 newspaper ad: the rule-boxed heading 'CARPETING.', a drop-cap 'NEW', then 'SPRING AND SUMMER' three times in centred Antique capitals with short rules between, and 'FABRICS.' to close.",
+   "process": "A compositor repeats only the middle of a headline three times between short rules in the same size of Antique capitals, printed letterpress and seen through an enlarged microfilm.",
+   "systems": [
+    "glyphs: the heading (wide bold capitals), drop cap N with raised 'EW', three repeated lines and 'FABRICS.', each on its measured box; stand-in Georgia Bold with grow and stretch",
+    "shape: the two long rules and the short rules",
+    "glyphs: the faint scattered grey 'N' watermark (archive site), opacity ~0.1",
+    "post: paper (bleed, dry), render small and pixelScale up, blur"
+   ],
+   "start_from": [
+    "talk-normal"
+   ],
+   "missing": [
+    "typeface-missing",
+    "letterpress-wear"
+   ],
+   "blocker": "the typeface: six lines of type in close-up, so the letterforms are the picture",
+   "verdict_file": "research/feasibility/items/arena-1791826.json",
+   "notes": "Very few elements; measure every line box and rule with boxes.py and the layout is exact. Grey mottled ground with faint 'N' marks: the archive's watermark and microfilm noise, not the print.",
+   "wave": null,
+   "order": 66
+  },
+  {
+   "id": "arena-1791829",
+   "dir": "collection/arena/early-ascii-art-in-brooklyn-daily-eagle-1873-74/1791829-screen-shot-2018-02-20-at-6-23-21-pm-png",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "type as matter"
+   ],
+   "verdict": "partly",
+   "expected": 52.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Close-up of an 1873 newspaper ad: under the rule-boxed heading 'STEEL PENS.' and a drop-cap 'SPENCERIAN', 'DOUBLE ELASTIC' six times over 'STEEL PENS.' six times with no space between lines, short rules between; a railroad bond notice above, neighbouring columns cropped at both edges.",
+   "process": "Both halves of a product name are set six times with no leading, so they stand as two solid blocks, wide over narrow, in Antique capitals printed letterpress and microfilmed.",
+   "systems": [
+    "glyphs: 12 generated lines (lineHeight below 1, measured), the heading, the drop cap S with 'PENCERIAN', the notice lines in caps and bold lowercase; stand-in Georgia Bold with grow",
+    "shape: double and single rules, short rules, column rules",
+    "glyphs: cropped neighbour text at both edges (stand-in)",
+    "post: paper (bleed, dry), render small and pixelScale up, blur"
+   ],
+   "start_from": [
+    "talk-normal"
+   ],
+   "missing": [
+    "typeface-missing",
+    "letterpress-wear"
+   ],
+   "blocker": "the typeface; with no leading the letters' serifs touch between lines, so the face's shape decides the block's texture",
+   "verdict_file": "research/feasibility/items/arena-1791829.json",
+   "notes": "Line pitch is less than the cap height plus serifs, so lines touch: measure pitch from the baselines, not the boxes. Same newspaper and same faces as arena-1791824/26/28: one captured face would serve all four.",
+   "wave": null,
+   "order": 67
+  },
+  {
+   "id": "arena-195592",
+   "dir": "collection/arena/graphic-notation/195592-url-1-jpeg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 52.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Scan of a printed score page: a horizontal strip of chords, beams and staff fragments crosses the middle; about ten thin looping curves sweep around it, swelling into black wedges and four-pointed black knots at the turns; dashed lines drop to stray notes above and below.",
+   "process": "A strip of ordinary notation is engraved across the middle, then a pen sweeps huge loops around it, pressing into black wedges where it turns, and drops dashed leaders to a few stray notes.",
+   "systems": [
+    "strokes: ~10 smooth looping paths with per-point pressure for the swelling wedges (width ~0.8 px up to ~8 px), taper",
+    "shape: star n 4 with small inner ratio for the knots (or pressure spikes)",
+    "strokes: staff fragments (staff generator, dotted ones in their own dash system), notes generator for the strip's chords and beams, text items {sharp} {flat} {natural} for accidentals, the stray notes",
+    "strokes: dashed vertical leaders (own dash system)",
+    "post: threshold or paper (black on white, hard)"
+   ],
+   "start_from": [
+    "fan-notes"
+   ],
+   "missing": [
+    "notation-transcription",
+    "line-tracing",
+    "notes-accidentals"
+   ],
+   "blocker": "the notation strip's content and the specific loops",
+   "verdict_file": "research/feasibility/items/arena-195592.json",
+   "notes": "The loops cross everything and dominate the composition: get them first (smooth paths of ~8 points each, pressure rising into each wedge). The wedges are filled tapered swells, not separate triangles. Stray notes below are few and legible: transcribe those.",
+   "wave": null,
+   "order": 68
+  },
+  {
+   "id": "arena-1962332",
+   "dir": "collection/arena/procedural-aesthetics/1962332-celestial-viewing",
+   "kind": "image",
+   "family": "xerox-print",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "colour bloom"
+   ],
+   "verdict": "partly",
+   "expected": 52.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Mixed-media collage: a cream sheet stained with grey, black, teal and rust washes, netted by straight cream paper strips and black hairlines, with black cut-paper coastlines laid on top and running past the sheet's edges onto the white ground.",
+   "process": "Wet dye pooled and wicked on a cream sheet, then straight paper strips and ruled hairlines glued across it, then black paper cut along a fractal coastline and pasted over everything.",
+   "systems": [
+    "shape: the cream sheet as a box inset on a white ground (slight shadow)",
+    "shader: fbm masks for three washes (r grey-black, g teal, b rust), drawn into a layer",
+    "finish: paper with inks [grey-black, teal, rust], per-ink bleed / spread, fibre; drawn into the image before the strips",
+    "strokes: about 70 straight cream strips (a 1 px darker stroke under a 3-4 px cream one) and about 25 black hairlines at opacity 0.3-0.6",
+    "image: the coastline silhouettes as a mask traced from the reference (threshold the black, keep the large components), filled black",
+    "display: flat"
+   ],
+   "start_from": [
+    "chemigram-run"
+   ],
+   "missing": [
+    "wet-wash-texture",
+    "fractal-outline",
+    "line-web-transcription"
+   ],
+   "blocker": "the wash texture: half the picture is salt-bloomed, granulated watercolour that paper's bleed and run only approximate",
+   "verdict_file": "research/feasibility/items/arena-1962332.json",
+   "notes": "Trace the black coastlines from the reference (they are exact cut paper, the biggest read); threshold misses nothing but also catches the dark drip spots lower left, so keep only components over ~2k px. Draw the washes before the strips: strips are lighter than the wash, so they cannot go through the same paper step as ink coverage. Three coastlines cross the sheet's edges onto white: the white ground must be part of the frame.",
+   "wave": null,
+   "order": 69
+  },
+  {
+   "id": "arena-17213486",
+   "dir": "collection/arena/xerox-aesthetics/17213486-img-4912-jpg",
+   "kind": "image",
+   "family": "zine-flyer",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 50.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Scan of a small printed bookshop ad: 'Middle Earth' in blackletter over a funky 'BOOkS', a round pen drawing of a branching tree with 'SYSTEMS' and 'CHILDRENS' arched round it, 'ARTS' stacked and 'ALTERNATiVES' angled beside it, 'OPEN TIL MIDNIGHT 7 DAYS/wk.' along the bottom; other-side text shows through.",
+   "process": "A 1970s paste-up: rub-down blackletter and Avant Garde lettering set around one round ink drawing of a tree, printed in one navy-black ink on thin newsprint.",
+   "systems": [
+    "glyphs: Century Gothic (Avant Garde clone, installed) for the address, phone, 'OPEN TIL MIDNIGHT', the stacked and angled words; 'SYSTEMS CHILDRENS' with motion arc about the tree; 'BOOkS' in Century Gothic with grow",
+    "glyphs or strokes: 'Middle Earth' needs a blackletter face (none installed)",
+    "strokes: the tree as computed branching paths (seeded, tapering widths) inside a circle",
+    "shape: the thin frame; image: mirrored faint text for show-through",
+    "post: paper (off-white tone, navy ink, bleed 0.6)"
+   ],
+   "start_from": [
+    "four-elements",
+    "talk-normal"
+   ],
+   "missing": [
+    "typeface-missing",
+    "branching-growth",
+    "fluent-letterforms"
+   ],
+   "blocker": "the blackletter headline: the biggest type on the page in a face the machine lacks",
+   "verdict_file": "research/feasibility/items/arena-17213486.json",
+   "notes": "Century Gothic is the right stand-in for most of the type (an Avant Garde clone). The tree is dense: dark trunk splitting into a disc of fine branches with white gaps, about 70 px across; a seeded branching process reads right even if not the same branches.",
+   "wave": null,
+   "order": 70
+  },
+  {
+   "id": "arena-1791824",
+   "dir": "collection/arena/early-ascii-art-in-brooklyn-daily-eagle-1873-74/1791824-screen-shot-2018-02-20-at-6-26-50-pm-png",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "type as matter"
+   ],
+   "verdict": "partly",
+   "expected": 50.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Close-up of an 1873 newspaper ad: a drop-cap 'WHAT CAN BE HAD AT', 'E. LEWIS'S DRY GOODS STORE,' fifteen times in heavy slab capitals stacked into a black brick, the address, 'SO WELL KNOWN TO ALL BROOKLYN LADIES.' five times; worn letters differ copy to copy.",
+   "process": "Fifteen identical lines of heavy Antique capitals are set flush and tight so the letters align in columns, printed letterpress with uneven ink, and the microfilm enlarged until its pixels show.",
+   "systems": [
+    "glyphs: each line on its measured box (boxFit width), a stand-in heavy serif (Georgia Bold with grow); the drop cap W on its own box",
+    "shape: the short rule",
+    "post: paper (bleed 0.8, dry 0.4, noise), then render small and pixelScale up with a blur for the enlarged microfilm look"
+   ],
+   "start_from": [
+    "talk-normal"
+   ],
+   "missing": [
+    "typeface-missing",
+    "letterpress-wear"
+   ],
+   "blocker": "the typeface: in a close-up the letterforms are the picture, and no installed face is a slab of this weight",
+   "verdict_file": "research/feasibility/items/arena-1791824.json",
+   "notes": "The structure is trivial (15 + 5 identical lines, flush, measured pitch); everything rides on the face and the wear. The scan is an enlarged low-res microfilm with JPEG blocks: draw at about a third of the size and pixelScale up, not a smooth render.",
+   "wave": null,
+   "order": 71
+  },
+  {
+   "id": "arena-1800008",
+   "dir": "collection/arena/notations-graphic-scores/1800008-morton-feldman-projection-1",
+   "kind": "embed",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 50.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "A video frame (480x360, pillarboxed) of a square painting: a grey band outlined in ochre folds back and forth down a cream canvas, black strokes, wedges and dots run along each fold, ochre bars and grey shards float at the edges, pale lilac inside the band.",
+   "process": "A painter lays a grey ribbon zigzagging down the canvas, edges it in ochre, then brushes black bars, wedges and dots along each fold like notation on bent staves.",
+   "systems": [
+    "shape: the band as one smooth polygon (~20 points) with an ochre stroke align outside and a grey fill; lilac patches with feather and multiply; ochre bars and grey shards as polygons",
+    "shape or strokes: ~50 black wedges, bars and dots (polygons, tapered strokes)",
+    "shader system: noise mottling inside the band for the painted surface (or paper age/foxing)",
+    "shape: black pillarbox bars; post: paper (cream tone, fibre), slight blur and JPEG softness"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "line-tracing",
+    "paint-texture"
+   ],
+   "blocker": "a painting of many free-form marks: composition by eye from a 480x360 frame",
+   "verdict_file": "research/feasibility/items/arena-1800008.json",
+   "notes": "Only one frame of the video is known (a still painting over audio), so recreate the still and hold it. The preview is low-res JPEG: the marks' edges are soft; do not over-sharpen. Not notation in the engine's sense (no staff or notes generator applies).",
+   "wave": null,
+   "order": 72
+  },
+  {
+   "id": "arena-2079132",
+   "dir": "collection/arena/notations-graphic-scores/2079132-4426e85c793f310ebc3f6ef61348ca8c-jpg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 50.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Dense pencil drawing: ruled rectangles, arcs and hatched blocks fill a white sheet, crossed by straight lines converging on black hub dots, hundreds of tiny open squares and circles in every gap, fingerprint-like whorl clusters at left and right, a branching scribble at the bottom.",
+   "process": "Three drawing systems in graphite on one sheet: a ruled plan with compass arcs and hatching, straight lines pulled from several hubs, then freehand whorls and specks dropped into every gap.",
+   "systems": [
+    "strokes generate: rays from each hub (origins from the trace's convergence.points), lines and polylines for the ruled plan, circle arcs, hatch in rects for the hatched blocks",
+    "strokes: hundreds of tiny open squares and circles scattered by a script with a density map; dots for the hub dots",
+    "strokes generate: handCircle / scribble stacks for the whorl clusters; a branching path (script) for the bottom scribble",
+    "post: paper (invert, grey graphite ink, dry for the tooth, fibre)",
+    "display: flat"
+   ],
+   "start_from": [
+    "fan-notes"
+   ],
+   "missing": [
+    "line-art-vectorize",
+    "pencil-grain",
+    "freehand-whorls"
+   ],
+   "blocker": "density: the look is several hundred placed marks; 30 minutes gets the family and the hubs, not the map",
+   "verdict_file": "research/feasibility/items/arena-2079132.json",
+   "notes": "Run analyze on the file path for convergence.points: the hubs are where many straight lines meet and they carry the composition. Lines are graphite grey (opacity 0.4-0.7), not black; only the hub dots and a few blocks are dark. Specks are the texture of every gap: no empty ground.",
+   "wave": null,
+   "order": 73
+  },
+  {
+   "id": "arena-1681891",
+   "dir": "collection/arena/graphic-scores-and-experimental-notation/1681891-notation-typography-12-jpg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "flat editorial"
+   ],
+   "verdict": "partly",
+   "expected": 48.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Photo of an open book spread on grey, pages 104-105 'Carattere musicale bodoniano': Bodoni music signs (clefs, accidentals, notes, flags, rests, dynamics, ornaments, braces, a double staff) each alone in a grid cell over a tiny grey Italian name.",
+   "process": "A music typeface is printed as a specimen, one sign per grid cell with its name set small beneath, and the bound book is photographed open under soft light, the back pages showing through.",
+   "systems": [
+    "shape: grey ground, the two pages (polygons) with a gutter shadow (linear gradient, multiply), the dark cover edge, the page stack (repeat thin boxes)",
+    "glyphs: music signs from Segoe UI Symbol's musical block as a stand-in (𝄞 𝄢 𝄡 ♭ ♯ ♮ notes, rests, dynamics), numerals in Georgia or Book Antiqua; tiny Arial captions in grey; the grotesk footer in Arial",
+    "strokes: staff generator for the double staff, braces as nib paths; strokes text {treble} {bass} {sharp} {flat} {natural} where Segoe lacks a sign",
+    "image: the glyph layer mirrored at ~5% opacity for the show-through",
+    "post: paper with light (a photographed sheet), slight blur"
+   ],
+   "start_from": [
+    "kunst-tunnels",
+    "fan-written"
+   ],
+   "missing": [
+    "typeface-missing",
+    "photographed-object",
+    "tiny-writing"
+   ],
+   "blocker": "the content is a music typeface we do not have: stand-in signs change the specimen's whole character",
+   "verdict_file": "research/feasibility/items/arena-1681891.json",
+   "notes": "A specimen page: the grid placement is easy data (boxes.py on each sign); the signs themselves are the work. The faint large treble clef and mirrored heading on the right page are show-through from the next leaf, not printing on this one.",
+   "wave": null,
+   "order": 74
+  },
+  {
+   "id": "arena-195581",
+   "dir": "collection/arena/graphic-notation/195581-url-17-jpeg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 48.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Scan of a printed score page on cream paper: six blocks lettered N, G, K, M, B, each its own notation: a page-wide grand staff of scattered notes, zigzags strung through looped note groups, giant clefs over a column of boxes, tangled wavy lines over a staff, a dense chromatic cluster.",
+   "process": "Six unrelated ways of writing music are engraved on one page like a type specimen, each block tagged with a capital, and printed on cream stock.",
+   "systems": [
+    "strokes: staff generator per block (positions from analyze's staves.systems), notes generator for scattered heads, stems and ledger lines; text items {sharp} {flat} {natural} and clefs {treble} {bass} at size for the giant clefs",
+    "strokes: zigzag and loop paths through the note heads (G and B blocks), tangled smooth wavy paths (M), boxes and rhombi in the K column (or shape)",
+    "glyphs or strokes text serif: the block letters N, G, K, M, B and small printed directions",
+    "post: paper (cream tone, light fibre)"
+   ],
+   "start_from": [
+    "fan-notes",
+    "fan-written"
+   ],
+   "missing": [
+    "notation-transcription",
+    "notes-accidentals",
+    "line-tracing"
+   ],
+   "blocker": "dense engraved notation: the content has to be transcribed, and picked rhythms will not read as these blocks",
+   "verdict_file": "research/feasibility/items/arena-195581.json",
+   "notes": "Run analyze (file-path form, -o) for staves.systems before anything; the dense cluster at the bottom right defeats a bot in 30 minutes, so pick a seeded cluster there. The giant clefs in block K are three staff-heights tall: strokes text {treble} with size at that cap height.",
+   "wave": null,
+   "order": 75
+  },
+  {
+   "id": "arena-4083595",
+   "dir": "collection/arena/demoscene-papers/4083595-hope-votesheet-1997-jpg",
+   "kind": "image",
+   "family": "xerox-print",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 47.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Scan of a hand-drawn demoscene vote sheet: a hatched wildstyle logo fills the top half; below, marker-lettered categories (GROUPS, demos, coders, MAGS ...) with blank lines 1 to 3, 'BEST OF THE BEST!' sideways, 'WORST LAMER' upside down, and contact addresses running round all four edges.",
+   "process": "A ballot drawn entirely by hand in black pen: a wildstyle logo built from outlined letters, cross-hatching and ornaments, then the fields hand-lettered with a marker, the text turned with the sheet so filling it means rotating it, photocopied.",
+   "systems": [
+    "strokes text: categories, numbers and the sideways / upside-down fields written with hands/tests/hope-votesheet.json (70 by eye) on measured boxes, angle 90 / 180 / 270 where turned",
+    "strokes text: the four edge lines (addresses) in a thinner hand-style capitals stand-in, one item per edge with its angle",
+    "strokes: the wildstyle logo as hand-placed outline paths with pressure, hatch (angle ~-40, spacing ~4 px, tremor) clipped to its shaded polygons, ornaments (spirals, small boxes, stars) as circles and polylines",
+    "post: paper (invert, white), copy roughness light; display: flat"
+   ],
+   "start_from": [
+    "taste-rings-hands"
+   ],
+   "missing": [
+    "fluent-letterforms",
+    "joined-script"
+   ],
+   "blocker": "the wildstyle logo: a fluent hand drawing over half the page",
+   "verdict_file": "research/feasibility/items/arena-4083595.json",
+   "notes": "This reference has a captured test hand (hands/tests/hope-votesheet.json, marker lettering ~57 px cap, 70 by eye): the lower half is mostly writable now. Turned text: measure each turned block's box with the scan turned back, then angle. The edge addresses are a thinner pen than the categories.",
+   "wave": null,
+   "order": 76
+  },
+  {
+   "id": "arena-2079149",
+   "dir": "collection/arena/notations-graphic-scores/2079149-f4fbda53ffaa03901a07f89c915e25cd-jpg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "type as matter"
+   ],
+   "verdict": "partly",
+   "expected": 45.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Two stacked ink drawings: on the tall upper sheet hundreds of tiny handwritten notes tilted along sweeping arcs under looping bundles of thin lines; on the lower sheet thin red lines fan from hatched cocoons speared by arrows to a curve of notes.",
+   "process": "A fine pen writing hundreds of small annotations, each turned to follow a few sweeping guide arcs, with bundles of looping lines drawn over them; on the second sheet hatched cocoons and a red fan ruled to a curve of notes.",
+   "systems": [
+    "strokes text: several hundred stand-in annotations (style hand, 2-4 px, jitter) each turned to the tangent of a guide arc, placed by a script along 20-30 arcs",
+    "strokes: the looping bundles as one path family offset per path with each/per (a smooth spline repeated 40-80 times with drift)",
+    "strokes generate: hatch in ellipse polygons for the cocoons, line + arrow for the spears, rays (red, 0.5 px) from the cocoons to the note curve",
+    "shape: the two sheets on a white ground; post: paper (invert, cool white, thin black and one red ink)",
+    "display: flat"
+   ],
+   "start_from": [
+    "taste-rings-hands"
+   ],
+   "missing": [
+    "tiny-writing",
+    "text-on-path"
+   ],
+   "blocker": "the content is hundreds of tiny handwritten notes: stand-ins can match the grain, not the writing",
+   "verdict_file": "research/feasibility/items/arena-2079149.json",
+   "notes": "At 525 px wide the notes are texture: match their density, tilt and grey, not their words. The big read is the composition: the fan of tilted notes filling the upper middle, the looping bundles across the top, the dense cocoon lower right of the upper sheet, and the red fan on the lower one. Lines are hairlines at opacity 0.2-0.5.",
+   "wave": null,
+   "order": 77
+  },
+  {
+   "id": "arena-2226742",
+   "dir": "collection/arena/notations-graphic-scores/2226742-a5a394625f34fb9f61fa24832b779dcbae99961d",
+   "kind": "image",
+   "family": "chroma-field",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "colour bloom"
+   ],
+   "verdict": "partly",
+   "expected": 45.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Photograph of an open score on a music stand: Dick Higgins' 'Clouds for Piano', nine grand-staff systems holding only scattered dynamics, printed over a full-bleed photo of blue sky and white clouds, in front of a grey wall.",
+   "process": "Engraved staves and dynamics printed over a cloud photograph across a two-page spread, the booklet then photographed slightly off-axis on a stand under room light.",
+   "systems": [
+    "shader: a procedural sky (blue gradient, fbm cumulus with soft lit edges) into a layer as the stand-in for the cloud photo",
+    "strokes generate: staff (treble + bass, staves 2) for the nine systems; strokes text style dynamics for the scattered marks; title, dedication and page numbers in a serif stand-in",
+    "image: the spread layer placed into the frame (rotate a fraction of a degree, scale), the gutter as a soft shadow; shape: the grey wall, the stand's black edge, the label",
+    "post: grade (cool), slight blur and grain for the camera, paper light for the falloff",
+    "display: flat"
+   ],
+   "start_from": [
+    "fan-notes"
+   ],
+   "missing": [
+    "photo-content",
+    "perspective-quad",
+    "tiny-writing"
+   ],
+   "blocker": "the subject is a cloud photograph under the notation",
+   "verdict_file": "research/feasibility/items/arena-2226742.json",
+   "notes": "Not paper & ink at heart: a photo of a printed object. The staves and dynamics are easy and exact; the sky decides the score. A cloud shader gets the family (blue with white masses) but not this sky. Keep the wall and stand: they frame the read.",
+   "wave": null,
+   "order": 78
+  },
+  {
+   "id": "arena-4083588",
+   "dir": "collection/arena/demoscene-papers/4083588-karpow-to-gentleman-19951108-p1-jpg",
+   "kind": "image",
+   "family": "zine-flyer",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 45.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Scanned letter on demoscene stationery: the crackle-textured 'Scoopex' logo runs sideways up the whole left margin under a ram skull with curled horns; top right a tilted 'KARPOW' rubber stamp with a pencilled date; about 25 lines of grey pencil handwriting ('Hi Risk!'); a fold across the middle.",
+   "process": "A photocopied letterhead (pen-and-ink logo pillar with crackle fills and a ram skull) stamped with a rubber stamp, then written on by hand in soft pencil, folded for the post and scanned.",
+   "systems": [
+    "strokes text: the letter written with hands/tests/karpow-pencil.json (60 by eye after the capture fixes) on line boxes from hand.py find, the words read off the scan; width = pen.px, ink grey",
+    "strokes + shader: the Scoopex pillar as contour strokes with the crackle fills from a worley2 pattern clipped to the letter shapes; the ram skull as contour strokes and hatching (stand-in)",
+    "glyphs: KARPOW in a distressed heavy stand-in (Impact, grow) between two rules, turned ~-30 deg, with toner rough edges",
+    "post: paper (invert, white, fibre, a fold crease as a light line with a soft shadow, faint show-through), display: flat"
+   ],
+   "start_from": [
+    "taste-rings-hands",
+    "toner-mailer"
+   ],
+   "missing": [
+    "figure-drawing",
+    "pencil-grain",
+    "joined-script"
+   ],
+   "blocker": "the left third is a detailed ink drawing; the handwriting reads but writes solid instead of grainy",
+   "verdict_file": "research/feasibility/items/arena-4083588.json",
+   "notes": "This reference has a captured test hand (hands/tests/karpow-pencil.json, 41 letters from 9 lines, check F 0.57). Capture again with all ~25 lines for more instances before writing. The writing is grey (pencil), not black; the stamp and logo are black toner. The page is 2550 x 3507: work at half size and keep the margins.",
+   "wave": null,
+   "order": 79
+  },
+  {
+   "id": "arena-4083587",
+   "dir": "collection/arena/demoscene-papers/4083587-infect-sticker-199x-jpg",
+   "kind": "image",
+   "family": "zine-flyer",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "type as matter"
+   ],
+   "verdict": "partly",
+   "expected": 40.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Scanned black-ink sticker: graffiti bubble letters of a group name tumble toward the bottom left, the rear letter shaded with horizontal hatching, the lead letter hitting the ground in a starburst; handwritten 'there's NO medicine against!' top left, 'TM' top right, a 'STYLE BY' credit bottom right.",
+   "process": "A graffiti writer's marker sketch: bubble letters outlined with a swelling pen, shaded by horizontal hatching and speed lines, the lead letter crashing into an impact star, photocopied onto sticker paper.",
+   "systems": [
+    "strokes: the bubble letters' contours as hand-placed paths with per-point pressure (trace: width 4 px median, 1.5-9.1 px range), blend max, into coverage",
+    "strokes generate: hatch (angle 0, spacing ~5 px) clipped to the rear letter's polygon, with tremor; rays with taper for the impact star and speed lines",
+    "strokes text: the top-left line with a hand captured from it (tools/hand.py find / capture; marker print, few instances: expect slips) or style hand; TM and the credit likewise",
+    "post: paper (invert, white sticker stock, slight edge shadow of the sticker); onebit-hard edges; display: flat"
+   ],
+   "start_from": [
+    "taste-rings-hands"
+   ],
+   "missing": [
+    "fluent-letterforms",
+    "line-art-vectorize",
+    "joined-script"
+   ],
+   "blocker": "the letters are a fluent hand drawing: the engine can lay ink and hatching, a bot cannot draw these bubble letters in 30 minutes",
+   "verdict_file": "research/feasibility/items/arena-4083587.json",
+   "notes": "Trace (collection): monochrome, hard edges (0.84), line_likeness 0.97, strokes ~4 px median with weight 1.5-9.1 px (pressure), 1012 strokes and 613 junctions, no grain. The composition is a diagonal tumble from upper right to lower left: get the letters' masses and the impact star in place before contour detail.",
+   "wave": null,
+   "order": 80
+  },
+  {
+   "id": "arena-4083590",
+   "dir": "collection/arena/demoscene-papers/4083590-leming-disk-cover-by-poison-1998-jpg",
+   "kind": "image",
+   "family": "zine-flyer",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "1-bit & stipple"
+   ],
+   "verdict": "partly",
+   "expected": 40.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Scan of a photocopied ink drawing: an unfolded disk-sleeve template with flaps and fold lines, stippled hand lettering 'Leming' and 'NIPSON/FATUM', an eye in a splash of black ink, an upside-down hanging figure, hand-lettered margin slogans and an address set upside down and sideways.",
+   "process": "A scene artist's pen-and-stipple drawing laid out on the sleeve's own die-cut net, lettering and figures turned to suit each panel once folded, then photocopied.",
+   "systems": [
+    "strokes: the net (panels, flaps, fold lines) as exact polylines ~1.5 px",
+    "shape: soft tonal masses for the eye, splash and hanging figure into a layer, then finish: stipple (blue-noise dots sized by darkness) for their shading; strokes contours over them",
+    "strokes text: margin slogans, the address and credits in style hand / architect capitals with angle 90 / 180 on measured boxes; 'Leming' as hand-placed outline paths with stipple inside",
+    "post: paper (invert, white), light copy roughness; display: flat"
+   ],
+   "start_from": [
+    "taste-rings-hands"
+   ],
+   "missing": [
+    "figure-drawing",
+    "fluent-letterforms",
+    "joined-script"
+   ],
+   "blocker": "two stippled figure drawings carry the cover; the engine has the stipple process and the net, not the drawings",
+   "verdict_file": "research/feasibility/items/arena-4083590.json",
+   "notes": "Trace (collection): two tones #ffffff / #373b3d with soft edges (0.72), strokes ~3.8 px with tremor (wobble 0.63) and weight 2.3-15.5 px, 6200 strokes and 3895 junctions, no grain. The net is exact geometry: draw it first, then the turned lettering (half the panels are upside down). Stipple dots are ~2-3 px at this scan size.",
+   "wave": null,
+   "order": 81
+  },
+  {
+   "id": "arena-35657371",
+   "dir": "collection/arena/fun-motion-particles/35657371-manvsmachine",
+   "kind": "gif",
+   "family": "particle-matter",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "dust & smoke"
+   ],
+   "verdict": "partly",
+   "expected": 38.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Macro footage, greyscale, 48 frames at 40 ms: a lens racks from full blur into focus on a white grained surface strewn with hair-fine black marks that branch like trees and spread in radial bursts around bare white centres, with shallow focus keeping the edges soft.",
+   "process": "Ink or soot pushed outward from a few centres into hair-fine branching streaks on a paper surface, filmed through a macro lens on a slant whose focus is pulled from blur to sharp.",
+   "systems": [
+    "strokes or particles: radial bursts of hair-fine marks (rays with jitter, taper and tremor, branching by spawnOnDeath-style forks, or particles flowing out of each centre and depositing into a trail field) drawn into a layer as ink coverage",
+    "post: paper (fibre, grain) on the layer for the surface, relief for the paper's tooth under a raking light",
+    "shader: a depth-of-field blur on a tilted plane (blur radius by distance from a focus line), its focus distance driven by keys over the loop (the rack)",
+    "post: silver mono grain (~2.7 px), gradientMap with the trace's 8 stops, slight warm tint; fps 25, loop 48",
+    "display: flat"
+   ],
+   "start_from": [
+    "physarum"
+   ],
+   "missing": [
+    "video-footage",
+    "depth-of-field",
+    "ink-bursts"
+   ],
+   "blocker": "it is footage of a physical surface: the engine can make the family (bursts, grain, focus rack), not this surface",
+   "verdict_file": "research/feasibility/items/arena-35657371.json",
+   "notes": "Trace (analyzed by file path): 800x600, 48 frames at 40 ms, motion 'pulse' (the focus rack: the foreground breathes 57%), duotone #eeeeed to #1a191c with 8 gradient stops, edges soft (sigma ~2.4), grain 0.022 at 2.7 px. Only two frames are in the collection folder (blurred and sharp): use the gif's own frames for timing. No depth of field exists in the engine today (no dof/bokeh/focus pass in lib/engine).",
+   "wave": null,
+   "order": 82
+  },
+  {
+   "id": "arena-4083586",
+   "dir": "collection/arena/demoscene-papers/4083586-hardline-sticker-199x-jpg",
+   "kind": "image",
+   "family": "zine-flyer",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 35.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Scanned demoscene sticker, black on fluorescent magenta: 'Hardline' twice in chiselled gothic letters, top left and bottom right; between them a long-nosed wizard in a floppy hat sprawls on the ground and points a wand whose trail of stars ends at the second logo; thick black border.",
+   "process": "A pen-and-ink cartoon and hand-lettered chiselled blackletter, photo-reduced and screen-printed in one black on fluorescent paper, the second logo placed where the wand's sparks land.",
+   "systems": [
+    "shape: magenta ground (#e0369e-ish), the thick black border as a stroked box",
+    "glyphs: 'Hardline' x2 in a blackletter stand-in on measured boxes, grow for weight, with an offset black copy for the chisel's shadow facets",
+    "strokes / shape: the wizard as hand-placed filled polygons and contour strokes (hat, brim, nose, sleeve, body, rocks, grass), black only",
+    "strokes generate: star (4- and 8-point) and dots for the spark trail, rays for the big bursts",
+    "post: toner light (solid black, slight edge rough), paper scan light; display: flat"
+   ],
+   "start_from": [
+    "toner-mailer"
+   ],
+   "missing": [
+    "figure-drawing",
+    "fluent-letterforms"
+   ],
+   "blocker": "the content is a figure drawing and hand lettering: the engine has the print process, not the drawing",
+   "verdict_file": "research/feasibility/items/arena-4083586.json",
+   "notes": "Tracing the whole sheet as a 1-bit mask would score high on the comparer and recreate nothing: say so if a bot does it. Honest build: magenta, border, star trail and logo placement are exact; the wizard and letters are stand-ins. The star trail ends exactly at the second logo's first letter (the piece's idea).",
+   "wave": null,
+   "order": 83
+  },
+  {
+   "id": "arena-4083603",
+   "dir": "collection/arena/demoscene-papers/4083603-new-york-tokyo-disk-cover-by-pixelpunk-2",
+   "kind": "image",
+   "family": "zine-flyer",
+   "vibe": "paper & ink",
+   "vibes": [
+    "paper & ink",
+    "type as matter"
+   ],
+   "verdict": "not-yet",
+   "expected": 30.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Scan of an ink-drawn disk sleeve net: on top, wildstyle graffiti letters over a skyscraper skyline and a subway train tagged PIXELPUNK and SALVA MEA; below, upside down, a dripping graffiti piece with a NEW YORK TOKYO banner; the scene runs onto the flaps; 'CUTTING PATH!' and 'FOLD' handwritten outside.",
+   "process": "A graffiti artist's black-ink drawing laid over a sleeve's die-cut net: wildstyle pieces, a ruled skyline and a tagged train, solid black fills and drips, photocopied for cutting and folding.",
+   "systems": [
+    "strokes: the net (rounded panel outlines, flaps, fold ticks) and its handwritten notes in style hand with angle",
+    "shape + strokes: the skyline as boxes with window grids (repeat grid) and hatch, the train as boxes with window rows and wheels",
+    "strokes: the graffiti letters as hand-placed outline paths with pressure, black fills as shape polygons, drips as capsules",
+    "post: paper (invert, white), slight copy roughness; display: flat"
+   ],
+   "start_from": [
+    "toner-mailer"
+   ],
+   "missing": [
+    "fluent-letterforms",
+    "figure-drawing"
+   ],
+   "blocker": "the piece is a graffiti drawing: letters and city are hand content the engine cannot author",
+   "verdict_file": "research/feasibility/items/arena-4083603.json",
+   "notes": "Only the net, the fold marks and the ruled parts of the skyline are process; everything that reads is drawing. Solid black covers ~40% of the lower panel: get those masses right before any letter detail if a bot attempts it.",
+   "wave": null,
+   "order": 84
+  }
+ ]
+}

@@ -16627,6 +16627,8 @@
   "vibe": [
    "paper & ink"
   ],
+  "origin": "foundation",
+  "by": "build 2026-11-04",
   "reference": "arena-195587",
   "note": "A fan of ruled pen lines drawn over a printed percussion score, photographed. Everything is ink coverage first (white on black, blend additive so crossings stack and the fan's core goes black), then paper (tone #efefef, ink #2b2929, Beer–Lambert) and a slight scan softness (blur radius 0.2; post.blur's radius is not σ: 0.6 already smears a 1 px line over 5 px). The print: staves of 5 hairlines 2 px apart (width 0.2, opacity 0.45: a scanned staff line is only ~0.1 of full ink), staff centres 19.6 px apart in systems of six, bar lines every ~29 px, beamed eighths / quarters / rests per measure as 2-point round-capped strokes (heads), stems and beams; all measured or read off the reference with row and column medians (the fan hides the staves in plain projections). The fan: the convergence point by ray-sum maximisation (108, 177.75), the reference's angular ink at r 30–70 px turned into a ray count per degree with a Poisson correction (−ln(1−D), 200 rays), each ray ending where the reference's ray stops (its reach) and snapped to a note within 8 px. A coverage wash (shader system) darkens the sheet toward the bottom left like the photo's light; lettering is Ink Free fitted to measured boxes (a stand-in for the architect's hand lettering). For other graphic-notation scans: keep the coverage → paper order, measure single-line darkness before choosing widths (start at 0.2–0.35 px), staves from medians, and fans from their convergence point. The notation itself is invented here (rhythms are random per measure), which is what caps the likeness.",
   "verified": "2026-11-04",

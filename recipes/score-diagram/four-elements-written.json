@@ -322,6 +322,8 @@
   "vibe": [
    "paper & ink"
   ],
+  "origin": "foundation",
+  "by": "build 2026-11-04",
   "reference": "arena-670775",
   "note": "four-elements with its nine labels written by a pen instead of set in Times. The labels are printed at 45°: each label's ink box was measured with the scan turned back 45° about it (the unturned box, centred where the label sits), and a strokes `text` item fits the written ink to that box and turns it 45° (`box` + `angle`). Architect's letters with `serif: true` where the stems meet the guide lines and a broad nib (`nib: { angle: -30, contrast: 0.5 }`) for the old-style stress, a 1.6 px pen, `pressure: 0` and `jitter: 0` (type neither lands nor varies), white coverage max-blended like the figure, then the same `paper`. A heavier pen (1.9 px) scored worse on the region map. Limits: lighter and more geometric than the print's bold old-style face; the comparer's colour term counts the letters' antialiased fringe as a third grey (1.1 % of pixels against its 1 % line).",
   "verified": "2026-11-04",

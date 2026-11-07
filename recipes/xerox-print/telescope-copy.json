@@ -256,6 +256,8 @@
   "vibe": [
    "toner & grit"
   ],
+  "origin": "foundation",
+  "by": "build 2026-11-04",
   "reference": "arena-1868947",
   "note": "A zine spread printed in one blue riso ink (#0a7fdc on #f7f9fb) and photographed on a grey table. The right page is the photo run through one copyGeneration step: a random screen at 4.5 px cells is the master (exposure 0.38, contrast 1.6 so forms survive), each dot spreads [0.8, 2.2] px (more along the paper path: blobs drawn out down the page), the drum cuts at the coverage midpoint with streaks 0.6, rough 0.25 outlines, a little toner grain; edge 0.35 keeps blob edges as hard as the photographed print. The left page is a collage over it: grey board strip, paper card (rotated 0.3 deg, shadow on the gutter), a 2.5 % show-through, two blue cards as 2 px frames under two toner photos, three labels fitted to boxes measured in the reference (box: the ink lands on the box whatever the font size; Arial Black stands in for a Futura-like heavy). Photo material: Andy Warhol, Self Portrait 1969 (arena-1371884: right page and top inset); Sonia Landy Sheridan, Sonia in Time (arena-5328912: bottom inset and the ghost). The reference photos are not in the collection, so region stays 0 and the right page is a different face. Needs copyGeneration in the post chain (lib/engine/print.js; registered in post.js EFFECTS).",
   "verified": "2026-11-04",

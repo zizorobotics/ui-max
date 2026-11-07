@@ -1,0 +1,536 @@
+{
+ "vibe": "chrome & bevel",
+ "slug": "chrome-bevel",
+ "count": 14,
+ "wave1": [
+  "arena-32412198",
+  "arena-32412051"
+ ],
+ "verdicts": {
+  "now": 0,
+  "close": 1,
+  "partly": 12,
+  "not-yet": 1
+ },
+ "mean_expected": 46.3,
+ "items": [
+  {
+   "id": "arena-32412198",
+   "dir": "collection/arena/demoscene-logos/32412198-ul16end-png",
+   "kind": "image",
+   "family": "chrome-logo",
+   "vibe": "chrome & bevel",
+   "vibes": [
+    "chrome & bevel",
+    "noir line"
+   ],
+   "verdict": "close",
+   "expected": 76.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Demoscene pixel logo (1280x960, mostly empty dark navy): a small ring of seven violet crystal shards pointing outward, each casting a soft shadow, above UNDERGROUND and LABEL in thin white condensed capitals split by a hairline that fades at both ends.",
+   "process": "One faceted shard is repeated around a centre, each copy casting a soft shadow on the ground behind it, so a single facet becomes a floating emblem over a quiet two-line name.",
+   "systems": [
+    "shape: one shard as 2-3 facet polygons (violet, lilac, a bright edge) with `repeat: { count: 7, rotate: 51.43 }` about the ring's centre",
+    "shape: the same shard in near-black navy, offset down-right with feather ~6 px, repeated the same way, drawn first (the shadows)",
+    "glyphs: UNDERGROUND and LABEL in a thin condensed stand-in (Bahnschrift light condensed) on measured boxes, white; mode bitmap or pixelScale for the stair-stepped pixels",
+    "shape: the hairline as a thin box with a linear gradient fading to transparent at both ends; the small signature as strokes",
+    "display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "typeface-missing",
+    "hand-shaded-pixels"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-32412198.json",
+   "notes": "No trace on file. Most of the frame is one flat navy (#20202e-ish: measure it), so the comparer's numbers will be high; judge the emblem by eye. The shards are not identical in the original (hand-drawn), but repeat gets the rhythm; jitter rotate a degree or two. The best-ready demoscene logo in this slice.",
+   "wave": 1,
+   "order": 1
+  },
+  {
+   "id": "arena-32412051",
+   "dir": "collection/arena/demoscene-logos/32412051-amber-v-png",
+   "kind": "image",
+   "family": "chrome-logo",
+   "vibe": "chrome & bevel",
+   "vibes": [
+    "chrome & bevel",
+    "pixel craft"
+   ],
+   "verdict": "partly",
+   "expected": 52.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Demoscene pixel logo (724x566, 2 px art pixels, 16 colours): SCOOPEX in thick extruded flared-serif letters on black, cream faces shaded with a fine checker dither and teal-grey sides, each letter tipped to its own angle and overlapping the next in one long low row; a tiny M. bottom right.",
+   "process": "Each letter is a separate extruded block tipped a little differently and crowded into its neighbour, its face lit in a soft ramp that a two-colour checker dither carries, its walls in a second hue.",
+   "systems": [
+    "image: the letters' face silhouettes thresholded from the reference into one layer per letter (or a flared serif stand-in such as Georgia or Times New Roman)",
+    "text3d per letter (7 systems): mask of that letter, depth ~0.3, round bevel, cream plastic face material and `side` teal-grey material, its own rotate [x, y, z] and position so it overlaps the next",
+    "post: amiga with the reference's 16 colours on 2 px cells (its ordered dither gives the checker), black ground",
+    "display flat"
+   ],
+   "start_from": [
+    "interference",
+    "letters-possessed"
+   ],
+   "missing": [
+    "per-glyph-3d-transform",
+    "fake-3d-extrusion",
+    "typeface-missing"
+   ],
+   "blocker": "seven tipped extrusions matched by eye to a hand-drawn fake 3D",
+   "verdict_file": "research/feasibility/items/arena-32412051.json",
+   "notes": "Trace: 2 px grid at (0, 0), 16 exact colours, two tones dominate (black / #ece1cd). Faces carry a checker dither of two creams; walls are teal-grey with darker teal shading. Process route assumed; a pixel transcription (pixelgrid.py, 16 exact colours) would score near 100 as a copy.",
+   "wave": 1,
+   "order": 2
+  },
+  {
+   "id": "arena-32412096",
+   "dir": "collection/arena/demoscene-logos/32412096-kane-png",
+   "kind": "image",
+   "family": "chrome-logo",
+   "vibe": "chrome & bevel",
+   "vibes": [
+    "chrome & bevel",
+    "pixel craft"
+   ],
+   "verdict": "partly",
+   "expected": 52.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Demoscene pixel logo (704x556, 2 px art pixels, 29 colours): a tilted checkerboard of brown granite and blue marble tiles floats in a starfield with a blue nebula and three planets; translucent ice-blue block letters D, A, N, E stand on it with small cubes between them, the N lying on its side.",
+   "process": "A raytraced board game in space: solid translucent letters and cube full stops placed on a floating checkerboard under one light, then retouched into the screen's palette.",
+   "systems": [
+    "shader system: starfield (hashed points, a few cross glints), fbm blue nebula, three planets as lit discs",
+    "text3d per letter (D, A, N turned 90 deg, E): Arial Black stand-in or traced faces, material 'ice', own position and rotate; box props for the cube full stops",
+    "the board: text3d floor with two tile colours and grain, or a code piece SDF slab with a checker material so its edges and thickness show against space",
+    "camera keyed high and tilted (perspective down onto the board)",
+    "post: amiga with the reference's 29 colours on 2 px cells",
+    "display flat"
+   ],
+   "start_from": [
+    "interference"
+   ],
+   "missing": [
+    "face-texture",
+    "per-glyph-3d-transform",
+    "typeface-missing"
+   ],
+   "blocker": "the board's stone textures and edges; otherwise this is the most raytrace-like logo of the slice",
+   "verdict_file": "research/feasibility/items/arena-32412096.json",
+   "notes": "Trace: 2 px grid, 29 exact colours, smooth gradients over a third (nebula, letters). Unlike the other demoscene logos this one is a real 3D scene, so the process route fits it best. The letters are translucent: the board shows through them darker; 'ice' plus low opacity in the colour. A pixel copy would be near 95.",
+   "wave": null,
+   "order": 3
+  },
+  {
+   "id": "arena-32412053",
+   "dir": "collection/arena/demoscene-logos/32412053-95-12-png",
+   "kind": "image",
+   "family": "chrome-logo",
+   "vibe": "chrome & bevel",
+   "vibes": [
+    "chrome & bevel",
+    "pixel craft"
+   ],
+   "verdict": "partly",
+   "expected": 50.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Demoscene pixel logo (640x512): four tall, narrow script letters with salmon faces and deep red extrusions squeezed side by side into one small square block (about 200x170 px) in the centre of an otherwise empty near-black green screen.",
+   "process": "A short word is condensed until its letters overlap into one extruded emblem, faces lit salmon and walls in deep reds, left small in a large empty field so it reads as a seal.",
+   "systems": [
+    "image: the salmon face silhouettes thresholded from the reference into a layer @faces (the hand-drawn script comes from the picture, not a font)",
+    "text3d mask '@faces': depth ~0.4, round bevel, salmon matte face, `side` crimson-to-maroon material, turned a few degrees so the walls show to the right",
+    "post: amiga with the reference's colours on 2 px cells; background #0f1c1a-ish (measure it)",
+    "display flat"
+   ],
+   "start_from": [
+    "letters-possessed"
+   ],
+   "missing": [
+    "fake-3d-extrusion",
+    "fluent-letterforms"
+   ],
+   "blocker": "a small hand-drawn emblem: the traced silhouette carries it, the drawn walls do not quite match a real extrusion",
+   "verdict_file": "research/feasibility/items/arena-32412053.json",
+   "notes": "No trace on file; the picture is clear: art pixels look 2 px, the field is one flat colour, so the comparer's numbers will flatter it (most pixels are ground). Judge by eye on the emblem. Process route assumed; pixel transcription would be near 100 as a copy.",
+   "wave": null,
+   "order": 4
+  },
+  {
+   "id": "arena-32412129",
+   "dir": "collection/arena/demoscene-logos/32412129-nose-png",
+   "kind": "image",
+   "family": "chrome-logo",
+   "vibe": "chrome & bevel",
+   "vibes": [
+    "chrome & bevel",
+    "pixel craft"
+   ],
+   "verdict": "partly",
+   "expected": 48.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Demoscene pixel logo (736x566): a graffiti wildstyle word in pale aqua extruded letters with arrows, spikes, dots and two jigsaw pieces breaking off it, on a dark teal band whose edges crumble into large square blocks over navy-black; 'nose' signed small below.",
+   "process": "Spray-paint wildstyle is rebuilt as hand-shaded pixel sculpture, its stray parts cut as jigsaw pieces, on a backing band that crumbles into the screen's own big squares.",
+   "systems": [
+    "pixels or shape: the teal band and its crumbling square blocks on a coarse grid (scale ~32 px), a lighter strip under the word",
+    "image: the word's silhouette (arrows, dots, jigsaw pieces included) thresholded from the reference into @tag, corrected with strokes",
+    "text3d mask '@tag': pale aqua plastic face, darker teal `side`, round bevel, turned so the walls show down-right",
+    "glyphs: the 'nose' signature (a condensed face, small)",
+    "post: amiga with the reference's palette on 2 px cells",
+    "display flat"
+   ],
+   "start_from": [
+    "letters-possessed",
+    "interference"
+   ],
+   "missing": [
+    "fluent-letterforms",
+    "hand-shaded-pixels"
+   ],
+   "blocker": "the wildstyle drawing itself: overlaps and depth are drawn, not modelled",
+   "verdict_file": "research/feasibility/items/arena-32412129.json",
+   "notes": "No trace on file; art pixels look 2 px. The square-block band is exact as data and covers much of the frame: measure the block grid first (pixelgrid.py on a region). Process route assumed; a pixel copy would be near 95.",
+   "wave": null,
+   "order": 5
+  },
+  {
+   "id": "arena-4083607",
+   "dir": "collection/arena/demoscene-papers/4083607-radwar-2000-flyer-p1-jpg",
+   "kind": "image",
+   "family": "zine-flyer",
+   "vibe": "chrome & bevel",
+   "vibes": [
+    "chrome & bevel",
+    "colour bloom"
+   ],
+   "verdict": "partly",
+   "expected": 48.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Scan of a printed party flyer (1760x1228): Radwar in chrome bevelled letters with a white double outline and speed lines on black; below, an amber close-up of an eye behind rows of blurred light dots, horizontal hairlines, glowing rings and a large ghost of the logo; 'more than a party', 'WWW.RADWAR.COM' and '27th of may 2000' in a yellow-to-red gradient; small rivets.",
+   "process": "A close-up photograph is buried under layers of a lit screen (a grid of blurred light dots, hairlines, a faded oversized logo, glow rings) and capped by the same logo in crisp chrome, then printed and scanned.",
+   "systems": [
+    "text3d: Radwar (a rounded squared stand-in face, or a traced mask), chrome, env stops; glyphs outline twice in white behind it; shape boxes for the speed lines",
+    "image or shader: the eye photo stand-in (no source of its own), graded amber",
+    "shape: the light-dot grid as feathered circles in yellow and orange, blend add; hairlines as thin boxes; glow rings as rings with feather; glyphs for the ghost logo at low opacity",
+    "glyphs: the three text lines with a linear gradient fill (yellow to red), rivets as small shapes",
+    "post: a light scan finish (paper grain, slight blur, saturation)",
+    "display flat"
+   ],
+   "start_from": [
+    "interference",
+    "toner-mailer"
+   ],
+   "missing": [
+    "photo-content",
+    "typeface-missing",
+    "glyph-gradient-fill"
+   ],
+   "blocker": "photo-content: the eye under the light grid",
+   "verdict_file": "research/feasibility/items/arena-4083607.json",
+   "notes": "Everything over the photo (dot grid, hairlines, rings, ghost logo) is data and covers much of it, which helps: a warm blurred stand-in under a strong dot grid gets the band's read. The scan is soft and slightly saturated: no hard pixel edges.",
+   "wave": null,
+   "order": 6
+  },
+  {
+   "id": "arena-32412050",
+   "dir": "collection/arena/demoscene-logos/32412050-rebels-png",
+   "kind": "image",
+   "family": "chrome-logo",
+   "vibe": "chrome & bevel",
+   "vibes": [
+    "chrome & bevel",
+    "pixel craft"
+   ],
+   "verdict": "partly",
+   "expected": 45.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Demoscene pixel logo (640x512, 2 px art pixels, 16 colours): 'rebels' as thick extruded block letters in khaki grey with a maze texture on their faces, standing on a pale tilted cog over a flat dark grey ground with a soft shadow.",
+   "process": "Fake 3D drawn pixel by pixel: block letters extruded down and left, shaded in a handful of flat tones from one tinted ramp, a maze texture laid on the faces, standing on one large machine part.",
+   "systems": [
+    "image: a silhouette mask of the letters' front faces thresholded from the reference (as letters-possessed's logo-mask) into a layer @caps",
+    "text3d mask '@caps' (depth ~0.35, bevel small, chamfer, matte material) turned a few degrees so the lower-left walls show",
+    "shape: a gear (star or polygon with square teeth) into @cog; a second text3d mask '@cog' tilted back under the letters",
+    "text3d floor for the contact shadow, dark grey ground",
+    "post: gradientMap with the trace's 8 stops (#2f2f2e to #e9e9e2), then amiga with the reference's 16 colours on 2 px cells",
+    "display flat"
+   ],
+   "start_from": [
+    "interference",
+    "letters-possessed"
+   ],
+   "missing": [
+    "face-texture",
+    "fake-3d-extrusion",
+    "hand-shaded-pixels"
+   ],
+   "blocker": "a raytrace reads smoother and more regular than hand-placed tones and textures",
+   "verdict_file": "research/feasibility/items/arena-32412050.json",
+   "notes": "Trace: 2 px grid at phase (0, 0), 16 exact colours, one tinted duotone ramp (gradient stops ready for gradientMap). Process route assumed (as the chrome calibration did): about 45. A transcription route exists: pixelgrid.py reads all 16 colours exactly and a pixels system would reproduce it near 100, but that copies the picture rather than recreating it; see the report.",
+   "wave": null,
+   "order": 7
+  },
+  {
+   "id": "arena-32412054",
+   "dir": "collection/arena/demoscene-logos/32412054-03-png",
+   "kind": "image",
+   "family": "chrome-logo",
+   "vibe": "chrome & bevel",
+   "vibes": [
+    "chrome & bevel",
+    "pixel craft"
+   ],
+   "verdict": "partly",
+   "expected": 45.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Demoscene pixel logo (640x512, 2 px art pixels, 31 colours): a few letters fused into one swollen, looping sculpture of pearly chrome with pink and mint glints on purple-black; its tips break into loose square blocks, a few hairlines flick off to the upper right, a small signature bottom left.",
+   "process": "Smooth swollen chrome holds in the middle and breaks into raw square blocks at every tip, so the metal frays back into the pixel grid it was drawn on.",
+   "systems": [
+    "image: the sculpture's silhouette (blocks included) thresholded from the reference into @caps, corrected with strokes",
+    "text3d mask '@caps': deep round bevel (pillowy), chrome material, env stops in pearl greys with thin pink and mint bands",
+    "strokes: the hairline flicks (3-4 tapered paths) and the signature as a few hand strokes",
+    "post: gradientMap with the trace's 8 stops (#190f17 to #c6c2c1) only if the render drifts in hue, then amiga with the reference's 31 colours on 2 px cells",
+    "display flat"
+   ],
+   "start_from": [
+    "letters-possessed",
+    "interference"
+   ],
+   "missing": [
+    "env-airbrush-bands",
+    "fake-3d-extrusion"
+   ],
+   "blocker": "the drawing's swollen volume and pearly mottling are hand-shaded, not lit",
+   "verdict_file": "research/feasibility/items/arena-32412054.json",
+   "notes": "Trace: 2 px grid, 31 exact colours, monochrome-ish tinted ramp (8 stops), soft edges (blur <= 1.1). The square blocks at the tips are part of the silhouette: keep them in the mask so they extrude as little cubes. Process route assumed; a pixel transcription would be a copy near 95 (pixelgrid merges 31 colours to 16).",
+   "wave": null,
+   "order": 8
+  },
+  {
+   "id": "arena-32412062",
+   "dir": "collection/arena/demoscene-logos/32412062-control2-png",
+   "kind": "image",
+   "family": "chrome-logo",
+   "vibe": "chrome & bevel",
+   "vibes": [
+    "chrome & bevel",
+    "pixel craft"
+   ],
+   "verdict": "partly",
+   "expected": 45.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Demoscene pixel logo (640x512): 'control' in cyan chrome across a black screen spattered with grey stain texture; the outer letters are wide, clean, rounded lowercase while the middle letters swell and twist into spiky knotted forms.",
+   "process": "A clean wide face holds at both ends while only the middle letters are wrung into knotted carved metal, all in one cyan chrome reflecting a banded studio.",
+   "systems": [
+    "shader system: the grey stain spatter as thresholded fbm noise (2-3 grey levels) on black",
+    "image: the word's silhouette thresholded from the reference into @caps (the knotted middle comes from the picture), corrected with strokes",
+    "text3d mask '@caps': chrome tinted cyan, round bevel, env stops in teal and white bands with a bright horizon line",
+    "post: amiga with the reference's colours on 2 px cells",
+    "display flat"
+   ],
+   "start_from": [
+    "letters-possessed",
+    "interference"
+   ],
+   "missing": [
+    "fluent-letterforms",
+    "env-airbrush-bands"
+   ],
+   "blocker": "the hand-drawn knot in the middle of the word",
+   "verdict_file": "research/feasibility/items/arena-32412062.json",
+   "notes": "No trace on file. The clean end letters (c, o, l) are a wide rounded face: the traced mask carries them exactly. The stains are a large share of the frame: get their density and grey right with the noise threshold, they weigh in the region map. Process route assumed; a pixel copy would be near 95.",
+   "wave": null,
+   "order": 9
+  },
+  {
+   "id": "arena-32412166",
+   "dir": "collection/arena/demoscene-logos/32412166-sevslogo-png",
+   "kind": "image",
+   "family": "chrome-logo",
+   "vibe": "chrome & bevel",
+   "vibes": [
+    "chrome & bevel",
+    "pixel craft"
+   ],
+   "verdict": "partly",
+   "expected": 42.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Demoscene pixel logo (640x512): a word turned on its side and stacked into a tall column of cream marble letters, seen from below as it rises and narrows into a lavender sky of clouds, stars and a cratered moon; dark leaf silhouettes frame the lower corners; FAIRFAX bottom left.",
+   "process": "The word is set vertically and extruded deep into one solid pillar, shot from the ground with a wide lens so it narrows upward into a painted sky.",
+   "systems": [
+    "shader system: lavender sky gradient, fbm clouds in 3-4 dithered tones, stars, a cratered moon disc",
+    "text3d: the word (traced faces or a heavy slab stand-in) rotated 90 deg, depth large (a pillar), cream matte material, camera low and close looking up (wide fov)",
+    "shape: the dark olive leaf silhouettes as polygons at both lower corners",
+    "glyphs: FAIRFAX small",
+    "post: amiga with a palette read off the reference on 2 px cells",
+    "display flat"
+   ],
+   "start_from": [
+    "interference"
+   ],
+   "missing": [
+    "face-texture",
+    "painted-illustration",
+    "typeface-missing"
+   ],
+   "blocker": "painted sky and marble; the pillar itself is a plain extrusion",
+   "verdict_file": "research/feasibility/items/arena-32412166.json",
+   "notes": "No trace on file. The pillar's perspective (wide near the bottom, narrow at the top) needs a wide lens close to the base, not a long lens. The word reads bottom to top. A pixel copy would be near 95.",
+   "wave": null,
+   "order": 10
+  },
+  {
+   "id": "arena-32412052",
+   "dir": "collection/arena/demoscene-logos/32412052-ad-1-png",
+   "kind": "image",
+   "family": "chrome-logo",
+   "vibe": "chrome & bevel",
+   "vibes": [
+    "chrome & bevel",
+    "pixel craft"
+   ],
+   "verdict": "partly",
+   "expected": 40.0,
+   "confidence": "high",
+   "level": "recipe",
+   "what": "Demoscene pixel logo (640x512): Possessed in spiky gothic chrome letters with thorn flourishes over a capsule-shaped window holding a purple dusk sky, a pale moon, a hollow black box and a dark peak; horizontal streaks trail left; black all around.",
+   "process": "Hand-lettered calligraphy rendered as airbrushed chrome that reflects the same lilac dusk the capsule window shows, so letters and sky read as one material, finished in the screen's own small palette.",
+   "systems": [
+    "recipe letters-possessed as is: backdrop shader (capsule sky, haze, ridge), traced capitals in @caps corrected by strokes, lowercase brush calligraphy as strokes into @ink, two text3d extrusions (grow 3) on a chrome band prop, env stops (airbrushed bands with a hard horizon line), amiga with the reference's 26 colours on 2 px cells"
+   ],
+   "start_from": [
+    "letters-possessed",
+    "possessed"
+   ],
+   "missing": [
+    "fluent-letterforms",
+    "env-airbrush-bands"
+   ],
+   "blocker": "fluent-letterforms: the P is a traced blob and the lowercase is too clean",
+   "verdict_file": "research/feasibility/items/arena-32412052.json",
+   "notes": "This is the chrome & bevel calibration reference: measured 25 first, 38 with letters-possessed (0.858). Rebuilding from the recipe lands at 38-42. The hollow black box behind the letters and the purple capsule are already in the recipe.",
+   "wave": null,
+   "order": 11
+  },
+  {
+   "id": "arena-32412070",
+   "dir": "collection/arena/demoscene-logos/32412070-dropzone-png",
+   "kind": "image",
+   "family": "chrome-logo",
+   "vibe": "chrome & bevel",
+   "vibes": [
+    "chrome & bevel",
+    "pixel craft"
+   ],
+   "verdict": "partly",
+   "expected": 40.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Demoscene pixel logo, wide screen (1280x512): DROP in heavy grey-green marbled letters across the top, ZONE in thin pink spiky letters wedged up into it from below, both on a thin chrome rule above a grainy plum field with faint scribbles; signed LAZUR'95; a black NAH bottom left.",
+   "process": "Two words get two materials and weights, heavy marbled stone above and thin pink shards below, and the shards wedge up between the stones like interlocking teeth, all hand-shaded.",
+   "systems": [
+    "shader system: the grainy plum field (hashed noise dither of plum and black) with faint scribble strokes",
+    "image: DROP and ZONE silhouettes thresholded from the reference into @drop and @zone",
+    "text3d mask '@drop' (deep, round bevel, grey-green stone material) and text3d mask '@zone' (thin, sharp chamfer, pink material), in one depth order so the shards sit in front",
+    "shape: the thin chrome rule as a box with a vertical gradient",
+    "glyphs: NAH (Arial Black, black) and the LAZUR'95 signature as hand strokes",
+    "post: amiga with a palette read off the reference on its art-pixel cells",
+    "display flat"
+   ],
+   "start_from": [
+    "letters-possessed",
+    "interference"
+   ],
+   "missing": [
+    "face-texture",
+    "fluent-letterforms"
+   ],
+   "blocker": "hand-painted textures and carved facets on hand-drawn letters",
+   "verdict_file": "research/feasibility/items/arena-32412070.json",
+   "notes": "No trace on file. The lower 60 % of the frame is the plum grain field: get its grain size and the black-to-plum share right, it weighs heavily in the comparer. Process route assumed; a pixel copy would be near 95.",
+   "wave": null,
+   "order": 12
+  },
+  {
+   "id": "arena-32412064",
+   "dir": "collection/arena/demoscene-logos/32412064-desire-png",
+   "kind": "image",
+   "family": "chrome-logo",
+   "vibe": "chrome & bevel",
+   "vibes": [
+    "chrome & bevel",
+    "pixel craft"
+   ],
+   "verdict": "partly",
+   "expected": 35.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Demoscene pixel logo (412x332) in one mauve-sepia ramp on black: 'desire' in a bevelled stone plaque, each letter filled with a different pattern (knots, drops, bubbles), a bevelled pipe linking it to a lower frame that holds a realistic human eye, a drop hanging from that frame.",
+   "process": "A word plaque and a picture frame are drawn as bevelled stone joined by pipes, every surface hand-shaded in one ramp, so word and eye read as one machine.",
+   "systems": [
+    "shape: the plaque and the eye frame as boxes with distance-gradient bevels (fill { distance: [0, 6], stops }) and speckle; the pipes as thick polylines with a cross gradient",
+    "glyphs: 'desire' in a heavy rounded stand-in face, bevel by outline and glow, pattern fills from <pattern> (dots, bricks) via a shader layer clipped to the glyph layer",
+    "image or a stand-in: the eye (no source of its own)",
+    "post: gradientMap through the mauve-sepia ramp (sampled from the reference), amiga on its palette",
+    "display flat"
+   ],
+   "start_from": [
+    "interference"
+   ],
+   "missing": [
+    "painted-illustration",
+    "face-texture"
+   ],
+   "blocker": "the eye is a drawing: content no process here makes",
+   "verdict_file": "research/feasibility/items/arena-32412064.json",
+   "notes": "Small picture, no trace; looks drawn at 1 px. One ramp everywhere: render in grey and map once. The plaque's speckle and bevel are easy; the eye and the knot fills are illustration. Pixel transcription would copy it, recreating nothing.",
+   "wave": null,
+   "order": 13
+  },
+  {
+   "id": "arena-32412060",
+   "dir": "collection/arena/demoscene-logos/32412060-bigre-png",
+   "kind": "image",
+   "family": "chrome-logo",
+   "vibe": "chrome & bevel",
+   "vibes": [
+    "chrome & bevel",
+    "pixel craft"
+   ],
+   "verdict": "not-yet",
+   "expected": 30.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "Demoscene pixel logo (640x480): a row of letters each painted as a different substance, pitted lavender stone, a twisted grey frame trailing smoke, a pink pipe on beige rock, a purple tentacle, a spiked mint moon and a brown cratered sponge dripping blood, over blurred teal orbs on black; signed bottom right.",
+   "process": "Every letter is cast in a different material by a pixel painter and all are lit from one side, so the word becomes a specimen tray of substances.",
+   "systems": [
+    "shape: blurred teal orbs (circles with feather) on black",
+    "code piece with ctx.sdf: one SDF object per letter (extruded traced mask with noise pits for the stone M, a tapered tube for the tentacle, a sphere with crater cuts and cone spikes for the moon, a worley-holed blob for the sponge, a cylinder pipe), one key light from the left, materials per id",
+    "particles or a shader puff for the smoke; strokes for the blood drips and signature",
+    "post: amiga with a 32-colour palette read off the reference on 2 px cells",
+    "display flat"
+   ],
+   "start_from": [
+    "interference"
+   ],
+   "missing": [
+    "painted-illustration",
+    "sdf-in-documents"
+   ],
+   "blocker": "every letter is a hand-painted illustration of a different material",
+   "verdict_file": "research/feasibility/items/arena-32412060.json",
+   "notes": "Mostly content: the letters are illustrations, not type with a material. The teal orbs and the black ground are easy and will carry the comparer's numbers; the eye will not accept stand-in substances. Pixel transcription would copy it near 95 but recreates nothing.",
+   "wave": null,
+   "order": 14
+  }
+ ]
+}

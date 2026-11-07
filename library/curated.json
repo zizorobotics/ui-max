@@ -1,0 +1,1333 @@
+{
+  "rules/gravity": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "Sand, sparks or ash that fall; pair with drag and a planeCollide floor or a bounds box."
+  },
+  "rules/drag": {
+    "vibes": [
+      "dust & smoke",
+      "type as matter"
+    ],
+    "importance": "core",
+    "when": "Nearly every particle piece: exponential slowing so flows settle instead of flying off; k 0.3-1 per second."
+  },
+  "rules/wind": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "A steady push with noise gusts: smoke leaning one way, dust streaming across the frame."
+  },
+  "rules/curl": {
+    "vibes": [
+      "dust & smoke",
+      "type as matter",
+      "colour bloom"
+    ],
+    "importance": "core",
+    "when": "The default swirl: divergence-free noise as a force for smoke, ink and dust; the first rule to try on any flowing cloud."
+  },
+  "rules/curlFlow": {
+    "vibes": [
+      "dust & smoke",
+      "type as matter"
+    ],
+    "importance": "core",
+    "when": "Steer velocity toward a curl field each frame (the particle-field look); the smoke recipes comb their fibres with it."
+  },
+  "rules/vortexRing": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "A smoke ring: fluid through a ring and back round it; drive center through a mass to roll it into a donut."
+  },
+  "rules/turbulence": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "Random kicks from three noise fields: rougher, less coherent motion than curl."
+  },
+  "rules/jitter": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "A per-particle random walk; small strengths break up banding in dense dust (the smoke recipes use it)."
+  },
+  "rules/attract": {
+    "vibes": [
+      "dust & smoke",
+      "type as matter"
+    ],
+    "importance": "common",
+    "when": "Pull toward a point inside a radius (negative repels); squeeze a cloud or gather dust on a centre."
+  },
+  "rules/repel": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "Push away from a point: a hole opened in a cloud, a burst from a centre."
+  },
+  "rules/gravityWell": {
+    "vibes": [
+      "dust & smoke",
+      "noir line"
+    ],
+    "importance": "niche",
+    "when": "Inverse-square attraction with softening: orbits and galaxy discs of points."
+  },
+  "rules/vortex": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "A whirlpool about an axis with optional inward pull: spiralling dust, drains, tornado columns."
+  },
+  "rules/orbit": {
+    "vibes": [
+      "dust & smoke",
+      "noir line"
+    ],
+    "importance": "common",
+    "when": "Keep particles circling a point at a set speed: slow drift rings, orbiting point clouds."
+  },
+  "rules/springHome": {
+    "vibes": [
+      "type as matter",
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "Spring back to the birth position (needs storeHome): letters or forms that scatter and reassemble."
+  },
+  "rules/spring": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "niche",
+    "when": "Spring toward one fixed anchor: everything gathers on a point and overshoots."
+  },
+  "rules/contain": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "A soft ellipsoid wall for a dust mass (the smoke recipes); use instead of attract when the cloud must keep its shape."
+  },
+  "rules/limitSpeed": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "Clamp speed so a flow cannot fling particles; min keeps slow dust moving."
+  },
+  "rules/noiseDisplace": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "Move positions through noise directly: wobble and shimmer without changing velocity."
+  },
+  "rules/flowField2D": {
+    "vibes": [
+      "dust & smoke",
+      "colour bloom"
+    ],
+    "importance": "common",
+    "when": "Steer by a 2D velocity texture (a fluid or flowField) mapped over a box: ink carried by a fluid, marbling."
+  },
+  "rules/imageForce2D": {
+    "vibes": [
+      "type as matter",
+      "1-bit & stipple"
+    ],
+    "importance": "niche",
+    "when": "Particles climb an image's brightness: dots that gather into a portrait or a word (chemotaxis, halftone attractors)."
+  },
+  "rules/physarum": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "niche",
+    "when": "Slime-mould agents sensing a trailField: organic networks and veins (the physarum recipe)."
+  },
+  "rules/sdfCollide": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "niche",
+    "when": "Bounce off a baked 3D distance texture: dust pouring over a mesh."
+  },
+  "rules/sdfAttract": {
+    "vibes": [
+      "dust & smoke",
+      "type as matter"
+    ],
+    "importance": "niche",
+    "when": "Gather particles onto a baked mesh surface: a point cloud that becomes a form."
+  },
+  "rules/morph": {
+    "vibes": [
+      "dust & smoke",
+      "type as matter"
+    ],
+    "importance": "common",
+    "when": "Pull a cloud onto a sphere, box, torus, capsule, cylinder or ellipsoid, or blend along a list of them (drive blend)."
+  },
+  "rules/bounds": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "A box that kills, wraps or bounces: the usual wrap for endless particle fields (physarum uses it)."
+  },
+  "rules/planeCollide": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "niche",
+    "when": "A floor or wall with bounce and friction: sand piling, sparks landing."
+  },
+  "rules/sphereCollide": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "niche",
+    "when": "A hard sphere kept outside or inside: a hollow in a cloud, or dust trapped in a ball."
+  },
+  "rules/colorOverLife": {
+    "vibes": [
+      "dust & smoke",
+      "colour bloom"
+    ],
+    "importance": "common",
+    "when": "Two-colour ramp from birth to death: embers cooling, dust fading to the ground tone."
+  },
+  "rules/colorRamp": {
+    "vibes": [
+      "dust & smoke",
+      "colour bloom"
+    ],
+    "importance": "common",
+    "when": "Three-stop colour ramp over life: fire palettes, gold to grey to black."
+  },
+  "rules/colorBySpeed": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "niche",
+    "when": "Colour by speed between two colours: fast dust lit, slow dust dark."
+  },
+  "rules/sizeOverLife": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "Sprite size over life: dust that grows as it disperses or shrinks as it dies."
+  },
+  "rules/fadeInOut": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "Fade in and out over life so emitted particles never pop (ring-ink and the template use it)."
+  },
+  "rules/brightness": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "niche",
+    "when": "A constant brightness multiplier per system or kind."
+  },
+  "rules/flicker": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "niche",
+    "when": "Per-particle brightness flicker: candles, sparks, phosphor dots."
+  },
+  "rules/kill": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "Kill on a WGSL condition (below a floor, past a radius): shape a cloud by where it dies."
+  },
+  "rules/age": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "niche",
+    "when": "Speed up, slow down or freeze ageing: hold a cloud still at its best frame."
+  },
+  "rules/custom": {
+    "vibes": [
+      "dust & smoke",
+      "type as matter"
+    ],
+    "importance": "common",
+    "when": "Inline WGSL over p when no rule says it; it stays in the piece (level 5 of the pyramid)."
+  },
+  "rules/jitterBirth": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "Scatter birth positions so an emitter's edge is not a hard line."
+  },
+  "rules/storeHome": {
+    "vibes": [
+      "type as matter",
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "Remember the birth position for springHome (emitters can set storeHome too)."
+  },
+  "rules/birthColor": {
+    "vibes": [
+      "dust & smoke",
+      "colour bloom"
+    ],
+    "importance": "common",
+    "when": "A random colour between two at birth; the emitter palette does more (16 colours, by noise)."
+  },
+  "rules/separate": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "niche",
+    "when": "Boids separation: flocks and swarms (needs a neighbour grid)."
+  },
+  "rules/align": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "niche",
+    "when": "Boids alignment: match neighbours' velocity for schooling motion."
+  },
+  "rules/cohere": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "niche",
+    "when": "Boids cohesion: move toward the local centre; with separate and align, a flock."
+  },
+  "rules/interact": {
+    "vibes": [
+      "dust & smoke",
+      "colour bloom"
+    ],
+    "importance": "niche",
+    "when": "A species interaction matrix: particle-life clusters, chasing and conversion looks."
+  },
+  "rules/collideParticles": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "niche",
+    "when": "Soft-sphere collisions: grains that pile and jostle instead of overlapping."
+  },
+  "rules/density": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "niche",
+    "when": "Count neighbours into aux.z to shade by crowding (a custom shade reads it)."
+  },
+  "rules/spawnOnDeath": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "Children when a particle dies: bursts, sparks to ash, trails that split (kinds by name)."
+  },
+  "emitters/point": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "All births at one point: a jet, a fountain, a spark source; give it velocity direction and spread."
+  },
+  "emitters/sphere": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "core",
+    "when": "A filled ball of births: the smoke recipes start every dust mass here."
+  },
+  "emitters/shell": {
+    "vibes": [
+      "dust & smoke",
+      "noir line"
+    ],
+    "importance": "common",
+    "when": "Births on a sphere's surface: hollow globes, point-cloud spheres, radial bursts."
+  },
+  "emitters/disc": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "A filled disc about axis: a flat pool, a floor of dust, a spotlight of births."
+  },
+  "emitters/ring": {
+    "vibes": [
+      "dust & smoke",
+      "noir line"
+    ],
+    "importance": "common",
+    "when": "An annulus between radius2 and radius about axis: rings of ink (ring-ink), pulsing halos."
+  },
+  "emitters/box": {
+    "vibes": [
+      "dust & smoke",
+      "signal & glitch"
+    ],
+    "importance": "common",
+    "when": "Births through a box of extent: dot fields over the frame (noise-drag, physarum)."
+  },
+  "emitters/line": {
+    "vibes": [
+      "signal & glitch",
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "Births along a segment a to b: a band or stripe of dots (noise-drag uses one)."
+  },
+  "emitters/torus": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "niche",
+    "when": "Births in a tube around a ring (radius, radius2): a smoke ring seeded already formed."
+  },
+  "emitters/texture": {
+    "vibes": [
+      "type as matter",
+      "1-bit & stipple",
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "Births where an image is bright, in its colours: letters, logos and portraits made of particles."
+  },
+  "emitters/cone": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "niche",
+    "when": "Births in a cone along axis (radius height, radius2 spread): a spray or exhaust plume."
+  },
+  "shades/soft": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "core",
+    "when": "The default soft sprite for additive glowing dust and ink."
+  },
+  "shades/disc": {
+    "vibes": [
+      "signal & glitch",
+      "1-bit & stipple",
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "A hard-edged dot: dot fields and screens that must stay crisp (noise-drag, noise-smear)."
+  },
+  "shades/glow": {
+    "vibes": [
+      "dust & smoke",
+      "colour bloom"
+    ],
+    "importance": "common",
+    "when": "A gaussian core with a soft skirt: brighter centres than soft, for sparks and bokeh."
+  },
+  "shades/ring": {
+    "vibes": [
+      "noir line",
+      "dust & smoke"
+    ],
+    "importance": "niche",
+    "when": "A hollow ring sprite: bubbles, small circles, instrument-like dots."
+  },
+  "shades/square": {
+    "vibes": [
+      "pixel craft",
+      "signal & glitch"
+    ],
+    "importance": "niche",
+    "when": "A flat square sprite: particles as pixels or blocks."
+  },
+  "shades/point": {
+    "vibes": [
+      "dust & smoke",
+      "noir line",
+      "1-bit & stipple"
+    ],
+    "importance": "common",
+    "when": "One flat pixel per particle (with mode point): point clouds, salt, stipple fields."
+  },
+  "shades/smoke": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "core",
+    "when": "Occluding lit dust: dimming darkens but never thins; use with blend premultiplied, sort depth and a shadow."
+  },
+  "generators/line": {
+    "vibes": [
+      "noir line",
+      "paper & ink",
+      "flat editorial"
+    ],
+    "importance": "common",
+    "when": "A straight stroke between two points (2D or 3D): rules, leaders, single ruled lines."
+  },
+  "generators/circle": {
+    "vibes": [
+      "noir line",
+      "paper & ink"
+    ],
+    "importance": "core",
+    "when": "Circles, ellipses and arcs as exact-coverage strokes (ring-sway draws twenty); most line pieces start here."
+  },
+  "generators/polygon": {
+    "vibes": [
+      "noir line",
+      "flat editorial"
+    ],
+    "importance": "common",
+    "when": "A regular closed polygon outline: hexagons, triangles, rotated squares."
+  },
+  "generators/star": {
+    "vibes": [
+      "flat editorial",
+      "noir line"
+    ],
+    "importance": "niche",
+    "when": "A star polygon outline with an inner share: badges, asterisks, bursts."
+  },
+  "generators/spiral": {
+    "vibes": [
+      "op & warp",
+      "noir line"
+    ],
+    "importance": "common",
+    "when": "Archimedean or log spiral: rotating spirals, tunnels, coils."
+  },
+  "generators/rose": {
+    "vibes": [
+      "noir line",
+      "op & warp"
+    ],
+    "importance": "niche",
+    "when": "Rhodonea curves (n/d petals): mathematical flowers and guilloche."
+  },
+  "generators/lissajous": {
+    "vibes": [
+      "noir line"
+    ],
+    "importance": "niche",
+    "when": "Lissajous figures: oscilloscope curves, closed when a and b are integers."
+  },
+  "generators/harmonograph": {
+    "vibes": [
+      "paper & ink",
+      "noir line"
+    ],
+    "importance": "niche",
+    "when": "Damped pendulum drawings: dense decaying loops, the pen-plotter and spirograph feel."
+  },
+  "generators/waves": {
+    "vibes": [
+      "op & warp"
+    ],
+    "importance": "common",
+    "when": "Rows of sine waves with a phase shift per row: moire bands, warped stripes, line fields."
+  },
+  "generators/rings": {
+    "vibes": [
+      "noir line",
+      "op & warp"
+    ],
+    "importance": "core",
+    "when": "Concentric circles by count or by measured radii: the ring-wave recipe is one rings item and a formula."
+  },
+  "generators/rays": {
+    "vibes": [
+      "paper & ink",
+      "noir line",
+      "flat editorial"
+    ],
+    "importance": "common",
+    "when": "A fan of lines from an origin (the trace's convergence): ruled fans, sunbursts, radial scores."
+  },
+  "generators/dot": {
+    "vibes": [
+      "paper & ink",
+      "1-bit & stipple",
+      "noir line"
+    ],
+    "importance": "common",
+    "when": "One filled dot or tilted ellipse with exact coverage at any size: ray ends, stipple, noteheads."
+  },
+  "generators/staff": {
+    "vibes": [
+      "paper & ink"
+    ],
+    "importance": "common",
+    "when": "Printed staves with bar lines, systems and clefs in engraving weights (one staff: rect h sets the spacing)."
+  },
+  "generators/notes": {
+    "vibes": [
+      "paper & ink"
+    ],
+    "importance": "common",
+    "when": "Notation from a music string on a staff: heads, stems, beams, flags, rests (fan-notes, fan-written)."
+  },
+  "generators/text": {
+    "vibes": [
+      "paper & ink",
+      "type as matter",
+      "chrome & bevel"
+    ],
+    "importance": "core",
+    "when": "Lettering written with a pen, never a font: titles, labels, dynamics, or a captured hand; ink can feed text3d."
+  },
+  "generators/hatch": {
+    "vibes": [
+      "op & warp",
+      "1-bit & stipple",
+      "paper & ink"
+    ],
+    "importance": "common",
+    "when": "Parallel strokes at an angle clipped to a rect or polygon (cross for both sets): hand hatching, line fills."
+  },
+  "generators/grid": {
+    "vibes": [
+      "flat editorial",
+      "paper & ink",
+      "noir line"
+    ],
+    "importance": "common",
+    "when": "Straight rules across a rect: graph paper, staves (rows 4), grids for posters."
+  },
+  "generators/flow": {
+    "vibes": [
+      "op & warp",
+      "noir line"
+    ],
+    "importance": "common",
+    "when": "Evenly spaced streamlines of a noise field (Jobard-Lefer): combed line fields."
+  },
+  "generators/handCircle": {
+    "vibes": [
+      "paper & ink"
+    ],
+    "importance": "common",
+    "when": "A circle drawn by hand: overshoot, wobble, drift and pressure (taste-rings-hands draws three)."
+  },
+  "generators/scribble": {
+    "vibes": [
+      "paper & ink"
+    ],
+    "importance": "niche",
+    "when": "A looping scribble filling a disc: a pen's crossed-out patch or shading blob."
+  },
+  "generators/sphere": {
+    "vibes": [
+      "noir line"
+    ],
+    "importance": "common",
+    "when": "A wire globe in world space (meridians and parallels): noir wireframes, projected every frame."
+  },
+  "generators/knot": {
+    "vibes": [
+      "noir line",
+      "op & warp"
+    ],
+    "importance": "common",
+    "when": "A (p, q) torus knot as a closed wire: trefoils and knots in world space."
+  },
+  "passes/display": {
+    "vibes": [
+      "dust & smoke",
+      "flat editorial",
+      "pixel craft",
+      "1-bit & stipple"
+    ],
+    "importance": "core",
+    "when": "Every piece ends here: tone map (agx, aces, none), sRGB, dither; flat: true for flat, pixel, 1-bit and paper pieces."
+  },
+  "passes/blit": {
+    "vibes": [
+      "pixel craft",
+      "flat editorial"
+    ],
+    "importance": "niche",
+    "when": "Copy or resample a layer; for exact integer pixels use pixelScale instead."
+  },
+  "passes/tone": {
+    "vibes": [
+      "dust & smoke",
+      "noir line",
+      "colour bloom"
+    ],
+    "importance": "common",
+    "when": "Exposure, contrast, gamma and lift in one step: lift a dark capture or crush a flat one."
+  },
+  "passes/onebit": {
+    "vibes": [
+      "1-bit & stipple",
+      "pixel craft"
+    ],
+    "importance": "core",
+    "when": "A hard two-colour cut on luma, ink and paper colours: what a 1-bit gif or a stencil does (house-props)."
+  },
+  "passes/silver": {
+    "vibes": [
+      "colour bloom",
+      "dust & smoke",
+      "signal & glitch",
+      "scan & relief"
+    ],
+    "importance": "common",
+    "when": "Film grain as developing crystals, noisiest in the midtones; mono with few crystals over a smear reads as JPEG speckle."
+  },
+  "passes/blur": {
+    "vibes": [
+      "colour bloom",
+      "dust & smoke",
+      "signal & glitch",
+      "toner & grit"
+    ],
+    "importance": "core",
+    "when": "A gaussian in linear light: a capture's softness (0.2-0.35), blurred colour fields, or blur then threshold for toner edges."
+  },
+  "passes/bloom": {
+    "vibes": [
+      "dust & smoke",
+      "colour bloom",
+      "chrome & bevel"
+    ],
+    "importance": "core",
+    "when": "Wide soft glow from highlights (Jimenez): glowing dust, ink light, chrome speculars; never on toner or flat pieces."
+  },
+  "passes/dither": {
+    "vibes": [
+      "1-bit & stipple",
+      "pixel craft",
+      "signal & glitch"
+    ],
+    "importance": "core",
+    "when": "Ordered Bayer 8x8 (or interleaved gradient) to n tones: the quick 1-bit screen; errorDiffuse for the classic kernels."
+  },
+  "passes/halftone": {
+    "vibes": [
+      "toner & grit",
+      "1-bit & stipple"
+    ],
+    "importance": "common",
+    "when": "An AM screen of round dots on a rotated grid: a printed photograph's dot pattern."
+  },
+  "passes/xerox": {
+    "vibes": [
+      "toner & grit"
+    ],
+    "importance": "core",
+    "when": "Photocopy as a process: toner on edges, drum streaks, speckle, paper fibre (telescope-riso); space srgb after a blur."
+  },
+  "passes/crt": {
+    "vibes": [
+      "signal & glitch"
+    ],
+    "importance": "common",
+    "when": "A CRT beam per scanline with phosphor mask and curvature: monitors, test cards, phosphor colours on black."
+  },
+  "passes/lens": {
+    "vibes": [
+      "chrome & bevel",
+      "colour bloom",
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "Chromatic aberration and cos4 vignette: a photographed or rendered-through-glass feel."
+  },
+  "passes/fxaa": {
+    "vibes": [
+      "op & warp",
+      "chrome & bevel",
+      "noir line"
+    ],
+    "importance": "common",
+    "when": "Anti-aliasing for 3D passes (meshes, text3d, sdf); run before bloom and grain (the lattice cubes)."
+  },
+  "passes/grade": {
+    "vibes": [
+      "signal & glitch",
+      "op & warp",
+      "dust & smoke",
+      "colour bloom"
+    ],
+    "importance": "common",
+    "when": "Colour grading in linear light: lift, gamma, gain, saturation, hue, temperature, contrast (noise-smear, physarum)."
+  },
+  "passes/sharpen": {
+    "vibes": [
+      "toner & grit",
+      "signal & glitch"
+    ],
+    "importance": "common",
+    "when": "An unsharp mask: re-cut edges a blur or a warp softened."
+  },
+  "passes/pixelate": {
+    "vibes": [
+      "pixel craft",
+      "signal & glitch"
+    ],
+    "importance": "common",
+    "when": "Big box-averaged pixels, or round dots on paper (an LED matrix)."
+  },
+  "passes/posterize": {
+    "vibes": [
+      "noir line",
+      "flat editorial",
+      "signal & glitch"
+    ],
+    "importance": "common",
+    "when": "Quantise to n even-looking tones: match a gif's few greys (ring-sway, ring-wave)."
+  },
+  "passes/threshold": {
+    "vibes": [
+      "toner & grit",
+      "1-bit & stipple",
+      "paper & ink"
+    ],
+    "importance": "common",
+    "when": "Ink where luma passes a level with a soft edge: blur then threshold is ink bleed and toner spread."
+  },
+  "passes/scanlines": {
+    "vibes": [
+      "signal & glitch"
+    ],
+    "importance": "common",
+    "when": "Darkened lines every n pixels, rollable by phase: video and monitor texture."
+  },
+  "passes/vhs": {
+    "vibes": [
+      "signal & glitch"
+    ],
+    "importance": "common",
+    "when": "VHS as a process: line wobble, a rolling tracking band, head-switch shear, chroma bleed, dropouts."
+  },
+  "passes/glitch": {
+    "vibes": [
+      "signal & glitch"
+    ],
+    "importance": "common",
+    "when": "Digital block glitch: displaced row segments, split channels, damaged macroblocks, held two frames."
+  },
+  "passes/glint": {
+    "vibes": [
+      "chrome & bevel"
+    ],
+    "importance": "niche",
+    "when": "A star filter on highlights (4, 6 or 8 rays): the sparkle on 90s chrome."
+  },
+  "passes/amiga": {
+    "vibes": [
+      "chrome & bevel",
+      "pixel craft"
+    ],
+    "importance": "core",
+    "when": "The OCS/AGA look: a 4-bit or listed palette with ordered dither on chunky cells (all three chrome recipes)."
+  },
+  "passes/relief": {
+    "vibes": [
+      "scan & relief",
+      "paper & ink"
+    ],
+    "importance": "core",
+    "when": "A heightfield under a raking lamp: lace, embossing, paper relief (lace-relief); flat paper keeps its colour."
+  },
+  "passes/gradientMap": {
+    "vibes": [
+      "signal & glitch",
+      "scan & relief",
+      "toner & grit"
+    ],
+    "importance": "common",
+    "when": "Luma through a palette (thermal, ironbow, nightvision, riso, blueprint or stops); quantize bands it."
+  },
+  "passes/drag": {
+    "vibes": [
+      "signal & glitch"
+    ],
+    "importance": "core",
+    "when": "Feedback smears: random speckle streaks, mean comet tails or strands, with flow, mask and tears (noise-smear)."
+  },
+  "passes/ssao": {
+    "vibes": [
+      "op & warp",
+      "chrome & bevel"
+    ],
+    "importance": "common",
+    "when": "Ambient occlusion from depth: contact shadows and creases on lattices and extruded letters (glossy-lattice-cube)."
+  },
+  "passes/pixelScale": {
+    "vibes": [
+      "pixel craft",
+      "1-bit & stipple"
+    ],
+    "importance": "common",
+    "when": "Exact k x k upscaling of small art with no drift; end with display flat."
+  },
+  "passes/warp": {
+    "vibes": [
+      "type as matter",
+      "op & warp"
+    ],
+    "importance": "core",
+    "when": "Push a layer through noise or curl inside a window, with echo copies in colour bands: kinetic warped type (letters-yep-okay)."
+  },
+  "passes/paper": {
+    "vibes": [
+      "paper & ink",
+      "colour bloom"
+    ],
+    "importance": "core",
+    "when": "Ink coverage onto a sheet: tone, fibre, bleed, dry pen, skew, age, raking light; per-ink run and spread for wet dye."
+  },
+  "passes/errorDiffuse": {
+    "vibes": [
+      "1-bit & stipple",
+      "toner & grit"
+    ],
+    "importance": "core",
+    "when": "Exact error diffusion (floyd, atkinson, jarvis, stucki...) plus bluenoise, bayer and random screens; tile for animation."
+  },
+  "passes/hatch": {
+    "vibes": [
+      "1-bit & stipple",
+      "paper & ink",
+      "op & warp"
+    ],
+    "importance": "common",
+    "when": "Hatching from tone, following form by a normal or phase texture, with wobble: engraving and hand hatching."
+  },
+  "passes/stipple": {
+    "vibes": [
+      "1-bit & stipple",
+      "paper & ink"
+    ],
+    "importance": "common",
+    "when": "Blue-noise pen dots, more and bigger where darker; stills and 2D (printLit for turning forms)."
+  },
+  "passes/toner": {
+    "vibes": [
+      "toner & grit"
+    ],
+    "importance": "common",
+    "when": "A toner tone curve with speckle and grain on one layer: photo toner inside or outside a collage."
+  },
+  "passes/copyGeneration": {
+    "vibes": [
+      "toner & grit"
+    ],
+    "importance": "common",
+    "when": "The enlarged photocopy of a copy in one step: a dot screen softened, cut at the drum, streaked (telescope-copy)."
+  },
+  "passes/collage": {
+    "vibes": [
+      "toner & grit"
+    ],
+    "importance": "core",
+    "when": "The paste-up board: cut, torn, keyed, pattern-filled and text layers with shadows, inks and misregistration."
+  },
+  "passes/misregister": {
+    "vibes": [
+      "toner & grit"
+    ],
+    "importance": "common",
+    "when": "Shift, turn and scale each colour plate on its own: a colour copier's three passes."
+  },
+  "fields/advect": {
+    "vibes": [
+      "colour bloom",
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "Carry a field along a velocity (Stam, macCormack option): dye and ink moved by a flow."
+  },
+  "fields/diffuse": {
+    "vibes": [
+      "dust & smoke",
+      "colour bloom"
+    ],
+    "importance": "common",
+    "when": "Blur a field by a kernel and radius with optional decay: trail spreading, ink softening."
+  },
+  "fields/decay": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "Multiply a field by k each step: trails and deposits that fade."
+  },
+  "fields/gradient": {
+    "vibes": [
+      "colour bloom",
+      "scan & relief"
+    ],
+    "importance": "niche",
+    "when": "The gradient of a scalar field: pressure solves, slopes of a heightfield."
+  },
+  "fields/curlOf": {
+    "vibes": [
+      "dust & smoke",
+      "colour bloom"
+    ],
+    "importance": "niche",
+    "when": "The curl of a velocity field: vorticity for confinement in a custom fluid."
+  },
+  "fields/divergenceOf": {
+    "vibes": [
+      "colour bloom"
+    ],
+    "importance": "niche",
+    "when": "The divergence of a velocity field: the projection step of a custom solver."
+  },
+  "fields/splat": {
+    "vibes": [
+      "colour bloom",
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "Gaussian stamps of dye or velocity at uv positions: pointer drops, seeds, ink falling."
+  },
+  "fields/flowField": {
+    "vibes": [
+      "dust & smoke",
+      "signal & glitch",
+      "op & warp"
+    ],
+    "importance": "common",
+    "when": "A velocity texture from a WGSL expression: steer particles (flowField2D) or a drag smear (flow)."
+  },
+  "fields/fillField": {
+    "vibes": [
+      "colour bloom",
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "Write a field from a WGSL expression: initial conditions, masks, dye from a formula."
+  },
+  "fields/trailField": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "Deposit, blur, decay: the pheromone substrate particles write into (ring-ink, physarum)."
+  },
+  "fields/fluid": {
+    "vibes": [
+      "colour bloom",
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "Stam's stable fluids with dye: ink in water, marbling, smoke in 2D; splats drive it."
+  },
+  "fields/reaction": {
+    "vibes": [
+      "op & warp",
+      "1-bit & stipple",
+      "colour bloom"
+    ],
+    "importance": "niche",
+    "when": "Gray-Scott reaction-diffusion: spots, coral, worms, mazes from feed and kill alone."
+  },
+  "fields/automaton": {
+    "vibes": [
+      "pixel craft",
+      "1-bit & stipple",
+      "op & warp"
+    ],
+    "importance": "niche",
+    "when": "Cellular automata: Life-likes, cyclic spirals, Wolfram 1D rules growing row by row."
+  },
+  "systems/particles": {
+    "vibes": [
+      "dust & smoke",
+      "type as matter",
+      "signal & glitch"
+    ],
+    "importance": "core",
+    "when": "The GPU particle system: emitters, rules, shades, shadow and streaks; smoke, ink, dot fields, letters of dust."
+  },
+  "systems/shader": {
+    "vibes": [
+      "colour bloom",
+      "1-bit & stipple",
+      "scan & relief",
+      "toner & grit"
+    ],
+    "importance": "core",
+    "when": "A full-screen WGSL layer: the escape hatch for a look no system says (orb-bleed, dither-ring, lace-relief)."
+  },
+  "systems/strokes": {
+    "vibes": [
+      "noir line",
+      "paper & ink",
+      "op & warp",
+      "chrome & bevel"
+    ],
+    "importance": "core",
+    "when": "Drawn lines with exact coverage: paths, SVG, generators, the hand, draw-on, per-path motion (ring-wave, every score)."
+  },
+  "systems/glyphs": {
+    "vibes": [
+      "flat editorial",
+      "type as matter",
+      "paper & ink"
+    ],
+    "importance": "core",
+    "when": "Type per glyph fitted to measured boxes with grow, motions and distance output (kunst-tunnels, talk-normal, labels)."
+  },
+  "systems/text3d": {
+    "vibes": [
+      "chrome & bevel",
+      "type as matter"
+    ],
+    "importance": "core",
+    "when": "Extruded bevelled letters from a font, mask or stroke layer in chrome with env stops, deform and sliced sides."
+  },
+  "systems/image": {
+    "vibes": [
+      "toner & grit",
+      "scan & relief",
+      "flat editorial",
+      "chrome & bevel"
+    ],
+    "importance": "common",
+    "when": "A scan or layer placed, cropped, mirrored or turned as a group (telescope-copy, a traced silhouette)."
+  },
+  "systems/finish": {
+    "vibes": [
+      "1-bit & stipple",
+      "toner & grit"
+    ],
+    "importance": "common",
+    "when": "Run a finishing chain on one layer into another: dither a layer alone, copy-generation one photo."
+  },
+  "systems/shape": {
+    "vibes": [
+      "flat editorial",
+      "colour bloom"
+    ],
+    "importance": "core",
+    "when": "2D shapes as data with exact edges, gradients, feather and edge work (kunst-tunnels; soft orbs for bloom)."
+  },
+  "systems/pixels": {
+    "vibes": [
+      "pixel craft"
+    ],
+    "importance": "core",
+    "when": "Pixel art as data: rows, runs, rects, rules, mirrors and copies at integer scale (house-props-doc, 0 pixels off)."
+  },
+  "systems/instances": {
+    "vibes": [
+      "op & warp",
+      "chrome & bevel"
+    ],
+    "importance": "common",
+    "when": "Lit meshes placed by lattice, scatter or image and turned by a flow (glossy-lattice-cube); add ssao."
+  },
+  "systems/scatter": {
+    "vibes": [
+      "1-bit & stipple",
+      "toner & grit"
+    ],
+    "importance": "common",
+    "when": "A heap of shapes with bitmap fills or cut from an image, re-thrown per frame (lambeaux-scatter)."
+  },
+  "patterns/flat": {
+    "vibes": [
+      "1-bit & stipple",
+      "toner & grit"
+    ],
+    "importance": "common",
+    "when": "The tone as a flat tint with no bits: a shred that shows its image's own tones."
+  },
+  "patterns/checker": {
+    "vibes": [
+      "1-bit & stipple",
+      "pixel craft"
+    ],
+    "importance": "core",
+    "when": "The 50 percent checkerboard: the commonest fill of pattern sheets (lambeaux weights it highest)."
+  },
+  "patterns/diamonds": {
+    "vibes": [
+      "1-bit & stipple"
+    ],
+    "importance": "common",
+    "when": "A harlequin of 7 x 8 bit diamonds at 50 percent."
+  },
+  "patterns/bayer": {
+    "vibes": [
+      "1-bit & stipple",
+      "pixel craft"
+    ],
+    "importance": "core",
+    "when": "The 8 x 8 ordered screen of the tone, 64 levels: dithered gradients and shaded fills."
+  },
+  "patterns/bayer4": {
+    "vibes": [
+      "1-bit & stipple",
+      "pixel craft",
+      "chrome & bevel"
+    ],
+    "importance": "common",
+    "when": "The 4 x 4 ordered screen, 16 levels: the Deluxe Paint and Amiga gradient texture."
+  },
+  "patterns/bayer2": {
+    "vibes": [
+      "1-bit & stipple",
+      "pixel craft"
+    ],
+    "importance": "niche",
+    "when": "The 2 x 2 ordered screen, 4 levels: the coarsest ordered shading."
+  },
+  "patterns/rules0": {
+    "vibes": [
+      "1-bit & stipple",
+      "toner & grit"
+    ],
+    "importance": "common",
+    "when": "Horizontal 1-bit rules spaced by the tone: a line screen."
+  },
+  "patterns/rules90": {
+    "vibes": [
+      "1-bit & stipple",
+      "toner & grit"
+    ],
+    "importance": "common",
+    "when": "Vertical 1-bit rules spaced by the tone (lambeaux-scatter's fixed strip)."
+  },
+  "patterns/rules45": {
+    "vibes": [
+      "1-bit & stipple"
+    ],
+    "importance": "common",
+    "when": "Diagonal rules rising to the right: hatching as a fill."
+  },
+  "patterns/rules-45": {
+    "vibes": [
+      "1-bit & stipple"
+    ],
+    "importance": "common",
+    "when": "Diagonal rules falling to the right: the other hatch direction."
+  },
+  "patterns/crosshatch": {
+    "vibes": [
+      "1-bit & stipple",
+      "paper & ink"
+    ],
+    "importance": "common",
+    "when": "Both diagonals together: cross-hatched fills."
+  },
+  "patterns/bricks": {
+    "vibes": [
+      "1-bit & stipple",
+      "pixel craft"
+    ],
+    "importance": "niche",
+    "when": "A brick wall of 8 x 4 bit bricks in mortar, 34 percent."
+  },
+  "patterns/dots": {
+    "vibes": [
+      "1-bit & stipple",
+      "toner & grit"
+    ],
+    "importance": "common",
+    "when": "A grid of 1-bit dots spaced by the tone: a coarse dot screen over a photo."
+  },
+  "patterns/crosses": {
+    "vibes": [
+      "1-bit & stipple"
+    ],
+    "importance": "niche",
+    "when": "Plus signs on a 4-bit grid, 31 percent."
+  },
+  "patterns/grain": {
+    "vibes": [
+      "1-bit & stipple",
+      "toner & grit"
+    ],
+    "importance": "common",
+    "when": "White noise at the tone: the random screen, clumpy copier grain."
+  },
+  "patterns/gradient": {
+    "vibes": [
+      "1-bit & stipple",
+      "chrome & bevel"
+    ],
+    "importance": "common",
+    "when": "An 8 x 8 ordered ramp across the shape along uv.x: demo-scene logo and sheet fills."
+  },
+  "patterns/cloud": {
+    "vibes": [
+      "1-bit & stipple"
+    ],
+    "importance": "niche",
+    "when": "An ordered-dithered simplex cloud about 11 bits across."
+  },
+  "sdf/sphere": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "The ball a morph settles a cloud on (the smoke recipes start as one); band [-0.05, 0] a skin, [-9, 0] a volume."
+  },
+  "sdf/box": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "common",
+    "when": "A box with full edge sizes and optional round for morph: the smoke recipes blend sphere to box."
+  },
+  "sdf/torus": {
+    "vibes": [
+      "dust & smoke",
+      "1-bit & stipple"
+    ],
+    "importance": "common",
+    "when": "A ring with tube radius: a cloud shaped as a donut, a turning torus of dust."
+  },
+  "sdf/capsule": {
+    "vibes": [
+      "dust & smoke",
+      "op & warp"
+    ],
+    "importance": "niche",
+    "when": "A capsule (radius, height) for morph: pills and rods of dust."
+  },
+  "sdf/cylinder": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "niche",
+    "when": "A cylinder (radius, height) for morph: columns and discs of dust."
+  },
+  "sdf/ellipsoid": {
+    "vibes": [
+      "dust & smoke"
+    ],
+    "importance": "niche",
+    "when": "An ellipsoid with full edge sizes for morph: squashed clouds, lenses."
+  }
+}

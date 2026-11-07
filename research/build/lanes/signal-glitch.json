@@ -1,0 +1,1122 @@
+{
+ "vibe": "signal & glitch",
+ "slug": "signal-glitch",
+ "count": 33,
+ "wave1": [
+  "arena-999878",
+  "arena-6319988"
+ ],
+ "verdicts": {
+  "now": 0,
+  "close": 12,
+  "partly": 12,
+  "not-yet": 9
+ },
+ "mean_expected": 47.3,
+ "items": [
+  {
+   "id": "arena-999878",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/999878-tumblr-omlv4f7zdp1s4fz4bo1-500-gif",
+   "kind": "gif",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch",
+    "op & warp"
+   ],
+   "verdict": "close",
+   "expected": 64.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "Glitched video loop: a square of blurred lavender-white and violet-black horizontal bands cut by vertical strips of uneven width; where strips meet the bands jump to new heights, forming staircase edges, with thin white vertical hairlines and dark green tints.",
+   "process": "Vertical strips of uneven width each play the same clip of sinking soft bands at their own delay, so every moving horizontal edge breaks into steps at the strip seams.",
+   "systems": [
+    "shader system: bands(y, t) = soft blurred stripes sinking down (fbm-shaped widths, lavender #e8e4ff / periwinkle #7a78e8 / violet-black #140820), strips from hashed widths (6-80 px), each sampled at t - delay(strip); a bright lip on each band's lower edge, a 1 px white hairline at some seams, dark green tint in the darkest bands",
+    "drivers: the delay pattern rising left to right so the black bands sink in stairs, snap back at the loop",
+    "post: blur 1.2 vertical feel (bands are soft), chromatic split light, silver grain light",
+    "display: aces"
+   ],
+   "start_from": [],
+   "missing": [
+    "layer-slices",
+    "event-transcription"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-999878.json",
+   "notes": "60 frames at 40 ms (fps 25, 2.4 s), motion translate. No subject, so a procedural source is legitimate and per-strip delay needs no frame history. Refuses curves and warm colour.",
+   "wave": 1,
+   "order": 1
+  },
+  {
+   "id": "arena-6319988",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/6319988-urban-eclectic-mysterious-high-rise",
+   "kind": "image",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch",
+    "op & warp"
+   ],
+   "verdict": "partly",
+   "expected": 57.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Photo of residential tower facades filling the frame edge to edge with no sky or ground: thousands of small windows in grids, walls pink above and pale sea-green below with the change at a different height on each tower, split by dark recessed slots.",
+   "process": "A long lens crops a dense estate until only facades remain, so repeated window cells flatten into one wall that reads as a screen of pixels, each tower a column with its own colour split and depth.",
+   "systems": [
+    "shape: ~14 towers as boxes (measured x ranges), each filled pink above and sea-green below its own split height (gradient with a hard stop), farther towers greyer and with smaller windows",
+    "shape: windows as small boxes with repeat grid [cols, rows] per tower, gap ~2 px, jitter opacity and palette (dark glass, pale frames, a few lit or open), corner columns lighter",
+    "shape: dark recessed slots between towers (deep red-brown, vertical boxes with ledge lines)",
+    "post: grade (soft haze, lift), sharpen light, lens vignette",
+    "display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "photo-content",
+    "measure-many"
+   ],
+   "blocker": "a photograph, though one made almost wholly of repetition, so shapes get further than usual",
+   "verdict_file": "research/feasibility/items/arena-6319988.json",
+   "notes": "1000 x 667. Window pitch ~10-12 px across on near towers, ~6-8 px on far ones; the colour split heights differ per tower (from y ~290 to ~560). No sky, no ground, no people. Keep the repetition exact and the colour soft: the haze lowers contrast toward the centre.",
+   "wave": 1,
+   "order": 2
+  },
+  {
+   "id": "arena-18836722",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/18836722-e6-gif",
+   "kind": "gif",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch",
+    "noir line"
+   ],
+   "verdict": "close",
+   "expected": 74.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "A screen graphic: five glowing mint signal traces run top to bottom in columns labelled in rotated orange condensed capitals, with olive-to-blue gradient bands between them, an orange tick ruler at left and one red line across.",
+   "process": "Five recorders write their channels as vertical traces that scroll down the screen, each channel with its own wave character (one slow sine, four noisy jitters with bursts), under a fixed overlay of labels, ruler and a red cursor line.",
+   "systems": [
+    "shape: five vertical gradient bands (linear stops olive #4a5a10 top -> blue #2a2a8a at ~75% -> black), ruler ticks (box with repeat), red line (line + feather glow)",
+    "strokes: five long paths of fbm points generated by a bot script (period = the loop so the scroll wraps), width ~3, colour #c8f5d8, each.offset [0, '=scroll * phase'], one path a slow sine",
+    "glyphs: five labels rotated -90 in 'condensed 700 Bahnschrift', orange #ff8a1e, plus 01..05 and -01..-05",
+    "post: bloom (glow on traces, labels and the red line)",
+    "display: aces"
+   ],
+   "start_from": [],
+   "missing": [
+    "signal-trace-generator",
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-18836722.json",
+   "notes": "139 frames at 20 ms (fps 50, ~2.8 s). Labels keep the reference's spellings (AMYGDARA, PARIETAL LODE). Columns at x ~150, 395, 640, 880, 1120 of 1218; bands ~68 px wide at x ~0, 240, 485, 730, 970. The traces are different noise every pass, so wiggles will not match one for one: aim at each channel's character (amplitude, burst density). Keep labels, ruler and red line still.",
+   "wave": null,
+   "order": 3
+  },
+  {
+   "id": "arena-358141",
+   "dir": "collection/arena/touchdesigner-inspiration/358141-2014-01-03-16-51-01-jpg",
+   "kind": "image",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch",
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 70.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Photo of a printed camera test chart on grey: spoked star wheels in the corners, grey step scales top and bottom, colour patch columns at both sides, two tilted black H shapes, numbered line wedges from 200 to 800, ring targets and a rainbow hue ring at the centre.",
+   "process": "A sheet built only from measuring marks (spoked targets for sharpness, step wedges for tone, patches and a hue ring for colour, converging line wedges for resolution) laid out so it matches itself turned upside down, then photographed flat under even light.",
+   "systems": [
+    "shape (into layer 'half'): star wheels as rays (n ~72, duty 0.5) inside circles, ring targets as rings, grey step boxes with measured tones, colour patch boxes, H shapes as polygons rotated ~5 deg, white panels",
+    "strokes: resolution wedges as rays from their convergence points, ticks and short rules",
+    "glyphs: numbers 2-10, 200-800 in Arial bold on measured boxes, some rotated 90",
+    "image system: @half turned 180 about the sheet centre for the other half (the chart's point symmetry), the centre square drawn once",
+    "shape: hue ring as 36 arc segments with a palette (or a ring with a conic gradient quantised)",
+    "post: lens vignette light, silver grain very light",
+    "display: flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "primitive-detection",
+    "measure-many"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-358141.json",
+   "notes": "4896 x 3264 (work at 2000 x 1333 and scale). The sheet is point-symmetric about its centre except the central square's numbers: draw half into a layer and turn it 180 with an image system (quarter turns are exact). Tiny numbers on the star wheels (10 20 30) are ~4 px at 2000 wide: stand-ins. Refuses distortion.",
+   "wave": null,
+   "order": 4
+  },
+  {
+   "id": "arena-2097570",
+   "dir": "collection/arena/patterns-dithering/2097570-tumblr-p251p3ubeb1s4fz4bo1-500-gif",
+   "kind": "gif",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch"
+   ],
+   "verdict": "close",
+   "expected": 68.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Glitched render loop: on grainy black, a stack of horizontal slabs of mixed thickness, lit cyan-white at the left and fading to grey and black at the right, with streaked ragged edges; the bottom slabs dim teal.",
+   "process": "A solid lit from the left is cut into horizontal slabs that each slide sideways by their own amount, as a video tear would, and every edge is streaked along the scan direction.",
+   "systems": [
+    "shape (into layer 'solid'): the lit stack as boxes with linear gradient fills (#bfefff -> #5ab8e0 -> #3a3a3a -> black, left to right) and a lighter top face band per slab",
+    "image systems: one per slab, src @solid, crop = the slab's band, offset x = a noise or keys driver per slab (out of step, settling back)",
+    "post: drag mode strands angle 180 length ~40 (streaked edges), drag random short for the ragged left edges, silver mono grain amount ~1, crystals 4",
+    "display: aces"
+   ],
+   "start_from": [
+    "noise-smear"
+   ],
+   "missing": [
+    "layer-slices",
+    "edge-smear"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-2097570.json",
+   "notes": "60 frames at 30 ms (fps 33.3, 1.8 s), motion translate. Grain amplitude ~0.016 at 1 px: fine film grain over the black. Slab thickness varies 15-60 px; the top two thirds bright cyan, the bottom slab dim teal. Refuses warm colour and curves.",
+   "wave": null,
+   "order": 5
+  },
+  {
+   "id": "arena-1513761",
+   "dir": "collection/arena/patterns-dithering/1513761-tumblr-p0vty0tuge1s4fz4bo1-500-gif",
+   "kind": "gif",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch",
+    "1-bit & stipple"
+   ],
+   "verdict": "close",
+   "expected": 66.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "Four horizontal bands woven from rows of tiny glowing cyan dashes on black, like a text-mode screen; each band's lower rows fray into loose wavy threads of single dashes, and the bands roll down.",
+   "process": "A terminal of dash cells lights every cell inside a band; below each band the rows come loose, each row displaced vertically by a noise wave that grows with its distance from the band and thinned to sparse dashes, while the band field scrolls down the screen.",
+   "systems": [
+    "shader system (stage px): dash cells ~6 x 3 px; band field = rows inside scrolling bands (period ~118 px, scroll 1 period per loop); loose rows: dy = k(row) * fbm2(x * 0.01, row, phase) and a dropout hash; ragged tops from 1D noise per column",
+    "post: bloom (teal glow, threshold low, small radius), silver grain light",
+    "display: flat or aces with exposure for the glow"
+   ],
+   "start_from": [],
+   "missing": [
+    "cell-glyph-screen",
+    "row-fray"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-1513761.json",
+   "notes": "90 frames, loop 89, ~30 ms per frame (fps 33.3): match it. Duotone: black and one cyan (#3fd6c8-ish) plus the glow; refuses a second colour. Band edges are noise, so the region map will hold but threads will not match one for one. Count the dash cell pitch on frame 001 before writing (dashes ~4 px long, 1-2 px gaps, rows ~4 px apart).",
+   "wave": null,
+   "order": 6
+  },
+  {
+   "id": "arena-258400",
+   "dir": "collection/arena/touchdesigner-inspiration/258400",
+   "kind": "image",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch"
+   ],
+   "verdict": "close",
+   "expected": 66.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Photo of prints on a wall: five white sheets covered in grids of small round dots, one colour each, running in horizontal streaks of pastel pink, blue, yellow and green; one small sheet dark green and black, another blue above green.",
+   "process": "A streaky screen image is printed pixel by pixel, each pixel as its own round dot of one ink with white paper between, so screen colour turns pastel and the rows of streaks read like cross-stitch.",
+   "systems": [
+    "particles (stage2d) per sheet: a dot field with palette by anisotropic noise (as noise-drag), into a layer per sheet",
+    "finish per sheet: drag mean angle 0 (horizontal streaks), amiga with the sheet's listed palette (one ink per cell), pixelate shape circle size ~9 radius ~0.8 paper white",
+    "image systems: place the five sheets (left wide, centre column of three, right wide) with white gaps; one sheet dark green/black",
+    "post: lens vignette, blur 0.6 at the edges (the photo's shallow focus), grade warm white",
+    "display: flat"
+   ],
+   "start_from": [
+    "noise-drag"
+   ],
+   "missing": [
+    "depth-of-field",
+    "scene-layout"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-258400.json",
+   "notes": "1000 x 667. Dot pitch ~9-10 px in the centre sheets, a little smaller on the side sheets (they are farther from the lens). Dots do not blend: amiga's listed palette (or posterize) before the circles keeps one ink per dot. Refuses glow and a black ground.",
+   "wave": null,
+   "order": 7
+  },
+  {
+   "id": "arena-263741",
+   "dir": "collection/arena/touchdesigner-inspiration/263741-color-119b-jpg",
+   "kind": "image",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch"
+   ],
+   "verdict": "close",
+   "expected": 66.0,
+   "confidence": "high",
+   "level": "recipe",
+   "what": "Digital still: diagonal streaks of olive-yellow, teal, blue, purple and magenta fill the frame under white grain; one band of crisp round dots (yellow, teal, white, red on black) runs down the centre, with zigzag seams either side.",
+   "process": "A field of coloured dots is carried along one slant by a feedback drag, so colour smudges into long streaks, while one band of dots is left undragged and the drag tears along a few seams that keep fresh lips.",
+   "systems": [
+    "the recipe as is: particles dot field (palette by anisotropic noise)",
+    "post: drag mean (flowAs angle over a shader layer that bends the slant), drag random short masked to the band, tears with fold, silver mono grain, blur 0.35"
+   ],
+   "start_from": [
+    "noise-smear",
+    "noise-drag"
+   ],
+   "missing": [
+    "drag-seam-folds",
+    "colour-placement"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-263741.json",
+   "notes": "Calibration reference: noise-smear verifies at 0.784 and was scored 65 by eye after the drag round (13 minutes). A new bot gains little in 30 minutes without the two additions; the streaks' dark gaps are the other visible miss (more black between streaks).",
+   "wave": null,
+   "order": 8
+  },
+  {
+   "id": "arena-2559816",
+   "dir": "collection/arena/1-bit-animations/2559816-mona-lisa-designboom-01-gif",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch",
+    "dust & smoke"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Animated static: on black noise, a face built only from denser white grains (pale forehead, dark eye sockets, nose shadow) grows and changes into a wider head, while a small bright dot stays fixed at the top edge.",
+   "process": "A weak signal: every frame each pixel lights at random with a probability that follows a soft face's brightness, so the portrait exists only as grain density and boils as the face slowly morphs into another.",
+   "systems": [
+    "shape (into layer 'face'): the face as feathered ellipses and capsules (forehead, cheeks, chin bright; sockets, nose shadow, mouth dark; feather 20-40 px); centres and radii keyed from face A to face B over the loop",
+    "finish @face: blur 3, errorDiffuse kernel random, animate 1, levels 3, mono, scale 1.4 (grey and white grains); low floor so the black ground still sparkles",
+    "shape: the fixed bright dot at the top edge, a few hot pixels",
+    "display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "photo-content"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-2559816.json",
+   "notes": "63 frames at 30 ms (fps 33.3, ~1.9 s), monochrome, grain amplitude 0.088 at ~1.4 px, motion pulse. The background is not black: it carries sparse grain everywhere (the noise floor), so put a small constant under the face before the screen. Refuses edges and lines: no sharpen, no threshold.",
+   "wave": null,
+   "order": 9
+  },
+  {
+   "id": "arena-3900170",
+   "dir": "collection/arena/touchdesigner-baby/3900170-02b95c8e68ac920a64969b61065ef216-gif",
+   "kind": "gif",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch",
+    "colour bloom"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "Video of a CRT screen: a rainbow spiral (blue, green, orange, pink, violet) fills the rounded tube, its whole surface made of fine wavy ridges like a fingerprint; the colours cycle round the centre.",
+   "process": "A synthesizer feeds the tube a hue that turns with the angle round one centre and twists with the radius, cycling over time, while the raster carries a fine wavy ridge pattern that gives the swirl its form; the set is filmed with its curved corners.",
+   "systems": [
+    "shader system: hue = fract(atan2(p - c) / TAU + twist * r + phase) through a rainbow ramp; brightness = 0.55 + 0.45 * sin(k * y + warp(p)) with warp from fbm and the swirl (ridges ~6 px apart)",
+    "drivers: phase over the loop (one colour cycle), centre drifting a little",
+    "post: crt (curve 0.06, mask 0.2, lines ~240), bloom light, blur 0.5",
+    "display: aces"
+   ],
+   "start_from": [],
+   "missing": [
+    "spiral-gradient",
+    "line-field-texture"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-3900170.json",
+   "notes": "39 frames at 60 ms (fps 16.7), motion pulse (the colour cycle), centre ~(250, 184) of 500 x 369, linearity 0.66, parallel 0.74. The ridges run mostly horizontal with a wobble and bend into the swirl; their spacing and wobble carry the look more than the exact colour placement. Refuses flat colour and straight lines.",
+   "wave": null,
+   "order": 10
+  },
+  {
+   "id": "arena-859600",
+   "dir": "collection/arena/1-bit-animations/859600-tumblr-o4lycusisy1t2eg65o1-400-gif",
+   "kind": "gif",
+   "family": "fourth-wall",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch",
+    "op & warp"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "Greyscale footage of a computer screen: over a code editor, one small app window with a black pane leaves hundreds of copies of itself as it moves in a loop, and the stacked copies build a thick twisted ring.",
+   "process": "The desktop never repaints: a window dragged round a loop is painted on top of every old copy of itself, so a flat box stacks into a deep ring whose edges read as a twisted ribbon, filmed off the screen in grey.",
+   "systems": [
+    "code piece: ctx.history() holding the screen; each frame draw the window (grey frame, title bar with two marks, black pane) at path(t) over the previous frame without clearing; path traced from the frames as keys (the window's top-left over the loop)",
+    "or a shader system that loops over k = 0..n(frame) copies at path(t_k) and composites oldest first",
+    "background: shape panels (editor), code lines as short grey boxes (tiny text stand-ins), a second small window at top left",
+    "post: blur 0.8 (filmed off a screen), grade monochrome, silver grain, lens vignette",
+    "display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "persistent-layer",
+    "object-track",
+    "tiny-writing"
+   ],
+   "blocker": "no never-cleared layer in documents: the stacking is code-piece history or a shader loop",
+   "verdict_file": "research/feasibility/items/arena-859600.json",
+   "notes": "68 frames at 60 ms (fps 16.7), monochrome; motion reads as flicker because the camera and the stack change every frame. The ring's depth comes from the copies' frame lines: draw the window frame 1 px darker on its right and bottom edges. The ring is already full in frame 001: pre-roll a whole earlier lap of copies before frame 0 so the loop shows only the newest copies arriving on top.",
+   "wave": null,
+   "order": 11
+  },
+  {
+   "id": "arena-19801172",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/19801172-f628e0f1d1922995bec03281f08a28efjk-gif",
+   "kind": "gif",
+   "family": "particle-matter",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch",
+    "dust & smoke"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "Screen recording of a Unity game view: a LiDAR point cloud of a street on black, concentric scan rings on the floor around an empty centre, kerbs, walls, parked cars and people as point shells coloured purple near to red far; editor toolbar along the top.",
+   "process": "A spinning sensor fires rings of laser channels at a street; every return becomes a point coloured by its distance through a rainbow ramp, so the floor shows concentric rings and every object only the shell facing the sensor.",
+   "systems": [
+    "particles (3D, camera fixed behind and above the sensor, fov ~60): one emitter per frame re-populated (reseed per scan), inline emit rule that sphere-traces a ray per particle (channel elevation x azimuth step) against an SDF street (ground plane, kerbs, two building walls, 8-10 parked car boxes, 2-3 capsule people, tree blobs) and places the particle at the hit",
+    "inline update rule: colour = rainbow ramp of hit distance (purple -> blue -> cyan -> green -> yellow -> red)",
+    "shade square, size ~1.5-2 px screenSpace, blend alpha",
+    "glyphs: the toolbar line ('Display 1', 'Free Aspect', 'Scale', '1x', 'Maximize On Play', 'Mute Audio', 'Stats', 'Gizmos') in Segoe UI ~10 px, grey",
+    "drivers: car and pedestrian positions as keys over the loop"
+   ],
+   "start_from": [],
+   "missing": [
+    "lidar-scan-emitter",
+    "scene-layout"
+   ],
+   "blocker": "no ray-hit emitter: the scan pattern and the scene are inline WGSL",
+   "verdict_file": "research/feasibility/items/arena-19801172.json",
+   "notes": "68 frames at 120 ms (fps 8.33). Colour is distance, so the ramp's stops can be read straight off the rings (innermost ring violet, then blue, cyan...). The empty centre is the sensor's own blind cone: no channel points steeper than ~-25 deg. The toolbar is 9-10 px UI type: glyphs fitted to measured boxes, not tiny-writing. Points are square, aliased, ~2 px: no bloom.",
+   "wave": null,
+   "order": 12
+  },
+  {
+   "id": "arena-22295024",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/22295024-tumblr-oz51zodtfm1tls8aro1-540-gif",
+   "kind": "gif",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch",
+    "colour bloom"
+   ],
+   "verdict": "close",
+   "expected": 58.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Glitched video loop on black: vertical pillars of glittering gold-orange and cyan noise with edges frayed into short white dashes, and flat rainbow shards (green, magenta, pink, white) that tear in sideways between them and vanish.",
+   "process": "An analog signal chain throws sparkle noise into fixed vertical bands, the time-base error frays their edges into horizontal dashes, and keyed rainbow gradients flash between them as torn fields that last a frame or two.",
+   "systems": [
+    "particles (stage2d): 3-4 box emitters as vertical pillars, palette gold/orange/cyan by noise, shade square ~1.5 px, rule flicker, reseed every frame",
+    "post drag strands angle 0, length ~12 (edges fray into horizontal dashes), masked to the pillar edges",
+    "shape: rainbow bars and blocks (linear gradient stops green, cyan, blue, magenta, pink, white in oklab), rotate a few degrees, translate.x and visible driven by keys per frame (tear in, vanish)",
+    "post: vhs (wobble 1.5, bleed 6, noise 0.4), scanlines period 2 strength 0.3, bloom",
+    "display: aces"
+   ],
+   "start_from": [],
+   "missing": [
+    "video-feedback",
+    "event-transcription"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-22295024.json",
+   "notes": "30 frames at 50 ms (fps 20, 1.5 s), motion flicker; grain amplitude 0.016 at 1.4 px. No subject: everything is abstract, so the character matters more than frame-for-frame layout; the region map will be low because the shards move. Refuses grey.",
+   "wave": null,
+   "order": 13
+  },
+  {
+   "id": "arena-249622",
+   "dir": "collection/arena/touchdesigner-inspiration/249622-seq29-shot8-slitscan-jpg",
+   "kind": "image",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch",
+    "colour bloom"
+   ],
+   "verdict": "partly",
+   "expected": 55.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Slit-scan of one video shot: a wide strip of side-by-side vertical colour blocks (blue, red, green, orange, pink, yellow, red, a broad teal field) holding hourglass, diamond and swirl shapes, all in fine LED-like dots.",
+   "process": "One column of every frame of a shot is laid side by side, so each cut becomes a block edge and anything that grows or shrinks across the slit becomes a diamond or an hourglass, in the LED wall's own dot texture.",
+   "systems": [
+    "shader system: x is time; for each x evaluate a procedural shot at t = x / W along its centre slit (scene list with cut times, colours, a disc that grows and shrinks -> diamond / hourglass, an orange spiral, a noisy teal water field)",
+    "post: pixelate shape circle size ~3 (LED dots) or a dot screen, bloom light, blur 0.5 (the seams' softness)",
+    "display: aces"
+   ],
+   "start_from": [],
+   "missing": [
+    "video-footage",
+    "time-displacement"
+   ],
+   "blocker": "each block's texture is footage content; colours, block widths and the diamond/hourglass shapes can be matched by eye",
+   "verdict_file": "research/feasibility/items/arena-249622.json",
+   "notes": "1255 x 297. Measure the block edges along a middle row first (they are the shot's cuts: x ~65, 270, 360, 470, 545, 610, 820, 1125). The shapes are symmetric about the strip's middle row (the slit is centred on the subject). Refuses neutral colours and type.",
+   "wave": null,
+   "order": 14
+  },
+  {
+   "id": "arena-3997995",
+   "dir": "collection/arena/generative-typography-zrglr21ms6a/3997995-03-jpg",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch",
+    "type as matter"
+   ],
+   "verdict": "partly",
+   "expected": 52.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Two black posters on grey with white outline type edged in red, green and blue: left, 'friday,friday,friday,' rows each paired with an upside-down stretched copy; right, squarish capitals 'THIS' and 'IS TO BE' repeated and smeared downward into streaks, cut by colour bars.",
+   "process": "Each line of outline type is copied, flipped or stretched and dragged down the page while its colour channels are pulled apart, so plain words look caught in a screen fault.",
+   "systems": [
+    "glyphs (outline, white, 'friday,' rows) into layer 'rows'; image systems from @rows flipped y and stretched x1.6-2 vertically, warp noise (small y amp) on the copies",
+    "glyphs for the right poster's capitals (squarish face stand-in) into a layer; drag strands angle -90 (down) masked to the lower rows; shape colour bars",
+    "finish per poster: misregister (r +3 px, b -3 px) for the RGB fringes",
+    "post collage: the two posters as layers on #c8c8c8 with soft shadow",
+    "display: flat"
+   ],
+   "start_from": [
+    "letters-yep-okay"
+   ],
+   "missing": [
+    "typeface-missing",
+    "fluent-letterforms"
+   ],
+   "blocker": "stand-in faces, and the right poster's letters are drawn rather than set",
+   "verdict_file": "research/feasibility/items/arena-3997995.json",
+   "notes": "930 x 620 showing two posters side by side (each ~400 x 565). Outlines are ~1.5 px white; the fringes are channel offsets of ~2-4 px, red above, blue below. The flipped copies on the left alternate with the upright rows; the upright rows stay clean. Refuses filled letters and pictures.",
+   "wave": null,
+   "order": 15
+  },
+  {
+   "id": "arena-263743",
+   "dir": "collection/arena/touchdesigner-inspiration/263743-colors-347-jpg",
+   "kind": "image",
+   "family": "chroma-field",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch",
+    "colour bloom"
+   ],
+   "verdict": "partly",
+   "expected": 50.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Night photograph of a media facade: the building's upper front is one tiled screen of grainy acid-green streaks with purple and black blotches curling round an eddy; below, a row of white light boxes, two furled parasols and a lit café window.",
+   "process": "A grainy colour field is dragged along a flow that curls round one eddy and shown on a tiled LED facade, photographed at night at an angle, so a brush-sized texture becomes architecture.",
+   "systems": [
+    "particles dot field, palette acid green / yellow / purple / black by noise (as noise-drag), into layer 'screen'",
+    "shader layer 'flow': direction field with one vortex near the top centre; post-like finish on @screen: drag mean flow @flow (streaks curl round the eddy), drag random short (grain), silver grain",
+    "shader system: corner-pin @screen onto the facade quad (homography from four measured corners) with the tile grid lines",
+    "shape: light boxes (boxes with vertical gradient, perspective by polygon), furled parasols (polygons), café window (warm box, a few silhouettes)",
+    "post: bloom light, lens vignette",
+    "display: aces"
+   ],
+   "start_from": [
+    "noise-drag",
+    "noise-smear"
+   ],
+   "missing": [
+    "perspective-quad",
+    "photo-content",
+    "flow-field-layer"
+   ],
+   "blocker": "the facade sits in a photograph at an angle; a corner pin and the street content are hand work",
+   "verdict_file": "research/feasibility/items/arena-263743.json",
+   "notes": "1200 x 985. The facade's corners at about (125, 355), (1035, 20), (1090, 615), (75, 705); the screen is ~65 % of the frame. The texture carries the score: grain plus streaks, refuses smooth gradients. Keep the bottom third dark.",
+   "wave": null,
+   "order": 16
+  },
+  {
+   "id": "arena-2098887",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/2098887-tumblr-p3z7jd746e1ssby0io1-540-gif",
+   "kind": "gif",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch"
+   ],
+   "verdict": "partly",
+   "expected": 48.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Glitched video loop: a topless woman in sunglasses, arms raised behind her head, posterized into a few flat tones with stepped edges among small white blocks; it flips between dark red with black scanlines and black with white, cyan and pink.",
+   "process": "One frame is posterized to four flat tones at a coarse resolution and played through two broadcast palettes that swap every few frames, one of them striped by dark scanlines, so a held pose flickers between two channels.",
+   "systems": [
+    "shape (into layer 'pose'): the stand-in silhouette as polygons in 4 grey tones (hair, face, sunglasses, raised arms, torso, shadows), drawn by eye from frame 001",
+    "scatter: small white rect blocks (4-30 px) around the figure, fixed throw",
+    "finish @pose: pixelate size 3-4 (stepped edges) -> posterize levels 4 mono -> gradientMap stops dark red / grey / white -> scanlines period 3 strength 1, visible = square lfo",
+    "finish @pose: same chain with stops black / pink / cyan / white, no scanlines, visible = the other half",
+    "display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "photo-content",
+    "tone-trace"
+   ],
+   "blocker": "the pose comes from a photograph; by-eye polygons lose its exact contour",
+   "verdict_file": "research/feasibility/items/arena-2098887.json",
+   "notes": "32 frames at 30 ms (fps 33.3, loop 30), motion flicker. Scanline spacing ~3 px (trace: 2.98). The swap is the motion: two finish systems with visible drivers, no shader. Edges are stepped at ~4 px, so pixelate before posterize. Refuses soft shading.",
+   "wave": null,
+   "order": 17
+  },
+  {
+   "id": "arena-5978740",
+   "dir": "collection/arena/effects-dithering-halftone/5978740-robert-beatty",
+   "kind": "image",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch",
+    "1-bit & stipple"
+   ],
+   "verdict": "partly",
+   "expected": 48.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Digital illustration: a rounded TV-screen shape with wobbly edges on black, filled with wavy worm-like lines in lavender on blue-violet with pink and cyan fringes; a face in three-quarter view surfaces where the lines bend and darken, beside dark vertical bands.",
+   "process": "A TV still is redrawn as one field of short vertical worms that swell, thin and bend along its edges, so the face only appears through the field's density and direction, then printed in two inks slightly out of register inside a hand-cut screen shape.",
+   "systems": [
+    "shader system 'still': stand-in tone field (three-quarter face: brow, socket, nose, cheek, jaw; dark doorway bands at right) into a layer",
+    "shader system: worm field = threshold(sin(x * k + phase(x, y)) + tone bias), phase from fbm stretched vertically plus the still's gradient (lines bend at edges), broken by a second noise",
+    "post: gradientMap stops #3a40a0 blue-violet -> #c8c0f0 lavender, misregister (pink and cyan fringes ~2 px), silver grain 0.06 at 1.3 px",
+    "shape: the screen as a rounded box with edge wave (wobbly hand-cut outline) as a mask over black",
+    "display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "worm-line-field",
+    "photo-content"
+   ],
+   "blocker": "the worm field steered by a picture is hand WGSL, and the picture is a photograph",
+   "verdict_file": "research/feasibility/items/arena-5978740.json",
+   "notes": "1792 x 1412. Trace: line-like marks ~9.5 px median (p10 4.3), linearity 0.55, parallel 0.79, edges 0.70, grain 0.064 at 1.3 px, 10 colour clusters. The worms run mostly vertical and break every 10-30 px; the face is darker and more curved. The screen's edge is hand-drawn: a rounded box with a low wave, not a perfect rectangle.",
+   "wave": null,
+   "order": 18
+  },
+  {
+   "id": "arena-4345808",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/4345808-42438968740-0-gif",
+   "kind": "gif",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch",
+    "colour bloom"
+   ],
+   "verdict": "partly",
+   "expected": 45.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Glitched video loop: a tall frame of wavy brown and pale aqua stripes like sandstone strata, with a dark brown face in blocky patches at the centre right; rows to its left are torn into horizontal streaks and a dark blob sits bottom left.",
+   "process": "A photo's smooth light tones are mapped through a palette that alternates two earth colours many times, so every gentle gradient becomes thin contour strata while the deep shadows keep the face, and some rows tear sideways.",
+   "systems": [
+    "shader system 'tone': stand-in luma field (smooth fbm gradients for the light areas; the face as dark blocky blobs: brow, eye, nose, lips, chin, upturned profile)",
+    "post: gradientMap with stops alternating #b0ddd8 aqua and #b08a6a tan every ~0.04 above 0.35, dark umber #3a2416 below",
+    "post: drag strands angle 180 masked to torn rows (row mask by hash per 4 px row, left half), glitch blocks 40 amount 0.2",
+    "display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "photo-content",
+    "contour-bands"
+   ],
+   "blocker": "the face is a photograph; the strata themselves are easy",
+   "verdict_file": "research/feasibility/items/arena-4345808.json",
+   "notes": "7 frames at 100 ms (fps 10, 0.7 s), motion flow; the trace's line spacing ~4 px is the strata. The strata follow the photo's smooth gradients, so their curvature is set by the tone field: shape it with a few broad blobs, not fine noise. Refuses bright colour and hard outlines.",
+   "wave": null,
+   "order": 19
+  },
+  {
+   "id": "arena-11711057",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/11711057-ce60336e56955e8b99f1ed92ae3c8abe1372b3a0",
+   "kind": "image",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch"
+   ],
+   "verdict": "partly",
+   "expected": 42.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "A photographed CRT split by one vertical hairline: a teal figure in profile torn by horizontal block offsets on the left, a false-colour close-up face (orange, pink, deep blue, cyan) on the right, black bezel.",
+   "process": "Two video feeds share one tube: a dim teal wide shot passes through a block-tearing decoder fault, a close-up passes through a false-colour key, and the tube's beam, phosphor mask and curvature are photographed through the glass.",
+   "systems": [
+    "shader systems into layers 'wide' and 'close': stand-in tone fields (soft blobs for head, hair, shoulder; brow, eye, nose, lips)",
+    "finish @wide: gradientMap stops dark teal -> cyan -> pale, glitch (blocks 30, shift 0.05, amount 0.4)",
+    "finish @close: gradientMap stops orange, hot pink, deep blue, cyan (map by luma, no quantize)",
+    "shape: 1 px seam at x 718, rounded-box bezel (black, radius ~60)",
+    "post: crt (lines ~300, mask 0.3, curve 0.03), lens vignette, silver grain"
+   ],
+   "start_from": [],
+   "missing": [
+    "photo-content",
+    "photo-content"
+   ],
+   "blocker": "both halves are photographs of people; stand-in blobs carry the palette and the split, not the faces",
+   "verdict_file": "research/feasibility/items/arena-11711057.json",
+   "notes": "Composition is exact data: seam at x ~718 of 1280, tube inner edge ~45 px from the bezel, left half dark teal, right half saturated. Run glitch only on the left layer (finish system), not in post. The right half's thin vertical lines are the aperture grille: crt mask, no scanlines pass. No colour blend across the seam.",
+   "wave": null,
+   "order": 20
+  },
+  {
+   "id": "arena-1965153",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/1965153-710-jpg",
+   "kind": "image",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch",
+    "noir line"
+   ],
+   "verdict": "partly",
+   "expected": 42.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Black-and-white photo of a screen: a man's head and shoulders drawn only by bent horizontal scan lines; left of the face the lines smear flat, right of it they peel into dozens of curling white ribbons.",
+   "process": "A scan processor (Rutt-Etra) lifts every horizontal raster line by the brightness under it, so the face appears as relief in the lines; past the face the lines are carried by a flow into long curling ribbons, and on the other side the raster is smeared flat.",
+   "systems": [
+    "shader system 'face': stand-in tone field (3/4 head: brow and socket shadows, nose, mouth, ear, neck, shoulder) into a layer",
+    "shader system: ~110 raster lines; per pixel loop over nearby lines k, y_k - amp * luma(@face) plus a curl/fbm displacement that grows past the face's right edge; line brightness from luma, width 3-10 px",
+    "post: drag mean angle 180 masked to the left third (the flat smear), blur 1.1 (the photo's softness), silver mono grain",
+    "display: flat, grade saturation 0"
+   ],
+   "start_from": [
+    "noise-smear"
+   ],
+   "missing": [
+    "photo-content",
+    "scanline-displace"
+   ],
+   "blocker": "the face is a photograph and the line displacement is hand WGSL today",
+   "verdict_file": "research/feasibility/items/arena-1965153.json",
+   "notes": "Trace: monochrome, edges soft (hardness 0.35, blur sigma ~1.8), orientation 177 deg, linearity 0.75, stroke width median ~11 px (p10 3.9). The ribbons are the hard part: they thin, overlap and curl at their right ends; a flow that only bends lines gives parallel waves. Reuse noise-smear's drag only for the flat left smear.",
+   "wave": null,
+   "order": 21
+  },
+  {
+   "id": "arena-22327065",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/22327065-screen-shot-2023-06-19-at-11-34-59-pm-pn",
+   "kind": "image",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch"
+   ],
+   "verdict": "partly",
+   "expected": 38.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Thermal camera screenshot: a concert crowd seen from behind in purple, magenta, orange and yellow on black; raised phones and skin glow hottest, a singer with a microphone rises above the heads at top centre.",
+   "process": "Heat replaces light: a low-resolution microbolometer sees each body by its temperature and the camera maps it through an ironbow palette, so skin and phone screens burn yellow while hair and clothes sink to purple.",
+   "systems": [
+    "shape (into layer 'heat', grey = temperature): ~35 people as feathered ellipses and capsules (heads hot, hair cool, shoulders warm, raised arms, phones as small hot boxes), the singer at top centre, black cold background",
+    "post: blur ~1.5 (sensor softness), gradientMap stops measured from the image (black, #3a0a6e deep purple, #a01aa0 magenta, #f07a10 orange, #fff0a0 yellow-white)",
+    "display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "photo-content",
+    "photo-content"
+   ],
+   "blocker": "the subject is a photographed crowd; blobs through a thermal palette carry only the palette",
+   "verdict_file": "research/feasibility/items/arena-22327065.json",
+   "notes": "492 x 438. The thermal look is one gradientMap step; everything else is content. Refuses green and blue: the built-in 'ironbow' (black, deep purple, magenta, orange, yellow, white) is the closest ramp; 'thermal' and 'inferno' also have no blue; measured stops are better still.",
+   "wave": null,
+   "order": 22
+  },
+  {
+   "id": "arena-2934840",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/2934840-twirl-gif",
+   "kind": "gif",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch"
+   ],
+   "verdict": "partly",
+   "expected": 38.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Video of a CRT screen: inside the dark bezel a slim figure turns and steps before a pale horizon, every edge broken into stacked horizontal ripples that look embossed in grey-green and white, with small dark blocks scattered across.",
+   "process": "A badly synced signal rings at every edge along the scan line, so each vertical contour turns into stacked horizontal ribs that read as relief, and the set is filmed with its bezel, its mask beating against the camera into fine vertical stripes.",
+   "systems": [
+    "shader system 'scene': stand-in slim figure (2D SDF capsules or a lit SDF mannequin) turning and stepping by keys, pale horizon band, into a layer",
+    "shader system: row-wise ringing (sum of samples along x weighted by a damped cosine), plus a horizontal emboss (derivative) and a per-line wobble",
+    "post: scanlines axis x period ~4 strength 0.4 (the mask / camera moire), crt curve, lens vignette, silver grain",
+    "shape: dark bezel round the tube",
+    "display: aces"
+   ],
+   "start_from": [],
+   "missing": [
+    "signal-ringing",
+    "video-footage"
+   ],
+   "blocker": "the ringing is hand WGSL today and the subject is footage",
+   "verdict_file": "research/feasibility/items/arena-2934840.json",
+   "notes": "38 frames at 70 ms (fps 14.3), motion flicker, strong high-frequency energy (the stripes). Calibration trio piece. The ribs are horizontal and stacked about every 4-6 px; the vertical stripes cover the whole tube. Refuses colour beyond grey-green and white.",
+   "wave": null,
+   "order": 23
+  },
+  {
+   "id": "arena-2085786",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/2085786-screen-shot-2017-08-24-at-18-43-42-png",
+   "kind": "image",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch"
+   ],
+   "verdict": "partly",
+   "expected": 36.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Screenshot of a broken video frame: a dim close-up face in a dark room with a doorway at right, rebuilt from square compression blocks of mixed sizes in mauve, grey and brown, blocks from different moments side by side.",
+   "process": "A decoder that lost its keyframe rebuilds the picture from macroblocks of mixed sizes, some updated from the current frame and some left stale from earlier moments, each block keeping only its coarse tones, so the face survives as an offset patchwork.",
+   "systems": [
+    "shader system 'face': stand-in tone field (close-up face: brow, eye sockets, glasses, nose, mouth; dark room, lit doorway at right) into a layer",
+    "shader system 'blocks': quadtree split by hash (32 / 16 / 8 / 4 px), each block samples @face at its own hashed offset (a stale moment) and keeps a mean plus a gradient (low frequencies only)",
+    "post: grade (desaturated mauve, lift), silver grain light",
+    "display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "datamosh",
+    "photo-content"
+   ],
+   "blocker": "the face is a photograph; blocks over a blob face read as a generic glitch",
+   "verdict_file": "research/feasibility/items/arena-2085786.json",
+   "notes": "415 x 429 px. Block sizes cluster at ~8, ~16 and ~32 px; palette dim mauve, grey, brown, one fleck of cyan at the bottom right. Refuses saturation and fine detail: no sharpen.",
+   "wave": null,
+   "order": 24
+  },
+  {
+   "id": "arena-1005854",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/1005854-tumblr-oolvgyc1t61qzuq4lo1-500-gif",
+   "kind": "gif",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch"
+   ],
+   "verdict": "not-yet",
+   "expected": 30.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "A filmed head-and-shoulders portrait, warm skin on black, cut into vertical slats that each show a different moment; the slat count rises from two to dozens and back.",
+   "process": "Time displacement by column: every vertical strip samples the turning head at its own delay, so the outline differs strip to strip and the crown and shoulders end in jagged spikes.",
+   "systems": [
+    "code piece or shader system: a raymarched bust (sdf: ellipsoid skull, neck, shoulders, brow, nose) whose yaw is evaluated per strip at t + delay(strip)",
+    "drivers: strip count keys 2 -> 40 -> 2 over the 4 s loop, strip widths hashed",
+    "post: grade (warm copper), no blur",
+    "display: aces"
+   ],
+   "start_from": [],
+   "missing": [
+    "video-footage",
+    "time-displacement",
+    "mesh-import"
+   ],
+   "blocker": "the subject is live footage of a face; a procedural bust only carries the slicing and the palette",
+   "verdict_file": "research/feasibility/items/arena-1005854.json",
+   "notes": "40 frames, 100 ms each (fps 10, loop 4 s), no holds. With a procedural subject the time slicing is free: evaluate the head's rotation per strip in the raymarch, no frame history needed; that is the route today. The trace's 'staff' hint is the tumblr watermark at the bottom right, ignore it. Refuses blur: keep strip edges hard.",
+   "wave": null,
+   "order": 25
+  },
+  {
+   "id": "arena-27635060",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/27635060-41558-2020-848-fig4-html-png",
+   "kind": "image",
+   "family": "chroma-field",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch",
+    "colour bloom"
+   ],
+   "verdict": "not-yet",
+   "expected": 30.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "A four-panel scientific figure: a scatter of thousands of points coloured by a two-axis scheme (navy, green, red, yellow corners), a latitude bar in the same four colours, a world map painted in them, and a shaded-relief close-up of western North America.",
+   "process": "Two measures are mixed into one four-corner colour scheme and every point, latitude band and map cell is coloured by it, so the scatter doubles as the legend and the map shows both numbers at once.",
+   "systems": [
+    "particles (stage2d) for panel a: points from a skewed density (noise-shaped), inline rule colour = bilinear mix of four corner colours by (x, y)",
+    "strokes: axes, ticks, dashed cross lines; glyphs: axis labels and panel letters in Arial ~10-12 px",
+    "shape: panel b stacked polygons (yellow, red, navy, green per latitude row)",
+    "panels c and d: a world map and a relief need data; relief pass over a heightfield layer, gradientMap 2D",
+    "display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "map-data",
+    "bivariate-gradient"
+   ],
+   "blocker": "half the figure is geographic data (a world map, a DEM) that the engine has no source for",
+   "verdict_file": "research/feasibility/items/arena-27635060.json",
+   "notes": "685 x 680. Not really recreation material: it is a data figure; the scatter panel alone could be a fine piece. Axis text is 9-11 px printed type: glyphs on measured boxes, not tiny-writing.",
+   "wave": null,
+   "order": 26
+  },
+  {
+   "id": "arena-162609",
+   "dir": "collection/arena/generative-grn2fc5wch4/162609",
+   "kind": "gif",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch"
+   ],
+   "verdict": "not-yet",
+   "expected": 28.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "Slit-scan loop of a woman in a yellow bikini skipping rope before a teal-grey backdrop, split down the middle; the gap between her halves is wavy bands of skin, black hair and two yellow stripes.",
+   "process": "The frame's centre column is written into a history every frame and scrolled outward both ways, so the halves are pushed apart and the gap between them charts every jump of the body over time as a striped wave.",
+   "systems": [
+    "code piece: a stand-in jumper (2D SDF figure: legs, torso, yellow bikini bands, black hair) bouncing on a skip rhythm, drawn into a layer",
+    "ctx.history(): a custom centre slit-scan pass (copy column x = W/2 into the history's centre, shift left half left and right half right by 1 px a frame)",
+    "composite: left and right halves of the live frame at the edges, the history between",
+    "post: grade, silver light grain"
+   ],
+   "start_from": [],
+   "missing": [
+    "video-footage",
+    "time-displacement"
+   ],
+   "blocker": "the subject is live footage; a procedural jumper gives the process and only a cartoon of the content",
+   "verdict_file": "research/feasibility/items/arena-162609.json",
+   "notes": "34 frames at 40 ms (fps 25, 1.36 s). The bands only look like this because a real body moves organically through the slit: a stand-in's bounce must carry several frequencies (knees, bust, hair) or the bands come out as clean sines. Keep the halves live (they keep skipping).",
+   "wave": null,
+   "order": 27
+  },
+  {
+   "id": "arena-2823074",
+   "dir": "collection/arena/touchdesigner-baby/2823074-tumblr-peqhpyank91rzm9jxo1-640-gif",
+   "kind": "gif",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch"
+   ],
+   "verdict": "not-yet",
+   "expected": 28.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "Glitched video loop, all grey: a dancer on the floor kicks, rolls and spreads their arms with a dark oval patch of horizontal lines behind them; vertical streaks hang from the top edge down to the body over a mottled grey floor.",
+   "process": "Pixels of the moving body are stretched upward to the top edge in runs of one colour, so each pose hangs from the frame on streaks, while a depth-like emboss and stepped grey levels flatten the rest.",
+   "systems": [
+    "shader system 'dancer': stand-in figure as 2D SDF capsules (torso, limbs, head) posed by keys through the floor poses, grey shading plus a relief emboss",
+    "post: drag mode strands angle 90 (up) masked to the region above the body, width 2-4; a second drag mean angle 180 in some frames for the horizontal smears (visible / length keys)",
+    "posterize levels 6 mono (stepped greys), silver light",
+    "display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "video-footage",
+    "pixel-sorting"
+   ],
+   "blocker": "the subject is filmed dance; a capsule figure carries the streaks, not the body",
+   "verdict_file": "research/feasibility/items/arena-2823074.json",
+   "notes": "42 frames at 70 ms (fps 14.3, ~2.9 s), monochrome, motion flow. The relief look on the body suggests a depth-camera source (Kinect-style); a lit SDF figure would be closer than flat shapes.",
+   "wave": null,
+   "order": 28
+  },
+  {
+   "id": "arena-4147437",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/4147437-tumblr-ozhcxh2mch1r9ce8lo1-400-gif",
+   "kind": "gif",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch"
+   ],
+   "verdict": "not-yet",
+   "expected": 28.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "Glitched video loop on white: a woman's head-and-shoulders portrait (hair pulled back, dark collar) appears out of blank white through a pale half-transparent stage split by a vertical seam into misaligned halves with blocky smears, holds one clean moment, then drops back to white.",
+   "process": "A codec transition used as a fade: the face is rebuilt from white by motion-compensated blocks that smear along stale motion vectors, two halves arriving out of register, until one clean frame lands and the stream cuts back to white.",
+   "systems": [
+    "shader system 'face': stand-in tone field (pale skin, brown hair pulled back, grey-blue eyes, black collar) into a layer",
+    "shader system: block smear (8-16 px blocks displaced along per-block vectors that decay to 0 by the clean frame, a vertical seam offsetting the halves), mixed toward white by keys",
+    "drivers: keys for the white -> smear -> clean -> white timeline with the reference's hold",
+    "display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "video-footage",
+    "datamosh"
+   ],
+   "blocker": "the subject is a filmed face; a blob face with block smears reads as a generic glitch fade",
+   "verdict_file": "research/feasibility/items/arena-4147437.json",
+   "notes": "36 frames, 100 ms each (fps 10, loop 35, 4.5 s) with a hold at frame 0: capture the trace's starts. The trace calls it 1-bit/duotone only because most frames are blank white: it is full colour while the face shows. Refuses a background and colour beyond skin and hair.",
+   "wave": null,
+   "order": 29
+  },
+  {
+   "id": "arena-4957490",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/4957490-scan-14-jpeg",
+   "kind": "image",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch"
+   ],
+   "verdict": "not-yet",
+   "expected": 28.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "Flatbed scan on black: a clear water bottle lying sideways appears twice, its red-and-white label and barcode at top and bottom, the ribbed plastic between smeared into bands with rainbow fringes of yellow, red and blue.",
+   "process": "The bottle is moved while the scanner's light bar sweeps down the glass, so each row records it at a different moment and the red, green and blue lamps catch moving edges at slightly different times: one object recorded twice, its ribs smeared into rainbow-fringed bands.",
+   "systems": [
+    "code piece or shader system: a raymarched ribbed bottle (sdf: ribbed cylinder, shoulder, cap) lit from the front by a bar light, whose position is a function of the scan row (t = y / H, keyed jumps), sampled per channel at t + dc for R, G, B",
+    "label as a texture on the cylinder: shape and glyphs into a layer (stand-in wording, barcode as rects)",
+    "post: blur 0.6, grade (deep black), silver light",
+    "display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "photo-content",
+    "scan-sweep",
+    "mesh-import"
+   ],
+   "blocker": "a scan of a real object with a printed label; process alone gives a ribbed blob",
+   "verdict_file": "research/feasibility/items/arena-4957490.json",
+   "notes": "2550 x 3300. Not recreation material in the engine's sense: the picture is the object as scanned. A bot could make the process (moving object under a sweeping bar) read on a simpler object; the bottle and label would stay stand-ins. Refuses software looks and a background.",
+   "wave": null,
+   "order": 30
+  },
+  {
+   "id": "arena-4279939",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/4279939-tumblr-o5q6myqknu1s6rotro1-540-gif",
+   "kind": "gif",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch"
+   ],
+   "verdict": "not-yet",
+   "expected": 22.0,
+   "confidence": "high",
+   "level": "inline",
+   "what": "Glitched video loop: side view of commuters walking over a zebra crossing; horizontal bands at foot level slip and smear sideways, so feet trail into long flat runners, a red handbag stretches into a slab, and the buildings behind blur into stripes.",
+   "process": "Horizontal bands of the frame are played a few frames behind the rest and smeared along the walk, so everything moving at foot level stretches into a runner and every step becomes a glide.",
+   "systems": [
+    "shader system: stand-in street (asphalt, white crossing stripes, a building band) and walking figures as 2D capsule people moving left to right by keys",
+    "code piece instead for the lag: ctx.history() ring of ~6 frames, rows inside the foot band read frame t - k",
+    "post: drag mean angle 180 masked to the foot band and the building band, grade cool",
+    "display: aces"
+   ],
+   "start_from": [],
+   "missing": [
+    "video-footage",
+    "time-displacement"
+   ],
+   "blocker": "the content is street footage; there is nothing procedural to recreate",
+   "verdict_file": "research/feasibility/items/arena-4279939.json",
+   "notes": "32 frames at 70 ms (fps 14.3, 2.24 s), motion flow. Not recreation material without footage: the smear only reads because real people walk through it.",
+   "wave": null,
+   "order": 31
+  },
+  {
+   "id": "arena-1985594",
+   "dir": "collection/arena/touchdesigner-baby/1985594-neural-network-dreaming-of-landscape-pai",
+   "kind": "gif",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch",
+    "colour bloom"
+   ],
+   "verdict": "not-yet",
+   "expected": 20.0,
+   "confidence": "high",
+   "level": "foundation",
+   "what": "A neural-network loop: oil-painting landscapes (storm sky over rocks, a coastline, tall trees by a pond, bare winter trees) melt into one another without cuts.",
+   "process": "A generative model trained on landscape paintings walks through its latent space, so every frame is a plausible painting and each one dissolves into the next by its learned features, not by a crossfade.",
+   "systems": [
+    "image systems: 3-4 stand-in landscapes (painted procedurally in shader layers: fbm sky, horizon, tree trunks as strokes, foliage as noise blobs)",
+    "warp on each layer (noise field, amp rising during the transition) with a keyed crossfade (visible / opacity drivers)",
+    "post: drag mean short (brush texture), sharpen, grade"
+   ],
+   "start_from": [],
+   "missing": [
+    "gan-imagery",
+    "image-morph"
+   ],
+   "blocker": "the content is a trained model's imagery; there is no process to recreate it",
+   "verdict_file": "research/feasibility/items/arena-1985594.json",
+   "notes": "30 frames at 70 ms (fps 14.3, 2.1 s). Not recreation material in the engine's sense: what makes it is the model, not a physical or graphic process. A bot can only make a painterly stand-in.",
+   "wave": null,
+   "order": 32
+  },
+  {
+   "id": "arena-489960",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/489960-tumblr-n3bsvifwyz1rvzrvzo1-400-gif",
+   "kind": "gif",
+   "family": "glitch-signal",
+   "vibe": "signal & glitch",
+   "vibes": [
+    "signal & glitch"
+   ],
+   "verdict": "not-yet",
+   "expected": 18.0,
+   "confidence": "high",
+   "level": "inline",
+   "what": "Datamoshed video loop: three walkers in shirts and trousers cross grass beside trees and a pale stream; their bodies turn see-through and fill with the green leaf and grass pixels around them while the background smears into horizontal streaks.",
+   "process": "Keyframes are dropped, so the walkers' motion vectors keep moving the landscape's old pixels: each body becomes a moving cut-out made of the grass and trees it passes.",
+   "systems": [
+    "code piece: a stand-in landscape (fbm greens, tree trunks, a pale stream band) and walkers as capsule figures, rendered into a layer",
+    "ctx.history(): advect the previous frame by a per-block motion field taken from the walkers' motion (blocks of 8-16 px), never refreshed inside the bodies",
+    "post: drag mean angle 180 short (the streaked background), grade green",
+    "display: aces"
+   ],
+   "start_from": [],
+   "missing": [
+    "video-footage",
+    "datamosh"
+   ],
+   "blocker": "footage plus a process the engine lacks; nothing here survives a procedural stand-in",
+   "verdict_file": "research/feasibility/items/arena-489960.json",
+   "notes": "27 frames at 100 ms (fps 10, 2.7 s), motion pulse. Not recreation material until footage and a mosh step exist.",
+   "wave": null,
+   "order": 33
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "rule/sway",
+  "kind": "rule",
+  "summary": "A side-to-side push that travels as a wave along the cloud: reeds, kelp, a curtain breathing, dust that nods together.",
+  "vibe": ["dust & smoke"],
+  "origin": "foundation",
+  "by": "integrator",
+  "since": "2026-11-07",
+  "for": null,
+  "status": "reviewed",
+  "checked": "2026-11-07",
+  "params": {
+    "dir": "the push direction (unit vector; the sway happens along it)",
+    "along": "the axis the wave travels along (position dotted with it sets the phase)",
+    "strength": "push per second at the wave's crest",
+    "rate": "waves per second",
+    "wavelength": "radians of phase per unit along the axis (0: the whole cloud sways as one)"
+  },
+  "seeAlso": ["rules/wind", "rules/turbulence", "rules/springHome"],
+  "replaces": []
+}

@@ -1,0 +1,496 @@
+{
+ "vibe": "colour bloom",
+ "slug": "colour-bloom",
+ "count": 14,
+ "wave1": [
+  "arena-4000934",
+  "arena-29855773",
+  "arena-9602191"
+ ],
+ "verdicts": {
+  "now": 1,
+  "close": 7,
+  "partly": 5,
+  "not-yet": 1
+ },
+ "mean_expected": 56.4,
+ "items": [
+  {
+   "id": "arena-4000934",
+   "dir": "collection/arena/effects-dithering-halftone/4000934-mat-as-elichabehere-rhum",
+   "kind": "gif",
+   "family": "chroma-field",
+   "vibe": "colour bloom",
+   "vibes": [
+    "colour bloom"
+   ],
+   "verdict": "now",
+   "expected": 74.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Music video frames, printed and scanned: a blurred colour field under heavy speckled print grain; a navy mass at top centre, violet at left, sage green at top right, and a pink band over red below, drifting like a tide.",
+   "process": "A blurred video is printed frame by frame and scanned back, so smooth colour masses carry a fresh paper-and-toner speckle every frame while the masses drift and swell.",
+   "systems": [
+    "shape: 5-6 feathered blobs and a band (OKLab gradients, feather 60-120 px) with noise / keys drivers on their positions, drawn at half size",
+    "post: silver (mono-ish speckle, re-rolled every frame) at grain size ~1.4 px, a slight blur",
+    "post: pixelScale 2 (the gif's 2 px grid); display flat"
+   ],
+   "start_from": [
+    "chemigram-run"
+   ],
+   "missing": [
+    "local-motion-map"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-4000934.json",
+   "notes": "Trace: 29 frames at 80 ms (no loop), motion flicker (the grain changes every frame; the field drifts slowly), smooth gradients over 72 %, a 2 px grid, grain amplitude ~0.02 at 1.4 px, vivid (chroma 0.14). Colours: navy #2a2ca8, violet #7a3aa0, sage #5f9a5a, pink #e8607a, red #e0403c. Keep the grain in display space over the colour, not tinted by it.",
+   "wave": 1,
+   "order": 1
+  },
+  {
+   "id": "arena-29855773",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/29855773-https-fromform-nl-project-fairphone",
+   "kind": "gif",
+   "family": "chroma-field",
+   "vibe": "colour bloom",
+   "vibes": [
+    "colour bloom",
+    "signal & glitch"
+   ],
+   "verdict": "close",
+   "expected": 68.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "A blurred motion loop: on near-black, soft hollow forms with an orange rim, a blue inner band and a dark core drift and merge, giving way to red, lilac, blue and sage masses; a few small sharp orange patches flash inside the blur; fine pixel grain over all.",
+   "process": "Out-of-focus moving masses read through a heat-map: the blurred intensity is mapped through a ramp that runs dark, orange, lilac, blue and back to dark, so every soft form gets banded halo edges; a few sharp patches flash and a fine sensor grain sits on top.",
+   "systems": [
+    "shader or shape: drifting soft masses (fbm advected over time, or ~8 feathered ellipses on noise drivers) as a grey intensity field",
+    "post: gradientMap with the trace's gradient_stops (non-monotonic: dark - coral - lilac - blue - dark core), then blur ~2.5",
+    "shape: 2-3 small hard orange polygons with visible drivers (flashes)",
+    "post: silver mono or dither for the fine single-pixel grain; display flat"
+   ],
+   "start_from": [
+    "noise-smear",
+    "chemigram-run"
+   ],
+   "missing": [
+    "local-motion-map"
+   ],
+   "blocker": "the masses' layout and timing are guessed; soft fields forgive it, the region map will not fully",
+   "verdict_file": "research/feasibility/items/arena-29855773.json",
+   "notes": "Trace: 171 frames at 100 ms, loop estimate 60 frames, dark ground #101018, soft edges (blur sigma ~4), motion flow ~7 px a frame, gradient_stops ready for gradientMap. The halo banding comes from the ramp, not from drawn rings: one intensity field, one non-monotonic map. The grain is fine and per-pixel (a sensor or gif dither), not film clumps.",
+   "wave": 1,
+   "order": 2
+  },
+  {
+   "id": "arena-9602191",
+   "dir": "collection/arena/tools-for-generative-design/9602191-audio-visualizer-by-superposition",
+   "kind": "gif",
+   "family": "chroma-field",
+   "vibe": "colour bloom",
+   "vibes": [
+    "colour bloom"
+   ],
+   "verdict": "partly",
+   "expected": 50.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Screen recording of an audio visualiser: a translucent left panel of sliders (feedRate 0.0118, c1r to c4b, distance 0.9444) over a full field of pink and lilac rounded lobes with blue streaks running down beneath them, edged in thin green and yellow fringes.",
+   "process": "A Gray-Scott growth pattern (low feed) pulled downward a little every step as it grows, so each rounded lobe trails a drip, its concentration mapped through four colour stops that band every edge; music feeds the growth.",
+   "systems": [
+    "code piece: ctx.reaction (feed ~0.0118, kill tuned for lobes) stepped each frame plus an advect of its state downward by ~1 px per frame (fields op)",
+    "post: gradientMap with four stops (pink, lilac, blue, violet) and thin green / yellow fringe stops at the edge values",
+    "shape + glyphs: the translucent slider panel (rects at ~50 % alpha, Consolas labels) as a stand-in",
+    "display: flat"
+   ],
+   "start_from": [
+    "physarum"
+   ],
+   "missing": [
+    "rd-advect",
+    "ui-chrome"
+   ],
+   "blocker": "the drip needs a code piece (reaction plus advect), and a quarter of the frame is UI over the pattern",
+   "verdict_file": "research/feasibility/items/arena-9602191.json",
+   "notes": "Trace: 52 frames at 30 ms (1.6 s, no loop), smooth gradients over 69 %, medium edges, vivid. The panel is translucent: the pattern shows through it darkened. The pattern's exact lobes come from a seed and the music: only the family can match. Calibration role 'easy' in the manifest, but the UI and the drip make it a medium build.",
+   "wave": 1,
+   "order": 3
+  },
+  {
+   "id": "arena-2122734",
+   "dir": "collection/arena/procedural-aesthetics/2122734-photographic-paintings",
+   "kind": "image",
+   "family": "chroma-field",
+   "vibe": "colour bloom",
+   "vibes": [
+    "colour bloom",
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 72.0,
+   "confidence": "high",
+   "level": "recipe",
+   "what": "A photographic painting on paper: inside a white border on cream, a black disc at the top centre trails a soft blue-violet column downward that fades to pink and ends in horizontal brush marks.",
+   "process": "Chromatography on wet paper: three dyes released from one disc run down the sheet by gravity, each as far as its wetness lets it (the near-black core a little, the indigo farther with a rounded end, the magenta farthest, fanning and pooling pale), over a brushed emulsion edge.",
+   "systems": [
+    "recipe orb-bleed (one shader layer: dyes diffusing with reach growing down the run, Beer-Lambert colour) or chemigram-run (one drawn circle + one paper step with per-ink run, front, spread, density, carry)",
+    "paper: white border, cream tone, faint fibre",
+    "display: flat"
+   ],
+   "start_from": [
+    "orb-bleed",
+    "chemigram-run"
+   ],
+   "missing": [
+    "brush-edge",
+    "dye-run-profile"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-2122734.json",
+   "notes": "This is the colour bloom calibration reference: measured 70 by eye with the hand shader (orb-bleed, 0.923 on today's comparer); chemigram-run does it as data at 0.846. A build bot starts from orb-bleed and works on the known misses (a neck under the orb, a too-dark navy end, no bristle texture at the bottom). Smooth gradients over 27 % of the picture; no grain.",
+   "wave": null,
+   "order": 4
+  },
+  {
+   "id": "arena-47743789",
+   "dir": "collection/arena/powered-by-p5-js/47743789-open-lecture-creative-coding-2020-day-2",
+   "kind": "embed",
+   "family": "chroma-field",
+   "vibe": "colour bloom",
+   "vibes": [
+    "colour bloom",
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 70.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "A coding lecture's video thumbnail: on light grey between black letterbox bars, about 35 straight round-capped strokes cross at many angles, each fading from one saturated hue to another (red to cyan, green to grey) and many thinning toward one end; a white title ends in Day2.",
+   "process": "Straight capsules thrown across a page, each with a hue ramp and a width taper from end to end, drawn one over another, so a heap of plain lines reads as tapered tubes in depth.",
+   "systems": [
+    "shape: ~35 capsules with from / to, r: [r1, r2] and a linear gradient fill along the segment (OKLab), in the thumbnail's stacking order",
+    "shape: the black letterbox bars",
+    "glyphs: 'Creative Coding 2020: Day2' in a rounded sans stand-in on a measured box",
+    "display: flat, gamma srgb"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "segment-detect",
+    "typeface-missing"
+   ],
+   "blocker": "authoring time: every capsule is measured by eye; misplaced ones move the region map",
+   "verdict_file": "research/feasibility/items/arena-47743789.json",
+   "notes": "Embed thumbnail 480 x 360, letterboxed (black bars top and bottom ~45 px). Capsule shape exists exactly: { shape: capsule, from, to, r: [r1, r2], fill: { linear: [ends], stops: [c1, c2] } }. Hues are fully saturated sRGB primaries and secondaries; the ground #f2f2f2. The thumbnail is the artwork here; the lecture video is not.",
+   "wave": null,
+   "order": 5
+  },
+  {
+   "id": "arena-47743793",
+   "dir": "collection/arena/powered-by-p5-js/47743793-open-lecture-creative-coding-2020-day-3",
+   "kind": "embed",
+   "family": "chroma-field",
+   "vibe": "colour bloom",
+   "vibes": [
+    "colour bloom",
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 70.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "A coding lecture's video thumbnail: on pure white between black letterbox bars, about 35 straight strokes in neon magenta, yellow, green, cyan, blue and red cross at many angles, many swelling from a sharp tip to a round head as the hue shifts; a white title ending in Day3 shows only where it crosses the sticks.",
+   "process": "Two-hue sticks spilled across a white page, each a straight capsule that swells from a sharp tip to a round head while its hue shifts, drawn one over another; the title is set in white so only the sticks behind reveal it.",
+   "systems": [
+    "shape: ~35 capsules with r: [~0.5, r2] (sharp tip to round head) and a linear gradient fill along each (OKLab), in stacking order",
+    "shape: the letterbox bars",
+    "glyphs: 'Creative Coding 2020: Day3' in white, rounded sans stand-in, on a measured box",
+    "display: flat, gamma srgb"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "segment-detect",
+    "typeface-missing"
+   ],
+   "blocker": "authoring time: every stick is measured by eye",
+   "verdict_file": "research/feasibility/items/arena-47743793.json",
+   "notes": "Embed thumbnail 480 x 360, the companion of arena-47743789 (Day2): one capsule recipe built for either serves both. Ground pure white; neon hues; tips are sharp points, heads round (capsule r: [tip, head]). Build one, keep it as a recipe, derive the other.",
+   "wave": null,
+   "order": 6
+  },
+  {
+   "id": "arena-248114",
+   "dir": "collection/arena/touchdesigner-inspiration/248114-rome-c-jpg",
+   "kind": "image",
+   "family": "chroma-field",
+   "vibe": "colour bloom",
+   "vibes": [
+    "colour bloom"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "A photograph of a floor: dark red-brown speckled stone crossed by one thin diagonal seam; at the top a skewed rectangle of light runs green, blue, violet to an orange-red near edge, and a larger pale cyan pool fills the bottom left.",
+   "process": "Light through a prism or dichroic glass falls on a dark speckled stone floor as hard-edged quads in perspective, so the spectrum is multiplied by the stone's grain and a tile seam runs through it; film grain over all.",
+   "systems": [
+    "shader: the floor as dark red-brown with a speckle (worley / thresholded fbm spots) and a faint vignette into black at the top",
+    "shape: two perspective polygons with linear gradient fills (green, blue, violet, orange-red; pale cyan), a small feather on the soft sides, into a light layer",
+    "shader: composite floor x (ambient + light), so the speckle shows through the colour",
+    "strokes: the diagonal seam (~1 px, dark) and a faint second joint",
+    "post: silver grain (film), display agx"
+   ],
+   "start_from": [
+    "chemigram-run"
+   ],
+   "missing": [
+    "light-on-albedo",
+    "photo-content"
+   ],
+   "blocker": "a photograph: the stone's exact speckle and the light's slight bleed are stand-ins, though the composition is simple and measurable",
+   "verdict_file": "research/feasibility/items/arena-248114.json",
+   "notes": "Still 600 x 898. Spectrum quad corners about (155, 315), (420, 330), (520, 100), (345, 95); its near edge orange-red, far edge green; the cyan pool's top edge is ragged (light through a textured pane). The top quarter falls off to near black. Grain is film (photo scan). Mostly measurable shapes, so the region map can hold.",
+   "wave": null,
+   "order": 7
+  },
+  {
+   "id": "arena-1254294",
+   "dir": "collection/arena/procedural-aesthetics-eaa2kwwgid0/1254294-jagsposter4-notype-artboard-3-copy-jpg",
+   "kind": "image",
+   "family": "chroma-field",
+   "vibe": "colour bloom",
+   "vibes": [
+    "colour bloom"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Poster art with the type removed: a glossy liquid surface fills the portrait frame in folds of lilac, grey-blue, yellow, orange, pink and violet with white highlights; a blue-violet ridge curves from top centre to the bottom right.",
+   "process": "A poured liquid sheet: a smooth folded heightfield (domain-warped noise plus one long ridge) lit by soft studio light with a sharp gloss, its colour a pastel spectrum painted across the surface.",
+   "systems": [
+    "shader: heightfield h = domain-warped fbm + a ridge along a drawn curve; normals from the gradient; Blinn-Phong gloss and a fresnel tint; colour from ~6 placed OKLab blobs (inline WGSL)",
+    "or data: shape feathered blobs (blend over, OKLab) into a colour layer, a height shader layer, post relief with height '@h', sheen up (soft only)",
+    "post: a faint bloom on the highlights; display agx or flat"
+   ],
+   "start_from": [
+    "orb-bleed"
+   ],
+   "missing": [
+    "glossy-heightfield",
+    "fold-layout"
+   ],
+   "blocker": "the folds and highlights are a specific render: colour layout and ridge can be placed, the fold detail is generic noise",
+   "verdict_file": "research/feasibility/items/arena-1254294.json",
+   "notes": "Still 724 x 1102, no trace. No black, no hard edges, ramp-heavy (a colour field). Colour anchors: lilac top left, grey-blue top centre, yellow top right, orange centre, pink lower left, violet bottom; the blue-violet ridge (#5a4fe0-ish) runs from (420, 200) down to (640, 1100). Highlights are white streaks along fold crests; iridescent fringes at the ridge's edges.",
+   "wave": null,
+   "order": 8
+  },
+  {
+   "id": "arena-2439900",
+   "dir": "collection/arena/procedural-aesthetics-eaa2kwwgid0/2439900-daily-posters-by-baugasm",
+   "kind": "gif",
+   "family": "chroma-field",
+   "vibe": "colour bloom",
+   "vibes": [
+    "colour bloom",
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "An animated daily poster: a light grey portrait sheet with small sans type (Baugasm., Day 227, a date); a black faceted blob drifts and turns across it, and inside a fixed centre square the same blob shows as a cyan, pink and violet holographic gradient whose edge cuts the square's corners.",
+   "process": "One moving 3D blob rendered twice: a flat black silhouette everywhere, and an iridescent shading by its surface normal only inside a fixed square, so the square works as a lens that colours whatever passes through it; the type inverts where the blob covers it.",
+   "systems": [
+    "code piece or shader: a low-poly noise-displaced sphere (icosphere, flat facets) turning and drifting on keys; silhouette pass in black, normal pass mapped through a cyan-pink-violet-orange ramp",
+    "image: the coloured render shown only inside the square (rect + crop), over the black version",
+    "glyphs: the small type lines (Arial / Segoe UI stand-ins) turned 90 deg where the poster turns them, inverted over the blob (a shader difference composite)",
+    "shape: the sheet and its soft shadow on white; display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "sdf-document-system",
+    "xor-fill",
+    "local-motion-map"
+   ],
+   "blocker": "the blob's faceted form and drift are guessed; the holographic ramp is matched by eye",
+   "verdict_file": "research/feasibility/items/arena-2439900.json",
+   "notes": "Trace: 50 frames at 100 ms (5 s), medium edges, light grey #e6e6e6 sheet on white with a drop shadow. The square sits at the sheet's centre (~200 px); outside it the blob is pure black, inside it never black. The type is tiny (6-10 px): stand-ins on measured boxes; the vertical 'Baugasm.' and the copyright lines are turned 90 deg counter-clockwise.",
+   "wave": null,
+   "order": 9
+  },
+  {
+   "id": "arena-9602123",
+   "dir": "collection/arena/tools-for-generative-design/9602123-superposition",
+   "kind": "gif",
+   "family": "chroma-field",
+   "vibe": "colour bloom",
+   "vibes": [
+    "colour bloom"
+   ],
+   "verdict": "partly",
+   "expected": 48.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Screen recording of a generative tool in a macOS window: a left panel of sliders (Seed 4893, Threshold, Octaves, Color A to D, Grain amount) beside a turning cube of eroded block noise on black, shaded in four-colour gradients (magenta to white to violet, later teal to cream to coral), with black holes.",
+   "process": "A 3D noise volume cut at a threshold inside a cube and built of 4 px blocks, turned slowly and coloured through four picked colour stops across its depth and position, with faint shading and grain; the palette is the variable as pickers move.",
+   "systems": [
+    "shader: raymarch (3D DDA) through a voxel grid inside a cube, fbm3 > threshold fills a cell, colour from a 4-stop OKLab ramp over position / depth, light model shading ~0.3 (inline WGSL)",
+    "or code piece: instances of boxes where CPU noise passes the threshold, flat-lit, coloured by the ramp",
+    "drivers: keys on the rotation and on the four stop colours (the picker moves)",
+    "shape + glyphs: the slider panel and window chrome as stand-ins (Consolas)",
+    "post: silver grain ~0.09; display flat"
+   ],
+   "start_from": [
+    "glossy-lattice-cube"
+   ],
+   "missing": [
+    "voxel-volume",
+    "ui-chrome"
+   ],
+   "blocker": "a screen recording: the UI panel fills a quarter of the frame and the volume needs a voxel raymarch in WGSL",
+   "verdict_file": "research/feasibility/items/arena-9602123.json",
+   "notes": "Trace: 181 frames at 30 ms (5.4 s, no loop), dark ground, smooth gradients over 27 %. The volume's exact holes follow the tool's seed (4893) and noise: not recoverable, only the family. Blocks are 4 px on screen; the cube is seen corner-on, turning slowly. The palette swaps mid-recording (magenta-white-violet to teal-cream-coral).",
+   "wave": null,
+   "order": 10
+  },
+  {
+   "id": "arena-13137910",
+   "dir": "collection/arena/creative-technologies-4m3a2ffks9c/13137910-audio-visualizer-in-blender-react-anythi",
+   "kind": "embed",
+   "family": "chroma-field",
+   "vibe": "colour bloom",
+   "vibes": [
+    "colour bloom"
+   ],
+   "verdict": "partly",
+   "expected": 45.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "A Blender tutorial's video thumbnail: three square planes on black with the same green, magenta and orange gradient, one flat, one gently bumped, one raised into tall spiky peaks; white capitals AUDIO VISUALIZER beside the Blender logo and a channel badge.",
+   "process": "One coloured plane displaced by a noise heightfield at three strengths (none, gentle, spiky), lit and seen in perspective, so one image explains how sound becomes height.",
+   "systems": [
+    "code piece: three plane meshes displaced on the CPU by fbm at three amplitudes (or a shader system raymarching three heightfields), vertex colour from a green-magenta-orange gradient, a key light",
+    "glyphs: AUDIO / VISUALIZER in a bold sans stand-in (Segoe UI Black, Bahnschrift) on measured boxes",
+    "shape: stand-in logo marks (no brand copies)",
+    "display: agx"
+   ],
+   "start_from": [],
+   "missing": [
+    "heightfield-mesh",
+    "video-footage",
+    "brand-marks"
+   ],
+   "blocker": "it is a tutorial thumbnail: the subject (a moving visualiser) is unseen and a share of the frame is brand marks and title type",
+   "verdict_file": "research/feasibility/items/arena-13137910.json",
+   "notes": "Embed, 480 x 360 thumbnail only. Not good recreation material: a YouTube cover with a product logo. If built, the three planes are the piece: perspective from above-front, the spiky one peaks ~110 px high, colours saturated green #3cff3c, magenta #e040e0, orange; black ground, no shadows.",
+   "wave": null,
+   "order": 11
+  },
+  {
+   "id": "arena-2030932",
+   "dir": "collection/arena/procedural-aesthetics-eaa2kwwgid0/2030932-tumblr-n39jzqxjt01qcrbv9o1-500-jpg",
+   "kind": "image",
+   "family": "chroma-field",
+   "vibe": "colour bloom",
+   "vibes": [
+    "colour bloom"
+   ],
+   "verdict": "partly",
+   "expected": 42.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "A photograph of a material: a crumpled glossy pale-blue sheet like vinyl fills the square edge to edge, with deep folds, darker blue in the creases and sharp white highlights along every ridge.",
+   "process": "A draped glossy sheet: long cloth folds with soft valleys and sharp crests, one pale-blue colour, lit by broad soft lights so white highlights run along every crest and the creases go a deeper blue.",
+   "systems": [
+    "shader: a fold heightfield (a few long anisotropic ridges: sums of 1 - |noise| along drawn directions), normals, one albedo #9cc8d8, a broad-light gloss (sharp specular streaks) and a darker crease tint by curvature (inline WGSL)",
+    "post: a faint blur (a jpeg photo), display agx"
+   ],
+   "start_from": [
+    "orb-bleed"
+   ],
+   "missing": [
+    "cloth-folds",
+    "glossy-heightfield",
+    "photo-content"
+   ],
+   "blocker": "the subject is a photographed material: a procedural drape reads as glossy blue cloth, not this sheet",
+   "verdict_file": "research/feasibility/items/arena-2030932.json",
+   "notes": "Still 500 x 500. One hue only (pale blue #a8d0dc, creases #6a9cc0, highlights near white). The highlights are long thin streaks along crests, not round spots: a narrow specular lobe from an elongated (strip) light. Mostly photo content; a fair recreation is a material study, not a facsimile.",
+   "wave": null,
+   "order": 12
+  },
+  {
+   "id": "arena-170066",
+   "dir": "collection/arena/touchdesigner-inspiration/170066-dont-look-now-01",
+   "kind": "embed",
+   "family": "chroma-field",
+   "vibe": "colour bloom",
+   "vibes": [
+    "colour bloom"
+   ],
+   "verdict": "partly",
+   "expected": 38.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "A video still of an installation: about sixteen open books glow in a loose grid on a dark table seen at an angle; most spreads carry swirled cyan, white and black marbling projected onto their curved pages, four are flat red, mustard, blue and salmon, the salmon one with small black text.",
+   "process": "Open books used as screens: one marbled texture is projected onto every curved spread, so the swirls bend with the pages, and four books are lit in flat colour, all in a dark room.",
+   "systems": [
+    "code piece: open-book meshes (two pages bent up from the spine, a cylinder curl) placed in a 4 x 4 grid on a dark table plane, camera low and oblique",
+    "shader material: marbling as bands of sin(k * (x + domain-warped noise)) through a cyan-white-black ramp, emissive; four books flat emissive colours",
+    "post: a soft bloom on the pages, slight video grain; display agx"
+   ],
+   "start_from": [],
+   "missing": [
+    "marbling",
+    "bent-plane-mesh",
+    "video-footage"
+   ],
+   "blocker": "a filmed installation: the scene, its light and the projection's distortions are footage, and marbling and bent pages both need new code",
+   "verdict_file": "research/feasibility/items/arena-170066.json",
+   "notes": "Embed: one 1280 x 720 video frame only (the motion of the projections is unseen). Close to not-recreation material: the subject is a physical installation. If built: dark navy room, the brightest pages near cyan-white, marbling with thin black veins, the book grid in perspective with the far end at the top right.",
+   "wave": null,
+   "order": 13
+  },
+  {
+   "id": "arena-6319978",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/6319978-spectre-colorful-energetic-warm",
+   "kind": "image",
+   "family": "chroma-field",
+   "vibe": "colour bloom",
+   "vibes": [
+    "colour bloom"
+   ],
+   "verdict": "not-yet",
+   "expected": 30.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "A smoothed photo portrait: a woman's head and shoulders melted into soft fields of orange, coral, peach and pale yellow; only a blue-grey eye, coral lips and an orange curl of hair stay readable, with faint ripple rings at top right.",
+   "process": "A photograph run through heavy edge-preserving smoothing and a warm colour map, so the face melts into gradients and only a few high-contrast features (an eye, the lips, one curl) survive.",
+   "systems": [
+    "image: a portrait photo stand-in (none in the collection fits)",
+    "post: an edge-preserving smoothing (not available: blur as a stand-in) then gradientMap through warm stops (orange, coral, peach, pale yellow, lilac)",
+    "or shape: the figure drawn as feathered OKLab shapes (hair curl, face, shoulders) with the eye and lips as small sharper shapes",
+    "display: flat"
+   ],
+   "start_from": [
+    "chemigram-run"
+   ],
+   "missing": [
+    "photo-content",
+    "edge-preserving-blur"
+   ],
+   "blocker": "the subject is a photographed person: without the photo only the warm melted vibe can be made",
+   "verdict_file": "research/feasibility/items/arena-6319978.json",
+   "notes": "Still 426 x 640. Trace: soft edges (5.5 px), five colour clusters, vivid warm palette, no grain. Not recreation material in a 30-minute build: the face is the content. Ripple rings at top right are the smoothing's banding.",
+   "wave": null,
+   "order": 14
+  }
+ ]
+}

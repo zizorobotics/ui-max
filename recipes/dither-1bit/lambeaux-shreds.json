@@ -69,6 +69,8 @@
   "vibe": [
    "1-bit & stipple"
   ],
+  "origin": "foundation",
+  "by": "build 2026-11-04",
   "reference": "arena-5152581",
   "note": "A heap of shreds cut from 1-bit pattern sheets (mostly checkers, 8x8 Bayer screens and diamonds; rules, white-noise grain, dithered gradients and dithered fbm clouds now and then), 1-3 px per bit, thrown on black around one point: blocks inside a rounded box whose outline bulges differently each throw, torn rags (some flat grey), splinters flying out mostly sideways, a few long dashed strips, one dashed strip at the same height every throw. 70 % of sheets print black marks on white; 30 % are stencils (only the white bits land); every shred is 50-100 % opaque, which is where the greys come from. Laid out on a sheet 1.5x the frame and scaled down with 4 samples per pixel (irregular bits, slightly soft edges). A new throw every frame: 25 throws at 12.5 fps (motion: flicker). One shader system (scraps.wgsl inlined); no finishing; display tonemap none, dither 0. By eye the shapes are too rectangular: the reference's shreds look torn from dithered photographs (curves, folds, gradients) and its heap is brighter and rounder.",
   "verified": "2026-11-04",

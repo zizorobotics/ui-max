@@ -1,0 +1,750 @@
+{
+ "vibe": "op & warp",
+ "slug": "op-warp",
+ "count": 21,
+ "wave1": [
+  "arena-1160619",
+  "arena-35125526",
+  "arena-1205215"
+ ],
+ "verdicts": {
+  "now": 2,
+  "close": 13,
+  "partly": 6,
+  "not-yet": 0
+ },
+ "mean_expected": 61.9,
+ "items": [
+  {
+   "id": "arena-1160619",
+   "dir": "collection/arena/1-bit-animations/1160619-tumblr-no20hkr7qe1sn5m9vo1-500-gif",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "op & warp",
+   "vibes": [
+    "op & warp",
+    "flat editorial"
+   ],
+   "verdict": "now",
+   "expected": 85.0,
+   "confidence": "medium",
+   "level": "values",
+   "what": "About fifteen concentric black half rings on white, ~13 px bands split by white hairlines; aligned they make a solid semicircle, then each turns at its own speed and they scatter into a broken target before closing up again.",
+   "process": "Concentric half rings on one centre, each turning at its own whole-number rate over the loop, so they meet as one solid semicircle only when every phase coincides and fan into a broken target between.",
+   "systems": [
+    "strokes: rings generator (radii ~14.4 px apart about (250, 250)), width ~13 px, cap butt, trim [0, 0.5] for half rings, colour black on white",
+    "each: rotate formula over i / n (ring k turns k_i times per loop, from a per table if the rates are not linear)",
+    "display: flat, gamma srgb, dither 0"
+   ],
+   "start_from": [
+    "ring-wave"
+   ],
+   "missing": [
+    "local-motion-map"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-1160619.json",
+   "notes": "Trace: 150 frames at 70 ms (10.5 s loop), hard two-tone edges, concentric about (250, 250); the 'staff' at 14.38 px is the ring spacing read as a staff (false). ring-wave's pattern is exactly this: one strokes system, one formula over i, measured values in per tables; invert the colours and swap the sway for a rotate. The white hairline is the gap between bands, not a stroke: radii step 14.4 with a 13 px pen. Check whether the band ends are radial cuts (butt caps).",
+   "wave": 1,
+   "order": 1
+  },
+  {
+   "id": "arena-35125526",
+   "dir": "collection/arena/generative-art-and-design-j3huzlmjtjq/35125526-tumblr-p74cci22n51w2ypcro1-1280-jpg",
+   "kind": "image",
+   "family": "fourth-wall",
+   "vibe": "op & warp",
+   "vibes": [
+    "op & warp",
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "A winking Mickey Mouse head on a tube built from hundreds of stacked white outlines with black edges, like a slinky, looping into a cursive knot in front of a black square and a flat black mouse-ear silhouette of the same path.",
+   "process": "An Illustrator-style blend: one outline is stamped hundreds of times along a looping spine, back to front, white with a black edge, so the path becomes a body; a flat black copy of the same body with ears sits behind, offset, and does not match.",
+   "systems": [
+    "shape: ~300 ellipses (white fill, black stroke ~2 px) placed along a smoothed spine by a script (curves.js pathCurve), drawn tail first",
+    "shape: the black square and the silhouette (a wide capsule-like polygon along the offset spine plus two ear circles)",
+    "shape + strokes: a stand-in cartoon mouse head (ellipses, closed eye, wink line, nose)",
+    "shape: the small diamond logo top right",
+    "display: flat, gamma srgb"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "repeat-along-path",
+    "figure-drawing"
+   ],
+   "blocker": "the head is a drawn character: a stand-in face reads as a mouse, not as this Mickey",
+   "verdict_file": "research/feasibility/items/arena-35125526.json",
+   "notes": "Trace: hard edges, three flat tones (white, black, a little grey at the edges), strokes ~5.7 px median because stacked outlines merge. The stacked rings are ellipses about 110 x 60 px seen edge-on, spacing ~3-4 px along the spine; which copy is on top flips where the path loops over itself (draw the spine's later part last). The silhouette is the same cursive path offset up-left, solid black with ears, behind a black square ~450 x 515.",
+   "wave": 1,
+   "order": 2
+  },
+  {
+   "id": "arena-1205215",
+   "dir": "collection/arena/diagrams-of-thought/1205215-screen-shot-2017-08-19-at-4-48-14-pm-png",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "op & warp",
+   "vibes": [
+    "op & warp",
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 52.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "A scanned journal figure in three panels: (a) two dark halftone photographs, a cafe-wall of offset black and grey tiles and a wall of staggered white tiles with a small sign; (b) two equal vertical lines, one with arrowheads, one with forks; (c) two stippled blocks on a baseline, one capped by an empty box.",
+   "process": "A printed figure: two photographs screened for print, and line art (pen lines, a stipple fill, an outlined box) set on a white page with italic panel letters, then scanned.",
+   "systems": [
+    "shape: the cafe-wall tiles as offset rows of boxes with a mortar line, in a dark frame",
+    "finish: halftone or copyGeneration on the photo panels so they read as screened prints",
+    "strokes: the two Mueller-Lyer figures and the baseline (paths from measured points)",
+    "shape: the stippled blocks (a dots pattern fill) and the empty outlined box",
+    "glyphs: (a) (b) (c) in an italic serif on measured boxes",
+    "display: flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "photo-content",
+    "tiny-writing"
+   ],
+   "blocker": "two of the three panels are photographs (the cafe-wall can be drawn as tiles, the second wall cannot be reproduced beyond its tile pattern)",
+   "verdict_file": "research/feasibility/items/arena-1205215.json",
+   "notes": "Small scan (296 x 648). Panels (b) and (c) are exact as strokes and shapes on boxes measured with boxes.py; the cafe-wall illusion itself (offset rows, grey mortar line) is the op content and is exact as shapes, the photographic dark frame and grain are not. Labels are italic serif: a Times stand-in on measured boxes. Not really op & warp material beyond panel (a).",
+   "wave": 1,
+   "order": 3
+  },
+  {
+   "id": "arena-205264",
+   "dir": "collection/arena/1-bit-animations/205264-tumblr-n17rvvdzwl1qzhwpro1-500-gif",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "op & warp",
+   "vibes": [
+    "op & warp",
+    "1-bit & stipple"
+   ],
+   "verdict": "now",
+   "expected": 78.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "A square filled edge to edge with ~130 vertical black lines on white, 2-3 px wide; in patches the lines kink sideways, pinch together and split apart like wood grain, rippling as the field drifts.",
+   "process": "A fine vertical line screen pushed sideways by a slowly drifting noise field, so where the push changes fast the lines pinch, merge and split, and the surface ripples with no shading.",
+   "systems": [
+    "strokes: grid generator, cols ~130 across the frame (period ~3.85 px, pen ~2 px)",
+    "post: warp over the whole image, field noise, amp [~6, 0] px, freq [~0.02, ~0.008], speed for the drift",
+    "post: threshold to two tones",
+    "display: flat, dither 0"
+   ],
+   "start_from": [
+    "letters-yep-okay"
+   ],
+   "missing": [
+    "local-motion-map"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-205264.json",
+   "notes": "Trace: 14 frames at 100 ms (no loop found), hard edges, parallel 0.99 at 91 deg, strokes ~2 px (p10 1, p90 4: pinched and merged lines), motion a slow translate of the field (-3, -3 px a frame). Warp without a layer warps the whole image bilinearly, so threshold after it. A shader system with step(fract((x + A * fbm(x, y, t)) / period)) is the 5-line alternative and gives exact 1-bit edges. Keep the field's x frequency high enough that lines split, not just bend.",
+   "wave": null,
+   "order": 4
+  },
+  {
+   "id": "arena-981092",
+   "dir": "collection/arena/1-bit-animations/981092-ac74e5a5bc63be2466f63708166fdc94-optical",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "op & warp",
+   "vibes": [
+    "op & warp"
+   ],
+   "verdict": "close",
+   "expected": 76.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "About 100 thin black horizontal lines on white in a tall frame; along zigzag diagonals each line lifts into a smooth bump and hides the lines above it, so the stack reads as a rug rucked over a pipe rolling beneath it.",
+   "process": "A stack of ruled lines, each filled white below itself and drawn back to front, with a bump pushed along a zigzag path under the stack, so one bump per line becomes a solid ridge sliding under a striped sheet.",
+   "systems": [
+    "shader: per pixel, loop over the ~100 lines front to back; y_k(x) = base_k - A * bump(x - c_k(t)); the frontmost line whose fill covers the pixel decides black (within the pen's half width) or white (inline WGSL, ~20 lines)",
+    "drivers: keys on the bump centres c_k along the zigzag (per line from a formula of k and phase)",
+    "display: flat, gamma srgb"
+   ],
+   "start_from": [
+    "ring-wave"
+   ],
+   "missing": [
+    "hidden-line-stack",
+    "stroke-vertex-displace"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-981092.json",
+   "notes": "Trace: 30 frames at 70 ms (2.1 s), strokes exactly ~2 px, hard black on white. Lines are ~7.5 px apart. The ridges follow a Z path (top right down to the left edge, back to the right, then left again) with one more bump at the bottom: measure the crest positions per line on two or three frames. A code piece with shapes (a white polygon under each line, then an open polyline) recomputed every frame is the non-shader route.",
+   "wave": null,
+   "order": 5
+  },
+  {
+   "id": "arena-1012019",
+   "dir": "collection/arena/1-bit-animations/1012019-pluses-optical-illusion-gif",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "op & warp",
+   "vibes": [
+    "op & warp",
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 74.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "A charcoal and white tessellation of interlocking plus signs; in diagonal columns single crosses lift, turn a quarter and drop back into their slot while the rest holds still.",
+   "process": "A plus tiling on a ~33 px cell grid (each cross five cells, colours alternating) through which a wave of quarter turns travels left to right: each tile in the wave lifts, turns 90 degrees about its centre and settles, uncovering its slot in the other colour while it turns.",
+   "systems": [
+    "shape: 12-point polygon crosses on the plus lattice in #333333 and #ffffff, written out by a small script",
+    "shape: a slot fill of the opposite colour under each tile, opacity driven while that tile turns",
+    "drivers: expr per tile for rotate (and a small scale for the lift), lagged by the tile's column",
+    "display: flat, gamma srgb (soft 0.7 px edges)"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "shape-per-copy-motion",
+    "local-motion-map"
+   ],
+   "blocker": "the sweep's exact schedule (which columns turn when, how long a turn takes) must be read by eye from 180 frames",
+   "verdict_file": "research/feasibility/items/arena-1012019.json",
+   "notes": "Trace run on the file path into research/feasibility/traces (180 frames at 20 ms, 3.6 s loop, two tones #333333 / #ffffff with soft edges). The analyzer reports a false five-line staff in this tiling: ignore it. Both colours turn: white crosses over charcoal in one column, charcoal over white in another at the same time, so the slot under a turning tile must be filled in the opposite colour (or write it as one shader system that tests the 3x3 neighbouring crosses per pixel). Static frames are exact shape data; the score rides on the motion schedule.",
+   "wave": null,
+   "order": 6
+  },
+  {
+   "id": "arena-2318208",
+   "dir": "collection/arena/1-bit-animations/2318208-tumblr-nq5l8ga97j1rpco88o1-500-gif",
+   "kind": "gif",
+   "family": "line-geometry",
+   "vibe": "op & warp",
+   "vibes": [
+    "op & warp",
+    "1-bit & stipple"
+   ],
+   "verdict": "close",
+   "expected": 72.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "A ten-by-ten grid of grainy charcoal stone tiles on pale grey with a soft vignette; white wedges radiate from one wandering point near the centre and slice every tile into trapezoids; later the cuts curl into a ring and back.",
+   "process": "One white sunburst is cut through a fixed grid of solid tiles, so each tile keeps only its local slice and the burst exists only in the gaps; the burst's centre wanders and its rays twist with radius into a swirl.",
+   "systems": [
+    "shader: one inline layer: tile mask (10 x 10, ~33 px tiles, ~9 px gaps) x (1 - wedge mask from atan2 about a driven centre, angle + k * r for the swirl) x a stone texture (fbm noise, dark grey)",
+    "drivers: keys on the centre and on the swirl k",
+    "background: a radial gradient from #f5f5f5 to a grey vignette (shape circle with feather, or the same shader)",
+    "display: flat, gamma srgb"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "shape-texture-fill",
+    "rays-swirl"
+   ],
+   "blocker": "the centre's path and the swirl's timing are read by eye from 120 frames",
+   "verdict_file": "research/feasibility/items/arena-2318208.json",
+   "notes": "Trace: 120 frames at 30 ms (3.6 s loop), hard edges, two tones #f5f5f5 / #303030 plus the stone texture, a 41.5 px grid period. The 30 'staves' in the trace are the tiles' rows read as staves: ignore. Data route without code: shapes boxes in a grid into a layer, shapes rays with blend erase over it, then the stone as a multiply noise layer; the swirl phase needs the shader.",
+   "wave": null,
+   "order": 7
+  },
+  {
+   "id": "arena-2185654",
+   "dir": "collection/arena/creative-coding-1529913592/2185654-tumblr-p5s7feldpq1x77npzo1-500-gif",
+   "kind": "gif",
+   "family": "line-geometry",
+   "vibe": "op & warp",
+   "vibes": [
+    "op & warp"
+   ],
+   "verdict": "close",
+   "expected": 66.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "A square grid of ~20 columns by ~50 rows of small outlined rectangles, black line on white like window slats; each slat tilts by its own angle and the tilts form diagonal currents that roll through the grid.",
+   "process": "A fixed grid of identical slats, each turned about its centre by a hidden flow field that drifts over the loop, so the wind is read from tilt alone.",
+   "systems": [
+    "strokes: ~1000 closed rectangle paths on the grid (written by a script, or svg rects), pen ~2 px",
+    "each: rotate = a formula of noise(col, row, a loop circle in phase) with col = mod(i, cols), row = floor(i / cols)",
+    "display: flat, gamma srgb"
+   ],
+   "start_from": [
+    "ring-wave"
+   ],
+   "missing": [
+    "local-motion-map",
+    "shape-per-copy-motion"
+   ],
+   "blocker": "the exact flow cannot be recovered: tilts follow a guessed noise field, so the currents sit in different places",
+   "verdict_file": "research/feasibility/items/arena-2185654.json",
+   "notes": "Trace: 100 frames at 40 ms, loops (99), hard edges, strokes ~2.1 px, a regular 8.9 px vertical period (the rows). Formulas have noise(x, y, z), mod and floor, so one strokes system with one each.rotate formula carries the whole grid; for a seamless loop move the noise along a circle in phase. Some slats flip past vertical: allow angles beyond +-90 deg. Slats keep their grid centres; nothing translates.",
+   "wave": null,
+   "order": 8
+  },
+  {
+   "id": "arena-1072168",
+   "dir": "collection/arena/1-bit-animations/1072168-jjjjjohn-gif-find-amp-share-on-giphy",
+   "kind": "embed",
+   "family": "dither-1bit",
+   "vibe": "op & warp",
+   "vibes": [
+    "op & warp"
+   ],
+   "verdict": "close",
+   "expected": 64.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "A room drawn only as black graph-paper grid on white in one-point perspective: floor, ceiling and left wall recede to a small gridded back wall, and a flat near wall of large squares fills the right half; the near wall sweeps across as the view moves.",
+   "process": "A camera tracking sideways through a box whose faces are ruled as graph paper with lines of a fixed width in world units, so cells shrink and lines thin with depth, while a near panel of the same grid slides across the right of the view.",
+   "systems": [
+    "shader: a ray-cast box room, grid lines from the hit point's world coordinates with a world-unit width and fwidth antialiasing (inline WGSL, ~30 lines)",
+    "drivers: keys on the camera's x (the pan) and the near panel's offset",
+    "display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "world-width-strokes",
+    "analysis-false-staves"
+   ],
+   "blocker": "only a 23-frame preview: the camera path and the panel's sweep are guessed from a cut-up preview, and strokes cannot thin lines with depth without inline code",
+   "verdict_file": "research/feasibility/items/arena-1072168.json",
+   "notes": "Embed: preview.gif is 23 frames at 100 ms with no loop found; frame-to-frame change is large (a pan of ~30 px a frame), the trace's rotate and staves are false readings of grid lines. A shader box room is the short route (exact perspective weights); strokes in world space would give every line the same pixel width. Pure black on white with soft 1.6 px edges.",
+   "wave": null,
+   "order": 9
+  },
+  {
+   "id": "arena-23572443",
+   "dir": "collection/arena/creative-coding-hcr2se1zo8w/23572443-image-png",
+   "kind": "image",
+   "family": "editorial-poster",
+   "vibe": "op & warp",
+   "vibes": [
+    "op & warp",
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 64.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "A Japanese festival poster: a patchwork of ~25 overlapping rectangles, each a crop of black rays from a centre off the tile over pink, orange, red, purple or ochre; one small square holds a burst's centre, one tall tile is blue sky with airbrushed clouds; a black band below carries the festival's Japanese text.",
+   "process": "Crops of striped sunbursts with scattered centres are pasted edge to edge like a collage of cut paper, so the rays clash in every direction, and one tile is swapped for a flat picture of sky.",
+   "systems": [
+    "shape: per tile a colour box plus its ray wedges clipped to the tile (polygons written by a small script from measured rect, centre, ray count and phase)",
+    "shape: the sky tile as a linear gradient with clouds as feathered ellipses and a violet underside",
+    "shape: the black band; glyphs: the Japanese lines in a system Japanese face (Yu Gothic / Meiryo) on measured boxes",
+    "display: flat, gamma srgb"
+   ],
+   "start_from": [
+    "kunst-tunnels",
+    "talk-normal"
+   ],
+   "missing": [
+    "shape-clip",
+    "local-convergence",
+    "typeface-missing",
+    "airbrush-clouds"
+   ],
+   "blocker": "measuring ~25 overlapping tiles (rect, colour, burst centre, ray count) fills the 30 minutes; misplaced tiles move the region map",
+   "verdict_file": "research/feasibility/items/arena-23572443.json",
+   "notes": "Printed poster scan (600 x 843): flat colours with slight print grain; rays are black over the tile colour, duty near 0.5, centres often outside the tile. Tiles overlap: draw them in the poster's stacking order (later tiles cut earlier ones). The small square with the visible burst centre (pink, lower middle) is the anchor to measure first. Text band ~70 px tall at the bottom.",
+   "wave": null,
+   "order": 10
+  },
+  {
+   "id": "arena-5152583",
+   "dir": "collection/arena/patterns-dithering/5152583-2012-05-26-15h40-nicolas-boillot",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "op & warp",
+   "vibes": [
+    "op & warp",
+    "1-bit & stipple"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "1-bit animation: diagonal black and white stripes fill the frame; a large rounded figure in the centre and a band along the bottom switch to vertical stripes, edged by white crackle that flickers between frames.",
+   "process": "A camera frame thresholded into two regions, each printed with a line screen at its own angle (45 deg for the ground, vertical for the figure), so the figure exists only as a change of stripe angle; sensor noise at the threshold makes the edges crackle each frame.",
+   "systems": [
+    "shader: select(rules45, rules90) from <pattern> by a mask (period ~8.1 px diagonal), plus white crackle where a hashed noise (seeded by F.frame) crosses the mask edge",
+    "image or shape: the figure's mask (a polygon traced from the reference, or a mask image read off the stripes' orientation)",
+    "display: flat, tonemap none, dither 0"
+   ],
+   "start_from": [
+    "lambeaux-scatter"
+   ],
+   "missing": [
+    "orientation-mask",
+    "masked-pattern-fill"
+   ],
+   "blocker": "the figure is camera content that survives only as an angle change: tracing its outline by eye loses the inner detail",
+   "verdict_file": "research/feasibility/items/arena-5152583.json",
+   "notes": "Trace: 25 frames at 80 ms, exactly two colours, diagonal period ~8.1 px at 45 deg, heavy fine grain at the region edges (the crackle). The 20 'staves' in the trace are the stripes read as staves: ignore. Stripes hold still between frames; only the crackle and the region boundary flicker, so seed the crackle with the frame and keep the screens fixed.",
+   "wave": null,
+   "order": 11
+  },
+  {
+   "id": "arena-549724",
+   "dir": "collection/arena/1-bit-animations/549724-06-gif",
+   "kind": "gif",
+   "family": "fourth-wall",
+   "vibe": "op & warp",
+   "vibes": [
+    "op & warp",
+    "noir line"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "A trefoil knot as a thick black tube with two or three white stripes running along its length, turning in front of thin horizontal white lines on black that stop at the knot's edge and show again through its loops.",
+   "process": "Two line systems disagree: lines drawn on the surface of a 3D tube follow its twist, a flat field of horizontal lines ripples behind, and the ground-black tube exists only as the boundary where one set hides the other.",
+   "systems": [
+    "code piece: the (2, 3) torus knot as a tube mesh (ctx.primitives.tube along the knot curve), drawn ground-black with depth",
+    "strokes space world, occlude true: 3-4 lines on the tube surface at fixed angles of a parallel-transport frame, offset a hair outward",
+    "strokes: the background as waves rows (~42 lines, pen ~1.3 px), amplitude driven for the ripple",
+    "camera: a slow tumble (keys on rotation); display flat"
+   ],
+   "start_from": [
+    "ring-wave"
+   ],
+   "missing": [
+    "tube-along-path",
+    "tube-surface-lines"
+   ],
+   "blocker": "no document system draws a tube along a curve; the surface stripes need a frame along the knot written in code",
+   "verdict_file": "research/feasibility/items/arena-549724.json",
+   "notes": "Trace: 20 frames at 30 ms (no loop found: a short excerpt), hard edges, strokes ~1.3 px, background lines horizontal ~12 px apart with slight ripples. The tube is pure black on black: only its surface lines and the gap in the background lines draw it, so occlusion is the whole effect. A shader system raymarching the tube (distance to the sampled knot curve, stripes by the angle around it) is the single-system alternative.",
+   "wave": null,
+   "order": 12
+  },
+  {
+   "id": "arena-1111906",
+   "dir": "collection/arena/1-bit-animations/1111906-differential-line3-uniform-gif",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "op & warp",
+   "vibes": [
+    "op & warp"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "One thin black closed line on white that grows from a small circle into a disc nearly filling the frame, buckled into radial fingers at the rim and a maze of wiggles inside, never crossing itself.",
+   "process": "Differential growth: a closed chain of nodes in which neighbours pull together along the chain, every node pushes away nodes within a radius, and a new node is inserted wherever an edge stretches, so the loop can only grow by folding.",
+   "systems": [
+    "code piece (seekable: false): differential growth on the CPU each frame with a spatial hash (~3-6k nodes at the end)",
+    "strokes: the loop as one closed path (or dots at the nodes for the beaded look), set every frame with a rebuild",
+    "display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "differential-growth"
+   ],
+   "blocker": "the process must be written from scratch in a code piece; the exact fold pattern is chaotic, so only the family and the rim-fingers-over-maze structure can match",
+   "verdict_file": "research/feasibility/items/arena-1111906.json",
+   "notes": "Trace: 477 frames at 20 ms (9.5 s), not a loop (it grows once), hard edges, line ~2.6 px. Look at the line closely: it is beaded, nodes drawn as dots, so draw dots at the nodes rather than a smooth stroke. 'Uniform' in the title: nodes are inserted evenly along the loop, which is what folds the inside into a maze while the rim makes fingers. Capture sequentially from frame 0; strokes set({ paths }) every frame rebuilds the geometry, which is fine at this size.",
+   "wave": null,
+   "order": 13
+  },
+  {
+   "id": "arena-264977",
+   "dir": "collection/arena/touchdesigner-inspiration/264977-fri1-905-jpg",
+   "kind": "image",
+   "family": "line-geometry",
+   "vibe": "op & warp",
+   "vibes": [
+    "op & warp",
+    "1-bit & stipple"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "A wide band of ~25 horizontal charcoal lines on off-white; each line swells into beads and thins to a hair and rises and falls in waves, so dark and light patches drift across the band like a line-screen print bent like cloth.",
+   "process": "A line-screen engraving of a hidden tone field: each row's width carries the tone and its height is bent by a smooth heightfield, so the band shows shading and folds with nothing but strokes.",
+   "systems": [
+    "shader: a tone layer (smooth fbm patches, or a few placed gaussians where the reference is dark) inside the band's rect",
+    "shader: a phase layer r = (y + h(x, y)) / spacing with h a low-frequency wave field",
+    "post: hatch with direction '@phase', field 'phase', spacing ~10 px, ink #333, paper #f7f7f7 (lines swell with darkness)",
+    "display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "tone-field-recovery"
+   ],
+   "blocker": "the tone and height fields are guessed: the process matches, the placement of dark patches and folds will not",
+   "verdict_file": "research/feasibility/items/arena-264977.json",
+   "notes": "Still render 890 x 656, band ~620 x 260 px centred. Lines ~10 px apart; widths from a hair to ~6 px, beads where the tone is darkest. Hatch's phase field is the exact process (one line per unit of the scalar, width by darkness); strokes with per-point pressure written by a script are the data alternative. Left and right band ends are cut straight; the top and bottom edges follow the first and last line's waves.",
+   "wave": null,
+   "order": 14
+  },
+  {
+   "id": "arena-9601218",
+   "dir": "collection/arena/tools-for-generative-design/9601218-here-today-gone-tomorrow",
+   "kind": "gif",
+   "family": "type-ascii",
+   "vibe": "op & warp",
+   "vibes": [
+    "op & warp",
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "Screen recording of a type generator: HERE TODAY. GONE TOMORROW. repeated in ~22 rows on red, yellow, blue and white bands, mirrored top to bottom; in every letter-wide column the row heights swell and pinch along one wave, so letters stretch tall or squash to slivers in a staircase; slider panels at left and a SPACE TYPE GENERATOR box bottom right.",
+   "process": "A grid of letter cells whose row heights, column by column, follow one travelling wave across the page (each column still fills the page), so every letter is stretched to its own cell and the sentence thins and swells as the wave moves.",
+   "systems": [
+    "glyphs: the rows of the slogan with their band fills drawn into a layer at even row heights (a condensed stand-in face: Bahnschrift condensed or Arial Narrow)",
+    "shader: an inverse remap per letter-column: the column's cumulative wave heights map screen y back to the source row and its v, sampled from the layer (inline WGSL)",
+    "drivers: the wave's phase over the loop",
+    "shape + glyphs: stand-in slider panel and the generator's text box",
+    "display: flat, gamma srgb"
+   ],
+   "start_from": [
+    "talk-normal",
+    "letters-yep-okay"
+   ],
+   "missing": [
+    "row-height-wave",
+    "ui-chrome",
+    "typeface-missing"
+   ],
+   "blocker": "the column-wise height remap must be written in WGSL; the wave's exact shape and speed are read from 97 frames",
+   "verdict_file": "research/feasibility/items/arena-9601218.json",
+   "notes": "Trace: 97 frames at 30 ms (2.9 s), no holds, medium edges (screen capture softness), full colour from four flat band colours (#ff2a1a-ish red, #ffe600 yellow, #1a2ad6 blue, white). The page is mirrored about its middle row (the white bands meet there), which halves the work. Columns step per letter cell, not per pixel: quantise x to the letter width before evaluating the wave.",
+   "wave": null,
+   "order": 15
+  },
+  {
+   "id": "arena-35125532",
+   "dir": "collection/arena/generative-art-and-design-j3huzlmjtjq/35125532-tumblr-p3fmwsbeqp1uuvxmco1-1280-jpg",
+   "kind": "image",
+   "family": "chroma-field",
+   "vibe": "op & warp",
+   "vibes": [
+    "op & warp",
+    "colour bloom"
+   ],
+   "verdict": "close",
+   "expected": 58.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "On white, a round tangle of dozens of looping ribbons, each built from hundreds of thin square outlines stamped along a path and turning in 3D, shifting between coral red, mustard, teal and magenta, each ending in one solid square.",
+   "process": "Dozens of squares travel along looping 3D paths, turning as they go, and leave a thin outline of themselves at every step, their colour drifting along a four-stop palette, so each history becomes a ribbon and a solid square marks where it is now.",
+   "systems": [
+    "code piece: per walker a seeded 3D loop (sums of sines on a sphere shell), a square's corners rotated along it, projected each step",
+    "strokes: every stamped square as a closed hairline path (~0.6 px, alpha ~0.8), colour from a four-stop OKLab ramp over the walker's progress, drawn oldest first",
+    "shape: the solid head square of each walker",
+    "display: flat, white ground"
+   ],
+   "start_from": [],
+   "missing": [
+    "repeat-along-path"
+   ],
+   "blocker": "the tangle is a chance arrangement of ~40 walkers: the process and palette match, the composition cannot",
+   "verdict_file": "research/feasibility/items/arena-35125532.json",
+   "notes": "Still 1200 x 1200. Ribbon width comes from the square's size (~60-80 px) seen edge-on as it turns, so the twist is in the square's rotation, not the path. Outlines are hairlines in display-space alpha (Processing-like): gamma srgb. Many thousand paths: write them from the code piece, not a JSON list. Colours: coral #e0524f, mustard #d9c13a, teal #4b97c4, magenta #b03f78, blended per step.",
+   "wave": null,
+   "order": 16
+  },
+  {
+   "id": "arena-4083613",
+   "dir": "collection/arena/demoscene-papers/4083613-mail-madness-disk-cover-by-neelix-1997-j",
+   "kind": "image",
+   "family": "zine-flyer",
+   "vibe": "op & warp",
+   "vibes": [
+    "op & warp",
+    "toner & grit"
+   ],
+   "verdict": "partly",
+   "expected": 52.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "A photocopied, hand-painted disk sleeve net: MAIL MADNESS in painted capitals crossed by wavy vertical bands that flip each letter black to white, tangled-line doodles in the corners; below, overlapping circles whose overlaps alternate black and white; a black band with a jagged edge, doodled cats and a face in the margin, dotted fold lines and German folding instructions turned on their side.",
+   "process": "Ink painted by the rule that every overlap swaps black and white (an even-odd fill by hand), on a folding net, then photocopied, so the toner mottles the solid blacks.",
+   "systems": [
+    "shape: the circles as one polygon with many circular contours, filled even-odd (exact XOR)",
+    "glyphs + shape: the title (stand-in heavy capitals, reversed N) and the wavy bands in two layers, a shader system composing them as XOR",
+    "strokes: the dotted fold lines (dash), the corner tangles as clipped scribble / flow stand-ins, the margin doodles",
+    "strokes text and glyphs: 'by Mr. Quark/Willow', 'Cover by Neelix. 17.11.97', the turned German lines (Times italic) on measured boxes",
+    "finish: copyGeneration for the toner mottle in the blacks (start from toner-mailer)",
+    "display: flat"
+   ],
+   "start_from": [
+    "toner-mailer",
+    "telescope-copy"
+   ],
+   "missing": [
+    "xor-fill",
+    "fluent-letterforms",
+    "figure-drawing",
+    "tiny-writing"
+   ],
+   "blocker": "most of the page's surface is hand-drawn content (title, tangles, doodles); only the circle XOR panel and the net are exact",
+   "verdict_file": "research/feasibility/items/arena-4083613.json",
+   "notes": "Trace: 2480 x 3507 A4 scan, three grey levels (paper, toner ~#3a3a3a with mottle, a mid grey), medium 1.6 px edges. Work at half size and scale up, or compare at the trace size. The circle panel is the op content: one polygon with ~25 circle contours and fill-rule even-odd is a facsimile; measure the circles with boxes.py. The jagged lower edge of the black band is a polygon.",
+   "wave": null,
+   "order": 17
+  },
+  {
+   "id": "arena-2254115",
+   "dir": "collection/arena/xerographies-photostat-photocopy-xerox/2254115-bruno-munari-xerografia",
+   "kind": "image",
+   "family": "xerox-print",
+   "vibe": "op & warp",
+   "vibes": [
+    "op & warp",
+    "toner & grit"
+   ],
+   "verdict": "partly",
+   "expected": 50.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Bruno Munari's Xerografia cover: a photocopy of a perforated dot screen and a pleated striped sheet folded into four zigzag peaks, with white smears where the sheet lifted off the glass; heavy black XEROGRAFIA, a subtitle, a blue ink note dated 1970 and a blue owner's stamp.",
+   "process": "A perforated sheet and a pleated striped sheet are laid, folded and dragged on a copier's glass, so the copy's blur, smear and light leaks turn two flat patterns into relief, then the cover is set in heavy grotesque capitals.",
+   "systems": [
+    "shape: the dot screen as a repeat grid of circles (slightly bent by a warp to follow the sheet)",
+    "strokes: hatch inside four peak polygons for the folded stripes",
+    "post: drag (mean) masked to the lifted zones and a blur where the sheet left the glass, brighter there",
+    "finish: copyGeneration or xerox for toner clumps on the navy-black",
+    "glyphs: XEROGRAFIA in Arial Black, the subtitle in Arial Bold, BRUNO MUNARI on measured boxes",
+    "strokes text (hand style, blue): the note and stamp lines as stand-ins",
+    "display: flat"
+   ],
+   "start_from": [
+    "telescope-copy",
+    "toner-mailer"
+   ],
+   "missing": [
+    "copier-motion-smear",
+    "typeface-missing",
+    "tiny-writing"
+   ],
+   "blocker": "the smears and the folded sheet's relief are photographic accidents: the patterns are exact, where light and blur fall is guessed",
+   "verdict_file": "research/feasibility/items/arena-2254115.json",
+   "notes": "Book cover photographed: dark navy toner (#1d2340-ish), not pure black. The dot screen reads as holes in a sheet (dark dots on white) in rows that bend and blur toward the top; the stripes are ~45 deg rules folded at the peak ridges, with a white smear trailing up and right from each fold. Start from telescope-copy's copyGeneration for the toner, and leave grain at the copier's scale.",
+   "wave": null,
+   "order": 18
+  },
+  {
+   "id": "arena-9600275",
+   "dir": "collection/arena/tools-for-generative-design/9600275",
+   "kind": "gif",
+   "family": "type-ascii",
+   "vibe": "op & warp",
+   "vibes": [
+    "op & warp",
+    "type as matter"
+   ],
+   "verdict": "partly",
+   "expected": 50.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Screen recording of a type tool on a red desktop: slider panels (font size, weight, shear, x-height, margins) edit a square canvas where a blocky $ sits inside ~10 concentric chamfered outlines that fill the square; the bands switch from black and white to a grey ramp.",
+   "process": "A single glyph is outlined again and again with clipped 45 deg corners (offsets in an octagonal metric) until the rings fill a square tile, each ring coloured from a band palette, while sliders change the glyph's size and weight and the rings follow.",
+   "systems": [
+    "glyphs: the $ as a mask layer (a heavy stand-in face, its strokes chamfered by polygons if needed)",
+    "automaton (inline rule) or code piece: octagonal dilation steps from the mask, the band index = the step a pixel was reached; shader maps the index to black/white or a grey ramp (keys driver on the palette)",
+    "drivers: keys on font size and weight (grow) for the slider moves",
+    "shape + glyphs: the tool's panels, sliders and labels as stand-in UI over #c83232",
+    "display: flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "octagonal-offset",
+    "ui-chrome",
+    "typeface-missing"
+   ],
+   "blocker": "a screen recording: a third of most frames is the tool's UI, and the ring metric (chamfered corners) has no document route",
+   "verdict_file": "research/feasibility/items/arena-9600275.json",
+   "notes": "Trace: 260 frames at 30 ms (7.8 s), full colour from the red desktop and UI, the canvas itself monochrome. The 9 'staves' are UI text rows: ignore. Panels slide in and out: later frames show the canvas alone on red, so the score depends on which frames are compared. Ring width ~12 px at 720 px; bands alternate black and white, later a 4-5 step grey ramp.",
+   "wave": null,
+   "order": 19
+  },
+  {
+   "id": "arena-1384988",
+   "dir": "collection/arena/xerographies-photostat-photocopy-xerox/1384988-anni-albers-study-for-nylon-rug-1959",
+   "kind": "image",
+   "family": "xerox-print",
+   "vibe": "op & warp",
+   "vibes": [
+    "op & warp",
+    "toner & grit"
+   ],
+   "verdict": "partly",
+   "expected": 48.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Anni Albers' rug study: a rectangle packed with looping cords, each a white band striped lengthwise with three black lines, crossing over and under one another, flat orange-red in every gap, ragged photostat edges, pencil notes below.",
+   "process": "One long cord laid by hand in loops until it fills the sheet, woven over and under at every crossing, its stripes printed by photostat (ragged toner edges), and the gaps flooded with one flat orange.",
+   "systems": [
+    "strokes: each cord path (smooth, measured turning points) drawn as a stack of alternating white and black strokes of decreasing width so the stripes run lengthwise",
+    "strokes: cords split into segments between crossings, drawn in an over-under order worked out by a small script",
+    "tremor or a noise threshold on the coverage for the ragged photostat edge",
+    "background #e8542a, display flat",
+    "strokes text: the pencil notes as tiny stand-ins"
+   ],
+   "start_from": [],
+   "missing": [
+    "stroke-stripes",
+    "over-under-weave",
+    "centreline-trace"
+   ],
+   "blocker": "the weave: without over-under crossings and the traced cord layout it reads as striped spaghetti on orange, not Albers' knot",
+   "verdict_file": "research/feasibility/items/arena-1384988.json",
+   "notes": "Trace: medium edges, clean flat areas, full colour (orange ground, white, near-black). The orange is a flat fill of the gaps, so draw it as the background. Stripes: white edge, black, white, black, white, black, white across a ~22 px cord at 736 px wide. The edge roughness is the photostat's, not a hand tremor: a noise threshold on the coverage reads better than strokes tremor. The pencil notes and signature under the image are tiny writing (stand-ins).",
+   "wave": null,
+   "order": 20
+  },
+  {
+   "id": "arena-35125534",
+   "dir": "collection/arena/generative-art-and-design-j3huzlmjtjq/35125534-tumblr-puiwwmtjmw1xs8kq9o1-1280-jpg",
+   "kind": "image",
+   "family": "line-geometry",
+   "vibe": "op & warp",
+   "vibes": [
+    "op & warp",
+    "signal & glitch"
+   ],
+   "verdict": "partly",
+   "expected": 45.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "A pixel render, pale cyan on black: rows of short dashes and bracket-shaped glyphs bend into one large wave around a black hollow; bottom right the rows run into a right-angled maze of small square boxes and corridors; thin yellow and green lines thread through.",
+   "process": "A heightfield swell sampled on a coarse character grid: each cell prints one tiny aliased glyph whose shape follows the local slope (dash where flat, bracket where steep), and the rows crash into a strict box-glyph maze that does not bend; the whole is upscaled about 3x.",
+   "systems": [
+    "shader: at low resolution, per character cell (~6 x 10 px) a row index from y + h(x, y) and a glyph picked by the slope (dash, bracket, box) drawn as a procedural bitmap",
+    "pixels or shape: the maze of boxes and corridors bottom right on its own grid, the yellow and green threads as single-pixel runs",
+    "post: pixelScale ~3 (exact blocks), then a 0.6 px blur for the jpeg's softness",
+    "display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "ascii-field-glyphs",
+    "maze-transcription"
+   ],
+   "blocker": "the swell's shape and the maze's layout are a specific composition; glyph choice by slope has to be invented in WGSL",
+   "verdict_file": "research/feasibility/items/arena-35125534.json",
+   "notes": "Trace: medium edges 2.6 px (an upscaled pixel render, jpeg), full colour but nearly two tones: black, pale cyan #a8e8f0-ish, a brighter cyan, yellow, green; parallel rows at ~1 deg. pixelgrid.py may find the art pixel size (~3-4 px); work at art resolution then pixelScale. Not a facsimile route: the maze must be transcribed by eye.",
+   "wave": null,
+   "order": 21
+  }
+ ]
+}

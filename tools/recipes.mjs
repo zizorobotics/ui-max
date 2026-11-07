@@ -64,6 +64,9 @@ export function checkRecipe(r, vibes = vibeNames()) {
   else for (const v of meta.vibe) if (!vibes.includes(v)) p.push(`unknown vibe "${v}" (known: ${vibes.join(', ')})`);
   if (!meta.family) p.push('"recipe.family" is missing');
   if (!meta.note) p.push('"recipe.note" is missing (what process makes the look)');
+  // origin: the foundation's recipes (the build days) or bot-made (a build bot's, with its name): the library colours by it
+  if (!['foundation', 'bot-made'].includes(meta.origin)) p.push('"recipe.origin" must be "foundation" or "bot-made"');
+  if (meta.origin === 'bot-made' && !meta.by) p.push('"recipe.by" is missing (a bot-made recipe names its bot)');
   if (!r.doc.name) p.push('the document has no "name"');
   if (!r.doc.systems && !r.doc.post && !meta.code) p.push('the document draws nothing (no systems, no post, no code)');
   return p;
@@ -74,7 +77,8 @@ const lastLine = (s) => String(s ?? '').trim().split(/\r?\n/).filter(Boolean).po
 // a runnable piece folder from a recipe: piece.json derived with lineage, the recipe's own files, sketch.js, index.html
 export function derivePiece(r, dir, { edits = {}, name = basename(dir), ref = null, force = false } = {}) {
   const doc = derive(r.doc, edits, { name });
-  doc.recipe = { ...(r.doc.recipe ?? {}), derivedFrom: r.key, verified: null, metrics: null };
+  // a derived piece is a bot's: saved as a recipe it enters the library as bot-made (the bot fills in "by")
+  doc.recipe = { ...(r.doc.recipe ?? {}), derivedFrom: r.key, verified: null, metrics: null, origin: 'bot-made', by: null };
   if (ref) doc.ref = ref;
   else if (r.doc.recipe?.reference) doc.ref = r.doc.recipe.reference;
   mkdirSync(dir, { recursive: true });

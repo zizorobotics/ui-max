@@ -257,6 +257,8 @@
   "vibe": [
    "op & warp"
   ],
+  "origin": "foundation",
+  "by": "build 2026-11-04",
   "reference": "arena-2886122",
   "note": "A twisted line cube as pure data: two instances systems. The cube is a 16³ lattice of short glossy capsules, each point a 2-step streamline of a layered curl flow (z damped by planar 0.35) drifting through its noise over the loop, so the rods comb into sheets and whorls; the key light sits overhead (a frontal key flattens thin cylinders), the material is a partly metallic white reflecting a dim studio, the interior darkens by depth (occlusion stand-in). A second, sparse layer of long thin hairs in the same flow gives the furry silhouette. Camera: fov 30, orbit from yaw −28° turning −40° over the loop. Finishing: fxaa, grade to grey, a 0.2 px blur (the reference is a soft downscale). Off against the reference: its rods are fatter and its sheets larger and brighter with dark contact creases; ours are a little grainier, there is no contact shadow (ssao in post.chain will add the creases: +0.01 here, +2 by eye), and end-on dot grids rarely show. Refuses colour and bloom. Scores: compare.py 0.823 over all 60 frames with today's metric set (flow-lattice-cube's 0.86 was measured before the region measure existed: the two do not compare); by eye 60 against flow-lattice-cube's 55. Screen-space occlusion (ssao radius 0.12, strength 0.8) darkens the creases between the combed sheets, so the per-instance depth stand-in steps back to 0.5 and the exposure comes up to 1.2 (fixer R measured it; +0.009 on 12 frames, about +2 by eye).",
   "verified": "2026-11-04",

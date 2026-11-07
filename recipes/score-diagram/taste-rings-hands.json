@@ -834,6 +834,8 @@
   "vibe": [
    "paper & ink"
   ],
+  "origin": "foundation",
+  "by": "build 2026-11-04",
   "reference": "arena-1548651",
   "note": "A hand-drawn diagram whose words are written by the writer's own hands, captured from the picture itself. `python tools/hand.py capture arena-1548651 --lines hands/taste-rings-caps.lines.json` (and -lower) reads each line's box and text, finds the slant, cuts words and letters, traces every letter's centre line and keeps the instances that agree: the felt-pen capitals (17 letters, 69 instances) and the backslanted print hand with very tall ascenders (20 letters, 124 instances, x-height 0.26 of the ascender). Every word is a strokes `text` item with that `hand`, `boxFit: \"width\"` on its measured box, standing on its baseline at its line's cap height and slant, `pick: \"typical\"` (each letter's most typical instance), drawn as a pen in motion (a hand's default: overlapping lognormal movements). Frame (four overshooting lines), rings (`handCircle` fitted to the skeleton) and leader lines as measured; pens 0.9 of the ink measured (area over centre line). Limits: the rings are smoother than the drawn ones; a few letters keep a segmentation slip (an R's bowl); the comparer's colour term counts the reference's anti-aliased greys as two more colours.",
   "verified": "2026-11-07",

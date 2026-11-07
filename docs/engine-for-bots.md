@@ -7,10 +7,15 @@ the look, or a **code piece** (`sketch.js` with `definePiece`) when you need raw
 derive from; code is the escape hatch. Both run, capture, inspect and compress the same way.
 
 ## The loop you work in
-0. Look for a recipe first (proven pieces, tagged by vibe, scored against their reference):
-   `node tools/recipes.mjs list --vibe "paper & ink"`, `node tools/recipes.mjs show <name>`, then start from one:
+0. Search the library first, always, before writing a line: `node tools/library.mjs search "<the look, in words>"` (a few
+   searches: the look, the process, a param name). It holds every atom of the foundation (rules, emitters, shades, generators,
+   finishing passes, fields, systems, patterns, sdf), every template (the recipes, scored against their reference) and every
+   plugin (bot-made additions), each with its vibes, how much it is used and when to reach for it; `show <id>` prints the
+   code that matters and who uses it. Then start from the nearest template (proven pieces, tagged by vibe):
+   `node tools/recipes.mjs list --vibe "paper & ink"`, `node tools/recipes.mjs show <name>`, then
    `node tools/recipes.mjs new <recipe> sketches/<family>/<id>-<name> --set systems.ink.rules[0].strength=2 --ref arena-<id>`
-   (a runnable piece whose `piece.json` records what it was derived from).
+   (a runnable piece whose `piece.json` records what it was derived from). What is not in the library you may make
+   (a plugin, a template: "Plugins: making your own" below), tagged `bot-made`.
 1. `python tools/analyze.py arena-<id>` → `trace.json` next to the reference: size, loop, 1-bit or not, palette,
    dot/blob statistics, motion per frame (`motion_type`: still | rotate | translate | pulse | flicker | flow), the
    measures below, then `hints` in the foundation's words and `vibe_guess` (top three, `confidence` high or low). Read it
@@ -72,10 +77,18 @@ reference needs; each step down costs time and accuracy.
    primitives, strokes and drawn curves, drivers, inputs, cameras. Everything built so far is the foundation.
 5. **Inline code inside one piece**: an inline rule `{ "rule": { "phase", "params", "wgsl" } }`, a `shader` system, a
    custom `fs`, raw WGSL in a code piece. It stays in the piece.
-6. **Propose a plugin** (rare): new reusable code (a rule, an emitter, an op, a shade) only when the same gap shows up
-   across references. It needs a one-paragraph design note approved before you build it, then a test, a doc line, a demo
-   and a vibe tag. Try hard not to need one.
+6. **Make a plugin** (rare): new reusable code (a rule, a shade, a finishing step, a generator, a system type) only when
+   the library has nothing close (three searches say so) and the gap is the reference's core process, or would come back
+   on other references. It lives in its own folder under `plugins/`, never in `lib/`: `node tools/plugins.mjs new`, the
+   design note first, then the code, then `node tools/plugins.mjs check <name> --gpu` (the gate: the manifest with its
+   vibes and `origin: "bot-made"`, every section of the note written, bounded loops, no clash with the foundation, its own
+   test, its example piece captured). Try hard not to need one; when you do, the next bot finds it in the library.
 Geometry from scratch (a mesh, a path, a mask) is a side door at every level.
+
+The library (`library/`, page `library/index.html`, tools `tools/library.mjs`) is where every level lives: the foundation's
+atoms in ultramarine, what bots made in vermilion (`bot-made`, with the bot's name). It is rebuilt from the source, the
+recipes and the plugin manifests (`node tools/library.mjs build`), so adding to it is adding a recipe (`"recipe": { …,
+"origin": "bot-made", "by": "<you>" }`) or a plugin; a note for the next bot goes in `library/notes/<kind>/<name>.md`.
 
 Pick the vibe first (`docs/vibes.md`), then the process, then the finishing; a piece's design note names all three and
 what the piece refuses to do (no bloom on a toner piece, no grain on a flat poster). Everything you add to the library
@@ -974,6 +987,29 @@ blueprint, riso, mono, or `stops: ['#..', …]` / `[[pos, '#..'], …]`; `quanti
 (exact integer upscaling) · `warp` (a layer pushed through noise or curl, windowed, with echo copies at earlier times in
 colour bands: kinetic type) · `display` (tone map + sRGB + dither, to the canvas).
 `post.chain(graph, src, [['bloom', {...}], ['silver', {...}]])` threads them.
+
+## Plugins: making your own
+When three library searches find nothing for a look's core process, and an inline rule or a `shader` system inside the piece
+would not do (the same thing will be needed again, or it is a shade, a generator or a system type, which cannot be inline),
+make a plugin. It is one folder, `plugins/<kind>/<name>/`, kind one of `rule`, `shade`, `effect`, `generator`, `system`, `mixed`,
+the name lowercase with hyphens (`plugins/rule/sway/` is the worked example: read it first).
+```
+node tools/plugins.mjs new rule/frilled-skin --summary "…one sentence…" --vibe "dust & smoke" --by <your name> --for arena-<id>
+```
+writes `plugin.json` (the manifest: summary, vibes, `origin: "bot-made"`, by, since, status), `index.js` (a stub of that kind),
+`DESIGN.md` (the design note: what it makes, the process, the library search and why nothing was enough, cost, what it
+refuses), `test.mjs` (its own test) and `example/` (a document that uses it). It refuses a name the library already has
+and prints the closest entries: read them before writing a line. Write the note, then the code:
+- `index.js` exports `{ name, rules: { frilledSkin: { phase, doc, params, wgsl } } }` (or `shades`, `effects`, `generators`,
+  `systems`); the definitions are exactly what the engine takes (rules.js, SHADES, `post.chain` steps, strokes generators,
+  `registerSystemType` factories), so everything in this manual about them applies. Loops must be bounded.
+- A document uses it with `"plugins": ["rule/frilled-skin"]` and then its names as usual (`{ "rule": "frilledSkin" }`,
+  `"shade": "bead"`, `["frost", {…}]` in post, `"shape": "zigzag"` in strokes paths, `"type": "ribbon"`).
+- `node tools/plugins.mjs check rule/frilled-skin --gpu`: the gate. It fails on a TODO left in the note, a missing vibe, a
+  name the foundation has (unless `"replaces"` lists it with the reason in the note), an unbounded loop, a failing test or an
+  example that does not capture. When it passes, the manifest's status becomes `checked` and the library is rebuilt; the
+  integrator's review makes it `reviewed`. Use your plugin in your piece straight away; it does not wait for the review.
+Never edit `lib/` for a plugin, never make one for a value or a one-off inline rule, and never make one without the search.
 
 ## Diagnosing
 `node tools/inspect.mjs <piece> --frame 40` dumps every pass; `--stats` numbers only. `node tools/evalpiece.mjs <piece> --tier master

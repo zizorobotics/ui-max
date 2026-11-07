@@ -1,0 +1,706 @@
+{
+ "vibe": "toner & grit",
+ "slug": "toner-grit",
+ "count": 19,
+ "wave1": [
+  "arena-5328999",
+  "arena-1868947"
+ ],
+ "verdicts": {
+  "now": 0,
+  "close": 7,
+  "partly": 9,
+  "not-yet": 3
+ },
+ "mean_expected": 47.6,
+ "items": [
+  {
+   "id": "arena-5328999",
+   "dir": "collection/arena/xerographies-photostat-photocopy-xerox/5328999-sonia-landy-sheridan-stretched-plant-2-1",
+   "kind": "image",
+   "family": "xerox-print",
+   "vibe": "toner & grit",
+   "vibes": [
+    "toner & grit"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Sheridan's 'Stretched Plant 2': a colour-copier print where one leafy sprig repeats along a diagonal from lower left to upper right, alternating red and cyan, its white oval leaves outlined; long red, blue and black lines run parallel and kink sideways in steps; grainy cyan and pink ground",
+   "process": "a sprig and a few threads on the copier glass are slid one step along a diagonal between the machine's colour passes, so each ink catches them somewhere new: one plant becomes a red-and-cyan procession, black where the inks overlap",
+   "systems": [
+    "strokes + shape: one stand-in sprig (stem, oval leaves left white with an ink rim) drawn once into a layer",
+    "post: collage (the sprig layer pasted 6-8 times along the diagonal, alternating ink red / cyan, blend multiply)",
+    "collage fill sheets (cloud, grain patterns) in cyan and pink for the mottled ground, multiply",
+    "strokes: the long kinked lines, one per ink, offset pairs",
+    "post: copyGeneration or toner speckle per ink, misregister 2-4 px, blur 1.1",
+    "display: flat"
+   ],
+   "start_from": [
+    "telescope-copy"
+   ],
+   "missing": [
+    "line-art-trace",
+    "collage-layer-misregister"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-5328999.json",
+   "notes": "A clean process piece: draw the plant once and let the passes repeat it. Trace: full colour (chroma 0.05, colourfulness 79), soft edges (blur ~1.1), two_tone 0.54, no grain in flat areas. Inks: red ~#e8262a, cyan ~#2a9ad6, overlap near black; paper #e7e5e4. The dark left border is the copy's edge. Pencil signature bottom right is small: stand-in.",
+   "wave": 1,
+   "order": 1
+  },
+  {
+   "id": "arena-1868947",
+   "dir": "collection/arena/effects-dithering-halftone/1868947-1201-am-27575626-1529966987098403-294019",
+   "kind": "image",
+   "family": "xerox-print",
+   "vibe": "toner & grit",
+   "vibes": [
+    "toner & grit",
+    "1-bit & stipple"
+   ],
+   "verdict": "partly",
+   "expected": 55.0,
+   "confidence": "high",
+   "level": "recipe",
+   "what": "A blue riso zine spread: two small boxed photos (staring eyes, a silhouette under a beam) and the spaced words 'OF', 'THE', 'TELESCOPE' on the left page; one photo enlarged to coarse blue specks on the right",
+   "process": "photos are photocopied up generation by generation until they break into clumped toner specks, then printed in one blue riso ink beside small boxed copies and three spaced words",
+   "systems": [
+    "image: stand-in photos",
+    "post: copyGeneration (random screen, cell 4.5, soften [0.8, 2.2], streaks, edge 0.35)",
+    "post: collage (paper card, blue 2 px frames, toner photos, labels on measured boxes)",
+    "display: flat"
+   ],
+   "start_from": [
+    "telescope-copy"
+   ],
+   "missing": [
+    "photo-content",
+    "typeface-missing"
+   ],
+   "blocker": "the reference's photographs are not available; stand-ins hold the region map at 0",
+   "verdict_file": "research/feasibility/items/arena-1868947.json",
+   "notes": "Calibration piece (toner & grit): measured 55 by eye with telescope-copy (0.648); the texture is right in round 1 with copyGeneration. A build bot should start from the recipe and spend its time on the stand-in photo choice and crop, not the texture. The recipe's stand-ins are other references (arena-1371884, arena-5328912).",
+   "wave": 1,
+   "order": 2
+  },
+  {
+   "id": "arena-5339068",
+   "dir": "collection/arena/xerographies-photostat-photocopy-xerox/5339068-edward-meneeley-untitled-1966-from-the-p",
+   "kind": "image",
+   "family": "xerox-print",
+   "vibe": "toner & grit",
+   "vibes": [
+    "toner & grit",
+    "op & warp"
+   ],
+   "verdict": "close",
+   "expected": 66.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Meneeley's 1966 photocopy on acid green paper: rows of knobbly bottle-cap discs with spokes and centre rings in black toner, sliced into vertical strips of uneven width, each slid up or down so discs split and rejoin wrong partners",
+   "process": "a grid of copied discs is sliced into vertical strips and each strip slid a little before the sheet is copied again in black toner on green paper, so the rows stutter",
+   "systems": [
+    "shape: one disc type repeated on a grid (circle with edge scallop for the knobbly rim, ring, rays for spokes, small dots), jitter rotate and scale, 2-3 variants by palette or seed, into a layer",
+    "post: collage (the disc layer cut into 10-14 vertical strips of uneven width, each a crop pasted with a y offset)",
+    "finish: toner or copyGeneration on the black (speckle, broken rims, rough edges)",
+    "background: acid green #22c13a-ish",
+    "display: flat"
+   ],
+   "start_from": [
+    "telescope-copy"
+   ],
+   "missing": [
+    "silhouette-trace",
+    "slice-and-slide"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-5339068.json",
+   "notes": "The rhythm carries it: ~6 columns x 8 rows of discs ~180 px across at 1200 px wide, strips 60-160 px wide slid 20-150 px. Discs are black outline and speckle on green, no grey: threshold hard after the toner. Pencil marks at both bottom corners are tiny: skip or stand in.",
+   "wave": null,
+   "order": 3
+  },
+  {
+   "id": "arena-3254192",
+   "dir": "collection/arena/patterns-dithering/3254192-bruno-munari-xerografia-originale-1970",
+   "kind": "image",
+   "family": "dither-1bit",
+   "vibe": "toner & grit",
+   "vibes": [
+    "toner & grit",
+    "scan & relief"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Munari's 'Xerografia originale' (1970): a perforated metal sheet copied as soft grey oval dots in staggered rows, a curled S-strip of the same holes on top printing sharp black and stretched into dashes, inside a white halo; pencil title and signature",
+   "process": "two layers of one perforated sheet sit at different heights on the copier glass: the strip pressed close prints sharp black, its holes foreshortened where it curls, the sheet behind prints soft grey with streaks, and light leaks round the lifted strip as a white halo",
+   "systems": [
+    "shader: staggered oval hole lattice, soft grey with toner streaks and fade (inline)",
+    "shape: the S-strip as a polygon with output 'field' (arc length along, distance across) so the near lattice follows the strip; a feathered white halo around it",
+    "shader: near holes in (arc length, across) space, compressed where the strip turns away (inline)",
+    "strokes: text (hand, pencil grey) 'Xerografia originale', 'Munari 1970'",
+    "post: paper (cream, light fibre), blur 0.4",
+    "display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "pattern-on-bent-strip",
+    "tiny-writing"
+   ],
+   "blocker": "the near strip's foreshortened holes need a hand-written shader",
+   "verdict_file": "research/feasibility/items/arena-3254192.json",
+   "notes": "Measure the grid pitch and oval size off the picture (rows staggered by half a pitch); the back field darkens and streaks toward the left and bottom. The halo is a white feather 20-40 px around the strip, not a glow. The steel bar along the bottom edge is part of the copy: a grey gradient box with a highlight line.",
+   "wave": null,
+   "order": 4
+  },
+  {
+   "id": "arena-4083624",
+   "dir": "collection/arena/demoscene-papers/4083624-stars-card-1986-p1-jpg",
+   "kind": "image",
+   "family": "zine-flyer",
+   "vibe": "toner & grit",
+   "vibes": [
+    "toner & grit",
+    "dust & smoke"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "A printed card on maroon backing: a high-contrast grey picture of a mushroom cloud at the end of a night road, its dashed centre line leading in, trees and houses as jagged white edges either side, white star dots above; 'STARS' in black rounded capitals inside the cloud's white cap",
+   "process": "an airbrushed night scene is printed in one grey ink at high contrast, so the blast's glow keeps soft sprayed edges while trees and houses snap into jagged white threshold shapes, and the name is set in the brightest shape",
+   "systems": [
+    "shape: grey card on a maroon box; cloud cap as a polygon with zigzag edge and feather (white), stem capsule and base ring feathered, road polygon in perspective",
+    "strokes: dashed centre line, star dots",
+    "shader: foliage and houses as a thresholded fbm band along both sides (white jagged edges on grey) (inline)",
+    "glyphs: 'STARS' in Arial Black with grow (rounded corners) fitted to its box, letter-spaced",
+    "post: grain, blur 0.4",
+    "display: flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "silhouette-trace",
+    "typeface-missing"
+   ],
+   "blocker": "the jagged foliage edges are found picture content; noise gives the family, not the shapes",
+   "verdict_file": "research/feasibility/items/arena-4083624.json",
+   "notes": "Two tones plus soft spray: the glow of the cap and stem ramps grey to white (feather 20-40 px) while foliage edges are hard. Measure the cap outline as a polygon of ~16 spikes. The maroon backing shows on all four edges (card slightly rotated).",
+   "wave": null,
+   "order": 5
+  },
+  {
+   "id": "arena-35125529",
+   "dir": "collection/arena/generative-art-and-design-j3huzlmjtjq/35125529-tumblr-pdk0zihhux1vjmzj1o1-1280-jpg",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "toner & grit",
+   "vibes": [
+    "toner & grit",
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "A print on white: two tall pink bands hang from the top, sprayed soft above, foaming with bubbles in the middle, then shattered into hard orange-red shards that scatter onto a broken black dashed line",
+   "process": "one colour changes state down each column: sprayed haze fading in, then foam whose bubbles open the ink, then a hard layer cracked into shards that slide down and scatter over a broken black rule",
+   "systems": [
+    "shape: two boxes with linear gradients (pink, spray at the top) and grain",
+    "shader: foam as Voronoi bubbles opening the ink in the middle band, fine vertical scratches (inline)",
+    "scatter: splinters, slivers and tilted rects in fluorescent orange-red and pink, place box per column, fly share for strays",
+    "scatter: black strips with mottled fill along the bottom rule",
+    "post: grain, blur 0.3",
+    "display: flat"
+   ],
+   "start_from": [
+    "lambeaux-scatter"
+   ],
+   "missing": [
+    "scatter-density-ramp",
+    "scatter-circles"
+   ],
+   "blocker": "the hand-placed feel of the shard mass (long vertical splinters packed edge to edge) is hard to get from one random throw",
+   "verdict_file": "research/feasibility/items/arena-35125529.json",
+   "notes": "Fluorescent orange-red is out of sRGB gamut on screen; use the brightest #ff3a12-ish and keep the pink bands at ~#f07a80 fading to white at the top. Shards: mostly vertical (tilt within 25 deg), lengths 40-160 px, a few pink ghosts under the red. No shading anywhere.",
+   "wave": null,
+   "order": 6
+  },
+  {
+   "id": "arena-4083612",
+   "dir": "collection/arena/demoscene-papers/4083612-mr-wax-to-rough-19940908-p1-jpg",
+   "kind": "image",
+   "family": "zine-flyer",
+   "vibe": "toner & grit",
+   "vibes": [
+    "toner & grit"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "medium",
+   "level": "mix",
+   "what": "Photocopied demoscene letter paper: grainy collage bands (a face close-up, heaps of round discs, an ear) fill the sheet around a white window holding the handwritten letter 'Yo Adam,'; the hand-drawn 'Chromance' logo in a rounded white box top right; 'DESIGN BY' up the margin",
+   "process": "a full-bleed paste-up of grainy photocopied close-ups with one white window cut out for the message, photocopied again so every photo turns to toner grit while the handwriting sits in the hole",
+   "systems": [
+    "shader: the disc heaps as Voronoi beans lit from the top left (toner-mailer's 'pebbles')",
+    "post: collage (bands cut with rect masks, photo fragments through toner tone with speckle, rounded die-cut logo label)",
+    "strokes: text with hand 'file:chromance-letter.json' writing every line word for word on its captured box and baseline",
+    "strokes: the Chromance logo and spire, 'DESIGN BY CHOM' turned 90 deg",
+    "display: flat"
+   ],
+   "start_from": [
+    "toner-mailer",
+    "taste-rings-hands"
+   ],
+   "missing": [
+    "photo-content",
+    "joined-script",
+    "fluent-letterforms"
+   ],
+   "blocker": "the face close-ups are stand-ins; the region map stays low",
+   "verdict_file": "research/feasibility/items/arena-4083612.json",
+   "notes": "Hard calibration piece. toner-mailer (0.711, layout measured at the scan's own 1755 x 2418) still writes the letter in Ink Free with new words; since then the writer's hand was captured from this very picture (hands/chromance-letter.json, every line transcribed in chromance-letter.lines.json), so the letter can be written word for word: that swap is the cheapest big gain. Trace: monochrome, medium edges (blur <= 0.4), no grain in flat areas.",
+   "wave": null,
+   "order": 7
+  },
+  {
+   "id": "arena-5329014",
+   "dir": "collection/arena/xerographies-photostat-photocopy-xerox/5329014-sonia-landy-sheridan-telecopier-stretche",
+   "kind": "image",
+   "family": "xerox-print",
+   "vibe": "toner & grit",
+   "vibes": [
+    "toner & grit",
+    "signal & glitch"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Sheridan's colour-copier print of a telecopied plant: a yellow field and a magenta field split by a ragged black edge run top to bottom; sprigs of looped leaf outlines with red, cyan and green fringes on lavender-white either side; a band of horizontal streaks across the top",
+   "process": "process inks flood the middle as two raw fields while the plant, sent through a telecopier, survives at the sides only as outlines whose colour passes no longer register; the transmission leaves streaks across the top",
+   "systems": [
+    "shape: yellow and magenta polygons with a ragged shared edge (edge wave + rough), the magenta feathered into lavender-white at right; the black edge as a tremored stroke",
+    "strokes: stand-in sprigs of looped leaf outlines, a dark violet blob and a green leaf as shapes",
+    "post: misregister (r, g, b offsets 3-6 px) for the colour fringes on every edge",
+    "post: drag (strands, angle 0) masked to the top band for the telecopier streaks",
+    "post: grain, blur 1.1",
+    "display: flat"
+   ],
+   "start_from": [
+    "chemigram-run"
+   ],
+   "missing": [
+    "line-art-trace"
+   ],
+   "blocker": "the sprig outlines are drawing; everything else is fields, misregistration and streaks",
+   "verdict_file": "research/feasibility/items/arena-5329014.json",
+   "notes": "Trap: the trace hints a fan of rays converging at (1619, 2094); there is no fan, those are the fields' long edges. Ignore it. Trace: full colour (chroma 0.08, colourfulness 92), soft edges (blur ~1.1), grain small (amplitude 0.0085, 2 px). Yellow ~#b99526 (24 %), magenta ~#d0306a. Two pencil notes at the bottom are small: stand-ins.",
+   "wave": null,
+   "order": 8
+  },
+  {
+   "id": "arena-2825541",
+   "dir": "collection/arena/xerographies-photostat-photocopy-xerox/2825541-eduardo-paolozzi-untitled-collage-1953",
+   "kind": "image",
+   "family": "xerox-print",
+   "vibe": "toner & grit",
+   "vibes": [
+    "toner & grit",
+    "1-bit & stipple"
+   ],
+   "verdict": "partly",
+   "expected": 50.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Paolozzi's 1953 paper collage on black card: a printed border of square cells (white, black, hatched, stippled, crossed) frames a photo of a warped dot mesh, a smaller photo of a lettered sign inside, an octagonal mottled slab overlapping the bottom, a torn name label",
+   "process": "printed textures are cut smaller and smaller and laid inside each other on black card, each a different print process (cell border, dot mesh photo, sign photo, mottled slab), the last piece breaking the nesting",
+   "systems": [
+    "pixels: the border as a cell map (one art pixel per cell, palette index = cell type) into a layer",
+    "shader: reads the cell map and fills each cell with its <pattern> (checker, rules45, rules90, crosses, grain, cloud); a warped dot lattice for the mesh photo (inline)",
+    "image: a stand-in photo for the sign and white forms",
+    "post: collage (black card with fibre, the nested cuts with rect masks, the octagon cut, the torn label, small shadows)",
+    "strokes: text (hand) 'E PAOLOZZI 1953' on the label box",
+    "display: flat"
+   ],
+   "start_from": [
+    "lambeaux-shreds"
+   ],
+   "missing": [
+    "pattern-cell-grid",
+    "shape-pattern-fill",
+    "photo-content",
+    "line-art-trace"
+   ],
+   "blocker": "transcribing the border's 600 textured cells by eye takes most of the box",
+   "verdict_file": "research/feasibility/items/arena-2825541.json",
+   "notes": "The warped dot mesh is a process: an oval dot lattice displaced by a slow field until it moirés, threshold with soft grey photo tones. The mottled slab: cloud or grain pattern thresholded, darker toward its edge. Cells are ~30 px at 2000 px wide; the side columns repeat a key motif, so say one repeat and copy it.",
+   "wave": null,
+   "order": 9
+  },
+  {
+   "id": "arena-1385331",
+   "dir": "collection/arena/xerographies-photostat-photocopy-xerox/1385331-claes-oldenburg-photostat-for-chicago-st",
+   "kind": "image",
+   "family": "xerox-print",
+   "vibe": "toner & grit",
+   "vibes": [
+    "toner & grit",
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 45.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Oldenburg's taped photostat of a newspaper map of Chicago: numbered districts, suburbs as numbered black circles, thick marker lines on the highways, grey crayon hatching along the city edge and lakeshore, pencil size notes",
+   "process": "a newspaper map is photostatted grey, its highways traced over in thick black marker and the city's border padded with soft grey crayon strokes, then taped to a cream board and annotated in pencil",
+   "systems": [
+    "shape: district grid polygons, numbered circles, the city outline with fringe (grey crayon hairs along the edge), tape as translucent boxes",
+    "strokes: marker polylines (width ~8 px, tremor), stand-in map linework, text (architect) for district numbers and labels, text (hand, pencil grey) for '28 x 40'",
+    "finish: toner on the map layer (photostat grey, speckle)",
+    "post: collage (the print on the board, masking tape cards multiply, torn ends)",
+    "post: paper (cream board, age)",
+    "display: flat"
+   ],
+   "start_from": [
+    "toner-mailer",
+    "four-elements-written"
+   ],
+   "missing": [
+    "line-art-trace",
+    "tiny-writing"
+   ],
+   "blocker": "the map itself is found printed matter: thousands of lines and labels a bot can only stand in for in 30 minutes",
+   "verdict_file": "research/feasibility/items/arena-1385331.json",
+   "notes": "Measure the big structures first (they carry the read): the district grid block and its outline, ~20 marker polylines, ~60 numbered circles (boxes.py), the four tape strips. The grey hatching is shape fringe on the city outline (period ~6, length 20-40, jitter, taper, grey) or strokes hatch in a band polygon with tremor. Keep the map grey photostat, the board cream, the tape yellowed and translucent (multiply). '30 3/4': the lettering may lack the fraction glyph.",
+   "wave": null,
+   "order": 10
+  },
+  {
+   "id": "arena-3737617",
+   "dir": "collection/arena/xerographies-photostat-photocopy-xerox/3737617-gary-panter-poster-for-la-punk-band-the",
+   "kind": "image",
+   "family": "zine-flyer",
+   "vibe": "toner & grit",
+   "vibes": [
+    "toner & grit",
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 45.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Gary Panter's photocopied Screamers poster: a black block with a screaming face left as bare paper, one round eye, teeth, hair spikes shooting out through the top edge; 'SCREAMERS' in condensed bold capitals over a rule; 'G. PANTER' handwritten down the corner",
+   "process": "one black panel is printed in toner and the face is the paper left unprinted inside it, its hair spikes running out through the panel's edge; the copy mottles the black and roughens every edge",
+   "systems": [
+    "shape: the black block; the face, hair spikes, eye, mouth and shoulders as paper-coloured polygons (blend erase or paper fill)",
+    "glyphs: 'SCREAMERS' in Haettenschweiler (or condensed Bahnschrift) fitted to its measured box with grow",
+    "shape: the rule",
+    "strokes: text (hand capitals) 'G. PANTER' turned 90 deg on its box",
+    "post: copyGeneration or toner on the black (mottle, speckle, rough edge)",
+    "post: paper (cream)",
+    "display: flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "silhouette-trace",
+    "typeface-missing"
+   ],
+   "blocker": "the face is a drawn figure; placing its polygons by eye in 30 minutes gives a crude stand-in",
+   "verdict_file": "research/feasibility/items/arena-3737617.json",
+   "notes": "Everything except the face is easy and exact: block, rule, SCREAMERS on its box, the toner mottle of the black. With a traced silhouette this would be an 80+ piece; without it the face decides the score. No grey tones: threshold the mottle, keep paper cream (#f1ece0-ish).",
+   "wave": null,
+   "order": 11
+  },
+  {
+   "id": "arena-5328957",
+   "dir": "collection/arena/xerographies-photostat-photocopy-xerox/5328957-sonia-landy-sheridan-ric-transparency-bl",
+   "kind": "image",
+   "family": "xerox-print",
+   "vibe": "toner & grit",
+   "vibes": [
+    "toner & grit",
+    "colour bloom"
+   ],
+   "verdict": "partly",
+   "expected": 42.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Sheridan's colour-copier transparencies sewn into a grid: a long-haired bearded man, eyes closed, one arm raised, in false colours on cyan and green, split across rectangular film panels joined by black zigzag-stitched seams; the film wrinkles and shines",
+   "process": "a figure larger than the copier glass is copied panel by panel, each pass with its own colour drift and misfit, and the films are sewn back together with black thread so the machine's page size becomes a grid",
+   "systems": [
+    "image: a stand-in figure photo",
+    "post: collage (one layer per panel: crop of the figure, 3-8 px offsets, own grade and misregister per panel)",
+    "post: gradientMap / grade to false colour (cyan and green grounds, red-violet shadows)",
+    "shape: seams as black bands with edge zigzag (overlocked stitch)",
+    "post: relief on a noise wrinkle heightfield with sheen (film)",
+    "post: grain, blur 0.8",
+    "display: flat"
+   ],
+   "start_from": [
+    "chemigram-run"
+   ],
+   "missing": [
+    "photo-content",
+    "collage-layer-misregister"
+   ],
+   "blocker": "the subject is a photographed figure; the grid, seams and film sheen are easy",
+   "verdict_file": "research/feasibility/items/arena-5328957.json",
+   "notes": "Trace: smooth gradients over 55%, medium edges (blur <= 1.1), full colour (chroma 0.05, colourfulness 70), gradient_stops ready for gradientMap. Seams: 3 columns x 5 rows, ~8 px black bands with zigzag edge; panels misfit by a few px across each seam. Wrinkle sheen sits mostly in the centre column.",
+   "wave": null,
+   "order": 12
+  },
+  {
+   "id": "arena-25919660",
+   "dir": "collection/arena/xerographies-photostat-photocopy-xerox/25919660-leslie-schiff-seasons-portfolio-with-24",
+   "kind": "image",
+   "family": "xerox-print",
+   "vibe": "toner & grit",
+   "vibes": [
+    "toner & grit",
+    "colour bloom"
+   ],
+   "verdict": "partly",
+   "expected": 40.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Leslie Schiff's colour photocopy: a fan palm spreading long ribbon leaflets across the sheet in grey-green and violet, a pink-white glare behind at right, three spotted porcelain leopards walking along the bottom",
+   "process": "a palm frond and three toy leopards lie on a colour copier's glass; its shallow depth sinks everything lifted into violet shadow, the lamp burns a pink-white glare, and the colour passes give false greens and grain",
+   "systems": [
+    "shape: violet ground gradient, pink-white glare (radial, feather, screen)",
+    "strokes: rays from the frond's stem point (tapered blades, pressure), long curved tapered paths for the drooping ribbons, a darker midrib per blade",
+    "shape: three leopard bodies as polygons with dot spots (stand-in figures)",
+    "post: grade (false colour), misregister 1-2 px, silver grain, blur 0.4",
+    "display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "lit-ribbons",
+    "silhouette-trace"
+   ],
+   "blocker": "the leaves' folded, twisting ribbon shading and the figurines are drawing, not a process the engine has",
+   "verdict_file": "research/feasibility/items/arena-25919660.json",
+   "notes": "The fan is the strong structure: strokes rays from the stem point bottom left (~60, 680) with 30-40 blades, reach 300-700 px, taper both ends. Colour copier look: no toner threshold here, it is continuous colour with grain; palette violet shadow, grey-green leaves, pink-white glare. Without the ribbon shading the fronds read as flat green strokes.",
+   "wave": null,
+   "order": 13
+  },
+  {
+   "id": "arena-4083592",
+   "dir": "collection/arena/demoscene-papers/4083592-irresistible-trading-company-diskcover-9",
+   "kind": "image",
+   "family": "zine-flyer",
+   "vibe": "toner & grit",
+   "vibes": [
+    "toner & grit"
+   ],
+   "verdict": "partly",
+   "expected": 40.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Photocopy of a demoscene disk-sleeve paste-up: clipped space paintings (a cylinder craft with a dish, a tank-laden station over a planet) patched with visible seams under the strip 'Go where the spirit leads you...'; below, a pen-ruled flap net round a space-station scene, upside-down 'IRRESISTIBLE TRADING COMPANY', 'RX7 '89' and 'I.T.C '89' written sideways",
+   "process": "printed space paintings are cut up and re-pasted into a sleeve net with seams and patches left showing, a found headline strip is pasted on as the slogan, and the sheet is photocopied flat",
+   "systems": [
+    "instances: a stand-in station of capsules and cylinders lit over an sdf planet, dots for stars (rendered into a layer as the 'painting')",
+    "post: collage (the painting cut into patched rect pieces with offsets, the headline strip as a white-on-black text card, rounded top corners)",
+    "strokes: the ruled flap net with tremor; text (hand) 'RX7 '89', 'I.T.C '89' turned 90 deg",
+    "glyphs: the upside-down company name with outline",
+    "finish: toner on the pasted pictures",
+    "display: flat"
+   ],
+   "start_from": [
+    "toner-mailer"
+   ],
+   "missing": [
+    "photo-content"
+   ],
+   "blocker": "the sleeve's pictures are found paintings; a rendered stand-in station is a different picture",
+   "verdict_file": "research/feasibility/items/arena-4083592.json",
+   "notes": "The layout is cheap and exact (white sheet, net lines, strip, labels on boxes.py boxes); the two pictures decide the score. A rendered stand-in (instances capsules and cylinders, lit planet, starfield) through toner keeps the family. Seams: offset the patched pieces 2-6 px with rect masks so the cut lines show.",
+   "wave": null,
+   "order": 14
+  },
+  {
+   "id": "arena-3737790",
+   "dir": "collection/arena/xerographies-photostat-photocopy-xerox/3737790-depressive-silence-1996-album-cover",
+   "kind": "image",
+   "family": "xerox-print",
+   "vibe": "toner & grit",
+   "vibes": [
+    "toner & grit",
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 38.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "A photocopied black-metal cassette inlay: a dark spine with a sword-and-DS monogram and 'Depressive Silence' in blackletter; a front where a moon, snowy peaks and castle spires dissolve into grey speckle; a back with a dragon coiled round a sword, a knotwork border and a typed tracklist on a torn scroll",
+   "process": "a paste-up is photocopied a few generations deep: continuous tone rots into clumped grey speckle while pen line work survives crisp",
+   "systems": [
+    "shader: moon disc with crater noise, fractal snowy ridges and castle spire polygons as the tone picture (inline)",
+    "finish: copyGeneration on the tone picture (random screen, generations 2-3)",
+    "strokes: sword outlines, dragon and knotwork stand-ins, the scroll's torn outline",
+    "glyphs: tracklist in a typewriter face (Consolas) turned 90 deg on measured boxes",
+    "post: collage (three panels, the scroll, spine darkened)",
+    "display: flat"
+   ],
+   "start_from": [
+    "telescope-copy"
+   ],
+   "missing": [
+    "line-art-trace",
+    "typeface-missing",
+    "photo-content"
+   ],
+   "blocker": "two thirds of the sheet is pen drawing and found picture content (dragon, knotwork, castle landscape)",
+   "verdict_file": "research/feasibility/items/arena-3737790.json",
+   "notes": "The process is exactly copyGeneration: tone areas at generations 2-3 dissolve, line art passed through with edge ~0.5 stays crisp; run the line layer and the tone layer through separate finish systems. Tracklist words are 12-16 px, readable: write them in Consolas on their boxes (the reference is a typewriter face).",
+   "wave": null,
+   "order": 15
+  },
+  {
+   "id": "arena-5328912",
+   "dir": "collection/arena/xerographies-photostat-photocopy-xerox/5328912-sonia-landy-sheridan-sonia-in-time-1970",
+   "kind": "image",
+   "family": "xerox-print",
+   "vibe": "toner & grit",
+   "vibes": [
+    "toner & grit",
+    "signal & glitch"
+   ],
+   "verdict": "partly",
+   "expected": 36.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Sheridan's 'Sonia in Time' (1970): a face pressed to the copier glass, one closed eye, nose and loose hair at lower right, a blurred second eye repeating at lower left, white streaks and fingertips smeared across the top half",
+   "process": "the face moves while the copier's light bar sweeps, so each band of the print catches it at a different moment: features stretch into streaks and repeat where the head shifted",
+   "systems": [
+    "image: a stand-in face photo (eyes closed, pressed close)",
+    "image: the same face offset and faded for the repeated eye",
+    "post: drag (mean, angle along the sweep, masked to the top half) for the streaks; a second short random drag for torn highlights",
+    "post: grade to black and silver, silver grain",
+    "display: flat"
+   ],
+   "start_from": [
+    "noise-smear"
+   ],
+   "missing": [
+    "photo-content",
+    "slit-scan-sweep"
+   ],
+   "blocker": "the subject is one photographed face; drag gives the streaks but not this face",
+   "verdict_file": "research/feasibility/items/arena-5328912.json",
+   "notes": "Trap: telescope-copy loads THIS reference's original as a stand-in photo (images.sonia); a bot must not reuse it as its own subject. The Warhol photostat (arena-1371884) is the nearest stand-in (also eyes closed, pressed to the glass). Silver-grey continuous tone, deep blacks, no toner threshold.",
+   "wave": null,
+   "order": 16
+  },
+  {
+   "id": "arena-1371812",
+   "dir": "collection/arena/xerographies-photostat-photocopy-xerox/1371812-romare-bearden-the-street-1964",
+   "kind": "image",
+   "family": "xerox-print",
+   "vibe": "toner & grit",
+   "vibes": [
+    "toner & grit"
+   ],
+   "verdict": "not-yet",
+   "expected": 28.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Bearden's photostat of a photo collage: a street crowd cut from ~40 photographs at clashing scales, a guitarist at the centre, giant faces bottom right, all on one warm-grey print",
+   "process": "photographs are cut with scissors at clashing scales, pasted edge to edge into one crowd and rephotographed, so every seam and fragment lies on one continuous-tone grey print",
+   "systems": [
+    "images: stand-in photos from /collection",
+    "post: collage (rect-cut layers with crop, rect, rotate; no shadow; grey photo tones)",
+    "post: grade to warm grey, silver grain, blur 0.3",
+    "display: flat"
+   ],
+   "start_from": [
+    "toner-mailer"
+   ],
+   "missing": [
+    "photo-content",
+    "collage-polygon-cut"
+   ],
+   "blocker": "the whole picture is photographs of particular people; stand-ins give only the process and the grey",
+   "verdict_file": "research/feasibility/items/arena-1371812.json",
+   "notes": "This is a photostat (continuous-tone silver print), not toner grit: no copyGeneration, keep greys smooth with a warm grade and fine silver grain. Only stand-in photos exist (Warhol arena-1371884, Sheridan arena-5328912 / 5328957 faces), so a bot would get a mosaic of the same few faces at mismatched scales. Pencil signature bottom left is ~6 px: stand-in. Forty hand-placed layers is most of a 30-minute box.",
+   "wave": null,
+   "order": 17
+  },
+  {
+   "id": "arena-4083594",
+   "dir": "collection/arena/demoscene-papers/4083594-irresistible-trading-company-diskcover-b",
+   "kind": "image",
+   "family": "zine-flyer",
+   "vibe": "toner & grit",
+   "vibes": [
+    "toner & grit"
+   ],
+   "verdict": "not-yet",
+   "expected": 28.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Photocopy of a disk-sleeve net: a spiked armoured dragon illustration on the top flap, signed 'A 89'; the bottom panel upside down, a glowing figure with spread arms among ringed planets, boxed by 'IRRESISTIBLE TRADING COMPANY' above and below in outline capitals and 'A+P+D+C' down both flaps",
+   "process": "two found illustrations are pasted into a sleeve net whose credits frame the lower panel on four sides, then the whole sheet is photocopied, greys dropping into grit",
+   "systems": [
+    "image: stand-in illustrations",
+    "post: collage (net with rounded top corners, the two pictures cut and pasted, toner tone)",
+    "glyphs: the company name twice in an outlined serif capital, upside down, on measured boxes; 'A+P+D+C' stacked down both flaps",
+    "post: toner speckle",
+    "display: flat"
+   ],
+   "start_from": [
+    "toner-mailer"
+   ],
+   "missing": [
+    "photo-content",
+    "typeface-missing"
+   ],
+   "blocker": "most of the sheet is two dense found illustrations",
+   "verdict_file": "research/feasibility/items/arena-4083594.json",
+   "notes": "The idea that matters (credits as the frame) is easy: four text lines on boxes measured with boxes.py. Everything else is the pictures. Not worth a build until a stock illustration pack exists.",
+   "wave": null,
+   "order": 18
+  },
+  {
+   "id": "arena-1371884",
+   "dir": "collection/arena/xerographies-photostat-photocopy-xerox/1371884-andy-warhol-self-portrait-1969",
+   "kind": "image",
+   "family": "xerox-print",
+   "vibe": "toner & grit",
+   "vibes": [
+    "toner & grit"
+   ],
+   "verdict": "not-yet",
+   "expected": 25.0,
+   "confidence": "medium",
+   "level": "values",
+   "what": "Warhol's 1969 photostat self-portrait: a face in profile turned right, eyes closed, fingers at the jaw, white where it touched the glass and sinking into black grain, a blue ballpoint dedication",
+   "process": "a face pressed to the copier glass: skin in contact prints white and sharp, everything lifting away falls into dense black toner grain; a blue ballpoint dedication is written over the print",
+   "systems": [
+    "image: a stand-in face photo",
+    "finish: copyGeneration (random screen, fine cell ~2 px, soften, exposure set so only the contact plane stays white)",
+    "strokes: text (style hand, blue ballpoint) for 'To Don', a heart and the date",
+    "display: flat"
+   ],
+   "start_from": [
+    "telescope-copy"
+   ],
+   "missing": [
+    "photo-content",
+    "joined-script"
+   ],
+   "blocker": "the subject is one photographed face; a stand-in face is a different picture",
+   "verdict_file": "research/feasibility/items/arena-1371884.json",
+   "notes": "Trap: telescope-copy loads THIS reference's original.png as its stand-in photo (images.face). A bot starting from it must swap the photo, or it is copying the reference; the integrator should rule whether that is allowed. The process route without a photo is a head mesh's distance from the glass mapped to toner (needs mesh-import). Blue dedication: 'To Don' and the date write fine with the strokes text generator in a hand style; the signature is joined script.",
+   "wave": null,
+   "order": 19
+  }
+ ]
+}

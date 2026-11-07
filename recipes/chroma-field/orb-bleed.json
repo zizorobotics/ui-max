@@ -113,6 +113,8 @@
   "vibe": [
    "colour bloom"
   ],
+  "origin": "foundation",
+  "by": "build 2026-11-04",
   "reference": "arena-2122734",
   "note": "A chemigram on photographic paper: three dyes (black-brown core, indigo, magenta) released from one capsule (orb plus a gravity run below it) diffuse with different reach, and the reach grows with how far the dye ran down (gravity); colour is the cream emulsion times exp(-sum of dye density x absorbance), Beer-Lambert, so overlaps go dark the way dyes do; a pink pool collects above the brushed lower edge of the emulsion, white paper border, faint grain. One full-screen shader layer in the document; tone map none. Known misses: a slight neck under the orb (lower kMax to about 6), a too-dark navy end of the run, no brush-bristle texture at the bottom edge.",
   "verified": "2026-11-04",

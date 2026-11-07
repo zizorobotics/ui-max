@@ -1,0 +1,900 @@
+{
+ "vibe": "type as matter",
+ "slug": "type-as-matter",
+ "count": 25,
+ "wave1": [
+  "arena-3284909",
+  "arena-1092219",
+  "arena-9600294"
+ ],
+ "verdicts": {
+  "now": 2,
+  "close": 13,
+  "partly": 10,
+  "not-yet": 0
+ },
+ "mean_expected": 59.9,
+ "items": [
+  {
+   "id": "arena-3284909",
+   "dir": "collection/arena/generative-grn2fc5wch4/3284909-periods-from-every-font-on-my-hard-drive",
+   "kind": "embed",
+   "family": "dither-1bit",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter",
+    "1-bit & stipple"
+   ],
+   "verdict": "now",
+   "expected": 88.0,
+   "confidence": "high",
+   "level": "foundation",
+   "what": "One frame of a code video: a 10 by 10 grid of white periods on black, one per font, each scaled to fill its cell; most are round or oval, six are rectangles or slanted parallelograms.",
+   "process": "One period is taken from every installed font and scaled to one cell, so a hundred near-identical dots become a specimen and the few square ones break the rhythm.",
+   "systems": [
+    "shape: 94 ellipses and 6 polygons (rectangles and parallelograms) fitted to the boxes boxes.py prints for every mark",
+    "gamma srgb, display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-3284909.json",
+   "notes": "Only one frame of the video is on file. One boxes.py call gives all 100 ink boxes: an ellipse per box is nearly exact. The six square periods: measure their four corners (line h/v) for the slant.",
+   "wave": 1,
+   "order": 1
+  },
+  {
+   "id": "arena-1092219",
+   "dir": "collection/arena/design-data-visualization-infographics/1092219-unknown-29-jpeg",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter",
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Scan of a line-printer map: a three-line legend, then New Hampshire shaded in rows of dots, 0s, Xs and #s on cream paper.",
+   "process": "A line printer types one character per cell, chosen by the value band of the place under it, so ribbon ink on paper shades a map that has no drawn line.",
+   "systems": [
+    "glyphs: the header and the whole character grid as monospace lines (Consolas, lineHeight and letterSpacing from the measured pitch), drawn white into the ink layer",
+    "or a code piece: value bands as shape polygons into a layer, then asciiPass with a 4-character atlas ('.', '0', 'X', '#')",
+    "post: paper (cream tone, black ink, small bleed, dry for uneven ribbon, light skew)",
+    "display flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "char-grid-transcription",
+    "typeface-missing",
+    "mark-grid-from-mask"
+   ],
+   "blocker": "transcribing the grid: the map's shape is the content, character by character",
+   "verdict_file": "research/feasibility/items/arena-1092219.json",
+   "notes": "Monospace pitch is fixed: measure one row's start and end with boxes.py and derive letterSpacing and lineHeight from it. Ink is uneven (ribbon), dots are faint: paper dry and a lower opacity on the dot rows. The legend text is legible and can be typed exactly.",
+   "wave": 1,
+   "order": 2
+  },
+  {
+   "id": "arena-9600294",
+   "dir": "collection/arena/tools-for-generative-design/9600294-this-amp-then",
+   "kind": "gif",
+   "family": "type-ascii",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter",
+    "flat editorial"
+   ],
+   "verdict": "partly",
+   "expected": 58.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Screen recording of a drawing tool (720x720, 149 frames at 33 fps): on grey, a cursor drags looping ribbons that carry THIS & THEN in black capitals on white, a black band with Basho's haiku in Japanese, a striped racetrack band and cyan-white-navy-red gradient tapes; five swatches top left.",
+   "process": "Text is a brush: the mouse path becomes a ribbon and the words, stripes or gradient flow along its arc length, so writing a sentence and drawing a road are one gesture, stroke after stroke until the page clears.",
+   "systems": [
+    "shape: each ribbon as an open polyline (smooth) with output 'field' into a layer (signed distance, arc length)",
+    "glyphs: THIS & THEN repeated in one long row (Arial Black / Segoe UI Black) and the haiku (Yu Gothic Bold) as strip layers",
+    "shader system (inline): per ribbon, sample the strip at (arc length, distance) for text, fract(distance / period) for the racetrack stripes, a ramp over arc length for the gradient tapes; cut at arc length < drawn(t) for the draw-on",
+    "shape: the five swatches; a cursor arrow riding the drawn end",
+    "display flat"
+   ],
+   "start_from": [
+    "letters-yep-okay"
+   ],
+   "missing": [
+    "text-on-path",
+    "path-from-picture",
+    "shape-trim"
+   ],
+   "blocker": "text along a free path needs a hand-written shader; the paths are measured by eye",
+   "verdict_file": "research/feasibility/items/arena-9600294.json",
+   "notes": "Trace: 149 frames at 33 fps, loop not found, medium edges, full colour (10 clusters), 'flow' motion (the draw-on). Frame 1 is the full page, frame 3 shows one ribbon being drawn: the gif starts near the end of one drawing and restarts. The haiku is Basho's samidare poem; the ribbons carry text mirrored when the path turns back (the text keeps its side of the band).",
+   "wave": 1,
+   "order": 3
+  },
+  {
+   "id": "arena-3284907",
+   "dir": "collection/arena/generative-grn2fc5wch4/3284907-os-font-based-on-distance-to-mouse-openf",
+   "kind": "embed",
+   "family": "line-geometry",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter",
+    "flat editorial"
+   ],
+   "verdict": "now",
+   "expected": 82.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "One frame of a code-sketch video: a five-by-five grid of white letter Os on black; far from the cursor (bottom right) identical wide heavy ovals, near it Os that are tall, thin, round or slanted.",
+   "process": "Each O's width, weight and slant are parameters set by its distance to the cursor, so identical letters far away break into a spread of shapes near the pointer.",
+   "systems": [
+    "shape: per O an outer white ellipse and an inner black counter ellipse (r [rx, ry], rotate for slant, offset counter for stress), 25 pairs measured with boxes.py",
+    "shape: the small cursor arrow as a polygon",
+    "gamma srgb, display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "typeface-missing",
+    "per-shape-formulas"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-3284907.json",
+   "notes": "Only one frame is on file: recreate that frame. Ten Os near the cursor differ; the other fifteen are one shape repeated (shape repeat grid). Measure each differing O's outer and counter boxes; the slanted ones are rotated ellipses with an off-centre counter.",
+   "wave": null,
+   "order": 4
+  },
+  {
+   "id": "arena-1515156",
+   "dir": "collection/arena/1-bit-animations/1515156",
+   "kind": "gif",
+   "family": "type-ascii",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter",
+    "1-bit & stipple"
+   ],
+   "verdict": "close",
+   "expected": 78.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "Looping animation (640x640, 120 frames at 33 fps): a black capital R drifts over a 32 px grid of black dots on white; wherever its edge meets a dot they fuse with a liquid neck, so every edge, counters too, is beaded.",
+   "process": "The letter's distance field and the dot lattice's distance field are smooth-unioned like two liquids and cut at zero, so as the R slides every dot it passes fuses on and lets go.",
+   "systems": [
+    "glyphs: 'R' (Arial Bold stand-in) with output 'distance' into a layer @R, position on a keys driver (the drift and its return)",
+    "shader system: d_dots = length(fract(p / 32) - 0.5) * 32 - r; d = smin(d_letter, d_dots, k); black where d < 0 with a 1 px anti-aliased edge",
+    "display flat"
+   ],
+   "start_from": [
+    "letters-yep-okay"
+   ],
+   "missing": [
+    "distance-smooth-union",
+    "motion-choreography-guess"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-1515156.json",
+   "notes": "Trace: 120 frames, 33 fps, screen of 32 px at 0 deg (the dot pitch), edges 0.73 (anti-aliased), five flat colours (the gif's yellow/blue edge fringes: ignore or quantize). The beading is the whole look: tune smin k against the neck width between the dots and the edge (about 10-14 px). The R sits partly off-frame in frames 1 and 4 and at the right in frame 3: it travels and returns.",
+   "wave": null,
+   "order": 5
+  },
+  {
+   "id": "arena-3284908",
+   "dir": "collection/arena/generative-grn2fc5wch4/3284908-font-based-on-mouse-distance-openframewo",
+   "kind": "embed",
+   "family": "type-ascii",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter",
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 78.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "One frame of a code video: the alphabet A to Z in white on black in a five-column grid, each letter in a different weight or style of a geometric sans (black, hairline, italics) plus a serif W, the cursor inside the O.",
+   "process": "Each letter picks its font from a set by its distance to the mouse, so one alphabet becomes a specimen that reshuffles as the cursor moves.",
+   "systems": [
+    "glyphs: 26 systems (one letter each) on boxes measured with boxes.py, each with its own stand-in face: Arial Black / Segoe UI Black for the heavy ones, Century Gothic for geometric rounds, Bahnschrift Light or Segoe UI Light (or negative grow) for hairlines, italic variants, Times New Roman for the serif W",
+    "shape: the cursor arrow",
+    "gamma srgb, display flat"
+   ],
+   "start_from": [
+    "talk-normal",
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "typeface-missing",
+    "per-glyph-font"
+   ],
+   "blocker": "stand-in faces: distinctive letters (the looped Q tail, the geometric G and C) will differ",
+   "verdict_file": "research/feasibility/items/arena-3284908.json",
+   "notes": "Only one frame of the video is on file. boxes.py boxes prints all 26 ink boxes in one call; fit each glyph to its box (as talk-normal does) and choose the face by weight first, shape second. Use gamma srgb: white type on black otherwise reads bold.",
+   "wave": null,
+   "order": 6
+  },
+  {
+   "id": "arena-10025454",
+   "dir": "collection/arena/ascii-ps00gkj7h6g/10025454-de-la-lorraine-lastique",
+   "kind": "embed",
+   "family": "type-ascii",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter",
+    "noir line"
+   ],
+   "verdict": "close",
+   "expected": 72.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "One video frame: an alphabet in three rows of condensed capitals on black, every letter made of one short slanted white dash repeated on a fixed grid over dim grey dashes; the first cells still scattered.",
+   "process": "A fixed grid of one slanted dash samples a mask of set capitals: dashes inside a letter print bright, the rest dim, and the forming cells are dashes switched on at random as the letter gathers.",
+   "systems": [
+    "glyphs (condensed capitals, 'condensed 700 Bahnschrift', box-fitted per row) into a layer @caps",
+    "shader system: a slanted capsule per grid cell (#include <shapes> shp_capsule), tone = mix(dim, 1, @caps at the cell centre), a hash per dash for the scattered cells",
+    "dark gutters between the letter rows as shape boxes",
+    "display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "mark-grid-from-mask",
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-10025454.json",
+   "notes": "Only one frame of the video is on file: match that frame; the gathering animation (scattered dashes in A-C) is a seeded hash, not measurable. Measure the dash pitch, slant and length with boxes.py; dim dashes are about a quarter of white. Letters read through the dash sampling, so a stand-in face costs little.",
+   "wave": null,
+   "order": 7
+  },
+  {
+   "id": "arena-11579709",
+   "dir": "collection/arena/ascii-ps00gkj7h6g/11579709-6b6426c7af846b1865d735ac23108eded5d65055",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter",
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 72.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Type specimen: LEO, GEMINI, ARIES in three centred lines of serif pixel capitals on off-white, every pixel a thin-outlined four-pointed star touching its neighbours tip to tip.",
+   "process": "A pixel typeface is set whose only pixel is a concave four-pointed star outline, stamped once per lit cell (some on half steps for diagonals), so the words are made of what they name.",
+   "systems": [
+    "shape: off-white ground #faf8f6 and a faint white box per letter cell",
+    "shape: one `path` astroid (four concave arcs, stroke 1.2 px, no fill) placed per lit cell; each distinct letter (L E O G M I N A R S) listed once and repeated with translate",
+    "or pixels sprites (one per letter, on a half-pitch grid) into a layer, then a shader system stamping the astroid outline on every lit cell",
+    "gamma srgb, display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "mark-grid-from-mask",
+    "letter-bitmap-transcription"
+   ],
+   "blocker": "transcribing the star positions of ten distinct letters by eye",
+   "verdict_file": "research/feasibility/items/arena-11579709.json",
+   "notes": "Trace: monochrome, hard edges, strokes 1.2 px curvy (the star arcs). Star tips reach half the pitch so neighbours touch; the shape star (straight sides) is wrong, use a path with four concave arcs. Each letter sits on a barely whiter cell than the ground: keep those boxes. Repeated letters (E x3, I x3) cut the transcription to ten bitmaps.",
+   "wave": null,
+   "order": 8
+  },
+  {
+   "id": "arena-1791822",
+   "dir": "collection/arena/early-ascii-art-in-brooklyn-daily-eagle-1873-74/1791822-screen-shot-2018-02-20-at-6-35-45-pm-png",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter",
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 70.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Screenshot of an 1873 newspaper page (3207x2238): three neighbouring ads each repeat one phrase in blocks of ten lines, OYSTERS blocks hopping left, centre, right, CHARLOTTE RUSSE stepping right line by line in sawtooth ramps, PURE ICE CREAM blocks alternating left and right.",
+   "process": "A compositor repeats one phrase in blocks of ten lines and moves each block by its column's own rule (hop, ramp, alternate), so three ads become three patterns of the same slab-serif type.",
+   "systems": [
+    "shape: the heavy rule under the dateline, column rules, short centred rules",
+    "glyphs (Times New Roman Bold stand-in, grow for the slab weight): dateline, ad heads with their big initials, NOTICE lines, on measured boxes",
+    "glyphs: one system per block of ten lines (or one per line for the ramps), positions generated by a short node script from the three rules and the measured pitch",
+    "glyphs: stand-in text for the cropped columns at both edges",
+    "post: blur 0.8 (the microfilm's softness, sigma about 1.4), paper with dry for uneven ink",
+    "display flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "glyph-line-formulas",
+    "typeface-missing",
+    "page-of-text"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-1791822.json",
+   "notes": "Trace: soft edges (sigma ~1.4, blur radius 0.8), monochrome, no grain. All words are known (no transcription): the work is measuring the line pitch, the block x offsets and the ramp's step (about 37 px per line in the original). Generate the line list with a script rather than by hand. The few italic CHARLOTTE RUSSE lines are a compositor's accident: keep one or two.",
+   "wave": null,
+   "order": 9
+  },
+  {
+   "id": "arena-2270682",
+   "dir": "collection/arena/1-bit-animations/2270682-ezgif-com-reverse-gif",
+   "kind": "gif",
+   "family": "type-ascii",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter",
+    "1-bit & stipple"
+   ],
+   "verdict": "close",
+   "expected": 65.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "Looping animation (800x600, 60 frames at 33 fps): rows of THANKS2000 in wide heavy capitals climb a white frame, squashed near the top and bottom like print on a turning drum; low rows are outlines, middle rows black below a split line, top rows solid and clipped.",
+   "process": "One word is printed in rows round a turning drum seen front-on, and a hard line fills each row's letters black from the bottom up as the row climbs, so two-tone type is shaded without grey.",
+   "systems": [
+    "glyphs: one row of THANKS2000 (Arial Black italic stand-in, stretch about [1.35, 1]) with output 'distance' into a layer @row",
+    "shader system: per screen y, theta = asin(y / R); row = floor((theta + speed * time) / pitch); sample @row at (x, v within the row); outline where abs(d) < w, black where d < 0 and v below the row's fill level (a function of theta)",
+    "display flat (two tones plus anti-aliasing)"
+   ],
+   "start_from": [
+    "letters-yep-okay"
+   ],
+   "missing": [
+    "glyph-partial-fill",
+    "drum-wrap",
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-2270682.json",
+   "notes": "Research trace: 60 frames at 33 fps, loop about 10 frames (a row climbs one pitch), translate -10 px/frame, two tones #fff/#0a0a0a plus anti-aliasing. TRAP: the analyzer reports 35 five-line staves: those are the squashed letter outlines, not a score; ignore that hint. Top rows are solid and clipped by the frame; the bottom row is a pure outline.",
+   "wave": null,
+   "order": 10
+  },
+  {
+   "id": "arena-3998075",
+   "dir": "collection/arena/generative-typography-zrglr21ms6a/3998075-generative-typography-02-1200-png",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter",
+    "noir line"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "Type specimen (1200x750): the alphabet A to Z in three rows of white capitals on black, each letter hatched with dozens of straight strokes at mixed angles, every stroke a line of overlapping translucent circles that swell from pinpoints to fat discs.",
+   "process": "Straight strokes are laid inside each letter at random angles and each is stamped as a row of translucent circles that grow along its length, so faint dotted scratches sit beside a few fat bright bars.",
+   "systems": [
+    "code piece: each letter's mask on a 2D canvas (Arial Bold stand-in) to pick random segments whose ends fall inside it; each segment stamped as 15-40 dots with radius growing from ~0.5 to 3-14 px",
+    "strokes `dots` (exact-area discs) with per-dot size and opacity ~0.25-0.5, blend additive, white on black",
+    "display flat"
+   ],
+   "start_from": [
+    "ring-wave"
+   ],
+   "missing": [
+    "stamped-stroke",
+    "glyph-outline-points",
+    "generative-seed-match"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-3998075.json",
+   "notes": "Most strokes are faint (small discs, low opacity); 1-3 per letter are fat and bright: keep that ratio or the letters read as solid. Strokes do not follow the letter's skeleton; they are clipped scratches at mixed angles, so the letter is read from where they fall.",
+   "wave": null,
+   "order": 11
+  },
+  {
+   "id": "arena-7258632",
+   "dir": "collection/arena/procedural-aesthetics-eaa2kwwgid0/7258632-test-ascii",
+   "kind": "embed",
+   "family": "type-ascii",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter",
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "One video frame (640x640) of ASCII text: black monospace characters in nine vertical columns, alternate columns on cyan fading to white mid-height; each column runs from dense 0, 8, N at the top through sparse dots, bars and brackets to woven ZNZNZN rows at the bottom.",
+   "process": "One light ramp (dense, sparse, dense) is typed down nine columns, each with its own character set, so the same gradient comes out as nine textures over alternating cyan tints.",
+   "systems": [
+    "shape: nine column boxes, alternate ones filled with a vertical linear gradient cyan to white to cyan",
+    "glyphs (Consolas): one system per column, its rows generated by a short script mapping the ramp's value per row to that column's character set, fitted to the column's box",
+    "or a code piece: asciiPass per column (its own atlas) over a gradient source, cropped per column",
+    "gamma srgb, display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "mark-grid-from-mask",
+    "char-grid-transcription",
+    "typeface-missing"
+   ],
+   "blocker": "characters are guessed per column unless transcribed",
+   "verdict_file": "research/feasibility/items/arena-7258632.json",
+   "notes": "Only one frame of the video is on file. Columns alternate cyan (#00e5f0-ish, measure it) and white; the cyan fades to white around the middle third. Each column's set: read the top, middle and bottom characters and build its ramp from them.",
+   "wave": null,
+   "order": 12
+  },
+  {
+   "id": "arena-1310006",
+   "dir": "collection/arena/1-bit-animations/1310006-nike-poa-master-small-gif",
+   "kind": "gif",
+   "family": "type-ascii",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Looping 3D animation (1920x1080, 192 frames at 25 fps): a 7 by 4 grid of black balls on black, seen only by thin white rims, each wrapped by thick white letters (R, F, T, Z, S) that bend round it and slide off its edge as it turns.",
+   "process": "A band of heavy letters is printed round each black ball and every ball turns about the same tilted axis a beat after its neighbour, so one turn ripples through the grid and the balls show only through their type and a grazing rim.",
+   "systems": [
+    "glyphs: the letter band (a heavy rounded sans, Segoe UI Black or Arial Black with grow) as one strip into a layer @band",
+    "shader system: per grid cell an analytic sphere hit, the hit point turned by angle(t - lag * cellIndex) about a tilted axis, mapped to the band's uv (longitude, latitude) and sampled for white; a thin rim where dot(n, v) is small; back hemisphere hidden",
+    "display flat (two tones plus anti-aliasing)"
+   ],
+   "start_from": [],
+   "missing": [
+    "layer-on-mesh",
+    "motion-choreography-guess"
+   ],
+   "blocker": "letters on spheres are only reachable as hand-written WGSL; the sequence and timing are read by eye",
+   "verdict_file": "research/feasibility/items/arena-1310006.json",
+   "notes": "Research trace: 192 frames, 25 fps, loop not detected, two tones #000/#fff with anti-aliasing, motion mislabelled 'pulse' (it is per-ball rotation). Letter strokes ~25 px. No shading on the balls at all: just a 1-2 px rim brightening at grazing angles. Compare frames 1 and 5: the lag runs left to right, row by row.",
+   "wave": null,
+   "order": 13
+  },
+  {
+   "id": "arena-3998059",
+   "dir": "collection/arena/generative-typography-zrglr21ms6a/3998059-16-263820539584004c68d3b-jpg",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Screen capture of a code sketch (1024x640): two rows of six capitals on white (GENERA / TYPOGR), each a tangle of hundreds of straight black and grey hairlines fanning between points on its outline, over pale grey ghost letters; a blue slider reading 70.0 at bottom left.",
+   "process": "Points are sampled along each letter's outline and joined by straight hairlines, chord after chord, so dense fans and crossing planes stand in for strokes and the ink darkens where lines bunch.",
+   "systems": [
+    "code piece: each letter drawn to a 2D canvas in a bold serif stand-in, its outline traced to points on the CPU, chords generated between point pairs (seeded steps), fed to ctx.strokes({ paths }) as 1 px black lines with opacity 0.3-0.6 so crossings pile up",
+    "glyphs: the ghost letters in pale grey (opacity ~0.12) under the lines",
+    "shape: the blue slider bar; glyphs: '70.0'",
+    "gamma srgb, display flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "glyph-outline-points",
+    "generative-seed-match"
+   ],
+   "blocker": "outline points of a font are only reachable from code; the fan structure is random",
+   "verdict_file": "research/feasibility/items/arena-3998059.json",
+   "notes": "Lines are 1 px, black where many overlap and mid-grey alone: draw with gamma srgb and low per-line opacity. Read the letters first (G E N E R A / T Y P O G R); some letters lean on one point (the O's two fans meet at a vertical diameter). The ghost letters behind are a heavy serif at about 10 % grey.",
+   "wave": null,
+   "order": 14
+  },
+  {
+   "id": "arena-9601857",
+   "dir": "collection/arena/tools-for-generative-design/9601857-post-space",
+   "kind": "gif",
+   "family": "editorial-poster",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter",
+    "op & warp"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Screen recording of a type tool (720x720, 72 frames at 33 fps): on black, POST - SPACE in hairline condensed outline capitals repeats in mirrored rows that shrink and multiply toward the middle until tiny text forms an elliptical moire lens; sliders COLUMNWIDTH, ROWS, LETTERHOLDER, SLOPEFACTOR, TRACKING, LETSTROKE along the bottom.",
+   "process": "Each row repeats the same words more times at a smaller height toward the centre (heights falling by a slope factor, mirrored below), stretched to one column width, so type compresses into a lens, and dragging the sliders re-lays the rows.",
+   "systems": [
+    "code piece (or a script writing one glyphs system per row): row k height h0 * slope^k, the phrase repeated n_k times and box-fitted to the column width, mirrored rows below",
+    "glyphs: condensed face (Bahnschrift condensed light or Arial Narrow) with fill 0 and outline ~1.5 px for the hairline outlines; mode 'bitmap' for the tiny centre rows so they alias into moire as Processing's do",
+    "keys drivers for ROWS and SLOPEFACTOR (the cursor's drags), the layout rebuilt per frame in the code piece",
+    "shape + glyphs: the slider bars, values, labels and the NIGHTMODE toggle",
+    "display flat"
+   ],
+   "start_from": [
+    "talk-normal"
+   ],
+   "missing": [
+    "glyph-line-formulas",
+    "tiny-text-moire",
+    "typeface-missing"
+   ],
+   "blocker": "the lens's moire comes from how a different renderer drew tiny text",
+   "verdict_file": "research/feasibility/items/arena-9601857.json",
+   "notes": "Research trace: 72 frames at 33 fps, monochrome with 3 grey levels, strokes ~1.8 px, motion 'pulse' (the slider changes). TRAP: it reports 24 five-line staves: those are the tiny text rows, not a score; ignore. Slider values on screen: COLUMNWIDTH 600, ROWS 27 then 57, LETTERHOLDER 150, SLOPEFACTOR 0.50 then 0.47, TRACKING 0.30, LETSTROKE 1.50.",
+   "wave": null,
+   "order": 15
+  },
+  {
+   "id": "arena-9602196",
+   "dir": "collection/arena/tools-for-generative-design/9602196-silence",
+   "kind": "gif",
+   "family": "editorial-poster",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter",
+    "signal & glitch"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Screen recording of a type tool (720x720, 120 frames at 33 fps): on black, SILENCE in bold white sans capitals rises diagonally; SIL stays clean while the later letters tear into ragged, displaced noise; blue sliders at the top and bottom, a cursor dragging them.",
+   "process": "A noise displacement ramps along the word, zero at the first letter and full at the last, so the word comes apart as it is read, re-tearing each time a slider moves.",
+   "systems": [
+    "glyphs: SILENCE (Bahnschrift Bold or Segoe UI Bold stand-in) with output 'distance' into a layer @word, set horizontally",
+    "finish system on @word: warp (field noise, high amp and freq so letters fold into slivers, window starting at the L so only the end is pushed, time on keys to re-tear at each drag) into @torn",
+    "image system: @torn turned about -50 deg into place",
+    "or a shader system (inline): displacement = ramp(along the word) * stepped noise, then a threshold of the distance",
+    "shape: the blue slider tracks, fills and knobs; a cursor arrow",
+    "display flat"
+   ],
+   "start_from": [
+    "letters-yep-okay"
+   ],
+   "missing": [
+    "warp-mask",
+    "blocky-displace"
+   ],
+   "blocker": "the tear's character: smooth noise folds into slivers, the original breaks into blocky shards",
+   "verdict_file": "research/feasibility/items/arena-9602196.json",
+   "notes": "Research trace: 120 frames at 33 fps, two tones #000/#fefefe plus anti-aliasing, motion 'flow' with no drift. TRAP: the trace reports 13 five-line staves: torn letter shards, not a score; ignore. The word itself never moves; only the torn end changes when a slider is dragged: hold the noise between drags (keys with step interp on time).",
+   "wave": null,
+   "order": 16
+  },
+  {
+   "id": "arena-1791823",
+   "dir": "collection/arena/early-ascii-art-in-brooklyn-daily-eagle-1873-74/1791823-screen-shot-2018-02-20-at-6-32-15-pm-png",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter",
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 56.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Screenshot of an 1873 newspaper page (2038x2256): four ad columns of repeated lines where LEMON, VANILLA, STRAWBERRY, CHOCOLATE slide down in diagonal ramps, TEN THOUSAND and 10,000 stack into a narrow tower, and pillars of BLACK, DRESS, IRON face pillars of SILKS, GOODS, GRENADINES across a centred column.",
+   "process": "A compositor repeats each line of an ad several times and places the copies by a rule per block (ramp, centred tower, edge pillar), so a two-word name split to the column's edges pairs across the prices between.",
+   "systems": [
+    "shape: the heavy rules under the dateline, column rules, short centred rules between lines",
+    "glyphs (Times New Roman Bold stand-in with grow): dateline, column heads, initials",
+    "glyphs: about 40 blocks of repeated lines (text, count, start, step, pitch) generated by a short node script into one system per block",
+    "post: blur 0.8 (microfilm softness), paper with dry for uneven ink",
+    "display flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "page-of-text",
+    "glyph-line-formulas",
+    "typeface-missing"
+   ],
+   "blocker": "authoring volume: many distinct repeated phrases, each block measured",
+   "verdict_file": "research/feasibility/items/arena-1791823.json",
+   "notes": "Same page family as arena-1791822 (use its trace numbers: soft edges sigma ~1.4, monochrome, no grain). Do the ramps, the TEN THOUSAND tower and the edge pillars first: they carry the look; the plain centred lines can be stand-ins. The right edge is cropped text.",
+   "wave": null,
+   "order": 17
+  },
+  {
+   "id": "arena-3998058",
+   "dir": "collection/arena/generative-typography-zrglr21ms6a/3998058-3c67dc3bbae00f534309f9cf5004c8e0-jpg",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter"
+   ],
+   "verdict": "partly",
+   "expected": 50.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Photo (530x353) of a printed sheet seen at a steep angle: a grid of small black dots on white, and lowercase letters built from larger marks, green circles and red and blue diamonds, overlapping out of register and turning near-black where they stack; marks shrink toward each letter's edge.",
+   "process": "Each letter is printed three times on one dot grid, green circles, red diamonds and blue diamonds, each pass off-register and sized by the depth inside the letter, so overlapping inks multiply to black and the edges split into colour.",
+   "systems": [
+    "glyphs: the letters (a blocky stand-in face) as distance layers @a",
+    "shader system: the dot grid, then per ink pass a mark per cell (circle or diamond via #include <shapes>) whose size follows -d inside the letter, each pass with its own offset, inks multiplied",
+    "shader system (inline): the flat sheet layer sampled through a perspective homography for the photographed angle, a soft fold at the lower right, a little light falloff",
+    "display flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "mark-grid-from-mask",
+    "layer-perspective",
+    "letter-bitmap-transcription"
+   ],
+   "blocker": "two hand-written shaders (marks from a mask, the perspective of the photographed sheet)",
+   "verdict_file": "research/feasibility/items/arena-3998058.json",
+   "notes": "Small, oblique, photographed: the comparer will weigh the perspective's dot-grid convergence and the colour blobs' placement. Overlaps go near-black (multiply of red, green and blue inks), not grey. The near edge of the sheet is lower left; the dots shrink toward the top right.",
+   "wave": null,
+   "order": 18
+  },
+  {
+   "id": "arena-3998071",
+   "dir": "collection/arena/generative-typography-zrglr21ms6a/3998071-df02ed82a078d522ffad79d9dbc387e3-jpg",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter",
+    "op & warp"
+   ],
+   "verdict": "partly",
+   "expected": 50.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Poster (1200x1680): GEN-, ERATIVE, TYPOG-, RAPHY in four rows of white block capitals on black; inside each letter, patches of tiny white squares curl out into swirling dotted sheets and moire ripples while the rest stays flat; a caption top left and a Processing code listing top right.",
+   "process": "Each letter image is rebuilt as one tiny square per pixel and every square is pushed toward a perspective camera by its pixel's brightness, so patches of the letters lift and curl into sheets of squares whose grid beats into moire.",
+   "systems": [
+    "glyphs: the four lines (Arial Black stand-in) into a layer @caps; a shader layer @height of brightness patterns (rings, gradients) inside the letters",
+    "particles: texture emitter on @caps, one particle per 2-3 px cell with storeHome, shade square, screenSpace size ~1, an inline update rule setting pos.z from @height (the lift), a perspective camera at the poster's centre",
+    "glyphs (small Consolas / Arial): the caption and the code listing on measured boxes",
+    "display flat"
+   ],
+   "start_from": [
+    "smoke-ball"
+   ],
+   "missing": [
+    "heightfield-lift",
+    "generative-seed-match",
+    "typeface-missing"
+   ],
+   "blocker": "the curls are generated from unseen source images: only the family of shapes is reachable",
+   "verdict_file": "research/feasibility/items/arena-3998071.json",
+   "notes": "The code listing in the corner tells the process: one rect per pixel, translate z = mouseX / width * brightness, P3D perspective. The flat parts of each letter show the square grid as a light grey texture: particles at a 2-3 px pitch, not a solid fill. The code text is legible at full size: type it, it is the caption.",
+   "wave": null,
+   "order": 19
+  },
+  {
+   "id": "arena-1791820",
+   "dir": "collection/arena/early-ascii-art-in-brooklyn-daily-eagle-1873-74/1791820-screen-shot-2018-02-20-at-6-49-02-pm-png",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter",
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 48.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Screenshot of an 1873 front page (3000x1618): masthead, dateline, and five FREDERICK LOESER & CO. columns each holding a giant L built from small Ls, a centre spine of short rules, sparse small lines and one word built of small letters (SILKS, KID, BERLIN, BEAD, LACES), between columns of dense text.",
+   "process": "One ad template (a giant initial set from small copies of itself, a dashed centre spine, a built product word) is set five times side by side with only the word swapped, so the page reads as five banners.",
+   "systems": [
+    "shape: column rules, the double rules under the masthead, the centre spines as stacks of short boxes",
+    "glyphs (Times New Roman Bold stand-in): masthead, dateline, the ad headers and small centred lines on measured boxes",
+    "glyphs (monospaced placement): each giant L and each built word as ASCII-art lines of its own small capital",
+    "glyphs: the left and right text columns as stand-in lines at the measured pitch",
+    "post: paper (white, slight grey speckle)",
+    "display flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "page-of-text",
+    "mark-grid-from-mask",
+    "typeface-missing"
+   ],
+   "blocker": "the template columns are reachable; the surrounding text is content",
+   "verdict_file": "research/feasibility/items/arena-1791820.json",
+   "notes": "Build one LOESER column as a group (a layer) and repeat it four times with the word swapped: the move is the repetition. Built words differ in width (KID vs BERLIN), so set each word's letter cells on the measured row. Grey speckle is light; no paper colour.",
+   "wave": null,
+   "order": 20
+  },
+  {
+   "id": "arena-9601242",
+   "dir": "collection/arena/tools-for-generative-design/9601242-yep-okay",
+   "kind": "gif",
+   "family": "type-ascii",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter",
+    "op & warp"
+   ],
+   "verdict": "partly",
+   "expected": 46.0,
+   "confidence": "high",
+   "level": "recipe",
+   "what": "Screen recording of a warp tool (720x720): YEP. OKAY! in seven rows of heavy white capitals on a blue square between two thin sliders; the block starts flat, then letters bulge, twist and narrow into blades while red striped echo outlines ripple out from every letter.",
+   "process": "A flat block of repeated words is twisted row by row like ribbons while each letter's history is echoed outward in red and blue stripes, so the distortion leaves contour ripples in the gaps.",
+   "systems": [
+    "recipe letters-yep-okay as is: glyphs (Segoe UI Black, box [99, 106, 646, 620]) with output 'distance' into @text, one warp step (noise, amp riding a keys driver) with echo (32 copies, red and blue bands), the slider UI as a shader layer",
+    "alternative for the ribbon look: text3d deform twist with side.stripes (sketches/demo/letters-twist), which narrows rows into spindles"
+   ],
+   "start_from": [
+    "letters-yep-okay",
+    "yep-okay-warp"
+   ],
+   "missing": [
+    "ribbon-twist"
+   ],
+   "blocker": "ribbon-twist: the noise warp swirls where the original twists",
+   "verdict_file": "research/feasibility/items/arena-9601242.json",
+   "notes": "This is the type-as-matter calibration reference: measured 45 (0.834) on the first try and 45 again (0.826) with letters-yep-okay. A rebuild from the recipe lands at 45-48. The fine red stripes everywhere read dark purple at a distance: keep band at 2 and copies at 32.",
+   "wave": null,
+   "order": 21
+  },
+  {
+   "id": "arena-3998069",
+   "dir": "collection/arena/generative-typography-zrglr21ms6a/3998069-2638204097-403e3261a3-b-jpg",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter"
+   ],
+   "verdict": "partly",
+   "expected": 45.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Screenshot of a type tool (1024x640): two rows of white capitals on black, each built from flat segments that trail long translucent white-to-black wedges down-right at one angle; blue slider bars labelled SEGMENTE, TRANSPARENZ, GRADZAHL, STROKES, VERZCALLBACK top left and EINS, ZWEI, DREI top right.",
+   "process": "Every flat segment of each capital is swept down-right at one shared angle into a translucent wedge that fades to black, and the wedges add where they overlap, so the words turn into beams.",
+   "systems": [
+    "shape: per letter segment a swept quad (the segment's two ends plus the same ends moved by the sweep vector), fill linear gradient white to black along the sweep, blend add, opacity ~0.6",
+    "or glyphs (a segmented stand-in face) into a layer, then post drag (mode mean, angle about 315, length 250) for the trails (soft, loses the hard wedge sides)",
+    "shape + glyphs (Consolas, small): the slider bars, their values and labels",
+    "display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels",
+    "noise-smear"
+   ],
+   "missing": [
+    "mask-sweep-extrude",
+    "letter-segment-geometry"
+   ],
+   "blocker": "the sweep per segment: either a hand-measured polygon list or a soft drag that misses the hard wedges",
+   "verdict_file": "research/feasibility/items/arena-3998069.json",
+   "notes": "Overlapping wedges brighten (additive), single ones are grey: keep per-wedge opacity below 1. The sweep angle is the same everywhere (measure one wedge edge). The sliders read 0.0, 0.15, 0.0, 0.0, 216.66 and 255.0 x3: set them as glyph text on measured boxes.",
+   "wave": null,
+   "order": 22
+  },
+  {
+   "id": "arena-3360125",
+   "dir": "collection/arena/1-bit-animations/3360125-tumblr-omjtc4eobu1vyt62no1-1280-gif",
+   "kind": "gif",
+   "family": "line-geometry",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter",
+    "flat editorial"
+   ],
+   "verdict": "partly",
+   "expected": 40.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "36 Days of Type slideshow (750x750, 26 frames at 2.5 fps): one letter per frame on white, each drafted as a different isometric object in black solids with thin edge lines: an impossible woven A, a B block with inset panels, an N between brackets, a folded-plate X, an I-beam, a ball with rods.",
+   "process": "One drafting style holds (isometric, black faces, hairline edges) while every letter is built from a different machine part, cut one to the next.",
+   "systems": [
+    "shape: per frame the letter's faces as black polygons and its edges as thin white or black polylines (vertices measured), one layer per letter",
+    "a `visible` driver per letter layer (step keys at 0.4 s) for the cut",
+    "gamma srgb, display flat (two colours)"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "flat-vector-trace",
+    "letter-object-design"
+   ],
+   "blocker": "authoring volume: 26 different drawings, each a design of its own",
+   "verdict_file": "research/feasibility/items/arena-3360125.json",
+   "notes": "Research trace: 26 frames at 2.5 fps (a 10.4 s slideshow), two colours #fff/#000, motion 'flicker' (it is a cut per frame, not noise). Edge lines are 1 px white over black faces and black over white. A vectorizer would make this near 85: the drawings are pure flat polygons.",
+   "wave": null,
+   "order": 23
+  },
+  {
+   "id": "arena-1791813",
+   "dir": "collection/arena/early-ascii-art-in-brooklyn-daily-eagle-1873-74/1791813-the-brooklyn-daily-eagle-sat-nov-1-1873",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter",
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 38.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Scan of a whole 1873 newspaper ad page (6722x8515): nine ruled columns of small type where giant capitals are built from rows of small letters (LACE, CORSET, PANIC), and three middle columns repeat lines like CHARLES H. SPURGEON while sharing huge letters that spell TALMAGE and SPURGEON AND BONAR across their rules.",
+   "process": "A compositor sets lines of small type and spaces so that the lit cells of each line build a giant letter, repeats the same filler lines in neighbouring ads, and lets one name run across the column rules.",
+   "systems": [
+    "shape: the column rules and the page's top rules",
+    "glyphs (Times New Roman stand-in, mono-width spacing): every ad as multi-line text in its measured column box; the giant letters as lines of their own small letter with spaces (ASCII-art text), one glyphs item per letter block",
+    "post: paper (white page, grey speckle, slight skew and uneven ink)",
+    "display flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "page-of-text",
+    "mark-grid-from-mask",
+    "typeface-missing"
+   ],
+   "blocker": "the page is mostly text content: dozens of ads to typeset or stand in",
+   "verdict_file": "research/feasibility/items/arena-1791813.json",
+   "notes": "Mostly not recreation material at full fidelity: it is a page of text whose idea is the cross-column name. A build should crop to the three middle columns (TALMAGE / SPURGEON AND BONAR) if the brief allows; at the full page the column texture and the giant letters carry the look. The scan is 6722x8515: work at a reduced size and keep the line pitch.",
+   "wave": null,
+   "order": 24
+  },
+  {
+   "id": "arena-1791860",
+   "dir": "collection/arena/early-ascii-art-in-brooklyn-daily-eagle-1873-74/1791860-the-brooklyn-daily-eagle-wed-jun-3-1874",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "type as matter",
+   "vibes": [
+    "type as matter",
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 35.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Scan of an 1874 front page (6766x8605): under THE BROOKLYN DAILY EAGLE masthead, five dry-goods columns spell KINZEY in letters built from small type, three times taller than the masthead, over a row 767 & 769 BROADWAY & EAST 9TH ST. that runs on from VOSS' in the next ad; the rest is dense columns of small type.",
+   "process": "An advertiser has its name set from rows of small type across five front-page columns, so letters built of type outsize the masthead without one piece of display type.",
+   "systems": [
+    "shape: column rules and the masthead's rules",
+    "glyphs (Times New Roman Bold stand-in): masthead and dateline on measured boxes",
+    "glyphs: KINZEY and the address row as ASCII-art lines of small capitals (one block per letter)",
+    "glyphs: stand-in lines of small type filling every other column box at the measured pitch",
+    "post: paper (white, grey speckle), slight blur",
+    "display flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "page-of-text",
+    "mark-grid-from-mask",
+    "typeface-missing"
+   ],
+   "blocker": "the page is mostly body text: the KINZEY move is a small share of the picture",
+   "verdict_file": "research/feasibility/items/arena-1791860.json",
+   "notes": "Close to not recreation material: a page of text whose idea (KINZEY out-sizing the masthead) is reachable but small in area. If the brief allows, crop to the masthead and the KINZEY band; at full page, stand-in text texture at the right pitch and darkness is what the eye compares.",
+   "wave": null,
+   "order": 25
+  }
+ ]
+}

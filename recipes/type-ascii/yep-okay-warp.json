@@ -110,6 +110,8 @@
   "vibe": [
    "type as matter"
   ],
+  "origin": "foundation",
+  "by": "build 2026-11-04",
   "reference": "arena-9601242",
   "note": "Kinetic warped type with an echo stack: a glyphs system draws the set text into a layer; one shader system samples that layer through a noise warp (amp rides a keys driver, windowed to the text block so the block stays put) and stacks `copies` earlier-time samples behind it in alternating colours, so the warp's history reads as contour stripes; fwidth re-sharpens the magnified coverage so warped edges stay vector-crisp. Frame 0 is a facsimile; the warped phase has the ingredients but not the original's deformation (the source looks like a 3D twist of each row with a sliced extrusion: spines of mirrored letters and fishbone chevrons, which a 2D noise warp only approximates). Change: text, font, box, the colours in fs, amp/fx/fy/ax/ay for the warp's character, lag x copies for the echo depth, band for stripe width.",
   "verified": "2026-11-04",

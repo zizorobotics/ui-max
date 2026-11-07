@@ -1,0 +1,1428 @@
+{
+ "vibe": "1-bit & stipple",
+ "slug": "1-bit-stipple",
+ "count": 40,
+ "wave1": [
+  "arena-32412179",
+  "arena-5152579",
+  "arena-2034792"
+ ],
+ "verdicts": {
+  "now": 9,
+  "close": 14,
+  "partly": 15,
+  "not-yet": 2
+ },
+ "mean_expected": 60.9,
+ "items": [
+  {
+   "id": "arena-32412179",
+   "dir": "collection/arena/demoscene-logos/32412179-snork2-png",
+   "kind": "image",
+   "family": "chrome-logo",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "type as matter"
+   ],
+   "verdict": "now",
+   "expected": 90.0,
+   "confidence": "medium",
+   "level": "values",
+   "what": "a demoscene pixel logo, 'SNORK' in tall melting light-grey letters on black, one colour only, folds and drips cut as thin black slits, the lower third empty (640 x 512, Amiga screen)",
+   "process": "a pixel artist draws melting letters in one colour on a low-resolution screen and carves every fold as a one-pixel slit of background through the shape",
+   "systems": [
+    "pixels (the logo transcribed with pixelgrid.py: rows or runs per art row, ink #e0e0e0-ish on black)",
+    "pixelScale if the art pixels are 1 x 2 (Amiga interlace)",
+    "display flat, onebit"
+   ],
+   "start_from": [
+    "house-props-doc"
+   ],
+   "missing": [
+    "pixelgrid-to-doc",
+    "fluent-letterforms"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-32412179.json",
+   "notes": "Pixel art: transcribe, don't redraw (the house sheet went to 0 pixels different this way). Check the art pixel size and aspect first (pixelgrid.py reports k and phase); the exact grey of the ink with boxes.py colours. Recreation is near exact; drawing melting letters from scratch would fall to ~35.",
+   "wave": 1,
+   "order": 1
+  },
+  {
+   "id": "arena-5152579",
+   "dir": "collection/arena/patterns-dithering/5152579-2012-07-01-00h36-nicolas-boillot",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "colour bloom"
+   ],
+   "verdict": "close",
+   "expected": 64.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "a fixed fine lattice of tiny pixel crosses over churning blotches of red, green, blue, ochre and pink; the whole field swings from mottled to ochre and back while the weave never moves (25 frames, 80 ms)",
+   "process": "a colour field churned by evolving noise is seen through a locked woven screen, so the motion is only hue moving through a grid that stays still",
+   "systems": [
+    "shader system: a multi-hue field from two or three fbm layers evolving over the loop, with a keyed overall shift toward ochre and dark",
+    "shader system: the weave mask (X crosses on a 45-deg lattice of 5.25 px), multiplied over the field",
+    "post: errorDiffuse mono 0 kernel bayer levels 2-3 (per-channel coarse colour dither), or amiga with a measured palette",
+    "display tonemap none"
+   ],
+   "start_from": [],
+   "missing": [
+    "weave-screen",
+    "palette-keys"
+   ],
+   "blocker": "the weave is inline WGSL; the churn is free noise, which the eye accepts",
+   "verdict_file": "research/feasibility/items/arena-5152579.json",
+   "notes": "Trace: 25 frames at 80 ms, full colour, screen cell 5.25, flicker (frames jump). Build it together with 5152578: one weave shader, two fields. Blotch placement is free; the hue swing over the loop is what reads.",
+   "wave": 1,
+   "order": 2
+  },
+  {
+   "id": "arena-2034792",
+   "dir": "collection/arena/1-bit-animations/2034792-bison-gif",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 58.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "a 19th-century engraving of a bison, head down; copies of it are pulled upward into tall hatched peaks, overlapping side by side, until the animal is a jagged ridge with heads and hooves along the bottom (306 frames, 25 fps)",
+   "process": "an engraving used as terrain: copies of the print are stretched upward column by column under a peak profile that grows, so the hatching streaks into rock faces",
+   "systems": [
+    "image (the engraving) into a layer, plus mirrored and offset copies as image systems",
+    "post: drag mode strands angle 90 masked by a growing peaks layer (shape polygon with keyed heights), or a shader system stretching uv.y per column under a keyed profile",
+    "threshold or onebit to keep it two-tone",
+    "display flat"
+   ],
+   "start_from": [
+    "noise-smear"
+   ],
+   "missing": [
+    "photo-content",
+    "image-stretch-profile"
+   ],
+   "blocker": "the subject is a specific engraving; with frame 001 as the source the rest is one stretch shader and its timing",
+   "verdict_file": "research/feasibility/items/arena-2034792.json",
+   "notes": "Frame 001 is the bare engraving, the source for everything. Trace: 306 frames at 25 fps, no loop found, labelled flicker (the hatching shimmers as it stretches). Peaks arrive one copy at a time; read their x positions and heights off frames 5, 8 and 13.",
+   "wave": 1,
+   "order": 3
+  },
+  {
+   "id": "arena-4351192",
+   "dir": "collection/arena/1-bit-pixel-art/4351192-1-bit-pixel-art-by-zingot",
+   "kind": "image",
+   "family": "pixel-1bit",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "chrome & bevel"
+   ],
+   "verdict": "now",
+   "expected": 88.0,
+   "confidence": "medium",
+   "level": "values",
+   "what": "a 1-bit game title screen: a spiky extruded logo with dithered faces over a nebula of ordered-dither clouds, ridged metal pipes and bullet-tipped pillars, a riveted 'START GAME' button, 'ZiNGOT' and 'www.zingot.com' below",
+   "process": "a pixel artist draws a title screen in one bit at ~400 x 225, faking every grey (clouds, metal sheen, bevels) with ordered dither, shown at 3x",
+   "systems": [
+    "pixels (the whole screen transcribed with pixelgrid.py, k ~3, ink #fff on #000; or the clouds as a where rule over bayer and the rest as runs)",
+    "display flat, onebit"
+   ],
+   "start_from": [
+    "house-props-doc"
+   ],
+   "missing": [
+    "pixelgrid-to-doc",
+    "jpeg-1bit-cleanup"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-4351192.json",
+   "notes": "Transcription, as the house sheet was: check k and phase with pixelgrid.py first (1200 = 400 x 3 if the art is 400 wide). The dithered clouds are where a misread grid shows most; sample cell means. Saying the clouds as a rule would lose their shapes.",
+   "wave": null,
+   "order": 4
+  },
+  {
+   "id": "arena-14871647",
+   "dir": "collection/arena/1-bit-animations/14871647-mwrc-dither-gif",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple"
+   ],
+   "verdict": "now",
+   "expected": 86.0,
+   "confidence": "high",
+   "level": "recipe",
+   "what": "a chunky 8x8-Bayer-dithered torus turning once about its vertical axis, black on putty grey, 54 frames",
+   "process": "a torus lit from the lower left is raymarched at ~77 px across, then screened through an 8x8 Bayer lattice and enlarged so each cell is 7-9 px",
+   "systems": [
+    "shader (raymarched torus, one light, no ambient)",
+    "post: errorDiffuse kernel bayer scale 7.79 ink #000 paper #b4ae9e",
+    "post: blur 0.25",
+    "display: tonemap none, dither 0"
+   ],
+   "start_from": [
+    "dither-ring"
+   ],
+   "missing": [
+    "upscale-softness",
+    "light-fit"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-14871647.json",
+   "notes": "This is the dither-ring recipe's own reference (verified 0.865; region 0.70). Reuse it as is; tune only the light vector and the start phase against frames 1, 7 and 14 (the slit). Keep display tonemap none and dither 0; drop the blur for a pure two-colour gif.",
+   "wave": null,
+   "order": 5
+  },
+  {
+   "id": "arena-5966399",
+   "dir": "collection/arena/1-bit-animations/5966399-1854222ed9f0a9e872b2f8d1da655184-gif",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple"
+   ],
+   "verdict": "now",
+   "expected": 84.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "a thick ring of near-black 1 px specks on pale grey with soft grainy edges; one arc of it thins to a loose spray and that thin arc travels round until the ring closes, then opens again (17 frames, 100 ms)",
+   "process": "a soft ring of tone, thinned along one travelling arc, is thresholded through white noise so density alone draws the form",
+   "systems": [
+    "shader system: tone = a ring (radius ~240, width ~120, gaussian falloff at both edges) times an angular dip whose angle and depth are keyed over the loop",
+    "finish: errorDiffuse kernel random (or bluenoise), scale 1, ink #171717 paper #e8e8e8, animate 1 (a new grain each frame)",
+    "fps 10, loop 17",
+    "display tonemap none, dither 0"
+   ],
+   "start_from": [
+    "dither-ring"
+   ],
+   "missing": [
+    "wave-profile-fit"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-5966399.json",
+   "notes": "Calibration trio item. Trace: exact two colours #e8e8e8 / #171717, hard 0.8 px edges, 17 frames at 100 ms, pulse. Grain is white noise (clumps), not blue noise: try random first. If the reference's specks hold still between frames, use animate 0.",
+   "wave": null,
+   "order": 6
+  },
+  {
+   "id": "arena-1240482",
+   "dir": "collection/arena/analogue-glitch/1240482-petre-struycken-computerstructuur-4a-jpg",
+   "kind": "image",
+   "family": "dither-1bit",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "op & warp"
+   ],
+   "verdict": "now",
+   "expected": 82.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "a photo of Struycken's Computerstructuur 4A: a ~52 x 52 grid of black and white cells, white dashes in black at left, a lattice of single black squares at right, diagonal stair-steps between",
+   "process": "a program sets each cell of a fixed square grid black or white by a left-to-right tone with neighbour rules, painted flat on a panel and photographed",
+   "systems": [
+    "pixels (the cell grid as rows, ~24.6 px per cell, transcribed)",
+    "shader or paper light (the photo's grey cast, the dark strip down the left edge, slight falloff)",
+    "display flat"
+   ],
+   "start_from": [
+    "house-props-doc"
+   ],
+   "missing": [
+    "fractional-grid-reader",
+    "photo-cast"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-1240482.json",
+   "notes": "Transcribe, do not invent: a rule-made grid lands at ~55 (right family, wrong steps). Without a fractional pitch in pixelgrid.py a 10-line sampler at measured cell centres does it; check the lattice on the right (every other cell) to find the phase. The pixels sprite scale is the cell pitch; if it must be whole, draw at 1 px per cell and enlarge with an image system.",
+   "wave": null,
+   "order": 7
+  },
+  {
+   "id": "arena-250298",
+   "dir": "collection/arena/1-bit-animations/250298-tumblr-n48579bm7t1r2geqjo1-500-gif",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple"
+   ],
+   "verdict": "now",
+   "expected": 82.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "about 1,100 fixed black dots scattered evenly on light grey; a ring wave from the centre swells them into overlapping discs until black floods the frame, then a white hole opens at the centre and spreads (64 frames, 30 ms)",
+   "process": "dots that never move, each growing and shrinking with a radial wave of tone that travels outward, so an even stipple floods to solid and drains",
+   "systems": [
+    "shader system: tone = a radial wave of (distance from centre - speed x phase) into a layer",
+    "finish: stipple from that layer, spacing ~15 px, minSize ~1.5, size ~20 (discs overlap), gamma 0 so every dot stays present, jitter 0.85, animate 0, ink #202020 paper #f0f0f0",
+    "display flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "wave-profile-fit"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-250298.json",
+   "notes": "Trace: 64 frames at 33 fps, loop 63, pulse +-91 %, two tones #f0f0f0 / #202020 with anti-aliased edges, ~1,115 dots, median 5 px. Stipple drops dots whose rank beats the darkness; gamma 0 (pow(d, 0) = 1) keeps all of them and lets size alone follow the wave. Dot positions will differ (seeded), which the eye forgives. Alternatively strokes dots with x, y in a per table and a width formula.",
+   "wave": null,
+   "order": 8
+  },
+  {
+   "id": "arena-1205216",
+   "dir": "collection/arena/diagrams-of-thought/1205216-screen-shot-2017-08-19-at-4-48-39-pm-png",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "paper & ink"
+   ],
+   "verdict": "now",
+   "expected": 80.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "a scanned journal figure: an isometric folded corner whose two outer faces are ruled into eight boards, one inner face in fine vertical hatching with a black wedge at its foot, and a four-line serif caption",
+   "process": "a pen-and-ruler isometric drawing with one face screened grey by fine parallel lines, printed in a journal and scanned",
+   "systems": [
+    "strokes (outline and board lines as paths, width ~1 px, gamma srgb)",
+    "strokes generate hatch clipped to the inner-face polygon (angle 90, spacing ~1.6 px)",
+    "shape polygon (the black wedge)",
+    "glyphs, an old-style serif stand-in fitted per caption line box",
+    "display flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "typeface-missing",
+    "scan-softness"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-1205216.json",
+   "notes": "Small (310 x 418) and almost all straight lines: take every corner with boxes.py (line h|v gives sub-pixel edges). The grey face is a line screen, not a flat grey: hatch it, or it loses the scan's texture. Caption x-height is ~6 px: printed type, so glyphs on line boxes, not handwriting capture.",
+   "wave": null,
+   "order": 9
+  },
+  {
+   "id": "arena-1528603",
+   "dir": "collection/arena/effects-dithering-halftone/1528603-dither-gif",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple"
+   ],
+   "verdict": "now",
+   "expected": 80.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "a grey photo of the head of Michelangelo's David being error-diffused to 1 bit top to bottom: a hard line sweeps down, specks above, the untouched photo below, then the frame holds dithered (25 frames, 150 ms, first and last held 300 ms)",
+   "process": "an error-diffusion scan shown mid-pass: the photo is dithered in reading order and each frame reveals the rows done so far over the grey original",
+   "systems": [
+    "image (the photo) into a layer",
+    "finish: errorDiffuse kernel atkinson or floyd, scale 1, curve/exposure for the bleached highlights, into the image",
+    "image system over it showing only the rows below the sweep (rect y and crop v0 driven by keys over the 25 frames)",
+    "fps 6.67, loop 25 with the 300 ms holds as keys",
+    "display tonemap none, dither 0"
+   ],
+   "start_from": [
+    "dither-ring"
+   ],
+   "missing": [
+    "dither-kernel-fit",
+    "layer-wipe"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-1528603.json",
+   "notes": "The photo is in the reference itself: frame 001 is the grey original with only the top rows dithered, and those rows are above the line in every later frame, so frame 001 is a complete source. If a build may not take its source from the reference's own frames, this drops to photo-content (~35 with a stand-in statue). Error diffusion is causal, so the dithered rows never change once the line has passed: use tile 0 on the full photo.",
+   "wave": null,
+   "order": 10
+  },
+  {
+   "id": "arena-1873825",
+   "dir": "collection/arena/patterns-dithering/1873825-speckled-tao-png",
+   "kind": "image",
+   "family": "chroma-field",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple"
+   ],
+   "verdict": "now",
+   "expected": 80.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "a yin-yang with no S-curve: a black-outlined disc screened by a halftone running diagonally from solid black at left to white at right, keeping only the white dot top left and the black dot bottom right",
+   "process": "a linear grey ramp inside a disc is printed through an AM dot screen, then the two eyes and the ink outline are laid on solid",
+   "systems": [
+    "shape circle with a linear gradient fill (black to white, ~20 deg off horizontal) into a layer",
+    "finish: halftone cell 8.26 angle -0.31 rad from that layer into the image",
+    "shape: black disc behind, offset a few px left, so the outline is a crescent thicker at the right; white and black eye circles on top",
+    "display flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "halftone-solid"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-1873825.json",
+   "notes": "Trace: screen 8.26 px at -18 deg (or 11.68 at 0.47 rad if the dots sit on the diagonals; check by eye). Ignore its 'five-line staves' (a halftone false positive). Until halftone closes, an inline shader with a spot function is a 15-line fix; or clip the solid-black end with a second ramp threshold.",
+   "wave": null,
+   "order": 11
+  },
+  {
+   "id": "arena-1055189",
+   "dir": "collection/arena/graphic-scores-and-experimental-notation/1055189-rudolf-laban-1879-1958",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 72.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "a Labanotation sheet: two framed blocks of three rows x 15 columns, each column a flag or notched block, a tall bar and a split diamond, filled solid, hatched or dotted, under two lines of mono capitals",
+   "process": "a printed score: each column is one movement sign set from a small kit (outline for direction, fill for level), stamped along ruled rows inside drawn frames",
+   "systems": [
+    "shape (frames, double rules, solid blocks, outlined bars, triangles and split diamonds as polygons, centre dots)",
+    "strokes generate hatch clipped to each hatched polygon (angle 45, spacing ~3 px)",
+    "glyphs or strokes text architect for SITE MOVEMENT INSTRUCTIONS / DURATION : 90 SECONDS on measured boxes",
+    "display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "notation-transcription",
+    "typeface-missing"
+   ],
+   "blocker": "transcribing 90 columns of signs by hand in 30 minutes; the drawing kit itself is all there",
+   "verdict_file": "research/feasibility/items/arena-1055189.json",
+   "notes": "Everything is exact flat geometry: measure the frame rects, the column pitch (~44 px) and one sign of each kind with boxes.py, then generate the 270 shapes from a per-column string table with a small script. Hatching is the strokes hatch generator clipped to the polygon, not a shape fill (shapes have no pattern fill). A wrong sign here and there costs little by eye; a random sequence costs about 10.",
+   "wave": null,
+   "order": 12
+  },
+  {
+   "id": "arena-4351199",
+   "dir": "collection/arena/1-bit-pixel-art/4351199-return-of-the-obra-dinn-title-screen-by",
+   "kind": "gif",
+   "family": "pixel-1bit",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "pixel craft"
+   ],
+   "verdict": "close",
+   "expected": 72.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "the Return of the Obra Dinn title screen in 1 bit on a 2 px grid: a full moon over bands of ordered-dither cloud brightening toward the horizon, 'Return of the' in white and 'Obra Dinn' in black blackletter, a small ship on the horizon over a black sea split by a column of flickering white reflection streaks (120 frames, 10 fps)",
+   "process": "a moonlit scene rendered at 640 x 360 through an ordered dither: clouds drift slowly as tone under the screen, and the sea is left black but for broken horizontal glints that are re-thrown every frame",
+   "systems": [
+    "pixels (moon, title lettering, ship, horizon: transcribed with pixelgrid.py at k 2)",
+    "shader system: cloud bands as drifting anisotropic fbm (stretched in x, brighter toward the horizon), tone only",
+    "finish: errorDiffuse kernel bayer scale 2 on the cloud layer",
+    "shader system: reflection streaks, per row a hashed run length and offset re-seeded with u32(F.frame), widening toward the viewer, dithered ends",
+    "fps 10, loop 120",
+    "display tonemap none, dither 0"
+   ],
+   "start_from": [
+    "house-props-doc",
+    "dither-ring"
+   ],
+   "missing": [
+    "cloud-layout",
+    "pixelgrid-to-doc"
+   ],
+   "blocker": "the clouds are half the frame and their shapes are the reference's own; the rest is exact or procedural",
+   "verdict_file": "research/feasibility/items/arena-4351199.json",
+   "notes": "Calibration role 'hard'. Trace: 1-bit, 2 px grid at (0, 0), 120 frames at 10 fps, flow. The title and moon never move: transcribe once. Streaks: white runs on black whose lengths flicker each frame, longest near the horizon centre, broken by dither at their ends.",
+   "wave": null,
+   "order": 13
+  },
+  {
+   "id": "arena-1240483",
+   "dir": "collection/arena/analogue-glitch/1240483-white-flower-agnes-martin-1960-jpg",
+   "kind": "image",
+   "family": "glitch-signal",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "signal & glitch"
+   ],
+   "verdict": "close",
+   "expected": 70.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "a photo of Agnes Martin's White Flower: a dark umber square covered, inside a thin margin, by a hand-painted grid of hundreds of tiny white dashes, with faint darker and lighter patches",
+   "process": "a brush lays one small white mark in every cell of a pencil grid over an umber ground, each mark slipping a little, and the ground's uneven wash shows through",
+   "systems": [
+    "shader ground (umber with low-frequency fbm patches and a canvas weave)",
+    "strokes generate grid or dots per cell (short white dashes, tremor, jitter, opacity per mark from noise)",
+    "shape (the thin light frame and margin)",
+    "post: blur 0.4 (the photo's softness)",
+    "display flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "canvas-ground",
+    "tiny-marks"
+   ],
+   "blocker": "the reference is only 400 px, so the marks and their slips are near the resolution limit; a bot matches the texture, not each mark",
+   "verdict_file": "research/feasibility/items/arena-1240483.json",
+   "notes": "Measure the grid pitch first (columns and rows differ); the faint patches are the main visual event, so fit them with a blurred fbm and compare the region map. White marks are not pure white: opacity 0.5-0.8 over the umber. Not 1-bit at all despite the vibe tag.",
+   "wave": null,
+   "order": 14
+  },
+  {
+   "id": "arena-5152539",
+   "dir": "collection/arena/patterns-dithering/5152539-2013-06-28-22h00-nicolas-boillot",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "op & warp"
+   ],
+   "verdict": "close",
+   "expected": 66.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "a block of ~30 spheres stacked in a staggered lattice on black, each shaded with fine dots of blue, sky blue, orange and yellow on a regular pixel grid; as the block turns, the rows shift between offset and aligned (25 frames, 70 ms)",
+   "process": "a 3D crate of spheres lit by warm and cool lights turns slowly and is screened to a six-colour palette by an ordered dither, so shading becomes coloured dot mixtures",
+   "systems": [
+    "instances: mesh sphere, at lattice ~[4, 8, 2] with a half-cell stagger (or points), material matte",
+    "lights: a warm key (orange) from the left, a cool fill (blue) from the right, a yellow rim; no ambient; background black",
+    "camera orbit a small arc over the loop",
+    "post: amiga colors ['#010101', '#185ff9', '#10bcf7', '#e54c06', '#f3c40f', '#f77a10'], dither bayer4, cell 2",
+    "display tonemap none, dither 0"
+   ],
+   "start_from": [
+    "glossy-lattice-cube",
+    "dither-ring"
+   ],
+   "missing": [
+    "dot-cell-screen",
+    "frame-skip-timing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-5152539.json",
+   "notes": "Trace: 25 frames at 70 ms, six exact colours (listed above), hard 1 px edges, labelled flicker because consecutive frames differ a lot. Ignore its '22 staves' (dither rows) and its stroke numbers. The rows snapping between staggered and square is just the lattice seen from a turning camera.",
+   "wave": null,
+   "order": 15
+  },
+  {
+   "id": "arena-5973574",
+   "dir": "collection/arena/effects-dithering-halftone/5973574-image-png",
+   "kind": "image",
+   "family": "xerox-print",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 66.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "a club poster under a coarse halftone: a black silhouette of a man striding right through a tall orange-red door slab on a blue dotted field; '21.04' and 'ВЕЛЬВЕТ' across the top, 'VIRGIN PETE' and 'ALL NIGHT LONG' running up the sides, 'КОНТРОЛЬ' at the bottom in a squarish face",
+   "process": "flat shapes in three spot inks (blue, orange-red, black) are each screened into coarse dots and overprinted, so the flat poster gets the grain of a cheap print",
+   "systems": [
+    "shape: the blue field (a flat tone), the door polygon (orange-red), each into its own layer",
+    "image or shape: the striding silhouette (a mask traced from the reference's black, or capsule limbs) into the black layer, cut where it passes behind the door's edge",
+    "glyphs: the five text lines in a squarish condensed stand-in (Bahnschrift condensed; Cyrillic included), two turned 90 deg, into the black layer",
+    "finish per layer: halftone cell ~7 px (blue at its own angle), composited with blend multiply",
+    "post: blur 0.6 (soft, slightly bled dots)",
+    "display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "traced-mask",
+    "typeface-missing",
+    "multi-ink-halftone"
+   ],
+   "blocker": "the silhouette must be traced and the face stood in; the rest is flat shapes and screens",
+   "verdict_file": "research/feasibility/items/arena-5973574.json",
+   "notes": "The dots are soft and slightly irregular (a low-resolution scan of a print), so finish with a small blur and do not chase exact dot edges. The black type and silhouette are screened too (dots at their edges).",
+   "wave": null,
+   "order": 16
+  },
+  {
+   "id": "arena-3998062",
+   "dir": "collection/arena/generative-typography-zrglr21ms6a/3998062-533796826-1280x720-jpg",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "type as matter"
+   ],
+   "verdict": "close",
+   "expected": 64.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "a capital Q on black built from overlapping pill-shaped stamps laid along its stroke at one fixed angle, each edged in black and filled solid white or with a coarse dot screen, so the letter reads as a ribbed lit tube",
+   "process": "a pill-shaped stamp is pressed at short intervals along the letter's centre line, each impression covering the last, inked white where the tube faces the light and screened in dots where it turns away",
+   "systems": [
+    "a bot script writing a shape system: capsules along the Q's bowl (an ellipse) and tail, one fixed angle, fill a grey per stamp from a light direction, stroke #000 ~4 px",
+    "finish or post: halftone cell ~7 px angle 45 deg on the grey fills only (an inline spot-function shader so black stays solid)",
+    "display flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "shape-pattern-fill",
+    "stamp-along-path",
+    "halftone-solid"
+   ],
+   "blocker": "no per-shape screen fills: the stamps' white, dotted and black layering needs an inline shader or a careful two-layer trick",
+   "verdict_file": "research/feasibility/items/arena-3998062.json",
+   "notes": "Measure the stamp: length, width and angle stay constant (~110 x 34 px at about -30 deg), the spacing along the path ~14 px. Tone order is front white, sides dotted, back dense dots. The black outline of each stamp is what separates them; keep it crisp (gamma srgb).",
+   "wave": null,
+   "order": 17
+  },
+  {
+   "id": "arena-4030148",
+   "dir": "collection/arena/effects-dithering-halftone/4030148-wip-it-typography-graphicdesign-letterin",
+   "kind": "embed",
+   "family": "dither-1bit",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "type as matter"
+   ],
+   "verdict": "close",
+   "expected": 64.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "one frame of a lettering video: condensed black capitals 'EN' cropped on white, each in a soft halo spreading left, all of it error-diffused to one ink at a coarse dot size so the halo turns into round specks and worms while some edges stay sharp",
+   "process": "sharp letters are smeared into a one-sided halo, the tone is error-diffused on a coarse grid and each cell's dot spreads and is re-cut like a photocopy, then clipped by the letters' hard edges",
+   "systems": [
+    "glyphs (condensed grotesque stand-in: Bahnschrift condensed 700, fitted to measured boxes) into a layer",
+    "finish: drag mode mean angle 180 length ~120 plus blur (the halo leaning left)",
+    "finish: copyGeneration screen floyd, cell ~10 px, soften ~2, edge 0 (round dots and worms)",
+    "shader composite: clip the dithered ink by the letters' hard right edges (a hard drag of the glyph layer as mask)",
+    "post: paper (light grey print, faint light falloff)",
+    "display flat"
+   ],
+   "start_from": [
+    "telescope-copy"
+   ],
+   "missing": [
+    "typeface-missing",
+    "video-footage",
+    "finish-mask"
+   ],
+   "blocker": "a stand-in condensed face and the exact halo shape; the texture itself is copyGeneration's",
+   "verdict_file": "research/feasibility/items/arena-4030148.json",
+   "notes": "The dots are round and about 10-12 px with worm links: floyd on coarse cells, then spread and re-cut (copyGeneration), not plain errorDiffuse squares. Inside the letters the tone is ~85 %, so white specks remain there too. Recreate the frame only.",
+   "wave": null,
+   "order": 18
+  },
+  {
+   "id": "arena-6046064",
+   "dir": "collection/arena/effects-dithering-halftone/6046064-screen-shot-2020-01-30-at-9-43-04-pm-png",
+   "kind": "image",
+   "family": "dither-1bit",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "toner & grit"
+   ],
+   "verdict": "close",
+   "expected": 64.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "a wide 1-bit screenshot, white at the top and solid black at the bottom; between them a band of crowded round cells, outlined and speckled like foam or bubble wrap, carries the change from white to black",
+   "process": "a top-to-bottom gradient is thresholded through a photographed bubbly texture used as the threshold map, so the midtones turn into that material",
+   "systems": [
+    "shader system: tone = a vertical ramp (white above ~15 %, black below ~60 %), threshold map = a foam texture from worley2 (cell rims, inner highlights, round cells ~50-90 px) plus fine noise speckle; ink = step(map, tone)",
+    "or: the foam as a layer, then finish threshold on (ramp + foam - 0.5)",
+    "display flat, onebit"
+   ],
+   "start_from": [],
+   "missing": [
+    "texture-content",
+    "texture-screen"
+   ],
+   "blocker": "the material texture is a photograph; a procedural foam reads as foam but not this one",
+   "verdict_file": "research/feasibility/items/arena-6046064.json",
+   "notes": "2780 x 1550 screenshot: the band runs ~15-60 % down, ragged, darker at the right. Cells are visible as rings (bright rims) with dark centres in the lower band and as faint outlines in the upper band: the map needs rims brighter than centres.",
+   "wave": null,
+   "order": 19
+  },
+  {
+   "id": "arena-35125533",
+   "dir": "collection/arena/generative-art-and-design-j3huzlmjtjq/35125533-tumblr-piavf0wcwr1x77npzo1-500-jpg",
+   "kind": "image",
+   "family": "dither-1bit",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "dust & smoke"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "a generative 1-bit still: thousands of small rectangles, solid black, outlined or striped, each turned along one swirling current, packed dense at lower left and centre and thinning to scattered chips at the top right",
+   "process": "cards are dropped by a density that falls off toward one corner and each is turned to the local direction of a curl-noise flow, then drawn flat in black ink, outline or stripes",
+   "systems": [
+    "a bot script writing a shape system: ~6,000 box shapes, rotate from a curl noise field, size 3-14 px, fill #000 or stroke only or hatch",
+    "strokes generate hatch clipped to the striped rects (or rules45/rules90 fills via scatter)",
+    "density by a smooth ramp from lower left plus noise",
+    "display flat"
+   ],
+   "start_from": [
+    "lambeaux-scatter"
+   ],
+   "missing": [
+    "flow-oriented-scatter",
+    "scatter-stroke-fill",
+    "flow-recovery"
+   ],
+   "blocker": "no 2D shape scatter turns along a flow, so the bot generates thousands of shapes from a script",
+   "verdict_file": "research/feasibility/items/arena-35125533.json",
+   "notes": "500 x 500 jpeg: mild ringing around the black chips. Card length varies more than width; many are 1-2 px thick slivers. Overlap order matters little by eye; density and the swirl decide it.",
+   "wave": null,
+   "order": 20
+  },
+  {
+   "id": "arena-3998086",
+   "dir": "collection/arena/generative-typography-zrglr21ms6a/3998086-look-heartyperoom02-jpg",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "a diagram pair on white: '9 Layers of Letters' and '9 Layers of Sounds' in bold grotesque above two perspective cubes of small black lattice dots, where some points swell into large black balls, seen head-on as receding tubes at left and as tilted slabs at right",
+   "process": "a sequence is stored as nine layers of a 3D dot lattice, filled points swollen into balls, and each cube is projected in perspective and printed in black, balls drawn back to front with a thin white rim",
+   "systems": [
+    "a bot script projecting two lattices (~15 x 15 x 9) with two cameras and writing a shape system of circles sorted back to front: small dots for empty points, big black discs with a white outside stroke for filled ones",
+    "glyphs for the two titles (Arial Bold or Segoe UI Bold stand-in on measured boxes, gamma srgb)",
+    "display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "lattice-transcription",
+    "layer-camera",
+    "typeface-missing"
+   ],
+   "blocker": "the filled-point pattern is content encoded in 3D; a bot approximates it",
+   "verdict_file": "research/feasibility/items/arena-3998086.json",
+   "notes": "Projecting in the bot's own script (a few lines of perspective math) is simpler than fighting one document camera, and keeps everything flat data. The white rims between overlapping balls are what make the tubes read; draw strictly back to front.",
+   "wave": null,
+   "order": 21
+  },
+  {
+   "id": "arena-5152578",
+   "dir": "collection/arena/patterns-dithering/5152578-2012-07-01-00h48-nicolas-boillot",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "op & warp"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "a frame-filling lattice of tiny pixel crosses in olive, brown, red and green; a large faint oval of warmer red sits in the centre inside a darker ring, and grey-blue patches drift slowly across the top (25 frames, 80 ms)",
+   "process": "a soft colour field (a warm oval, a dark ring, drifting cool patches) is seen only through a fixed woven screen of tiny crosses, each bit coloured from the field by a coarse colour dither",
+   "systems": [
+    "shape: a feathered ellipse (warm red), a feathered ring (darker) on an olive-brown ground, into a layer",
+    "shader system: drifting fbm patches (grey-blue) over it, slow drift by phase",
+    "shader system: the weave mask, an X of pixels per cell on a 45-deg lattice of ~5.25 px (#include <pattern> or inline), multiplied over the field",
+    "post: errorDiffuse mono 0 kernel bayer levels 2-3, or amiga with the measured palette",
+    "display tonemap none"
+   ],
+   "start_from": [],
+   "missing": [
+    "weave-screen",
+    "field-recovery"
+   ],
+   "blocker": "the woven screen and its colour mixing are inline WGSL",
+   "verdict_file": "research/feasibility/items/arena-5152578.json",
+   "notes": "Trace: 25 frames at 80 ms, full colour (19 clusters), soft edges 2.7 px (a resampled gif), screen 5.25 px at -45 deg. Ignore its '12 staves' (the weave rows). Motion is slow drift only; the weave never moves.",
+   "wave": null,
+   "order": 22
+  },
+  {
+   "id": "arena-4274046",
+   "dir": "collection/arena/effects-dithering-halftone/4274046-tumblr-oyccxaqrts1rgb1ioo1-1280-jpg",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "type as matter"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "one interlocking monogram of thick rounded strokes fitted into a rounded square on black; every stroke is an open channel with a white rim in front and inner walls shaded by fine grainy stipple from white at the rim to black in the depth",
+   "process": "the glyph is cut as a deep hole in a black slab and seen from the front in perspective, so its walls recede toward one point and fall from lit to dark, and the light is printed as random grain",
+   "systems": [
+    "image: a traced glyph mask (threshold of the rim's interior) into a layer",
+    "text3d mask '@glyph' inverted (a slab with the glyph as a hole), depth ~1, perspective camera on the glyph's centre, walls white at the front fading to black (side stripes in grey steps, or a depth fog)",
+    "or a shader system tracing the walls in 2D toward the vanishing point (inline WGSL)",
+    "finish: errorDiffuse kernel random or bluenoise, scale 1 (the grain)",
+    "strokes or jumpFlood: the white rim (~12 px) along the glyph's outline",
+    "display flat"
+   ],
+   "start_from": [
+    "letters-possessed"
+   ],
+   "missing": [
+    "hollow-extrusion",
+    "traced-mask",
+    "fluent-letterforms"
+   ],
+   "blocker": "the hollow perspective walls need inline WGSL or an unusual text3d setup; the glyph must be traced",
+   "verdict_file": "research/feasibility/items/arena-4274046.json",
+   "notes": "The vanishing point sits near the glyph's centre (walls show on the sides facing away from it). The grain is fine white-noise stipple, densest mid-wall; the rim is pure white and crisp. Keep it two-tone at the end (dither 0).",
+   "wave": null,
+   "order": 23
+  },
+  {
+   "id": "arena-5152584",
+   "dir": "collection/arena/patterns-dithering/5152584-2012-05-22-21h33-nicolas-boillot",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "type as matter"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "a 1-bit field of fine vertical dotted lines holding a cloud of blobs and broken letters drawn in denser zigzag, diamond and horizontal-rule patterns; bold capitals 'ARS' bottom right; which fragments are readable changes every frame (25 frames, 80 ms)",
+   "process": "text and blobs exist only as a change of bitmap pattern on a ground of another pattern close in tone, and a drifting mask decides each frame which parts come through",
+   "systems": [
+    "glyphs (bold capitals on measured boxes: 'ARS' and the fragments) into a mask layer",
+    "shape: feathered blobs into the same layer; shader: a drifting noise threshold over it per frame (re-seeded with u32(F.frame))",
+    "shader system with #include <pattern>: ground rules90 at 3-4 px; inside the mask zigzag (inline), diamonds or rules0 by region",
+    "display flat, onebit"
+   ],
+   "start_from": [
+    "lambeaux-scatter"
+   ],
+   "missing": [
+    "macpaint-patterns",
+    "hidden-text-reading",
+    "pattern-by-mask"
+   ],
+   "blocker": "the hidden words and the zigzag fill; the pattern-swap process is a short shader",
+   "verdict_file": "research/feasibility/items/arena-5152584.json",
+   "notes": "Trace: exact 1-bit, 25 frames at 80 ms, no loop found, flow. Pattern bits are 1 px; the ground's dotted columns are ~4 px apart. The figures are close in tone to the ground on purpose: do not make them darker to help legibility.",
+   "wave": null,
+   "order": 24
+  },
+  {
+   "id": "arena-26351863",
+   "dir": "collection/arena/creative-technologies-4m3a2ffks9c/26351863-img-0732-png",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 58.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "a phone photo of a book page, 'fig 6': three dot-matrix plots, a disc of wandering dotted loops, a disc of dense radial hatched fans, and a big flower of ~16 tapered hatched petals overlapping round a ringed centre with tiny labels at the tips; two typed lines top right",
+   "process": "a pen plotter or dot-matrix printer lays each petal of a flattened surface as a hatched wedge of dotted lines, overlapping like film so stacked petals print darker, and the page is photographed",
+   "systems": [
+    "strokes generate hatch clipped to each petal polygon (one angle per petal, spacing ~4 px, blend additive so overlaps darken, dash [0.6, 1.4] round caps for the printer dots)",
+    "strokes rings and rays dotted for the ringed centre and spokes",
+    "strokes flow or noise contours (dotted) clipped to a disc for the loops plot",
+    "strokes rays per wedge for the radial-fan disc",
+    "strokes text for 'fig 6' and the two typed lines on measured boxes",
+    "post: paper (grey tone, light falloff toward the right, skew), blur 0.6",
+    "display flat"
+   ],
+   "start_from": [
+    "fan-notes"
+   ],
+   "missing": [
+    "dot-matrix-print",
+    "tiny-writing",
+    "page-photo",
+    "dense-diagram-authoring"
+   ],
+   "blocker": "authoring three dense plots (16 petals with their own hatch angles, two filled discs) within 30 minutes",
+   "verdict_file": "research/feasibility/items/arena-26351863.json",
+   "notes": "Phone photo at 2598 x 2196: work at half size. The convergence point of the flower's spokes is the analyzer's job (run analyze.py with the file path and -o). Overlaps must stack (additive coverage into paper), otherwise the film-like darkening is lost. The left discs carry little weight by eye; the flower decides the score.",
+   "wave": null,
+   "order": 25
+  },
+  {
+   "id": "arena-5152581",
+   "dir": "collection/arena/patterns-dithering/5152581-2012-06-16-17h35-nicolas-boillot",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple"
+   ],
+   "verdict": "partly",
+   "expected": 55.0,
+   "confidence": "high",
+   "level": "recipe",
+   "what": "'Lambeaux': a dense heap of overlapping scraps on black, rectangles, spires, scribbled strokes and flat grey shapes, each filled with a different bitmap pattern, thin dashed lines shooting out to both sides; the heap is re-thrown every frame (25 frames, 80 ms)",
+   "process": "scraps cut and torn from different 1-bit pattern sheets (and dithered photographs) are thrown into one heap, a new throw every frame, so shapes are told apart only by their pattern",
+   "systems": [
+    "scatter (lambeaux-scatter: ~700 shapes, rect, sliver, splinter, strip, rag; fills from the <pattern> bank at 1-2 px per bit; 5 % cut from a dithered photo; reseed frame)",
+    "fixed dashed strip at y 268",
+    "display tonemap none, dither 0"
+   ],
+   "start_from": [
+    "lambeaux-scatter",
+    "lambeaux-shreds"
+   ],
+   "missing": [
+    "torn-shreds",
+    "heap-density"
+   ],
+   "blocker": "shreds read as swatches, not rags (measured: the calibration score)",
+   "verdict_file": "research/feasibility/items/arena-5152581.json",
+   "notes": "This is the 1-bit calibration reference: measured 55 by eye with lambeaux-scatter (0.849) and lambeaux-shreds (0.868). Shreds torn from a dithered photo sheet scored lower (0.827). Start from lambeaux-scatter and spend the time on the shred outlines, not the fills.",
+   "wave": null,
+   "order": 26
+  },
+  {
+   "id": "arena-4083609",
+   "dir": "collection/arena/demoscene-papers/4083609-sceen-postcard-front-jpg",
+   "kind": "image",
+   "family": "zine-flyer",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "flat editorial"
+   ],
+   "verdict": "partly",
+   "expected": 52.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "a printed postcard on pale blue-grey card: a shaggy-haired man's head as a coarse grid of black dots, a glossy yellow sine wave across his eyes, 'sceen' in square letters inside a radiating burst top right, and a yellow line plus four white lines of genres in a bold extended sans at the bottom",
+   "process": "a portrait photo is screened into a coarse square dot grid in one dark ink on tinted card, then a single bright waveform is printed across the eyes as a raised gloss line, with the masthead and genre list set around it",
+   "systems": [
+    "image (a stand-in portrait) into a layer",
+    "finish: halftone cell ~8 px angle 0, ink #1a1a1a, paper transparent over the card colour (multiply)",
+    "shader or shape: card #a9b8c4 with faint print grain",
+    "strokes: the sine as a path (12 cycles, width ~5, #f2d630) plus a thin pale highlight stroke offset up-left for the gloss",
+    "strokes rays for the burst (4 lobes of uneven rays) and glyphs for 'sceen' (a square techno stand-in)",
+    "glyphs: genre lines in a bold extended sans stretched to measured boxes, yellow and white",
+    "display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "photo-content",
+    "typeface-missing"
+   ],
+   "blocker": "the portrait photo is two thirds of the card",
+   "verdict_file": "research/feasibility/items/arena-4083609.json",
+   "notes": "Halftone is the right step here (square-ish AM dots on a 0 deg grid). The yellow wave is the one colour on the face; get its stroke weight and gloss edge right, by eye it is the hook. Text lines: measure each line's box with boxes.py; letterspacing is wide.",
+   "wave": null,
+   "order": 27
+  },
+  {
+   "id": "arena-806415",
+   "dir": "collection/arena/design-data-visualization-infographics/806415-detroit-figure-ground",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "flat editorial"
+   ],
+   "verdict": "partly",
+   "expected": 52.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "six figure-ground maps of downtown Detroit, building footprints in white on black in two rows of three dated 1916, 1950, 1960, 1969, 1994 and 2004; the solid white mass around a radial street fan thins to scattered blocks while a few large rectangles appear late",
+   "process": "one map frame is redrawn per year with only the buildings filled, so streets exist as gaps and decades of demolition read as black eating into white",
+   "systems": [
+    "shape: per panel a polygon list of footprints (contours with holes, even-odd) in white on black; the same frame and street fan in every panel",
+    "a bot script building the 1916 mass from the radial plan (half-wheel avenues plus grid) and removing blocks per year, adding the late big boxes",
+    "glyphs: the six dates (Arial on measured boxes)",
+    "post: blur 0.4 (jpeg softness)",
+    "display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "vector-trace",
+    "boxes-merge"
+   ],
+   "blocker": "the content is six maps of real footprints; without a tracer the bot invents a city with the right plan",
+   "verdict_file": "research/feasibility/items/arena-806415.json",
+   "notes": "Keep the radial fan (Woodward's half-wheel) and the frame outline identical in all six panels; they are what makes it one map. Thinning order: random removal with clusters kept reads right; the 2004 panel's big white rectangles must be placed where they are. With a polygon tracer this becomes transcription at ~85.",
+   "wave": null,
+   "order": 28
+  },
+  {
+   "id": "arena-3998088",
+   "dir": "collection/arena/generative-typography-zrglr21ms6a/3998088-look-heartyperoom06-jpg",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "type as matter"
+   ],
+   "verdict": "partly",
+   "expected": 50.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "a variation sheet: 77 renderings of one white letter O on black in 11 columns and 7 rows, each built from a different module (faint dot grids, horizontal bars, stacked diamonds with an X counter, scattered squares, swollen bubbles), neighbours stepping from sparse to solid and back",
+   "process": "one parametric letter-from-modules system is run 77 times while its module, density and size step across a grid, and every trial is kept on one sheet",
+   "systems": [
+    "glyphs output distance for one 'O' into a layer (or an SDF ring per cell)",
+    "shader system tiling 11 x 7 cells: per cell a module SDF (dot, bar, diamond, square, bubble), grid pitch, size falloff and threshold from the cell index (keys or a per-cell table)",
+    "display flat"
+   ],
+   "start_from": [
+    "letters-yep-okay"
+   ],
+   "missing": [
+    "variation-sheet",
+    "module-halftone"
+   ],
+   "blocker": "the sheet's content is 77 hand-picked parameter sets; the system that makes one cell is a short shader",
+   "verdict_file": "research/feasibility/items/arena-3998088.json",
+   "notes": "Rows share a family (row 3 swollen white blocks with an X counter, row 6 bars, row 7 bubbles), so a per-row module with per-column density steps gets most of the read. Keep the O's proportions and the sheet's pitch exact; that is what the eye checks first.",
+   "wave": null,
+   "order": 29
+  },
+  {
+   "id": "arena-4083589",
+   "dir": "collection/arena/demoscene-papers/4083589-jazzgossen-prc-disk-cover-by-trident-199",
+   "kind": "image",
+   "family": "zine-flyer",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "toner & grit"
+   ],
+   "verdict": "partly",
+   "expected": 50.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "a scanned fold-over disk cover: top, a printer-dithered photo of a singer with open mouth and round earring under white stencil capitals 'ACTIVE' and white rounded 'Jazzgossen prv.'; bottom, upside down, 'Active Homepage', a URL, a credit line and a rough thresholded drawing of a face",
+   "process": "a photo is printed through a printer's ordered screen with the name knocked out in white, the back panel set upside down for folding, then the sheet is scanned",
+   "systems": [
+    "image (a stand-in singer photo) into a layer",
+    "finish: errorDiffuse kernel bayer scale ~2 (or halftone cell 5.66 at -45 deg) into the top panel",
+    "glyphs: 'ACTIVE' in Stencil, 'Jazzgossen prv.' in a rounded heavy face, white, on measured boxes",
+    "a second layer with the back panel (glyphs in Times New Roman and Arial, the face as strokes thresholded and bayer-dithered) drawn into an image system rotated 180",
+    "post: paper (scan white, faint skew), threshold",
+    "display flat"
+   ],
+   "start_from": [
+    "toner-mailer",
+    "telescope-copy"
+   ],
+   "missing": [
+    "photo-content",
+    "drawn-illustration",
+    "typeface-missing"
+   ],
+   "blocker": "the singer photo is the subject of the top half",
+   "verdict_file": "research/feasibility/items/arena-4083589.json",
+   "notes": "Calibration trio item. Trace: hard edges, 3 grey levels, regular screen 5.66 px at -45 deg (8 px at 0 deg on the diagonals): a printer's ordered dither, so bayer at a 2-3 px bit beats halftone. Layout and type can be near exact; the photo caps it like the riso zine (55).",
+   "wave": null,
+   "order": 30
+  },
+  {
+   "id": "arena-5243525",
+   "dir": "collection/arena/effects-dithering-halftone/5243525-w1siziisijewmta3mijdlfsiccisimnvbnzlcnqi",
+   "kind": "image",
+   "family": "xerox-print",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "flat editorial"
+   ],
+   "verdict": "partly",
+   "expected": 50.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Weingart's Kunsthalle Basel 'Kunstkredit 1976/77' poster in black: rectangles of coarse and fine halftone (a lens-like machine part, a perspective grid with a Swiss cross, a building facade, crumpled paper, a face), black diagonal bars, screened and knocked-out grotesque type, opening hours on white strips at left, the dates white on black",
+   "process": "every picture is screened at its own dot size on film, cut into overlapping rectangles and stacked, with type knocked out or screened across the seams, printed in one black",
+   "systems": [
+    "collage: layers of stand-in photos with fill { pattern: 'dots', tone: 'src', scale per layer (coarse 6-8 px, fine 2-3 px) } and rect masks, in the poster's own pixels (canvas 1264 x 1813)",
+    "shape: black frame blocks and diagonal bars (polygons measured with boxes.py)",
+    "strokes: the perspective grid and the Swiss cross",
+    "glyphs: Arial Bold stand-in for Akzidenz on measured boxes (knocked out white, some screened through a dots fill), turned text at right",
+    "post: paper (slight cream), display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels",
+    "telescope-copy"
+   ],
+   "missing": [
+    "photo-content",
+    "typeface-missing",
+    "halftone-solid"
+   ],
+   "blocker": "half the poster is the photographs inside the screens",
+   "verdict_file": "research/feasibility/items/arena-5243525.json",
+   "notes": "Measure every rectangle and bar first (boxes.py); the layering order and dot sizes carry the read even with stand-in photos. Dot sizes differ per rectangle: count dots across a measured width for each. The 'BASEL' and 'KUNSTKREDIT' words are themselves screened, not solid.",
+   "wave": null,
+   "order": 31
+  },
+  {
+   "id": "arena-5152529",
+   "dir": "collection/arena/patterns-dithering/5152529-gifwrapping-net-2013-nicolas-boillot",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple"
+   ],
+   "verdict": "partly",
+   "expected": 48.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "a crumpled mass of hundreds of small triangles turning on a draped ground, every facet and the ground filled with fine woven 1-bit GIF textures, regular rows of facets on the left, spiky shards on the right (25 frames, 50 ms)",
+   "process": "tiny 1-bit patterns are used as wrapping paper on a crumpled 3D mesh, each face printed with its pattern in its own orientation, so folds read by pattern density and direction instead of grey",
+   "systems": [
+    "code piece: a crumpled mesh (an icosphere or folded strip with displaced, faceted vertices; flat normals) plus a draped plane",
+    "ctx.lit with a custom fs: #include <pattern>, a pattern id and turn per face (hash of the primitive), tone from N.L, bits in face-local coordinates at 1-2 px",
+    "camera orbit a quarter turn over the loop",
+    "display tonemap none"
+   ],
+   "start_from": [
+    "dither-ring",
+    "lambeaux-scatter"
+   ],
+   "missing": [
+    "pattern-mapped-mesh",
+    "crumpled-mesh"
+   ],
+   "blocker": "no way to put bitmap patterns on mesh faces without a hand-written shader and a hand-built crumpled mesh",
+   "verdict_file": "research/feasibility/items/arena-5152529.json",
+   "notes": "Trace: 25 frames at 50 ms, no loop found, flicker, monochrome (not exact 1-bit: the gif was downscaled so the fine patterns blend to greys). Render at 2x and downscale to get the same moire greys.",
+   "wave": null,
+   "order": 32
+  },
+  {
+   "id": "arena-3998082",
+   "dir": "collection/arena/generative-typography-zrglr21ms6a/3998082-look-heartyperoom00-jpg",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "type as matter"
+   ],
+   "verdict": "partly",
+   "expected": 46.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "a white band across a black-and-white street photo (towers above, legs on a zebra crossing below) holding eight black capitals, H E L O / A R O K, each built from its own repeated module (squares, blobs, diamonds, triangles, bars) that is full size inside the letter and shrinks to dots beside it",
+   "process": "each letter's distance field sets the size of a module stamped on a grid, full inside the letter and shrinking with distance outside, one module shape per letter",
+   "systems": [
+    "image (a street photo stand-in, grey) for the top and bottom strips; shape box for the white band",
+    "glyphs output distance into a layer (a bold geometric sans fitted to each letter's box)",
+    "shader system: a grid per letter, module SDF chosen by letter (square, circle, diamond, triangle, bar), size from the distance at the cell centre, #include <shapes>",
+    "display flat"
+   ],
+   "start_from": [
+    "letters-yep-okay"
+   ],
+   "missing": [
+    "module-halftone",
+    "photo-content",
+    "per-letter-modules"
+   ],
+   "blocker": "every letter is its own module rule, written as inline WGSL, plus a stand-in photo",
+   "verdict_file": "research/feasibility/items/arena-3998082.json",
+   "notes": "The band is ~70 % of the frame and decides the score. Modules trail mostly to the right and down from each letter, not evenly round it: a one-sided falloff. A wrong module on one letter costs more by eye than slightly wrong sizes.",
+   "wave": null,
+   "order": 33
+  },
+  {
+   "id": "arena-4340629",
+   "dir": "collection/arena/1-bit-animations/4340629-1bit-rotating-tpose-dg",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple"
+   ],
+   "verdict": "partly",
+   "expected": 45.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "a 3D man in shirt and trousers in a default rig pose, arms angled down and out, turning on the spot as a white 1-bit figure on black; his unlit side survives only as stray white pixels fraying off the outline (30 frames, 30 ms)",
+   "process": "a lit 3D figure on a turntable is rendered small, thresholded through a noisy screen so only the lit faces keep white pixels, and enlarged",
+   "systems": [
+    "shader system: an SDF mannequin (capsules for torso, arms angled ~40 deg down, legs, a sphere head; smooth unions), turned by phase, one key light from the upper front-left, no ambient",
+    "post: errorDiffuse kernel random or bluenoise, scale ~6, ink #fff on #000 (or floyd for the edge fizz)",
+    "post: blur 0.5 (the soft upscale)",
+    "fps 33.3, loop 30",
+    "display tonemap none, dither 0"
+   ],
+   "start_from": [
+    "dither-ring"
+   ],
+   "missing": [
+    "mesh-import",
+    "soft-pixel-grid"
+   ],
+   "blocker": "no human figure: an SDF mannequin carries the pose and the turn but not the body",
+   "verdict_file": "research/feasibility/items/arena-4340629.json",
+   "notes": "Trace: 30 frames at 30 ms (one turn in 0.9 s), white 1 % of the frame, soft 3 px edges from an upscale; ignore the 'six staves' (dither rows). Because so little of the figure survives, a decent mannequin reads surprisingly close; match the light so the shoulders and one leg carry the white.",
+   "wave": null,
+   "order": 34
+  },
+  {
+   "id": "arena-5152585",
+   "dir": "collection/arena/patterns-dithering/5152585-2012-05-22-20h50-nicolas-boillot",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "toner & grit"
+   ],
+   "verdict": "partly",
+   "expected": 44.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "a bitmap collage animation: photo fragments (a figure, a boxy screen frame, objects) each posterized into paint-program fills (crosshatch, grid, diagonal lines, stripes) with patches of grey; scenes swap and reshuffle and the ground flips between light and dark (25 frames, 80 ms)",
+   "process": "every tone of a photo collage is swapped for a paint-program fill pattern, one pattern per tone band, and the cut-outs are reshuffled every few frames",
+   "systems": [
+    "image systems (stand-in photos: a person, a monitor, objects) into a layer, cut and placed per frame (visible keys or a collage with rect masks)",
+    "shader system with #include <pattern>: luma quantized to 4-5 bands, each band its own fill (crosshatch, bricks/grid, rules45, rules0, flat grey), 1-2 px bits",
+    "keys flipping the ground tone and swapping the cut-outs",
+    "display flat"
+   ],
+   "start_from": [
+    "lambeaux-scatter",
+    "toner-mailer"
+   ],
+   "missing": [
+    "photo-content",
+    "pattern-posterize",
+    "macpaint-patterns"
+   ],
+   "blocker": "the photographs the collage is cut from",
+   "verdict_file": "research/feasibility/items/arena-5152585.json",
+   "notes": "Trace: monochrome (white, black and two greys), 25 frames at 80 ms, flow. The greys are flat patches, not dithered: keep a 'flat' band. The pattern swap is a 15-line shader; the score is capped by stand-in photos.",
+   "wave": null,
+   "order": 35
+  },
+  {
+   "id": "arena-2034785",
+   "dir": "collection/arena/1-bit-animations/2034785-fall-gif",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "paper & ink"
+   ],
+   "verdict": "partly",
+   "expected": 42.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "a textbook stipple plate in motion: ink-outlined dotted spheres fall onto a stack of soft wavy slabs, the slabs press flat into dark dotted strata and the pile settles into a striped mountain (223 frames, 20 fps)",
+   "process": "lit soft bodies drop, squash and compact under gravity, drawn every frame as pen stipple (dots denser in shadow) with an ink contour",
+   "systems": [
+    "shader system: SDF spheres and wavy slabs (smooth union), heights and squash keyed over the loop, lit from the upper left, outline where |d| < 1 px",
+    "finish or post: stipple spacing ~3 px, size ~1 px, minSize ~0.5, jitter 0.85",
+    "strokes waves for the strata lines in the mountain",
+    "display flat"
+   ],
+   "start_from": [
+    "dither-ring"
+   ],
+   "missing": [
+    "shape-choreography",
+    "print-on-forms-doc",
+    "fluent-letterforms"
+   ],
+   "blocker": "the eleven-second change of form (fall, squash, compaction, mountain) has to be authored as keyed SDF code",
+   "verdict_file": "research/feasibility/items/arena-2034785.json",
+   "notes": "Trace: not 1-bit (soft 1.9 px edges), translate 2.1 px/frame (the falling), no loop found; it is long (223 frames), so capture spot frames across the whole run. Calibration role 'hard'. Screen-space stipple with animate 0 makes falling balls slide under fixed dots: re-scatter each frame (animate 1) reads closer to a drawn-per-frame plate.",
+   "wave": null,
+   "order": 36
+  },
+  {
+   "id": "arena-1944",
+   "dir": "collection/arena/patterns-dithering/1944-on-memphis-pattern-and-macpaint-lined-an",
+   "kind": "image",
+   "family": "pixel-1bit",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "pixel craft"
+   ],
+   "verdict": "partly",
+   "expected": 40.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "a two-part comparison: MacPaint's fill-pattern palette and tool box above, two ink drawings of Memphis interiors (tables, chairs, cabinets on crackle, squiggle and terrazzo floors) below",
+   "process": "a screen grab of a paint program's 8x8 pattern palette set above pen drawings of rooms whose surfaces are filled with the same kind of bitmap laminates",
+   "systems": [
+    "pixels (the two palette windows, transcribed with pixelgrid.py)",
+    "strokes (the furniture and room lines in perspective)",
+    "shader with #include <pattern> or worley (crackle, squiggle, terrazzo floors and walls clipped to polygons)",
+    "shape (white table tops, black panels)",
+    "display flat, onebit"
+   ],
+   "start_from": [
+    "house-props-doc"
+   ],
+   "missing": [
+    "drawn-illustration",
+    "macpaint-patterns"
+   ],
+   "blocker": "half the picture is two detailed perspective drawings of furnished rooms",
+   "verdict_file": "research/feasibility/items/arena-1944.json",
+   "notes": "The top half is transcription and comes out near exact (pixelgrid.py; the palettes look 1 px per bit at this size). The bottom half decides the score: mass and pattern placement can be matched, the furniture cannot in 30 minutes. A comparison sheet, not a piece: low priority.",
+   "wave": null,
+   "order": 37
+  },
+  {
+   "id": "arena-4084275",
+   "dir": "collection/arena/demoscene-papers/4084275-4471-001-jpg",
+   "kind": "image",
+   "family": "zine-flyer",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "pixel craft"
+   ],
+   "verdict": "partly",
+   "expected": 40.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "a dot-matrix printout of a cracker-scene magazine page: 'ILLEGAL !' in pixel blackletter on a sign carried by two running sprites, 'Raubkopierer Magazin', two columns of German game reviews with scores, bold pixel headlines 'THE LIVING DAYLIGHTS' and 'REBEL', pixel drawings of a 007 figure and a top-hatted animal, on yellowed paper with a coffee stain",
+   "process": "one 8-bit computer and one dot-matrix printer make the whole page: text in the printer's built-in font and bold or wide modes, headlines and drawings as bitmap graphics, all struck through one inked ribbon onto paper that later yellowed",
+   "systems": [
+    "pixels (the masthead sprites, sign, 007 roundel, the animal: transcribed from the scan where the grid holds)",
+    "glyphs in Consolas as a stand-in for the printer font, two columns on measured line boxes",
+    "glyphs or pixels for the display headlines (blackletter 'ILLEGAL !', 'Crackers against AIDS')",
+    "post: copyGeneration or toner for the ribbon's soft dots; paper (tone #efe6cc, age 0.6, foxing, a ring stain)",
+    "display flat"
+   ],
+   "start_from": [
+    "house-props-doc",
+    "toner-mailer"
+   ],
+   "missing": [
+    "dot-matrix-font",
+    "page-of-text",
+    "pixel-art-from-scan",
+    "dot-matrix-print"
+   ],
+   "blocker": "mostly a page of text in a bitmap printer font the engine does not have",
+   "verdict_file": "research/feasibility/items/arena-4084275.json",
+   "notes": "A page of text more than a picture: low priority for recreation. The layout (masthead, two columns, headline sizes) is easy to measure; by eye the font and the sprites decide it. Scan is 2480 x 3507: work at half size.",
+   "wave": null,
+   "order": 38
+  },
+  {
+   "id": "arena-2868005",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/2868005-a4bf10c4158b736fee2bd7-gif",
+   "kind": "gif",
+   "family": "particle-matter",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple",
+    "dust & smoke"
+   ],
+   "verdict": "not-yet",
+   "expected": 25.0,
+   "confidence": "high",
+   "level": "inline",
+   "what": "a point cloud of a classical female bust with bound curls, black dots on light grey, sitting in neat columns face-on and fraying into loose scatter as the head swings to profile and back (62 frames, 70 ms)",
+   "process": "a 3D scan of a bust is sampled as points on a regular grid seen from the front and drawn as small dark dots, so the grid only lines up face-on and frays as it turns",
+   "systems": [
+    "particles (emit once from a depth map or mesh samples, storeHome, size ~1.2 px screenSpace, shade disc, blend alpha, ink near black)",
+    "camera orbit keyed to swing to profile and back",
+    "rules: none (rigid), or jitterBirth for the hair's looser scatter",
+    "display flat, background #c8c8cc"
+   ],
+   "start_from": [],
+   "missing": [
+    "mesh-import",
+    "grid-projected-points"
+   ],
+   "blocker": "no bust: the subject is a 3D scan the engine cannot load or model",
+   "verdict_file": "research/feasibility/items/arena-2868005.json",
+   "notes": "Trace: 62 frames, 70 ms, no loop found (swings and returns), soft edges. An SDF stand-in head reads as a generic head, not this bust; only the vibe survives.",
+   "wave": null,
+   "order": 39
+  },
+  {
+   "id": "arena-1414985",
+   "dir": "collection/arena/1-bit-animations/1414985-forlornly",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "1-bit & stipple",
+   "vibes": [
+    "1-bit & stipple"
+   ],
+   "verdict": "not-yet",
+   "expected": 22.0,
+   "confidence": "high",
+   "level": "foundation",
+   "what": "a 1-bit close-up of a snake's head, tongue out, held still while its scale markings morph from pale to dark crown to white plates in a black net (50 frames, 25 fps)",
+   "process": "several detailed snake-head images (photo or engraving) registered on one pose and cross-faded, each frame thresholded and diffused to one bit",
+   "systems": [
+    "image systems (the head images, cross-faded by drivers on opacity)",
+    "finish: errorDiffuse floyd scale 1 tile 32 (still parts stay still) or threshold",
+    "display tonemap none, dither 0"
+   ],
+   "start_from": [],
+   "missing": [
+    "photo-content",
+    "texture-morph"
+   ],
+   "blocker": "the subject is a detailed snake head in several skins: content, not process",
+   "verdict_file": "research/feasibility/items/arena-1414985.json",
+   "notes": "The trace calls it pulse and finds '5 five-line staves' in the scales: a false positive, ignore it. 1-bit exact, hard edges; per-frame change ~5 %. A stand-in reptile from noise (Voronoi scales on a head silhouette) would only carry the vibe.",
+   "wave": null,
+   "order": 40
+  }
+ ]
+}

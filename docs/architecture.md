@@ -40,6 +40,11 @@ runner, camera (an orthographic pixel camera is added), capture, and the two new
 
 ## 3. The plugin contract
 
+*As built (2026-11-07): the foundation stayed in `lib/engine/` (nothing was re-homed), and plugins are the bot-made
+additions only, in the shape today's engine registers: rules, particle shades, finishing steps, strokes generators and
+document system types (`lib/engine/plugins.js`, `tools/plugins.mjs`, `plugins/rule/sway/` as the worked example). The
+library over all of it is `library/` (`tools/library.mjs`). The eight kinds and the re-homing below are the longer design.*
+
 A plugin is a folder: `plugins/<kind>/<name>/` with `plugin.json`, code, WGSL, a test, an example piece.
 
 ```

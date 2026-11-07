@@ -1297,6 +1297,8 @@
   "vibe": [
    "flat editorial"
   ],
+  "origin": "foundation",
+  "by": "build 2026-11-04",
   "reference": "arena-174106",
   "note": "A sale poster (KUNST, 2013) as six black blocks on pale grey, each setting its words by its own rule, every edge measured off the gif. Tunnels are nested outlines: the hexagon is six rings each 0.81 of the last (ring 0.1 of its radius) round a solid core (a tunnel seen down its axis); the ALLE TAGE card is a stack of seven black cards stepping (19.4, 4.85) px, each with a white band of half a step, and inside it seven frames anchored at the lower-right corner ending in the 14 box; the address bar is nine nested rectangles. The K lying on its back is three polygons from its measured edges (Arial's K is lighter and its leg sits lower); every other letter is a glyph fitted to its measured ink box (Arial Bold, Consolas Bold for the mono grid and the spaced small caps), with an outline in the fill colour where the original's strokes are heavier. Everything draws into two layers and one shader system is the gif's edit: 5 s of poster, a blank, the hexagon alone turning a quarter per frame for three turns (measured offsets), a blank (fps 10, loop 64; frames 49-63 line up with the gif's 15). The same shader lays coverage on in display values (the gif's half-covered pixel is grey 128) and softens by a 3-tap [0.04, 0.92, 0.04] filter, as the export did. By eye: a near facsimile; the 2 and the grid letters are stand-in faces, the U's corners slightly round.",
   "verified": "2026-11-04",

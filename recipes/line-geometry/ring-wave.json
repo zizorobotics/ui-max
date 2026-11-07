@@ -174,6 +174,8 @@
   "vibe": [
    "noir line"
   ],
+  "origin": "foundation",
+  "by": "build 2026-11-04",
   "reference": "arena-841677",
   "note": "Concentric rings that sway with a lag, as ONE strokes system. The latitude rings of a sphere seen from its pole (a rings generator with the 20 radii read off the row through the centre), hung on springs: the pole is pushed sideways once a loop and each ring follows the one inside it later, a wave running out to the rim. One formula moves every ring through `each`: \"offset\": [\"=dx + sway * amp * cos(TAU * (phase - lag))\", 0], reading each ring's measured amplitude, lag (cycles) and centre drift from `per` tables (one value per ring, read at its index i); \"width\": \"=i == n - 1 ? rim : weight\" thickens the crowded rim. The pen is the trace's own width (1.33 px) with gamma: 'srgb': the gif was antialiased in display space (Processing / Java2D / Canvas2D), so a half-covered pixel shows 128, not 188; with it the lit pixels' value spread matches the reference (p10 / p50 / p90 0.14 / 0.71 / 1.0 against 0.13 / 0.73 / 1.0). Fitted amplitudes ran 15 % high against the frame-to-frame change (sway 0.85). Finishing: posterize to the gif's 8 grey levels; display dither 0. For any field of elements that move alike with a lag (rings, rows, rays, letters): one system, one formula over i / n, measured values in per tables. Refuses: glow, grain, tremor, perspective. Limit: the outer five rings' sway is extrapolated from the inner fits (about 2 px off at the rim at some frames).",
   "verified": "2026-11-04",

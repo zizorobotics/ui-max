@@ -240,6 +240,8 @@
   "vibe": [
    "chrome & bevel"
   ],
+  "origin": "foundation",
+  "by": "build 2026-11-04",
   "reference": "arena-32412052",
   "note": "A hand-pixelled Amiga chrome wordmark over a purple sky. What carries: a traced silhouette mask (indexed palettes separate the logo's neutral ramp from the sky's blue-leaning one) through text3d with a 30-degree lens at the 1:1 distance (size 2 = the 512 px frame, distance 1/tan(15 deg)), the eye at the height of the reference's glint line, the reference's exact colours through amiga on 2 px cells. What does not: hand-drawn letterforms. The trace gives silhouettes, not strokes (the letters are drawn by tonal bands in the chrome, not outlines), so a font stands in for the lowercase and reads as a different hand; the P and D stay blobs. The traced mask lives in possessed/ next to this recipe; recipes.mjs new copies it into the piece.",
   "verified": "2026-11-04",

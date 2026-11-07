@@ -1,0 +1,1231 @@
+{
+ "vibe": "noir line",
+ "slug": "noir-line",
+ "count": 37,
+ "wave1": [
+  "arena-841677",
+  "arena-14255254",
+  "arena-1417254"
+ ],
+ "verdicts": {
+  "now": 17,
+  "close": 11,
+  "partly": 7,
+  "not-yet": 2
+ },
+ "mean_expected": 69.8,
+ "items": [
+  {
+   "id": "arena-841677",
+   "dir": "collection/arena/1-bit-animations/841677-tumblr-n6gczru3bx1qzjpcto1-500-gif",
+   "kind": "gif",
+   "family": "line-geometry",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line",
+    "op & warp"
+   ],
+   "verdict": "now",
+   "expected": 94.0,
+   "confidence": "high",
+   "level": "recipe",
+   "what": "Code animation: about 20 thin white concentric circles on black form a disc, gaps shrinking toward the rim where the rings crowd into a bright edge, like a dome's contour lines; the rings sway with a lag.",
+   "process": "The latitude rings of a sphere seen from its pole hang on springs: the pole is pushed sideways once a loop and each ring follows the one inside it later.",
+   "systems": [
+    "strokes rings generator with the 20 measured radii",
+    "each: offset formula reading per tables (amplitude, lag, drift per ring)",
+    "width 1.33 px, gamma srgb, rim thicker",
+    "post posterize to 8 levels; display dither 0"
+   ],
+   "start_from": [
+    "ring-wave"
+   ],
+   "missing": [],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-841677.json",
+   "notes": "This is the noir line calibration reference: ring-wave (compare 0.983, 94 by eye) was built on it. Reuse the recipe as is; the only known error is the outer five rings' sway extrapolated (~2 px at the rim on some frames).",
+   "wave": 1,
+   "order": 1
+  },
+  {
+   "id": "arena-14255254",
+   "dir": "collection/arena/particles-iqyk9i8fgfe/14255254-pflow-coloring-f158-770x433-jpg",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line",
+    "colour bloom"
+   ],
+   "verdict": "close",
+   "expected": 65.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "3D particle-flow render: a few dozen thin glowing strands swing round an open ring on black, red on the left through magenta to blue and cyan on the right, a gap at top left, a faint reflection below.",
+   "process": "Particles launched round a tilted ring by a gentle flow leave their whole paths as a long exposure, coloured by age from red to cyan, glowing.",
+   "systems": [
+    "particles: ring emitter (tangent velocity, few dozen to a few hundred), curlFlow + drag, colorOverLife red → magenta → blue → cyan",
+    "trailField deposit with decay 1 (keep the paths), or world-space strokes with per-point colours computed by a script",
+    "post bloom",
+    "image system of the ring layer flipped y, blurred through a finish system, low opacity, for the floor reflection",
+    "shape box with a radial navy gradient for the ground"
+   ],
+   "start_from": [
+    "ring-ink"
+   ],
+   "missing": [
+    "colour-along-path"
+   ],
+   "blocker": "the strands' bundling and strays are hand-tuned flow; the ring's exact swing is guesswork",
+   "verdict_file": "research/feasibility/items/arena-14255254.json",
+   "notes": "A still: capture a late frame of the simulation so the exposure is full. Keep strands thin (1-2 px) with bloom halos; the right side is denser and brighter. ring-ink is an unscored recipe (no reference) but has the ring emitter, curl, trail and bloom.",
+   "wave": 1,
+   "order": 2
+  },
+  {
+   "id": "arena-1417254",
+   "dir": "collection/arena/creative-technologies-4m3a2ffks9c/1417254-cybernetics-conference-diagram-by-dan-ta",
+   "kind": "gif",
+   "family": "score-diagram",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line"
+   ],
+   "verdict": "partly",
+   "expected": 55.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Animated conference diagram: nine thin white labelled circles drift on black inside dashed hulls named TALKS, WORKSHOPS, LIBRARY, SIMULATION, linked by dotted arrows; clusters merge and split.",
+   "process": "Nine labelled circles are moved through a loop of layouts and each group's dashed hull is redrawn every frame as the padded outline of its circles' union.",
+   "systems": [
+    "code piece (definePiece): circle positions as keys per frame",
+    "strokes circles (circle generator per node, offset per frame), width ~1.2 px, gamma srgb",
+    "strokes text architect capitals for the circle labels and group names, moving with their circles",
+    "hulls computed on the CPU each frame (marching squares of a smooth union of the group's circles, padded) fed to a strokes system with dash, via set({ paths })",
+    "dotted arrows: strokes with dash [1, 4], round caps, arrow end"
+   ],
+   "start_from": [],
+   "missing": [
+    "hull-outline",
+    "motion-tracking"
+   ],
+   "blocker": "the 14-second choreography of nine circles has to be read off the frames by eye; a different drift reads as a different diagram frame by frame",
+   "verdict_file": "research/feasibility/items/arena-1417254.json",
+   "notes": "201 frames at 70 ms (14.29 fps), no detected loop; strokes 1.19 px median. The trace's 'staves' hint is a false positive (the labels). Labels are small capitals in a thin geometric sans: the architect style is the right stand-in. Hull dashes are long and irregular, some arcs nearly solid.",
+   "wave": 1,
+   "order": 3
+  },
+  {
+   "id": "arena-50121193",
+   "dir": "collection/arena/diagrams-without-context/50121193-d156",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line"
+   ],
+   "verdict": "now",
+   "expected": 93.0,
+   "confidence": "high",
+   "level": "foundation",
+   "what": "Five white bell curves on one baseline, centred on a vertical axis, from a tall narrow spike to a low wide swell, their flanks crossing; Webster 1904 caption.",
+   "process": "One heap spreading: Gaussians of equal area, each lower and wider, drawn as stacked outlines on a shared baseline.",
+   "systems": [
+    "strokes (gamma srgb, ~2.2 px): five Gaussian paths computed by a script from the measured peak heights (width from equal area), the baseline and the axis",
+    "glyphs caption (four lines)",
+    "display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-50121193.json",
+   "notes": "Calibration role 'trio'. Trace strokes 2.2 px median. Peaks sit at about y 322, 439, 525, 580, 651 on a baseline near 720 (check with boxes.py line v at the axis); confirm the equal-area assumption at one flank crossing.",
+   "wave": null,
+   "order": 4
+  },
+  {
+   "id": "arena-24977579",
+   "dir": "collection/arena/diagrams-without-context/24977579-d10",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line"
+   ],
+   "verdict": "now",
+   "expected": 92.0,
+   "confidence": "high",
+   "level": "foundation",
+   "what": "A white wave of two and a half cycles with straight flanks above a row of about 55 thin vertical lines that crowd into three dense clusters, like a barcode; Miller 1916 caption.",
+   "process": "One sound drawn twice at one width: as a wave, and as vertical lines spaced closer where the wave rises.",
+   "systems": [
+    "strokes (gamma srgb, ~2 px): the wave as one path with smooth 'corners' and tension (straight flanks, round crests), the bars as vertical lines at x positions measured with boxes.py line h",
+    "glyphs caption",
+    "display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-24977579.json",
+   "notes": "Plate series. One boxes.py line h across the bars gives every bar's x to a fraction of a pixel; the dense clusters have bars ~2-3 px apart, so keep the srgb gamma or they merge too bright.",
+   "wave": null,
+   "order": 5
+  },
+  {
+   "id": "arena-24977581",
+   "dir": "collection/arena/diagrams-without-context/24977581-d11",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line"
+   ],
+   "verdict": "now",
+   "expected": 92.0,
+   "confidence": "high",
+   "level": "foundation",
+   "what": "A pale grey disc cut by one thick and one thin black ring, a dotted halo, then five thin white concentric circles whose gaps widen outward; Serviss 1901 caption.",
+   "process": "Only the centre is inked solid, rings cut into it, and hairline rings spread farther apart outward so weight drains from the middle.",
+   "systems": [
+    "shape system: grey disc (circle fill), black rings cut in (ring shapes in black)",
+    "strokes rings generator with the five measured radii (gamma srgb, ~1.5 px)",
+    "a dotted circle: strokes circle with dash [0.1, ~5] and round caps (or a ring of dots)",
+    "glyphs caption",
+    "display flat"
+   ],
+   "start_from": [
+    "ring-wave"
+   ],
+   "missing": [
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-24977581.json",
+   "notes": "Plate series. One boxes.py line h through the centre row gives every ring edge and the disc's cut rings exactly.",
+   "wave": null,
+   "order": 6
+  },
+  {
+   "id": "arena-29235038",
+   "dir": "collection/arena/diagrams-without-context/29235038-d73",
+   "kind": "image",
+   "family": "line-geometry",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line",
+    "flat editorial"
+   ],
+   "verdict": "now",
+   "expected": 92.0,
+   "confidence": "high",
+   "level": "foundation",
+   "what": "A cube in oblique projection divided into a ten-by-ten-by-ten grid in white line on black, one small unit cube floating at its upper left; Dupin 1827 caption.",
+   "process": "A thousand-cell cube is ruled face by face in oblique projection and one loose unit is set beside it, so size reads as a count.",
+   "systems": [
+    "strokes (gamma srgb, ~2 px): grid generator for the front face (10x10), hatch or computed lines for the top and side parallelograms (receding lines at the oblique angle), the unit cube as a closed path plus three edges",
+    "glyphs caption",
+    "display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-29235038.json",
+   "notes": "Plate series. Four measured corners and the receding offset define the whole cube; the back face's lines step by the same ratio.",
+   "wave": null,
+   "order": 7
+  },
+  {
+   "id": "arena-24914941",
+   "dir": "collection/arena/diagrams-without-context/24914941-d2",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line"
+   ],
+   "verdict": "now",
+   "expected": 91.0,
+   "confidence": "high",
+   "level": "foundation",
+   "what": "A large sphere drawn only in white dashes (outline, meridian, equator) crossed by solid axes and a tilted diameter, a dashed tether to a small solid circle; Gumpach 1856 caption.",
+   "process": "A construction drawing in one pen: the body in dashes, its measuring lines solid, tethered by dashes to a small circle.",
+   "systems": [
+    "strokes (gamma srgb, width ~2.3 px, #dcdcdc): circle generator with dash for the outline, ellipse arcs with dash for meridian and equator, lines for the axes and the tilted diameter, a dashed line and a solid circle for the moon",
+    "glyphs caption (Arial stand-in on measured boxes)",
+    "display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-24914941.json",
+   "notes": "Measured: the vertical axis is 2.26 px wide (442.87 to 445.13 on row 600), colour #dcdcdc on #000000; caption capitals 19.8 px tall, x-height ~15 px. Match the dash length and gap (~6/4 px) and its phase at the poles.",
+   "wave": null,
+   "order": 8
+  },
+  {
+   "id": "arena-25006611",
+   "dir": "collection/arena/diagrams-without-context/25006611-d12",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line"
+   ],
+   "verdict": "now",
+   "expected": 91.0,
+   "confidence": "high",
+   "level": "foundation",
+   "what": "A thick white circle split by a dashed horizontal diameter; eight thin straight chords cross it at shallow slants, each strung with small evenly spaced dots; Todd 1898 caption.",
+   "process": "Each passage across the disc is a straight chord with a dot at every equal step, so length is read by counting dots.",
+   "systems": [
+    "strokes (gamma srgb): the circle (~4-5 px), the dashed diameter (dash ~10/6), eight chords (~1.2 px) between measured rim points",
+    "strokes dots along each chord: first dot and step measured, the list computed by a script",
+    "glyphs caption",
+    "display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-25006611.json",
+   "notes": "Plate series. Dots are ~6 px discs at a constant step per chord; boxes.py boxes over a chord lists them directly.",
+   "wave": null,
+   "order": 9
+  },
+  {
+   "id": "arena-25014376",
+   "dir": "collection/arena/diagrams-without-context/25014376-d19",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line"
+   ],
+   "verdict": "now",
+   "expected": 90.0,
+   "confidence": "high",
+   "level": "foundation",
+   "what": "A circle broken into arcs with about 18 arrows on its rim, pressing in at top and bottom and pulling out at the sides, their tips tracing an almond round a starburst of thin lines; Darwin 1898 tides caption.",
+   "process": "Tide forces are drawn as arrows round a broken ring, squeezing it at the poles and pulling it at the sides, around a starburst.",
+   "systems": [
+    "strokes (gamma srgb, ~2.6 px): the ring as circle arcs (start/end between the gaps), arrows as paths with arrow: 'end'",
+    "rays generator from the trace's convergence (598.2, 508.5), 21 rays over 360°, reach ~95-115 px",
+    "glyphs caption (four lines)",
+    "display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-25014376.json",
+   "notes": "Calibration role 'trio'. Trace: convergence at (598.2, 508.5), 21 rays, reach p50 95.5 / p90 114.6; stroke width median 3.2 px (the arrowheads widen it; the lines are ~2.3). Left-right mirror symmetry: measure one half.",
+   "wave": null,
+   "order": 10
+  },
+  {
+   "id": "arena-28239883",
+   "dir": "collection/arena/diagrams-without-context/28239883-d61",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line"
+   ],
+   "verdict": "now",
+   "expected": 90.0,
+   "confidence": "high",
+   "level": "foundation",
+   "what": "Two points on a dashed horizontal axis: solid white circles of several sizes all pass through both points, while dashed circles nest round each point and widen into arcs off the edges; J.J. Thomson 1897 caption.",
+   "process": "Two pins order the page: the circles through both pins and the Apollonian circles round each pin, crossing at right angles.",
+   "systems": [
+    "strokes (gamma srgb, ~2.6 px, #dadada): solid circles with centres on the vertical axis through both points, dashed Apollonian circles round each point computed by a script, clipped to the plate's width, dashed axes",
+    "glyphs caption (four lines)",
+    "display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-28239883.json",
+   "notes": "Calibration role 'trio'. Trace: two colours #000000 / #dadada, strokes 2.6 px straight-edged, hard edges. Both families follow from the two points' positions: measure the points and each circle's crossing on the axis, compute the rest. The large dashed arcs are clipped at x ~185 and ~1015.",
+   "wave": null,
+   "order": 11
+  },
+  {
+   "id": "arena-25006606",
+   "dir": "collection/arena/diagrams-without-context/25006606-d5",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line"
+   ],
+   "verdict": "now",
+   "expected": 88.0,
+   "confidence": "high",
+   "level": "foundation",
+   "what": "A circle at left, its right half split by about twenty rays from the centre; horizontal lines carry each ray's end across to one cycle of a wave whose two lobes are filled with a fine grid; Mary Adams 1914 caption.",
+   "process": "A circle is unrolled into a sine curve by construction: each ray's height is carried by a horizontal line to the wave, and the lobes are ruled.",
+   "systems": [
+    "strokes (gamma srgb, ~2.2 px): circle, rays generator over span [-90, 90] from the centre, horizontal carry lines and the sine wave computed by a script from the measured centre, radius, wave start and period",
+    "hatch generator angle 90 clipped to each lobe's polygon for the fine vertical rules",
+    "glyphs caption",
+    "display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-25006606.json",
+   "notes": "Plate series. Everything follows from four measured numbers (centre, radius, wave x0, period), so compute it instead of measuring each line; check where the carry lines stop on the wave against the picture.",
+   "wave": null,
+   "order": 12
+  },
+  {
+   "id": "arena-24914940",
+   "dir": "collection/arena/diagrams-without-context/24914940-d3",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line"
+   ],
+   "verdict": "now",
+   "expected": 86.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Sixteen square tiles in a 4x4 grid on black, each ruled with thin rays from its centre to its border, a cluster of Dalton's 1808 atom symbols (circles with dots, crosses, bars, solid discs, a triangle) at each centre; three-line caption.",
+   "process": "One ray-ruled square is printed sixteen times and a different atom symbol, built from circles, dots and bars, is stamped over each centre.",
+   "systems": [
+    "strokes (gamma srgb, ~1 px grey): one tile's rays clipped to its square computed by a script (centre to border points at fixed angles, plus cross and diagonals), repeated over the 4x4 grid",
+    "shape system: tile squares (box stroke), atom circles with black fill and light stroke (~4 px), dots, crosses, bars, filled discs, the triangle (ngon n 3)",
+    "glyphs for the caption: Arial stand-in on boxes measured with boxes.py, grow to match weight, gamma srgb",
+    "display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-24914940.json",
+   "notes": "Same plate series as the other 'diagrams-without-context' items: 1200x1200, lines #dcdcdc on #000000, the plate's line ~2.3 px (measured on arena-24914941), caption cap height ~19.8 px. Symbols sit on black discs that hide the rays under them. About 45 symbol parts to measure: boxes.py on each tile's centre region.",
+   "wave": null,
+   "order": 13
+  },
+  {
+   "id": "arena-24914942",
+   "dir": "collection/arena/diagrams-without-context/24914942-d4",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line"
+   ],
+   "verdict": "now",
+   "expected": 86.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Straight white rays run from an upright ellipse at left through a twisted waist to a tilted ellipse at right; eight dashed drop-lines carry cross-sections to a row of outlines below; Tigerstedt 1906 caption.",
+   "process": "A twisted bundle of straight rays joins two ellipses, and the bundle is sliced at eight stations whose sections are dropped by dashed lines into a row.",
+   "systems": [
+    "strokes (gamma srgb, ~1.5-2 px): two ellipses (circle generator with radius [rx, ry] and rotation; the far half dashed), ~12 rays as lines between measured end points (or computed: point k on one ellipse to point k + offset on the other), the axis line",
+    "dashed drop lines (dash ~8/6)",
+    "the section row: ellipses with crosses, a bar with end ticks",
+    "glyphs caption",
+    "display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-24914942.json",
+   "notes": "Plate series (1200x1200, #dcdcdc lines). The rays are the work: about a dozen end points on each ellipse; read them at full size or build the ruled surface in world space (two ellipses, a fixed index offset) and project. The right ellipse's hidden half is dashed.",
+   "wave": null,
+   "order": 14
+  },
+  {
+   "id": "arena-25006612",
+   "dir": "collection/arena/diagrams-without-context/25006612-d7",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line"
+   ],
+   "verdict": "now",
+   "expected": 86.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Six circles in two rows of three, each crossed by three parallel bands with a small arrow, an axis stub, a pole dot and tick marks; only the axis tilt changes, so the bands go from tilted arcs to level arcs to straight diagonals; Guillemin 1867 caption.",
+   "process": "One banded sphere is drawn six times with its axis tilted further each time; the latitude bands are the visible halves of its latitude circles in projection.",
+   "systems": [
+    "strokes world space: a sphere generator per globe (meridians 0, parallels at the measured latitudes) with a transform for each tilt, hidden halves removed by occlude: true against a black sphere drawn first (instances mesh sphere), or the visible ellipse arcs computed in 2D",
+    "strokes circles (~3 px) for the outlines, short lines for axis stubs and ticks, arrows with arrow: 'end', dots for the poles",
+    "glyphs caption (four lines)",
+    "display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-25006612.json",
+   "notes": "Plate series. Computing the arcs from one sphere and six tilts keeps all six consistent; measure each globe's axis angle from its stubs. The third column's bands are edge-on (straight lines).",
+   "wave": null,
+   "order": 15
+  },
+  {
+   "id": "arena-1385053",
+   "dir": "collection/arena/xerographies-photostat-photocopy-xerox/1385053-fred-sandback-series-of-twenty-two-photo",
+   "kind": "image",
+   "family": "xerox-print",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line"
+   ],
+   "verdict": "now",
+   "expected": 82.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Fred Sandback study as a negative photostat: a pale isometric grid on charcoal, three white pencil lines meeting at a room corner and a long outlined strip with quarter-circle ends, the sheet on a white mat.",
+   "process": "Pencil on isometric graph paper, photostatted as a negative so the grid and the pencil read as light lines on a charcoal field.",
+   "systems": [
+    "shape box for the charcoal sheet on a white ground (the mat margin)",
+    "strokes hatch x3 for the isometric grid (angles 90, 30, 150; one spacing, measured offsets so the families meet at nodes), low opacity grey",
+    "strokes paths for the pencil lines and two arcs (circle generator start/end), tremor small",
+    "post silver or paper dry for the pencil grain and the photostat speckle",
+    "display flat"
+   ],
+   "start_from": [],
+   "missing": [],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-1385053.json",
+   "notes": "Measure the grid with boxes.py line h/v (spacing and phase of each family) and the sheet edges; the pencil lines are lighter and grainier than the grid. Keep the photostat's slight unevenness and a few light specks; no bloom. Content is all geometry, so a near copy is possible.",
+   "wave": null,
+   "order": 16
+  },
+  {
+   "id": "arena-25006610",
+   "dir": "collection/arena/diagrams-without-context/25006610-d6",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line"
+   ],
+   "verdict": "now",
+   "expected": 82.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "About 60 thin white arrows of mixed length, all pointing away from one empty spot left of centre, most flying up, right and down-right; Guillemin 1877 comets caption.",
+   "process": "Loose arrows are set at different distances from one undrawn source, each pointing away from it, so the centre is found only by tracing back.",
+   "systems": [
+    "strokes paths, one per arrow, with arrow: 'end', arrowSize ~10, arrowAngle ~22, open heads (gamma srgb, ~2 px)",
+    "end points from boxes.py boxes over the drawing: each straight mark's box gives its two ends, the head being the end farther from the source (~370, 520)",
+    "glyphs caption",
+    "display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "marks-to-data",
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-25006610.json",
+   "notes": "Plate series. Crossing arrows merge into one box; split those by eye. The arrangement is the whole piece: a seeded stand-in scatter would drop it to ~55.",
+   "wave": null,
+   "order": 17
+  },
+  {
+   "id": "arena-177496",
+   "dir": "collection/arena/1-bit-animations/177496-animswirl-gif",
+   "kind": "gif",
+   "family": "line-geometry",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line",
+    "1-bit & stipple"
+   ],
+   "verdict": "now",
+   "expected": 80.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "1-bit code animation: several hundred single white pixels fill a disc, dense at the centre, lined up into about twenty curved spiral arms that turn rigidly.",
+   "process": "Drops land one per tick from a nozzle riding outward over a slowing turntable, so the dots line up into arms that multiply toward the rim, and the print spins.",
+   "systems": [
+    "strokes dots: the drop list computed by a script (radius and angle per drop, arms ~16 → 32 outward)",
+    "each: rotate '=360 * phase' about the measured centre (159.5, 127.5), 13.33° per frame, 27 frames at 10 fps",
+    "post onebit or threshold; display tonemap none, dither 0",
+    "or a code piece drawing rounded pixels on a source2d canvas (sketches/line-geometry/406-dot-swirl already does exactly this)"
+   ],
+   "start_from": [],
+   "missing": [
+    "pixel-snap"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-177496.json",
+   "notes": "Trace: 1-bit, single pixels, arm count rising 16→32 outward, rigid rotation 13.33° per frame, 27 frames at 10 fps. An existing code piece for this reference sits in sketches/line-geometry/406-dot-swirl (spin-art drip, Canvas2D, onebit); it has no recorded score. A golden-angle phyllotaxis reads close but gives Fibonacci arm counts, not 16→32.",
+   "wave": null,
+   "order": 18
+  },
+  {
+   "id": "arena-24914943",
+   "dir": "collection/arena/diagrams-without-context/24914943-d1",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line"
+   ],
+   "verdict": "now",
+   "expected": 80.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "About 55 white dots in three sizes where thin white circles cross: a family of loops through the centre, rings about it, four large arcs making a four-lobed outline on a crosshair; Bragg 1915 caption.",
+   "process": "Spots are strung on circles that all pass through one centre point and on rings about it, so the scatter becomes a four-fold rosette.",
+   "systems": [
+    "strokes (gamma srgb, ~1 px): rings generator with measured radii, circles through the centre computed by a script (centre c, radius |c|) in four-fold symmetry, the four large arcs (circle start/end), the crosshair lines",
+    "strokes dots (or shape circles) in three sizes at the measured crossings",
+    "glyphs caption",
+    "display flat"
+   ],
+   "start_from": [
+    "ring-wave"
+   ],
+   "missing": [
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-24914943.json",
+   "notes": "Plate series. Measure one quadrant (about 14 dots, their sizes, the ring radii) and mirror it four ways; the through-centre circles must pass exactly through the dots, so derive them from the dots rather than drawing them by eye. The hyperbola-like spokes near the centre are arcs of those circles.",
+   "wave": null,
+   "order": 19
+  },
+  {
+   "id": "arena-2406690",
+   "dir": "collection/arena/1-bit-animations/2406690-tumblr-pbeh1dyyqq1qzt4vjo1-500-gif",
+   "kind": "gif",
+   "family": "line-geometry",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line"
+   ],
+   "verdict": "close",
+   "expected": 75.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Code animation: an iris of several hundred thin white wavy lines from a round black pupil out to an even rim, many ending in a small dot; the fibres waver and the pupil widens and narrows.",
+   "process": "Hundreds of dots each walk outward from a hole with a wobble and leave their path; the hole breathes, eating into the fibres and letting them out again.",
+   "systems": [
+    "strokes rays from the trace's convergence (250, 249): ~400 angles with jitter, start = pupil radius, reach per ray as a list (~200-212 px)",
+    "tremor (amp ~2-3 px, wavelength ~40, boil for the wavering) or explicit walked paths from a script",
+    "dots at each ray's end (same list)",
+    "each: trim ['=(pupil(phase) - start) / len', 1] with len from a per table, so the pupil grows into the fibres (pulse ±18%)",
+    "gamma srgb, display flat"
+   ],
+   "start_from": [
+    "ring-wave"
+   ],
+   "missing": [
+    "colour-along-path"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-2406690.json",
+   "notes": "Trace: 80 frames at 20 fps (loop 79), motion pulse ±18%, strokes 1.47 px median, starburst of at least 86 separate rays reaching 205 px (p90 212). The fibres bundle and cross more than independent tremor gives; a walked path with drift reads closer.",
+   "wave": null,
+   "order": 20
+  },
+  {
+   "id": "arena-7246097",
+   "dir": "collection/arena/procedural-aesthetics-eaa2kwwgid0/7246097-screen-shot-2020-05-11-at-5-27-44-pm-png",
+   "kind": "image",
+   "family": "fourth-wall",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line",
+    "op & warp"
+   ],
+   "verdict": "close",
+   "expected": 70.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "Screenshot of a wireframe cloth: a square phosphor-green grid of about 30 by 30 cells on black, stretched flat at three corners while the fourth is gathered into a tight twisted bunch with long fold ridges running from it.",
+   "process": "A square cloth pinned at three corners has its fourth corner gathered and twisted, and the mass-spring grid settles into folds that run from the knot.",
+   "systems": [
+    "code piece: Verlet mass-spring cloth on the CPU (31x31 points, structural and shear springs, three pinned corners, the fourth pulled toward a point and twisted)",
+    "world-space strokes of the settled rows and columns, green #2b5b3b-ish, ~2.3 px",
+    "camera fixed (measured view), post blur ~0.5",
+    "display flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "cloth-sim"
+   ],
+   "blocker": "the fold pattern depends on the pull; matching the twisted bunch at lower left takes a few rounds",
+   "verdict_file": "research/feasibility/items/arena-7246097.json",
+   "notes": "Calibration role 'easy'. Trace: duotone #295a39 → #000000 (gradient stops for gradientMap), strokes 2.3 px, medium-soft edges (0.48, 2.5 px): a video-grab softness. About 30 cells each way.",
+   "wave": null,
+   "order": 21
+  },
+  {
+   "id": "arena-35125535",
+   "dir": "collection/arena/generative-art-and-design-j3huzlmjtjq/35125535-tumblr-pir2u1sm9m1wbsex3o1-1280-jpg",
+   "kind": "image",
+   "family": "line-geometry",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line",
+    "type as matter"
+   ],
+   "verdict": "close",
+   "expected": 68.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "Specimen grid: 100 cells of a ten-by-ten grid on charcoal, each holding one white pen gesture like a letter of an unknown script, every stroke a chain of dots that spreads apart on fast flicks and fuses on slow curves.",
+   "process": "Each gesture is a few overlapping quick pen movements sampled at equal time steps, so the dot spacing records the pen's speed.",
+   "systems": [
+    "code piece using pen.js: a random plan of 2-5 sigma-lognormal movements per cell (random targets), runPlan with dt (equal time steps) → points",
+    "strokes dots (~3 px) at those points, one gesture per cell",
+    "strokes grid generator (10x10) in grey hairlines",
+    "background charcoal (#1e1e1e), display flat",
+    "document route: strokes text with movement: { dots: N } writing random letters per cell (reads as Latin letters, not an unknown script)"
+   ],
+   "start_from": [],
+   "missing": [
+    "pen-gesture"
+   ],
+   "blocker": "the hundred gestures are random; a re-run reads as the same specimen but no cell matches",
+   "verdict_file": "research/feasibility/items/arena-35125535.json",
+   "notes": "The engine already has the exact process (movement dots in lettering.js / pen.js: 'dots spread apart on fast strokes and fuse on slow curves'), but only inside the text generator. Cells are 128 px; gestures fill about two thirds of a cell and often end in a fast dotted flick.",
+   "wave": null,
+   "order": 22
+  },
+  {
+   "id": "arena-5493635",
+   "dir": "collection/arena/procedural-aesthetics-eaa2kwwgid0/5493635-wireframe",
+   "kind": "image",
+   "family": "line-geometry",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line"
+   ],
+   "verdict": "close",
+   "expected": 68.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Screenshot of a 3D wireframe view: thousands of thin white lines, arcs and circles on black pile into a sphere that goes solid white at its centre; a ticked horizontal line crosses the middle; a tiny numeric readout bottom right.",
+   "process": "Thousands of rings and lines are drawn through a sphere with nothing hidden, so overlap alone shades it solid at the core and sparse at the edge.",
+   "systems": [
+    "world-space strokes: a few thousand circles of random orientation and radius inside a sphere (computed by a script), plus great circles and the outline, 1 px, additive or max",
+    "a second layer of large random circles and long straight lines filling the frame",
+    "strokes for the ticked horizontal line (tick marks as short paths)",
+    "strokes text for the tiny readout",
+    "display flat, 1920x1150"
+   ],
+   "start_from": [
+    "ring-wave"
+   ],
+   "missing": [],
+   "blocker": "a chaotic tangle: density and the distribution of big circles are tuned by eye and no line matches",
+   "verdict_file": "research/feasibility/items/arena-5493635.json",
+   "notes": "The solid white core comes from overlap counts: use additive coverage (not max) and count lines until the core clips. A bright vertical line runs through the centre top to bottom; the sphere outline is crisp.",
+   "wave": null,
+   "order": 23
+  },
+  {
+   "id": "arena-2079178",
+   "dir": "collection/arena/notations-graphic-scores/2079178-a219c72642c96b135bfcdaad9c3f16b3-jpg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line",
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 66.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Vector graphic score: thin navy horizontal rails across white, threaded through large circles drawn solid, dashed and dotted (one dashed orange), tiny squares, red dots and pale blue-grey leaf shapes along the rails, a long dashed loop round most of it.",
+   "process": "A plan drawn in one thin navy pen: rails and orbits laid first, each layer given its own line style (solid, dashed, dotted), then small marks and leaves scattered along the tracks.",
+   "systems": [
+    "strokes (gamma srgb, ~1 px navy): rails as lines, circles via circle generator with dash [6, 4] or dotted [0.1, 3] round caps, the dashed outer loop as an svg path",
+    "shape system: tiny squares (box), red and navy dots (circle), leaf shapes as polygon or capsule with pale blue-grey fill and navy outline",
+    "white background, display flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "marks-to-data"
+   ],
+   "blocker": "the number of small marks; the big structure measures fast, the scatter takes transcription or a seeded stand-in",
+   "verdict_file": "research/feasibility/items/arena-2079178.json",
+   "notes": "Light ground despite the noir tag. Measure rails and circles with boxes.py line h/v; the scatter can be a seeded stand-in along the rails if time runs out (costs ~8 points). The orange dashed circle at lower right and the red dots are the only colour.",
+   "wave": null,
+   "order": 24
+  },
+  {
+   "id": "arena-2886122",
+   "dir": "collection/arena/touchdesigner-baby/2886122-tumblr-oxod8mrw0f1qzt4vjo3-500-gif",
+   "kind": "gif",
+   "family": "fourth-wall",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line",
+    "chrome & bevel"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "high",
+   "level": "recipe",
+   "what": "3D render: a cube built from a grid of short silver strands floats on black; the strands bend into swirls and vortices across its faces like combed fur, rows of dots where they point at the camera; the cube turns.",
+   "process": "Strand roots hold a rigid cube lattice but each strand bends along one swirling flow that ignores the faces, so the block combs itself.",
+   "systems": [
+    "instances: capsule lattice 16³ oriented by a curl flow with drift and planar damping, 2-step streamlines, glossy white material, overhead key, studio env",
+    "a second sparse instances layer of long thin hairs",
+    "camera orbit (yaw -28°, turning -40° over the loop)",
+    "post ssao, fxaa, grade to grey, blur 0.2"
+   ],
+   "start_from": [
+    "glossy-lattice-cube"
+   ],
+   "missing": [
+    "flow-fit"
+   ],
+   "blocker": "the exact flow cannot be recovered; rods thinner and sheets smaller than the reference's",
+   "verdict_file": "research/feasibility/items/arena-2886122.json",
+   "notes": "This is the op & warp calibration reference: glossy-lattice-cube was built on it (compare 0.833, 60 by eye, about +2 with ssao). Start from the recipe; little is left to gain in 30 minutes without a fitted flow. Fatter rods and larger, brighter sheets are the known by-eye corrections.",
+   "wave": null,
+   "order": 25
+  },
+  {
+   "id": "arena-4007060",
+   "dir": "collection/arena/generative-typography-zrglr21ms6a/4007060-code-driven-typography",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line",
+    "type as matter"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "The alphabet in four rows on black, each letter a bundle of hundreds of thin translucent orange-red loops on one shared four-lobed body; overlaps burn a bright cross at each centre; letters differ by a missing lobe or a thin stem.",
+   "process": "Every letter is wound from hundreds of translucent loops laid over a fixed set of lobes and stems; which lobes are wound decides the letter, and overlaps add up to glow.",
+   "systems": [
+    "strokes paths computed by a script: per letter, per lobe, ~60 rounded-square or elliptic loops with seeded size and offset (or shape boxes with radius, stroke only, blend add)",
+    "orange-red (#d0300a-ish) at low opacity, additive blend",
+    "post bloom (small) for the overlap glow",
+    "a table of the 26 letters' lobes and stems read off the picture",
+    "display tonemap none"
+   ],
+   "start_from": [],
+   "missing": [],
+   "blocker": "authoring 26 lobe sets by eye in 30 minutes; the loop shapes (squarish ellipses) need computed paths",
+   "verdict_file": "research/feasibility/items/arena-4007060.json",
+   "notes": "818x495. A lot of letters share the full four-lobe body; listing lobes per letter is the content work. Additive red loops reach near-white only at the crosses: watch the exposure so the bodies stay red.",
+   "wave": null,
+   "order": 26
+  },
+  {
+   "id": "arena-7246082",
+   "dir": "collection/arena/procedural-aesthetics-eaa2kwwgid0/7246082-screen-shot-2020-05-11-at-5-26-36-pm-png",
+   "kind": "image",
+   "family": "line-geometry",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line",
+    "scan & relief"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "3D render: folded ridges and valleys like draped cloth or brain folds fill the frame, drawn only as a white wireframe of small slightly wobbly squares on black; lines glow on the ridges and fade into the folds.",
+   "process": "A jittered grid is draped over a folding height field and each line is lit by the surface under it, with hidden lines removed, so the grid reads as gauze.",
+   "systems": [
+    "code piece: a heightfield (domain-warped ridged noise) as a mesh drawn black into depth (ctx.mesh + ctx.lit)",
+    "world-space strokes: the grid's u/v lines over the same heightfield with a small jitter, per-point colours from Lambert lighting, occlude: true",
+    "camera keys at a low oblique angle",
+    "post silver (grain 0.15 at ~1.8 px), slight blur"
+   ],
+   "start_from": [],
+   "missing": [
+    "wire-surface"
+   ],
+   "blocker": "the fold shapes are generic noise, not the reference's; the gauze material is reachable",
+   "verdict_file": "research/feasibility/items/arena-7246082.json",
+   "notes": "Calibration role 'hard'. Trace: monochrome, strokes 1.44 px median (p10 0.75), medium edges (blur ≤ 0.4), grain 0.145 at ~1.8 px. Cell size ~10-14 px on screen, smaller in the distance; lines fade to grey in the valleys, not to black.",
+   "wave": null,
+   "order": 27
+  },
+  {
+   "id": "arena-2315128",
+   "dir": "collection/arena/1-bit-animations/2315128-tumblr-p6auybwffl1w3y4ilo1-640-gif",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line",
+    "dust & smoke"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "1-bit animated gif: inside a thin white frame on black, hundreds of thin white trails run top to bottom, braiding and splitting like rivulets on glass, dense near the top and breaking into specks lower down.",
+   "process": "Points dropped along the top run down a hidden height field, sliding toward its valleys, so their trails pile into shared channels; each frame shows a new sprinkle of specks on the same channels.",
+   "systems": [
+    "particles: line emitter along the top, gravity down, an inline update rule descending the gradient of a fixed snoise2 height field (or imageForce2D with negative strength over a noise layer), drag, fade with depth",
+    "trailField deposit (slow decay) for the channels, live particles as 1 px sprites for the flickering specks",
+    "strokes rect for the white frame line",
+    "post threshold/onebit; display tonemap none, dither 0"
+   ],
+   "start_from": [
+    "physarum"
+   ],
+   "missing": [
+    "drainage-flow"
+   ],
+   "blocker": "tuning the field so channels braid and split like the reference takes rounds; the exact channel map is not recoverable",
+   "verdict_file": "research/feasibility/items/arena-2315128.json",
+   "notes": "Trace: 20 frames at 40 ms (0.8 s loop), motion flicker, orientation 90° dominant (parallel 0.63), strokes ~1 px, two tones. The 'staves' hint is a false positive. Trails hold their courses across frames; only specks change.",
+   "wave": null,
+   "order": 28
+  },
+  {
+   "id": "arena-3998079",
+   "dir": "collection/arena/generative-typography-zrglr21ms6a/3998079-growtype-jpg",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line",
+    "type as matter"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Eight letters, A B C D over E F G H, on black, each spun from dozens of thin straight cyan threads between points on a fattened outline, so the alphabet collapses into a triangle, squares and circles told apart by small counters and notches.",
+   "process": "Each letter is grown fat until its counters nearly close, points are pinned round its outline and inside, and straight threads are strung between pins wherever they stay inside the letter.",
+   "systems": [
+    "code piece: each letter drawn heavy on a source2d canvas (Arial Black, grown), outline and interior pins sampled from its pixels",
+    "threads: chords between random pin pairs kept when the segment stays inside the mask",
+    "strokes paths, cyan, ~0.8 px, additive (crossings brighten), gamma srgb",
+    "display flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "glyph-outline-geometry"
+   ],
+   "blocker": "letter geometry has to be pulled out of a canvas by hand-written code; the thread rule is guessed",
+   "verdict_file": "research/feasibility/items/arena-3998079.json",
+   "notes": "835x480. The letters are not a known face: they are a heavy sans grown until it is nearly geometric (A a triangle, C and G circles). Threads are straight and fine, densest along the outlines.",
+   "wave": null,
+   "order": 29
+  },
+  {
+   "id": "arena-14483138",
+   "dir": "collection/arena/particles-iqyk9i8fgfe/14483138-preview-913427-jf6iwjl3ey-high-0002-jpg",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line",
+    "colour bloom"
+   ],
+   "verdict": "partly",
+   "expected": 55.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "3D render: hundreds of thin light streaks curve in a wide spiral round a centre just above the frame, seen from a low angle, blue and violet with a few orange, bright dashes along them, near and far streaks out of focus.",
+   "process": "Hundreds of lights orbit a hidden axis on slowly widening paths and a long exposure keeps their streaks, with bright heads, through a lens focused on one middle band.",
+   "systems": [
+    "world-space strokes (arcs of a spiral computed by a script, per-path colour from a blue/violet/cyan/orange palette), additive",
+    "a second dashed system on the same arcs (dash, dashOffset) for the bright pulses",
+    "camera low and close (keys or lookAt)",
+    "post bloom",
+    "depth stand-in: arcs split into 3-4 depth bands drawn into layers, each blurred by a finish system, or one shader system mixing sharp and blurred layers by screen height (a focus band)"
+   ],
+   "start_from": [],
+   "missing": [
+    "depth-of-field",
+    "colour-along-path"
+   ],
+   "blocker": "no depth of field; without it the swirl reads as sharp hairlines, and banded layer blurs take careful splitting of every arc",
+   "verdict_file": "research/feasibility/items/arena-14483138.json",
+   "notes": "660x371 stock render. The defocus is the look: bottom streaks are wide soft bands, the top dissolves. Keep orange rare (a few streaks). No visible centre.",
+   "wave": null,
+   "order": 30
+  },
+  {
+   "id": "arena-195589",
+   "dir": "collection/arena/graphic-notation/195589-url-13-jpeg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line"
+   ],
+   "verdict": "partly",
+   "expected": 55.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Negative video still of a hand-marked score: two five-line staves across black, about thirty notes with sharps, flats and ledger lines, each inside a wobbly hand-drawn loop tagged with a handwritten number.",
+   "process": "Free-floating notes are engraved on two staves, then a hand rings each with a quick loop and writes a number beside it; the page is filmed as a negative.",
+   "systems": [
+    "strokes staff generator (two staves, rect and spacing measured)",
+    "strokes dots (tilted ellipses) for note heads, short paths for ledger lines (no stems)",
+    "strokes text music signs {sharp} {flat} {natural} at each note",
+    "handCircle per note (high wobble, overshoot) for the loops",
+    "strokes text style hand (or a hand captured with hand.py) for the numbers",
+    "post blur ~0.6 and silver grain for the video softness"
+   ],
+   "start_from": [
+    "fan-notes"
+   ],
+   "missing": [
+    "notation-transcription",
+    "hand-loops"
+   ],
+   "blocker": "placing thirty hand-ringed notes and numbers is transcription; at 440x332 and blurred the numbers are readable but every loop has its own shape",
+   "verdict_file": "research/feasibility/items/arena-195589.json",
+   "notes": "A Cage-style score filmed as a negative (soft, low resolution). The numbers are ~10 px, above the 6 px limit, so hand.py could capture them, but on a white-on-black blurred still that is untested. Notes have no stems or beams by refusal.",
+   "wave": null,
+   "order": 31
+  },
+  {
+   "id": "arena-2031053",
+   "dir": "collection/arena/1-bit-animations/2031053-tumblr-o9rsk3seph1txe8seo1-500-gif",
+   "kind": "gif",
+   "family": "fourth-wall",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line"
+   ],
+   "verdict": "partly",
+   "expected": 45.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Code animation: a dense white wireframe sheet tumbles on black, refolding between a smooth shell, a rolled cone and a curled pod, one half crinkled into jagged ridges; 'PI-SLICES' bottom right.",
+   "process": "A parametric sheet is rolled and twisted over time and one half of it is displaced by noise; its u and v lines are drawn with nothing hidden, so overlapping folds pack solid white.",
+   "systems": [
+    "code piece: the surface's u/v isolines (~120 each way) computed per frame on the CPU (rolled and twisted sheet, noise on u > 0.5)",
+    "world-space strokes rebuilt per frame through set({ paths }), width ~1 px, additive or max, white",
+    "camera tumbling (keys) about the sheet",
+    "glyphs or strokes text for 'PI-SLICES' (a light sans)",
+    "display flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "wire-surface"
+   ],
+   "blocker": "the sheet's folding sequence is an unknown parametric family; a bot gets the material (dense wire, half crinkled) but not the shapes it passes through",
+   "verdict_file": "research/feasibility/items/arena-2031053.json",
+   "notes": "Calibration role 'hard'. Trace: 60 frames at 33.3 fps (1.8 s), rotation ~0.7° per frame, monochrome, 21 grey levels; the strokes measure fails here (line_likeness 0.06) because the mesh packs solid. Two thin fins trail off the sheet.",
+   "wave": null,
+   "order": 32
+  },
+  {
+   "id": "arena-2674148",
+   "dir": "collection/arena/creative-technologies-4m3a2ffks9c/2674148-tumblr-pcqskukpt51skn1oxo1-500-gif",
+   "kind": "gif",
+   "family": "line-geometry",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line"
+   ],
+   "verdict": "partly",
+   "expected": 45.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Fluid simulation viewport: a long strip of wavy terrain as an orange-red wireframe grid runs diagonally across black; a block of green-cyan water lines at its top end breaks loose and floods down the strip, then resets.",
+   "process": "A dam break: a block of liquid is released at the head of a wavy channel and runs down it under gravity, drawn as packed lines over the terrain's open grid.",
+   "systems": [
+    "world-space strokes: the terrain grid (u/v lines of a height function computed by a script), orange-red, fixed camera",
+    "particles: box emitter at the head (one-time emit), gravity tilted down the channel, an inline post rule colliding with the height function, separate for spreading, drag; mode 'segment' or 'streak', colorBySpeed blue → green → yellow-green",
+    "loop reset: kill and re-emit at phase 0 (drivers on visible/rate)",
+    "display flat or posterize to the gif's 5 colours"
+   ],
+   "start_from": [],
+   "missing": [
+    "volume-fluid-3d",
+    "height-collide"
+   ],
+   "blocker": "no liquid: neighbour-repelled particles read as a granular stream, not a sheet of water with a surface",
+   "verdict_file": "research/feasibility/items/arena-2674148.json",
+   "notes": "Black ground (the extracted frames are transparent and show white). Trace: 137 frames at 20 fps, loop ~119, five flat colours (#000000, #cb4924, #509f9f, #63bb8c, #78d477), hard edges. The 'staves' hint is a false positive (the grid).",
+   "wave": null,
+   "order": 33
+  },
+  {
+   "id": "arena-3119740",
+   "dir": "collection/arena/touchdesigner-baby/3119740-latest-cb-20180516194812-path-prefix-el",
+   "kind": "gif",
+   "family": "chroma-field",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line",
+    "chrome & bevel"
+   ],
+   "verdict": "partly",
+   "expected": 40.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Old-OpenGL data visualisation: a white wireframe grid box on black filled with thousands of small blue arrows and blobby cyan isosurfaces; where blobs reach the screen they are cut into flat dark faces showing green, yellow and red bursts of radiating lines.",
+   "process": "A changing scalar field is drawn as a shaded isosurface clipped by the near plane, inside a ruled box, with a vector field as arrow glyphs and line bursts from sources inside the blobs.",
+   "systems": [
+    "code piece: ctx.sdf with map() = a noise isosurface, cyan Phong/Gouraud-like material, the march started at the near plane so a ray that starts inside paints the flat dark teal cap",
+    "world-space strokes with occlude: thousands of short arrow segments plus two head segments each (computed), blue",
+    "world-space strokes rays for the bursts, colour by length green → yellow → red",
+    "world-space strokes grid on three walls and the floor, tiny tick numbers (strokes text)",
+    "camera keys; 24 frames at 120 ms"
+   ],
+   "start_from": [],
+   "missing": [
+    "world-arrows",
+    "vector-glyphs",
+    "sdf-clip-caps"
+   ],
+   "blocker": "a dense, specific old-GL look built from four separate systems in raw code; the blob shapes and camera change a lot between frames",
+   "verdict_file": "research/feasibility/items/arena-3119740.json",
+   "notes": "Trace (mine): 24 frames at 120 ms (2.88 s), full colour, hard edges, smooth gradients over 40% (the shaded blobs). The 'staves' hint is a false positive (the grid walls). Frames jump far apart: treat it as a slideshow of states, not smooth motion.",
+   "wave": null,
+   "order": 34
+  },
+  {
+   "id": "arena-1173650",
+   "dir": "collection/arena/patterns-dithering/1173650-ydsajjigbft6-jpg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line"
+   ],
+   "verdict": "partly",
+   "expected": 38.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "A sheet of patent-style white line figures on black: a paint tool palette, hands with keyboard letters, FIG. 1A/1B pinch gestures, a man with a tablet before a projected frame, a stylus hand, a Macintosh saying hello.",
+   "process": "One even technical pen redraws every interface and hand as a patent figure in white line on black, with lettered labels, no fill.",
+   "systems": [
+    "strokes (paths and svg at the reference's pixels, gamma srgb, one pen ~1.6 px)",
+    "strokes text (architect style) for FIG. 1A, FIG. 1B, the axis letters and the keyboard letters on the fingers",
+    "shape boxes for the tool palette grid and the Mac case, keyboard grid via strokes grid",
+    "hand captured for the one script word (tools/hand.py on 'hello')",
+    "display flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "line-art-capture",
+    "joined-script"
+   ],
+   "blocker": "most of the sheet is figurative drawing (hands, people) that a bot cannot draw convincingly point by point; the geometric parts (palette, Mac, keyboard, labels) are easy",
+   "verdict_file": "research/feasibility/items/arena-1173650.json",
+   "notes": "Clean white-on-black line art at 600x507: an ideal case for a skeleton tracer. Without one, measure the layout with boxes.py (every vignette's ink box) and draw the machines exactly; the hands and figures will be crude stand-ins and cap it. The pen is one even width (~1.5-2 px) with round joins.",
+   "wave": null,
+   "order": 35
+  },
+  {
+   "id": "arena-271317",
+   "dir": "collection/arena/1-bit-animations/271317-tumblr-na4qbnz6lu1qavgulo1-r1-1280-gif",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line"
+   ],
+   "verdict": "not-yet",
+   "expected": 20.0,
+   "confidence": "medium",
+   "level": "plugin",
+   "what": "1-bit animated gif: a 3D scan of a Roman-style portrait bust with curled locks and a cut neck, drawn only as broken white edge lines on black, turning from three-quarter view to profile to its hollow back.",
+   "process": "A turning 3D scan is passed through an edge filter that keeps only creases and silhouettes, then thresholded to one bit.",
+   "systems": [
+    "(needs a mesh) lit mesh into depth and normals, a Sobel/crease edge pass, threshold; display tonemap none, dither 0",
+    "stand-in only: an SDF head sculpted from primitives in a code piece, printLit 'outline' for the silhouette"
+   ],
+   "start_from": [],
+   "missing": [
+    "mesh-import",
+    "edge-lines"
+   ],
+   "blocker": "the subject is a specific scanned head; the engine has no mesh import and the collection no scan",
+   "verdict_file": "research/feasibility/items/arena-271317.json",
+   "notes": "Trace (mine): 75 frames at 40 ms, 1-bit (#000000 / #eeeeee), hard edges, strokes ~2.3 px with wobble, motion read as pulse ±27% (it is a turn). With a scan and an edge pass this becomes a 75+ piece.",
+   "wave": null,
+   "order": 36
+  },
+  {
+   "id": "arena-5684412",
+   "dir": "collection/arena/procedural-aesthetics-eaa2kwwgid0/5684412-generative-machines-with-matt-deslaurier",
+   "kind": "embed",
+   "family": "line-geometry",
+   "vibe": "noir line",
+   "vibes": [
+    "noir line",
+    "paper & ink"
+   ],
+   "verdict": "not-yet",
+   "expected": 15.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Video preview of a pen plotter: an aluminium arm holds a white pen over black card clipped to a board on a wooden desk, drawing a disc filled with wavy contour lines like a topographic globe.",
+   "process": "Contour lines of a noise field clipped to a disc are plotted live in white ink on black card, filmed with the machine in shot.",
+   "systems": [
+    "only the drawing: strokes contour paths (marching squares of a noise field, computed by a script) clipped to a disc, white on black, trim with stagger 1 and pace 'length' to plot it on",
+    "paper step (white ink on black card)",
+    "the footage (desk, plotter arm, perspective, sound icon) is not reproducible"
+   ],
+   "start_from": [],
+   "missing": [
+    "video-footage",
+    "iso-contours"
+   ],
+   "blocker": "the reference is footage of a machine; the drawing on the card is a small part of the frame",
+   "verdict_file": "research/feasibility/items/arena-5684412.json",
+   "notes": "Embed: only a 480x360 preview with a player overlay. Not recreation material as a whole; the plotted contour globe alone would be an easy noir-line piece (80+) if taken as its own reference.",
+   "wave": null,
+   "order": 37
+  }
+ ]
+}

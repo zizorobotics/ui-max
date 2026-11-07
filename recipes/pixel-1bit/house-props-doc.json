@@ -1135,6 +1135,8 @@
   "vibe": [
    "pixel craft"
   ],
+  "origin": "foundation",
+  "by": "build 2026-11-04",
   "reference": "arena-4351144",
   "note": "The Kronbits house-and-props sheet as pure data: one pixels system, each element on its own integer grid (the house on 3 px art pixels at the origin, the props as 4 px sprites at their own origins, one off-grid paper row in document pixels). The house is drawn as a process where it has one: both roof planes are a running bond in a 2:1 shear written as rules over art pixels (rect + where + vars), the window and the porch are a left half and its mirror about column 83.5, the balustrade is a copy moved 68 pixels, the door bars a copy every 3; the rest is transcribed as runs and inclusive rects. Pixel-identical to the reference (compare.py 1.000, 0 px differ). Swap a sprite, recolour ink/paper, move or flip a prop: each is one value. Refuses anti-aliasing, blur, grain and grey: onebit, tonemap none, dither 0.",
   "verified": "2026-11-04",

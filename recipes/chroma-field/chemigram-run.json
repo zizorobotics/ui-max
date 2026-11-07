@@ -77,6 +77,8 @@
   "vibe": [
    "colour bloom"
   ],
+  "origin": "foundation",
+  "by": "build 2026-11-04",
   "reference": "arena-2122734",
   "note": "A chemigram as process: three dye layers of a colour print (a yellow, a slate blue, a magenta: stacked they make the near-black disc, two make the blue, one the pink) start in one circle and run down the wet sheet, each by its own length and shape: the yellow a short tail, the blue farther with a rounded end (front 0.8), the magenta farthest, fanning out (spread 0.35). The document draws only the circle (white on black); paper does the rest with per-ink run, front, spread and density, and carry 1.5 to keep the run as strong as the source. Solve the ink colours from three sampled points (disc, two-dye column, one-dye pool) with Beer-Lambert. Known misses: the column sides read olive where the reference has blue rims (draw the yellow mask narrower, or bleed the blue), the pink pool is heavier and lower than the reference, no brushed lower edge. Integrator proof of the paper run (2026-11-04), 9 rounds; the hand-written shader (orb-bleed) scores 0.923 on the same comparer.",
   "verified": "2026-11-04",

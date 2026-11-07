@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI Max · the library</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg: #0b0b0b; --panel: #121212; --line: #262626; --ink: #e8e8e8; --dim: #8a8a8a; --faint: #555; --f: #3457d5; --b: #d2462e; --acc: #7dff8a; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 12px/1.5 Consolas, "SF Mono", Menlo, monospace; }
+  a { color: inherit; text-decoration: none; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 14px 20px 10px; }
+  header h1 { font-size: 13px; margin: 0 0 8px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); display: flex; gap: 18px; align-items: baseline; }
+  header h1 small { color: var(--dim); letter-spacing: 0; text-transform: none; font-weight: normal; }
+  .key { display: inline-flex; gap: 14px; margin-left: auto; color: var(--dim); font-size: 11px; letter-spacing: 0; text-transform: none; }
+  .sw { display: inline-block; width: 10px; height: 10px; vertical-align: -1px; margin-right: 6px; }
+  .sw.f { background: var(--f); } .sw.b { background: var(--b); }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  input, select { background: #0b0b0b; color: var(--ink); border: 1px solid var(--line); font: inherit; padding: 4px 8px; border-radius: 2px; }
+  input { width: 320px; } input:focus, select:focus { outline: none; border-color: var(--acc); }
+  .count { color: var(--dim); margin-left: auto; }
+  main { padding: 10px 20px 80px; max-width: 1480px; }
+  h2 { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 26px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px; display: flex; gap: 10px; }
+  h2 span { color: var(--faint); letter-spacing: 0; text-transform: none; }
+  h3 { font-size: 11px; color: var(--dim); margin: 14px 0 4px; font-weight: normal; }
+  h3 b { color: var(--ink); font-weight: normal; }
+  /* atoms: compact rows */
+  .rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 1px 24px; }
+  .row { display: grid; grid-template-columns: 14px 150px 1fr auto; gap: 8px; align-items: baseline; padding: 3px 4px; border-radius: 2px; cursor: pointer; }
+  .row:hover { background: #161616; }
+  .row .nm { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .dc { color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .mt { color: var(--faint); white-space: nowrap; font-size: 11px; }
+  .imp { display: inline-block; width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--dim); vertical-align: 0; margin-right: 5px; }
+  .imp.core { background: var(--ink); border-color: var(--ink); } .imp.common { background: linear-gradient(90deg, var(--dim) 50%, transparent 50%); } .imp.niche { }
+  .chip { display: inline-block; padding: 0 5px; border: 1px solid var(--line); border-radius: 2px; color: var(--dim); font-size: 10px; margin: 0 3px 2px 0; white-space: nowrap; }
+  .chip.on { border-color: var(--acc); color: var(--acc); }
+  /* templates & plugins: cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; }
+  .card:hover { border-color: #3a3a3a; }
+  .card .pic { aspect-ratio: 16 / 9; background: #000; display: grid; place-items: center; color: var(--faint); font-size: 11px; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+  .card .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card .pic .tag { position: absolute; left: 0; top: 0; width: 6px; height: 100%; }
+  .card .body { padding: 8px 10px 10px; }
+  .card .ttl { display: flex; gap: 6px; align-items: baseline; }
+  .card .ttl b { font-weight: normal; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card .ttl i { font-style: normal; color: var(--faint); margin-left: auto; font-size: 11px; }
+  .card .dc { color: var(--dim); font-size: 11px; max-height: 3em; overflow: hidden; margin: 3px 0 6px; }
+  /* the drawer */
+  #drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); background: var(--panel); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .15s ease; overflow-y: auto; padding: 18px 20px 60px; z-index: 10; }
+  #drawer.open { transform: none; }
+  #drawer .close { position: absolute; right: 14px; top: 10px; color: var(--dim); cursor: pointer; border: 1px solid var(--line); padding: 1px 7px; border-radius: 2px; }
+  #drawer h2 { margin-top: 0; font-size: 14px; letter-spacing: .02em; text-transform: none; color: var(--ink); border: 0; padding: 0; display: block; }
+  #drawer .org { color: var(--dim); margin: 2px 0 10px; }
+  #drawer .org .sw { margin-right: 6px; }
+  #drawer p { margin: 6px 0; }
+  #drawer .lbl { color: var(--faint); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; margin: 14px 0 4px; }
+  #drawer pre { background: #0b0b0b; border: 1px solid var(--line); padding: 10px 12px; overflow-x: auto; font-size: 11px; line-height: 1.45; margin: 0; white-space: pre; }
+  #drawer table { border-collapse: collapse; width: 100%; } #drawer td { padding: 1px 10px 1px 0; vertical-align: top; color: var(--dim); } #drawer td:first-child { color: var(--ink); white-space: nowrap; }
+  #drawer img { max-width: 100%; display: block; border: 1px solid var(--line); }
+  #drawer .uses a, #drawer .madeof a { display: inline-block; margin: 0 8px 2px 0; color: var(--acc); cursor: pointer; }
+  #drawer .muted { color: var(--faint); }
+  .empty { color: var(--faint); padding: 20px 4px; }
+  footer { color: var(--faint); padding: 30px 20px; border-top: 1px solid var(--line); font-size: 11px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>UI Max · the library <small id="counts"></small>
+    <span class="key"><span><span class="sw f"></span>foundation</span><span><span class="sw b"></span>bot-made</span><span><span class="imp core"></span>core <span class="imp common"></span>common <span class="imp niche"></span>niche</span></span>
+  </h1>
+  <div class="bar">
+    <input id="q" type="search" placeholder="search: a look, a word in a doc, a param, a vibe…" autocomplete="off">
+    <select id="kind"><option value="">every kind</option></select>
+    <select id="vibe"><option value="">every vibe</option></select>
+    <select id="origin"><option value="">foundation + bot-made</option><option value="foundation">foundation</option><option value="bot-made">bot-made</option></select>
+    <select id="imp"><option value="">any importance</option><option value="core">core</option><option value="common">common</option><option value="niche">niche</option></select>
+    <span class="count" id="shown"></span>
+  </div>
+</header>
+<main>
+  <h2>Atoms <span>rules · emitters · shades · generators · finishing passes · fields · systems · patterns · sdf — the foundation's vocabulary, read from the engine's source</span></h2>
+  <div id="atoms"></div>
+  <h2>Plugins / Templates <span>plugins: bot-made additions in plugins/ · templates: proven pieces in recipes/, scored against their reference</span></h2>
+  <div id="plugins"></div>
+  <div id="templates" style="margin-top:14px"></div>
+</main>
+<footer>Built <span id="built"></span> by <code>node tools/library.mjs build</code>. Search from a terminal: <code>node tools/library.mjs search &lt;words&gt;</code>; one entry: <code>node tools/library.mjs show &lt;id&gt;</code>.
+  Add to it: a template through <code>recipes/</code> (<code>"recipe": { "origin": "bot-made", "by": … }</code>), a plugin through <code>node tools/plugins.mjs new</code>, a note in <code>library/notes/&lt;kind&gt;/&lt;name&gt;.md</code>. Vibes and importance of the foundation: <code>library/curated.json</code> plus how many templates use each.</footer>
+<aside id="drawer"><span class="close" id="close">esc</span><div id="detail"></div></aside>
+<script src="index.data.js"></script>
+<script>
+const L = window.LIBRARY, E = L.entries, byId = new Map(E.map((e) => [e.id, e]));
+const $ = (s) => document.querySelector(s), esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const KINDS = ['rules', 'emitters', 'shades', 'generators', 'passes', 'fields', 'systems', 'patterns', 'sdf'];
+const KIND_DOC = { rules: 'what particles do, one snippet each; order is execution order', emitters: 'where and how particles are born (the shape of an emitter)', shades: 'how one particle\'s sprite is drawn', generators: 'strokes paths from a few numbers', passes: 'the finishing kit: image → image', fields: 'textures that evolve (fluid, trails, reaction, automata) and the ops on them', systems: 'the document\'s system types', patterns: 'bitmap fills (<pattern>)', sdf: 'distance-field shapes: morph targets and primitives' };
+$('#counts').textContent = `${L.counts.atoms} atoms · ${L.counts.templates} templates · ${L.counts.plugins} plugins · ${L.counts['bot-made']} bot-made`;
+$('#built').textContent = L.built.slice(0, 16).replace('T', ' ');
+for (const k of [...KINDS, 'templates', 'plugins']) $('#kind').insertAdjacentHTML('beforeend', `<option value="${k}">${k}</option>`);
+for (const v of L.vibes) $('#vibe').insertAdjacentHTML('beforeend', `<option value="${esc(v)}">${esc(v)}</option>`);
+
+const toks = (s) => String(s ?? '').replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase().split(/[^a-z0-9&]+/).filter((t) => t.length > 1);
+function score(e, q) {
+  if (!q.length) return 1;
+  const name = e.name.toLowerCase(), nt = toks(e.name), dt = new Set([...toks(e.doc), ...toks(e.when), ...toks(e.title)]);
+  const pt = new Set(Object.keys(e.params ?? {}).flatMap((k) => [k.toLowerCase(), ...toks(k)])), vt = new Set(e.vibes.flatMap(toks)), xt = new Set(toks(e.notes));
+  let s = 0;
+  for (const t of q) { if (name === t) s += 10; else if (nt.includes(t)) s += 6; else if (name.includes(t)) s += 3; if (dt.has(t)) s += 2; if (pt.has(t)) s += 1.5; if (vt.has(t)) s += 1; if (xt.has(t)) s += 1; for (const d of dt) if (d !== t && d.length > 4 && (d.startsWith(t) || t.startsWith(d))) { s += 0.5; break; } }
+  return s;
+}
+const sw = (e) => `<span class="sw ${e.origin === 'bot-made' ? 'b' : 'f'}" title="${e.origin}"></span>`;
+const chips = (vs, on = null) => vs.map((v) => `<span class="chip${v === on ? ' on' : ''}">${esc(v)}</span>`).join('');
+const imp = (e) => `<span class="imp ${e.importance}" title="${e.importance} (${e.importanceFrom})"></span>`;
+
+function render() {
+  const q = toks($('#q').value), kind = $('#kind').value, vibe = $('#vibe').value, origin = $('#origin').value, im = $('#imp').value;
+  const keep = (e) => (!kind || e.kind === kind) && (!vibe || e.vibes.includes(vibe)) && (!origin || e.origin === origin) && (!im || e.importance === im) && score(e, q) > 0;
+  const rank = (a, b) => (q.length ? score(b, q) - score(a, q) : 0) || (b.uses - a.uses) || a.name.localeCompare(b.name);
+  let shown = 0;
+  // atoms
+  let html = '';
+  for (const k of KINDS) {
+    const rows = E.filter((e) => e.kind === k && keep(e)).sort(rank);
+    if (!rows.length) continue;
+    shown += rows.length;
+    html += `<h3><b>${k}</b> · ${rows.length} · ${esc(KIND_DOC[k])}</h3><div class="rows">` + rows.map((e) => `<div class="row" data-id="${esc(e.id)}" title="${esc(e.when ?? e.doc)}">${sw(e)}<span class="nm">${imp(e)}${esc(e.name)}</span><span class="dc">${esc((e.when ?? e.doc).replace(/\s+/g, ' '))}</span><span class="mt">${esc(e.vibes.slice(0, 2).join(' · '))}${e.uses ? ` · ${e.uses}` : ''}</span></div>`).join('') + '</div>';
+  }
+  $('#atoms').innerHTML = html || '<div class="empty">no atom matches</div>';
+  // plugins and templates as cards
+  const card = (e) => {
+    const sub = e.group === 'plugins' ? `${e.pluginKind} · ${e.status}${e.by ? ` · ${esc(e.by)}` : ''}` : `${e.family ?? ''}${e.score != null ? ` · ${e.score.toFixed(3)}` : ''}${e.reference ? ` · ${e.reference}` : ''}`;
+    const pic = e.image ? `<img src="${esc(e.image)}" alt="" loading="lazy">` : `<span>${esc(e.name)}</span>`;
+    return `<div class="card" data-id="${esc(e.id)}"><div class="pic">${pic}<span class="tag" style="background:${e.origin === 'bot-made' ? 'var(--b)' : 'var(--f)'}"></span></div><div class="body"><div class="ttl">${sw(e)}<b>${esc(e.name)}</b><i>${esc(sub)}</i></div><div class="dc">${esc(e.doc.replace(/\s+/g, ' '))}</div>${chips(e.vibes, vibe)}</div></div>`;
+  };
+  const pl = E.filter((e) => e.group === 'plugins' && keep(e)).sort(rank), tp = E.filter((e) => e.group === 'templates' && keep(e)).sort(rank);
+  shown += pl.length + tp.length;
+  $('#plugins').innerHTML = `<h3><b>plugins</b> · ${pl.length}${L.counts.plugins ? '' : ' · none yet: node tools/plugins.mjs new <kind>/<name>'}</h3>` + (pl.length ? `<div class="cards">${pl.map(card).join('')}</div>` : '<div class="empty">no plugin matches</div>');
+  $('#templates').innerHTML = `<h3><b>templates</b> · ${tp.length}</h3>` + (tp.length ? `<div class="cards">${tp.map(card).join('')}</div>` : '<div class="empty">no template matches</div>');
+  $('#shown').textContent = `${shown} of ${E.length}`;
+}
+for (const id of ['q', 'kind', 'vibe', 'origin', 'imp']) $('#' + id).addEventListener('input', render);
+document.addEventListener('click', (ev) => { const t = ev.target.closest('[data-id]'); if (t) open(t.dataset.id); });
+
+function open(id) {
+  const e = byId.get(id); if (!e) return;
+  location.hash = id;
+  const kv = (o) => Object.keys(o ?? {}).length ? `<table>${Object.entries(o).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(typeof v === 'string' ? v : JSON.stringify(v))}</td></tr>`).join('')}</table>` : '';
+  const link = (i) => `<a data-id="${esc(i)}">${esc(i)}</a>`;
+  const used = Object.entries(e.usageVibes ?? {}).sort((a, b) => b[1] - a[1]).map(([v, n]) => `${esc(v)} ×${n}`).join(', ');
+  let h = `<h2>${esc(e.id)}</h2><div class="org">${sw(e)}${e.origin}${e.by ? ` · by ${esc(e.by)}` : ''}${e.since ? ` · ${e.since}` : ''} · ${imp(e)}${e.importance} <span class="muted">(${e.importanceFrom}${e.uses ? `, used by ${e.uses}` : ''})</span>${e.status ? ` · ${e.status}` : ''}</div>`;
+  if (e.image) h += `<img src="${esc(e.image)}" alt="">`;
+  h += `<p>${esc(e.doc)}</p>`;
+  if (e.when) h += `<p class="muted">when: ${esc(e.when)}</p>`;
+  h += `<div class="lbl">vibes <span class="muted">(${esc(e.vibesFrom)})</span></div>${chips(e.vibes) || '<span class="muted">none yet</span>'}${used ? `<p class="muted">in templates and pieces: ${used}</p>` : ''}`;
+  if (e.params && Object.keys(e.params).length) h += `<div class="lbl">${e.group === 'atoms' ? 'params = defaults' : 'params'}</div>${kv(e.params)}`;
+  if (e.enums) h += `<div class="lbl">enums</div>${kv(Object.fromEntries(Object.entries(e.enums).map(([k, v]) => [k, Object.keys(v).join(' | ')])))}`;
+  if (e.velocity) h += `<div class="lbl">velocity modes</div>${kv(e.velocity)}`;
+  if (e.code) h += `<div class="lbl">the code that matters</div><pre>${esc(e.code)}</pre>`;
+  if (e.defines) h += `<div class="lbl">defines</div>${kv(Object.fromEntries(Object.entries(e.defines).filter(([, v]) => v.length).map(([g, v]) => [g, v.join(', ')])))}`;
+  if (e.madeOf?.length) h += `<div class="lbl">made of</div><div class="madeof">${e.madeOf.map(link).join('')}</div>`;
+  if (e.usedBy?.length) h += `<div class="lbl">used by</div><div class="uses">${e.usedBy.map((b) => (byId.has('templates/' + b.name) ? `<a data-id="templates/${esc(b.name)}">${esc(b.name)}</a>` : `<span class="chip" title="${esc(b.file)}">${esc(b.name)}</span>`)).join('')}</div>`;
+  if (e.group === 'templates') h += `<div class="lbl">start from it</div><pre>node tools/recipes.mjs show ${esc(e.name)}\nnode tools/recipes.mjs new ${esc(e.name)} sketches/&lt;family&gt;/&lt;id&gt;-&lt;name&gt; --ref arena-…</pre>`;
+  if (e.group === 'plugins') h += `<div class="lbl">use it</div><pre>"plugins": ["${esc(e.name)}"]   in piece.json, then its names in systems / rules / post\nnode tools/plugins.mjs check ${esc(e.name)} --gpu</pre>`;
+  if (e.design) h += `<div class="lbl">design note</div><pre>${esc(e.design)}</pre>`;
+  if (e.notes) h += `<div class="lbl">notes</div><pre>${esc(e.notes)}</pre>`;
+  h += `<div class="lbl">where</div><p class="muted">${esc(e.file)}${e.line ? `:${e.line}` : ''}${e.reference ? ` · reference ${esc(e.reference)}` : ''}${e.verified ? ` · verified ${e.verified}` : ''}${e.derivedFrom ? ` · from ${esc(e.derivedFrom)}` : ''}</p>`;
+  $('#detail').innerHTML = h;
+  $('#drawer').classList.add('open'); $('#drawer').scrollTop = 0;
+}
+const close = () => { $('#drawer').classList.remove('open'); if (location.hash) history.replaceState(null, '', location.pathname + location.search); };
+$('#close').addEventListener('click', close);
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') close(); if (ev.key === '/' && document.activeElement !== $('#q')) { ev.preventDefault(); $('#q').focus(); } });
+render();
+if (location.hash.length > 1) open(decodeURIComponent(location.hash.slice(1)));
+</script>
+</body>
+</html>

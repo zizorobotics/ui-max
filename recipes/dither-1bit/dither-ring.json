@@ -58,6 +58,8 @@
   "vibe": [
    "1-bit & stipple"
   ],
+  "origin": "foundation",
+  "by": "build 2026-11-04",
   "note": "A torus turning once about the vertical axis per loop (the reference's 54 frames), raymarched orthographically and lit by one light from the front lower left with no ambient, so the half turned away is solid ink and only the faces toward the light open into the Bayer lattice. 77 cells across (scale 7.79): the reference is a 77-pixel render upscaled, which is why its cells are 7, 8 or 9 px wide; the upscale also softened the cell edges, which the last step (blur 0.25) reproduces (drop it for a pure two-colour output). 8 × 8 Bayer (the regular staggered dots and the 50 % checkerboard), black ink on #b4ae9e paper, display without tone map or dither.",
   "reference": "arena-14871647",
   "verified": "2026-11-04",

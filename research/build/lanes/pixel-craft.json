@@ -1,0 +1,424 @@
+{
+ "vibe": "pixel craft",
+ "slug": "pixel-craft",
+ "count": 13,
+ "wave1": [
+  "arena-4351144",
+  "arena-4351174"
+ ],
+ "verdicts": {
+  "now": 10,
+  "close": 2,
+  "partly": 0,
+  "not-yet": 1
+ },
+ "mean_expected": 87.1,
+ "items": [
+  {
+   "id": "arena-4351144",
+   "dir": "collection/arena/1-bit-pixel-art/4351144-1bit-game-assets-amp-pixatool-by-kronbit",
+   "kind": "image",
+   "family": "pixel-1bit",
+   "vibe": "pixel craft",
+   "vibes": [
+    "pixel craft"
+   ],
+   "verdict": "now",
+   "expected": 100.0,
+   "confidence": "high",
+   "level": "recipe",
+   "what": "A 1-bit game asset sheet: a house in handheld-RPG cheat view, tiled roof from above over a porch with posts, railings, shuttered windows, a barred door and steps; below, two character sprites, a bush, a stump, a round tree and grass tufts",
+   "process": "the handheld-RPG cheat: the roof drawn from above and the front straight on in one 1-bit drawing, the brick roof as a running bond on a 2:1 shear, the porch a half and its mirror, the props as sprites at the same scale",
+   "systems": [
+    "pixels: one system, the house on 3 px art pixels (roof bonds as where rules, porch mirror, balustrade copies), the props as 4 px sprites at their own origins",
+    "display: flat, onebit"
+   ],
+   "start_from": [
+    "house-props-doc"
+   ],
+   "missing": [],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-4351144.json",
+   "notes": "Calibration piece (pixel craft): house-props-doc renders it with 0 pixels different (compare 1.000) as pure data. Nothing to build; it is the template for the other pixel sheets in this slice.",
+   "wave": 1,
+   "order": 1
+  },
+  {
+   "id": "arena-4351174",
+   "dir": "collection/arena/1-bit-pixel-art/4351174-by-hermippe-pixelart",
+   "kind": "image",
+   "family": "pixel-1bit",
+   "vibe": "pixel craft",
+   "vibes": [
+    "pixel craft",
+    "1-bit & stipple"
+   ],
+   "verdict": "close",
+   "expected": 74.0,
+   "confidence": "low",
+   "level": "values",
+   "what": "1-bit pixel art like a woven rug, mirrored top to bottom: two columns of three hatched figures in headdresses lying sideways, stepped checkerboard pyramids, zigzag bands, triangles, fishbone arrows, a circle at the left edge and diamond borders; cropped at the right",
+   "process": "the pixel grid is treated as a loom: stepped diagonals, a mirror fold about the horizontal centre and banded borders of tiny repeated motifs follow weaving rules",
+   "systems": [
+    "pixels: one sprite at scale ~2.735 (the pixels system takes a fractional scale), transcribed from a resample at the measured pitch; or said as structure: mirrorY about the centre, the figures and pyramids as copies, checker pyramids and zigzag bands as where rules",
+    "post: blur 0.3 (the reference is a resampled JPEG)",
+    "display: flat"
+   ],
+   "start_from": [
+    "house-props-doc"
+   ],
+   "missing": [
+    "pixelgrid-scan"
+   ],
+   "blocker": "pixelgrid.py cannot read a fractional pitch; the bot must measure the pitch and write its own resampler, or say the rug by structure",
+   "verdict_file": "research/feasibility/items/arena-4351174.json",
+   "notes": "Our trace: monochrome JPEG, medium edges (1.6 px), pixel_grid size 1 (none found). Pitch measured with boxes.py line: ~2.735 px (about 395 x 440 art px). Trap: the trace hints 70 five-line staves in 56 systems and '3 flat grey levels: posterize 3': both are hatching and JPEG, ignore. The mirror fold and the repeated figures are real structure worth saying as data.",
+   "wave": 1,
+   "order": 2
+  },
+  {
+   "id": "arena-4351112",
+   "dir": "collection/arena/1-bit-pixel-art/4351112-1bit-pixel-art-experiments-by-visionvort",
+   "kind": "image",
+   "family": "pixel-1bit",
+   "vibe": "pixel craft",
+   "vibes": [
+    "pixel craft",
+    "1-bit & stipple"
+   ],
+   "verdict": "now",
+   "expected": 97.0,
+   "confidence": "high",
+   "level": "values",
+   "what": "1-bit pixel art: a two-legged walking robot with a visored head, backpack and a raised arm cannon trailing a curl of smoke, standing on a black ground line; a small stat block of glyphs and pip rows above it; a 'VV' signature box bottom right",
+   "process": "a sprite and its game stat block are hand-placed in the same 4 px art pixels, black on white, so one figure reads as a playable unit card",
+   "systems": [
+    "pixels: the robot, the stat block and the VV box as sprites at scale 4 (160 x 160 art px), ink black on white; pip rows as copies",
+    "display: flat, onebit"
+   ],
+   "start_from": [
+    "house-props-doc"
+   ],
+   "missing": [],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-4351112.json",
+   "notes": "Our trace: exactly 2 colours, hard edges, pixel_grid 4 px at phase (0, 0): pixelgrid.py reads it directly. Transcription, then say the little structure there is (pip rows as copies, the ground line as a run). Trap: the trace hints 3 five-line staves (the visor and leg stripes): ignore.",
+   "wave": null,
+   "order": 3
+  },
+  {
+   "id": "arena-4351117",
+   "dir": "collection/arena/1-bit-pixel-art/4351117-1bit-pixel-art-experiments-by-visionvort",
+   "kind": "image",
+   "family": "pixel-1bit",
+   "vibe": "pixel craft",
+   "vibes": [
+    "pixel craft",
+    "1-bit & stipple"
+   ],
+   "verdict": "now",
+   "expected": 97.0,
+   "confidence": "high",
+   "level": "values",
+   "what": "1-bit pixel art: a tree with a twisting black trunk, its crown a pile of white rectangular blocks outlined in black, its roots below a rocky clump straightening into circuit-board traces with angled bends that run off the bottom edge; 'VV' box bottom right",
+   "process": "a tree is hand-placed in 4 px art pixels as machine parts: a crown of stacked boxes and roots that turn into 45-degree circuit traces",
+   "systems": [
+    "pixels: the tree and the VV box as sprites at scale 4 (160 x 160 art px), ink black on white; the circuit traces can be line elements (Bresenham, 45-degree bends) and the crown blocks rects",
+    "display: flat, onebit"
+   ],
+   "start_from": [
+    "house-props-doc"
+   ],
+   "missing": [],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-4351117.json",
+   "notes": "Our trace: exactly 2 colours, hard edges, pixel_grid 4 px at phase (0, 0): pixelgrid.py reads it directly. Transcribe the trunk and rocks; say the traces (parallel lines with 45-degree steps, each running off the bottom) and crown boxes as structure if time allows. Trap: the trace hints 2 five-line staves (parallel traces): ignore.",
+   "wave": null,
+   "order": 4
+  },
+  {
+   "id": "arena-4351120",
+   "dir": "collection/arena/1-bit-pixel-art/4351120-1bit-pixel-art-experiments-by-visionvort",
+   "kind": "image",
+   "family": "pixel-1bit",
+   "vibe": "pixel craft",
+   "vibes": [
+    "pixel craft",
+    "1-bit & stipple"
+   ],
+   "verdict": "now",
+   "expected": 97.0,
+   "confidence": "high",
+   "level": "values",
+   "what": "1-bit pixel art: an upright wolf-headed beast with clawed hands spread and snout raised howls at a small hollow circle that hangs under a stat block of icons and pip rows; a 'VV' box bottom right",
+   "process": "a figure, a stat block and a ring are hand-placed in the same 4 px art pixels, so a mark of the interface doubles as the moon the beast howls at",
+   "systems": [
+    "pixels: the beast, the stat block, the ring and the VV box as sprites at scale 4 (160 x 160 art px), ink black on white",
+    "display: flat, onebit"
+   ],
+   "start_from": [
+    "house-props-doc"
+   ],
+   "missing": [],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-4351120.json",
+   "notes": "Calibration 'easy' piece. Trace: exactly 2 colours, hard edges, pixel_grid 4 px at phase (0, 0). Trap: the trace hints 'swirling, curving structure: curl / flow field' (linearity 0.37); that is the figure's outline, not a flow: transcribe, do not simulate.",
+   "wave": null,
+   "order": 5
+  },
+  {
+   "id": "arena-4351135",
+   "dir": "collection/arena/1-bit-pixel-art/4351135-1-bit-characters-by-paul-lombard",
+   "kind": "image",
+   "family": "pixel-1bit",
+   "vibe": "pixel craft",
+   "vibes": [
+    "pixel craft",
+    "1-bit & stipple"
+   ],
+   "verdict": "now",
+   "expected": 97.0,
+   "confidence": "high",
+   "level": "values",
+   "what": "A 1-bit sprite sheet, white on black, inside a double-line frame with title plates '1 bit characters' and 'pmlomb.wordpress.com': a 7-column grid of tiny heroes and monsters in four rows above a row of items (chest, heart, key, skull, padlock, sword)",
+   "process": "a working sprite sheet of one-colour icons at one tiny size is given a game-menu frame and pixel-font title plates, so the production asset becomes a poster of the whole cast",
+   "systems": [
+    "pixels: the frame (double rects, corner notches) and plates as rects and runs, every sprite as rows at scale 3 (128 x 128 art px) placed on the 7-column grid, ink white on black",
+    "display: flat, onebit"
+   ],
+   "start_from": [
+    "house-props-doc"
+   ],
+   "missing": [],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-4351135.json",
+   "notes": "Our trace: pixel_grid 3 px at phase (0, 0), hard edges, black and white (3 exact colours: check for one stray), pixelgrid.py reads it directly and cuts the sprites with origins. Trap: the trace hints one five-line staff with a scan tilt: there is no staff and no tilt (it is a grid row of sprites).",
+   "wave": null,
+   "order": 6
+  },
+  {
+   "id": "arena-4351166",
+   "dir": "collection/arena/1-bit-pixel-art/4351166-1-bit-128x128-portrait-of-a-space-pilot",
+   "kind": "image",
+   "family": "pixel-1bit",
+   "vibe": "pixel craft",
+   "vibes": [
+    "pixel craft",
+    "1-bit & stipple"
+   ],
+   "verdict": "now",
+   "expected": 97.0,
+   "confidence": "high",
+   "level": "values",
+   "what": "A 1-bit 128 x 128 pixel portrait of an anime-style young space pilot with a bob haircut and a striped band over the bangs, high-collared flight suit, framed in a rounded white square; stars and a planet's edge behind; the hair filled with a fine checker dither",
+   "process": "a portrait hand-placed in black line and solid fills on 4 px art pixels, with one fine checker dither spent only on the hair as its single grey",
+   "systems": [
+    "pixels: the portrait as one sprite at scale 4, origin (0, 3), ink white on black; the hair's checker as a where rule ((x + y) % 2) over the hair region instead of pixel by pixel; the rounded frame as runs",
+    "display: flat, onebit"
+   ],
+   "start_from": [
+    "house-props-doc"
+   ],
+   "missing": [],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-4351166.json",
+   "notes": "Trace: exactly 2 colours, hard edges, pixel_grid 4 px at phase (0, 3) with share 1.0: pixelgrid.py reads it directly (140 x 125 art px). Transcription; the one process worth saying as data is the checker hair (a where rule clipped by the hair outline).",
+   "wave": null,
+   "order": 7
+  },
+  {
+   "id": "arena-4351170",
+   "dir": "collection/arena/1-bit-pixel-art/4351170-1bit-genos-from-one-punch-man-by-pxlflx",
+   "kind": "image",
+   "family": "pixel-1bit",
+   "vibe": "pixel craft",
+   "vibes": [
+    "pixel craft",
+    "1-bit & stipple"
+   ],
+   "verdict": "now",
+   "expected": 96.0,
+   "confidence": "high",
+   "level": "values",
+   "what": "1-bit pixel art: a tight crop of Genos from One Punch Man, head bowed on black; shaggy white hair drawn with black pixel strokes, a solid black band of shadow across the eyes, only nose, closed mouth and chin lit, shoulders cut by the bottom edge",
+   "process": "no dither at all: hair and shadow are hand-placed black pixel strokes like manga ink on 6 px art pixels, and one black band hides the eyes so the mouth carries the face",
+   "systems": [
+    "pixels: the portrait as one sprite at scale 6 (100 x 100 art px), ink black on white over a black ground",
+    "display: flat, onebit"
+   ],
+   "start_from": [
+    "house-props-doc"
+   ],
+   "missing": [
+    "pixelgrid-palette"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-4351170.json",
+   "notes": "Trace: JPEG source, 29 exact colours but two tones (91 %) plus edge blends, hard edges, pixel_grid 6 px at phase (0, 0), share 1.0. Threshold the art-pixel centres at 0.5 and transcribe; the result is exactly two colours, which the reference only approximates (its JPEG ringing is not worth copying).",
+   "wave": null,
+   "order": 8
+  },
+  {
+   "id": "arena-36922306",
+   "dir": "collection/arena/1-bit-pixel-art/36922306-hammerbeam-tea-corp-1bit-landscape-piece",
+   "kind": "image",
+   "family": "pixel-1bit",
+   "vibe": "pixel craft",
+   "vibes": [
+    "pixel craft",
+    "1-bit & stipple"
+   ],
+   "verdict": "now",
+   "expected": 95.0,
+   "confidence": "high",
+   "level": "values",
+   "what": "A 1-bit pixel sheet of about thirty rounded-corner cards packed into a mosaic, each a landscape in white line hatching on black (swirl-striped planets, an obelisk over waves, rockets, peaks, a balloon, a city, a sunset sea), each tabbed 'HAMMERBEAM' or 'HAMMER'",
+   "process": "one strict hatching style and one tabbed card frame are kept across thirty unrelated scenes, hand-placed pixel by pixel at native resolution, then packed into one grid",
+   "systems": [
+    "pixels: the sheet as one sprite at scale 1 (700 x 700 art px), ink white on black; or the card frames and tabs as rects with mirror and copies, the scenes as rows",
+    "display: flat, onebit"
+   ],
+   "start_from": [
+    "house-props-doc"
+   ],
+   "missing": [],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-36922306.json",
+   "notes": "Pure transcription at 1:1: our trace says exactly 2 colours, 1-bit, hard edges, single-pixel foreground (94 %), pixel_grid size 1, so pixelgrid.py needs --k 1 --phase 0,0 (it refuses without them). 490k characters of rows; runs per row are smaller. Trap: the trace hints 64 five-line staves: those are the hatching, not music. No process to remix here beyond the card frame and tab, which are worth saying as structure (rounded rects, one tab sprite copied).",
+   "wave": null,
+   "order": 9
+  },
+  {
+   "id": "arena-32412095",
+   "dir": "collection/arena/demoscene-logos/32412095-eye2-png",
+   "kind": "image",
+   "family": "chrome-logo",
+   "vibe": "pixel craft",
+   "vibes": [
+    "pixel craft",
+    "flat editorial"
+   ],
+   "verdict": "now",
+   "expected": 92.0,
+   "confidence": "medium",
+   "level": "values",
+   "what": "A demoscene pixel logo on beige: a grey circled-A anarchy symbol crossed by crosshair construction lines, 'ANARCHY' in outlined grey pixel letters, a painted eye with a green slit pupil and orange skin over the centre; 'what you see is what you believe.' and 'so dont' in pixel type",
+   "process": "an Amiga pixel painting: a grey construction drawing with its guide lines left in, and one detail, the eye, hand-painted in a 30-colour palette with dithered shading on top",
+   "systems": [
+    "pixels: the whole sheet as one sprite at scale 2 (352 x 256 art px), legend of the 30 exact colours (0-9a-z), ground as the background",
+    "display: flat"
+   ],
+   "start_from": [
+    "house-props-doc"
+   ],
+   "missing": [
+    "pixelgrid-palette"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-32412095.json",
+   "notes": "Transcription, not process: pixelgrid finds 2 px art pixels, phase (0, 0), 352 x 256. Our trace: 30 exact colours, hard edges, 8 main flats. Trap: the trace also hints one five-line staff (the text's scanlines read as a staff): ignore it. The circle, crosshairs and the A could be said as shapes, but transcribing the whole sheet is faster and exact; use runs or rows with a legend.",
+   "wave": null,
+   "order": 10
+  },
+  {
+   "id": "arena-4084237",
+   "dir": "collection/arena/demoscene-papers/4084237-dss-sticker-2014-jpg",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "pixel craft",
+   "vibes": [
+    "pixel craft",
+    "1-bit & stipple"
+   ],
+   "verdict": "now",
+   "expected": 80.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Scan of a black square demoscene sticker: a white pixel icon of a boxy compact computer whose screen shows one square-wave pulse; below, two rows of eight chunky pixel digits with slashed zeros, '00000D55' over '00002014'",
+   "process": "a small pixel icon and a 5 x 7 pixel font are printed white on a black vinyl sticker and scanned: the pixel grid survives, softened at the edges, with dust specks and glossy streaks from the scanner",
+   "systems": [
+    "pixels: the icon as one sprite (transcribed), the six distinct digit glyphs as sprites placed with copies (scale ~8.6 px: the pixels system takes a fractional scale, nearest per document pixel)",
+    "shape: the sticker as a black box with slightly rounded corners on white paper",
+    "post: blur 0.7, silver grain, a few white specks (scatter or dots)",
+    "display: flat"
+   ],
+   "start_from": [
+    "house-props-doc"
+   ],
+   "missing": [
+    "pixelgrid-scan"
+   ],
+   "blocker": "transcribing by eye: pixelgrid finds no grid in the scan",
+   "verdict_file": "research/feasibility/items/arena-4084237.json",
+   "notes": "Our trace: monochrome scan (#13191d black, chroma 0.01), medium edges (blur <= 0.7), pixel_grid size 1 (no grid found: the print is ~8.6 px per art pixel and slightly tilted). Trap: the trace hints 14 five-line staves; those are the digit rows. The content is tiny: one ~32 x 40 icon and 6 distinct glyphs (slashed 0, D, 5, 2, 1, 4); transcribe from zoomed crops and place with copies.",
+   "wave": null,
+   "order": 11
+  },
+  {
+   "id": "arena-4351190",
+   "dir": "collection/arena/1-bit-pixel-art/4351190-1bit-battle-angel-by-pxlflx",
+   "kind": "image",
+   "family": "pixel-1bit",
+   "vibe": "pixel craft",
+   "vibes": [
+    "pixel craft",
+    "1-bit & stipple"
+   ],
+   "verdict": "close",
+   "expected": 80.0,
+   "confidence": "medium",
+   "level": "values",
+   "what": "1-bit pixel art: an extreme crop of Alita from Battle Angel, forehead to nose tip, a flat white face on black framed by black hair; two large staring eyes with black streaks running out beneath them, the nose a single black wedge",
+   "process": "the frame is cropped to the eye band and the face left as flat white paper, so a few hand-placed black pixel marks (pupils, lashes, streaks) carry the whole stare",
+   "systems": [
+    "pixels: the face as one sprite of 100 x 100 art px at scale 4.8 (the pixels system takes a fractional scale), ink black on white over a black ground, transcribed from a resample at the measured pitch",
+    "post: blur 0.3 (the reference is an upscaled JPEG)",
+    "display: flat"
+   ],
+   "start_from": [
+    "house-props-doc"
+   ],
+   "missing": [
+    "pixelgrid-scan"
+   ],
+   "blocker": "pixelgrid.py cannot read a 4.8 px pitch; the bot must measure it and resample by its own script",
+   "verdict_file": "research/feasibility/items/arena-4351190.json",
+   "notes": "Trace: JPEG, monochrome, medium edges (1.6 px), pixel_grid size 1 (none found), hint '3 flat grey levels: posterize 3' is JPEG noise. Measured pitch 4.8 px from 0 (480 / 100). Once resampled it is a clean 100 x 100 transcription; with a fractional pixelgrid this is a 95.",
+   "wave": null,
+   "order": 12
+  },
+  {
+   "id": "arena-1240494",
+   "dir": "collection/arena/analogue-glitch/1240494-new-jersey-i-diane-meyer-jpg",
+   "kind": "image",
+   "family": "glitch-signal",
+   "vibe": "pixel craft",
+   "vibes": [
+    "pixel craft",
+    "signal & glitch"
+   ],
+   "verdict": "not-yet",
+   "expected": 30.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "Diane Meyer's 'New Jersey I': a snapshot of orange pumpkins on dry grass before dark trees, a blond child and a red cart among them, with three patches of cross-stitch pixel blocks sewn over the child, one pumpkin and a corner of trees",
+   "process": "a censor mosaic is sewn by hand into a printed snapshot: each block a cluster of cross-stitches in the thread colour nearest the average of the photo beneath",
+   "systems": [
+    "image: a stand-in snapshot (or instances spheres as pumpkins on a noise field)",
+    "shader: inside three rect masks, block-average the photo (pixelate, ~16 px blocks), quantise to a thread palette, draw each block as cross stitches (<pattern> crosses) with thread sheen and slight jitter (inline)",
+    "post: grade to faded 1990s print colour, grain",
+    "display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "photo-content",
+    "cross-stitch"
+   ],
+   "blocker": "85 % of the picture is a snapshot we do not have",
+   "verdict_file": "research/feasibility/items/arena-1240494.json",
+   "notes": "The stitched patches are the idea and the easy part (one inline shader); the photo is the piece. Patch blocks are ~16 px, about 9 x 8 blocks each, colours are the photo's own averages quantised to a few thread colours.",
+   "wave": null,
+   "order": 13
+  }
+ ]
+}

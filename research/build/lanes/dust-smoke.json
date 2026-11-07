@@ -1,0 +1,1551 @@
+{
+ "vibe": "dust & smoke",
+ "slug": "dust-smoke",
+ "count": 43,
+ "wave1": [
+  "arena-19237636",
+  "arena-27848686"
+ ],
+ "verdicts": {
+  "now": 0,
+  "close": 17,
+  "partly": 20,
+  "not-yet": 6
+ },
+ "mean_expected": 52.2,
+ "items": [
+  {
+   "id": "arena-19237636",
+   "dir": "collection/arena/fun-motion-particles/19237636-b63c401e4420eeeef0128aa35cd6e43e391bc787",
+   "kind": "gif",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "verdict": "close",
+   "expected": 65.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Animated title credit: a glittering stream of red, gold and teal particles sweeps in from the left and tapers to a pointed tip at the upper right among red bokeh dots; the name 'LOU LLOBELL' in small spaced white capitals decodes from scrambled glyphs beside the tip.",
+   "process": "A frame-wide swarm of glitter is drawn toward one moving point, so its sweep tapers to a tip aimed at a small line of type that flickers into being as it arrives.",
+   "systems": [
+    "particles: a tall line emitter at the left edge with rate, rules attract to a driven tip point (keys), curlFlow low for the ripple, drag, flicker; birth palette red/gold/teal (paletteWeights 5:3:2); blend additive, shade glow, small sizes with sizeRange",
+    "particles B: a few large red bokeh discs (shade disc, low alpha, slow drift)",
+    "post: glint (4 points, short) on the brightest sparks, bloom low",
+    "glyphs: 'LOU LLOBELL' in Century Gothic or Arial on a measured box, letterSpacing wide; the decode as 3-5 glyph systems of scrambled strings switched by visible keys, the last the real name",
+    "background: dark red to black radial gradient (shader or shape)"
+   ],
+   "start_from": [
+    "ring-ink"
+   ],
+   "missing": [
+    "type-decode",
+    "typeface-missing"
+   ],
+   "blocker": "matching the stream's sweep and tip motion by eye; the material is the engine's strong suit",
+   "verdict_file": "research/feasibility/items/arena-19237636.json",
+   "notes": "59 frames at 20 fps, trace motion 'translate' (the stream drifts), hardness 0.79, foreground 0.03 (sparse bright glitter). 540x330. The name sits right of the tip at ~8 px cap height: measure its box. Ground is black lifting to dark red at the top right.",
+   "wave": 1,
+   "order": 1
+  },
+  {
+   "id": "arena-27848686",
+   "dir": "collection/arena/fun-motion-particles/27848686-snapinsta-app-video-121387950-1419162942",
+   "kind": "gif",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "verdict": "partly",
+   "expected": 55.0,
+   "confidence": "high",
+   "level": "recipe",
+   "what": "Animated gif on black: a dim sphere of grey grains lit only at its rim swells into a billowing smoke mass with a dark hollow, then reshapes into a lumpy cloud pocked with round holes, lit from below right.",
+   "process": "One self-shadowed mass of dust is turned into different shapes by rings and walls of flow while the lamp moves, so it reads as moon, cave and sponge in turn.",
+   "systems": [
+    "recipe smoke-fibres as is: 4M streak fibres, shade smoke, sort depth, premultiplied, shadow with grain and thin, birth density by noise",
+    "rules: morph (sphere to box and release), vortexRing x2, curlFlow, contain",
+    "drivers: the shadow light moved by keys to follow the gif's lamp",
+    "display aces"
+   ],
+   "start_from": [
+    "smoke-fibres",
+    "smoke-rings-lit",
+    "smoke-ball"
+   ],
+   "missing": [
+    "smoke-choreography",
+    "light-keys"
+   ],
+   "blocker": "choreography: curtains, the sheet torn into round holes, a mass that grows; the material is solved",
+   "verdict_file": "research/feasibility/items/arena-27848686.json",
+   "notes": "The calibration reference: measured 40, then 50 (smoke-rings-lit), then 55 (smoke-fibres, 0.715). Start from smoke-fibres; a build bot without new engine pieces will land at the measured 55. 380x380, 100 frames at 12.5 fps; frames 9-17 hold the holed sheet, the late frames a dim spread mass.",
+   "wave": 1,
+   "order": 2
+  },
+  {
+   "id": "arena-13917008",
+   "dir": "collection/arena/particles-iqyk9i8fgfe/13917008-c02b4b4dc31361ec56c6fcc260d30efbaa4b8fc3",
+   "kind": "gif",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke",
+    "noir line"
+   ],
+   "verdict": "close",
+   "expected": 72.0,
+   "confidence": "medium",
+   "level": "values",
+   "what": "Wide gif on dark navy: a tilted spiral galaxy drawn in thousands of thin blue-white wisps and threads that tangle into arms and add up to a glowing white core.",
+   "process": "Dust orbits a centre while a slow curl field tangles it, and every grain leaves a short thread of light, so the arms are piled-up threads and the core is pure overlap.",
+   "systems": [
+    "particles: disc emitter (radius 1, axis tilted ~65 deg from the view), density rising to the centre (a second small sphere emitter for the core)",
+    "rules: orbit or vortex about the disc axis (speed falling with radius), curlFlow low strength for the tangles, drag, contain",
+    "mode streak (fibres, max 10-14 px, blur 0), blend additive, shade soft; colour [0.55, 0.65, 1] low alpha",
+    "optional deposit into a trailField for long wisps",
+    "post: bloom (threshold 0.5) for the core, slight blur; background '#050a1e'",
+    "camera: fixed, tilted view of the disc"
+   ],
+   "start_from": [
+    "ring-ink"
+   ],
+   "missing": [
+    "spiral-arms"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-13917008.json",
+   "notes": "74 frames at ~16.7 fps, trace motion 'flow', slow rotation 0.17 deg/frame, spiral +0.13. 419x200 gif: compression softens everything, so do not over-sharpen. Glowing additive dust is this engine's strong suit.",
+   "wave": null,
+   "order": 3
+  },
+  {
+   "id": "arena-13419164",
+   "dir": "collection/arena/fun-motion-particles/13419164-ezgif-com-gif-maker-1-gif",
+   "kind": "gif",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "verdict": "close",
+   "expected": 68.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Glowing gold sparks on black: a ball of fine sparks, cream-bright at its rim with dark swirls inside, spins, wrings into a spiral with banded arms, spills a tail of bigger sparks downward and re-forms.",
+   "process": "Sparks held to a spinning shell are let go into a vortex, so the ball winds into a spiral and the loose ones fall out as a tail before the shell gathers them again.",
+   "systems": [
+    "particles: shell emitter (sphere band [-0.08, 0] via morph), two kinds: fine dust (size 0.004) and bigger sparks (sizeRange 2-4x) by sizeRange",
+    "rules: morph to sphere with strength driven by keys (hold, release, regather), vortex about the view axis with strength keys, curlFlow low, gravity only on sparks (only: 'spark'), drag, flicker",
+    "blend additive, shade glow; birth palette cream/gold/amber; palette alpha by noise for the dark swirls",
+    "mode streak (blur 1) for the edge-on smear of fast spin",
+    "post: bloom threshold 0.6, silver light; display aces"
+   ],
+   "start_from": [
+    "ring-ink",
+    "smoke-rings-lit"
+   ],
+   "missing": [
+    "smoke-choreography"
+   ],
+   "blocker": "authoring the morph/vortex timing to match the gif's sequence by eye",
+   "verdict_file": "research/feasibility/items/arena-13419164.json",
+   "notes": "100 frames at 20 fps, trace motion 'pulse', duotone gold on black, rotation ~0.2 deg/frame (spin is about the view axis, read as swirl). The bright rim is free: an additive shell is densest edge-on. Frame 5 shows an edge-on streak: streak mode with blur 1 gives it. Calibration 'trio' piece.",
+   "wave": null,
+   "order": 4
+  },
+  {
+   "id": "arena-23225891",
+   "dir": "collection/arena/creative-technologies-4m3a2ffks9c/23225891-jason-ting-on-instagram-propeller-touchd",
+   "kind": "link",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke",
+    "noir line"
+   ],
+   "verdict": "close",
+   "expected": 68.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "TouchDesigner GLSL render, still preview: on black, a dense cloud of fine white grains forms translucent veils twisting into a rough three-lobed swirl, bright creases where the veils fold edge-on, faint blue and amber fringes at the edges.",
+   "process": "Fine grains spread as thin sheets are twisted by a smooth flow, and because they add up as light, every place a sheet turns edge-on draws itself as a bright line.",
+   "systems": [
+    "particles: 1-2M grains born on 2-3 thin discs or a shell (sheets), rules vortex about two axes plus curlFlow at low frequency (smooth, so the sheets stay sheets), drag",
+    "blend additive, shade point or soft with tiny size (screenSpace 0.4-0.6 px), colour [0.8, 0.82, 0.85] low alpha; mode streak short for the threads",
+    "post: lens (chroma 0.006) for the blue and amber fringes, bloom very low, silver light grain",
+    "display aces"
+   ],
+   "start_from": [
+    "ring-ink"
+   ],
+   "missing": [
+    "sculpt-form"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-23225891.json",
+   "notes": "Only a preview still (the post is a video). Glowing additive grains are the engine's strong suit: edge-on brightening comes for free with additive sheets. Keep the flow low-frequency or the sheets turn to noise. 640x640.",
+   "wave": null,
+   "order": 5
+  },
+  {
+   "id": "arena-5630819",
+   "dir": "collection/arena/fun-motion-particles/5630819-bc1b7fc0515fe6d44361b3ffda1af078-jpg",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "verdict": "close",
+   "expected": 68.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Photograph: a burst of tan sand frozen against black; a dense ribbon of grains runs from the upper left and bends down into a hook right of centre, wrapped in a fine haze of spray that thins toward the edges.",
+   "process": "A handful of sand is thrown in an arc and frozen mid-flight, so its path becomes one hooked brushstroke: packed grains along the core, loose spray feathering the edges.",
+   "systems": [
+    "particles: a small sphere emitter whose centre is driven along the hook by keys (smooth interp), rate high, velocity random with spread (the spray), speed low; drag, curlFlow low; freeze by capturing the frame where the hook reads",
+    "a second sparse emitter with larger spread for the haze",
+    "shade smoke, sort depth, blend premultiplied, mode streak short (grains slightly smeared), shadow light from the upper left (absorb 2.5, grain 0.6)",
+    "colour tan '#c9a26b' with palette by noise for gold and dark grains; display aces"
+   ],
+   "start_from": [
+    "smoke-fibres"
+   ],
+   "missing": [
+    "path-emitter",
+    "photo-content"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-5630819.json",
+   "notes": "A stock photo, 564x376, but its subject is a process the engine does well. Trace: duotone (tan on black), still, grain size 2 px, foreground 0.09, linearity 0.43. Calibration 'trio' piece. The hook bends down just right of centre; the spray fans up-right.",
+   "wave": null,
+   "order": 6
+  },
+  {
+   "id": "arena-13916938",
+   "dir": "collection/arena/particles-iqyk9i8fgfe/13916938-yambo-yambostudio-on-instagram",
+   "kind": "link",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "verdict": "close",
+   "expected": 66.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Instagram still, 3D render: a lumpy column of blocky masses packed from thousands of equal pale-yellow balls with faint green rims, on a pale blue-to-lilac ground, cropped by every edge.",
+   "process": "Equal balls are poured into a stack of blocky moulds and settle tight, so a heavy column is drawn as a soft countable heap under soft daylight.",
+   "systems": [
+    "instances: mesh sphere, one system per block (5-8 boxes stacked as ledges), at lattice [n, n, n] in each box with jitter 0.4-0.5 for a loose close packing, radius equal everywhere",
+    "material albedo pale yellow, roughness 0.45; lights: soft key from the upper left, fill, a green-tinted rim for the rims; env studio low",
+    "post: ssao (radius ~1 ball, strength 1) for the dark contacts, then a light silver grain",
+    "shape or shader system: pale blue to lilac linear gradient background (drawn first)",
+    "camera: low, close, fov ~35"
+   ],
+   "start_from": [
+    "glossy-lattice-cube"
+   ],
+   "missing": [
+    "sphere-packing",
+    "subsurface"
+   ],
+   "blocker": "the sculpture's block layout is placed by eye; lattice rows may show",
+   "verdict_file": "research/feasibility/items/arena-13916938.json",
+   "notes": "Only a preview still. The balls are big against the form (~40 px at 1080): count them and set radius from it. No scatter: every ball sits in a mass. ssao is what makes it read; without it the heap goes flat.",
+   "wave": null,
+   "order": 7
+  },
+  {
+   "id": "arena-13916983",
+   "dir": "collection/arena/particles-iqyk9i8fgfe/13916983-08fa75d6ec77738eae054954068c920db6bb8989",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "verdict": "close",
+   "expected": 66.0,
+   "confidence": "medium",
+   "level": "values",
+   "what": "3D render: a thick plume of billowing puffs built from tiny points crosses black on a diagonal from lower left to upper right; lit tops copper-orange, shaded undersides teal-blue.",
+   "process": "A plume of point-dust billows into puffs and is lit by one warm lamp while the sky fills the shadows cool, so colour, not haze, shapes every billow.",
+   "systems": [
+    "particles: 8-16 sphere emitters strung along the diagonal with growing radii (the puffs), emit once; rules curlFlow (low strength, two scales), contain per puff or none",
+    "mode streak with max 0 (exact dots, size 0.4-0.5), shade smoke, sort depth, blend premultiplied",
+    "shadow: light from the upper right, color copper '#e07a2a', ambient teal [0.02, 0.09, 0.12], absorb 3, grain 0.6, thin 0.3",
+    "emitter colour white with palette alpha by noise for density mottling",
+    "display aces; post none"
+   ],
+   "start_from": [
+    "smoke-fibres"
+   ],
+   "missing": [
+    "volume-fluid-3d"
+   ],
+   "blocker": "the billow structure: sphere emitters and curl give lumps and fibres, not nested puffs",
+   "verdict_file": "research/feasibility/items/arena-13916983.json",
+   "notes": "The two-hue lighting is already data: the shadow's light colour copper and its ambient teal (ambient is a colour, not a grey). Points are visible as separate specks: no blur, no bloom. The plume is cut by the top and right edges; black shows only at the top-left and bottom-right corners.",
+   "wave": null,
+   "order": 8
+  },
+  {
+   "id": "arena-18740526",
+   "dir": "collection/arena/fun-motion-particles/18740526-fgpksssx0acrs0k-format-jpg-name-large",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "verdict": "close",
+   "expected": 66.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "3D render, tall 9:16: a swirl of fine grains on black curls around a dark hollow in the middle; copper, rust and peach sand on the left and bottom, pale lilac smoke-like wisps on the right.",
+   "process": "A cloud of grains is rolled by one vortex around an empty core and lit from the side, so coarse warm sand on one flank turns into fine cool smoke on the other within a single swirl.",
+   "systems": [
+    "particles A (sand): sphere/shell emitter, rules vortexRing (axis toward the camera, centre at the hollow), curlFlow low, contain; mode streak max 0-2 (coarse dots, size 0.5), copper/rust/peach birth palette by noise",
+    "particles B (smoke): same flow, finer and denser fibres (size 0.3, streak max 6, soft 0.4), pale lilac '#c9b6d6', born on the right flank (box emitter offset)",
+    "both: shade smoke, sort depth, blend premultiplied, shadow light from the upper right, absorb 3, grain 0.5, thin 0.4",
+    "display aces; width 540, height 960"
+   ],
+   "start_from": [
+    "smoke-fibres",
+    "smoke-rings-lit"
+   ],
+   "missing": [
+    "colour-by-form",
+    "sculpt-form"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-18740526.json",
+   "notes": "A still, 1080x1920. The dark hollow sits just below the centre; keep it empty (refuses anything in the centre). Two systems sharing one flow is simpler than one system with a ramp. Lit dust material is the engine's strong point.",
+   "wave": null,
+   "order": 9
+  },
+  {
+   "id": "arena-31705903",
+   "dir": "collection/arena/fun-motion-particles/31705903-ezgif-5-a377d82d03-gif",
+   "kind": "gif",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke",
+    "1-bit & stipple"
+   ],
+   "verdict": "close",
+   "expected": 66.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Animated gif on black: a tall column of white grains hangs from a bright blob at the top edge, wide at both ends and pinched in the middle; it fills from sparse dust to a dense rod with a solid white line down its right side.",
+   "process": "Grains keep arriving inside an hourglass-shaped column until density alone turns a faint dust column into a solid rod whose lit side burns white.",
+   "systems": [
+    "particles: two cone emitters tip to tip (an hourglass profile) plus a small sphere emitter for the blob at the top edge; rate driven by keys rising over the loop, long life",
+    "shade smoke, sort depth, blend premultiplied, mode streak max 0 (dots, size 0.4); shadow light from the right (absorb 3, grain 0.5) so the right flank turns into a hard white line",
+    "rules: jitter tiny, contain (keep the profile)",
+    "display aces; monochrome"
+   ],
+   "start_from": [
+    "smoke-fibres"
+   ],
+   "missing": [
+    "particles-on-sdf"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-31705903.json",
+   "notes": "34 frames at 25 fps, trace motion 'pulse' (pulse amp 1.2: the density build-up), monochrome, foreground 0.04. 450x450, compressed: grain reads as noise, keep dots fine. The column is centred slightly left; the blob is cut by the top edge.",
+   "wave": null,
+   "order": 10
+  },
+  {
+   "id": "arena-3998074",
+   "dir": "collection/arena/generative-typography-zrglr21ms6a/3998074-generative-type2-jpg",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke",
+    "type as matter"
+   ],
+   "verdict": "close",
+   "expected": 64.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "3D render: a capital 'A' made of grey and white particles folded like smoke on black, dense and bright at the apex and feet, ragged and dark through the middle; a faint grey triangle of light, wider than the letter, spreads down from the top centre behind it.",
+   "process": "Smoke-like dust is born inside the strokes of a letter and folded by a slow curl, lit from above, while a wider cone of faint light behind repeats the letter's outline.",
+   "systems": [
+    "code piece: ctx.glyphs or ctx.text draws 'A' (Arial Black or Bahnschrift bold) into a texture; particles with a texture emitter over it, jitterBirth for depth",
+    "rules: curlFlow (two scales) with small strength so the letter holds, drag, noiseDisplace light",
+    "shade smoke, sort depth, blend premultiplied, mode streak short (fibres), shadow from the top (absorb 3, grain 0.5, thin 0.4)",
+    "shape: a tall triangle behind with a vertical gradient fill (faint grey to black) and feather, blend add",
+    "display aces; 640x360"
+   ],
+   "start_from": [
+    "smoke-fibres"
+   ],
+   "missing": [
+    "image-emit-doc",
+    "sculpt-form"
+   ],
+   "blocker": "a code piece is needed only to bind the glyph texture to the emitter",
+   "verdict_file": "research/feasibility/items/arena-3998074.json",
+   "notes": "Small still (640x360). The light cone's apex sits at the top centre, its base wider than the letter; it is faint (~8-10 % grey). Smoke letters are the engine's strong suit once particles can be born from a glyph.",
+   "wave": null,
+   "order": 11
+  },
+  {
+   "id": "arena-12646541",
+   "dir": "collection/arena/fun-motion-particles/12646541-ezgif-1-9a36e6361c4d-gif",
+   "kind": "gif",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "Particle render: a crumpled ball of fine gold-grey grains on black with frilled coral-like ridges, lit from the top left so the folds cast grain shadows; slow turn while the folds ripple.",
+   "process": "Millions of fine grains settle on a frilled, slowly rippling surface and are lit by one lamp through their own opacity, so the folds shade and shadow each other.",
+   "systems": [
+    "particles: emit on a sphere, held to a skin by morph (band [-0.05, 0]) plus an inline post rule that pushes each grain to r = R(1 + a * ridged fbm(dir, t)) for the frills",
+    "mode streak with max 0 (exact dots, size 0.3-0.4), shade smoke, sort depth, blend premultiplied",
+    "shadow: light top-left [-0.6, 0.8, 0.3], absorb 3, grain 0.6, thin 0.3, ambient 0.02",
+    "camera: slow orbit turns 0.05",
+    "display aces"
+   ],
+   "start_from": [
+    "smoke-fibres",
+    "smoke-rings-lit"
+   ],
+   "missing": [
+    "particles-on-sdf",
+    "fold-pattern"
+   ],
+   "blocker": "the frilled surface needs an inline displacement rule; morph only knows six primitives",
+   "verdict_file": "research/feasibility/items/arena-12646541.json",
+   "notes": "17 frames at ~16.7 fps, trace motion 'pulse' (slow change 0.033, rotation ~0), duotone, gold-grey on black, foreground share counted low (0.05) because most grains are dim. The grains are dots, not fibres: streak max 0. Warm tint by colour [0.85, 0.75, 0.6]. Calibration 'trio' piece: a good first build for the fibre material on a surface.",
+   "wave": null,
+   "order": 12
+  },
+  {
+   "id": "arena-47818933",
+   "dir": "collection/arena/particles-iqyk9i8fgfe/47818933-35f23e588dbbad9e38d2241d9721acde",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "3D render, top-down: a bed of black beads fills the frame; in the middle a cleared round crater holds 'MAKE YOUR IMPACT' in small white capitals with a yellow-green ball in place of the I; the beads pushed into the rim turn cyan and blue.",
+   "process": "A ball strikes a bed of black beads and clears a crater, and every bead it pushes is stained cyan, so the slogan sits inside its own impact.",
+   "systems": [
+    "particles: flat box emitter (one layer or two of beads), storeHome; rule repel from the centre with strength driven by keys (the impact), drag, collideParticles or separate so beads pile at the rim; spikes from a noise on the repel radius (inline) or a star-shaped wall",
+    "inline update rule: colour from distance moved from home (black to blue to cyan), sticky after they stop; colorBySpeed alone fades back",
+    "custom shade: glossy bead impostor (top light), sort depth",
+    "background: dark grey floor '#2a2a2a' (shape) under the cleared crater",
+    "glyphs: 'MAKE YOUR' and 'MPACT' in Arial bold on measured boxes; shape circle with a radial yellow-green gradient for the ball and a soft shadow",
+    "post: slight vignette (lens) and blur at the corners"
+   ],
+   "start_from": [],
+   "missing": [
+    "lit-beads",
+    "colour-by-form"
+   ],
+   "blocker": "bead shading and the sticky push colour are inline; the impact itself is stock rules",
+   "verdict_file": "research/feasibility/items/arena-47818933.json",
+   "notes": "960x536 still (looks like a video frame). The crater rim is star-shaped with ~8 spikes and frays outward; cyan is strongest on the inner rim, blue further out, a few green beads scattered. Type is tiny (~10 px cap): measure the boxes.",
+   "wave": null,
+   "order": 13
+  },
+  {
+   "id": "arena-14194729",
+   "dir": "collection/arena/fun-motion-particles/14194729-ezgif-com-gif-maker1-gif",
+   "kind": "gif",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke",
+    "colour bloom"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "Animated close-up at a low angle: a bumpy surface of tiny orange and sky-blue grains swirled into curling marbled bands with pale pink-grey where they mix; the bands stretch, fold and curl into new loops.",
+   "process": "Coloured grains lying on a plane are carried by a slow swirling flow, each keeping its colour, so two colours marble into folding bands while the surface stays bumpy and shadowed.",
+   "systems": [
+    "fluid system (closed, vorticity 6-10) with a few slow driven splats, as the flow; or curlFlow restricted to the plane",
+    "particles: box emitter flat in xz, ~1-2M grains, birth palette by noise orange / pale pink / sky blue (paletteBy noise, paletteBlend 0.3 so the pale band sits on the edges); rule flowField2D reading the fluid's velocity (resources)",
+    "a small height jitter at birth (bumps); custom shade: matte bead impostor; sort depth; shadow from a low raking light for grain shadows",
+    "camera: low angle preset, close; inline focus rule for the soft top",
+    "display aces; post silver light"
+   ],
+   "start_from": [
+    "physarum"
+   ],
+   "missing": [
+    "lit-beads",
+    "depth-of-field",
+    "marbling"
+   ],
+   "blocker": "the grain material at a macro angle (bumps, shadows, focus) is inline; the marbling itself is data",
+   "verdict_file": "research/feasibility/items/arena-14194729.json",
+   "notes": "84 frames at 25 fps; trace motion 'translate' with flow ~4.5 px/frame, linearity 0.31 (swirl), full colour, grain amplitude 0.04 at 1 px. Grains keep their colour: never re-colour by the flow. The pale pink-grey is a third grain colour at band edges, not a blend of light.",
+   "wave": null,
+   "order": 14
+  },
+  {
+   "id": "arena-14483392",
+   "dir": "collection/arena/particles-iqyk9i8fgfe/14483392-8e2b42104139877-5f5c3773bec6f-jpg",
+   "kind": "image",
+   "family": "chroma-field",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke",
+    "colour bloom"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "3D render: a tabletop carpeted with tiny beads seen at a low angle with shallow focus; the beads carry swirling marbled bands and eddies of violet, indigo, magenta, pink and gold, sharp across the middle and blurred front and back.",
+   "process": "Coloured beads are laid on a table and stirred like marbling ink, each keeping its colour, then shot low and close so only a band across the middle is in focus.",
+   "systems": [
+    "particles: flat box emitter, ~2M beads; colour by an inline emit rule (domain-warped fbm through a 5-stop ramp: indigo, violet, magenta, pink, gold) or a fluid system's flow advecting a palette-by-noise birth for 60-100 frames, then frozen",
+    "custom shade: glossy bead impostor (sphere shading, small highlight), sort depth; small height jitter",
+    "camera: low preset, fov ~35",
+    "particles into a layer, then a shader system blurring by distance from a horizontal focus band (tilt-shift), or an inline per-particle focus rule",
+    "display aces; colour saturated (chroma mean 0.12)"
+   ],
+   "start_from": [
+    "physarum"
+   ],
+   "missing": [
+    "lit-beads",
+    "depth-of-field",
+    "marbling"
+   ],
+   "blocker": "bead material and focus are inline; the exact swirl layout is not recoverable",
+   "verdict_file": "research/feasibility/items/arena-14483392.json",
+   "notes": "Still; trace: full colour, chroma 0.12, ramp share 0.52 (the blur), grain size 2.2 px, linearity 0.5. Calibration 'hard' piece. Near-black shows only in the deepest indigo eddies; gold is the lightest band. The focus band runs across the middle third.",
+   "wave": null,
+   "order": 15
+  },
+  {
+   "id": "arena-15102801",
+   "dir": "collection/arena/particles-iqyk9i8fgfe/15102801-curl-0018-layer-21-jpg",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke",
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "3D render: on a pale mint ground, hundreds of rectangular blocks in orange, navy, white and teal swirl in one curling stream from a thin tail at the lower left to a dense mass at the right, motion-blurred and threaded with thin orange and yellow lines.",
+   "process": "Solid blocks are swept along one curl current and photographed with a slow shutter, so heavy flat-coloured boxes smear along the flow while hairline streaks trace it.",
+   "systems": [
+    "code piece: points along a curl stream computed in setup with ctx.noise.curl3 (a seeded tail widening into a mass)",
+    "instances: mesh box, 3-4 systems (orange, navy, white, teal) at those points, orient by curl flow, streamline steps 3-5 overlapping for the smear, flat-ish lighting (key from the front, high ambient)",
+    "particles: thin hairlines in orange and yellow, mode streak (long fibres, max 30+), blend alpha over the light ground, following the same curl",
+    "post: drag mode mean along the stream's mean angle, masked to the blocks layer, for the motion blur",
+    "background '#e6fbf6'; display flat-ish (aces low contrast)"
+   ],
+   "start_from": [
+    "glossy-lattice-cube",
+    "flow-lattice-cube"
+   ],
+   "missing": [
+    "instance-variation",
+    "motion-blur",
+    "stream-placement"
+   ],
+   "blocker": "the stream layout and the motion blur on solid blocks are code-piece work",
+   "verdict_file": "research/feasibility/items/arena-15102801.json",
+   "notes": "Still image, 891x963. A thin green strip runs down the right edge (a crop artefact of the original). Blocks are lit simply: one lighter face per box; the blur is directional along the swirl. No black ground, no glow, no round dots.",
+   "wave": null,
+   "order": 16
+  },
+  {
+   "id": "arena-24467087",
+   "dir": "collection/arena/fun-motion-particles/24467087-mad-god",
+   "kind": "gif",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Animated gif (a film's practical effect): a white flash on blue-grey cuts to black, where a thin edge-on disc of fire, white at its core with orange-red smoke and sparks, widens into a band with a blue-white upper edge until the cloud fills the frame.",
+   "process": "A blast expands as a flat disc seen edge-on and swells toward the camera, burning white at the core, cooling to orange-red smoke with sparks, so a line of fire becomes a wall.",
+   "systems": [
+    "particles A (fire/smoke): disc emitter edge-on (axis vertical, camera level), burst emit, velocity radial in the plane plus a little up, colorOverLife white to orange to deep red, blend additive with shade soft, sizeOverLife growing, curlFlow for the billows",
+    "particles B (sparks): same disc, small bright points, flicker, longer life, drag low",
+    "particles C: blue-white billows on the upper edge (shade smoke, premultiplied) or a bloom tinted blue",
+    "background driven by keys: blue-grey glow and white flash in the first frames, then black (visible keys for the cut)",
+    "camera dolly toward the disc; post bloom (threshold 0.5), silver grain"
+   ],
+   "start_from": [
+    "ring-ink"
+   ],
+   "missing": [
+    "video-footage",
+    "fire-shade"
+   ],
+   "blocker": "it is filmed practical fire; additive particles get the shape and colour, not the filmed texture",
+   "verdict_file": "research/feasibility/items/arena-24467087.json",
+   "notes": "Only 3 frames on file of 60 (20 fps, trace motion 'pulse'); the sequence: flash, disc, band filling the frame. Full colour, chroma 0.06. Sparks are white-blue points scattered through the red cloud.",
+   "wave": null,
+   "order": 17
+  },
+  {
+   "id": "arena-9638363",
+   "dir": "collection/arena/patterns-dithering/9638363-6edbbee44f89b46e00dca00a4980dae4d82bd780",
+   "kind": "gif",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke",
+    "noir line"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Animated gif on black: a curved floor of white dots of mixed sizes and small thin-lined triangles runs out to a far rim; in the middle a dark shaft opens, its walls drawn only by hundreds of vertical white hairlines.",
+   "process": "Dots on a floor drift toward a hole and tip into it, and each fall leaves a hairline, so the shaft is drawn only by what drops through it.",
+   "systems": [
+    "particles A (floor dots): disc emitter, an inline emit rule bending the disc into a curved floor, shade disc, sizeRange 0.5-3 (mixed sizes), blend max, white",
+    "rules: attract or vortex toward the centre (slow drift along the rim), gravity switched on inside the shaft radius (inline update rule), kill below the shaft's depth; mode streak long (max 40+) so falling dots draw hairlines",
+    "strokes: space 'world', small random triangles on the floor (paths generated by a script into the document), width 0.6, blend max",
+    "camera: preset 'iso'-like looking down into the shaft, fixed; display flat, post none"
+   ],
+   "start_from": [
+    "ring-wave"
+   ],
+   "missing": [
+    "region-rules",
+    "world-line-generators"
+   ],
+   "blocker": "the drain logic and the curved floor are small inline rules; the look is plain white dots and lines",
+   "verdict_file": "research/feasibility/items/arena-9638363.json",
+   "notes": "35 frames at 50 fps (fast loop), trace motion 'pulse', monochrome, hard edges 0.74, foreground 0.07. 600x600. Dots near the camera are big (bokeh-like discs), far ones tiny; triangles are faint outlines.",
+   "wave": null,
+   "order": 18
+  },
+  {
+   "id": "arena-13840132",
+   "dir": "collection/arena/particles-iqyk9i8fgfe/13840132-toros-ko-se-toroskose-on-instagram",
+   "kind": "link",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke",
+    "scan & relief"
+   ],
+   "verdict": "partly",
+   "expected": 52.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Instagram still (render with type): a pale blue-white field of fine beads heaped into soft dunes shot like a macro landscape, one band in focus, foreground and far dunes blurred; 'PARTICLE BACKGROUNDS' and '01' run down the left in thin spaced capitals, a small striped logo bottom right.",
+   "process": "Fine powder settles into soft dunes and is shot through a macro lens close to the ground, so only one band of grains is sharp and the rest dissolves into pale haze.",
+   "systems": [
+    "particles: a box emitter whose inline emit rule lifts each grain onto a fbm heightfield (dunes), a few grains thrown above as spray",
+    "custom shade: small bright beads with a soft highlight; blend premultiplied, sort depth; shadow with low absorb for soft dune shading",
+    "inline update rule for depth of field: sprite size and alpha from distance to a focus plane (bokeh), or particles into a layer and a shader system blurring by a screen-y band (tilt-shift)",
+    "strokes: text generator, architect style, angle 90, letterSpacing wide, on measured boxes for the title and '01'",
+    "shape: the striped square logo; glyphs or strokes text for its small letters",
+    "display: aces, low contrast, pale blue grade"
+   ],
+   "start_from": [
+    "smoke-fibres"
+   ],
+   "missing": [
+    "depth-of-field",
+    "particles-on-sdf",
+    "typeface-missing"
+   ],
+   "blocker": "the macro depth of field is half the look and has no system; it must be faked inline",
+   "verdict_file": "research/feasibility/items/arena-13840132.json",
+   "notes": "Only a preview still: no motion to match. Palette pale blue, white, grey-blue; contrast is very low (a bot will overshoot it: keep ambient high, absorb low). The sharp band runs diagonally across the upper middle; the bottom third is pure blur.",
+   "wave": null,
+   "order": 19
+  },
+  {
+   "id": "arena-13903673",
+   "dir": "collection/arena/particles-iqyk9i8fgfe/13903673-75ac2a57923263-59e8c9981de2c-jpg",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "verdict": "partly",
+   "expected": 52.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "3D render: a twisted, perforated sheet with curled lips and tunnels built from thousands of small lit balls, turquoise with orange-red patches, floating on mid-grey; its outer edges loosen into scattered balls; a small white credit line at the bottom.",
+   "process": "Small balls pack onto a twisting perforated sheet, a second colour spreads over it in patches by noise, and the balls at the sheet's ragged edges come loose and drift off.",
+   "systems": [
+    "code piece or inline rule: a WGSL distance function for the sheet (a noise-warped gyroid slab clipped by a sphere) that particles settle on (gradient descent in a post rule)",
+    "particles: custom shade drawing a lit sphere impostor (diffuse + small specular), sort depth, blend alpha; birth palette turquoise/teal/orange by noise (paletteBy noise, paletteScale ~4) for the patches",
+    "shadow: absorb 2-3 so the tunnels go dark, ambient 0.15",
+    "inline: grains past a noise edge threshold are released and drift (curl, drag)",
+    "alternative: instances sphere mesh at points computed from the same SDF in setup, two systems split by the patch noise, post ssao",
+    "background #808080 to #9a9a9a; glyphs Arial small spaced capitals for the credit"
+   ],
+   "start_from": [
+    "glossy-lattice-cube",
+    "smoke-rings-lit"
+   ],
+   "missing": [
+    "particles-on-sdf",
+    "lit-beads",
+    "sculpt-form"
+   ],
+   "blocker": "no stock way to pack lit beads on an arbitrary surface; the specific sculpted form is authored",
+   "verdict_file": "research/feasibility/items/arena-13903673.json",
+   "notes": "The orange patches run across the form as one pattern: a birth palette by noise does exactly this. Beads ~6-10 px at 1920; render at 960 and keep beads 3-5 px. Grey ground has a soft vertical gradient. Not a gif: no motion.",
+   "wave": null,
+   "order": 20
+  },
+  {
+   "id": "arena-14177961",
+   "dir": "collection/arena/fun-motion-particles/14177961-e5nm7w3ucai3exl-format-jpg-name-large",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "verdict": "partly",
+   "expected": 52.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "3D render, close-up: a sloping surface of thousands of matte dark grey beads with patches of glowing orange-red beads scattered through it like embers; the left falls into shadow, the top blurs; 'FACE' in white outlined capitals top left, 'KUMA' small bottom right.",
+   "process": "A bed of dull beads has glowing ones mixed through it in patches, so the surface is lit in places by its own matter, like embers in ash, under one raking light from the right.",
+   "systems": [
+    "particles: box emitter with an inline emit rule lifting beads onto a gently mounded height field; custom shade: matte bead impostor (sphere shading) for grey, emissive for embers",
+    "birth palette by noise (paletteBy noise, paletteScale ~3): dark grey vs orange-red, the orange share with brightness 3-4",
+    "shadow: light from the right, absorb 2, so the left falls into shade; sort depth",
+    "post: bloom (radius large, threshold on the embers) to spill their light onto neighbours; inline focus rule for the soft top",
+    "glyphs: 'FACE' Century Gothic with outline on a measured box, 'KUMA' small; display aces"
+   ],
+   "start_from": [
+    "smoke-fibres"
+   ],
+   "missing": [
+    "lit-beads",
+    "emissive-light-spill",
+    "depth-of-field",
+    "particles-on-sdf"
+   ],
+   "blocker": "the bead material, the ember light spill and the focus are each inline work",
+   "verdict_file": "research/feasibility/items/arena-14177961.json",
+   "notes": "2048 px still; beads ~6-8 px there, so at 1024 they are 3-4 px. 'FACE' is a geometric sans drawn as an outline (Century Gothic with outline is a fair stand-in); 'KUMA' sits bottom right at ~25 px cap height.",
+   "wave": null,
+   "order": 21
+  },
+  {
+   "id": "arena-14558609",
+   "dir": "collection/arena/fun-motion-particles/14558609-382e0196992727-5ebb02ced4811-jpg",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "verdict": "partly",
+   "expected": 52.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "3D render: thousands of matte white beads on black pile into a four-legged animal rearing up out of a heap of the same beads; its head and top scatter into loose single beads, a thin line of beads trails down from the chest.",
+   "process": "Beads rise out of a heap and hold the form of a rearing animal like a breaking wave, thinning to spray at its head.",
+   "systems": [
+    "code piece: a silhouette mask of the animal traced from the reference (threshold of the bright beads, cleaned) loaded with ctx.image",
+    "particles: texture emitter on that mask (texMin/texMax over the frame) with a z jitter for depth; a box emitter for the heap along the bottom",
+    "density thinning toward the head: inline emit rule (alpha/kill by height and noise) plus loose spray particles above",
+    "custom shade: matte bead impostor, sort depth; shadow from the upper left (absorb 2) for the dark gaps",
+    "display aces"
+   ],
+   "start_from": [
+    "smoke-ball"
+   ],
+   "missing": [
+    "mesh-import",
+    "image-emit-doc",
+    "lit-beads"
+   ],
+   "blocker": "the figure is content: no animal mesh, so the form comes from a mask traced off the reference",
+   "verdict_file": "research/feasibility/items/arena-14558609.json",
+   "notes": "Beads ~6-8 px at 1400, matte (no highlights), lit from the upper left with soft dark gaps. Black ground everywhere. The heap runs the full width along the bottom; the figure stands right of centre.",
+   "wave": null,
+   "order": 22
+  },
+  {
+   "id": "arena-3998065",
+   "dir": "collection/arena/generative-typography-zrglr21ms6a/3998065-541769464-jpg",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke",
+    "noir line"
+   ],
+   "verdict": "partly",
+   "expected": 52.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "3D render: tens of thousands of small white spheres on black form a folded, looping sheet that frays into loose spray at its edges; straight white hairlines rise from both lower corners, lean together toward the top and meet two horizontal bars, an A-shaped skeleton.",
+   "process": "A few rigid wires hold the skeleton of a letter while thousands of loose beads loop through and spill past them, so the structure stays sharp while the matter flows.",
+   "systems": [
+    "strokes: space 'world', the A's edges as straight 3D polylines (two leaning sides, two bars, a few doubled lines), width 1.2 px, white, blend max",
+    "particles: emit on a torus and a bent ribbon around the A, rules curlFlow (low frequency, folds the sheet), attract weakly to the A's legs, drag; spray at the edges from a second sparse emitter",
+    "custom shade: matte white bead impostor, sort depth, blend alpha; shadow from the upper left (absorb 2) for the grey folds",
+    "camera: low, looking up the A; display aces"
+   ],
+   "start_from": [
+    "ring-wave",
+    "smoke-rings-lit"
+   ],
+   "missing": [
+    "lit-beads",
+    "particles-on-sdf",
+    "sculpt-form"
+   ],
+   "blocker": "the folded bead sheet needs inline work; the wire skeleton is data",
+   "verdict_file": "research/feasibility/items/arena-3998065.json",
+   "notes": "1920x1080 still; beads ~6 px there. The hairlines are perfectly straight (refuses curved lines); some are doubled, as wireframe edges of an extruded A. Strokes in world space give that exactly.",
+   "wave": null,
+   "order": 23
+  },
+  {
+   "id": "arena-13917137",
+   "dir": "collection/arena/particles-iqyk9i8fgfe/13917137-0ab7ab22643327-563160f91d301-jpg",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke",
+    "colour bloom"
+   ],
+   "verdict": "partly",
+   "expected": 50.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "3D render: twisting ribbons and tendrils of glossy beads hang in a misty blue-grey space flecked with dust, each ribbon shifting colour along its length from purple through orange and yellow to lime; one purple ribbon in the centre sharp, the rest blurred.",
+   "process": "Beads are released from a few points into a slow curl current like ink dropped in water, and each one changes colour with age, so every ribbon runs through the palette along its length.",
+   "systems": [
+    "particles: 4-6 point emitters with rate, life long; rules curlFlow (two scales), drag, a weak gravity; colorRamp over life (three stops: purple, orange, lime; yellow falls between), or an inline rule for all five stops",
+    "freeze at a chosen frame (still): capture the frame where the ribbons read",
+    "custom shade: glossy bead impostor (sphere shading, highlight), sort depth, blend alpha",
+    "inline focus rule: size and alpha by distance to the focal plane (the centre ribbon sharp)",
+    "background: shader gradient blue-grey with a misty glow; a second sparse particle system of white dust specks",
+    "display aces"
+   ],
+   "start_from": [
+    "ring-ink"
+   ],
+   "missing": [
+    "lit-beads",
+    "depth-of-field"
+   ],
+   "blocker": "the glossy bead material and the depth of field are both inline work; the ribbon flow itself is data",
+   "verdict_file": "research/feasibility/items/arena-13917137.json",
+   "notes": "Still image. Colour along each ribbon is age: colorRamp over life does it. Beads vary in size (sizeRange 0.6-1.4). The purple ribbon in the centre is the only sharp element; everything else is soft, with a few big out-of-focus beads in front.",
+   "wave": null,
+   "order": 24
+  },
+  {
+   "id": "arena-14092141",
+   "dir": "collection/arena/particles-iqyk9i8fgfe/14092141-replica-replica-works-on-instagram",
+   "kind": "link",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "verdict": "partly",
+   "expected": 50.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Instagram still, 3D render: a sea of breaking waves built from tiny beads, deep blue in the troughs and white on the crests, loose beads thrown up as spray, a white glare blowing out the top right, the foreground blurred.",
+   "process": "Tiny beads take the shape of a breaking sea and are lit from behind, so the crests catch the light white, the troughs stay deep blue and the spray glitters against the glare.",
+   "systems": [
+    "particles: box emitter over xz with an inline emit rule lifting each bead to a wave height field (sum of a few directional waves plus fbm), a crest share thrown up as spray (velocity up, gravity)",
+    "colour by height: inline emit rule mixing deep blue to cobalt to white with the bead's height above the local trough (or a birth palette by noise as a cruder stand-in)",
+    "shade smoke or a small bead impostor, sort depth; shadow with the light behind (forward 0.6) for the backlit crests",
+    "inline focus rule for the soft foreground; post bloom (threshold 0.8, strong) for the glare top right",
+    "display aces, exposure high"
+   ],
+   "start_from": [
+    "smoke-fibres"
+   ],
+   "missing": [
+    "particles-on-sdf",
+    "colour-by-form",
+    "depth-of-field"
+   ],
+   "blocker": "the wave form, its colour by height and the macro focus all need inline rules",
+   "verdict_file": "research/feasibility/items/arena-14092141.json",
+   "notes": "Preview still only. No horizon, no black, no warm colour: the glare is pure white with a cyan fringe. Beads are tiny (2-4 px at 1080): bead shading matters less than the crest/trough colour.",
+   "wave": null,
+   "order": 25
+  },
+  {
+   "id": "arena-14469389",
+   "dir": "collection/arena/fun-motion-particles/14469389-samsung-galaxy-s21-wallpaper-3-scaled-1",
+   "kind": "image",
+   "family": "chroma-field",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke",
+    "colour bloom"
+   ],
+   "verdict": "partly",
+   "expected": 50.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Particle render (phone wallpaper): folded sheets of fine grains in orange, peach, coral, pink and crimson sweep in from the left on a pale blue-white ground; their right side ends on a clean circular arc, the bottom breaks into loose speckle.",
+   "process": "Fine powder folds like cloth inside an invisible sphere, so the sheets end exactly on its surface while the loose grains at the bottom spill out of it.",
+   "systems": [
+    "particles: 3-5 thin box emitters (sheets) displaced by an inline emit rule (smooth noise folds), kept inside a sphere by an inline kill rule (or morph sphere band [-9, 0]) so the right side ends on the arc",
+    "a sparse speckle emitter below the sphere's lower edge",
+    "shade smoke, sort depth, blend premultiplied, mode streak with max 0 (dots); shadow soft (absorb 1.5, ambient 0.35) for the fold shading",
+    "birth colour: a ramp across x/y (orange top-left to crimson bottom) via palette by noise with paletteBlend 1 and a large paletteScale, or an inline emit rule",
+    "background '#eef4fa'; display aces with exposure for a light ground"
+   ],
+   "start_from": [
+    "smoke-fibres"
+   ],
+   "missing": [
+    "particles-on-sdf",
+    "colour-by-form",
+    "sculpt-form"
+   ],
+   "blocker": "the smooth folded sheets are authored geometry the particle system cannot hold as data",
+   "verdict_file": "research/feasibility/items/arena-14469389.json",
+   "notes": "A light-ground dust piece: premultiplied over pale blue, no glow. The arc edge is exact (a sphere clip, not a soft wall). Grains are very fine (sub-pixel at 1920): build at 960, size 0.3 dots.",
+   "wave": null,
+   "order": 26
+  },
+  {
+   "id": "arena-16798819",
+   "dir": "collection/arena/particles-iqyk9i8fgfe/16798819-376e29121043137-60be23f2b9877-png",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke",
+    "colour bloom"
+   ],
+   "verdict": "partly",
+   "expected": 50.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "3D render: folded cave-like forms covered in thousands of small rectangular tiles in magenta, hot pink and purple on near-black; the tiles lean along each fold like scales, and a white-pink light glows from behind a fold at the lower centre.",
+   "process": "Thousands of small slabs settle on a folded surface and all lean the same way along it, like scales or fur, and a hidden lamp behind one fold catches their edges.",
+   "systems": [
+    "code piece: points on a noise-folded surface (a displaced sheet seen from the front) computed in setup",
+    "instances: mesh box (slabs ~3:1:0.4), 2-3 systems in magenta, pink and purple with colorJitter, orient along the surface by a noise flow with planar share",
+    "lights: a point light behind the lower-centre fold (warm pink, strong), a dim cool key; env none",
+    "post: ssao (contact darkening between tiles), bloom on the glow, silver grain light",
+    "background near-black '#120610'"
+   ],
+   "start_from": [
+    "glossy-lattice-cube"
+   ],
+   "missing": [
+    "particles-on-sdf",
+    "sculpt-form"
+   ],
+   "blocker": "placing and orienting tiles on a sculpted surface is code-piece work",
+   "verdict_file": "research/feasibility/items/arena-16798819.json",
+   "notes": "1200x675 still. Tiles are small (4-10 px), so their lean reads as a fur direction more than as boxes. The backlight is a bright white-pink bloom at the lower-centre fold; the rest is dim magenta on near-black.",
+   "wave": null,
+   "order": 27
+  },
+  {
+   "id": "arena-20318433",
+   "dir": "collection/arena/particles-iqyk9i8fgfe/20318433-00117-2695793129-png",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke",
+    "flat editorial"
+   ],
+   "verdict": "partly",
+   "expected": 50.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "AI-generated image: a folded skin-like surface of thousands of tiny round beads in peach, lilac, blue and cream, with holes showing fine diagonal dark-green and red stripes beneath; a flat blue-and-black rounded card cuts in at the left edge, a yellow one at the bottom right.",
+   "process": "A skin of beads is draped over a striped under-layer and torn into holes where it thins, and flat colour cards are laid over its edges, so three layers of depth sit in one frame.",
+   "systems": [
+    "shader system: the under-layer of fine diagonal stripes (rules45 pattern or a sine in WGSL) in dark green, red and black",
+    "particles: a flat box emitter lifted onto a soft fbm height field (inline emit), killed where a second noise is low (the holes); birth palette peach/lilac/blue/cream by noise, paletteBlend 0.6",
+    "custom shade: small lit bead impostor; sort depth; shadow soft (fold shading); camera front, near-orthographic",
+    "shape: two rounded boxes (radius ~18 px), the left one a hard blue-to-black split, the right a yellow gradient, no shadow, gamma srgb",
+    "display aces"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "lit-beads",
+    "particles-on-sdf"
+   ],
+   "blocker": "the bead skin is inline work; the image has no process of its own (AI-generated), so its layout is arbitrary",
+   "verdict_file": "research/feasibility/items/arena-20318433.json",
+   "notes": "1280x720 AI image: no physical logic to recover; match the layout by eye. The cards are exact flat shapes (shape system, measured with boxes.py). Beads are ~6-8 px and densely packed; the stripes show only through the holes.",
+   "wave": null,
+   "order": 28
+  },
+  {
+   "id": "arena-13916955",
+   "dir": "collection/arena/particles-iqyk9i8fgfe/13916955-avantform-4u9fq2o3p8bj-hi99988cf01a1d4c1",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "verdict": "partly",
+   "expected": 48.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "3D render, macro: folded walls of thousands of glossy beads rise against a brick-red ground tiled with a faint logo; one wall sharp, the rest blurred; beads white-pink on the rims and red, orange and olive deeper in; vertical credit text up the left edge.",
+   "process": "Glossy beads pack into folded walls and take their colour from where they sit, frosted white on every exposed edge and warm deep in the folds, shot macro with a shallow focus.",
+   "systems": [
+    "instances: mesh sphere at points computed in setup from a folded-wall SDF (code piece), GGX glossy (roughness 0.25), soft key and env studio; post ssao",
+    "colour by form: split the points into 3-4 systems by depth below the rim (white-pink, red, orange, olive), or particles with a bead impostor shade and an inline emit rule colouring by SDF depth",
+    "depth of field: inline (particles: size and alpha by distance to the focal plane; instances: draw into a layer and blur by a depth-band mask in a shader system)",
+    "shape: brick-red ground #6e2d28 with a faint tiled logo (shape data, opacity 0.1)",
+    "glyphs: Arial small rotated -90 for the credit"
+   ],
+   "start_from": [
+    "glossy-lattice-cube"
+   ],
+   "missing": [
+    "lit-beads",
+    "colour-by-form",
+    "depth-of-field",
+    "particles-on-sdf"
+   ],
+   "blocker": "three missing looks at once: glossy packed beads on a sculpted surface, colour by position on the form, and depth of field",
+   "verdict_file": "research/feasibility/items/arena-13916955.json",
+   "notes": "Beads ~20 px at 1080: large and countable, so packing order shows (rows on the flat faces). The faint tiled logo on the ground is the avantform mark: a stand-in triangle mark at 8-10 % opacity.",
+   "wave": null,
+   "order": 29
+  },
+  {
+   "id": "arena-13916992",
+   "dir": "collection/arena/particles-iqyk9i8fgfe/13916992-fed357e7dbd03131ee1f724b121eb9de6a919cce",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke",
+    "colour bloom"
+   ],
+   "verdict": "partly",
+   "expected": 48.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "3D render, close-up: glossy translucent beads in one-colour masses on a dark ground: an orange-red wave arching across the top, a purple mound in the middle, a green-teal band below, pink and yellow beads scattered at the left; shallow focus.",
+   "process": "Beads of each colour are poured as separate heaps over each other, mixing only where they meet, and shot close with a shallow focus.",
+   "systems": [
+    "particles: one emitter per heap (a torus arc or bent box for the wave, an ellipsoid mound, a flat box band, a loose scatter at the left), each its own colour with slight palette variation",
+    "morph per heap (band [-9, 0]) and a little curlFlow/noiseDisplace for the wave's ripple; settled, then frozen",
+    "custom shade: translucent glossy bead (sphere impostor, bright specular, darker core, coloured rim), sort depth, blend alpha",
+    "inline focus rule: size and alpha by distance to the focal plane for the blurred foreground and back",
+    "shader system: dark ground with a soft grey glow top-right",
+    "display aces"
+   ],
+   "start_from": [],
+   "missing": [
+    "lit-beads",
+    "depth-of-field",
+    "granular-pile"
+   ],
+   "blocker": "the glossy bead material and the macro depth of field both need inline code",
+   "verdict_file": "research/feasibility/items/arena-13916992.json",
+   "notes": "Still image, 640 px. Beads ~10-14 px: translucency shows as a lighter rim and a bright highlight per bead. The black ground lifts to grey at the top right. Colours are saturated: keep chroma high, no grain.",
+   "wave": null,
+   "order": 30
+  },
+  {
+   "id": "arena-13917109",
+   "dir": "collection/arena/particles-iqyk9i8fgfe/13917109-xflow-field-efx-particle-direction-v004",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "verdict": "partly",
+   "expected": 48.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "3D render, wide: on black, a thick pale grey ring emblem with three round holes around a dark centre sits in focus inside a burst of white smoke-like grains and gold dust that streams out to blurred edges; the ring's rim crumbles into the same white grains.",
+   "process": "A plaster emblem crumbles at its rim into its own white grains while a charge of gold dust blows out through its holes, caught half-formed with a shallow focus.",
+   "systems": [
+    "shape into a layer: the ring with three holes and the centre hole (even-odd contours); text3d with mask '@emblem', depth and bevel, matte off-white material, a warm key from the top",
+    "particles A (white grains): emit on a torus round the rim plus a ring emitter, rules curlFlow, radial push, drag; shade smoke, sort depth, shadow with grain",
+    "particles B (gold dust): emitters at the holes, velocity direction toward the camera and outward, additive small sparks with flicker; post glint for a few sparkles",
+    "split each particle system into behind and in front of the emblem (document order), since document particles do not depth-test",
+    "post: bloom low, a vignette blur stand-in for depth of field (shader system blurring by distance from the centre)"
+   ],
+   "start_from": [
+    "smoke-fibres",
+    "interference"
+   ],
+   "missing": [
+    "depth-of-field",
+    "particle-depth-occlusion",
+    "particles-on-sdf"
+   ],
+   "blocker": "the solid and its grains must occlude each other and share one shallow focus; neither is data in a document today",
+   "verdict_file": "research/feasibility/items/arena-13917109.json",
+   "notes": "2560x1440 still; build at 1280x720. The emblem is a simple mark: ring, three round holes on the upper half, a dark centre with a notch. White grains read as smoke (soft, clumped), gold as fine specks; gold is densest in the holes and above the ring.",
+   "wave": null,
+   "order": 31
+  },
+  {
+   "id": "arena-13916953",
+   "dir": "collection/arena/particles-iqyk9i8fgfe/13916953-7ba0ce8b56f4eda4af5248b5aac44160-jpg",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke",
+    "colour bloom"
+   ],
+   "verdict": "partly",
+   "expected": 45.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "3D render, macro: a lumpy folded mass of tiny lilac-grey beads streaked with lime and cobalt blue fills the frame, wrapped in a clear glass skin that bulges at the left and bends the beads behind it; vertical credit text up the left edge, a faint logo tiled on the light grey ground.",
+   "process": "Tiny beads are poured into a clear bag shaped like the form, so the skin shows only where it bulges away from them and refracts the beads behind it.",
+   "systems": [
+    "particles (or instances) on a folded SDF mass: lit bead impostor shade, sort depth; birth palette lilac-grey with lime and cobalt by anisotropic noise (paletteBy noise, stretched paletteScale) for streaks",
+    "draw the beads into a layer (draw.into 'beads')",
+    "shader system: the glass skin as a 2D height/normal field over the bulge (feathered shapes or noise), refracting '@beads' by the normal, plus a fresnel rim and a soft specular streak",
+    "glyphs: Arial small, rotate -90, for the credit; a faint tiled logo as shape data",
+    "post: blur 0.3 at the frame's back (soft focus), silver"
+   ],
+   "start_from": [
+    "smoke-fibres"
+   ],
+   "missing": [
+    "glass-refraction",
+    "lit-beads",
+    "particles-on-sdf"
+   ],
+   "blocker": "the refracting glass skin, which is the piece's idea, has no system",
+   "verdict_file": "research/feasibility/items/arena-13916953.json",
+   "notes": "Beads are ~6 px at 1080 and fill the frame edge to edge: no empty space. The lime and blue run in streaks along the folds, not as round patches: stretch the palette noise along one axis. The glass is visible mostly at the left bulge and the upper-left rim.",
+   "wave": null,
+   "order": 32
+  },
+  {
+   "id": "arena-27086294",
+   "dir": "collection/arena/fun-motion-particles/27086294-ezgif-1-6d9765f516-gif",
+   "kind": "gif",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "verdict": "partly",
+   "expected": 45.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "3D animation on white: a tall grey block, its face a fine dot grid shading light to near-black, casts a soft shadow; a hole opens near the base and a studded shape like a shoe sole bursts through, crumbling the face into grains.",
+   "process": "A block packed from grains holds like a solid until something punches through from behind, and only then does its face give way into the grains it was made of.",
+   "systems": [
+    "particles: the block as grains on a regular grid (inline emit rule placing particles on a 3D lattice inside the box, so the dot grid shows), held by morph to a box (band [-9, 0]) with strength driven down at the punch",
+    "a moving pusher: repel or sphereCollide with a driven centre (the sole), then gravity and drag for the crumbled grains",
+    "studded sole: instances (cylinders as studs on a flat box) moving out along +z with keys",
+    "shade smoke, sort depth, blend premultiplied, shadow from the upper left (absorb 3); feathered polygon shape for the drop shadow on the white ground",
+    "background white; display aces with exposure for a light ground"
+   ],
+   "start_from": [
+    "smoke-rings-lit"
+   ],
+   "missing": [
+    "mesh-import",
+    "particle-depth-occlusion",
+    "ground-shadow"
+   ],
+   "blocker": "the punch-through needs a moving solid that pushes grains and occludes them",
+   "verdict_file": "research/feasibility/items/arena-27086294.json",
+   "notes": "29 frames at 12.5 fps, trace motion 'pulse', monochrome, soft edges (0.40). Only two frames on file: block whole, then the burst. The dot grid on the block's face is regular (a lattice), not random.",
+   "wave": null,
+   "order": 33
+  },
+  {
+   "id": "arena-18678069",
+   "dir": "collection/arena/particles-iqyk9i8fgfe/18678069-877cdc95185191-5e9170bb042a1-jpg",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "verdict": "partly",
+   "expected": 44.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "3D render, vertical: a rearing horse built from thousands of steel nails on black; head, neck and raised forelegs dense and bristling with nail points like fur, the hindquarters bursting into loose nails that spray right and down.",
+   "process": "Nails stick into the skin of a leaping horse like a bristling coat, and its back half comes apart into loose nails as it leaps, leaving its material behind.",
+   "systems": [
+    "image system: a horse silhouette mask traced from the reference (a recipe file), drawn into a layer",
+    "instances: mesh cylinder (thin, nail-like), at: { image: '@horse', count 40-60k } on the plane, orient by noise flow (bristle), metallic material (preset silver or chrome, roughness 0.3), a key from the upper left and a rim; ssao",
+    "a second instances system: loose nails scattered in a box to the right and below, orient noise (random turns)",
+    "density thinning from head to rear: two or three mask layers (dense front, sparse rear)",
+    "post: bloom low, silver grain; background radial gradient black to dark grey"
+   ],
+   "start_from": [
+    "glossy-lattice-cube"
+   ],
+   "missing": [
+    "mesh-import",
+    "instance-meshes",
+    "instance-variation"
+   ],
+   "blocker": "the horse is a sculpted 3D figure: a traced mask on a plane gives a flat silhouette",
+   "verdict_file": "research/feasibility/items/arena-18678069.json",
+   "notes": "2800x3960 still; build at 700x990. Nails are ~10-20 px long at full size, steel grey with white specular glints. The silhouette must come from the reference (traced mask): no animal geometry exists in the engine.",
+   "wave": null,
+   "order": 34
+  },
+  {
+   "id": "arena-670321",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/670321-1464846475455-gif",
+   "kind": "gif",
+   "family": "line-geometry",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke",
+    "colour bloom"
+   ],
+   "verdict": "partly",
+   "expected": 42.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Fractal render gif: branching fronds like frost or fern tips, gold and cream with orange veins, packed around deep black gaps; the top left blurs out of focus like a macro photo; the camera drifts and one stretch turns teal and orange.",
+   "process": "A self-similar 3D fractal is lit hard and shot like a macro specimen, close with a shallow focus, so endless branching reads as frost or lichen while the camera drifts across it.",
+   "systems": [
+    "code piece: ctx.sdf with a fractal distance estimator in map() (Mandelbulb or a kaleidoscopic IFS), orbit-trap colouring in material() through gold, cream, orange (teal in one stretch by a driver)",
+    "lights: one hard key, soft shadows, ao true",
+    "camera: keys drifting slowly over the surface",
+    "depth of field faked: a screen pass blurring by the sdf's depth around a focus distance (inline WGSL)",
+    "display aces"
+   ],
+   "start_from": [],
+   "missing": [
+    "depth-of-field",
+    "fractal-formula"
+   ],
+   "blocker": "an unknown fractal formula: the family is reachable, these fronds are not",
+   "verdict_file": "research/feasibility/items/arena-670321.json",
+   "notes": "72 frames at ~33 fps, trace motion 'pulse' with heavy change (0.17) and flow 5 px/frame: the camera moves fast across the surface. Full colour, chroma 0.07. 480x480, gif-dithered. Not particles at all: the dust & smoke tag is by feel.",
+   "wave": null,
+   "order": 35
+  },
+  {
+   "id": "arena-18776502",
+   "dir": "collection/arena/touchdesigner-baby/18776502-20220124-v06-20220124-cam-02-v01-1-gif",
+   "kind": "gif",
+   "family": "dither-1bit",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke",
+    "scan & relief"
+   ],
+   "verdict": "partly",
+   "expected": 40.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "TouchDesigner particle gif on pale grey: a square carved mask with angular eyes and a wide open mouth builds itself from fine grey and white grains, from a sparse outline to a solid sandy block, while the camera pushes in; curled grain blobs float nearby.",
+   "process": "Grains pour onto the carved surfaces of a mask and settle until the sparse outline fills to a solid sandy block, lit hard from one side while the camera moves closer.",
+   "systems": [
+    "a relief for the mask: shapes (block, brows, eye slots, mouth) drawn into a height layer, or a WGSL distance function of a carved block in an inline rule",
+    "particles: grains settled on that relief (inline post rule: descend the SDF; or a code piece texture emitter over the height layer with z from it), emit rate rising so the outline fills in",
+    "mode streak max 0 (dots), shade smoke, sort depth; shadow hard (absorb 4, grain 0.7, ambient 0.1) from the upper left",
+    "extra blobs: small sphere emitters with noiseDisplace",
+    "camera dolly in; background pale grey; display aces, monochrome"
+   ],
+   "start_from": [
+    "smoke-fibres"
+   ],
+   "missing": [
+    "mesh-import",
+    "particles-on-sdf"
+   ],
+   "blocker": "the carved face is sculpted content; a bot would model it by hand as a crude relief",
+   "verdict_file": "research/feasibility/items/arena-18776502.json",
+   "notes": "75 frames at 25 fps, trace motion 'pulse' (the fill and the push-in), monochrome, foreground 0.38. The ground is pale grey and the shadows go near-black: lit grains, not glow. Several separate objects (mask, blobs) at different depths.",
+   "wave": null,
+   "order": 36
+  },
+  {
+   "id": "arena-26380262",
+   "dir": "collection/arena/creative-technologies-4m3a2ffks9c/26380262-original-48865e41e160e3a5878dba83f585ff4",
+   "kind": "gif",
+   "family": "line-geometry",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke",
+    "noir line"
+   ],
+   "verdict": "partly",
+   "expected": 38.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "Point-cloud tracking visualisation: people as white dot clouds on black, each tagged in mono type ('USER 144220', a seconds count, 'REGISTERED') and trailed by a white line of the path walked, a black-and-white camera photo hung above; the camera circles.",
+   "process": "A depth sensor sees each visitor only as a cloud of points, gives them an ID and a dwell counter, and draws the path they walked, with the photo it captured pinned overhead.",
+   "systems": [
+    "code piece: figures as point clouds sampled from a few capsules per body (a stand-in for depth-camera people), walking along driven paths",
+    "particles or strokes dots in world space for the points (white, 1.5-2 px, blend max)",
+    "strokes: space 'world', the trail polylines growing with trim; projected every frame",
+    "labels: glyphs Consolas drawn per frame at each figure's projected anchor (code piece), counters from the frame number",
+    "image system: stand-in black-and-white photos as panels above each figure",
+    "camera: orbit, slow; post: none, display flat"
+   ],
+   "start_from": [
+    "ring-wave"
+   ],
+   "missing": [
+    "photo-content",
+    "world-anchored-labels",
+    "mesh-import"
+   ],
+   "blocker": "the subject is real people seen by a sensor and photographed; the style is easy, the content is not ours",
+   "verdict_file": "research/feasibility/items/arena-26380262.json",
+   "notes": "50 frames at 12.5 fps, trace motion 'flow', monochrome, foreground 0.05. 500x290 and soft (video compression): no need for crisp type. The photo panels are grey photographs of passers-by.",
+   "wave": null,
+   "order": 37
+  },
+  {
+   "id": "arena-12646571",
+   "dir": "collection/arena/fun-motion-particles/12646571-ezgif-1-b2ae6022cdd7-gif",
+   "kind": "gif",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "verdict": "not-yet",
+   "expected": 34.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "Film VFX gif: a boulder on a stony desert plain under a pale overcast sky starts shedding long curling strands of sand from its top that whip up and to the right while the rock stays put.",
+   "process": "Wind combs grains off the top of a still rock: each grain leaves along the same gusting flow, so the loose sand lines up into long curling strands like hair.",
+   "systems": [
+    "shader system: procedural overcast sky, plain and flat-topped hills (stand-in for the plate)",
+    "rock: dense lit grains held by morph to a lumpy ellipsoid, or a raymarched rock in a shader system",
+    "particles: a rate emitter over the rock's top (box or disc) with rules wind, curlFlow (low frequency so strands stay coherent), drag, fadeInOut",
+    "mode streak with long soft fibres (max 12+, soft 0.5), shade smoke, sort depth, shadow grain",
+    "post: silver grain"
+   ],
+   "start_from": [
+    "smoke-fibres"
+   ],
+   "missing": [
+    "video-footage",
+    "particles-on-sdf"
+   ],
+   "blocker": "live-action footage: the plate and the rock are most of the frame",
+   "verdict_file": "research/feasibility/items/arena-12646571.json",
+   "notes": "116 frames at 25 fps, trace motion 'flow'. Same plate as arena-12579853 but the rock never breaks: only the hair-like strands are effect. Strands must stay coherent ribbons: one low-frequency curl plus a gusting wind driver, long fibres, high count per strand.",
+   "wave": null,
+   "order": 38
+  },
+  {
+   "id": "arena-12579853",
+   "dir": "collection/arena/fun-motion-particles/12579853-ezgif-7-db5a5945702a-gif",
+   "kind": "gif",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "verdict": "not-yet",
+   "expected": 33.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "Film VFX gif, letterboxed: a boulder on a stony desert plain under an overcast sky sheds sand off its top, then lifts and blows apart at the camera; a second shot ends on grains against blue sky.",
+   "process": "Wind erodes a rock that was only a packed heap of sand: grains leave its top in streams, then the whole heap lifts and is blown at the lens.",
+   "systems": [
+    "shader system: procedural overcast sky, stony brown plain and flat-topped hills (a stand-in for the filmed plate)",
+    "particles: sand heap held to a lumpy ellipsoid by morph (band [-9, 0]), released by an inline rule; rules wind, curlFlow, drag, gravity, planeCollide",
+    "mode streak (max 0-3 px), shade smoke, sort depth, blend premultiplied, shadow from the overcast sky with grain 0.6",
+    "shape: feathered contact shadow under the rock",
+    "camera dolly toward the burst; visible drivers cut to the blue-sky shot",
+    "shape boxes for the letterbox bars; post silver grain"
+   ],
+   "start_from": [
+    "smoke-fibres"
+   ],
+   "missing": [
+    "video-footage",
+    "smoke-choreography"
+   ],
+   "blocker": "live-action footage: the desert plate and a real rock are most of the picture; the engine can only make a CG stand-in",
+   "verdict_file": "research/feasibility/items/arena-12579853.json",
+   "notes": "320 frames at 25 fps, two shots (desert, then grains against blue sky): cut with visible drivers. The trace's three 'five-line staves' are false positives from the horizon and the letterbox; its vibe guess (colour bloom) is wrong. Letterbox bars ~45 px top and bottom at 320 px. Sand is tan, lit from a bright overcast sky: low-contrast shadow, no glow.",
+   "wave": null,
+   "order": 39
+  },
+  {
+   "id": "arena-1317981",
+   "dir": "collection/arena/fun-motion-particles/1317981-nh-130613-02-002-jpg",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "verdict": "not-yet",
+   "expected": 32.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Photograph of a quarry blast frozen by a fast shutter: dozens of angular grey and rust-faced boulders and hundreds of chips hang against a pale grey sky, a white dust plume billows from the right, a pale ground strip at the bottom.",
+   "process": "A charge throws a rock face apart and a fast shutter stops it: chunks of every size fly on ballistic paths while the powder billows, all caught sharp at one instant.",
+   "systems": [
+    "shader or shape: pale grey sky gradient and a pale ground strip",
+    "instances: several systems of icosphere (subdivisions 0-1) and box meshes scattered in the blast volume at decreasing sizes, orient by noise flow for random turns, GGX with a soft key and env, colorJitter for grey vs rust",
+    "particles: white dust plume, shade smoke, sort depth, shadow with grain; small dark chips as disc sprites",
+    "post: ssao for contact darkening, silver grain"
+   ],
+   "start_from": [],
+   "missing": [
+    "photo-content",
+    "instance-variation"
+   ],
+   "blocker": "it is a photograph: the subject is real fractured stone; a CG stand-in keeps only the composition",
+   "verdict_file": "research/feasibility/items/arena-1317981.json",
+   "notes": "A Hatakeyama-style blast photograph. Composition: debris thickest lower-centre, a dark heap at left, the white plume pushing in from the right edge, chips thinning toward the top. No motion blur anywhere: everything sharp. Not recreation material in the strict sense; useful as a composition reference only.",
+   "wave": null,
+   "order": 40
+  },
+  {
+   "id": "arena-31703529",
+   "dir": "collection/arena/fun-motion-particles/31703529-ezgif-7-fa7a927229-gif",
+   "kind": "gif",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "verdict": "not-yet",
+   "expected": 30.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "3D animation, greyscale: a sneaker cut off by the top edge lifts off a sand dune, seen from sand level against a cloudy sky; its laced upper looks packed from the same grey sand, and streams of grains pour off its sole and heel.",
+   "process": "A shoe packed from the dune it stands on lifts away in slow motion, and part of it pours back down as sand from its edges.",
+   "systems": [
+    "shader system: a cloudy grey sky (fbm) as a stand-in for the plate",
+    "particles: the dune as grains on a height field near the camera (inline emit), footprint dents by a driven repel",
+    "the shoe: a stand-in solid (text3d with a drawn side-view mask, or instances), sand-textured by a grain overlay",
+    "particles: rate emitters along the sole and heel, gravity, drag, mode streak (falling fibres), shade smoke, shadow soft",
+    "camera low at sand level; slow motion fps; display aces, monochrome grade"
+   ],
+   "start_from": [
+    "smoke-fibres"
+   ],
+   "missing": [
+    "mesh-import",
+    "photo-content"
+   ],
+   "blocker": "the subject is a modelled sneaker; without the model the piece is only falling sand",
+   "verdict_file": "research/feasibility/items/arena-31703529.json",
+   "notes": "52 frames at 25 fps, trace motion 'flow', monochrome. The sand streams are the easy part (gravity fibres). The upper is cut off by the top edge; only the forefoot, laces and sole show.",
+   "wave": null,
+   "order": 41
+  },
+  {
+   "id": "arena-5915492",
+   "dir": "collection/arena/touchdesigner-baby/5915492-http-www-pointcloud-garden",
+   "kind": "link",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "verdict": "not-yet",
+   "expected": 30.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "Web page (pointcloud.garden), animated preview: a colour point-cloud scan of a garden on black; yellow-green leaves fill the centre, purple flowers at the left, dark red foliage top right, a pale grey band of points winding across the right side; black between the points.",
+   "process": "A real garden is scanned into coloured points and flown through slowly, so foliage reads as a pointillist painting at night with black between the dots.",
+   "systems": [
+    "code piece: particles with a texture emitter from a colour image (texColor 1), with depth from luminance or a guessed height map for parallax",
+    "shade point or disc, size 1-1.5 px, blend alpha, sort depth",
+    "camera: slow dolly drift for the parallax",
+    "stand-in content: a procedural garden (noise clusters in olive, yellow-green, purple, dark red) if no scan is available"
+   ],
+   "start_from": [],
+   "missing": [
+    "photo-content",
+    "image-emit-doc"
+   ],
+   "blocker": "the subject is a real garden captured by a scanner; the engine has no point-cloud import",
+   "verdict_file": "research/feasibility/items/arena-5915492.json",
+   "notes": "Preview gif only (480x444), from a web project. Re-emitting points from the preview frame itself would copy it, not make it. Not recreation material in the strict sense: the scan is the work.",
+   "wave": null,
+   "order": 42
+  },
+  {
+   "id": "arena-8311285",
+   "dir": "collection/arena/particles-iqyk9i8fgfe/8311285-nhmn-drwvtz0acu9xqnqhbtovysvvcrpvilp4lqc",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "dust & smoke",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "verdict": "not-yet",
+   "expected": 28.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "Point-cloud render: a stone statue of a seated guardian lion with a curly mane on a two-tier plinth, built of white and grey specks on a mid-grey ground; stray specks scatter to every edge and a horizontal smear of points crosses behind it.",
+   "process": "A photogrammetry scan of a stone statue is shown as raw points on a grey that matches the stone, with the scanner's stray points left in, so the figure condenses out of static.",
+   "systems": [
+    "code piece: a stand-in seated form from primitives (sphere head, ellipsoid body, box plinth tiers) sampled as points, or a texture emitter over a mask of the statue",
+    "particles: shade point/disc 1 px, white and greys (birth palette random), blend alpha, sort none",
+    "stray points: a box emitter over the whole frame at low density; a thin horizontal band emitter for the smear",
+    "background mid-grey '#808080'; display flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "photo-content",
+    "mesh-import"
+   ],
+   "blocker": "the subject is a scanned real statue; the engine cannot load or invent it",
+   "verdict_file": "research/feasibility/items/arena-8311285.json",
+   "notes": "512x512 still; trace: monochrome, chroma ~0, foreground 0.59 (the specks are everywhere), speck size ~1 px. Calibration 'hard' piece. The style (specks on matching grey, strays to the edges) is trivial; the lion is the whole piece.",
+   "wave": null,
+   "order": 43
+  }
+ ]
+}

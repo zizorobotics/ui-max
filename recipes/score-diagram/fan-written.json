@@ -2534,6 +2534,8 @@
   "vibe": [
    "paper & ink"
   ],
+  "origin": "foundation",
+  "by": "build 2026-11-04",
   "reference": "arena-195587",
   "note": "fan-notes with its lettering written by a pen (the strokes `text` generator) instead of set in a font. One strokes system \"lettering\" of text items, each fitted to an ink box measured with tools/boxes.py (the written ink lands on the box within a pixel, whatever the letters' proportions): the title block in architect's capitals with serifs (`serif: true`, the Leroy hand of the reference) on a 0.55 px pen at opacity 0.95 (thin and dark like the scan's lines, not wide and grey), the small lines (subtitle, dedication, headings) at 0.45 px, the signature in the looser `hand` style, panel letters and page numbers. The panels' 3 px annotations are written where the reference has them (PIZZ., ROLL, MUTE, SOLO, DAMP …: the scan's words are illegible at this size, so these are stand-in words in measured boxes) and its hand dynamics in the `dynamics` style (f, mf, pp). Every staff opens with a percussion clef (`clef: \"percussion\"` on the notes items: two short bars from the second line to the fourth). Everything stays ink coverage (additive) before `paper`. Limits: the signature is printed, not the reference's cursive scrawl; the annotation words are stand-ins; the rhythms are still picked.",
   "verified": "2026-11-04",

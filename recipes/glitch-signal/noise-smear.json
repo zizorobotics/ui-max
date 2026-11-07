@@ -361,6 +361,8 @@
   "vibe": [
    "signal & glitch"
   ],
+  "origin": "foundation",
+  "by": "build 2026-11-04",
   "reference": "arena-263741",
   "note": "The smear is the drag pass (mode mean, flowAs angle over a shader layer that bends the slant a few degrees, mask = the band, tears with fold), the grain is silver (mono, crystals 4, amount 1, size 1.2) then blur 0.35; the band is the same drag in random mode, length 2, jitter 2.5, masked to the band. Inline-rule colours are linear arrays: a \"#hex\" there reaches the WGSL as text since the resolver passes \"#hex\" through. Missing for the reference: its seams are shorter S-folds with rainbow lips that bend the streaks round them, and its streaks have more dark gaps between them; colour placement per region (0.31) is the palette field, not the drag.",
   "verified": "2026-11-04",

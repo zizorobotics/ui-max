@@ -207,6 +207,8 @@
    "chrome & bevel",
    "pixel craft"
   ],
+  "origin": "foundation",
+  "by": "build 2026-11-04",
   "note": "A 90s pixel logo read as a raytrace: black mirror letters in a studio with a black sky over a dark-teal floor; a flat mirror shows the horizon at the eye's height, so the camera sits at the letters' lower third and teal fills their bottoms. Turned 18° under a long lens so every letter shows its pale right wall; the right half fades to grey by an emissive ramp (copper-bar style). Behind: a ribbon folding back at the F with its shadow, recessed panels, construction lines (a shader layer in the reference's colours). Last, the reference's own 30 colours with a gentle 4×4 Bayer dither on 2 px cells, one ray per cell (no anti-aliasing). Swap the text, font, ramp and palette for another logo; for hand-drawn letterforms give text3d a mask image (maskSDF) instead of a font.",
   "reference": "arena-32412084",
   "verified": "2026-11-04",

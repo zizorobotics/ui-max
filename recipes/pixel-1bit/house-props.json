@@ -29,6 +29,8 @@
   "vibe": [
    "pixel craft"
   ],
+  "origin": "foundation",
+  "by": "build 2026-11-04",
   "reference": "arena-4351144",
   "note": "A pixel artist's drawing on a Canvas2D at output size, each element on its own integer grid: the house on 3 px art pixels, drawn as a mirror-symmetric set of runs (pen.row with mirror / shift), its two roof planes a running bond in a 2:1 shear (lines where (x ± 2y) mod 8 hits the mortar, joints every 10 px staggered per course; the dark plane is the same bond inverted), the props as 4 px sprites written as '#'/'.' strings with their own grid origins. Shown 1:1 by textureLoad (never a uv-scaled blit), forced two-tone, tonemap none and dither 0 (the default agx display greys the paper). The document part cannot hold the drawing: no pixel/sprite system type yet, so the drawing lives in the code piece.",
   "code": "sketches/calibration/pixel-craft-4351144/sketch.js",

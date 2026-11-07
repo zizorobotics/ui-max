@@ -117,6 +117,8 @@
   "vibe": [
    "scan & relief"
   ],
+  "origin": "foundation",
+  "by": "build 2026-11-04",
   "reference": "arena-34106289",
   "note": "Lace laid on a printed photo on the copier glass. Three shader layers: 'photo' (a smooth tone field: the face under a hat brim, in the reference's own tonal range), 'lace' (a heightfield: honeycomb net, Chantilly flowers in toile with a cordonnet, a scalloped edge with an eyelash fringe, veil embroidery in polar rows round the crown, eyelet holes in alpha), 'page' (the photo's halftone screen as the copier picked it up: 2.87 px cells at 25 degrees, which puts the energy at 2.03 px on -20/70 degrees as measured; white thread over it; dark eyelet holes; the original's edge on the glass; the bare sheet around). Then relief (height @lace, a raking lamp from the top left, low strength: the copy flattens it), gradientMap with stops measured from the reference's luma percentiles, fine grain, no blur (a 0.6 px blur wipes out the 2 px screen). The face is only a few soft blobs: the subject is a photograph, which a process cannot recreate. The piece keeps its WGSL in files (sketches/calibration/scan-relief-34106289/*.wgsl); here it is inlined.",
   "verified": "2026-11-04",

@@ -1,0 +1,1277 @@
+{
+ "vibe": "flat editorial",
+ "slug": "flat-editorial",
+ "count": 37,
+ "wave1": [
+  "arena-25070182",
+  "arena-1489014",
+  "arena-474341"
+ ],
+ "verdicts": {
+  "now": 11,
+  "close": 17,
+  "partly": 7,
+  "not-yet": 2
+ },
+ "mean_expected": 66.5,
+ "items": [
+  {
+   "id": "arena-25070182",
+   "dir": "collection/arena/diagrams-without-context/25070182-d20",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial"
+   ],
+   "verdict": "now",
+   "expected": 93.0,
+   "confidence": "high",
+   "level": "foundation",
+   "what": "Twelve circles in three rows of four on black (after Cassell's Popular Science, 1906): each a pale grey disc overlapped by an equal black disc at a different offset, showing crescents and bites, a white hairline keeping each circle whole; a three-line caption below.",
+   "process": "One pale disc and one equal black disc are slid over each other at twelve offsets on a black ground (the black disc vanishes outside the circle), and a hairline redraws each outline.",
+   "systems": [
+    "shape: per cell a grey circle, an equal black circle at its measured offset, a white circle stroke (~2 px) on top",
+    "glyphs: three caption lines (Arial for the neo-grotesque) on measured boxes",
+    "display: flat, gamma srgb"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-25070182.json",
+   "notes": "36 shapes and three lines of type. Measure each black disc's centre from its arc (three points on the bite edge). Grey #dcdcdc-ish, hairline white.",
+   "wave": 1,
+   "order": 1
+  },
+  {
+   "id": "arena-1489014",
+   "dir": "collection/arena/xerox-aesthetics/1489014-large-90a2773ed86f8413fb6c2791d7ce7ea6-j",
+   "kind": "image",
+   "family": "zine-flyer",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 66.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Both sides of a one-ink royal-blue riso flyer on black: PALM in heavy wide capitals edge to edge, SHADOW EXPERT TOUR WITH and Palberta in a soft serif on the front; a grainy blue photo of a sunlit room, a 23-row date table and a vertical URL on the back.",
+   "process": "A two-sided flyer is printed in one riso blue: type and a photo screened into the same ink, so rank comes only from size and a typeface switch, then both sides are photographed slightly askew on black.",
+   "systems": [
+    "shape: black ground, two white cards (polygons for the slight skew)",
+    "glyphs: PALM (Arial Black, stretched), SHADOW EXPERT TOUR / WITH (Arial Bold), Palberta (soft serif stand-in), the small blurbs, the table as four multi-line column systems with measured lineHeight, the URL turned 90 deg",
+    "image + finish copyGeneration (ink #2f3fd6-ish, random screen) for a stand-in room photo",
+    "collage tone or a shader layer: riso ink unevenness and slight misregistration speckle",
+    "display: flat"
+   ],
+   "start_from": [
+    "telescope-copy",
+    "talk-normal"
+   ],
+   "missing": [
+    "photo-content",
+    "typeface-missing"
+   ],
+   "blocker": "stand-in faces for the two display words that carry the front",
+   "verdict_file": "research/feasibility/items/arena-1489014.json",
+   "notes": "Set the table as one glyphs system per column (dates, cities, venues, months) with \"\\n\" breaks and a measured lineHeight rather than 70 boxes. The cards are not square to the frame: measure their four corners. Ink is one blue everywhere, including the photo.",
+   "wave": 1,
+   "order": 2
+  },
+  {
+   "id": "arena-474341",
+   "dir": "collection/arena/creative-coding-1529913592/474341",
+   "kind": "image",
+   "family": "line-geometry",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial",
+    "noir line"
+   ],
+   "verdict": "partly",
+   "expected": 56.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "A scanned book cover (One Hundred Patterns, Ben Barry): 37 square tiles in a five-column grid on textured ultramarine paper, each a different white line pattern in one stroke weight (stripes, petals, arcs, cubes, chevrons); title and name in empty tile slots.",
+   "process": "One square frame and one pen weight hold 37 different pattern rules: each tile is drawn from lines, arcs and circles clipped to its square, and the type takes the place of missing tiles; printed white on a textured blue stock.",
+   "systems": [
+    "strokes: per tile a box outline and its pattern from line, circle (arc), polygon, waves, rings, rays and hatch generators, clipped by construction; one width (~2.6 px at 1487 wide)",
+    "glyphs: One Hundred Patterns and Ben Barry (Arial or Century Gothic) on measured boxes",
+    "paper: white ink on ultramarine (tone #2a2fd0-ish), fine fibre and grain for the stock",
+    "display: flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "line-tracing"
+   ],
+   "blocker": "authoring time: each tile is its own drawing",
+   "verdict_file": "research/feasibility/items/arena-474341.json",
+   "notes": "Grid: 5 columns, square tiles ~150 px with ~95 px gutters; tiles missing at the title and name slots. Many tiles are generator-friendly (rings, rays, waves, hatch, arcs from corners): do those exactly first and approximate the fiddly ones. White lines have a slight print softness over the paper's tooth.",
+   "wave": 1,
+   "order": 3
+  },
+  {
+   "id": "arena-179933",
+   "dir": "collection/arena/graphic-scores-2/179933-tn-gif",
+   "kind": "gif",
+   "family": "editorial-poster",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial"
+   ],
+   "verdict": "now",
+   "expected": 90.0,
+   "confidence": "high",
+   "level": "recipe",
+   "what": "A Kab/Usine concert poster: a giant condensed N and O at the two edges holding a tiny serif WAVE, a thick rule, talk normal in heavy lowercase force-justified with uneven gaps, 19.04, Usine and small listings.",
+   "process": "Every line is force-justified to the full measure, so the letters of a short line drift apart at uneven gaps, and two giant condensed capitals hold a tiny serif word between them.",
+   "systems": [
+    "glyphs per fragment on measured boxes (Bahnschrift condensed, Impact, Times New Roman)",
+    "shader: paper and the rule",
+    "display: flat"
+   ],
+   "start_from": [
+    "talk-normal"
+   ],
+   "missing": [
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-179933.json",
+   "notes": "talk-normal is this reference's recipe (0.939 today, 0.975 when built; near a facsimile by eye). Reuse as is; its drift param gives a kinetic version.",
+   "wave": null,
+   "order": 4
+  },
+  {
+   "id": "arena-174106",
+   "dir": "collection/arena/graphic-scores-2/174106-mhg-af-ani-02-gif",
+   "kind": "gif",
+   "family": "editorial-poster",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial",
+    "op & warp"
+   ],
+   "verdict": "now",
+   "expected": 88.0,
+   "confidence": "high",
+   "level": "recipe",
+   "what": "The KUNST sale poster gif: six black blocks on pale grey, each setting its words by its own rule (nested square frames round 14, a card stack with a giant 2, a funnel where KUNST shrinks, a hexagon tunnel round JETZT, a letter grid), then a cut to the hexagon alone turning and a blank.",
+   "process": "Six black shapes are cut and each given a type rule (shrink down a funnel, run round an edge, space into a grid, sink into nested outlines), and the poster is edited as a gif: held, blanked, the hexagon turned a quarter per frame.",
+   "systems": [
+    "shape: blocks and nested tunnels (rings stepping by a fixed ratio), stacked cards",
+    "glyphs on measured boxes (Arial Bold, Consolas Bold)",
+    "image layers + one shader system for the hold, cut and quarter turns",
+    "display: flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-174106.json",
+   "notes": "This is the flat editorial calibration reference: kunst-tunnels is its recipe (compare 0.989, 88 by eye). A build bot reuses it as is; the only visible gaps are stand-in faces and slightly round U corners.",
+   "wave": null,
+   "order": 5
+  },
+  {
+   "id": "arena-1154512",
+   "dir": "collection/arena/design-data-visualization-infographics/1154512-slack-imgs-png",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial"
+   ],
+   "verdict": "now",
+   "expected": 86.0,
+   "confidence": "high",
+   "level": "foundation",
+   "what": "A slide diagram in thin mint-green line: one big circle holding four nested stroked squares with sans labels, and a dashed Natural-to-Artificial arrow at left.",
+   "process": "A designer draws a slide by hand in a vector tool: one stroked circle, four stroked boxes nested toward the bottom, a dashed rule ending in an open arrowhead, and labels set in one sans, then the slide is exported small and scaled up soft.",
+   "systems": [
+    "shape: circle stroke, four box strokes (measured rects)",
+    "strokes: one dashed path with arrow end (open head)",
+    "glyphs: six labels in Arial on measured boxes, gamma srgb",
+    "post: blur ~0.3 for the upscaled softness",
+    "display: flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-1154512.json",
+   "notes": "Everything is measurable with boxes.py (rects of the four squares, circle from three edge points, label ink boxes). Lines are ~1.5 px soft green (#3cb36a-ish): take the exact colour from boxes.py colours. The circle line crosses the word Artificial; keep it drawn under the text. The source is an upscaled screenshot, so a light blur after drawing matches the edge softness better than sharper lines.",
+   "wave": null,
+   "order": 6
+  },
+  {
+   "id": "arena-195583",
+   "dir": "collection/arena/graphic-notation/195583-url-1-gif",
+   "kind": "gif",
+   "family": "score-diagram",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial"
+   ],
+   "verdict": "now",
+   "expected": 85.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "A one-frame radial graphic score: a thick circle cut into eight slices sends out eight thick spokes, each with a tick-mark ruler and a column of small black, grey and outlined squares turned to its angle, left and right spokes mirrored.",
+   "process": "Eight tick-marked rulers start at one central circle and run outward like spokes, and events are placed beside each ruler as small squares in three states, so the marks read from the middle out.",
+   "systems": [
+    "shape: the thick ring, the eight slice lines and spokes (lines or rays from the centre 199.5, 199.5), small boxes rotated to each spoke's angle (fill black, fill grey, stroke only)",
+    "strokes: rays generator for the tick rulers (short ticks along each spoke)",
+    "display: flat"
+   ],
+   "start_from": [
+    "kunst-tunnels",
+    "fan-notes"
+   ],
+   "missing": [],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-195583.json",
+   "notes": "Trace: monochrome, hard edges, radial about (199.5, 199.5). About 90 squares: print their boxes with boxes.py and script them into rotated box shapes per spoke (axis-aligned ones on the vertical and horizontal spokes, 45 deg on the diagonals). The ticks are 1-2 px: zoom before counting them.",
+   "wave": null,
+   "order": 7
+  },
+  {
+   "id": "arena-23572437",
+   "dir": "collection/arena/creative-coding-hcr2se1zo8w/23572437-image-png",
+   "kind": "image",
+   "family": "editorial-poster",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial",
+    "op & warp"
+   ],
+   "verdict": "now",
+   "expected": 84.0,
+   "confidence": "high",
+   "level": "foundation",
+   "what": "Kamekura's 1st International Design Festival Osaka 1983 poster: on black, a large gold disc holding an 8 x 8 grid of black circles whose centre dots change by square ring (big sky-blue, small green, big lilac, small pink) with pale orange dots between; a small orange logo and gold and white type below.",
+   "process": "One black disc is repeated 64 times and only its centre dot changes, by size and colour per square ring from the edge inward, so nested squares appear inside a grid of circles without being drawn.",
+   "systems": [
+    "shape: black ground, the gold disc, circles with repeat grid [8, 8] (black), centre dots as four repeat grids or a scripted list by ring (sky blue, green, lilac, pink), pale orange dots on the gaps",
+    "shape + glyphs: the logo (orange disc and a swoosh ellipse), the English lines (Bahnschrift condensed 700, gold) and Japanese lines (Yu Gothic or Meiryo, white) on measured boxes",
+    "shader layer: faint mottle and a few scuffs on the gold (printed metallic ink, photographed)",
+    "display: flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-23572437.json",
+   "notes": "Pure grid arithmetic: measure one cell pitch and the circle and dot radii per ring. The pale orange dots sit only where four inner circles meet (rings 2-4). The gold is flat with low-frequency mottling; no grain.",
+   "wave": null,
+   "order": 8
+  },
+  {
+   "id": "arena-1506973",
+   "dir": "collection/arena/design-data-visualization-infographics/1506973-prt-350x494-1468212109-2x-png",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial"
+   ],
+   "verdict": "now",
+   "expected": 83.0,
+   "confidence": "high",
+   "level": "foundation",
+   "what": "A flat event poster: a green pitch in white lines extended into the layout grid, red and blue player discs over it, STRELKA, 28.05, 21:00 and a Cyrillic title set in the cells, two sponsor logos, one diagonal line top right.",
+   "process": "A designer extends the pitch markings into the page grid in a vector tool and drops flat discs for players, then sets date, time and title inside the cells the lines make.",
+   "systems": [
+    "shape: green ground, discs (circle), white grid lines as boxes, centre circle and penalty arcs as ring/arc, the diagonal as line; order discs then lines as measured",
+    "glyphs: STRELKA, 28.05, 21:00, the Cyrillic title (Arial has Cyrillic), the small address lines, on measured boxes, gamma srgb",
+    "shape star + glyphs: stand-in sponsor marks (starball of 8 stars, a star and a serif wordmark)",
+    "display: flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "logo-content",
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-1506973.json",
+   "notes": "Lines are ~3 px white on #0b6b2e-ish green; discs ~78 px across in #ff0000 and #1438a0 (sample with boxes.py colours). Check by zoom whether lines pass over or under each disc and keep that order. Everything else is grid arithmetic.",
+   "wave": null,
+   "order": 9
+  },
+  {
+   "id": "arena-484809",
+   "dir": "collection/arena/design-data-visualization-infographics/484809-d180dcab96fecbd14dac4e3f33c49300-jpg",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial"
+   ],
+   "verdict": "now",
+   "expected": 82.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "A research diagram of comic page layouts: twelve page wireframes lettered A to L (Grid ... Steranko), panels as thin black outlines separated by gutters, flat orange, red, blue, purple, green and yellow discs and outlined squares on gutter joints, and a nine-entry legend.",
+   "process": "Comic pages are emptied to bare panel outlines and colour is placed only on the gutter joints where the eye must choose a path, as flat discs (blockage, staggering) or outlined squares (z-paths), keyed below.",
+   "systems": [
+    "shape: ~100 panel outlines as box or polygon strokes (~1.5 px; the curved panel in H as a polygon with an arc or a path), discs and ellipses in flat colours (multiply where they overlap, as in K), outlined squares in red, blue, purple",
+    "glyphs: letters A-L, Grid, Steranko and the legend labels (Arial) on measured boxes",
+    "a script: boxes.py component boxes of the panel outlines turned into rects",
+    "display: flat, gamma srgb"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-484809.json",
+   "notes": "Most panels are axis-aligned: take them straight from boxes.py component boxes. B, D, G and I have slanted gutters (polygon corners by hand). The orange entry-point discs are slightly translucent over the lines; K's red and green overlap goes black (multiply).",
+   "wave": null,
+   "order": 10
+  },
+  {
+   "id": "arena-179929",
+   "dir": "collection/arena/graphic-scores-2/179929-sh-gif",
+   "kind": "gif",
+   "family": "editorial-poster",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial"
+   ],
+   "verdict": "now",
+   "expected": 80.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "A Kab/Usine concert poster on off-white: a thin double-line frame with fretwork corners, old-style serif band names tapering down past its lower corner, a heavy black ribbon folded into a rhombus over \"solo\", a ring of growing dots, a small ring of squares, small sans listings.",
+   "process": "A designer draws a traditional ornamental frame, then sets the band names so they spill out of its corner and lays one heavy folded black band over the last word, the rest pushed to the margins in small type.",
+   "systems": [
+    "strokes: the frame's double rules and the four fret corners (one corner as polylines, the others by each rotate or scale -1 about the frame centre)",
+    "shape: the folded ribbon as three or four black polygons with the white fold gap; the spinner dots as circles of growing r; the square-dot ring",
+    "glyphs: the serif lines (Times New Roman stand-in, italic for Liz Allbee solo) and the sans listings on measured boxes, gamma srgb",
+    "display: flat"
+   ],
+   "start_from": [
+    "talk-normal"
+   ],
+   "missing": [
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-179929.json",
+   "notes": "Same series and size as talk-normal (495 x 700, monochrome, edges ~1.5 px): copy its paper shader and fitting habits. The fret corners are the slow part: measure one corner's polyline at 2x zoom and mirror it. The ribbon is flat black with a thin white gap where it folds, no shading.",
+   "wave": null,
+   "order": 11
+  },
+  {
+   "id": "arena-1890062",
+   "dir": "collection/arena/creative-coding-1529913592/1890062-bb356f9227c8fc6dd3486b35ab744b2b-gif",
+   "kind": "gif",
+   "family": "line-geometry",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial"
+   ],
+   "verdict": "now",
+   "expected": 80.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "A code animation: a 10 x 8 grid of pale discs outlined in blue-violet, each over a solid blue copy of itself offset down-right by its own changing amount, flush to a third of its width.",
+   "process": "Each tile of a flat grid is a disc lifted off its own hard shadow: the outlined disc and its solid copy slide apart along one diagonal and back, each on its own clock, so the only depth cue is the unblurred offset.",
+   "systems": [
+    "strokes: dots (solid blue copies) with each offset = +o_i, then dots in the ground colour plus circle generator outlines (~1.5 px) with each offset = -o_i, drawn in that order",
+    "per tables: each disc's phase and amplitude (seeded, or measured from the gif); formulas with smoothstep easing in phase",
+    "fps 25, loop 112 frames (4.48 s)",
+    "display: flat, gamma srgb"
+   ],
+   "start_from": [
+    "ring-wave"
+   ],
+   "missing": [
+    "object-tracking",
+    "shape-per-element"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-1890062.json",
+   "notes": "Trace: two tones #f5f5f5 / #3a38df, hard edges 0.84, 25 fps, 112 frames, no grain. Grid pitch ~74 x 69 px, disc ~44 px across. With seeded phases the still frames match and the motion reads right; exact timing needs per-disc keys. Check whether the outline moves up-left while the copy stays put, or both move: measure two frames.",
+   "wave": null,
+   "order": 12
+  },
+  {
+   "id": "arena-30693521",
+   "dir": "collection/arena/generative-design-history/30693521-fa7vu1xwqaaih63-format-jpg-name-small",
+   "kind": "image",
+   "family": "type-ascii",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial",
+    "type as matter"
+   ],
+   "verdict": "now",
+   "expected": 80.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "A vector graphic on orange: a grid of thin black outlined circles with irregular gaps; some circles are half-filled black, each half-disc's straight edge turned to its own angle, lining up into stems and curves of cropped letters.",
+   "process": "Strokes of letters are drawn on a circle grid by half-filling the cells along each stroke and turning every half-disc to follow the stroke's direction, while cells off the letters are left empty or removed.",
+   "systems": [
+    "shape: circle strokes (~1.2 px) at the grid positions that exist, pie shapes (sweep 180) at their measured start angles in black, orange ground",
+    "a python script over the reference: grid pitch, which cells exist, each half-disc's chord angle (moments of the black region per cell)",
+    "display: flat, gamma srgb"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "cell-grid-read"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-30693521.json",
+   "notes": "The crop shows parts of letters, so there is no word to set: the cells are the data. Pitch ~52 px at 680; circles touch. About 150 outlines and 45 half-discs: script them rather than typing. Orange #e8652e-ish, flat.",
+   "wave": null,
+   "order": 13
+  },
+  {
+   "id": "arena-179934",
+   "dir": "collection/arena/graphic-scores-2/179934-tb-gif",
+   "kind": "gif",
+   "family": "editorial-poster",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 77.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "A Kab/Usine concert poster: TALI in spaced condensed italics over BAM! sheared tall and leaning, HEY in heavy capitals climbing a diagonal, TONAL as white letters in black discs climbing beside it, a big !, ALL ROH spaced at the bottom, small listings at left.",
+   "process": "Each act's name is set on a rising staircase, one letter a notch above the last, one in heavy capitals and the next as white letters knocked out of black discs, while the headliner is sheared upward so its baseline climbs too.",
+   "systems": [
+    "glyphs: one box per letter for HEY, ALL ROH, TALI (Arial Black, Bahnschrift condensed italic or stretched), gamma srgb",
+    "shape: the black discs for TONAL and glyphs in white over them",
+    "glyphs into a layer + a shader system with a vertically sheared uv for BAM! (inline WGSL)",
+    "glyphs: small listings",
+    "display: flat"
+   ],
+   "start_from": [
+    "talk-normal"
+   ],
+   "missing": [
+    "type-shear",
+    "typeface-missing"
+   ],
+   "blocker": "BAM!'s shear needs inline shader code today",
+   "verdict_file": "research/feasibility/items/arena-179934.json",
+   "notes": "Per-letter boxes make the staircases exact. TALI's I runs into the top of BAM!'s ! (they overlap): keep that. Five discs for TONAL climb from left to right, each with a white letter centred.",
+   "wave": null,
+   "order": 14
+  },
+  {
+   "id": "arena-23572239",
+   "dir": "collection/arena/creative-coding-hcr2se1zo8w/23572239-works-of-yusaku-kamekura-book2-700x-jpg",
+   "kind": "image",
+   "family": "editorial-poster",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial",
+    "chrome & bevel"
+   ],
+   "verdict": "close",
+   "expected": 77.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Kamekura's Top Office '70 poster: on pale grey, a tall cluster of blocky rectilinear fragments, each with a red face fading to pink at its lower edge and a deep black oblique extrusion down-right; small red and black Japanese and English lines bottom right.",
+   "process": "Every flat fragment gets the same red-to-pink fade and is swept along one oblique vector into a black solid, so scattered pieces lock into one tower seen in cabinet projection.",
+   "systems": [
+    "shape: per fragment a black polygon with repeat { count ~40, step [0.9, 0.9] } (the oblique sweep), then the face polygon on top with a linear gradient (red #e8203c to pink #e9a0c0 near the bottom)",
+    "glyphs: the Japanese lines (Yu Gothic or Meiryo, unverified) and the condensed English line on measured boxes, red and black",
+    "post: paper light for the photographed print, display flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "shape-extrude",
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-23572239.json",
+   "notes": "About 12 fragments, all axis-aligned rectilinear: measure each face's corners with boxes.py, then one shared sweep vector (~35 px down-right at 700 px). The fade sits in the lowest third of each face, not across the whole face. Repeat copies stack anti-aliased edges: set the step to whole pixels or accept a slightly soft extrusion edge.",
+   "wave": null,
+   "order": 15
+  },
+  {
+   "id": "arena-4083591",
+   "dir": "collection/arena/demoscene-papers/4083591-italian-spreading-service-sticker-198x-j",
+   "kind": "image",
+   "family": "zine-flyer",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 77.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "A scanned black-printed sticker (Italian Spreading Service, 198x): the initials ISS as thick slabs in steep one-point perspective, top faces solid black, front faces empty white boxes outlined in black, ITALIAN SPREADING SERVICE in wide spaced capitals below, maroon backing at the edges.",
+   "process": "A monogram is extruded into low walls seen in steep perspective, only the top faces inked and the fronts left as outlined white boxes, then printed in one rough black ink on a sticker and scanned on its backing.",
+   "systems": [
+    "shape: maroon ground, the white sticker (slightly off-square polygon), black top-face polygons measured corner by corner, front boxes as white fill with black strokes (~2.5 px)",
+    "glyphs: the wide capitals (Arial Black stretched to the box, or Bahnschrift with letterSpacing)",
+    "finish on the ink layer: xerox or copyGeneration with speckle and rough edges (toner on a cheap press), a few white specks in the black",
+    "display: flat"
+   ],
+   "start_from": [
+    "kunst-tunnels",
+    "telescope-copy"
+   ],
+   "missing": [
+    "typeface-missing"
+   ],
+   "blocker": null,
+   "verdict_file": "research/feasibility/items/arena-4083591.json",
+   "notes": "All edges are straight: measure the slab corners with boxes.py line h/v at a few rows, the perspective lines converge high above the centre. The black is not solid: keep the speckle and the soft rough edge of a cheap print; the sticker paper is warm white with smudges.",
+   "wave": null,
+   "order": 16
+  },
+  {
+   "id": "arena-179932",
+   "dir": "collection/arena/graphic-scores-2/179932-zg-gif",
+   "kind": "gif",
+   "family": "editorial-poster",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 76.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "A Kab/Usine concert poster: ZENI in tall condensed capitals top right, GEVA in huge condensed capitals clipped at the bottom, the venue split into Usi and ne in a wide bold face, the date 20.04 sheared almost flat and stretched across the middle, small listings between.",
+   "process": "Band name and venue are each broken in two and pinned far apart, and the date is pulled through an extreme shear and stretch so its digits become long slanted bars across the white middle.",
+   "systems": [
+    "glyphs: ZENI and GEVA (Bahnschrift condensed or Impact, stretched to measured boxes, GEVA clipped by the frame), Usi / ne (Arial Black stretched wide), small Arial listings, gamma srgb",
+    "glyphs into a layer + a shader system reading it through a sheared uv (inline WGSL) for 20.04",
+    "display: flat"
+   ],
+   "start_from": [
+    "talk-normal"
+   ],
+   "missing": [
+    "type-shear",
+    "typeface-missing"
+   ],
+   "blocker": "the sheared date needs inline shader code today",
+   "verdict_file": "research/feasibility/items/arena-179932.json",
+   "notes": "Fit the date before shearing: lay 20.04 upright in a layer at the stretch that, sheared, gives the measured bar slant (~20 deg off horizontal) and length, then shear in the shader (uv.x += k * uv.y). GEVA's letters are cut off at the bottom edge: fit to the ink box as if whole and let the frame clip.",
+   "wave": null,
+   "order": 17
+  },
+  {
+   "id": "arena-179931",
+   "dir": "collection/arena/graphic-scores-2/179931-cb-gif",
+   "kind": "gif",
+   "family": "editorial-poster",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 74.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "A Kab/Usine concert poster: bold black grotesque lines with every a missing (C sp r Brötzm nn, M ss ker, Ultr -Cult, Deutschl nd), the a's tumbling down as tilted italics until a whole Renaissance!, then an empty engraved baroque frame over small serif listings.",
+   "process": "The lines are set in a bold grotesque, every a is knocked out of its word and dropped down the page as a loose italic copy at its own tilt, and an old engraved frame is pasted in empty below.",
+   "systems": [
+    "glyphs: each word fragment on its measured box (Arial Bold for the Helvetica-like face), gamma srgb",
+    "glyphs: one system or per-glyph overrides for the falling a's (Arial Bold Italic, each with its own rotate, unrotated boxes)",
+    "image or strokes: the baroque frame (a traced mask as a recipe file, or a dense ornament band as stand-in)",
+    "glyphs: two lines of small Times listings",
+    "display: flat"
+   ],
+   "start_from": [
+    "talk-normal"
+   ],
+   "missing": [
+    "ornament-engraving",
+    "typeface-missing"
+   ],
+   "blocker": "the engraved frame is drawn content, not process",
+   "verdict_file": "research/feasibility/items/arena-179931.json",
+   "notes": "The type half is talk-normal territory (near facsimile). Count the falling a's (about 12) and give each its own box and angle; keep the gaps in the names exactly as wide as an a. The trace's curvy strokes and 430 junctions come from the frame engraving.",
+   "wave": null,
+   "order": 18
+  },
+  {
+   "id": "arena-32412084",
+   "dir": "collection/arena/demoscene-logos/32412084-havok-in-png",
+   "kind": "image",
+   "family": "chrome-logo",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial",
+    "pixel craft"
+   ],
+   "verdict": "close",
+   "expected": 74.0,
+   "confidence": "medium",
+   "level": "recipe",
+   "what": "A demoscene pixel logo: INTERFERENCE in angular black letters fading to grey along a white band that crosses the screen and curls once after the F, over dark red, grey and navy bars with hairlines on black.",
+   "process": "A pixel artist paints a full-width paper strip that folds over once mid-word and sets the angular letters on it as mirror-black solids fading to grey, everything else flat rectangles and hairlines in a small palette.",
+   "systems": [
+    "recipe interference: shader backdrop (bars, panels, hairlines, the band and its fold), text3d letters with an emissive ramp, the reference's 30 colours with a 4x4 Bayer on 2 px cells"
+   ],
+   "start_from": [
+    "interference"
+   ],
+   "missing": [
+    "fluent-letterforms"
+   ],
+   "blocker": "stand-in letterforms on the one element the eye reads first",
+   "verdict_file": "research/feasibility/items/arena-32412084.json",
+   "notes": "interference is this reference's recipe (compare 0.904 today, 0.951 when built; region 0.671). Builder D's note: everything holds except the letterforms. A build bot's 30 minutes are best spent tracing the letters into a mask.",
+   "wave": null,
+   "order": 19
+  },
+  {
+   "id": "arena-1384972",
+   "dir": "collection/arena/xerographies-photostat-photocopy-xerox/1384972-joseph-kosuth-titled-a-a-i-a-i-meaning-e",
+   "kind": "image",
+   "family": "xerox-print",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 72.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Kosuth's photostat: a square near-black panel carrying one dictionary entry for \"Meaning\" in white old dictionary serif, justified, bold head and italic examples, photographed on a white wall.",
+   "process": "A dictionary entry is photographed, enlarged and printed as a negative photostat, so the small printed type spreads and roughens at its edges, and the sheet is mounted flat and photographed with its edge catching light.",
+   "systems": [
+    "shape: the panel box on the white ground, a lighter edge strip right and bottom",
+    "glyphs: one system per word (or per line) on boxes measured with boxes.py; regular, bold (Meaning) and italic (s., Double meaning, There is no meaning...)",
+    "finish on the type layer: copyGeneration or xerox (edge rough, speckle) for the photostat's spread edges",
+    "display: flat"
+   ],
+   "start_from": [
+    "talk-normal"
+   ],
+   "missing": [
+    "typeface-missing",
+    "word-box-measure"
+   ],
+   "blocker": "the dictionary typeface: the type is the whole picture, so every stand-in difference shows",
+   "verdict_file": "research/feasibility/items/arena-1384972.json",
+   "notes": "Transcribe the entry exactly (accents: Animo with acute A, intencion, acepcion, Ambiguedad with diaeresis, equivoco, Retruecano, chachara). Fit per word, not per line, or justified word gaps get stretched into the letters. Line breaks with hyphens (sig-/nificacion, senten-/cia, funda-/mento) are part of the look. Mostly a typesetting exercise: little process beyond the photostat edge.",
+   "wave": null,
+   "order": 20
+  },
+  {
+   "id": "arena-179930",
+   "dir": "collection/arena/graphic-scores-2/179930-zs-gif",
+   "kind": "gif",
+   "family": "editorial-poster",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial",
+    "op & warp"
+   ],
+   "verdict": "close",
+   "expected": 72.0,
+   "confidence": "medium",
+   "level": "inline",
+   "what": "A Kab/Usine concert poster: a big X of short black dashes on a grid whose angle turns from 45 deg at the edges to vertical inside, the two fans crossing into a lattice diamond; Z and S step below; listings run sideways on both edges and 2010 upside down.",
+   "process": "A grid of short pen dashes is laid with each dash's angle set by its column (diagonal at the edges, turning upright toward the middle), mirrored into two fans that overlap as crosses, and the listings are pushed to the four edges, each turned its own way.",
+   "systems": [
+    "shader system (inline WGSL): per grid cell, one or two short segments with exact coverage, angle a function of x and y, envelope of the X; or a script-made strokes paths list of ~2000 segments",
+    "glyphs: Z, S (Arial Bold), the edge listings turned 90 / -90 / 180 on unrotated boxes",
+    "shape: the one horizontal rule",
+    "display: flat"
+   ],
+   "start_from": [
+    "talk-normal"
+   ],
+   "missing": [
+    "dash-field"
+   ],
+   "blocker": "finding the dash-angle law and the X envelope by eye from a 495 px gif",
+   "verdict_file": "research/feasibility/items/arena-179930.json",
+   "notes": "Zoom the figure: cells ~6 px, dashes ~1.45 px wide (trace strokes median), dark where diagonal and grey where vertical (thin verticals land as partial pixels: gamma srgb). Inside the diamond each cell holds a / and a \\ dash (crosses). Listings: lekab.ch and 29 07 read bottom-to-top, Kab Usine top-to-bottom, 2010 upside down: glyph boxes are the unrotated ink boxes.",
+   "wave": null,
+   "order": 21
+  },
+  {
+   "id": "arena-23572435",
+   "dir": "collection/arena/creative-coding-hcr2se1zo8w/23572435-image-png",
+   "kind": "image",
+   "family": "editorial-poster",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial",
+    "op & warp"
+   ],
+   "verdict": "close",
+   "expected": 66.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Kamekura's exhibition poster: on charcoal, a burst of about 50 white squares whose sides recede to one central vanishing point, each side direction its own flat colour (mustard below, magenta right, red-orange above, blue left); mustard English title and white Japanese lines below.",
+   "process": "Every white square is the top of a tower seen from above in one-point perspective: its walls run from its edges toward the central vanishing point, each wall painted by the direction it faces, and the towers are painted far to near.",
+   "systems": [
+    "a script (node) computing per square its two visible wall polygons toward the vanishing point (~[345, 345]) and its top, sorted by distance from the point, into one shape system: walls in mustard / magenta / red-orange / blue by facing, tops white",
+    "glyphs: Exhibition of works by Yusaku Kamekura (Arial, mustard) and the Japanese lines (Yu Gothic or Meiryo, unverified) on measured boxes; the Matsuya mark as a stand-in",
+    "display: flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "shape-extrude",
+    "vanishing-point"
+   ],
+   "blocker": "placing ~50 squares with their depths and painter order inside 30 minutes",
+   "verdict_file": "research/feasibility/items/arena-23572435.json",
+   "notes": "Calibration set: hard. The walls do not all reach the vanishing point: each tower has its own depth (measure the wall's far edge). Squares nearer the point are smaller and lower: draw from the centre outward. The charcoal ground is #2b2b2b-ish, flat, no texture.",
+   "wave": null,
+   "order": 22
+  },
+  {
+   "id": "arena-8975254",
+   "dir": "collection/arena/creative-technologies/8975254-social-networking",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial",
+    "dust & smoke"
+   ],
+   "verdict": "close",
+   "expected": 66.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "A friend-network graph on white: about 1500 small dark grey dots tied by thin translucent blue lines to about twelve hub nodes, breaking into overlapping bursts; hubs are larger circles in grey, white, pink and one deep red; a few thick blue arrows run hub to hub.",
+   "process": "One person's contacts are laid out by a force simulation (springs along friendships, repulsion between people), so the list splits into bursts around the shared hubs, and only the hubs get colour.",
+   "systems": [
+    "a node script: a random graph with hub sizes from the picture, force layout with hubs pinned at their measured positions, output as data",
+    "strokes: edges as straight paths, blue #2a7aa8-ish at opacity ~0.35 (crossings pile up), a few thick arrows (arrow end, width ~3)",
+    "strokes dots: the dark grey nodes (~3 px), hubs as shape circles with a thin white ring",
+    "display: flat"
+   ],
+   "start_from": [
+    "fan-notes"
+   ],
+   "missing": [
+    "graph-layout"
+   ],
+   "blocker": "the exact node cloud is random: hubs placed right make the bursts match, the individual dots never will",
+   "verdict_file": "research/feasibility/items/arena-8975254.json",
+   "notes": "Measure the twelve hubs (position, size, colour) and estimate each burst's node count and radius; that is what the eye compares. Edges are thin and translucent, darker where many overlap near hubs; nodes sit on top. The red hub at lower left is the largest disc.",
+   "wave": null,
+   "order": 23
+  },
+  {
+   "id": "arena-1385001",
+   "dir": "collection/arena/xerographies-photostat-photocopy-xerox/1385001-textile-design-flower-of-thirteen-petals",
+   "kind": "image",
+   "family": "xerox-print",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 64.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "A sepia photostat of a gouache textile design: a cream 13-petal star flower with a grey scalloped centre over a dark scalloped flower, leaves, cloud shapes and black stripes in four flat tones, three swatch squares bottom right.",
+   "process": "A designer paints flat gouache shapes in four mixed tones, back to front, cropped by the square, and the sheet is photographed onto sepia paper, so each flat tone keeps a faint brushy mottle and the print a warm cast.",
+   "systems": [
+    "shape: star n=13 (inner ~0.6) for the petals, circles with edge scallop for the centre and the dark flower, polygons with smooth for leaves, clouds as polygons with edge scallop, boxes for stripes, border and the three swatches; painted back to front, clipped by the panel",
+    "shader or paper step: low-frequency mottle in the flat tones (gouache) and the sepia print (paper tone, light falloff, age)",
+    "display: flat"
+   ],
+   "start_from": [
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "shape-tracing"
+   ],
+   "blocker": "authoring the free-form leaf and cloud outlines by hand within 30 minutes",
+   "verdict_file": "research/feasibility/items/arena-1385001.json",
+   "notes": "Four tones: black ~#2a2826, dark grey ~#6b665d, warm grey ~#a8a293, cream ~#ddd6c4 on a sepia border (take exact colours with boxes.py colours). The scallop edge on shapes is exactly the cloud and centre language: count bumps per shape. Paint the big dark ground first, then light shapes, then the flower; keep the faint vertical crease top-centre and the brush mottle low (no grain). The swatches are the scale's key: dark grey, cream, cream.",
+   "wave": null,
+   "order": 24
+  },
+  {
+   "id": "arena-4083593",
+   "dir": "collection/arena/demoscene-papers/4083593-hitmen-sticker-sheet-a-green-jpg",
+   "kind": "image",
+   "family": "zine-flyer",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 64.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "A scanned green-ink sticker sheet: top row three identical Hitmen in a fat brush script in thick ruled frames; bottom row three identical HITMEN in tall condensed flared capitals, the H standing taller with 1996 tucked above the other letters.",
+   "process": "One name is lettered in two opposite faces, a fat brush script and tall condensed flared capitals, each boxed in a thick rule and printed three times in one green ink as a sticker sheet, then scanned.",
+   "systems": [
+    "shape: six thick frame strokes (~13 px, green), white ground",
+    "glyphs: Hitmen in a heavy script stand-in with grow, HITMEN per letter on measured boxes (H taller), 1996 in a light flared face; one sticker authored, then drawn three times (a layer and image systems with offsets)",
+    "post: slight ink unevenness and scan softness",
+    "display: flat"
+   ],
+   "start_from": [
+    "talk-normal"
+   ],
+   "missing": [
+    "fluent-letterforms"
+   ],
+   "blocker": "the two lettering styles are the whole content",
+   "verdict_file": "research/feasibility/items/arena-4083593.json",
+   "notes": "The three copies in each row are identical: author one sticker into a layer and place it three times with image systems (offsets measured; the scan shifts them by a few px). Green #1aa05a-ish on white. With a traced letter mask this is an 85.",
+   "wave": null,
+   "order": 25
+  },
+  {
+   "id": "arena-1462202",
+   "dir": "collection/arena/design-data-visualization-infographics/1462202-damon-tour-web-jpg",
+   "kind": "image",
+   "family": "chroma-field",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial",
+    "colour bloom"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "A riso tour poster: a grainy rainbow field arcing orange, yellow, pink and blue under a grey slab-serif header, and a twelve-row date table whose leaning column rules run up through the colour.",
+   "process": "A soft rainbow is printed in riso inks through a stochastic grain, then a second pass in grey ink lays a hand-ruled table and spaced slab capitals over it, the rules drawn loosely so they lean and run on up through the colour.",
+   "systems": [
+    "shape: one box with a radial gradient in OKLab (centre below the frame: white, light blue, pink, yellow, orange) clipped to the colour panel",
+    "shader or finish: riso-like stochastic grain (bluenoise or random dither per channel, or silver mono) on the colour only",
+    "strokes: the table's frame and row rules and the leaning column rules as measured paths, grey, ~1.2 px",
+    "glyphs: header and rows in a slab serif with letterSpacing, grey, a little rough (grow, slight jitter)",
+    "post: a few dust specks",
+    "display: flat"
+   ],
+   "start_from": [
+    "chemigram-run"
+   ],
+   "missing": [
+    "typeface-missing",
+    "word-box-measure"
+   ],
+   "blocker": "the amount of small table type to set within 30 minutes",
+   "verdict_file": "research/feasibility/items/arena-1462202.json",
+   "notes": "The colour bands are arcs about a centre below the panel (around x 390, y 900 of 750 x 1159), not straight bands: a radial gradient with 5-6 stops gets the bend. Grain is visible at full size (2-3 px stochastic). The column rules are not parallel: measure both ends of each. Type is grey ink (#9a9a9a-ish) on off-white.",
+   "wave": null,
+   "order": 26
+  },
+  {
+   "id": "arena-5689353",
+   "dir": "collection/arena/diagrams-of-thought/5689353-romina-malta-graphic-design-itsnicethat",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial",
+    "paper & ink"
+   ],
+   "verdict": "close",
+   "expected": 62.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "Romina Malta's SWIMS whirl: two flattened spiral whirls of thin, broken, tapering black strokes with a few jagged sawtooth edges, in a thin square frame on pale grey; the letters S W I M S sit spaced around the upper rim, the lower whirl its left-right mirror with letters reversed.",
+   "process": "A whirl is drawn as many short tapering arcs on a flattened spiral, broken where the pen lifts and roughened near the eye, the word's letters are caught one by one on its rim in spin order, and the whole whirl is mirrored below.",
+   "systems": [
+    "strokes: arcs along a flattened log spiral (a script computing points with pressure for the lens-shaped taper, random breaks), scale y ~0.33, a few zigzag sawtooth paths near the centre; width ~0.8 px with taper",
+    "glyphs: S W I M S in a small bold italic sans (Arial Bold Italic) on measured boxes",
+    "layer + image system with flip x for the mirrored lower whirl (letters reversed come free)",
+    "shape: the thin frame; paper: pale grey with a faint grain",
+    "display: flat"
+   ],
+   "start_from": [
+    "ring-wave",
+    "four-elements"
+   ],
+   "missing": [
+    "line-tracing"
+   ],
+   "blocker": "authoring dozens of individually placed arcs; a generated spiral reads as the same family, not the same drawing",
+   "verdict_file": "research/feasibility/items/arena-5689353.json",
+   "notes": "Draw the upper whirl only, into a layer, and place it twice (the lower copy flipped in x and shifted; check whether it is also rotated a few degrees). The strokes are lens-shaped (thick middle, sharp ends): taper both ends or use pressure, not a constant width.",
+   "wave": null,
+   "order": 27
+  },
+  {
+   "id": "arena-35125530",
+   "dir": "collection/arena/generative-art-and-design-j3huzlmjtjq/35125530-tumblr-pajiscbrz41x77npzo1-r1-1280-jpg",
+   "kind": "image",
+   "family": "particle-matter",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial",
+    "op & warp"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "low",
+   "level": "inline",
+   "what": "A generative render on white: thousands of thin flat red slivers and quads with hairline white edges fill a ragged square, nearly all leaning one diagonal, fine and dense at top left, larger toward bottom right, turning orange along the bottom.",
+   "process": "Thousands of thin flat quads are scattered through a block of 3D space, all tilted near one direction, seen in perspective from one corner so they grow toward the near corner, each filled in a red picked by height and drawn with a white outline back to front.",
+   "systems": [
+    "a node script or code piece: slivers in a 3D box (shared tilt plus jitter, a few empty horizontal layers), projected with a perspective camera, sorted far to near, emitted as shape polygons with fill (crimson to scarlet, orange low) and a white stroke ~0.5 px",
+    "shape system (10k polygons draw in ~0.2 ms)",
+    "display: flat"
+   ],
+   "start_from": [
+    "lambeaux-scatter"
+   ],
+   "missing": [
+    "scatter-gradient"
+   ],
+   "blocker": "no document system draws a perspective cloud of outlined flat quads; it is a script or code piece",
+   "verdict_file": "research/feasibility/items/arena-35125530.json",
+   "notes": "The white outlines are what keep the dense corner pink-white instead of solid red: do not skip them. Gaps run as white horizontal bands (layers of the block). Palette: #c8001a to #ff1a0a, orange #e86010 in the bottom rows, white ground; no blur, no shading beyond per-quad colour.",
+   "wave": null,
+   "order": 28
+  },
+  {
+   "id": "arena-981117",
+   "dir": "collection/arena/generative-design-history/981117-a-simple-flexible-system",
+   "kind": "gif",
+   "family": "editorial-poster",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial"
+   ],
+   "verdict": "close",
+   "expected": 60.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "A layout-system animation: sixteen pale grey cards in a 4 x 4 grid on white, each moving bold black grotesque capitals by its own rule (TITLE CARD stacks line by line, T I T L E bobs in a wave with faint trails, a justified card spaces out, THIS IS A WAVE TITLE CARD loses letters in a wave, TYPE scatters and regroups).",
+   "process": "One typeface, one weight and one grey card, and all variety comes from a few motion rules applied per letter (type on, stack, wave, scatter, justify, drop out), each card naming the rule it performs.",
+   "systems": [
+    "shape: sixteen grey card boxes (measured)",
+    "glyphs: one system per card (Arial Bold for the Helvetica-like face) with motion wave, enter (stagger, order, opacity), jitter, per-glyph overrides driven by keys; visible drivers for lines that appear in turn",
+    "lagged low-opacity copies of the wave cards for the faint trails",
+    "fps 25, loop 120 frames (4.8 s)",
+    "display: flat, gamma srgb"
+   ],
+   "start_from": [
+    "talk-normal",
+    "letters-yep-okay"
+   ],
+   "missing": [
+    "object-tracking",
+    "motion-trail"
+   ],
+   "blocker": "sixteen separate motion sequences to time by eye within 30 minutes",
+   "verdict_file": "research/feasibility/items/arena-981117.json",
+   "notes": "Trace: 25 fps, 120 frames, no holds, medium edges 1.6 px. The still layout is easy and exact; the time goes into timing. Do the cards whose rule maps straight onto a glyph motion first (wave, enter with stagger, the stacked lines via visible keys) and approximate the scatter cards.",
+   "wave": null,
+   "order": 29
+  },
+  {
+   "id": "arena-1923029",
+   "dir": "collection/arena/design-data-visualization-infographics/1923029-20min-studiofeixen-28-29-1-png",
+   "kind": "image",
+   "family": "score-diagram",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial"
+   ],
+   "verdict": "partly",
+   "expected": 52.0,
+   "confidence": "low",
+   "level": "foundation",
+   "what": "A photographed newspaper horoscope page (20 Minuten, 28 April 2017): twelve panels of thin black isometric line drawings, each holding one translucent colour disc, twelve star-sign texts on matching discs below, and two discs stretched into pink and green teardrops joining picture to text.",
+   "process": "A designer draws twelve isometric scenes in hairline, lays one translucent colour disc on each and the same disc under its text, stretches two of them across the grid, and the printed page is photographed with its fold and show-through.",
+   "systems": [
+    "shape: discs with blend multiply and opacity, two capsules with r [r1, r2] for the teardrops, panel frames as box strokes, column rules",
+    "strokes: the isometric drawings (boxes, cylinders, planks, stairs, blobs) as paths at ~0.8 px",
+    "glyphs: masthead (29, BREAK, date), Horoskope, the twelve sign headings and numbers in circles; body text as stand-in paragraphs with maxWidth in Times or Georgia",
+    "post: paper (newsprint tone, light falloff, fold shadow), a faint mirrored ghost layer for show-through",
+    "display: flat"
+   ],
+   "start_from": [
+    "four-elements"
+   ],
+   "missing": [
+    "iso-drawing",
+    "body-text",
+    "page-photo"
+   ],
+   "blocker": "the line drawings are authored content and fill most panels",
+   "verdict_file": "research/feasibility/items/arena-1923029.json",
+   "notes": "The discs and teardrops carry the look and are exact as shapes (a capsule with two radii is the teardrop). Disc colours: brown-grey, salmon pink, red, yellow, indigo, green, blue, orange, slate, light grey, brown; multiply over the line work. Panel grid: measure all twelve frames first.",
+   "wave": null,
+   "order": 30
+  },
+  {
+   "id": "arena-1385018",
+   "dir": "collection/arena/xerographies-photostat-photocopy-xerox/1385018-barbara-kruger-untitled-you-invest-in-th",
+   "kind": "image",
+   "family": "xerox-print",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial",
+    "toner & grit"
+   ],
+   "verdict": "partly",
+   "expected": 48.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Kruger's photostat: a coarse halftone of Michelangelo's two nearly touching hands with plaster cracks, crossed by five black bars carrying white bold oblique sans (\"You invest in the\", \"divinity\", \"of the masterpiece\"), two bars empty, in a red frame.",
+   "process": "A found reproduction is rephotographed through a coarse halftone screen, black bars are pasted across it at fixed heights and the sentence is set in white bold oblique on them, then the paste-up is printed and framed in red.",
+   "systems": [
+    "image: a stand-in photo, then a finish step halftone or collage fill dots with tone src (coarse screen, high contrast)",
+    "shape: five black bars (measured), the red frame as a box stroke",
+    "glyphs: three lines in Century Gothic bold italic on measured boxes, grow to Futura's weight",
+    "display: flat"
+   ],
+   "start_from": [
+    "telescope-copy",
+    "kunst-tunnels"
+   ],
+   "missing": [
+    "photo-content",
+    "typeface-missing"
+   ],
+   "blocker": "the photograph: the hands under divinity are the point of the work",
+   "verdict_file": "research/feasibility/items/arena-1385018.json",
+   "notes": "Bars, frame and type are exact as data and already carry the Kruger look; the halftone is coarse (cell ~6 px at this size) with crushed blacks. A stand-in photo through the same screen keeps the vibe but the region map stays low in the photo bands.",
+   "wave": null,
+   "order": 31
+  },
+  {
+   "id": "arena-16791528",
+   "dir": "collection/arena/xerox-aesthetics/16791528-image-png",
+   "kind": "image",
+   "family": "zine-flyer",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial",
+    "toner & grit"
+   ],
+   "verdict": "partly",
+   "expected": 42.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "An olive-on-lime one-ink poster: Soil is the Future in a heavy rounded 70s stencil-cut display face whose o is a stippled topsoil pie chart, a ladybird engraving, a berry sprig, six gardening photos in a grid and a tall leaf photo strip at right.",
+   "process": "A designer pastes up period display type, a textbook pie chart, an engraving and halftoned photos, and the sheet is printed in one olive ink on lime stock so every element, photo or letter, shares the same ink and screen.",
+   "systems": [
+    "shape: lime ground, photo frames as box strokes; the pie as pie shapes with a dots or grain pattern fill and a waves stroke fill, a dashed divider",
+    "glyphs or shape paths: the headline (no installed face matches; per-letter polygons traced from the picture)",
+    "image + finish (gradientMap olive to lime, halftone or copyGeneration) for stand-in garden photos and the leaf strip",
+    "strokes + stipple: a stand-in ladybird engraving",
+    "glyphs: the italic serif caption (Georgia or Times italic) and pie labels in Arial",
+    "display: flat"
+   ],
+   "start_from": [
+    "telescope-copy",
+    "toner-mailer"
+   ],
+   "missing": [
+    "photo-content",
+    "typeface-missing",
+    "engraving-figure"
+   ],
+   "blocker": "the photos and the custom headline face together are most of the sheet",
+   "verdict_file": "research/feasibility/items/arena-16791528.json",
+   "notes": "One ink: everything lands in olive (#6b7a1a-ish) over lime (#c6e34a-ish); a gradientMap with those two ends keeps any stand-in photo in the palette. The pie is the clever part and fully doable: half a pie of grain dots, a quarter of wavy lines, a dashed radius.",
+   "wave": null,
+   "order": 32
+  },
+  {
+   "id": "arena-1385328",
+   "dir": "collection/arena/xerographies-photostat-photocopy-xerox/1385328-sarah-charlesworth-april-21-1978-1978-20",
+   "kind": "image",
+   "family": "xerox-print",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial",
+    "toner & grit"
+   ],
+   "verdict": "partly",
+   "expected": 40.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "Charlesworth's erased front page: the Il Messaggero blackletter masthead with its two edizione straordinaria boxes and tiny price tables, everything else white, and one grey newsprint photo lower left (Moro under the Brigate Rosse banner).",
+   "process": "A newspaper front page is photostatted with every word below the masthead masked out, so only the masthead and the one photograph stay at their printed size and place on an empty sheet.",
+   "systems": [
+    "shape: rules of the masthead, the photo box",
+    "glyphs: Il Messaggero in a blackletter face, edizione straordinaria and the dateline line in Times bold on measured boxes",
+    "strokes text or tiny glyphs: the 4 px tables as stand-in lines",
+    "image + finish (copyGeneration or halftone, grey newsprint) for a stand-in photo; glyphs + shape star in circle for the BRIGATE ROSSE banner inside it",
+    "display: flat"
+   ],
+   "start_from": [
+    "telescope-copy"
+   ],
+   "missing": [
+    "photo-content",
+    "typeface-missing",
+    "tiny-writing"
+   ],
+   "blocker": "the photograph's subject (a real person in a news photo) cannot be recreated, only stood in for",
+   "verdict_file": "research/feasibility/items/arena-1385328.json",
+   "notes": "Two thirds of the sheet is white, so layout alone scores something; keep the photo box at its exact size and place (x ~90-708, y ~500-1318 at 1144 x 1500). Weak recreation material: the work is an erasure of a found page and its one news photo.",
+   "wave": null,
+   "order": 33
+  },
+  {
+   "id": "arena-18473613",
+   "dir": "collection/arena/xerox-aesthetics/18473613-311485664-690569602639241-89023299342431",
+   "kind": "image",
+   "family": "zine-flyer",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial",
+    "1-bit & stipple"
+   ],
+   "verdict": "partly",
+   "expected": 40.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "A brand identity board in cream on dark olive brown: WOODEN SPOON HERBS in a flared serif curling into a spiral that continues inward as a small-capitals manifesto, surrounded by stippled botanical engravings, a daisy on a photo of Earth, a computer sprouting mushrooms, a tag, serif and outline headlines cut off at the edges.",
+   "process": "A designer winds the brand name along the outer turn of a spiral and lets the mission statement keep winding inward in small capitals, then scatters stippled engravings, cut-out photos and headlines in one cream ink on a dark ground.",
+   "systems": [
+    "glyphs: WOODEN SPOON HERBS with per-glyph overrides (offset, rotate) computed along an Archimedean spiral by a script; a serif stand-in with grow",
+    "strokes text (architect, small capitals) with each offset and rotate formulas of letter along the inner spiral, or a second glyphs system with per-glyph overrides",
+    "glyphs: the condensed serif headlines, outline sans (outline option, fill 0), small captions, the turned tag; strokes for the curved arrows (arrow end)",
+    "image + finish stipple or onebit (cream on brown) for stand-in engravings and Earth photos",
+    "display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "engraving-figure",
+    "type-on-path",
+    "typeface-missing",
+    "photo-content"
+   ],
+   "blocker": "the engravings: most of the board is drawn content",
+   "verdict_file": "research/feasibility/items/arena-18473613.json",
+   "notes": "The spiral itself is the move and is doable today with a script computing per-glyph offset and rotate (the 'arc' motion only does one circle). The spiral turns clockwise inward, letters upright to the tangent; the outer turn is the big name, about 1.5 turns of small capitals inside.",
+   "wave": null,
+   "order": 34
+  },
+  {
+   "id": "arena-3541893",
+   "dir": "collection/arena/touchdesigner-inspiration/3541893-79f26c64204487-5acaf9b54392b-jpg",
+   "kind": "image",
+   "family": "glitch-signal",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial",
+    "signal & glitch"
+   ],
+   "verdict": "partly",
+   "expected": 38.0,
+   "confidence": "medium",
+   "level": "foundation",
+   "what": "A product graphic: a cut-out Nike sneaker (black camo knit, orange tag, clear air sole) running diagonally across five horizontal bands, four orange and one teal, each band sliding the shoe sideways; hairlines and small black squares mark the band edges.",
+   "process": "A video tear is redone as clean layout: a cut-out product photo is sliced into horizontal bands, each band slid sideways over its own flat colour, and the seams are marked with hairlines and small square registration marks.",
+   "systems": [
+    "shape: the five flat bands (orange, teal) with a faint grain, the hairlines, the small squares",
+    "image: one stand-in cut-out photo drawn five times, each with a crop to its band and its own offset (or into a layer, then image systems per band)",
+    "post: fine silver mono grain on the flats",
+    "display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "photo-content"
+   ],
+   "blocker": "the subject is a commercial product photograph",
+   "verdict_file": "research/feasibility/items/arena-3541893.json",
+   "notes": "The layout half is trivial and exact (band edges, offsets, marks measured with boxes.py). Weak recreation material: the shoe is the content. The steal (slice any cut-out into sliding bands) is a good recipe for new pieces.",
+   "wave": null,
+   "order": 35
+  },
+  {
+   "id": "arena-572625",
+   "dir": "collection/arena/graphic-scores-2/572625-f7694134109150-56c4d8fa4aab5-jpg",
+   "kind": "image",
+   "family": "editorial-poster",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial",
+    "type as matter"
+   ],
+   "verdict": "not-yet",
+   "expected": 25.0,
+   "confidence": "high",
+   "level": "foundation",
+   "what": "A portfolio sheet of about sixteen black Chinese-character wordmarks on pale grey, each with a small English caption; strokes end in teardrops (THE TEAR DROP), ripple as waves (Rafting letter, the Yangtze), scatter into dots (lonely night), sprout fruit (four fruit names), and one fades through a grey gradient (Moonrise Kingdom).",
+   "process": "Each wordmark redraws the strokes of its characters so they act out the meaning: tears drip from stroke ends, river words ripple, night scatters into dots, fruit names sprout fruit.",
+   "systems": [
+    "glyphs: stand-in characters from an installed CJK face (Microsoft YaHei or SimSun, unverified) and the English captions on measured boxes",
+    "shape or strokes: the added marks (teardrops, dots, waves) over the stand-in strokes",
+    "display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "fluent-letterforms",
+    "typeface-missing"
+   ],
+   "blocker": "the content is custom lettering, one design per word",
+   "verdict_file": "research/feasibility/items/arena-572625.json",
+   "notes": "Not recreation material in the engine's sense: a sheet of finished logotypes whose value is in each letterform. Individual tricks (stroke ends as teardrops, strokes as waves) are worth stealing into new pieces.",
+   "wave": null,
+   "order": 36
+  },
+  {
+   "id": "arena-18709806",
+   "dir": "collection/arena/glitch-6l4oe1s6un0/18709806-yuni-yoshida",
+   "kind": "image",
+   "family": "glitch-signal",
+   "vibe": "flat editorial",
+   "vibes": [
+    "flat editorial",
+    "signal & glitch"
+   ],
+   "verdict": "not-yet",
+   "expected": 18.0,
+   "confidence": "high",
+   "level": "foundation",
+   "what": "A Japanese TV drama poster (Elpis): three actors photographed on grey, broken up by horizontal stacks of paper, files and folders of uneven length with pink and green sticky tabs; thin white katakana title and credits.",
+   "process": "A horizontal-tear glitch is staged with real stacked paper photographed in rows of uneven length, composited with studio portraits so each torn row is a sheet or file edge.",
+   "systems": [
+    "image: stand-in portraits (none are right)",
+    "scatter or shape repeat: rows of thin grey, white and beige strips of random length with a few pink and green tab boxes, ordered as stacks",
+    "glyphs: katakana title (Yu Gothic Light or Meiryo, unverified) and the credit lines",
+    "display: flat"
+   ],
+   "start_from": [],
+   "missing": [
+    "photo-content",
+    "photo-content"
+   ],
+   "blocker": "the subject is a photograph of real people",
+   "verdict_file": "research/feasibility/items/arena-18709806.json",
+   "notes": "Not recreation material: a commercial photo poster of real actors. The idea (a glitch tear built from stacked objects) is worth stealing as a scatter of strips in a new piece, not as a recreation of this one.",
+   "wave": null,
+   "order": 37
+  }
+ ]
+}
