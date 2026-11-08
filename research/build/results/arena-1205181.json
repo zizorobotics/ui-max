@@ -1,0 +1,29 @@
+{
+ "id": "arena-1205181",
+ "lane": "paper-ink",
+ "bot": "paper-ink-1",
+ "piece": "sketches/score-diagram/1205181-nested-scales",
+ "predicted": { "verdict": "now", "expected": 88 },
+ "reached": { "by_eye": 90, "compare": { "overall": 0.958, "region": 0.973 } },
+ "rounds": 5,
+ "minutes": 16,
+ "searches": [
+  { "q": "list --vibe \"paper & ink\"", "found": ["templates/four-elements", "templates/four-elements-written", "templates/taste-rings-hands", "generators/circle", "generators/rings", "systems/glyphs", "systems/strokes", "passes/paper"] },
+  { "q": "nested concentric rings thick pen framed figure caption", "found": ["generators/rings", "templates/taste-rings-hands", "templates/ring-wave", "templates/ring-sway", "generators/text", "templates/kunst-tunnels", "generators/handCircle", "templates/four-elements-written"] },
+  { "q": "word processor figure screenshot rings arrows justified caption", "found": ["generators/rings", "templates/taste-rings-hands", "generators/text", "templates/kunst-tunnels", "generators/handCircle", "emitters/ring"] },
+  { "q": "ring arrowFill arrowSize gamma srgb glyphs box", "found": ["systems/glyphs", "emitters/ring", "shades/ring", "templates/ring-wave", "generators/text"] },
+  { "q": "subpixel lcd text screenshot colour fringes", "found": ["generators/text", "passes/collage", "templates/noise-smear"] },
+  { "q": "soften layer display space resample screenshot", "found": ["passes/display", "passes/toner", "passes/xerox", "passes/threshold", "passes/blit"] },
+  { "q": "show passes/blur, templates/four-elements, generators/circle; read recipes/editorial-poster/kunst-tunnels/cut.wgsl", "found": ["kunst-tunnels' 3-tap display-value softening, the model for soften.wgsl"] }
+ ],
+ "reused": ["templates/four-elements", "systems/shape", "systems/strokes", "generators/circle", "systems/glyphs", "systems/shader", "templates/kunst-tunnels (its cut.wgsl softening, adapted)"],
+ "made": { "templates": ["figure-screenshot"], "plugins": [], "notes": ["library/notes/passes/blur.md"] },
+ "source": ["reference: the caption words and the S, S+1..S+3 labels transcribed (legible printed text); every mark placed on ink boxes measured with boxes.py (no traced masks, no pixels copied)"],
+ "gaps": [
+  { "tag": "lcd-subpixel-text", "need": "the caption is macOS live text with LCD subpixel smoothing (blue fringes on right edges, orange on left); a finishing step that lays text coverage per subpixel would make it; the series of 2017-08-19 screenshots in diagrams-of-thought all show some red-blue difference", "points": 2 },
+  { "tag": "layer-blur-alpha", "need": "post.blur writes alpha 1, so a finish system cannot soften one layer; an alpha-keeping blur (or a 'soften' finishing step in display values) would replace the inline soften.wgsl", "points": 1 }
+ ],
+ "what_helped": "boxes.py line h / v gave every ring's four edges, so each ring was measured on its own (centres drift 1.5 px, rings 3.5 % taller than wide, a seam in the outer ring at 9 o'clock); boxes.py marks grouped into words by gaps put every justified caption word on its own box at the first try (0.958 on round 1); kunst-tunnels' cut.wgsl showed how to soften in display values.",
+ "what_misled": "The blur pass drops a layer's alpha: round 2 came out solid black (note left: library/notes/passes/blur.md). The trace's staves hint reads the six caption lines as a five-line staff (13.55 px spacing): ignore it on captioned figures. Softening the whole figure costs compare.py's colour and edges terms (more grey levels) while by eye it matches the resampled labels better; the kept value (a = 0.06) is the compromise.",
+ "notes": "The figure is a resampled bitmap (soft 6 px Times labels, a seam in the outer ring), the caption is live text: two processes in one screenshot, so the figure goes through the soften compositor and the caption is drawn crisp after it. Round 1 (all crisp) 0.958, round 3 (soften 0.1) 0.949, round 5 (soften 0.06, labels grown 0.2 at 0.68 ink) 0.958 with the labels legible as S+1 / S+2 / S+3 instead of breaking up. Still a single frame (--frames 0)."
+}

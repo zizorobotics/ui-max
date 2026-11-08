@@ -1,0 +1,34 @@
+{
+ "id": "arena-6854185",
+ "lane": "paper-ink",
+ "bot": "paper-ink-1",
+ "piece": "sketches/score-diagram/6854185-disney-chart",
+ "predicted": { "verdict": "partly", "expected": 58 },
+ "reached": { "by_eye": 60, "compare": { "overall": 0.915, "region": 0.845 } },
+ "rounds": 8,
+ "minutes": 15,
+ "searches": [
+  { "q": "hand-lettered chart boxes arrows converging marquee", "found": ["generators/handCircle", "templates/taste-rings-hands", "generators/text", "templates/letters-possessed", "templates/fan-score", "templates/fan-written", "templates/figure-screenshot (mine, ref 1)"] },
+  { "q": "captured hand capitals written along arrows turned text", "found": ["generators/text", "templates/fan-written", "templates/taste-rings-hands", "templates/four-elements-written", "generators/handCircle"] },
+  { "q": "text on path angle box hand disney-chart", "found": ["generators/text", "sdf/box", "emitters/box", "templates/taste-rings-hands", "generators/handCircle", "templates/fan-written"] },
+  { "q": "read: hands/tests/README.md, hands/tests/disney-chart.json, sketches/hands-test/disney-top", "found": ["the chart's captured hand (pen 1.9 px, cap 9.6 px, 25 letters, F written as L) and the word-on-box writing pattern"] }
+ ],
+ "reused": ["templates/taste-rings-hands (folder and lineage)", "hands/tests/disney-chart.json (the chart's own captured hand, a copy with 9 broken letters removed)", "generators/text (hand, box, angle)", "generators/circle", "generators/handCircle", "generators/scribble", "systems/strokes (arrow, arrowFill, tremor, smooth)", "systems/glyphs", "passes/paper", "passes/blur"],
+ "made": { "templates": [], "plugins": [], "notes": ["library/notes/generators/text.md"] },
+ "source": [
+  "reference: the ruled lines traced by measure.py (a Hough transform of the ink that is not lettering) and the arrowheads laid where eroded ink blobs sit on them",
+  "reference: all 47 phrases and 19 titles transcribed (legible lettering); each phrase placed on the unturned box measured from its own lettering marks (measure.py + phrases.json); the 14 boxes, hangers and one curved arrow read off gridded crops",
+  "stand-ins: the studio's cartoon spots (Mickey, Donald, Pluto, Tinker Bell, the castle, the cat) are never copied: a small doodle (a hand circle over a looping scribble) of the same size sits in each perch; 'Disneyland' in Georgia bold italic; THEATRICAL FILMS' outline letters as single strokes; F V I J K L N . - from the hand's base style"
+ ],
+ "gaps": [
+  { "tag": "figure-drawing", "need": "the cartoon spot drawings (content we may not copy): doodle stand-ins hold their ink and place, not their look; the region map's worst cells are Pluto, the castle and the cat", "points": 6 },
+  { "tag": "joined-script", "need": "the captured hand writes nine glyphs wrong (F V I J K L N . -); a recapture with more lines, or per-letter repair in hand.py, would keep the writer for all of them", "points": 3 },
+  { "tag": "rotated-box-measure", "need": "measure.py here does it (phrases snapped to lettering marks in a corridor); as a tools/ command it would serve every lettered chart", "points": 3 },
+  { "tag": "outline-lettering", "need": "THEATRICAL FILMS is hollow outline lettering (a double contour): a text option that strokes the letter's outline instead of its centre line", "points": 2 },
+  { "tag": "show-through", "need": "the faint mirrored headline from the back of the page across the bottom third is not made", "points": 1 },
+  { "tag": "head-detection", "need": "round 8 laid false arrowheads along FEEDS RECORD… and PUBLICIZES… (thick letter parts survive the erosion): drop head blobs inside phrase boxes; the box ended before that round", "points": 2 }
+ ],
+ "what_helped": "The chart's own captured hand (hands/tests) writes the phrases as the same draughtsman; the strokes text item takes a measured unturned box plus an angle, so 47 turned phrases were data once measured; a corridor snap to the lettering marks made eyeballed endpoints exact; paper with a 0.2 bleed and a 0.2 blur matched the print's line weight (edges 0.999).",
+ "what_misled": "hands/tests/disney-chart.json's broken letters were only partly listed in the README (F); V, I, J, K, L, N and the dot showed up in the render. The compare tool's thicker/thinner delta after round 2 came from bleed 0.6 + blur 0.35 stacking on a 2.1 px pen (0.823): the print's 2.4 px line is a 1.8 px pen plus a little bleed. Word clusters (single linkage) split phrases into words; giving each phrase's two ends by eye and snapping was faster than fixing the clustering.",
+ "notes": "Round scores: 0.855 (traced rules, hand, no boxes), 0.823 (boxes, heavy pen + bleed), 0.889, 0.911 (doodle stand-ins), 0.913, 0.914, 0.914 (eroded-blob heads on segment ends: 20), 0.915 (heads laid on their lines: 83, some false). By eye about 60: every box, arrow and phrase is where it is in the chart and in its writer's hand, but the spots are doodles, the marquee title is not hollow and two lines carry false heads. A single frame."
+}

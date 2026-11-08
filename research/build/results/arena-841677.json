@@ -1,0 +1,28 @@
+{
+  "id": "arena-841677",
+  "lane": "noir-line",
+  "bot": "noir-line-1",
+  "piece": "sketches/line-geometry/841677-ring-wave",
+  "predicted": { "verdict": "now", "expected": 94 },
+  "reached": {
+    "by_eye": 94,
+    "compare": { "overall": 0.984, "region": 0.955, "motion": 0.987, "edges": 0.982, "strokes": 0.977 }
+  },
+  "rounds": 3,
+  "minutes": 14,
+  "searches": [
+    { "q": "thin white concentric rings swaying on black", "found": ["generators/rings", "templates/ring-sway", "templates/ring-wave"] },
+    { "q": "rings follow one another with a lag spring wave running out to the rim", "found": ["templates/ring-wave", "generators/rings", "templates/ring-sway", "rules/spring"] },
+    { "q": "rings radii per table each offset formula", "found": ["generators/rings", "templates/ring-wave", "templates/ring-sway"] },
+    { "q": "list --vibe \"noir line\"", "found": ["templates/ring-wave", "templates/ring-sway", "systems/strokes", "generators/rings", "passes/posterize"] }
+  ],
+  "reused": ["templates/ring-wave", "systems/strokes", "generators/rings", "passes/posterize"],
+  "made": { "templates": [], "plugins": [], "notes": ["library/notes/templates/ring-wave.md"] },
+  "source": [],
+  "gaps": [
+    { "tag": "per-point-displacement", "need": "move the points of one stroke by a field (here dx = cos(y / 128.5) * A(r) cos(TAU (phase - lag(r)))): the reference's rings bend, a strokes path can only move whole", "points": 3 }
+  ],
+  "what_helped": "The template is this reference's own recipe: `recipes.mjs new ring-wave` reproduced 0.983 on the first capture. boxes.py `line h` showed the outer rings are resolvable on the centre row, so a 90-line CPU script (measure_rings.py, in the piece) re-measured every ring's sway per frame instead of extrapolating the outer five.",
+  "what_misled": "The template's note says the fitted amplitudes 'ran 15 % high' and corrects them with sway 0.85. They do not run high on the row they were measured on (the reference's centre-row amplitudes equal the table's); the reference's sway shrinks away from the centre row (0.89 at 60 px, 0.59 at 120 px), and 0.85 is the rigid compromise for that. Written down in library/notes/templates/ring-wave.md.",
+  "notes": "Round 1: the template as is (0.983, region flags the right rim). Round 2: measured tables with sway 1 (0.978: motion 0.902, the rings over-move above and below the centre row). Round 3: measured tables with sway 0.85 (0.984, no region cell flagged): kept. Not saved as a template (the same look as ring-wave, +0.001); the measured tables are in the note for the integrator to fold into ring-wave if wanted. The remaining by-eye error (~1 px at peak sway, everywhere off the centre row) needs per-point displacement: rings split into arcs with per-arc amplitude cos(y / 128.5), or a shader drawing the rings through that field."
+}

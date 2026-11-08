@@ -12,7 +12,7 @@ the base style at the same measures.
 
 | hand | reference | medium, size | letters | by eye | check F | what still breaks |
 |---|---|---|---|---|---|---|
-| `disney-chart` | arena-6854185, 1957 chart | pen capitals, cap ~9.6 px | 25 / 133 | 70 → 70 | 0.853 → 0.850 (0.86 / 0.79) | F comes back as an L (FEEDS → LEEDS, FOR → LOR, OF → OL); RE·ISSUES' middle dot a raised dash |
+| `disney-chart` | arena-6854185, 1957 chart | pen capitals, cap ~9.6 px | 25 / 133 | 70 → 70 | 0.853 → 0.850 (0.86 / 0.79) | F comes back as an L (FEEDS → LEEDS, FOR → LOR, OF → OL); RE·ISSUES' middle dot a raised dash; V, I, J, K, L, N, the dot and the dash break too (the Disney chart piece removes those nine from a copy of the hand so its base style writes them) |
 | `hope-votesheet` | arena-4083595, vote sheet | heavy marker lettering, cap ~57 px | 33 / 94 | 65 → 70 | 0.730 → 0.732 (0.75 / 0.63) | pen now the marker's weight (7.7 → 9.5 px); S still comes back as C in two words (SWAPPERS → CWAPPRRS, MAGS → MAGC), e as R (FiLLRd) |
 | `less-is-more-crayon` | arena-2169165, poster | grey wax crayon, Latin + 少 多 | 9 / 22 | 60 → 72 | 0.780 → 0.855 (0.91 / 0.79) | every word reads (the broken o is whole); the copy is a clean line where the crayon is grainy |
 | `cage-table` | arena-195582, Cage's table | draftsman capitals, cap ~7.5 px | 20 / 111 | 50 → 50 | 0.920 → 0.893 (0.93 / 0.89) | readable but smudgy at 7 px; "2-3" blots |

@@ -1,0 +1,30 @@
+{
+ "id": "arena-2226792",
+ "lane": "paper-ink",
+ "bot": "paper-ink-1",
+ "piece": "sketches/score-diagram/2226792-allotropie",
+ "predicted": { "verdict": "close", "expected": 66 },
+ "reached": { "by_eye": 76, "compare": { "overall": 0.932, "region": 0.896 } },
+ "rounds": 8,
+ "minutes": 12,
+ "searches": [
+  { "q": "(late: run after the piece was built, see notes) grey spires of staff lines graphic score skyline", "found": ["generators/staff", "templates/fan-score", "templates/fan-notes", "templates/fan-written", "generators/notes", "templates/four-elements-written"] },
+  { "q": "(late) staff lines trimmed to a silhouette hatch clipped polygon notes dots", "found": ["generators/hatch", "generators/notes", "generators/staff", "passes/hatch", "templates/fan-notes", "generators/polygon", "patterns/dots"] },
+  { "q": "(late) region trace mask polygon hatch spacing staff", "found": ["generators/hatch", "generators/staff", "passes/hatch", "generators/polygon", "templates/possessed (a traced silhouette, chrome)"] },
+  { "q": "list --vibe \"paper & ink\" (before the batch)", "found": ["templates/four-elements", "generators/staff", "generators/notes", "generators/hatch", "generators/dot"] }
+ ],
+ "reused": ["templates/four-elements (folder and lineage only)", "systems/strokes (paths, per-path opacity, dots with per-dot opacity)", "systems/glyphs (box fit, grow, gamma srgb)", "passes/blur"],
+ "made": { "templates": ["trimmed-staves"], "plugins": [] },
+ "source": [
+  "reference: each staff line's run (the spires' silhouette as a mask of the grey tone), the vertical stems (vertical ridges) and the note dots (local minima, with their darkness) traced by sketches/score-diagram/2226792-allotropie/trace.py",
+  "reference: the row numbers, v x y z, t'' and the two-line caption transcribed (legible printed text) on ink boxes measured with boxes.py"
+ ],
+ "gaps": [
+  { "tag": "region-trace", "need": "a tool that turns a tone region of the reference into a mask and its runs or polygons (trace.py here is a piece-local version: mask, runs per ruled line, vertical ridges, dot minima); with it in tools/ the spires are minutes, not a script", "points": 6 },
+  { "tag": "typeface-missing", "need": "the caption's italic titles (Allotropie, Tektro) and the grotesque of the numbers: Arial upright stands in", "points": 2 },
+  { "tag": "fine-texture", "need": "the print's mottled grey (sub-pixel ledger lines and accidentals under the JPEG) is ruled lines here: detail 0.88", "points": 3 }
+ ],
+ "what_helped": "The analyzer's staves (2.6-2.8 px combs, 12 fragments) said the grey is staff lines, not a tint; boxes.py gave every row number's centre, so each staff's band is known; strokes take per-path and per-dot opacity, so the rows' bands and each dot's darkness are data.",
+ "what_misled": "Ruling the real five lines per row (2.7 px) left white gaps between rows that the print does not show (round 1: 0.747 with a heavy blur); at this size the staves read as an even grey with lighter bands. A post blur of 0.6 smeared the dots: the print's dots are sharp while its lines are unresolved, so the blur stays at 0.12.",
+ "notes": "I ran the library searches after building (a slip in the order the brief asks); they confirm nothing in the library carries the trimmed silhouette (generators/hatch clips to a polygon, but there was no polygon to give it), so the build stands as foundation strokes plus traced geometry. The score borrows the composition from the reference (the source list); the processes (even ruling, row bands, ink per line, pressed dots, print softness) are the engine's. Round scores: 0.747, 0.892, 0.911, 0.919, 0.923, 0.932, 0.923, 0.932 (round 8 = round 6 restored). Still a single frame."
+}

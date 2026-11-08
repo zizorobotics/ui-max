@@ -123,7 +123,7 @@ test('${name}: the composer compiles the rule and a live change keeps the number
 ` : ''}`;
   const sys = kind === 'system' ? `"${id}": { "type": "${id}", "params": { "amount": 1 } }`
     : kind === 'shade' ? `"dots": { "type": "particles", "capacity": 20000, "size": 0.02, "blend": "additive", "shade": "${id}", "emitters": [{ "shape": "sphere", "radius": 0.8, "emit": 8000, "life": [100, 100], "color": "#d8c8a8" }], "rules": [{ "rule": "curl", "scale": 1.5, "strength": 0.3 }, { "rule": "drag", "k": 0.5 }] }`
-    : kind === 'generator' ? `"lines": { "type": "strokes", "color": "#e8e4dc", "width": 2, "paths": [{ "shape": "${id}", "center": [320, 180], "size": 300 }] }`
+    : kind === 'generator' ? `"lines": { "type": "strokes", "color": "#e8e4dc", "width": 2, "generate": [{ "shape": "${id}", "center": [320, 180], "size": 300 }] }`
     : kind === 'effect' ? `"fill": { "type": "shader", "fs": "@fragment fn fs(i: VSOut) -> @location(0) vec4f { return vec4f(i.uv, 0.5, 1.0); }" }`
     : `"dots": { "type": "particles", "capacity": 20000, "size": 0.02, "blend": "additive", "shade": "soft", "emitters": [{ "shape": "sphere", "radius": 0.8, "emit": 8000, "life": [100, 100], "color": "#d8c8a8", "storeHome": true }], "rules": [{ "rule": "${id}" }, { "rule": "springHome", "stiffness": 2, "damping": 0.5 }, { "rule": "drag", "k": 0.5 }] }`;
   const piece = `{

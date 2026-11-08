@@ -1,0 +1,9 @@
+{
+  "name": "1417254-hull-diagram",
+  "ref": "arena-1417254",
+  "by": "noir-line-1",
+  "code": "sketch.js",
+  "plugins": ["generator/hull"],
+  "source": ["reference: the nine circles' centres in every frame, tracked off the gif's frames (track.py → positions.json); the labels' words and the groups' members read off the frames"],
+  "note": "noir line / process: nine labelled circles drift through the reference's measured layouts; each group's dashed hull is the padded smooth union of its circles, traced every frame by generator/hull, labelled at its top and split where its circles drift apart; dotted arrows edge to edge. Refuses: glow, grain, tremor."
+}

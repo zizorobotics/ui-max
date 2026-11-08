@@ -76,7 +76,9 @@ a page of plain text or a web-page screenshot that is not recreation material ge
 
 ## The loop, per reference (the manual's loop, in a time box)
 1. `python tools/analyze.py arena-<id>` → read `trace.json` next to the reference (it exists for the research's items too:
-   `research/feasibility/traces/arena-<id>.json`), and look at the picture itself (Read shows images; a gif's `frames/`).
+   `research/feasibility/traces/arena-<id>.json`), and look at the picture itself (Read shows images). A gif's `frames/` folder
+   holds about 13 samples across the loop, not its first frames in order: to measure frame by frame, extract the gif's own
+   frames into your piece folder first.
    Handwriting: `python tools/hand.py find` / `capture` (the manual, "Strokes: Handwriting"). Flat pieces: `tools/boxes.py`.
    Pixel art: `tools/pixelgrid.py`.
 2. The library check (above). Pick the vibe's process and finishing (`docs/vibes.md`); say what the piece refuses to do.

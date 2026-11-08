@@ -1,0 +1,29 @@
+{
+  "id": "arena-14255254",
+  "lane": "noir-line",
+  "bot": "noir-line-1",
+  "piece": "sketches/particle-matter/14255254-strand-ring",
+  "predicted": { "verdict": "close", "expected": 65 },
+  "reached": {
+    "by_eye": 68,
+    "compare": { "overall": 0.89, "region": 0.73, "colour": 0.844, "palette": 0.853, "strokes": 0.942, "edges": 0.943 }
+  },
+  "rounds": 8,
+  "minutes": 19,
+  "searches": [
+    { "q": "glowing coloured strands swinging round an open ring on black", "found": ["emitters/ring", "templates/ring-sway", "templates/dither-ring", "shades/ring", "templates/ring-ink", "rules/vortexRing"] },
+    { "q": "particles launched round a ring leave their whole paths as a long exposure coloured by age", "found": ["systems/particles", "emitters/ring", "rules/age", "rules/vortexRing", "templates/ring-ink", "rules/morph"] },
+    { "q": "colour along path gradient by arc length strokes", "found": ["systems/strokes", "patterns/gradient", "fields/gradient", "passes/gradientMap", "rules/colorBySpeed", "rules/birthColor"] },
+    { "q": "colorOverLife trail deposit keep paths", "found": ["rules/colorOverLife", "rules/sizeOverLife", "rules/colorRamp", "fields/trailField", "rules/colorBySpeed"] }
+  ],
+  "reused": ["systems/strokes (paths with a colour per point, dots)", "systems/shape (radial ground)", "systems/image (show a layer; flip y for the mirror)", "systems/finish", "passes/blur", "passes/tone", "passes/bloom"],
+  "made": { "templates": ["strand-ring"], "plugins": [] },
+  "source": [],
+  "gaps": [
+    { "tag": "colour-along-path", "need": "generated paths cannot carry a colour per point: collectPaths (lib/engine/strokes.js:1035) builds a generator's paths without `colors`, so neither a generator nor a generator plugin can colour along its paths; explicit `paths` items can (`colors`, one per point), which is how this piece does it (8631 points written by a script). Smallest engine change: pass `colors: p.colors` there (then a plugin generator can do the rest), or a strokes option colorAlong: { stops, by: length | travel }", "points": 4 },
+    { "tag": "strand-flow", "need": "a generator for long-exposure particle paths in a band (emit along a ring or path, a smooth per-path lane across a measured band, loops and inward hooks, heads as dots): today make.mjs in the template does it on the CPU and writes data", "points": 3 }
+  ],
+  "what_helped": "Strokes paths already take a colour per point (`colors`, found by reading strokes.js, not in the manual's Strokes section). ring_profile.py (CPU, in the piece) read the reference per 15 degrees: the band's outer and inner edge, the brightest lit pixels' luma and the hue; fitting the brightness envelope and the band to those tables per sector moved compare from 0.777 to 0.89 in four rounds. The image system's flip y with a shifted rect mirrors a layer at a floor line; a finish system (blur, tone) dims it.",
+  "what_misled": "The researcher's first route (particles with a ring emitter, trailField deposit with decay 1) would lose the colour: a trail field keeps one channel. ring-ink is a generic dust ring, not a start for thin strands. AgX and a 6-level bloom at 0.55 (ring-ink's look) turned the first capture into pastel strands on a milky grey frame: tonemap none and a weak bloom keep the reference's saturated reds and cyans on black.",
+  "notes": "A still: --frames 0. Rounds: 1 milky (bloom, AgX), 2 0.777 (tonemap none, weak bloom), 3 0.754 (colour by the angle travelled, a tight halo too wide), 4 0.837 (half brightness), 5 0.872 (brightness per sector from the profile), 6 0.876 (clear loops), 7 0.892 (band as measured outer edge + inner spread: no dent at the top right), 8 0.890 (redder lower left, stronger floor; kept: closer by eye). The strands are seeded, so the reference's own strays (the magenta strand inside the right side, the red hooks, its loops) are in other places; the right side's white-cyan cores are a little dimmer than the reference's."
+}

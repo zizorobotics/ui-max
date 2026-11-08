@@ -1,0 +1,39 @@
+{
+  "id": "arena-13917008",
+  "lane": "dust-smoke",
+  "bot": "dust-smoke-1",
+  "piece": "sketches/particle-matter/13917008-galaxy-threads",
+  "predicted": { "verdict": "close", "expected": 72 },
+  "reached": {
+    "by_eye": 62,
+    "compare": { "overall": 0.747, "region": 0.396, "ink": 0.99, "cover": 0.984, "detail": 0.488, "scale": 0.56, "motion": 0.23,
+                 "radial": 0.986, "layout": 0.931, "palette": 0.954, "fg": 0.939, "edges": 0.919, "orientation": 0.894, "colour": 0.954, "grain": 0.95 },
+    "measured_over": "all 74 frames (0:74)",
+    "kept_over_higher": "round 4 scored 0.765 but its curl dissolved the arms into regular worm loops by frame 15; the kept version (rounds 7-8) holds arms of tangled threads all loop, closer by eye"
+  },
+  "rounds": 8,
+  "minutes": 55,
+  "searches": [
+    { "q": "spiral galaxy of glowing threads", "found": ["generators/spiral", "fields/curlOf", "shades/soft", "rules/gravityWell", "templates/glitter-lanes"], "verdict": "no galaxy template; generators/spiral is a drawn line" },
+    { "q": "dust orbiting a centre differential rotation arms", "found": ["rules/attract", "rules/orbit", "rules/vortex", "emitters/disc", "plugins/rule/perforate"], "verdict": "orbit (one speed: no shear) and vortex (shears, but winds nothing visible in 74 frames and never slows at the centre)" },
+    { "q": "streak fibres trail additive wisps", "found": ["templates/smoke-fibres", "fields/trailField", "rules/curlFlow", "shades/soft", "templates/ring-ink"], "verdict": "the fibre draw mode and curlFlow carry the threads" },
+    { "q": "spiral arms density wave disc", "found": ["generators/spiral", "emitters/disc", "rules/density", "templates/ring-wave"], "verdict": "nothing lays density in arms" },
+    { "q": "paletteBy spiral pitch arms", "found": ["generators/spiral", "rules/colorBySpeed", "emitters/texture", "rules/birthColor"], "verdict": "the palette lays colour by noise or at random, not wound" }
+  ],
+  "reused": ["templates/ring-ink", "systems/particles", "emitters/disc", "emitters/sphere", "rules/curlFlow", "rules/flicker", "shades/soft", "passes/bloom", "passes/blur", "passes/display"],
+  "made": {
+    "templates": ["particle-matter/galaxy-threads"],
+    "plugins": ["rule/wound-arms"],
+    "inline": ["update rule spin (a rotation curve set as velocity: solid-body core, flat outside)", "update rule plane (a weak spring to the disc plane)", "update rule lit (resets aux.w before flicker)"]
+  },
+  "source": [],
+  "gaps": [
+    { "tag": "filament-texture", "need": "the reference's threads are finer and longer, with bright knots, like a density field advected for a long time; ours are a woven texture of similar wavy fibres (detail 0.49, scale 0.56). A warm-up (advect the population for N steps before frame 0) or a closed-form advection would give the filaments", "points": 6 },
+    { "tag": "spiral-arms", "need": "made: rule/wound-arms (the arms from the first frame); left: the arms' exact layout is noise, not the reference's", "points": 1 },
+    { "tag": "rotation-curve", "need": "orbit and vortex lack a speed profile (solid-body core, flat outside); an inline rule stands in. A `profile` on orbit would do it", "points": 2 },
+    { "tag": "outline", "need": "the reference's disc frays at its edge; ours ends on a clean ellipse (the disc emitter)", "points": 2 }
+  ],
+  "what_helped": "The fibre draw mode with a minimum length: the grains barely move per frame, yet each draws a 4-10 px thread along its motion, so the disc reads as threads. Winding the noise in closed form at birth (the same trick as pre-ageing: run the past backwards analytically) put spiral arms into frame 0, which no simulation of 74 frames could wind. A rotation curve set as velocity instead of the vortex force kept the core full.",
+  "what_misled": "The researcher's systems list (orbit or vortex plus curlFlow): orbit has one speed at every radius (no arms), the vortex force never slows at the centre and empties the core into a ring (round 5), and curlFlow at mix 0.25 dissolves wound arms within 20 frames. The ink estimate for thinner fibres: halving the width cost more ink than the formula predicted (round 5 went to 0.66x).",
+  "notes": "No stand-ins (a render). Frames that matter: all; frame 0 is smoother than the rest because the tangle needs a few frames to form. The rotation sense was set from the trace's spiral (+0.13, arms counter-clockwise going out: a clockwise disc), as its rotation measure had consistency 0."
+}

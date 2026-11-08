@@ -1,0 +1,20 @@
+{
+  "name": "wound-arms-example",
+  "width": 480, "height": 270, "fps": 20, "loop": 40, "seed": 5,
+  "background": "#020814",
+  "plugins": ["rule/wound-arms"],
+  "camera": { "dolly": { "from": [0, 1.6, 1.4], "to": [0, 1.6, 1.4], "target": [0, 0, 0] }, "fov": 40 },
+  "systems": {
+    "disc": {
+      "type": "particles", "capacity": 700000, "size": 0.25, "screenSpace": true, "blend": "additive", "shade": "soft",
+      "mode": "streak", "streak": { "shutter": 1, "min": 3, "max": 8 },
+      "emitters": [{ "shape": "disc", "radius": 1, "axis": [0, 1, 0], "emit": 600000, "life": [1000, 1000], "color": [0.012, 0.02, 0.05, 1] }],
+      "rules": [
+        { "rule": "woundArms", "axis": [0, -1, 0], "wind": 2.2, "floor": 0.08, "fall": 0.5, "thick": 0.02, "gain": 1.4 },
+        { "rule": "orbit", "axis": [0, -1, 0], "speed": 0.05, "stiffness": 2 }
+      ]
+    }
+  },
+  "post": [["bloom", { "threshold": 0.6, "strength": 0.3 }]],
+  "display": { "tonemap": "aces", "exposure": 1.1 }
+}

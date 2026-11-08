@@ -1,0 +1,43 @@
+{
+  "id": "arena-19237636",
+  "lane": "dust-smoke",
+  "bot": "dust-smoke-1",
+  "piece": "sketches/particle-matter/19237636-glitter-stream",
+  "predicted": { "verdict": "close", "expected": 65 },
+  "reached": {
+    "by_eye": 56,
+    "compare": { "overall": 0.793, "region": 0.435, "ink": 0.884, "cover": 0.959, "detail": 0.915, "scale": 0.873, "motion": 0.893,
+                 "radial": 0.903, "layout": 0.804, "palette": 0.867, "fg": 0.741, "edges": 0.835, "orientation": 0.901, "colour": 0.88, "grain": 0.762 },
+    "measured_over": "frames 0-57 of 59 (--frames 0:58; the range end is exclusive)"
+  },
+  "rounds": 6,
+  "minutes": 70,
+  "searches": [
+    { "q": "glittering particle stream tapering to a tip", "found": ["systems/particles", "emitters/torus", "passes/stipple", "templates/toner-mailer (unrelated)"], "verdict": "nothing for a stream converging to a point" },
+    { "q": "swarm attracted to a moving point sweep", "found": ["emitters/point", "shades/point", "rules/attract", "rules/vortex", "rules/orbit"], "verdict": "atoms only; no path or lane following" },
+    { "q": "glyphs decode scrambled letters", "found": ["systems/glyphs", "templates/letters-yep-okay", "generators/text", "systems/text3d"], "verdict": "no decode motion; generators/text with trim writes letters on" },
+    { "q": "bokeh glint sparkle", "found": ["passes/glint", "shades/glow"], "verdict": "used glint" },
+    { "q": "list --vibe \"dust & smoke\"", "found": ["templates/ring-ink", "templates/smoke-fibres", "templates/smoke-rings-lit", "templates/smoke-ball", "templates/physarum", "plugins/rule/sway"], "verdict": "no template of this look; ring-ink is the additive-glitter start" }
+  ],
+  "reused": ["templates/ring-ink", "systems/particles", "emitters/point", "emitters/box", "rules/wind", "rules/drag", "rules/fadeInOut", "rules/flicker", "shades/point", "shades/soft", "systems/shader", "systems/strokes", "generators/text", "passes/glint", "passes/silver", "passes/display"],
+  "made": {
+    "templates": ["particle-matter/glitter-lanes"],
+    "plugins": [],
+    "inline": ["emit rule preage (the frame-0 population placed analytically along its drag-and-wind path, so the stream is formed at frame 0)", "post rule lanes (each grain kept on its band's lane: a bundle from the head that peels into eight lanes at a knee, with clumping and strays)", "update rule gain"]
+  },
+  "source": [
+    "reference: the title's ten letter boxes measured with tools/boxes.py on frame 50 (each letter written on its own box)",
+    "reference: the eight band levels, knee positions and the head point read off the reference's time-averaged image (column colour profiles), not traced pixels",
+    "reference: the title text 'LOU LLOBELL' transcribed"
+  ],
+  "gaps": [
+    { "tag": "follow-lanes", "need": "spline-following particles: each grain kept on one of several drawn guide curves with its own offset, drifting along it (X-Particles' follow spline); here an inline parametric lanes rule (bundle, knee, slope) stands in", "points": 6 },
+    { "tag": "stream-sculpt", "need": "the stream is a 3D ribbon with a belly that bulges toward the viewer and folds; ours is a flat 2D fan of lanes, so the lower sweep reads as a diagonal edge", "points": 5 },
+    { "tag": "tip-threads", "need": "the head's converging threads and three flares: fast grains as fibres while slow grains stay crisp one-pixel points (streak dots are Gaussian-soft); would need a second streak system sharing the lanes rule", "points": 3 },
+    { "tag": "type-decode", "need": "the title assembles from fragments (bottom bars and arcs first); a strokes trim write-on stands in", "points": 2 },
+    { "tag": "typeface-missing", "need": "a thin geometric sans (Century Gothic-like); the architect pen on measured boxes stands in", "points": 1 }
+  ],
+  "what_helped": "The time-averaged image and its column colour profiles: compare.py's region map is built on averages, and the reference's stream is nearly stationary, so band levels read off the average placed the lanes. Switching the grains from streak mode to mode point (crisp one-pixel sparkles like the gif's) lifted detail 0.44 to 0.91, scale 0.35 to 0.98 and edges 0.56 to 0.90 in one round. Pre-ageing the frame-0 population analytically (drag plus wind has a closed form) made the stream stationary from frame 0. A short-lived extra emitter on the main lane filled the bright bend without changing the long lanes.",
+  "what_misled": "The researcher's process (a swarm attracted toward a driven tip point): the trace's motion is -1 px/frame, the glitter drifts LEFT away from the tip, so the head throws grains back and they brake, not converge. Streak mode at frame 0 with a post-phase reposition draws the emit-to-lane jump as max-length fibres (frame 0 blew out white). Additive blending ignores colour alpha (intensity must be in rgb or aux.w), and the brightness rule sets aux.w instead of multiplying. ACES crushes added background grain about 3.6x near black, so the sky noise needed 0.03 linear to reach the gif's grain.",
+  "notes": "No stand-ins (no photograph in the reference). Every frame matters equally (the stream is stationary; the title writes on from frame 8 to 34). The lanes rule and preage rule are inline in the piece and in the template; a general follow-lanes plugin (lanes as drawn curves) is the next step if another reference needs it (the sand hook arena-5630819 is the likely one). Box overrun: 6 rounds in about 70 minutes, the first reference of the batch, a good part of it reading the engine's emit and streak code."
+}

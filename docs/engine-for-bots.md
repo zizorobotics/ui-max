@@ -20,7 +20,9 @@ derive from; code is the escape hatch. Both run, capture, inspect and compress t
    dot/blob statistics, motion per frame (`motion_type`: still | rotate | translate | pulse | flicker | flow), the
    measures below, then `hints` in the foundation's words and `vibe_guess` (top three, `confidence` high or low). Read it
    before writing a line, and look at the reference itself: hints and the vibe guess are suggestions (letters are not
-   measured). Pixel art: `python tools/pixelgrid.py arena-<id>` prints the art pixels, row runs and sprites with origins.
+   measured). On a captioned figure the `staves` hint reads the caption's lines as a staff: ignore it there (on a real score it
+   is the clue that the grey is staff lines). A gif's `frames/` folder holds about 13 samples across the loop, not its first
+   frames in order: to measure frame by frame, extract the gif's own frames first. Pixel art: `python tools/pixelgrid.py arena-<id>` prints the art pixels, row runs and sprites with origins.
    Flat pieces: `python tools/boxes.py arena-<id> boxes [x0 y0 x1 y1]` prints every mark's sub-pixel ink box (for a glyph
    `box` or a shape `rect`), `line h|v <pos> <a> <b>` the sub-pixel edges along a row or column, `colours` the exact
    colours. A gif's `timing` (durations, held frames, where each gif frame starts) is in the trace too. Handwriting:
@@ -29,7 +31,7 @@ derive from; code is the escape hatch. Both run, capture, inspect and compress t
 2. Write the piece as a **process** that produces the look (a sprinkler on a turntable, toner on a drum,
    slime mould on agar), not a formula that paints it. Keep irregularities. Messy art, clean engine.
 3. `node tools/capture.mjs sketches/<family>/<piece> --frames 0:12` → `renders/frame_*.png` + `render.gif`, on the GPU.
-   Consecutive frames give the comparer motion; add spot frames (`--frames 0:12,60,150`) for the rest of the loop.
+   `a:b` is end-exclusive: `0:12` is frames 0–11, twelve frames (a 59-frame gif is `0:59`). Consecutive frames give the comparer motion; add spot frames (`--frames 0:12,60,150`) for the rest of the loop.
    A capture with shader or GPU errors fails (non-zero exit) instead of leaving blank frames.
 4. `node tools/inspect.mjs sketches/<family>/<piece> --frame 60` → every pass of the frame as a PNG with statistics;
    `--stats` for numbers only; `--describe` prints the piece as data; `--rules` lists the vocabulary.
@@ -130,12 +132,18 @@ the reference's whole length (`node tools/recipes.mjs verify` re-measures; a cod
 - **signal & glitch**: `noise-smear` (0.784, 65: smear streaks with torn seams), `noise-drag` (0.757, 50). `drag` (random,
   mean, strands; tears), `gradientMap` palettes (thermal, ironbow, nightvision …), `vhs`, `glitch`, `crt`, `scanlines`.
   Pixel sorting is still missing (strands stretch pixels, they don't sort them).
-- **dust & smoke**: `smoke-fibres` (0.715, 55: the rings piece as fibrous lit dust), `smoke-rings-lit` (0.698, 50: the
-  same choreography as folded grey sheets), `smoke-ball` (0.681, 40), `ring-ink`, `physarum`. Particles with curl and
+- **dust & smoke**: `smoke-fibres` (0.715, 55: the rings piece as fibrous lit dust), `smoke-holes` (0.771: the same torn into
+  rows of holes by `rule/perforate`, the lamp's brightness keyed off the reference), `smoke-rings-lit` (0.698, 50: the
+  same choreography as folded grey sheets), `glitter-lanes` (0.793: crisp one-pixel glitter thrown out of a head point into
+  lanes, pre-aged so the stream is there at frame 0), `galaxy-threads` (0.747: a disc of streak fibres with arms wound at
+  birth by `rule/wound-arms`), `smoke-ball` (0.681, 40), `ring-ink`, `physarum`. Particles with curl and
   drag; for smoke `sort: "depth"`, `blend: "premultiplied"`, `shade: "smoke"` and a `shadow`; for dust you can see grain
   in, `mode: "streak"` with the shadow's `grain` and `thin` and a birth density by noise; `vortexRing`, `morph`,
-  `contain`; `deposit` into trail fields. The cap: choreography (curtains, sheets torn into holes, a mass that grows),
-  not the material.
+  `contain`; `deposit` into trail fields. The engine has no warm-up and a capture starts at frame 0, so apply the past in
+  closed form at birth (an emit rule: pre-age a stream along its drag and wind, wind a disc's noise by its rotation). For a
+  nearly stationary reference, compare's region map is built on time averages: place the composition against the
+  reference's mean image and its column profiles before any single frame. The cap: choreography (curtains, a mass that
+  grows, a fuzzy volume rather than crisp folded sheets), not the material.
 - **colour bloom**: `orb-bleed` (0.923, a hand shader, 70), `chemigram-run` (0.846: one circle and one `paper` step). Per-ink
   `run`, `front`, `spread`, `bleed`, `density`; solve the dye colours from three sampled points. Soft orbs and blurred
   colour fields as data: `shape` with `feather`, radial or distance gradients in OKLab, `blend: "multiply"`.
@@ -192,8 +200,10 @@ runDocumentAt(new URL('piece.json', import.meta.url));   // also loads "file:…
 - Particle options in a document, beyond the example: `shade` soft | disc | glow | ring | square | point, or a custom WGSL
   `fn shade(…)` string; `size` in world units (`screenSpace: true`: a pixel half-width); `blend` additive | alpha | premultiplied
   | max; `sort: "depth"` with `blend: "premultiplied"` is the smoke setup (back to front). The stock shades multiply alpha by
-  brightness (`aux.w`), so a darker particle is also more transparent. Emit-phase rules see the emitter's randoms `r`, which
-  correlate with position: hash the position for independent randoms.
+  brightness (`aux.w`), so a darker particle is also more transparent; with `blend: "additive"` alpha does nothing (source one,
+  destination one), so the intensity must be in the colour or in `aux.w`. `rules/brightness` sets `aux.w` (it does not
+  multiply), and `flicker` multiplies it every frame without a reset: set the light each frame before flicker. Emit-phase rules
+  see the emitter's randoms `r`, which correlate with position: hash the position for independent randoms.
 - An inline rule's top-level keys override its `params` and take drivers like any rule:
   `{ "id": "hold", "rule": { "phase": "post", "params": { "radius": 1 }, "wgsl": "…" }, "radius": { "driver": "keys", … } }`.
 - Systems draw in document order (later over earlier). `"into": "name"` (particles: `"draw": { "into": "name" }`) draws
@@ -219,7 +229,9 @@ runDocumentAt(new URL('piece.json', import.meta.url));   // also loads "file:…
 - Match the reference's timing: `fps` may be fractional (12.5 for an 80 ms gif), so motion numbers compare. A gif that holds a
   frame (a 5 s poster, then 100 ms frames) plays at 1000 / its median duration with the loop its total; compare.py pairs the
   captured frames with the gif's in order, so capture the frame where each gif frame starts: the trace's hint gives the list
-  (`--frames 0,50:64`), and `recipes.mjs verify` uses it.
+  (`--frames 0,50:64`), and `recipes.mjs verify` uses it. When a capture is capped short of a long gif (120 frames of 201),
+  compare's sheet samples each sequence over its own length, so its panels show different moments; the metrics pair frames
+  by index and stay right.
 - Derive: `node -e` or a bot script with `import { derive } from 'lib/engine/paths.js'`:
   `derive(doc, { 'systems.ink.emitters[0].shape': 'torus', 'systems.ink.rules[0].strength': 2 }, { name: 'ring-torus' })`
   returns a new document with `derivedFrom` recorded. `listPaths(doc)` lists every editable value.
@@ -533,7 +545,9 @@ lines.set({ each: { offset: (i, n, t) => [0, 6 * Math.sin(TAU * (t.phase - i / n
 - In a document: `{ "type": "strokes", "paths": […], "svg": […], "generate": […], "dots": […], "width": "$weight", "trim": [0, { "driver": "keys", … }] }`
   (`recipes/score-diagram/four-elements.json`, `recipes/line-geometry/ring-wave.json` and `recipes/score-diagram/fan-notes.json` are
   complete ones). Pixel space by default; `space: 'world'` takes [x, y, z(, pressure)], projected every frame with the width still in
-  pixels (noir wireframes); `transform` turns it; `occlude: true` hides it behind nearer surfaces.
+  pixels (noir wireframes); `transform` turns it; `occlude: true` hides it behind nearer surfaces. A path item takes a colour per
+  point (`{ "points": [[x, y], …], "colors": ["#…", …] }`: colour along the stroke, as `strand-ring` does); generated paths
+  drop them (`collectPaths` builds a generator's paths without `colors`), so a generator cannot yet colour along its paths.
 - **Every path moves on its own, live** (one system for twenty rings, a fan, a row of letters): `offset` [dx, dy], `rotate` (deg),
   `scale`, `origin`, `width`, `opacity`, `trim` [from, to], `color` on any item (`paths[k]`, `svg[k]`, `generate[k]`, `dots[k]`), or for
   every path in `each`. A formula is evaluated once per path: `"each": { "offset": ["=7 * cos(TAU * (phase - 0.25 - 0.55 * i / n))", 0] }`.
@@ -916,7 +930,9 @@ brush.render(graph, { target: hdr, depth: graph.depthTexture('z'), mask: inkHand
     glyph's distance field, and with a `box` the fit shrinks by 2 × grow so the grown ink still fills the measured box (measure
     a stem, grow by half the difference). The field's reach follows the fit, so a 400 px face fitted to a 40 px box grows as far
     as a 40 px one (up to 128 atlas px; a driver on grow rebuilds the field a few times as it outgrows it). Canvas's ink box
-    runs a pixel or so wide on some faces (Arial Black), so a plain fit can sit that much inside the box; grow keeps that offset;
+    runs a pixel or so wide on some faces (Arial Black), so a plain fit can sit that much inside the box; grow keeps that offset.
+    Tiny type breaks: a 6 px label from a 40 px font loses its thin strokes (S+1 came out S-·); `grow` 0.2 at a lower opacity
+    (about 0.7) keeps it legible;
   - `{ "type": "text3d", "text": "HAVOK", "font": "…", "material": { "preset": "chrome" }, "env": { "preset": "chrome90s" } }`,
     with `"mask": "@logo"` (an image) or `"mask": "@ink"` (a layer drawn earlier in the document).
   - Complete ones: `recipes/chrome-logo/interference.json`, `recipes/editorial-poster/talk-normal.json`, `sketches/demo/letters-doc`.
@@ -983,8 +999,9 @@ brush.render(graph, { target: hdr, depth: graph.depthTexture('z'), mask: inkHand
 ## The finishing kit (`post.*`), each `(graph, src, params) → handle`
 `tone` · `onebit` · `silver` (film grain as developing crystals) · `blur` (`radius` 1 ≈ a gaussian of sigma 1.64 px, `passes`
 repeats it; below 0.3 it is not linear (0.17 measured σ 0.69 on a pixel edge) and it blurs linear light, which thins a
-display-space edge again: a screen capture's softness is 0.2–0.3; for flat pieces soften in the compositor in display
-values) · `bloom` · `dither` · `halftone` · `xerox`
+display-space edge again: a screen capture's softness is 0.2–0.3; for flat pieces soften in display values with a small shader
+after the layer, as `recipes/score-diagram/figure-screenshot/soften.wgsl` and kunst-tunnels' `cut.wgsl` do: `blur` writes alpha 1,
+so a `finish` system cannot soften one layer, `library/notes/passes/blur.md`) · `bloom` · `dither` · `halftone` · `xerox`
 (toner on a drum; `space`) · `copyGeneration` (the enlarged photocopy of a copy) · `crt` · `lens` · `fxaa` · `grade` · `sharpen` ·
 `pixelate` · `posterize` · `threshold` (`space`) · `scanlines` ·
 `vhs` · `glitch` · `glint` (a star filter on highlights: `threshold`, `points` 4/6/8, `length`, `angle`) · `amiga` (a 4-bit or listed

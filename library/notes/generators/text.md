@@ -1,0 +1,20 @@
+# text: many turned labels, and a captured hand's broken letters (paper-ink-1, 2026-11-08)
+
+Two tricks from arena-6854185 (the 1957 Disney chart: 47 phrases lettered along arrows at every angle).
+
+1. **Measuring turned phrases fast.** `sketches/score-diagram/6854185-disney-chart/measure.py` reads `phrases.json`
+   (`{ "text", "from": [x, y], "to": [x, y] }`, the run's first and last letter read off a gridded crop by eye, a few px is
+   enough) and snaps each phrase to the lettering marks (ink components under 15 px) in a corridor along from → to: their
+   principal axis gives the `angle`, their corners projected on it give the **unturned** box centred where the phrase sits,
+   exactly what a `text` item takes with `box` + `angle`. 47 phrases took ~5 minutes; a numbered sheet shows every box.
+   Keep the box height fixed at the hand's cap + pen (12.4 px here) and the measured length: marks from crossing arrows
+   inflate the measured height. Set `from` → `to` in reading order (a label read bottom to top runs from the bottom).
+2. **A captured hand with broken letters.** `hands/tests/disney-chart.json` writes F as L, V as C, I and J as specks, K and
+   L as fragments, N as H under a heavy pen, and '.' / '-' as raised dashes. Copy the hand into the piece and delete those
+   entries from `letters`: the base style, set to the hand's own lines, writes them, and the rest stays the writer's
+   (`build.py` there does it). Title lettering at 18-27 px cap wants pen 2.6-3.3 (4.2 for the bold TV); heavier closes the
+   counters of A and R.
+
+Arrowheads on traced lines: the ink that survives a 3 × 3 erosion of a 2 px pen is mostly heads, but thick letter parts
+survive too; drop blobs inside any phrase box before laying heads (round 8 of that piece laid false heads along
+FEEDS RECORD… and PUBLICIZES…).

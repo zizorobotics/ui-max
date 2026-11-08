@@ -1,5 +1,5 @@
 {
- "built": "2026-11-07T20:27:21.284Z",
+ "built": "2026-11-08T08:49:19.194Z",
  "vibes": [
   "noir line",
   "paper & ink",
@@ -34,9 +34,9 @@
  ],
  "counts": {
   "atoms": 170,
-  "templates": 35,
-  "plugins": 1,
-  "bot-made": 0
+  "templates": 41,
+  "plugins": 4,
+  "bot-made": 9
  },
  "entries": [
   {
@@ -95,8 +95,13 @@
    "importance": "core",
    "importanceFrom": "curated",
    "when": "Nearly every particle piece: exponential slowing so flows settle instead of flying off; k 0.3-1 per second.",
-   "uses": 10,
+   "uses": 15,
    "usedBy": [
+    {
+     "name": "glitter-lanes",
+     "kind": "template",
+     "file": "recipes/particle-matter/glitter-lanes.json"
+    },
     {
      "name": "smoke-ball",
      "kind": "template",
@@ -106,6 +111,11 @@
      "name": "smoke-fibres",
      "kind": "template",
      "file": "recipes/particle-matter/smoke-fibres.json"
+    },
+    {
+     "name": "smoke-holes",
+     "kind": "template",
+     "file": "recipes/particle-matter/smoke-holes.json"
     },
     {
      "name": "smoke-rings-lit",
@@ -138,9 +148,24 @@
      "file": "sketches/demo/smoke-shadow/sketch.js"
     },
     {
+     "name": "19237636-glitter-stream",
+     "kind": "piece",
+     "file": "sketches/particle-matter/19237636-glitter-stream/piece.json"
+    },
+    {
+     "name": "27848686-smoke-holes",
+     "kind": "piece",
+     "file": "sketches/particle-matter/27848686-smoke-holes/piece.json"
+    },
+    {
      "name": "_template",
      "kind": "piece",
      "file": "sketches/_template/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/rule/perforate/example/piece.json"
     },
     {
      "name": "example",
@@ -149,7 +174,7 @@
     }
    ],
    "usageVibes": {
-    "dust & smoke": 4
+    "dust & smoke": 7
    },
    "notes": null
   },
@@ -180,13 +205,26 @@
    "vibes": [
     "dust & smoke"
    ],
-   "vibesFrom": "curated",
+   "vibesFrom": "curated + usage",
    "importance": "common",
    "importanceFrom": "curated",
    "when": "A steady push with noise gusts: smoke leaning one way, dust streaming across the frame.",
-   "uses": 0,
-   "usedBy": [],
-   "usageVibes": {},
+   "uses": 2,
+   "usedBy": [
+    {
+     "name": "glitter-lanes",
+     "kind": "template",
+     "file": "recipes/particle-matter/glitter-lanes.json"
+    },
+    {
+     "name": "19237636-glitter-stream",
+     "kind": "piece",
+     "file": "sketches/particle-matter/19237636-glitter-stream/piece.json"
+    }
+   ],
+   "usageVibes": {
+    "dust & smoke": 1
+   },
    "notes": null
   },
   {
@@ -260,8 +298,13 @@
    "importance": "core",
    "importanceFrom": "curated",
    "when": "Steer velocity toward a curl field each frame (the particle-field look); the smoke recipes comb their fibres with it.",
-   "uses": 9,
+   "uses": 14,
    "usedBy": [
+    {
+     "name": "galaxy-threads",
+     "kind": "template",
+     "file": "recipes/particle-matter/galaxy-threads.json"
+    },
     {
      "name": "smoke-ball",
      "kind": "template",
@@ -271,6 +314,11 @@
      "name": "smoke-fibres",
      "kind": "template",
      "file": "recipes/particle-matter/smoke-fibres.json"
+    },
+    {
+     "name": "smoke-holes",
+     "kind": "template",
+     "file": "recipes/particle-matter/smoke-holes.json"
     },
     {
      "name": "smoke-rings-lit",
@@ -303,13 +351,28 @@
      "file": "sketches/demo/smoke-shadow/sketch.js"
     },
     {
+     "name": "13917008-galaxy-threads",
+     "kind": "piece",
+     "file": "sketches/particle-matter/13917008-galaxy-threads/piece.json"
+    },
+    {
+     "name": "27848686-smoke-holes",
+     "kind": "piece",
+     "file": "sketches/particle-matter/27848686-smoke-holes/piece.json"
+    },
+    {
      "name": "_template",
      "kind": "piece",
      "file": "sketches/_template/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/rule/perforate/example/piece.json"
     }
    ],
    "usageVibes": {
-    "dust & smoke": 4
+    "dust & smoke": 7
    },
    "notes": null
   },
@@ -354,12 +417,17 @@
    "importance": "common",
    "importanceFrom": "curated",
    "when": "A smoke ring: fluid through a ring and back round it; drive center through a mass to roll it into a donut.",
-   "uses": 5,
+   "uses": 7,
    "usedBy": [
     {
      "name": "smoke-fibres",
      "kind": "template",
      "file": "recipes/particle-matter/smoke-fibres.json"
+    },
+    {
+     "name": "smoke-holes",
+     "kind": "template",
+     "file": "recipes/particle-matter/smoke-holes.json"
     },
     {
      "name": "smoke-rings-lit",
@@ -380,10 +448,15 @@
      "name": "smoke-shadow",
      "kind": "code",
      "file": "sketches/demo/smoke-shadow/sketch.js"
+    },
+    {
+     "name": "27848686-smoke-holes",
+     "kind": "piece",
+     "file": "sketches/particle-matter/27848686-smoke-holes/piece.json"
     }
    ],
    "usageVibes": {
-    "dust & smoke": 2
+    "dust & smoke": 4
    },
    "notes": null
   },
@@ -440,12 +513,17 @@
    "importance": "common",
    "importanceFrom": "curated",
    "when": "A per-particle random walk; small strengths break up banding in dense dust (the smoke recipes use it).",
-   "uses": 4,
+   "uses": 6,
    "usedBy": [
     {
      "name": "smoke-fibres",
      "kind": "template",
      "file": "recipes/particle-matter/smoke-fibres.json"
+    },
+    {
+     "name": "smoke-holes",
+     "kind": "template",
+     "file": "recipes/particle-matter/smoke-holes.json"
     },
     {
      "name": "smoke-rings-lit",
@@ -461,10 +539,15 @@
      "name": "smoke-recalib",
      "kind": "piece",
      "file": "sketches/demo/smoke-recalib/piece.json"
+    },
+    {
+     "name": "27848686-smoke-holes",
+     "kind": "piece",
+     "file": "sketches/particle-matter/27848686-smoke-holes/piece.json"
     }
    ],
    "usageVibes": {
-    "dust & smoke": 2
+    "dust & smoke": 4
    },
    "notes": null
   },
@@ -627,7 +710,7 @@
    "uses": 0,
    "usedBy": [],
    "usageVibes": {},
-   "notes": null
+   "notes": "# vortex and orbit for a turning disc (a galaxy, a whirlpool seen from above) (dust-smoke-1, 2026-11-08)\n\nFound building `recipes/particle-matter/galaxy-threads.json` (arena-13917008).\n\n- `vortex` is a force whose weight `1 − r / radius` is largest at the centre: with drag its terminal speed does not fall to\n  zero there, so the angular speed grows without bound near the axis and the inner grains are flung out: the core empties\n  into a ring within a loop. `orbit` has one speed at every radius, so it shears nothing (no arms ever wind).\n- For a disc, set the velocity from a rotation curve instead, solid-body inside and flat outside:\n  `p.vel = cross(a, rad / r) * (V * r / sqrt(r² + rc²)) + a * dot(p.vel, a)` as an inline update rule (`spin` in the\n  template), then let `curlFlow` (which mixes velocity, it does not accumulate) tangle it. A `curl` force on top of that\n  keeps adding: use `curlFlow` with a small `mix` (0.1–0.15) or the tangles dissolve any arms within 20 frames.\n- Arms that must be there from frame 0: `plugins/rule/wound-arms` winds the birth density in closed form; its `wind` > 0\n  trails a disc that turns right-handed about its `axis`, the sense `vortex`, `orbit` and the rule above use.\n"
   },
   {
    "id": "rules/orbit",
@@ -664,8 +747,14 @@
    "importance": "common",
    "importanceFrom": "curated",
    "when": "Keep particles circling a point at a set speed: slow drift rings, orbiting point clouds.",
-   "uses": 0,
-   "usedBy": [],
+   "uses": 1,
+   "usedBy": [
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/rule/wound-arms/example/piece.json"
+    }
+   ],
    "usageVibes": {},
    "notes": null
   },
@@ -774,12 +863,17 @@
    "importance": "common",
    "importanceFrom": "curated",
    "when": "A soft ellipsoid wall for a dust mass (the smoke recipes); use instead of attract when the cloud must keep its shape.",
-   "uses": 5,
+   "uses": 7,
    "usedBy": [
     {
      "name": "smoke-fibres",
      "kind": "template",
      "file": "recipes/particle-matter/smoke-fibres.json"
+    },
+    {
+     "name": "smoke-holes",
+     "kind": "template",
+     "file": "recipes/particle-matter/smoke-holes.json"
     },
     {
      "name": "smoke-rings-lit",
@@ -800,10 +894,15 @@
      "name": "smoke-shadow",
      "kind": "code",
      "file": "sketches/demo/smoke-shadow/sketch.js"
+    },
+    {
+     "name": "27848686-smoke-holes",
+     "kind": "piece",
+     "file": "sketches/particle-matter/27848686-smoke-holes/piece.json"
     }
    ],
    "usageVibes": {
-    "dust & smoke": 2
+    "dust & smoke": 4
    },
    "notes": null
   },
@@ -1132,12 +1231,17 @@
    "importance": "common",
    "importanceFrom": "curated",
    "when": "Pull a cloud onto a sphere, box, torus, capsule, cylinder or ellipsoid, or blend along a list of them (drive blend).",
-   "uses": 5,
+   "uses": 7,
    "usedBy": [
     {
      "name": "smoke-fibres",
      "kind": "template",
      "file": "recipes/particle-matter/smoke-fibres.json"
+    },
+    {
+     "name": "smoke-holes",
+     "kind": "template",
+     "file": "recipes/particle-matter/smoke-holes.json"
     },
     {
      "name": "smoke-rings-lit",
@@ -1158,10 +1262,15 @@
      "name": "smoke-shadow",
      "kind": "code",
      "file": "sketches/demo/smoke-shadow/sketch.js"
+    },
+    {
+     "name": "27848686-smoke-holes",
+     "kind": "piece",
+     "file": "sketches/particle-matter/27848686-smoke-holes/piece.json"
     }
    ],
    "usageVibes": {
-    "dust & smoke": 2
+    "dust & smoke": 4
    },
    "notes": null
   },
@@ -1480,12 +1589,22 @@
    "importance": "common",
    "importanceFrom": "curated",
    "when": "Fade in and out over life so emitted particles never pop (ring-ink and the template use it).",
-   "uses": 2,
+   "uses": 4,
    "usedBy": [
+    {
+     "name": "glitter-lanes",
+     "kind": "template",
+     "file": "recipes/particle-matter/glitter-lanes.json"
+    },
     {
      "name": "ring-ink",
      "kind": "template",
      "file": "recipes/particles/ring-ink.json"
+    },
+    {
+     "name": "19237636-glitter-stream",
+     "kind": "piece",
+     "file": "sketches/particle-matter/19237636-glitter-stream/piece.json"
     },
     {
      "name": "_template",
@@ -1494,7 +1613,7 @@
     }
    ],
    "usageVibes": {
-    "dust & smoke": 1
+    "dust & smoke": 2
    },
    "notes": null
   },
@@ -1505,7 +1624,7 @@
    "name": "brightness",
    "origin": "foundation",
    "title": "brightness",
-   "doc": "constant brightness multiplier (aux.w)",
+   "doc": "sets aux.w, the brightness (1 = full), to a constant",
    "phase": "update",
    "params": {
     "value": 1
@@ -1546,14 +1665,37 @@
    "vibes": [
     "dust & smoke"
    ],
-   "vibesFrom": "curated",
+   "vibesFrom": "curated + usage",
    "importance": "niche",
    "importanceFrom": "curated",
    "when": "Per-particle brightness flicker: candles, sparks, phosphor dots.",
-   "uses": 0,
-   "usedBy": [],
-   "usageVibes": {},
-   "notes": null
+   "uses": 4,
+   "usedBy": [
+    {
+     "name": "galaxy-threads",
+     "kind": "template",
+     "file": "recipes/particle-matter/galaxy-threads.json"
+    },
+    {
+     "name": "glitter-lanes",
+     "kind": "template",
+     "file": "recipes/particle-matter/glitter-lanes.json"
+    },
+    {
+     "name": "13917008-galaxy-threads",
+     "kind": "piece",
+     "file": "sketches/particle-matter/13917008-galaxy-threads/piece.json"
+    },
+    {
+     "name": "19237636-glitter-stream",
+     "kind": "piece",
+     "file": "sketches/particle-matter/19237636-glitter-stream/piece.json"
+    }
+   ],
+   "usageVibes": {
+    "dust & smoke": 2
+   },
+   "notes": "# flicker: it compounds unless something resets aux.w every frame (dust-smoke-1, 2026-11-08)\n\n`flicker` multiplies `p.aux.w` (`p.aux.w *= 1 − amount · (0.5 + 0.5 sin(…))`). It does not set it. In a system where no\nearlier rule writes `aux.w` each frame (`fadeInOut` and `brightness` do; an emitter only sets it at birth), every frame\nmultiplies the last frame's value again and the dust fades to black within a few dozen frames.\n\nPut a reset before it: `{ \"id\": \"lit\", \"rule\": { \"phase\": \"update\", \"params\": { \"v\": 1 }, \"wgsl\": \"p.aux.w = R.v;\" } }`,\nthen `{ \"rule\": \"flicker\", … }` (`recipes/particle-matter/galaxy-threads.json`), or put `fadeInOut` first\n(`recipes/particle-matter/glitter-lanes.json`). The same holds for any inline rule that scales `aux.w`.\n"
   },
   {
    "id": "rules/kill",
@@ -2071,13 +2213,16 @@
    "vibes": [
     "dust & smoke",
     "chrome & bevel",
-    "flat editorial"
+    "flat editorial",
+    "noir line",
+    "colour bloom",
+    "paper & ink"
    ],
    "vibesFrom": "curated + usage",
    "importance": "common",
    "importanceFrom": "curated",
    "when": "A box with full edge sizes and optional round for morph: the smoke recipes blend sphere to box.",
-   "uses": 7,
+   "uses": 11,
    "usedBy": [
     {
      "name": "letters-possessed",
@@ -2093,6 +2238,16 @@
      "name": "kunst-tunnels",
      "kind": "template",
      "file": "recipes/editorial-poster/kunst-tunnels.json"
+    },
+    {
+     "name": "strand-ring",
+     "kind": "template",
+     "file": "recipes/particle-matter/strand-ring.json"
+    },
+    {
+     "name": "figure-screenshot",
+     "kind": "template",
+     "file": "recipes/score-diagram/figure-screenshot.json"
     },
     {
      "name": "chrome-bevel-32412052",
@@ -2113,11 +2268,24 @@
      "name": "systems-shapes",
      "kind": "piece",
      "file": "sketches/demo/systems-shapes/piece.json"
+    },
+    {
+     "name": "14255254-strand-ring",
+     "kind": "piece",
+     "file": "sketches/particle-matter/14255254-strand-ring/piece.json"
+    },
+    {
+     "name": "1205181-nested-scales",
+     "kind": "piece",
+     "file": "sketches/score-diagram/1205181-nested-scales/piece.json"
     }
    ],
    "usageVibes": {
     "chrome & bevel": 3,
-    "flat editorial": 1
+    "flat editorial": 1,
+    "noir line": 1,
+    "colour bloom": 1,
+    "paper & ink": 1
    },
    "notes": null
   },
@@ -2280,13 +2448,26 @@
    "vibes": [
     "dust & smoke"
    ],
-   "vibesFrom": "curated",
+   "vibesFrom": "curated + usage",
    "importance": "common",
    "importanceFrom": "curated",
    "when": "All births at one point: a jet, a fountain, a spark source; give it velocity direction and spread.",
-   "uses": 0,
-   "usedBy": [],
-   "usageVibes": {},
+   "uses": 2,
+   "usedBy": [
+    {
+     "name": "glitter-lanes",
+     "kind": "template",
+     "file": "recipes/particle-matter/glitter-lanes.json"
+    },
+    {
+     "name": "19237636-glitter-stream",
+     "kind": "piece",
+     "file": "sketches/particle-matter/19237636-glitter-stream/piece.json"
+    }
+   ],
+   "usageVibes": {
+    "dust & smoke": 1
+   },
    "notes": null
   },
   {
@@ -2348,8 +2529,13 @@
    "importance": "core",
    "importanceFrom": "curated",
    "when": "A filled ball of births: the smoke recipes start every dust mass here.",
-   "uses": 7,
+   "uses": 11,
    "usedBy": [
+    {
+     "name": "galaxy-threads",
+     "kind": "template",
+     "file": "recipes/particle-matter/galaxy-threads.json"
+    },
     {
      "name": "smoke-ball",
      "kind": "template",
@@ -2359,6 +2545,11 @@
      "name": "smoke-fibres",
      "kind": "template",
      "file": "recipes/particle-matter/smoke-fibres.json"
+    },
+    {
+     "name": "smoke-holes",
+     "kind": "template",
+     "file": "recipes/particle-matter/smoke-holes.json"
     },
     {
      "name": "smoke-rings-lit",
@@ -2384,10 +2575,20 @@
      "name": "smoke-shadow",
      "kind": "code",
      "file": "sketches/demo/smoke-shadow/sketch.js"
+    },
+    {
+     "name": "13917008-galaxy-threads",
+     "kind": "piece",
+     "file": "sketches/particle-matter/13917008-galaxy-threads/piece.json"
+    },
+    {
+     "name": "27848686-smoke-holes",
+     "kind": "piece",
+     "file": "sketches/particle-matter/27848686-smoke-holes/piece.json"
     }
    ],
    "usageVibes": {
-    "dust & smoke": 3
+    "dust & smoke": 6
    },
    "notes": null
   },
@@ -2511,13 +2712,31 @@
    "vibes": [
     "dust & smoke"
    ],
-   "vibesFrom": "curated",
+   "vibesFrom": "curated + usage",
    "importance": "common",
    "importanceFrom": "curated",
    "when": "A filled disc about axis: a flat pool, a floor of dust, a spotlight of births.",
-   "uses": 0,
-   "usedBy": [],
-   "usageVibes": {},
+   "uses": 3,
+   "usedBy": [
+    {
+     "name": "galaxy-threads",
+     "kind": "template",
+     "file": "recipes/particle-matter/galaxy-threads.json"
+    },
+    {
+     "name": "13917008-galaxy-threads",
+     "kind": "piece",
+     "file": "sketches/particle-matter/13917008-galaxy-threads/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/rule/wound-arms/example/piece.json"
+    }
+   ],
+   "usageVibes": {
+    "dust & smoke": 1
+   },
    "notes": null
   },
   {
@@ -2658,7 +2877,7 @@
    "importance": "common",
    "importanceFrom": "curated",
    "when": "Births through a box of extent: dot fields over the frame (noise-drag, physarum).",
-   "uses": 7,
+   "uses": 10,
    "usedBy": [
     {
      "name": "physarum",
@@ -2676,6 +2895,11 @@
      "file": "recipes/glitch-signal/noise-smear.json"
     },
     {
+     "name": "glitter-lanes",
+     "kind": "template",
+     "file": "recipes/particle-matter/glitter-lanes.json"
+    },
+    {
      "name": "signal-glitch-263741",
      "kind": "piece",
      "file": "sketches/calibration/signal-glitch-263741/piece.json"
@@ -2691,13 +2915,23 @@
      "file": "sketches/demo/physarum/piece.json"
     },
     {
+     "name": "19237636-glitter-stream",
+     "kind": "piece",
+     "file": "sketches/particle-matter/19237636-glitter-stream/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/rule/perforate/example/piece.json"
+    },
+    {
      "name": "example",
      "kind": "piece",
      "file": "plugins/rule/sway/example/piece.json"
     }
    ],
    "usageVibes": {
-    "dust & smoke": 1,
+    "dust & smoke": 2,
     "signal & glitch": 3
    },
    "notes": null
@@ -3003,12 +3237,22 @@
    "importance": "core",
    "importanceFrom": "curated",
    "when": "The default soft sprite for additive glowing dust and ink.",
-   "uses": 5,
+   "uses": 10,
    "usedBy": [
     {
      "name": "physarum",
      "kind": "template",
      "file": "recipes/fields/physarum.json"
+    },
+    {
+     "name": "galaxy-threads",
+     "kind": "template",
+     "file": "recipes/particle-matter/galaxy-threads.json"
+    },
+    {
+     "name": "glitter-lanes",
+     "kind": "template",
+     "file": "recipes/particle-matter/glitter-lanes.json"
     },
     {
      "name": "ring-ink",
@@ -3021,6 +3265,16 @@
      "file": "sketches/demo/physarum/piece.json"
     },
     {
+     "name": "13917008-galaxy-threads",
+     "kind": "piece",
+     "file": "sketches/particle-matter/13917008-galaxy-threads/piece.json"
+    },
+    {
+     "name": "19237636-glitter-stream",
+     "kind": "piece",
+     "file": "sketches/particle-matter/19237636-glitter-stream/piece.json"
+    },
+    {
      "name": "_template",
      "kind": "piece",
      "file": "sketches/_template/piece.json"
@@ -3029,10 +3283,15 @@
      "name": "example",
      "kind": "piece",
      "file": "plugins/rule/sway/example/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/rule/wound-arms/example/piece.json"
     }
    ],
    "usageVibes": {
-    "dust & smoke": 2
+    "dust & smoke": 4
    },
    "notes": null
   },
@@ -3177,13 +3436,26 @@
     "noir line",
     "1-bit & stipple"
    ],
-   "vibesFrom": "curated",
+   "vibesFrom": "curated + usage",
    "importance": "common",
    "importanceFrom": "curated",
    "when": "One flat pixel per particle (with mode point): point clouds, salt, stipple fields.",
-   "uses": 0,
-   "usedBy": [],
-   "usageVibes": {},
+   "uses": 2,
+   "usedBy": [
+    {
+     "name": "glitter-lanes",
+     "kind": "template",
+     "file": "recipes/particle-matter/glitter-lanes.json"
+    },
+    {
+     "name": "19237636-glitter-stream",
+     "kind": "piece",
+     "file": "sketches/particle-matter/19237636-glitter-stream/piece.json"
+    }
+   ],
+   "usageVibes": {
+    "dust & smoke": 1
+   },
    "notes": null
   },
   {
@@ -3205,12 +3477,17 @@
    "importance": "core",
    "importanceFrom": "curated",
    "when": "Occluding lit dust: dimming darkens but never thins; use with blend premultiplied, sort depth and a shadow.",
-   "uses": 5,
+   "uses": 8,
    "usedBy": [
     {
      "name": "smoke-fibres",
      "kind": "template",
      "file": "recipes/particle-matter/smoke-fibres.json"
+    },
+    {
+     "name": "smoke-holes",
+     "kind": "template",
+     "file": "recipes/particle-matter/smoke-holes.json"
     },
     {
      "name": "smoke-rings-lit",
@@ -3231,10 +3508,20 @@
      "name": "smoke-shadow",
      "kind": "code",
      "file": "sketches/demo/smoke-shadow/sketch.js"
+    },
+    {
+     "name": "27848686-smoke-holes",
+     "kind": "piece",
+     "file": "sketches/particle-matter/27848686-smoke-holes/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/rule/perforate/example/piece.json"
     }
    ],
    "usageVibes": {
-    "dust & smoke": 2
+    "dust & smoke": 4
    },
    "notes": null
   },
@@ -3320,7 +3607,7 @@
    "importance": "core",
    "importanceFrom": "curated",
    "when": "Circles, ellipses and arcs as exact-coverage strokes (ring-sway draws twenty); most line pieces start here.",
-   "uses": 2,
+   "uses": 7,
    "usedBy": [
     {
      "name": "ring-sway",
@@ -3328,13 +3615,39 @@
      "file": "recipes/line-geometry/ring-sway.json"
     },
     {
+     "name": "figure-screenshot",
+     "kind": "template",
+     "file": "recipes/score-diagram/figure-screenshot.json"
+    },
+    {
      "name": "noir-line-841677",
      "kind": "piece",
      "file": "sketches/calibration/noir-line-841677/piece.json"
+    },
+    {
+     "name": "1205181-nested-scales",
+     "kind": "piece",
+     "file": "sketches/score-diagram/1205181-nested-scales/piece.json"
+    },
+    {
+     "name": "1417254-hull-diagram",
+     "kind": "code",
+     "file": "sketches/score-diagram/1417254-hull-diagram/sketch.js"
+    },
+    {
+     "name": "6854185-disney-chart",
+     "kind": "piece",
+     "file": "sketches/score-diagram/6854185-disney-chart/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/generator/hull/example/piece.json"
     }
    ],
    "usageVibes": {
-    "noir line": 1
+    "noir line": 1,
+    "paper & ink": 1
    },
    "notes": null
   },
@@ -3649,7 +3962,7 @@
    "importance": "core",
    "importanceFrom": "curated",
    "when": "Concentric circles by count or by measured radii: the ring-wave recipe is one rings item and a formula.",
-   "uses": 2,
+   "uses": 3,
    "usedBy": [
     {
      "name": "ring-wave",
@@ -3660,10 +3973,15 @@
      "name": "strokes-ring-wave",
      "kind": "piece",
      "file": "sketches/demo/strokes-ring-wave/piece.json"
+    },
+    {
+     "name": "841677-ring-wave",
+     "kind": "piece",
+     "file": "sketches/line-geometry/841677-ring-wave/piece.json"
     }
    ],
    "usageVibes": {
-    "noir line": 2
+    "noir line": 3
    },
    "notes": null
   },
@@ -3941,14 +4259,20 @@
    "vibes": [
     "paper & ink",
     "type as matter",
-    "chrome & bevel"
+    "chrome & bevel",
+    "dust & smoke"
    ],
    "vibesFrom": "curated + usage",
    "importance": "core",
    "importanceFrom": "curated",
    "when": "Lettering written with a pen, never a font: titles, labels, dynamics, or a captured hand; ink can feed text3d.",
-   "uses": 10,
+   "uses": 14,
    "usedBy": [
+    {
+     "name": "glitter-lanes",
+     "kind": "template",
+     "file": "recipes/particle-matter/glitter-lanes.json"
+    },
     {
      "name": "fan-written",
      "kind": "template",
@@ -3998,12 +4322,28 @@
      "name": "hope-labels",
      "kind": "piece",
      "file": "sketches/hands-test/hope-labels/piece.json"
+    },
+    {
+     "name": "19237636-glitter-stream",
+     "kind": "piece",
+     "file": "sketches/particle-matter/19237636-glitter-stream/piece.json"
+    },
+    {
+     "name": "1417254-hull-diagram",
+     "kind": "code",
+     "file": "sketches/score-diagram/1417254-hull-diagram/sketch.js"
+    },
+    {
+     "name": "6854185-disney-chart",
+     "kind": "piece",
+     "file": "sketches/score-diagram/6854185-disney-chart/piece.json"
     }
    ],
    "usageVibes": {
+    "dust & smoke": 1,
     "paper & ink": 3
    },
-   "notes": null
+   "notes": "# text: many turned labels, and a captured hand's broken letters (paper-ink-1, 2026-11-08)\n\nTwo tricks from arena-6854185 (the 1957 Disney chart: 47 phrases lettered along arrows at every angle).\n\n1. **Measuring turned phrases fast.** `sketches/score-diagram/6854185-disney-chart/measure.py` reads `phrases.json`\n   (`{ \"text\", \"from\": [x, y], \"to\": [x, y] }`, the run's first and last letter read off a gridded crop by eye, a few px is\n   enough) and snaps each phrase to the lettering marks (ink components under 15 px) in a corridor along from → to: their\n   principal axis gives the `angle`, their corners projected on it give the **unturned** box centred where the phrase sits,\n   exactly what a `text` item takes with `box` + `angle`. 47 phrases took ~5 minutes; a numbered sheet shows every box.\n   Keep the box height fixed at the hand's cap + pen (12.4 px here) and the measured length: marks from crossing arrows\n   inflate the measured height. Set `from` → `to` in reading order (a label read bottom to top runs from the bottom).\n2. **A captured hand with broken letters.** `hands/tests/disney-chart.json` writes F as L, V as C, I and J as specks, K and\n   L as fragments, N as H under a heavy pen, and '.' / '-' as raised dashes. Copy the hand into the piece and delete those\n   entries from `letters`: the base style, set to the hand's own lines, writes them, and the rest stays the writer's\n   (`build.py` there does it). Title lettering at 18-27 px cap wants pen 2.6-3.3 (4.2 for the bold TV); heavier closes the\n   counters of A and R.\n\nArrowheads on traced lines: the ink that survives a 3 × 3 erosion of a 2 px pen is mostly heads, but thick letter parts\nsurvive too; drop blobs inside any phrase box before laying heads (round 8 of that piece laid false heads along\nFEEDS RECORD… and PUBLICIZES…).\n"
   },
   {
    "id": "generators/hatch",
@@ -4161,7 +4501,7 @@
    "importance": "common",
    "importanceFrom": "curated",
    "when": "A circle drawn by hand: overshoot, wobble, drift and pressure (taste-rings-hands draws three).",
-   "uses": 3,
+   "uses": 4,
    "usedBy": [
     {
      "name": "taste-rings-hands",
@@ -4177,6 +4517,11 @@
      "name": "strokes-hand-taste",
      "kind": "piece",
      "file": "sketches/demo/strokes-hand-taste/piece.json"
+    },
+    {
+     "name": "6854185-disney-chart",
+     "kind": "piece",
+     "file": "sketches/score-diagram/6854185-disney-chart/piece.json"
     }
    ],
    "usageVibes": {
@@ -4212,8 +4557,14 @@
    "importance": "niche",
    "importanceFrom": "curated",
    "when": "A looping scribble filling a disc: a pen's crossed-out patch or shading blob.",
-   "uses": 0,
-   "usedBy": [],
+   "uses": 1,
+   "usedBy": [
+    {
+     "name": "6854185-disney-chart",
+     "kind": "piece",
+     "file": "sketches/score-diagram/6854185-disney-chart/piece.json"
+    }
+   ],
    "usageVibes": {},
    "notes": null
   },
@@ -4328,7 +4679,7 @@
    "importance": "core",
    "importanceFrom": "curated",
    "when": "Every piece ends here: tone map (agx, aces, none), sRGB, dither; flat: true for flat, pixel, 1-bit and paper pieces.",
-   "uses": 25,
+   "uses": 26,
    "usedBy": [
     {
      "name": "op-warp-2886122",
@@ -4454,6 +4805,11 @@
      "name": "406-dot-swirl",
      "kind": "code",
      "file": "sketches/line-geometry/406-dot-swirl/sketch.js"
+    },
+    {
+     "name": "1417254-hull-diagram",
+     "kind": "code",
+     "file": "sketches/score-diagram/1417254-hull-diagram/sketch.js"
     }
    ],
    "usageVibes": {},
@@ -4508,19 +4864,32 @@
     "noir line",
     "colour bloom"
    ],
-   "vibesFrom": "curated",
+   "vibesFrom": "curated + usage",
    "importance": "common",
    "importanceFrom": "curated",
    "when": "Exposure, contrast, gamma and lift in one step: lift a dark capture or crush a flat one.",
-   "uses": 1,
+   "uses": 3,
    "usedBy": [
+    {
+     "name": "strand-ring",
+     "kind": "template",
+     "file": "recipes/particle-matter/strand-ring.json"
+    },
     {
      "name": "chrome-showcase",
      "kind": "code",
      "file": "sketches/demo/chrome-showcase/sketch.js"
+    },
+    {
+     "name": "14255254-strand-ring",
+     "kind": "piece",
+     "file": "sketches/particle-matter/14255254-strand-ring/piece.json"
     }
    ],
-   "usageVibes": {},
+   "usageVibes": {
+    "noir line": 1,
+    "colour bloom": 1
+   },
    "notes": null
   },
   {
@@ -4603,7 +4972,7 @@
    "importance": "common",
    "importanceFrom": "curated",
    "when": "Film grain as developing crystals, noisiest in the midtones; mono with few crystals over a smear reads as JPEG speckle.",
-   "uses": 11,
+   "uses": 13,
    "usedBy": [
     {
      "name": "physarum",
@@ -4614,6 +4983,11 @@
      "name": "noise-smear",
      "kind": "template",
      "file": "recipes/glitch-signal/noise-smear.json"
+    },
+    {
+     "name": "glitter-lanes",
+     "kind": "template",
+     "file": "recipes/particle-matter/glitter-lanes.json"
     },
     {
      "name": "ring-ink",
@@ -4656,13 +5030,18 @@
      "file": "sketches/demo/sdf-eye/sketch.js"
     },
     {
+     "name": "19237636-glitter-stream",
+     "kind": "piece",
+     "file": "sketches/particle-matter/19237636-glitter-stream/piece.json"
+    },
+    {
      "name": "_template",
      "kind": "piece",
      "file": "sketches/_template/piece.json"
     }
    ],
    "usageVibes": {
-    "dust & smoke": 2,
+    "dust & smoke": 3,
     "signal & glitch": 2,
     "scan & relief": 1
    },
@@ -4691,13 +5070,14 @@
     "paper & ink",
     "type as matter",
     "op & warp",
-    "1-bit & stipple"
+    "1-bit & stipple",
+    "noir line"
    ],
    "vibesFrom": "curated + usage",
    "importance": "core",
    "importanceFrom": "curated",
    "when": "A gaussian in linear light: a capture's softness (0.2-0.35), blurred colour fields, or blur then threshold for toner edges.",
-   "uses": 31,
+   "uses": 38,
    "usedBy": [
     {
      "name": "dither-ring",
@@ -4720,6 +5100,11 @@
      "file": "recipes/glitch-signal/noise-smear.json"
     },
     {
+     "name": "galaxy-threads",
+     "kind": "template",
+     "file": "recipes/particle-matter/galaxy-threads.json"
+    },
+    {
      "name": "smoke-ball",
      "kind": "template",
      "file": "recipes/particle-matter/smoke-ball.json"
@@ -4728,6 +5113,11 @@
      "name": "smoke-rings-lit",
      "kind": "template",
      "file": "recipes/particle-matter/smoke-rings-lit.json"
+    },
+    {
+     "name": "strand-ring",
+     "kind": "template",
+     "file": "recipes/particle-matter/strand-ring.json"
     },
     {
      "name": "fan-notes",
@@ -4743,6 +5133,11 @@
      "name": "fan-written",
      "kind": "template",
      "file": "recipes/score-diagram/fan-written.json"
+    },
+    {
+     "name": "trimmed-staves",
+     "kind": "template",
+     "file": "recipes/score-diagram/trimmed-staves.json"
     },
     {
      "name": "letters-yep-okay",
@@ -4853,18 +5248,40 @@
      "name": "systems-instances-2886122",
      "kind": "piece",
      "file": "sketches/demo/systems-instances-2886122/piece.json"
+    },
+    {
+     "name": "13917008-galaxy-threads",
+     "kind": "piece",
+     "file": "sketches/particle-matter/13917008-galaxy-threads/piece.json"
+    },
+    {
+     "name": "14255254-strand-ring",
+     "kind": "piece",
+     "file": "sketches/particle-matter/14255254-strand-ring/piece.json"
+    },
+    {
+     "name": "2226792-allotropie",
+     "kind": "piece",
+     "file": "sketches/score-diagram/2226792-allotropie/piece.json"
+    },
+    {
+     "name": "6854185-disney-chart",
+     "kind": "piece",
+     "file": "sketches/score-diagram/6854185-disney-chart/piece.json"
     }
    ],
    "usageVibes": {
     "1-bit & stipple": 1,
     "op & warp": 2,
     "signal & glitch": 3,
-    "dust & smoke": 2,
-    "paper & ink": 4,
+    "dust & smoke": 3,
+    "noir line": 1,
+    "colour bloom": 1,
+    "paper & ink": 5,
     "type as matter": 3,
     "toner & grit": 3
    },
-   "notes": null
+   "notes": "# blur: it drops a layer's alpha (paper-ink-1, 2026-11-08)\n\n`post.blur` (lib/engine/post.js) blurs `.rgb` and writes `alpha = 1.0`. On the image that is harmless; on a **layer**\n(`{ \"type\": \"finish\", \"src\": \"@fig\", \"post\": [[\"blur\", …]] }`) it is not: a layer holds premultiplied ink with alpha 0\nwhere nothing was drawn, and after the blur every pixel is opaque, so black ink on a transparent layer comes back as a\nframe of solid black (arena-1205181, round 2: compare.py \"your render is one colour (#000000)\").\n\nTo soften one layer and lay it over the rest (a resampled bitmap figure in a screenshot, a softer scan pasted on a page):\n- read the layer in a `shader` system and filter its alpha yourself: `recipes/score-diagram/figure-screenshot/soften.wgsl`\n  (black ink: each tap's display value over white is `srgb(1 − a)`, mixed by a separable 3-tap `[a, 1 − 2a, a]` in display\n  values, as a screenshot resampler does; `kunst-tunnels/cut.wgsl` does the same for a gif export);\n- or draw the layer as white coverage on black and finish it with `[\"blur\"], [\"paper\", { \"invert\": … }]`, which turns\n  coverage into an opaque sheet (the four-elements order), then draw what must stay crisp after it.\n"
   },
   {
    "id": "passes/bloom",
@@ -4886,18 +5303,29 @@
    "vibes": [
     "dust & smoke",
     "colour bloom",
-    "chrome & bevel"
+    "chrome & bevel",
+    "noir line"
    ],
    "vibesFrom": "curated + usage",
    "importance": "core",
    "importanceFrom": "curated",
    "when": "Wide soft glow from highlights (Jimenez): glowing dust, ink light, chrome speculars; never on toner or flat pieces.",
-   "uses": 9,
+   "uses": 14,
    "usedBy": [
     {
      "name": "physarum",
      "kind": "template",
      "file": "recipes/fields/physarum.json"
+    },
+    {
+     "name": "galaxy-threads",
+     "kind": "template",
+     "file": "recipes/particle-matter/galaxy-threads.json"
+    },
+    {
+     "name": "strand-ring",
+     "kind": "template",
+     "file": "recipes/particle-matter/strand-ring.json"
     },
     {
      "name": "ring-ink",
@@ -4930,6 +5358,16 @@
      "file": "sketches/demo/trail-only/sketch.js"
     },
     {
+     "name": "13917008-galaxy-threads",
+     "kind": "piece",
+     "file": "sketches/particle-matter/13917008-galaxy-threads/piece.json"
+    },
+    {
+     "name": "14255254-strand-ring",
+     "kind": "piece",
+     "file": "sketches/particle-matter/14255254-strand-ring/piece.json"
+    },
+    {
      "name": "_template",
      "kind": "piece",
      "file": "sketches/_template/piece.json"
@@ -4938,10 +5376,17 @@
      "name": "example",
      "kind": "piece",
      "file": "plugins/rule/sway/example/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/rule/wound-arms/example/piece.json"
     }
    ],
    "usageVibes": {
-    "dust & smoke": 2
+    "dust & smoke": 3,
+    "noir line": 1,
+    "colour bloom": 1
    },
    "notes": null
   },
@@ -5342,7 +5787,7 @@
    "importance": "common",
    "importanceFrom": "curated",
    "when": "Quantise to n even-looking tones: match a gif's few greys (ring-sway, ring-wave).",
-   "uses": 4,
+   "uses": 5,
    "usedBy": [
     {
      "name": "ring-sway",
@@ -5363,10 +5808,15 @@
      "name": "strokes-ring-wave",
      "kind": "piece",
      "file": "sketches/demo/strokes-ring-wave/piece.json"
+    },
+    {
+     "name": "841677-ring-wave",
+     "kind": "piece",
+     "file": "sketches/line-geometry/841677-ring-wave/piece.json"
     }
    ],
    "usageVibes": {
-    "noir line": 3
+    "noir line": 4
    },
    "notes": null
   },
@@ -5513,15 +5963,29 @@
    "file": "lib/engine/textsdf.js",
    "line": 696,
    "vibes": [
-    "chrome & bevel"
+    "chrome & bevel",
+    "dust & smoke"
    ],
-   "vibesFrom": "curated",
+   "vibesFrom": "curated + usage",
    "importance": "niche",
    "importanceFrom": "curated",
    "when": "A star filter on highlights (4, 6 or 8 rays): the sparkle on 90s chrome.",
-   "uses": 0,
-   "usedBy": [],
-   "usageVibes": {},
+   "uses": 2,
+   "usedBy": [
+    {
+     "name": "glitter-lanes",
+     "kind": "template",
+     "file": "recipes/particle-matter/glitter-lanes.json"
+    },
+    {
+     "name": "19237636-glitter-stream",
+     "kind": "piece",
+     "file": "sketches/particle-matter/19237636-glitter-stream/piece.json"
+    }
+   ],
+   "usageVibes": {
+    "dust & smoke": 1
+   },
    "notes": null
   },
   {
@@ -5889,7 +6353,7 @@
    "importance": "core",
    "importanceFrom": "curated",
    "when": "Ink coverage onto a sheet: tone, fibre, bleed, dry pen, skew, age, raking light; per-ink run and spread for wet dye.",
-   "uses": 17,
+   "uses": 18,
    "usedBy": [
     {
      "name": "chemigram-run",
@@ -5975,6 +6439,11 @@
      "name": "hope-labels",
      "kind": "piece",
      "file": "sketches/hands-test/hope-labels/piece.json"
+    },
+    {
+     "name": "6854185-disney-chart",
+     "kind": "piece",
+     "file": "sketches/score-diagram/6854185-disney-chart/piece.json"
     }
    ],
    "usageVibes": {
@@ -6684,7 +7153,7 @@
    "importance": "core",
    "importanceFrom": "curated",
    "when": "The GPU particle system: emitters, rules, shades, shadow and streaks; smoke, ink, dot fields, letters of dust.",
-   "uses": 17,
+   "uses": 25,
    "usedBy": [
     {
      "name": "physarum",
@@ -6702,6 +7171,16 @@
      "file": "recipes/glitch-signal/noise-smear.json"
     },
     {
+     "name": "galaxy-threads",
+     "kind": "template",
+     "file": "recipes/particle-matter/galaxy-threads.json"
+    },
+    {
+     "name": "glitter-lanes",
+     "kind": "template",
+     "file": "recipes/particle-matter/glitter-lanes.json"
+    },
+    {
      "name": "smoke-ball",
      "kind": "template",
      "file": "recipes/particle-matter/smoke-ball.json"
@@ -6710,6 +7189,11 @@
      "name": "smoke-fibres",
      "kind": "template",
      "file": "recipes/particle-matter/smoke-fibres.json"
+    },
+    {
+     "name": "smoke-holes",
+     "kind": "template",
+     "file": "recipes/particle-matter/smoke-holes.json"
     },
     {
      "name": "smoke-rings-lit",
@@ -6762,6 +7246,21 @@
      "file": "sketches/demo/smoke-shadow/sketch.js"
     },
     {
+     "name": "13917008-galaxy-threads",
+     "kind": "piece",
+     "file": "sketches/particle-matter/13917008-galaxy-threads/piece.json"
+    },
+    {
+     "name": "19237636-glitter-stream",
+     "kind": "piece",
+     "file": "sketches/particle-matter/19237636-glitter-stream/piece.json"
+    },
+    {
+     "name": "27848686-smoke-holes",
+     "kind": "piece",
+     "file": "sketches/particle-matter/27848686-smoke-holes/piece.json"
+    },
+    {
      "name": "_template",
      "kind": "piece",
      "file": "sketches/_template/piece.json"
@@ -6769,14 +7268,24 @@
     {
      "name": "example",
      "kind": "piece",
+     "file": "plugins/rule/perforate/example/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
      "file": "plugins/rule/sway/example/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/rule/wound-arms/example/piece.json"
     }
    ],
    "usageVibes": {
-    "dust & smoke": 5,
+    "dust & smoke": 9,
     "signal & glitch": 3
    },
-   "notes": null
+   "notes": "# particles: four traps and one trick for streams on a 2D stage (dust-smoke-1, 2026-11-08)\n\nFound building `recipes/particle-matter/glitter-lanes.json` (arena-19237636, additive glitter on `stage2d`).\n\n- **A stream that must be formed at frame 0: pre-age the first population in an emit rule.** Captures start at frame 0\n  and the engine has no warm-up, so an emitter-fed stream is empty in the first frames. Give each emitter `\"emit\": N`\n  (N = rate × mean life) and an inline emit rule that, only when `F.frame < 0.5`, draws an age `tau = hash × p.life`, sets\n  `p.age = tau` and moves the particle along its path in closed form. Drag `k` plus a wind of terminal velocity `W`:\n  `x(tau) = x0 + W·tau + (v0 − W)(1 − e^(−k·tau))/k`, `v(tau) = W + (v0 − W)·e^(−k·tau)` (the `preage` rule in the\n  template). Emit runs before simulate in the same frame, so update and post rules already see the pre-aged particles.\n- **Streak mode and a post-phase reposition do not mix at frame 0.** A fibre is drawn from the particle's stored slot to\n  where it is now; a particle that an emit rule placed in one spot and a post rule moved elsewhere in the same frame draws\n  that jump as a `max`-length fibre (the whole frame 0 blew out white). Drive `streak.max` to 0 at frame 0\n  (`{ \"driver\": \"keys\", \"over\": \"frame\", \"interp\": \"step\", \"keys\": [[0, 0], [1, 4]] }`) or draw `mode: \"point\"`.\n- **`mode: \"point\"` for crisp glitter.** Streak dots are smoothed by a 0.6 px Gaussian, so single-pixel sparkles from a\n  gif read soft (compare.py: edges 0.56, detail 0.44). One flat pixel per particle gave edges 0.90 and detail 0.91.\n- **Additive blending ignores the colour's alpha** (`one, one`): intensity has to be in the rgb (a palette of linear\n  colours) or in `aux.w`. And `rules/brightness` *sets* `aux.w` (it overwrites `fadeInOut` and `flicker`); to scale\n  brightness after them use an inline update rule `p.aux.w *= R.g;`.\n- **stage2d's depth range is ±100 px around z = 0** (camera at z 10, near −100, far 100): an emitter `spread` or a 3D\n  curl gives particles z velocity and they can leave the view; zero `p.vel.z` / `p.pos.z` in a rule on a flat stage.\n"
   },
   {
    "id": "systems/shader",
@@ -6795,18 +7304,19 @@
     "1-bit & stipple",
     "scan & relief",
     "toner & grit",
-    "chrome & bevel",
     "paper & ink",
+    "chrome & bevel",
     "signal & glitch",
     "type as matter",
     "flat editorial",
-    "pixel craft"
+    "pixel craft",
+    "dust & smoke"
    ],
    "vibesFrom": "curated + usage",
    "importance": "core",
    "importanceFrom": "curated",
    "when": "A full-screen WGSL layer: the escape hatch for a look no system says (orb-bleed, dither-ring, lace-relief).",
-   "uses": 37,
+   "uses": 41,
    "usedBy": [
     {
      "name": "chemigram-run",
@@ -6864,6 +7374,11 @@
      "file": "recipes/glitch-signal/noise-smear.json"
     },
     {
+     "name": "glitter-lanes",
+     "kind": "template",
+     "file": "recipes/particle-matter/glitter-lanes.json"
+    },
+    {
      "name": "fan-notes",
      "kind": "template",
      "file": "recipes/score-diagram/fan-notes.json"
@@ -6877,6 +7392,11 @@
      "name": "fan-written",
      "kind": "template",
      "file": "recipes/score-diagram/fan-written.json"
+    },
+    {
+     "name": "figure-screenshot",
+     "kind": "template",
+     "file": "recipes/score-diagram/figure-screenshot.json"
     },
     {
      "name": "letters-yep-okay",
@@ -6992,6 +7512,11 @@
      "name": "systems-shapes",
      "kind": "piece",
      "file": "sketches/demo/systems-shapes/piece.json"
+    },
+    {
+     "name": "19237636-glitter-stream",
+     "kind": "piece",
+     "file": "sketches/particle-matter/19237636-glitter-stream/piece.json"
     }
    ],
    "usageVibes": {
@@ -7001,7 +7526,8 @@
     "1-bit & stipple": 2,
     "flat editorial": 2,
     "signal & glitch": 3,
-    "paper & ink": 4,
+    "dust & smoke": 1,
+    "paper & ink": 5,
     "type as matter": 3,
     "scan & relief": 1,
     "toner & grit": 1
@@ -7024,13 +7550,15 @@
     "noir line",
     "paper & ink",
     "op & warp",
-    "chrome & bevel"
+    "chrome & bevel",
+    "dust & smoke",
+    "colour bloom"
    ],
    "vibesFrom": "curated + usage",
    "importance": "core",
    "importanceFrom": "curated",
    "when": "Drawn lines with exact coverage: paths, SVG, generators, the hand, draw-on, per-path motion (ring-wave, every score).",
-   "uses": 22,
+   "uses": 33,
    "usedBy": [
     {
      "name": "letters-possessed",
@@ -7048,6 +7576,16 @@
      "file": "recipes/line-geometry/ring-wave.json"
     },
     {
+     "name": "glitter-lanes",
+     "kind": "template",
+     "file": "recipes/particle-matter/glitter-lanes.json"
+    },
+    {
+     "name": "strand-ring",
+     "kind": "template",
+     "file": "recipes/particle-matter/strand-ring.json"
+    },
+    {
      "name": "fan-notes",
      "kind": "template",
      "file": "recipes/score-diagram/fan-notes.json"
@@ -7063,6 +7601,11 @@
      "file": "recipes/score-diagram/fan-written.json"
     },
     {
+     "name": "figure-screenshot",
+     "kind": "template",
+     "file": "recipes/score-diagram/figure-screenshot.json"
+    },
+    {
      "name": "four-elements-written",
      "kind": "template",
      "file": "recipes/score-diagram/four-elements-written.json"
@@ -7076,6 +7619,11 @@
      "name": "taste-rings-hands",
      "kind": "template",
      "file": "recipes/score-diagram/taste-rings-hands.json"
+    },
+    {
+     "name": "trimmed-staves",
+     "kind": "template",
+     "file": "recipes/score-diagram/trimmed-staves.json"
     },
     {
      "name": "noir-line-841677",
@@ -7141,14 +7689,51 @@
      "name": "hope-labels",
      "kind": "piece",
      "file": "sketches/hands-test/hope-labels/piece.json"
+    },
+    {
+     "name": "841677-ring-wave",
+     "kind": "piece",
+     "file": "sketches/line-geometry/841677-ring-wave/piece.json"
+    },
+    {
+     "name": "14255254-strand-ring",
+     "kind": "piece",
+     "file": "sketches/particle-matter/14255254-strand-ring/piece.json"
+    },
+    {
+     "name": "19237636-glitter-stream",
+     "kind": "piece",
+     "file": "sketches/particle-matter/19237636-glitter-stream/piece.json"
+    },
+    {
+     "name": "1205181-nested-scales",
+     "kind": "piece",
+     "file": "sketches/score-diagram/1205181-nested-scales/piece.json"
+    },
+    {
+     "name": "2226792-allotropie",
+     "kind": "piece",
+     "file": "sketches/score-diagram/2226792-allotropie/piece.json"
+    },
+    {
+     "name": "6854185-disney-chart",
+     "kind": "piece",
+     "file": "sketches/score-diagram/6854185-disney-chart/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/generator/hull/example/piece.json"
     }
    ],
    "usageVibes": {
     "chrome & bevel": 2,
-    "noir line": 3,
-    "paper & ink": 7
+    "noir line": 5,
+    "dust & smoke": 1,
+    "colour bloom": 1,
+    "paper & ink": 9
    },
-   "notes": null
+   "notes": "# strokes: a colour per point (noir-line-1, 2026-11-08)\n\nAn explicit path item takes one colour per point, multiplied into the system's colour and interpolated along the line:\n```json\n\"paths\": [{ \"points\": [[214.2, 160.1], [215.0, 163.0], …], \"colors\": [\"#1e2cff\", \"#2131ff\", …] }]\n```\n(`'#hex'` sRGB or `[r, g, b(, a)]` linear; the alpha scales the pen's opacity there.) That is how a strand coloured by its\nage, a streak that cools along its length or a gradient wire is drawn today: compute the points and their colours in a\nscript and write them into the document (`recipes/particle-matter/strand-ring` does it for 30 strands, 8631 points).\n\nWhat does not work: **generated** paths (`generate: [{ shape: … }]`, plugin generators too) lose per-point colours, because\n`collectPaths` builds them without `colors` (lib/engine/strokes.js, the `generate` loop). A generator that returns\n`{ points, colors }` is drawn in one colour. Until the engine passes them through, colour along a generated path means\nwriting the generator's points out as explicit `paths`.\n"
   },
   {
    "id": "systems/image",
@@ -7166,18 +7751,25 @@
     "toner & grit",
     "scan & relief",
     "flat editorial",
-    "chrome & bevel"
+    "chrome & bevel",
+    "noir line",
+    "colour bloom"
    ],
    "vibesFrom": "curated + usage",
    "importance": "common",
    "importanceFrom": "curated",
    "when": "A scan or layer placed, cropped, mirrored or turned as a group (telescope-copy, a traced silhouette).",
-   "uses": 8,
+   "uses": 10,
    "usedBy": [
     {
      "name": "letters-possessed",
      "kind": "template",
      "file": "recipes/chrome-logo/letters-possessed.json"
+    },
+    {
+     "name": "strand-ring",
+     "kind": "template",
+     "file": "recipes/particle-matter/strand-ring.json"
     },
     {
      "name": "telescope-copy",
@@ -7213,10 +7805,17 @@
      "name": "print-telescope",
      "kind": "piece",
      "file": "sketches/demo/print-telescope/piece.json"
+    },
+    {
+     "name": "14255254-strand-ring",
+     "kind": "piece",
+     "file": "sketches/particle-matter/14255254-strand-ring/piece.json"
     }
    ],
    "usageVibes": {
     "chrome & bevel": 2,
+    "noir line": 1,
+    "colour bloom": 1,
     "toner & grit": 2
    },
    "notes": null
@@ -7242,7 +7841,7 @@
    "importance": "core",
    "importanceFrom": "curated",
    "when": "Type per glyph fitted to measured boxes with grow, motions and distance output (kunst-tunnels, talk-normal, labels).",
-   "uses": 14,
+   "uses": 19,
    "usedBy": [
     {
      "name": "kunst-tunnels",
@@ -7265,9 +7864,19 @@
      "file": "recipes/score-diagram/fan-score.json"
     },
     {
+     "name": "figure-screenshot",
+     "kind": "template",
+     "file": "recipes/score-diagram/figure-screenshot.json"
+    },
+    {
      "name": "four-elements",
      "kind": "template",
      "file": "recipes/score-diagram/four-elements.json"
+    },
+    {
+     "name": "trimmed-staves",
+     "kind": "template",
+     "file": "recipes/score-diagram/trimmed-staves.json"
     },
     {
      "name": "letters-yep-okay",
@@ -7313,11 +7922,26 @@
      "name": "strokes-score",
      "kind": "piece",
      "file": "sketches/demo/strokes-score/piece.json"
+    },
+    {
+     "name": "1205181-nested-scales",
+     "kind": "piece",
+     "file": "sketches/score-diagram/1205181-nested-scales/piece.json"
+    },
+    {
+     "name": "2226792-allotropie",
+     "kind": "piece",
+     "file": "sketches/score-diagram/2226792-allotropie/piece.json"
+    },
+    {
+     "name": "6854185-disney-chart",
+     "kind": "piece",
+     "file": "sketches/score-diagram/6854185-disney-chart/piece.json"
     }
    ],
    "usageVibes": {
     "flat editorial": 2,
-    "paper & ink": 4,
+    "paper & ink": 6,
     "type as matter": 3
    },
    "notes": null
@@ -7406,21 +8030,36 @@
    "line": 66,
    "vibes": [
     "1-bit & stipple",
-    "toner & grit"
+    "toner & grit",
+    "noir line",
+    "colour bloom"
    ],
-   "vibesFrom": "curated",
+   "vibesFrom": "curated + usage",
    "importance": "common",
    "importanceFrom": "curated",
    "when": "Run a finishing chain on one layer into another: dither a layer alone, copy-generation one photo.",
-   "uses": 1,
+   "uses": 3,
    "usedBy": [
+    {
+     "name": "strand-ring",
+     "kind": "template",
+     "file": "recipes/particle-matter/strand-ring.json"
+    },
     {
      "name": "print-shreds",
      "kind": "piece",
      "file": "sketches/demo/print-shreds/piece.json"
+    },
+    {
+     "name": "14255254-strand-ring",
+     "kind": "piece",
+     "file": "sketches/particle-matter/14255254-strand-ring/piece.json"
     }
    ],
-   "usageVibes": {},
+   "usageVibes": {
+    "noir line": 1,
+    "colour bloom": 1
+   },
    "notes": null
   },
   {
@@ -7437,18 +8076,30 @@
    "line": 67,
    "vibes": [
     "flat editorial",
-    "colour bloom"
+    "colour bloom",
+    "noir line",
+    "paper & ink"
    ],
    "vibesFrom": "curated + usage",
    "importance": "core",
    "importanceFrom": "curated",
    "when": "2D shapes as data with exact edges, gradients, feather and edge work (kunst-tunnels; soft orbs for bloom).",
-   "uses": 3,
+   "uses": 7,
    "usedBy": [
     {
      "name": "kunst-tunnels",
      "kind": "template",
      "file": "recipes/editorial-poster/kunst-tunnels.json"
+    },
+    {
+     "name": "strand-ring",
+     "kind": "template",
+     "file": "recipes/particle-matter/strand-ring.json"
+    },
+    {
+     "name": "figure-screenshot",
+     "kind": "template",
+     "file": "recipes/score-diagram/figure-screenshot.json"
     },
     {
      "name": "flat-editorial-174106",
@@ -7459,10 +8110,23 @@
      "name": "systems-shapes",
      "kind": "piece",
      "file": "sketches/demo/systems-shapes/piece.json"
+    },
+    {
+     "name": "14255254-strand-ring",
+     "kind": "piece",
+     "file": "sketches/particle-matter/14255254-strand-ring/piece.json"
+    },
+    {
+     "name": "1205181-nested-scales",
+     "kind": "piece",
+     "file": "sketches/score-diagram/1205181-nested-scales/piece.json"
     }
    ],
    "usageVibes": {
-    "flat editorial": 1
+    "flat editorial": 1,
+    "noir line": 1,
+    "colour bloom": 1,
+    "paper & ink": 1
    },
    "notes": null
   },
@@ -8656,6 +9320,97 @@
    "uses": 0,
    "usedBy": [],
    "usageVibes": {},
+   "notes": "# ring-wave: what the reference's rings really do (noir-line-1, 2026-11-08)\n\nReused as is on arena-841677 it scores 0.983 again. Two things a next bot should know before tuning it:\n\n1. **The rings are not moved rigidly in the reference.** Measured with `sketches/line-geometry/841677-ring-wave/measure_rings.py <row>`\n   (midpoint of each ring's left and right crossings on one row, fitted to `dx + A cos(TAU (phase - lag))` over the 30\n   frames), the sway shrinks with the distance from the centre row, the same for every ring:\n   `A(h) / A(0)` = 0.97 at 30 px, 0.89 at 60 px, 0.76 at 90 px, 0.59 at 120 px above or below the centre, which is\n   `cos(h / 128.5)` within 0.01 (the lag grows a little too: +0.01 cycles at 90 px for the middle rings). The pixels of a\n   ring move like `dx(r) + cos(y / 128.5) * A(r) cos(TAU (phase - lag(r)))`. A strokes path can only move whole, so the\n   template's `sway: 0.85` is the best rigid compromise (15 % short on the centre row, too far near the top and bottom):\n   leave it. Matching the centre row exactly (`sway: 1`) costs motion (0.985 → 0.902) and the overall (0.978).\n   A per-point displacement (rings split into arcs, or a shader drawing the rings through that field) is the only way past ~94.\n2. **The outer rings can be measured, not extrapolated.** On the centre row, rings 0–16 resolve on both sides in most\n   frames, and the outermost run's two outer edges give the last ring's centre. Measured values (ring 0 → 19; 17 and 18\n   interpolated between 16 and the rim, which merge):\n   ```\n   \"dx\":  [0.56, 0.53, 0.49, 0.43, 0.36, 0.27, 0.17, 0.06, -0.05, -0.23, -0.39, -0.52, -0.66, -0.79, -0.95, -1.1, -1.25, -1.55, -1.85, -2.15]\n   \"amp\": [6.27, 6.26, 6.26, 6.33, 6.43, 6.63, 6.93, 7.25, 7.53, 7.94, 8.13, 8.27, 8.31, 8.2, 7.96, 7.59, 7.12, 6.42, 5.42, 4.04]\n   \"lag\": [0.2533, 0.2629, 0.2805, 0.302, 0.3282, 0.3576, 0.3881, 0.4204, 0.4516, 0.4847, 0.5143, 0.5455, 0.5763, 0.6062, 0.637, 0.6658, 0.693, 0.7235, 0.754, 0.7845]\n   ```\n   The template's `dx` table puts every ring ~0.55 px left of the reference (its inner rings have dx 0 at centre x 257.9;\n   the reference's ring 0 sits at 258.46) and its rim sways 4.5 / lag 0.7917 where the reference's is 4.04 / 0.7845.\n   With these tables and `sway: 0.85` the piece scores 0.984 and the region map flags no cell (the template flags the\n   right rim). `sketches/line-geometry/841677-ring-wave` holds that version.\n"
+  },
+  {
+   "id": "templates/galaxy-threads",
+   "kind": "templates",
+   "group": "templates",
+   "name": "galaxy-threads",
+   "title": "13917008-galaxy-threads",
+   "doc": "A tilted spiral galaxy of glowing threads. 2.25M grains in a thin disc (a full disc, a denser inner disc and a small core ball), drawn additive as streak fibres (0.25 px, 4-10 px long, laid along each grain's motion, so the arms are piled-up threads and the core is overlap gone white). Spiral arms from the first frame: the plugin rule/wound-arms lays the dust by fBm noise and winds it as a flat rotation curve would have (wind 2 about the turning axis, trailing), and gives the disc its thickness and a brightness falling with radius. The disc then keeps turning under an inline rotation curve set as velocity (solid-body core of radius 0.15, flat outside, so the core never empties) and a curlFlow at mix 0.12 tangles the threads without dissolving the arms; a weak spring keeps the disc thin; a flicker gives the shimmer. Camera fixed at 27 degrees above the disc (axis ratio 0.45), fov 30; deep-blue palette (0.2 : 0.34 : 1), ACES, bloom for the core, a 0.2 blur for the gif's softness. Misses: the reference's finer, longer filaments with bright knots and its ragged outline; ours are a woven texture of similar wavy threads inside a clean ellipse; frame 0 is smoother than the rest (the tangle needs a few frames).",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "family": "particle-matter",
+   "reference": "arena-13917008",
+   "score": 0.747,
+   "region": 0.396,
+   "verified": "2026-11-08",
+   "rounds": 8,
+   "derivedFrom": "ring-ink",
+   "code": null,
+   "origin": "bot-made",
+   "by": "dust-smoke-1",
+   "since": "2026-11-08",
+   "file": "recipes/particle-matter/galaxy-threads.json",
+   "image": "previews/galaxy-threads.png",
+   "madeOf": [
+    "emitters/disc",
+    "emitters/sphere",
+    "passes/bloom",
+    "passes/blur",
+    "plugins/rule/wound-arms",
+    "rules/curlFlow",
+    "rules/flicker",
+    "shades/soft",
+    "systems/particles"
+   ],
+   "vibesFrom": "own",
+   "importance": "niche",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
+   "id": "templates/glitter-lanes",
+   "kind": "templates",
+   "group": "templates",
+   "name": "glitter-lanes",
+   "title": "19237636-glitter-stream",
+   "doc": "A glitter stream that leaves one point and fans out into coloured ribbons, as a 2D stage (stage2d, pixels). Glitter is thrown backwards out of a head point, brakes (drag 1.2) and drifts left on a slow wind (24 = 20 px/s terminal); an inline post rule keeps every grain on its band's lane: all lanes leave the head as one bundle (slope bslope, fanned by bfan), turn at a knee (x per lane, jittered by kj, over turn px) to their own level and slope, widen with distance (grow), clump by noise (clump) and shed strays. Eight emitters, one per band, carry the band colours as palettes (red, teal, orange) and the lane by kind; a short-lived extra emitter on the main lane fills the bright bend. The frame-0 population is pre-aged analytically (inline emit rule preage: drag plus wind in closed form), so the stream is formed from the first frame. Grains are crisp one-pixel points (mode point) with flicker; additive. Plus a shader sky (a red haze at the top right, grain that survives ACES), red bokeh discs, and a title written on with the architect pen on measured letter boxes (strokes trim). To reuse: move tip, the lanes b0..b7 ([level px, knee x, half-width, slope]) and the palettes; gain sets the brightness. Misses: the reference's stream is a 3D ribbon with a bulging belly and the head's threads and flares; ours is a flat fan.",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "family": "particle-matter",
+   "reference": "arena-19237636",
+   "score": 0.793,
+   "region": 0.435,
+   "verified": "2026-11-08",
+   "rounds": 6,
+   "derivedFrom": "ring-ink",
+   "code": null,
+   "origin": "bot-made",
+   "by": "dust-smoke-1",
+   "since": "2026-11-08",
+   "file": "recipes/particle-matter/glitter-lanes.json",
+   "image": "previews/glitter-lanes.png",
+   "madeOf": [
+    "emitters/box",
+    "emitters/point",
+    "generators/text",
+    "passes/glint",
+    "passes/silver",
+    "rules/drag",
+    "rules/fadeInOut",
+    "rules/flicker",
+    "rules/wind",
+    "shades/point",
+    "shades/soft",
+    "systems/particles",
+    "systems/shader",
+    "systems/strokes"
+   ],
+   "vibesFrom": "own",
+   "importance": "niche",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
    "notes": null
   },
   {
@@ -8741,6 +9496,50 @@
    "notes": null
   },
   {
+   "id": "templates/smoke-holes",
+   "kind": "templates",
+   "group": "templates",
+   "name": "smoke-holes",
+   "title": "27848686-smoke-holes",
+   "doc": "smoke-fibres with the holes and the lamp of its reference. The same lit fibrous dust (4M streak fibres, smoke shade, depth sort, shadow with grain and thin, a birth density by noise) and choreography (ball, box at frames 3-8 released at 14, two vortex rings, a soft wall), plus: the plugin rule/perforate twice (holesA: a jittered field of see-through cylinders 0.34 apart toward the camera opens over frames 8-11 and closes by 20, so the box tears into rows of round holes with lit lips, as in the reference's frames 10-16; holesB: a sparser field, 0.5 apart at 55 % density, opens at 50-61 and again from 80 to the end, for the big mass's holes); the lamp's brightness over the loop as keys measured off the reference (the glow gain follows the reference's mean luma: dim at 0, 12, 36, 48, 66-72 and 96), its direction moved by keys (upper left, upper right, upper left, lower right); a deeper shadow (absorb 4, ambient 0.025) so only the lit side is bright; a closer camera aimed a little down and left; a gentler late curl (0.13) so the mass stays one body. Misses: the box's hanging curtains, the late frames' big soft frame-filling mass (ours is a smaller tangle of folded sheets), the fat bright donut of frame 70, fuzzy volume instead of crisp sheets.",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "family": "particle-matter",
+   "reference": "arena-27848686",
+   "score": 0.771,
+   "region": 0.426,
+   "verified": "2026-11-08",
+   "rounds": 6,
+   "derivedFrom": "smoke-fibres",
+   "code": null,
+   "origin": "bot-made",
+   "by": "dust-smoke-1",
+   "since": "2026-11-08",
+   "file": "recipes/particle-matter/smoke-holes.json",
+   "image": "previews/smoke-holes.png",
+   "madeOf": [
+    "emitters/sphere",
+    "plugins/rule/perforate",
+    "rules/contain",
+    "rules/curlFlow",
+    "rules/drag",
+    "rules/jitter",
+    "rules/morph",
+    "rules/vortexRing",
+    "shades/smoke",
+    "systems/particles"
+   ],
+   "vibesFrom": "own",
+   "importance": "niche",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
    "id": "templates/smoke-rings-lit",
    "kind": "templates",
    "group": "templates",
@@ -8777,6 +9576,49 @@
    ],
    "vibesFrom": "own",
    "importance": "niche",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
+   "id": "templates/strand-ring",
+   "kind": "templates",
+   "group": "templates",
+   "name": "strand-ring",
+   "title": "strand-ring",
+   "doc": "A particle-flow ring as a long exposure: thin glowing strands carried clockwise round an open ring, blue from the gap at the top left, cyan on the right, lavender at the bottom, red on the left where they end in bright heads, a faint floor reflection. Each strand is one particle path computed on the CPU by strand-ring/make.mjs (no GPU, seeded): it runs round the ring inside a band whose outer and inner edges per 15 degrees were measured off the reference (strand-ring/ring_profile.py: r_p90 / r_p10 of the lit pixels), its place across the band a smooth per-strand noise mapped through the normal CDF (so the outer rim stays smooth and a few strands cut inside), a few strands loop (a loop runs back 0.38 of its advance), a few hook inward at the head. Colour is a colour per point (strokes paths take \"colors\"): a blue and a cyan ramp over the angle travelled, mixed per strand, run ahead by a per-strand shift (red sooner), times a brightness envelope fitted per sector to the reference's lit-pixel luma. Drawn as strokes 1 px, additive, into a layer; the layer shown, blurred and added back for each strand's halo (glow 0.45 at radius 2), mirrored at the floor line into a layer that is blurred and dimmed (the reflection), then a weak wide bloom; tonemap none so reds and cyans stay saturated. To reuse: copy strand-ring/make.mjs next to your piece.json, change P (centre, radius, the OUT / INN band tables, the ramps, counts) and run it; it rewrites piece.json. Refuses: grain, tremor, AgX (it turns the colours pastel), a strong bloom (6 levels at 0.55 milks the whole frame). Limit: the strands are seeded, not traced: the reference's own strays (a magenta strand inside the right side, the red hooks, its loops) land elsewhere.",
+   "vibes": [
+    "noir line",
+    "colour bloom"
+   ],
+   "family": "particle-matter",
+   "reference": "arena-14255254",
+   "score": 0.89,
+   "region": 0.73,
+   "verified": "2026-11-08",
+   "rounds": 8,
+   "derivedFrom": null,
+   "code": null,
+   "origin": "bot-made",
+   "by": "noir-line-1",
+   "since": "2026-11-08",
+   "file": "recipes/particle-matter/strand-ring.json",
+   "image": "previews/strand-ring.png",
+   "madeOf": [
+    "passes/bloom",
+    "passes/blur",
+    "passes/tone",
+    "sdf/box",
+    "systems/finish",
+    "systems/image",
+    "systems/shape",
+    "systems/strokes"
+   ],
+   "vibesFrom": "own",
+   "importance": "common",
    "importanceFrom": "score",
    "when": null,
    "uses": 0,
@@ -8826,7 +9668,7 @@
    "uses": 0,
    "usedBy": [],
    "usageVibes": {},
-   "notes": null
+   "notes": "# ring-ink: not a start for thin coloured strands (noir-line-1, 2026-11-08)\n\nThe feasibility research names ring-ink as the start for arena-14255254 (glowing strands round an open ring, red to cyan\nalong each strand). It is a generic ring of soft dust in a curl flow with a trail field, AgX and a strong bloom: the trail\nfield keeps one channel (the colour along the strands is lost), the particles read as dust, not lines, and its finishing\n(6-level bloom at 0.55, AgX) turns thin saturated lines pastel on a milky frame. For strands, start from\n`templates/strand-ring` (strokes with a colour per point, computed by its make.mjs; tonemap none, a weak bloom, a tight\nhalo from the layer blurred and added back).\n"
   },
   {
    "id": "templates/house-props-doc",
@@ -9022,6 +9864,46 @@
    "notes": null
   },
   {
+   "id": "templates/figure-screenshot",
+   "kind": "templates",
+   "group": "templates",
+   "name": "figure-screenshot",
+   "title": "figure-screenshot",
+   "doc": "A word-processor figure, screenshotted from a PDF: the boxed figure is a bitmap the viewer resampled, the caption is live text. The figure is drawn black on white into the layer `fig` with gamma srgb: the double border as two stroked boxes (thick 3.6 px, hairline 0.7 px inside it), each ring measured on its own and drawn as a strokes ellipse (the centres drift 1.5 px left inward, every ring 3.5 % taller than wide, pen 2.95 px; the outer ring is an arc from 180.25 to 539.75 degrees so the pen's seam shows at 9 o'clock), three pairs of opposed 0.75 px arrows with filled 2.8 px heads, and the S labels in Times New Roman on their measured boxes, grown 0.2 px and laid at 0.68 ink so 6 px type survives the resampling. One shader system (soften.wgsl, after kunst-tunnels' cut.wgsl) lays the layer on white through a separable 3-tap [a, 1-2a, a] filter in display values (a = 0.06): the resampler's softness. The caption is Arial set justified by the word processor: every word is its own glyphs item on its measured ink box (boxes.py marks grouped into words by gaps > 2.6 px), so the justified gaps land where the screenshot has them and the last line stays ragged. Reuse for the other 2017 screenshot figures of diagrams-of-thought: keep the fig layer + soften compositor and the word-per-box caption, re-measure the figure. Not made: the caption's macOS LCD subpixel colour fringes (blue on right edges, orange on left; invisible at 1x). The engine's blur pass writes alpha 1, so it cannot soften a layer for compositing: use this shader.",
+   "vibes": [
+    "paper & ink"
+   ],
+   "family": "score-diagram",
+   "reference": "arena-1205181",
+   "score": 0.958,
+   "region": 0.973,
+   "verified": "2026-11-08",
+   "rounds": 5,
+   "derivedFrom": "four-elements",
+   "code": null,
+   "origin": "bot-made",
+   "by": "paper-ink-1",
+   "since": "2026-11-08",
+   "file": "recipes/score-diagram/figure-screenshot.json",
+   "image": "previews/figure-screenshot.png",
+   "madeOf": [
+    "generators/circle",
+    "sdf/box",
+    "systems/glyphs",
+    "systems/shader",
+    "systems/shape",
+    "systems/strokes"
+   ],
+   "vibesFrom": "own",
+   "importance": "core",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
    "id": "templates/four-elements-written",
    "kind": "templates",
    "group": "templates",
@@ -9122,6 +10004,43 @@
     "generators/handCircle",
     "generators/text",
     "passes/paper",
+    "systems/strokes"
+   ],
+   "vibesFrom": "own",
+   "importance": "core",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
+   "id": "templates/trimmed-staves",
+   "kind": "templates",
+   "group": "templates",
+   "name": "trimmed-staves",
+   "title": "trimmed-staves",
+   "doc": "A graphic score printed small (Kayn's Allotropie in an LP insert): rows of staves ruled only where the notes fall, so the staves' lines stop at the edges of pointed silhouettes and the rows stack into grey spires. At 343 px the staff lines read as one grey with row bands, so they are ruled evenly every 1.6 px (pen 0.75, ink 0.68 x 0.75-1 per line, the press's unevenness) and each line runs only where the spires are at its height; lines inside a row's staff (within 6 px of its number) at full ink, the lines between staves at half, which gives the rows their bands. Over them: long vertical stems (0.8 px at 0.45), the note dots pressed at 1.95 px, each as dark as the reference's, the t'' ladders as two rails and rungs, the row numbers and v x y z in Arial on measured boxes, and the caption (bold name, the rest regular: its two italic titles are set upright, a stand-in). Black on a cool white (#f8f9f9), gamma srgb, a 0.12 blur for the print. The silhouette, stems and dots are TRACED from the reference by trace.py in this folder (a mask of the grey tone, each line's runs, vertical ridges, local minima): re-run it on a new reference (set ROWS from its row labels, AREA, LABELS and RULES_Y), then regenerate the arrays. Round 1 ruled five lines per row at 2.7 px: the gaps between rows came out white (0.75); the even ruling with half-ink gaps fixed it (0.89 to 0.93).",
+   "vibes": [
+    "paper & ink"
+   ],
+   "family": "score-diagram",
+   "reference": "arena-2226792",
+   "score": 0.932,
+   "region": 0.896,
+   "verified": "2026-11-08",
+   "rounds": 8,
+   "derivedFrom": "four-elements",
+   "code": null,
+   "origin": "bot-made",
+   "by": "paper-ink-1",
+   "since": "2026-11-08",
+   "file": "recipes/score-diagram/trimmed-staves.json",
+   "image": "previews/trimmed-staves.png",
+   "madeOf": [
+    "passes/blur",
+    "systems/glyphs",
     "systems/strokes"
    ],
    "vibesFrom": "own",
@@ -9361,6 +10280,110 @@
    "notes": null
   },
   {
+   "id": "plugins/generator/hull",
+   "kind": "plugins",
+   "group": "plugins",
+   "name": "generator/hull",
+   "title": "generator/hull",
+   "doc": "The outline of a group of circles: the padded, smoothly joined union of discs as closed contours, ready to dash (diagram hulls, Venn groups, a cluster's boundary).",
+   "vibes": [
+    "noir line",
+    "flat editorial"
+   ],
+   "pluginKind": "generator",
+   "origin": "bot-made",
+   "by": "noir-line-1",
+   "since": "2026-11-07",
+   "status": "reviewed",
+   "for": "arena-1417254",
+   "params": {},
+   "seeAlso": [],
+   "defines": {
+    "generators": [
+     "hull"
+    ]
+   },
+   "file": "plugins/generator/hull/plugin.json",
+   "dir": "plugins/generator/hull",
+   "image": "previews/plugins/generator-hull.png",
+   "design": "# generator/hull\n\n## What it makes\nThe outline of a group of circles as closed strokes paths: every disc grown by `pad`, the discs joined with a smooth\nweb where they come near each other (a metaball's skin), traced as one closed contour per connected group (and one per\nhole). Dashed, it is the hull a diagram draws round the members of a set: arena-1417254 (a conference diagram whose\ngroups TALKS, WORKSHOPS, LIBRARY and SIMULATION are dashed outlines round their circles, redrawn every frame as the circles\ndrift, splitting into separate outlines when a group's circles move apart). Also Venn-like groupings, a cluster's\nboundary, a padded outline round dots.\n\n## The process\nA draughtsman draws round a set of coins with a compass set a little wider than each coin, then joins the arcs where two\ncoins sit close with a curve instead of a corner: the line keeps the same distance from the nearest coin, and between\nnear coins it bridges the gap. Here the distance is a field, `f(p) = smin_k(|p - c_i| - (r_i + pad))` with the exponential\nsmooth minimum `-k ln Σ exp(-d_i / k)` (`smooth` = k px; 0 is the plain minimum, sharp cusps where discs meet), and the line\nis its zero level traced by marching squares on a `cell` px grid over the circles' bounding box, the vertices placed by\nlinear interpolation on the cell edges, saddles decided by the cell's centre value. Contours are chained into closed\nloops, turned clockwise on screen and started at their top-most point, so a dash pattern and a l",
+   "error": null,
+   "vibesFrom": "own",
+   "importance": "niche",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 2,
+   "usedBy": [
+    {
+     "name": "1417254-hull-diagram",
+     "kind": "piece",
+     "file": "sketches/score-diagram/1417254-hull-diagram/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/generator/hull/example/piece.json"
+    }
+   ],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
+   "id": "plugins/rule/perforate",
+   "kind": "plugins",
+   "group": "plugins",
+   "name": "rule/perforate",
+   "title": "rule/perforate",
+   "doc": "Punches round holes through a dust mass: grains inside a field of cylinders (one per cell of a jittered lattice across the mass, along an axis) are pushed out to the rim, so a sheet tears into a swiss-cheese of holes with dense lips; radius 0 closes them.",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "pluginKind": "rule",
+   "origin": "bot-made",
+   "by": "dust-smoke-1",
+   "since": "2026-11-07",
+   "status": "reviewed",
+   "for": "arena-27848686",
+   "params": {},
+   "seeAlso": [],
+   "defines": {
+    "rules": [
+     "perforate"
+    ]
+   },
+   "file": "plugins/rule/perforate/plugin.json",
+   "dir": "plugins/rule/perforate",
+   "image": "previews/plugins/rule-perforate.png",
+   "design": "# rule/perforate\n\n## What it makes\nA sheet or mass of dust torn into round holes: a swiss-cheese of see-through holes, each with a dense lip of grains\npiled at its rim, that open, hold and close as a driver says. Built for arena-27848686 (frames 10–16: the box of grey\ndust pocked with rows of oval holes; frames 54–58 and 82–99: the big mass with a few round holes), and meant for any\nperforated sheet of grains (lace-like dust, a slab with tunnels such as arena-13903673).\n\n## The process\nPunching a sheet. Across the mass lies a field of cylinders, all along one `axis` (toward the camera by default): the\nplane across the axis is cut into square cells of `cell` world units and each cell holds one punch, jittered from the\ncell's centre, present with probability `density`, its radius `radius` × `cell` varied per punch by `vary`. Every frame,\nafter the grains have moved (post phase: a constraint, so no step carries a grain into a hole), a grain inside a punch is\npushed out across the axis toward the punch's rim (`strength` 1: all the way, a hard edge; lower: a soft edge that takes\na few frames) and loses the velocity that would carry it back in. The grains it moves pile up at the rim, so each hole\ngets a lip that the shadow lights; nothing is painted, the holes are where the dust is not. `kill` 1 removes the grains\ninstead (a clean cut, no lip). `depth` limits the punches to a slab along the axis (the front sheet only), and `offset`\nmoves the whole field (drive it to let the holes t",
+   "error": null,
+   "vibesFrom": "own",
+   "importance": "niche",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 3,
+   "usedBy": [
+    {
+     "name": "smoke-holes",
+     "kind": "template",
+     "file": "recipes/particle-matter/smoke-holes.json"
+    },
+    {
+     "name": "27848686-smoke-holes",
+     "kind": "piece",
+     "file": "sketches/particle-matter/27848686-smoke-holes/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/rule/perforate/example/piece.json"
+    }
+   ],
+   "usageVibes": {
+    "dust & smoke": 2
+   },
+   "notes": null
+  },
+  {
    "id": "plugins/rule/sway",
    "kind": "plugins",
    "group": "plugins",
@@ -9411,6 +10434,61 @@
     }
    ],
    "usageVibes": {},
+   "notes": null
+  },
+  {
+   "id": "plugins/rule/wound-arms",
+   "kind": "plugins",
+   "group": "plugins",
+   "name": "rule/wound-arms",
+   "title": "rule/wound-arms",
+   "doc": "Lays a disc of dust by noise and winds it into trailing spiral arms in closed form, as a disc turning faster inside than out would have wound it, so a galaxy's arms are there from the first frame.",
+   "vibes": [
+    "dust & smoke"
+   ],
+   "pluginKind": "rule",
+   "origin": "bot-made",
+   "by": "dust-smoke-1",
+   "since": "2026-11-07",
+   "status": "reviewed",
+   "for": "arena-13917008",
+   "params": {},
+   "seeAlso": [],
+   "defines": {
+    "rules": [
+     "woundArms"
+    ]
+   },
+   "file": "plugins/rule/wound-arms/plugin.json",
+   "dir": "plugins/rule/wound-arms",
+   "image": "previews/plugins/rule-wound-arms.png",
+   "design": "# rule/wound-arms\n\n## What it makes\nA disc of dust whose density lies in trailing spiral arms: the clumps and gaps of a noise laid long ago, wound by the\ndisc's own turning into arcs that curl round the centre, tighter inside than out. Built for arena-13917008 (a tilted\ngalaxy of blue threads whose arms are piled-up threads around a white core) and meant for any spiral of dust: galaxy\ndiscs, a whirlpool of sparks wrung into banded arms (arena-13419164), drains, cyclones seen from above.\n\n## The process\nTime, applied at birth. A disc that turns faster inside than out (a flat rotation curve: every radius moves at the same\nspeed, so a ring of radius r turns by `wind / r` radians over the disc's past) shears whatever pattern its dust started\nwith into trailing spiral arms. Instead of simulating that past, the rule runs it backwards in closed form when each grain\nis born: it takes the grain's place in the disc (radius and angle about `axis`, through `center`), turns it back by\n`wind / r` (never more than `wind / rmin` near the centre), and reads the starting pattern there (fBm noise of `scale`,\nmoved by `offset`). Where the noise was dense the grain keeps its colour, where it was thin it keeps `floor` of it\n(`lo` / `hi` set the edges of the arms), so the arms are made of the same grains as the gaps, only denser and brighter.\nIt also gives the disc a thickness (`thick`, swelling toward the centre over `bulge`; `keep` is the share of the\nemitter's own height that survives) and a bri",
+   "error": null,
+   "vibesFrom": "own",
+   "importance": "niche",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 3,
+   "usedBy": [
+    {
+     "name": "galaxy-threads",
+     "kind": "template",
+     "file": "recipes/particle-matter/galaxy-threads.json"
+    },
+    {
+     "name": "13917008-galaxy-threads",
+     "kind": "piece",
+     "file": "sketches/particle-matter/13917008-galaxy-threads/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/rule/wound-arms/example/piece.json"
+    }
+   ],
+   "usageVibes": {
+    "dust & smoke": 1
+   },
    "notes": null
   }
  ]

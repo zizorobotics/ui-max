@@ -1,0 +1,40 @@
+{
+  "id": "arena-27848686",
+  "lane": "dust-smoke",
+  "bot": "dust-smoke-1",
+  "piece": "sketches/particle-matter/27848686-smoke-holes",
+  "predicted": { "verdict": "partly", "expected": 55 },
+  "reached": {
+    "by_eye": 57,
+    "compare": { "overall": 0.771, "region": 0.426, "ink": 0.934, "cover": 0.733, "detail": 0.626, "scale": 0.461, "motion": 0.797,
+                 "radial": 0.975, "layout": 0.832, "palette": 0.965, "fg": 0.813, "edges": 0.832, "orientation": 0.885, "colour": 1.0, "grain": 1.0 },
+    "baseline": "smoke-fibres as is, captured today: overall 0.709, region 0.201",
+    "measured_over": "all 100 frames (0:100)"
+  },
+  "rounds": 6,
+  "minutes": 50,
+  "searches": [
+    { "q": "sheet of dust torn into round holes", "found": ["templates/smoke-fibres", "templates/smoke-rings-lit", "rules/morph", "rules/vortexRing", "emitters/sphere"], "verdict": "masses, rings, shapes; smoke-fibres' own note lists the swiss-cheese sheet as missed" },
+    { "q": "perforate punch holes swiss cheese", "found": ["templates/smoke-fibres", "templates/smoke-rings-lit", "templates/talk-normal", "templates/lace-relief"], "verdict": "nothing that punches holes" },
+    { "q": "worley cellular push particles out of spheres", "found": ["rules/collideParticles", "rules/contain", "rules/morph", "emitters/shell"], "verdict": "walls and shapes, no field of holes" },
+    { "q": "hole", "found": ["rules/repel", "templates/smoke-fibres", "templates/smoke-rings-lit", "templates/lace-relief"], "verdict": "repel opens one soft hollow at one point; no field of through-holes" },
+    { "q": "plugins list", "found": ["plugins/rule/sway"], "verdict": "no hole rule among the plugins" }
+  ],
+  "reused": ["templates/smoke-fibres", "systems/particles", "emitters/sphere", "shades/smoke", "rules/curlFlow", "rules/vortexRing", "rules/morph", "rules/contain", "rules/jitter", "rules/drag", "passes/display"],
+  "made": {
+    "templates": ["particle-matter/smoke-holes"],
+    "plugins": ["rule/perforate"],
+    "inline": ["the glow gain driven by lamp keys measured off the reference"]
+  },
+  "source": [
+    "reference: the lamp's brightness over the loop as 26 keys (the glow gain scaled by the reference's mean luma per frame, smoothed over 5 frames): measured light, not traced content"
+  ],
+  "gaps": [
+    { "tag": "smoke-choreography", "need": "still missing after the holes: the box's hanging curtains (frame 8), the late frames' big soft mass that fills the frame (54-64, 88-96: holding a big sphere with morph made a tangle, round 2), the fat bright donut of frame 70", "points": 8 },
+    { "tag": "volume-softness", "need": "the reference's mass is a fuzzy volume with a lit surface; the fibre skin reads as crisp folded sheets once the morph lets go (detail 0.63, scale 0.46 against a softer reference)", "points": 6 },
+    { "tag": "light-keys", "need": "the lamp's direction per frame from the reference's shading; here its brightness is measured and the direction set by eye in four keys", "points": 2 }
+  ],
+  "what_helped": "The template smoke-fibres carried the material and the choreography as is (0.709 before any change). The new rule/perforate gave the reference's most recognisable moment, the box torn into rows of round holes with lit lips (frames 12-18), in one round. Measuring the reference's mean luma per frame and turning it into gain keys fixed the brightness over the whole loop (ink 0.67 to 0.92): the reference's lamp dims in phases that no single gain can follow.",
+  "what_misled": "Matching the mass's size by eye with a much closer camera (round 2, with a held big sphere for the late mass) scored 0.565 with region 0: the reference's mass is big but mostly dim, so a big bright mass ruins the time-averaged image; size and brightness have to move together. The template's end fade (gain to 0 over the last 12 %) removes the lit mass the reference still shows at frame 99.",
+  "notes": "No stand-ins (a render, no photograph). The holes matter at 10-16 (rows across the box), 54-58 and 82-99. Hole timing is by eye from the contact sheet. One template per look: smoke-holes supersedes smoke-fibres for this reference (0.771 against 0.709 on today's comparer), smoke-fibres stays the plain fibrous mass."
+}

@@ -1,0 +1,296 @@
+{
+ "name": "13917008-galaxy-threads",
+ "width": 419,
+ "height": 200,
+ "fps": 16.67,
+ "loop": 74,
+ "seed": 13,
+ "note": "dust & smoke / process: a thin disc of glowing dust turns about its centre, faster inside than out (a whirlpool slowed by drag), while a slow curl field tangles it; every grain is drawn as a short thread of light along the way it moves, so the arms are piled-up threads and the core is pure overlap. The dust was laid by noise long ago and the differential turning has wound that noise into trailing spiral arms (the winding is applied at birth in closed form, as if the disc had turned for a long time). Refuses: lit or shadowed smoke, sprites, colour other than blue-white, hard edges.",
+ "params": {
+  "gain": {
+   "value": 0.27,
+   "min": 0,
+   "max": 4,
+   "step": 0.01
+  }
+ },
+ "camera": {
+  "dolly": {
+   "from": [
+    0,
+    1.0,
+    1.96
+   ],
+   "to": [
+    0,
+    1.0,
+    1.96
+   ],
+   "target": [
+    -0.04,
+    -0.19,
+    0.1
+   ]
+  },
+  "fov": 30
+ },
+ "background": "#020c24",
+ "systems": {
+  "dust": {
+   "type": "particles",
+   "capacity": 2400000,
+   "size": 0.25,
+   "screenSpace": true,
+   "blend": "additive",
+   "shade": "soft",
+   "mode": "streak",
+   "streak": {
+    "shutter": 1,
+    "min": 4,
+    "max": 10,
+    "blur": 0,
+    "soft": 0.3
+   },
+   "emitters": [
+    {
+     "id": "disc",
+     "shape": "disc",
+     "radius": 1.08,
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "emit": 1400000,
+     "life": [
+      100000,
+      100000
+     ],
+     "velocity": "none",
+     "palette": [
+      [
+       0.0026,
+       0.00442,
+       0.013,
+       1
+      ],
+      [
+       0.0064,
+       0.01088,
+       0.032,
+       1
+      ],
+      [
+       0.018,
+       0.0306,
+       0.09,
+       1
+      ]
+     ],
+     "paletteWeights": [
+      6,
+      3,
+      1
+     ]
+    },
+    {
+     "id": "inner",
+     "shape": "disc",
+     "radius": 0.45,
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "emit": 600000,
+     "life": [
+      100000,
+      100000
+     ],
+     "velocity": "none",
+     "palette": [
+      [
+       0.0026,
+       0.00442,
+       0.013,
+       1
+      ],
+      [
+       0.0064,
+       0.01088,
+       0.032,
+       1
+      ],
+      [
+       0.018,
+       0.0306,
+       0.09,
+       1
+      ]
+     ],
+     "paletteWeights": [
+      6,
+      3,
+      1
+     ]
+    },
+    {
+     "id": "core",
+     "shape": "sphere",
+     "radius": 0.2,
+     "emit": 250000,
+     "life": [
+      100000,
+      100000
+     ],
+     "velocity": "none",
+     "color": [
+      0.03,
+      0.033,
+      0.04,
+      1
+     ],
+     "color2": [
+      0.06,
+      0.064,
+      0.075,
+      1
+     ]
+    }
+   ],
+   "rules": [
+    {
+     "id": "arms",
+     "rule": "woundArms",
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "wind": 2.0,
+     "rmin": 0.12,
+     "scale": 2.6,
+     "offset": [
+      3.1,
+      7.7,
+      0.0
+     ],
+     "lo": -0.15,
+     "hi": 0.3,
+     "floor": 0.05,
+     "fall": 0.55,
+     "base": 0.35,
+     "thick": 0.025,
+     "bulge": 0.18,
+     "flat": 0.35,
+     "keep": 0.35,
+     "gain": "$gain"
+    },
+    {
+     "id": "spin",
+     "rule": {
+      "phase": "update",
+      "params": {
+       "axis": [
+        0,
+        -1,
+        0
+       ],
+       "v": 0.06,
+       "rc": 0.15
+      },
+      "wgsl": "let $a = normalize(R.axis); let $rad = p.pos - $a * dot(p.pos, $a); let $r = length($rad); if ($r > 1e-5) { let $t = cross($a, $rad / $r); p.vel = $t * (R.v * $r / sqrt($r * $r + R.rc * R.rc)) + $a * dot(p.vel, $a); }"
+     }
+    },
+    {
+     "rule": "curlFlow",
+     "scale": 12,
+     "strength": 0.03,
+     "mix": 0.12,
+     "speed": 0.1
+    },
+    {
+     "id": "plane",
+     "rule": {
+      "phase": "update",
+      "params": {
+       "k": 6
+      },
+      "wgsl": "p.vel.y -= p.pos.y * R.k * dt;"
+     }
+    },
+    {
+     "id": "lit",
+     "rule": {
+      "phase": "update",
+      "params": {
+       "v": 1
+      },
+      "wgsl": "p.aux.w = R.v;"
+     }
+    },
+    {
+     "rule": "flicker",
+     "amount": 0.5,
+     "speed": 20
+    }
+   ]
+  }
+ },
+ "post": [
+  [
+   "bloom",
+   {
+    "threshold": 0.7,
+    "strength": 0.3
+   }
+  ],
+  [
+   "blur",
+   {
+    "radius": 0.2
+   }
+  ]
+ ],
+ "display": {
+  "tonemap": "aces",
+  "exposure": 1.0
+ },
+ "plugins": [
+  "rule/wound-arms"
+ ],
+ "recipe": {
+  "family": "particle-matter",
+  "vibe": [
+   "dust & smoke"
+  ],
+  "origin": "bot-made",
+  "by": "dust-smoke-1",
+  "reference": "arena-13917008",
+  "note": "A tilted spiral galaxy of glowing threads. 2.25M grains in a thin disc (a full disc, a denser inner disc and a small core ball), drawn additive as streak fibres (0.25 px, 4-10 px long, laid along each grain's motion, so the arms are piled-up threads and the core is overlap gone white). Spiral arms from the first frame: the plugin rule/wound-arms lays the dust by fBm noise and winds it as a flat rotation curve would have (wind 2 about the turning axis, trailing), and gives the disc its thickness and a brightness falling with radius. The disc then keeps turning under an inline rotation curve set as velocity (solid-body core of radius 0.15, flat outside, so the core never empties) and a curlFlow at mix 0.12 tangles the threads without dissolving the arms; a weak spring keeps the disc thin; a flicker gives the shimmer. Camera fixed at 27 degrees above the disc (axis ratio 0.45), fov 30; deep-blue palette (0.2 : 0.34 : 1), ACES, bloom for the core, a 0.2 blur for the gif's softness. Misses: the reference's finer, longer filaments with bright knots and its ragged outline; ours are a woven texture of similar wavy threads inside a clean ellipse; frame 0 is smoother than the rest (the tangle needs a few frames).",
+  "verified": "2026-11-08",
+  "rounds": 8,
+  "eye": 62,
+  "derivedFrom": "ring-ink",
+  "capture": {
+   "frames": "0:74"
+  },
+  "metrics": {
+   "overall": 0.747,
+   "ink": 0.99,
+   "cover": 0.984,
+   "detail": 0.488,
+   "scale": 0.56,
+   "motion": 0.23,
+   "radial": 0.986,
+   "layout": 0.931,
+   "palette": 0.954,
+   "fg": 0.939,
+   "edges": 0.919,
+   "orientation": 0.894,
+   "colour": 0.954,
+   "grain": 0.95,
+   "region": 0.396
+  }
+ }
+}

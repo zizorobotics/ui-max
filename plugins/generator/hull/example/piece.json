@@ -1,0 +1,19 @@
+{
+  "name": "hull-example",
+  "width": 640, "height": 360, "fps": 30, "loop": 1, "seed": 3,
+  "background": "#000000",
+  "plugins": ["generator/hull"],
+  "note": "Three labelled-diagram circles in one dashed group and a fourth alone in another, the way arena-1417254 draws its groups: circles solid, hulls dashed at their own pads (one ring per group a circle belongs to).",
+  "systems": {
+    "circles": { "type": "strokes", "color": "#ffffff", "width": 1.2, "gamma": "srgb", "blend": "max", "generate": [
+      { "shape": "circle", "center": [200, 170], "radius": 33 },
+      { "shape": "circle", "center": [262, 150], "radius": 33 },
+      { "shape": "circle", "center": [240, 236], "radius": 33 },
+      { "shape": "circle", "center": [470, 190], "radius": 33 } ] },
+    "groupA": { "type": "strokes", "color": "#ffffff", "width": 1.2, "gamma": "srgb", "blend": "max", "dash": [16, 7], "generate": [
+      { "shape": "hull", "circles": [[200, 170, 33], [262, 150, 33], [240, 236, 33]], "pad": 10, "smooth": 12 } ] },
+    "groupB": { "type": "strokes", "color": "#ffffff", "width": 1.2, "gamma": "srgb", "blend": "max", "dash": [16, 7], "generate": [
+      { "shape": "hull", "circles": [[240, 236, 33], [470, 190, 33]], "pad": 20, "smooth": 30 } ] }
+  },
+  "display": { "flat": true }
+}

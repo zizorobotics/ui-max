@@ -1,0 +1,17 @@
+{
+  "name": "rule/perforate",
+  "kind": "rule",
+  "summary": "Punches round holes through a dust mass: grains inside a field of cylinders (one per cell of a jittered lattice across the mass, along an axis) are pushed out to the rim, so a sheet tears into a swiss-cheese of holes with dense lips; radius 0 closes them.",
+  "vibe": [
+    "dust & smoke"
+  ],
+  "origin": "bot-made",
+  "by": "dust-smoke-1",
+  "since": "2026-11-07",
+  "for": "arena-27848686",
+  "status": "reviewed",
+  "params": {},
+  "seeAlso": [],
+  "replaces": [],
+  "checked": "2026-11-08"
+}
