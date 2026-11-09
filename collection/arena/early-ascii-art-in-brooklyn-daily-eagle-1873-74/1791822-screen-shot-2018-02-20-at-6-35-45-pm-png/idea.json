@@ -1,0 +1,15 @@
+{
+  "id": "arena-1791822",
+  "name": "Three columns, three repeat rules",
+  "see": "Screenshot of an 1873 newspaper page: three neighbouring ads each repeat one phrase in blocks of ten lines: \"OYSTERS\" blocks hop left, centre, right; \"CHARLOTTE RUSSE\" steps right line by line in sawtooth ramps; \"PURE ICE CREAM\" blocks alternate left and right like a checkerboard.",
+  "move": "Each column repeats one phrase in blocks of ten and moves the blocks by its own rule, hop, ramp or alternate, so three ads become three patterns.",
+  "moves": ["repeat-shift", "hard-limit"],
+  "steal": "Give each of three products its own column, repeat its name in blocks, and move the blocks by a different rule per column: hop, ramp, alternate.",
+  "refuses": "no pictures, no prices, no big type",
+  "motion": "still",
+  "vibe": ["type as matter", "paper & ink"],
+  "palette": "white page, black type",
+  "nouns": ["newspaper ads", "columns", "oysters", "charlotte russe", "ice cream", "blocks", "sawtooth", "checkerboard"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

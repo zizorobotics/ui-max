@@ -1,0 +1,15 @@
+{
+  "id": "arena-12646541",
+  "name": "Sand coral in the dark",
+  "see": "Particle render: a crumpled ball of fine gold-grey grains on black, with frilled ridges and folds like coral or a crushed paper ball, lit from the top left so the folds cast grain shadows.",
+  "move": "A frilled solid is built only from loose grains and lit like a sculpture, so it reads as stone and as dust at once.",
+  "moves": ["material-swap", "single-object"],
+  "steal": "Rebuild a product as a cloud of fine grains that holds its shape, lit from one side like a museum object.",
+  "refuses": "no lines, no colour accents, no background",
+  "motion": "slow turn while the folds ripple and swell",
+  "vibe": ["dust & smoke"],
+  "palette": "black ground, gold-grey grains",
+  "nouns": ["particles", "grains", "coral", "crumpled ball", "folds", "ridges"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

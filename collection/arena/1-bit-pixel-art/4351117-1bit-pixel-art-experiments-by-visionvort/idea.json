@@ -1,0 +1,15 @@
+{
+  "id": "arena-4351117",
+  "name": "Tree rooted in circuit traces",
+  "see": "1-bit pixel art: a tree with a twisting black trunk; its crown is a pile of white rectangular blocks outlined in black, and below a rocky clump its roots turn into circuit-board traces with angled bends that run off the bottom edge; \"VV\" box bottom right.",
+  "move": "A tree is rebuilt from machine parts: a crown of stacked boxes and roots that straighten into circuit traces, so growth and wiring become one drawing.",
+  "moves": ["material-swap", "hard-limit"],
+  "steal": "Let the lower half of a mascot straighten into circuit traces that run off the page edge, so the brand plugs into the page.",
+  "refuses": "no grey, no colour, no leaves",
+  "motion": "still",
+  "vibe": ["pixel craft", "1-bit & stipple"],
+  "palette": "white ground, black pixels",
+  "nouns": ["tree", "crown", "boxes", "trunk", "roots", "circuit traces", "rock", "signature"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

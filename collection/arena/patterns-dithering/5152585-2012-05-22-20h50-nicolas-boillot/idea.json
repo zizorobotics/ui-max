@@ -1,0 +1,15 @@
+{
+  "id": "arena-5152585",
+  "name": "Photo collage posterized into patterns",
+  "see": "Bitmap collage animation: photo fragments fill the frame, each converted to a different 1-bit fill pattern (crosshatch, grid, diagonal lines, stripes) with patches of grey; a boxy screen frame sits right of centre, a figure top centre, and the ground swaps between light and dark.",
+  "move": "Every tone of a photo collage is swapped for a paint-program fill pattern, so shading becomes a patchwork of crosshatch, grid and stripes that keeps reshuffling.",
+  "moves": ["collage-clash", "process-shows"],
+  "steal": "Posterize team photos into four or five paint-program fill patterns, one per tone, and layer them, so faces read as patchworks of grid and stripes.",
+  "refuses": "no colour, no smooth tone, no clean edges",
+  "motion": "scenes swap and reshuffle; the ground flips between light and dark grey",
+  "vibe": ["1-bit & stipple", "toner & grit"],
+  "palette": "white, black, two greys",
+  "nouns": ["collage", "photo fragments", "fill patterns", "crosshatch", "screen frame", "stripes", "figure", "bitmap"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

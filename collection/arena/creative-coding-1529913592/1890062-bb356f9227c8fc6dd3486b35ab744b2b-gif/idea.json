@@ -1,0 +1,15 @@
+{
+  "id": "arena-1890062",
+  "name": "Discs lifting off their shadows",
+  "see": "Code animation: a grid of 80 circles, ten by eight, on pale grey; each is a pale disc outlined in blue over a solid blue copy of itself, offset down-right by a different amount, from flush to a third of its width.",
+  "move": "A hard, unblurred offset copy is the only depth cue, and each disc's offset changes on its own, so a flat grid reads as keys rising and sinking.",
+  "moves": ["repeat-shift", "hard-limit"],
+  "steal": "Set a menu's items as flat outlined tiles over solid copies of themselves, and let each tile lift off its copy by its own amount over time.",
+  "refuses": "no blur, no gradient, no light source",
+  "motion": "each disc slides off its blue copy and back, at its own moment",
+  "vibe": ["flat editorial"],
+  "palette": "pale grey ground, blue-violet outlines and solid discs",
+  "nouns": ["circles", "discs", "grid", "offset shadow", "buttons", "keys", "outlines"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "arena-4351135",
+  "name": "Bestiary sheet in a game frame",
+  "see": "1-bit sprite sheet: white pixels on black inside a double-line frame with title plates \"1 bit characters\" and \"pmlomb.wordpress.com\"; a 7-column grid holds four rows of tiny heroes and monsters above a row of items: chest, heart, key, skull, padlock, sword.",
+  "move": "A working sprite sheet gets a game-menu frame and title plates, so a production asset turns into a poster of the whole cast at one tiny size.",
+  "moves": ["hard-limit", "era-echo"],
+  "steal": "Draw the whole menu as tiny one-colour icons at one size, grid them in a framed sheet with a title plate, and print it as the poster.",
+  "refuses": "no grey, no colour, no scene",
+  "motion": "still",
+  "vibe": ["pixel craft", "1-bit & stipple"],
+  "palette": "black ground, white pixels",
+  "nouns": ["sprite sheet", "characters", "monsters", "items", "chest", "key", "sword", "frame", "title plate"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

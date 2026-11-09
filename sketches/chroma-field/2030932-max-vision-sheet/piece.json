@@ -1,0 +1,59 @@
+{
+ "name": "max-vision-sheet-2030932",
+ "note": "Max Vision's backdrop. Vibe: colour bloom (one colour, one glossy material, no object). Process: one vinyl sheet crumpled into a few large drapes (a height field of warped simplex noise, its crests where the sheet folds over), lit by a lamp from the top left with a glossy sheen (relief), one pale blue. Refuses: a second colour, an object, an edge, grain, motion. After arena-2030932, 'One blue sheet, all folds'.",
+ "ref": "arena-2030932",
+ "width": 2560,
+ "height": 1440,
+ "fps": 1,
+ "loop": 0,
+ "seed": 20531,
+ "systems": {
+  "folds": {
+   "type": "shader",
+   "params": {
+    "aspect": 1.7778,
+    "scale": 0.62,
+    "stretch": 1.25,
+    "warp": 0.85,
+    "crest": 0.2
+   },
+   "into": "height",
+   "blend": "opaque",
+   "fs": "// the sheet's height as luma: a few large drapes (two octaves, gently warped) and the crests where it folds over\n@fragment fn fs(i: VSOut) -> @location(0) vec4f {\n  let p = vec2f(i.uv.x * U.aspect, i.uv.y * U.stretch);\n  let q = p * U.scale * 1.8;\n  let wx = fbm2(q + vec2f(0.3, 0.0), 2);\n  let wy = fbm2(q + vec2f(5.2, 1.3), 2);\n  let v = fbm2(q + U.warp * vec2f(wx, wy), 2);\n  let r = 1.0 - abs(snoise2(q * 0.9 + vec2f(3.1, -2.7) + 0.6 * vec2f(wx, wy)));\n  let h = 0.5 + 0.3 * v + U.crest * (r * r * r * r - 0.35);   // kept inside 0..1: no clipped plateaus\n  return vec4f(vec3f(h), 1.0);\n}"
+  },
+  "sheet": {
+   "type": "shader",
+   "params": {
+    "k": 1
+   },
+   "blend": "opaque",
+   "fs": "// the surface the lamp lights: one flat colour (relief's albedo sets it)\n@fragment fn fs(i: VSOut) -> @location(0) vec4f { return vec4f(0.6, 0.7, 0.78, 1.0); }"
+  }
+ },
+ "post": [
+  [
+   "relief",
+   {
+    "height": "@height",
+    "strength": 30,
+    "azimuth": 135,
+    "elevation": 40,
+    "ambient": 0.74,
+    "sheen": 0.32,
+    "cavity": 0.1,
+    "albedo": "#cfe0ea",
+    "radius": 3
+   }
+  ],
+  [
+   "blur",
+   {
+    "radius": 0.8
+   }
+  ]
+ ],
+ "display": {
+  "tonemap": "none",
+  "exposure": 1
+ }
+}

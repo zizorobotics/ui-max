@@ -1,0 +1,15 @@
+{
+  "id": "arena-23572239",
+  "name": "Fragments stacked into a red tower",
+  "see": "Printed poster: on pale grey, a tall cluster of blocky fragments, each with a red face fading to pink at its lower edge and a deep black extrusion running down-right; small red and black Japanese and English lines bottom right, including \"OFFICE DESIGN EXHIBIT FOR THE EXECUTIVE '70\".",
+  "move": "Every flat fragment gets the same red-to-pink fade and the same deep black oblique extrusion, so scattered pieces lock into one solid tower.",
+  "moves": ["hard-limit", "single-object"],
+  "steal": "Cut a logo into blocky fragments, give each the same top-to-bottom colour fade and a deep black side, and stack them into one tower.",
+  "refuses": "no outlines, no photos, no texture",
+  "motion": "still",
+  "vibe": ["flat editorial", "chrome & bevel"],
+  "palette": "pale grey ground, red, pink, black",
+  "nouns": ["poster", "blocks", "extrusion", "gradient", "tower", "Japanese text", "exhibition"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

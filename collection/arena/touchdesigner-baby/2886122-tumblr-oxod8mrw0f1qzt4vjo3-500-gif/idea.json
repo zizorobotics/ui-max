@@ -1,0 +1,15 @@
+{
+  "id": "arena-2886122",
+  "name": "Cube that combs itself like fur",
+  "see": "3D render: a cube built from a grid of short silver strands floats on black; the strands bend into swirls and vortices across its faces like combed fur, and where they point at the camera they show as rows of dots.",
+  "move": "The strand roots hold a rigid cube grid, but every strand bends with a swirling flow that ignores the faces, so the block combs itself like fur.",
+  "moves": ["frame-break", "field-of-force", "material-swap"],
+  "steal": "Build a bank card from a grid of short bristles and let one swirling flow comb them across its faces as it turns.",
+  "refuses": "no colour, no surface skin, no background",
+  "motion": "the cube turns while vortices drift through the strands",
+  "vibe": ["noir line", "chrome & bevel"],
+  "palette": "black ground, silver-white strands, grey shadows",
+  "nouns": ["cube", "strands", "bristles", "fur", "flow field", "vortices", "grid", "dots"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

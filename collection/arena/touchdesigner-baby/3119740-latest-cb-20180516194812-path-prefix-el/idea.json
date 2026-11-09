@@ -1,0 +1,15 @@
+{
+  "id": "arena-3119740",
+  "name": "Sliced blobs in an arrow field",
+  "see": "Animated 3D data visualisation: a white wireframe grid box on black filled with thousands of small blue arrows and blobby cyan surfaces; where blobs reach the screen they are cut into flat dark faces showing green, yellow and red bursts of radiating lines.",
+  "move": "Where the blobs reach the screen they are cut flat, so each dark cut face opens onto the radiating bursts inside, while arrows fill the box.",
+  "moves": ["cut-open", "data-shape", "era-echo"],
+  "steal": "Let 3D products drift through the screen plane, cut flat where they cross it, each cut face showing a burst of coloured lines from inside.",
+  "refuses": "no textures, no shadows, no labels",
+  "motion": "the blobs change shape and place; cut faces and bursts shift with them",
+  "vibe": ["noir line", "chrome & bevel"],
+  "palette": "black, white grid, cyan, dark teal, blue arrows, green, yellow, red",
+  "nouns": ["isosurface", "blobs", "vector arrows", "wireframe box", "grid", "line bursts", "cut faces", "flow field"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

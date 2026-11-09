@@ -1,0 +1,15 @@
+{
+  "id": "arena-2823074",
+  "name": "Dancer hung from pixel strings",
+  "see": "Glitched video loop, all grey: a dancer on the floor kicks, rolls and spreads their arms, with a dark oval patch of horizontal lines moving behind them; vertical streaks hang from the top edge down to the body, over a mottled grey floor.",
+  "move": "Pixels above the dancer are dragged up to the top edge in vertical streaks, so each pose hangs from the frame like a puppet on strings.",
+  "moves": ["frame-break", "field-of-force"],
+  "steal": "Stretch the top row of a moving subject's pixels up to the page edge, so it hangs from the header on streaks like a marionette.",
+  "refuses": "no colour, no clean outline",
+  "motion": "the dancer rolls through floor poses; streaks and the dark oval follow",
+  "vibe": ["signal & glitch"],
+  "palette": "mid grey, light grey, dark grey, black lines",
+  "nouns": ["dancer", "streaks", "pixel stretch", "oval", "floor", "marionette", "strings"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

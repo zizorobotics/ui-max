@@ -1,0 +1,15 @@
+{
+  "id": "arena-841677",
+  "name": "Ball made of ring spacing",
+  "see": "Code animation: about 20 thin white concentric circles on black form a disc; the gaps shrink from the centre to the rim, where the rings crowd into a bright edge, like contour lines of a dome seen from above.",
+  "move": "Rings are a sphere sliced at equal heights, so spacing alone builds the ball; shifting the slices slides every ring between centre and rim.",
+  "moves": ["repeat-shift", "hidden-image"],
+  "steal": "Draw a button as thin concentric rings whose gaps shrink toward the edge, so it bulges like a dome with no shading; slide rings on hover.",
+  "refuses": "no fill, no shading, no light source",
+  "motion": "the rings slide between centre and rim; the disc outline holds",
+  "vibe": ["noir line", "op & warp"],
+  "palette": "black ground, white lines",
+  "nouns": ["concentric circles", "rings", "disc", "sphere", "dome", "contour lines", "slices"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "arena-9601857",
+  "name": "Rows shrinking into a lens",
+  "see": "Screen recording of a type tool: on black, \"POST - SPACE\" in hairline condensed capitals repeats in mirrored rows that shrink and multiply toward the middle until tiny text forms an elliptical moiré lens; sliders for COLUMNWIDTH, ROWS, SLOPEFACTOR and TRACKING sit along the bottom.",
+  "move": "Each row repeats the same words more times at a smaller height toward the centre, so type compresses into a moiré lens, with the sliders left on screen.",
+  "moves": ["repeat-shift", "process-shows"],
+  "steal": "Repeat a brand name in rows that get shorter and more crowded toward the middle of a page, so the centre turns to texture.",
+  "refuses": "no colour, no second typeface, no fills",
+  "motion": "a cursor drags the sliders and the central lens widens and fills",
+  "vibe": ["type as matter", "op & warp"],
+  "palette": "black ground, white hairlines, grey sliders",
+  "nouns": ["type tool", "condensed capitals", "rows", "moiré", "lens", "sliders", "cursor", "repetition"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

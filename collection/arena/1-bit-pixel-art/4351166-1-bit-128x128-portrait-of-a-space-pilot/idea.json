@@ -1,0 +1,15 @@
+{
+  "id": "arena-4351166",
+  "name": "Pilot portrait with one dither",
+  "see": "1-bit pixel portrait, 128 by 128: an anime-style young pilot with a bob haircut and a striped band over the bangs, in a high-collared flight suit, framed in a rounded white square; stars and a planet's curved edge behind, the hair filled with a fine checker dither.",
+  "move": "One dither, a fine checker, is spent only on the hair; the rest is line and solid, so that one grey reads as hair colour around the face.",
+  "moves": ["hard-limit", "era-echo"],
+  "steal": "Draw a product in black line and solid fills, and spend one dither pattern on a single part, such as the label, as its only colour.",
+  "refuses": "no second dither, no grey, no colour",
+  "motion": "still",
+  "vibe": ["pixel craft", "1-bit & stipple"],
+  "palette": "black, white, one checker grey",
+  "nouns": ["portrait", "pilot", "anime", "bob haircut", "flight suit", "stars", "planet", "frame", "checker dither"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

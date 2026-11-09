@@ -1,0 +1,15 @@
+{
+  "id": "arena-1791815",
+  "name": "Every phrase printed five times",
+  "see": "Scan of a newspaper column, 1873: under \"CHINA, GLASSWARE, &c.\" one sentence runs down the page with every phrase printed five times in centred capitals: \"DINNER\", \"SETS,\", \"FRENCH\", \"CLOCKS,\" through \"SILVER PLATED GOODS,\" and \"OVINGTON BROTHERS.\" to \"PRICES ALWAYS LOW.\", short rules between lines.",
+  "move": "Every phrase of one sentence is stacked five times before the next, so a one-line sentence stretches into a page-tall column read phrase by phrase.",
+  "moves": ["repeat-shift", "hard-limit"],
+  "steal": "Stack each word of a slogan five times before the next in one narrow centred column, so the slogan runs the full height of the page.",
+  "refuses": "no big type, no pictures, no colour",
+  "motion": "still",
+  "vibe": ["paper & ink", "type as matter"],
+  "palette": "white page, black type",
+  "nouns": ["newspaper ad", "column", "repetition", "capitals", "slogan", "china shop", "rules", "Brooklyn Daily Eagle"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

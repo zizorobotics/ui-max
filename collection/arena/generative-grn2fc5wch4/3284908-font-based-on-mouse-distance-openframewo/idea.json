@@ -1,0 +1,15 @@
+{
+  "id": "arena-3284908",
+  "name": "Alphabet whose fonts follow the mouse",
+  "see": "Code video, one frame: the alphabet A to Z in white on black in a five-column grid, the letters switching between about eight fonts: heavy sans, hairline outlines (B, O, Q, Z), thin and bold italics, a serif W; the mouse cursor sits inside the O.",
+  "move": "Each letter's font is picked from a set by its distance to the mouse, so one alphabet becomes a specimen that reshuffles as the cursor moves.",
+  "moves": ["field-of-force", "type-object"],
+  "steal": "Set a band's name so each letter picks its font by distance from the cursor, and the logo reshuffles between heavy, hairline and serif as the mouse moves.",
+  "refuses": "no colour, no grey, no fixed typeface",
+  "motion": "video; letters change font as the cursor moves (one frame on file)",
+  "vibe": ["type as matter", "flat editorial"],
+  "palette": "black ground, white letters",
+  "nouns": ["alphabet", "fonts", "type specimen", "cursor", "grid", "outline letters", "serif", "italics"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

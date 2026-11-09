@@ -1,0 +1,15 @@
+{
+  "id": "arena-174106",
+  "name": "Six blocks, six type rules",
+  "see": "Poster animation: black blocks on pale grey: a square tunnel of nested frames with \"ALLE TAGE\" round its edge and \"14\" inside, a card with a giant \"2\", a funnel where \"KUNST\" shrinks downward, a hexagon tunnel around \"JETZT\", and \"KEINE ZEIT MUSS KUNST KAUFEN\" in a letter grid.",
+  "move": "Each of six blocks sets its words by a different rule: shrinking down a funnel, running round an edge, spaced into a grid, or sunk in nested frames.",
+  "moves": ["type-object", "repeat-shift"],
+  "steal": "Build a sale poster from six black shapes and give each its own type rule: shrink to fit, run round the edge, or sink into nested outlines.",
+  "refuses": "no colour, no images, no curved shapes",
+  "motion": "the full poster cuts to one hexagon tunnel alone, then to a blank page",
+  "vibe": ["flat editorial", "op & warp"],
+  "palette": "pale grey ground, black, white",
+  "nouns": ["poster", "tunnel", "nested frames", "hexagon", "funnel", "letter grid", "numerals", "capitals"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

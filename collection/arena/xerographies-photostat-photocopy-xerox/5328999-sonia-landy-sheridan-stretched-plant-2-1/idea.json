@@ -1,0 +1,15 @@
+{
+  "id": "arena-5328999",
+  "name": "One sprig marching in two inks",
+  "see": "Colour-copier print: a leafy sprig printed again and again along a diagonal from lower left to upper right, alternating red and cyan, its white oval leaves outlined in ink; long red, blue and black lines run parallel and kink sideways in steps; grainy cyan and pink ground.",
+  "move": "The plant is shifted along one diagonal between the copier's colour passes, so each ink catches it in a new place: one sprig becomes a red-and-cyan procession.",
+  "moves": ["repeat-shift", "time-trace"],
+  "steal": "Slide a product a step along a diagonal between a red pass and a cyan pass of a print, so it repeats up the poster in alternating inks.",
+  "refuses": "no registration, no single copy",
+  "motion": "still",
+  "vibe": ["toner & grit"],
+  "palette": "red, cyan, black where they overlap, white paper",
+  "nouns": ["plant", "sprig", "leaves", "lines", "diagonal", "colour copier", "misregistration", "signature"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

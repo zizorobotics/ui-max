@@ -1,0 +1,15 @@
+{
+  "id": "arena-6319988",
+  "name": "Tower blocks as a pixel screen",
+  "see": "Photo of tower block facades: the frame is filled edge to edge with residential high-rises, no sky or ground, thousands of small windows in a grid; the walls run pink above and pale sea-green below, the change at a different height on each tower, split by dark recessed slots.",
+  "move": "A crop with no sky or ground flattens the towers into one wall of window cells, so the buildings read as a screen of pixels.",
+  "moves": ["scale-jump", "repeat-shift"],
+  "steal": "Crop a photo of rows of repeated things, seats, shelves or lockers, until no edge or horizon shows, so it fills the page like a pixel grid.",
+  "refuses": "no sky, no ground, no people",
+  "motion": "still",
+  "vibe": ["signal & glitch", "op & warp"],
+  "palette": "pink, pale sea-green, grey-mauve, brick red, dark slot shadows",
+  "nouns": ["tower blocks", "high-rises", "facades", "windows", "grid", "pixels", "housing estate"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

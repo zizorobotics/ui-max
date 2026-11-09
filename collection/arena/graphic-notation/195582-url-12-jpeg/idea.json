@@ -1,0 +1,15 @@
+{
+  "id": "arena-195582",
+  "name": "Hardware list as score",
+  "see": "Scan of a hand-lettered table: a vertical staff of tones down the left edge; columns headed \"MATERIAL\", \"STRINGS LEFT TO RIGHT\" and distances in inches list \"SCREW\", \"MED. BOLT\", \"FURNITURE BOLT\", \"RUBBER\", \"PLASTIC\", \"ERASER\" key by key; \"*MEASURE FROM BRIDGE.\" at the foot.",
+  "move": "Sound is written as a hardware spec: a hand-lettered table gives each piano key a screw, bolt, rubber or eraser and its distance in inches.",
+  "moves": ["notation", "wrong-use"],
+  "steal": "Print a hand-lettered parts table for each product, every part with its material and measurements, as the main graphic of the page.",
+  "refuses": "no rhythm, no pictures, no colour",
+  "motion": "still",
+  "vibe": ["paper & ink"],
+  "palette": "white paper, black hand lettering",
+  "nouns": ["prepared piano", "table", "screw", "bolt", "rubber", "eraser", "hand lettering", "vertical staff", "inches"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

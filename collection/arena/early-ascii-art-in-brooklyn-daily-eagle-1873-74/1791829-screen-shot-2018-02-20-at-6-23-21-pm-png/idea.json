@@ -1,0 +1,15 @@
+{
+  "id": "arena-1791829",
+  "name": "Pen ad as two solid blocks",
+  "see": "Close-up of a newspaper ad: under the ruled heading \"STEEL PENS.\" and a drop-cap \"SPENCERIAN\", two centred blocks set with no space between lines, \"DOUBLE ELASTIC\" six times over \"STEEL PENS.\" six times, short rules between; a railroad bond notice above.",
+  "move": "Both halves of the name are repeated six times with no space between lines, so the product stands as two solid blocks, wide over narrow.",
+  "moves": ["repeat-shift", "type-object"],
+  "steal": "Split a bank's product name in two and stack each half six times with no line spacing, wider half on top, so the name becomes a two-tier block.",
+  "refuses": "no pictures, no leading, no colour",
+  "motion": "still",
+  "vibe": ["paper & ink", "type as matter"],
+  "palette": "white page, black ink",
+  "nouns": ["newspaper ad", "steel pens", "drop cap", "repeated lines", "blocks", "short rules", "heading", "Brooklyn Daily Eagle"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

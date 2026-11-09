@@ -1,0 +1,15 @@
+{
+  "id": "arena-250298",
+  "name": "Stipple that floods and drains",
+  "see": "Animated gif: about 1,500 small black dots scattered evenly on light grey; at the centre a cluster swells into a disc of overlapping circles that grows until black covers the frame, then a white hole opens at the centre and spreads out.",
+  "move": "The dots never move: only their size follows a ring wave from the centre, so an even stipple floods to solid black and drains again.",
+  "moves": ["field-of-force", "hard-limit"],
+  "steal": "Scatter fixed dots over a hero and swell them in a wave from where the visitor clicks, until they merge into a solid fill and drain away.",
+  "refuses": "no moving dots, no third tone, no lines",
+  "motion": "dots swell outward from the centre into solid black, then shrink back from the centre",
+  "vibe": ["1-bit & stipple"],
+  "palette": "light grey ground, near-black dots",
+  "nouns": ["dots", "stipple", "halftone", "disc", "ring wave", "hole", "circles"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

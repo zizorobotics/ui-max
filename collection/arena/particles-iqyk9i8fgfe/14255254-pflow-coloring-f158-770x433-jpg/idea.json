@@ -1,0 +1,15 @@
+{
+  "id": "arena-14255254",
+  "name": "Open light ring, red to blue",
+  "see": "3D render: a few dozen thin glowing strands swing around an open ring on black, red on the left turning magenta, then blue and cyan on the right; the red ends stop short at the top left, leaving a gap, and a faint reflection lies below.",
+  "move": "Each strand runs almost a full turn, red at its start, blue at its end, so the ring shows its direction and a gap where the ends miss.",
+  "moves": ["time-trace", "repeat-shift"],
+  "steal": "Draw a logo ring or loader as dozens of thin light strands that shift warm to cool along their path and stop short of closing.",
+  "refuses": "no fill, no dots, no closed circle",
+  "motion": "still",
+  "vibe": ["noir line", "colour bloom"],
+  "palette": "black-navy ground, red, magenta, violet, blue, cyan",
+  "nouns": ["light trails", "strands", "ring", "gap", "colour gradient", "floor reflection"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

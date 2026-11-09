@@ -1,0 +1,15 @@
+{
+  "id": "arena-4351174",
+  "name": "Pixel grid woven like a rug",
+  "see": "1-bit pixel art: a rug-like panel mirrored top to bottom, with two columns of three hatched figures in headdresses lying sideways, stepped checkerboard pyramids, zigzag bands, triangles, fishbone arrows, a circle at the left edge and diamond borders.",
+  "move": "The pixel grid is treated as a loom: stepped diagonals, a mirror fold and banded borders follow weaving rules, so a screen image reads as a rug.",
+  "moves": ["material-swap", "hard-limit"],
+  "steal": "Lay out a menu in one bit by loom rules: mirror it top to bottom, step every diagonal, and border it with bands of tiny repeated motifs.",
+  "refuses": "no grey, no depth, no empty areas",
+  "motion": "still",
+  "vibe": ["pixel craft", "1-bit & stipple"],
+  "palette": "black ground, white pixels",
+  "nouns": ["rug", "weaving", "figures", "headdresses", "checkerboard", "stepped pyramids", "zigzags", "borders", "mirror symmetry"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

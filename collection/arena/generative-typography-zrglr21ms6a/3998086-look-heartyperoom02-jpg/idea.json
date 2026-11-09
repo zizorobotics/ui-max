@@ -1,0 +1,15 @@
+{
+  "id": "arena-3998086",
+  "name": "Nine letters as lattice layers",
+  "see": "Diagram pair on white: \"9 Layers of Letters\" and \"9 Layers of Sounds\" in bold above two cubes of small black dots in perspective; some lattice points swell into large black balls, seen head-on as receding tubes at left and as tilted slabs at right.",
+  "move": "Letters, then sounds, are stored as nine layers of one dot lattice where filled points swell into balls, so text and sound become twin solids.",
+  "moves": ["data-shape", "notation"],
+  "steal": "Stack a sequence, one layer per item, in a dot cube, swell the filled points into balls, and compare two sequences as twin cubes.",
+  "refuses": "no colour, no letterforms, no lines",
+  "motion": "still",
+  "vibe": ["1-bit & stipple", "flat editorial"],
+  "palette": "white ground, black dots and balls",
+  "nouns": ["dot lattice", "cube", "balls", "layers", "perspective", "diagram", "titles", "tubes"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

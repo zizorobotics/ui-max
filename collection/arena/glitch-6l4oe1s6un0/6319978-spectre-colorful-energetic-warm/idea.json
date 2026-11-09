@@ -1,0 +1,15 @@
+{
+  "id": "arena-6319978",
+  "name": "Portrait melted to warm gradients",
+  "see": "Smoothed photo portrait: a woman's head and shoulders melted into soft fields of orange, coral, peach and pale yellow; only a blue-grey eye, coral lips and an orange curl of hair stay readable, with faint ripple rings at top right.",
+  "move": "Smoothing and a warm colour map melt a photographed face into gradients, keeping only an eye, the lips and one curl, so three features hold the portrait.",
+  "moves": ["hidden-image"],
+  "steal": "Melt a staff or founder photo into smooth warm gradients, keeping only the eyes, mouth and one hair edge readable, so a few marks carry the face.",
+  "refuses": "no hard edges, no shadows, no dark tones",
+  "motion": "still",
+  "vibe": ["colour bloom"],
+  "palette": "orange, coral, peach, pale yellow, lilac, blue-grey eye",
+  "nouns": ["portrait", "woman", "eye", "lips", "hair curl", "gradients", "ripple rings"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

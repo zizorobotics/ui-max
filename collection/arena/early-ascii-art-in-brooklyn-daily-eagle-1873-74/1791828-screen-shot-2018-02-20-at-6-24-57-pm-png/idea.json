@@ -1,0 +1,15 @@
+{
+  "id": "arena-1791828",
+  "name": "Repeat count as type size",
+  "see": "Close-up of a newspaper ad: under a drop-cap \"CANDIES AND ICE CREAM.\", blocks of identical lines split by short rules: \"VOSS'S, 429 FULTON STREET\" five times, a Court Street address five, \"FRENCH BROKEN CANDY\" three, \"PURE MIXED CANDY\" two, and \"A 5 LB. BOX PURE MIXED CANDY\" ten.",
+  "move": "Repeat count sets the hierarchy: a price line appears twice, the address five times, the bulk-box offer ten times, so count does the job of type size.",
+  "moves": ["repeat-shift", "hard-limit"],
+  "steal": "Rank a price list by repeat count instead of size: print the main offer ten times, the address five, each other item once or twice.",
+  "refuses": "no pictures, no colour, no type size changes",
+  "motion": "still",
+  "vibe": ["paper & ink"],
+  "palette": "white page, black ink",
+  "nouns": ["newspaper ad", "candy shop", "repeated lines", "prices", "drop cap", "short rules", "hierarchy", "Brooklyn Daily Eagle"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

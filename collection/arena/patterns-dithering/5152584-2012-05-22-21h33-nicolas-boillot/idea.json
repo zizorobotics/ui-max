@@ -1,0 +1,15 @@
+{
+  "id": "arena-5152584",
+  "name": "Letters hidden as a pattern swap",
+  "see": "1-bit animation: a ground of fine vertical dotted lines holds a cloud of scattered blobs and broken letters drawn in a denser zigzag pattern; the bold capitals \"ARS\" sit bottom right, and the readable fragments change from frame to frame.",
+  "move": "Text is set in one bitmap pattern on a ground of another, so letters exist only as a texture change and drift in and out of legibility.",
+  "moves": ["hidden-image", "type-object"],
+  "steal": "Set a slogan in one fine bitmap pattern on a ground of another, close in tone, and animate which words come through, so reading becomes a hunt.",
+  "refuses": "no solid fills, no colour, no outlines",
+  "motion": "letters and blobs fade in and out; the readable fragments keep changing",
+  "vibe": ["1-bit & stipple", "type as matter"],
+  "palette": "white ground, black dotted lines and zigzags",
+  "nouns": ["letters", "capitals", "blobs", "zigzag pattern", "dotted lines", "bitmap pattern", "camouflage"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

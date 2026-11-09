@@ -1,0 +1,15 @@
+{
+  "id": "arena-18776502",
+  "name": "Carved mask filling with sand",
+  "see": "Particle animation: on pale grey, a square mask with carved angular eyes and a wide open mouth builds itself from fine grey and white grains, from a sparse outline to a solid sandy block, while the camera pushes in; curled grain blobs float nearby.",
+  "move": "A carved mask starts as a sparse outline of grains and fills to a solid block, so the form assembles like sand settling into a mould.",
+  "moves": ["material-swap", "single-object"],
+  "steal": "Build the logo as a carved block of loose grains that fills in from a thin outline to a solid mass while the camera moves closer.",
+  "refuses": "no colour, no hard edges, no text",
+  "motion": "grains fill a sparse outline into a solid mask as the camera pushes in",
+  "vibe": ["dust & smoke", "scan & relief"],
+  "palette": "pale grey ground, white and dark grey grains, black shadow",
+  "nouns": ["mask", "carving", "grains", "sand", "particles", "point cloud", "relief"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

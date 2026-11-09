@@ -1,0 +1,15 @@
+{
+  "id": "arena-19801172",
+  "name": "Street as a LiDAR rainbow",
+  "see": "Screen recording of a Unity game view: a LiDAR point cloud of a street on black, editor toolbar left along the top; concentric scan rings circle an empty centre, and kerbs, walls, parked cars and people are drawn in points ramping purple near to red far.",
+  "move": "Every point is coloured by its distance from one sensor, so a street turns into rainbow rings and half-shells around an empty centre where the machine sits.",
+  "moves": ["data-shape", "process-shows"],
+  "steal": "Redraw a place as the scan of one sensor: points coloured by distance in a rainbow ramp, rings on the floor, and the tool's toolbar left in.",
+  "refuses": "no surfaces, no shading, no hidden sides",
+  "motion": "cars and a pedestrian pass through as point shells; the rings stay fixed",
+  "vibe": ["signal & glitch", "dust & smoke"],
+  "palette": "black ground, rainbow ramp from purple and blue to green, yellow, red",
+  "nouns": ["LiDAR", "point cloud", "scan rings", "street", "cars", "Unity toolbar", "distance colour"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

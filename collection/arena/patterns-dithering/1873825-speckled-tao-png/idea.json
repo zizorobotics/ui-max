@@ -1,0 +1,15 @@
+{
+  "id": "arena-1873825",
+  "name": "Yin-yang fading through halftone",
+  "see": "Halftone graphic: a yin-yang circle with a black outline and no S-curve; a dot-screen gradient runs diagonally from solid black at left to white at right, keeping only the white dot top left and the black dot bottom right.",
+  "move": "The yin-yang loses its S-curve: a halftone gradient fades black into white, so the split becomes a slope, and only the two dots name the sign.",
+  "moves": ["wrong-use", "hard-limit"],
+  "steal": "Remove the dividing line from a two-part emblem and fade one half into the other with a dot screen, keeping one small marker in each half.",
+  "refuses": "no grey ink, no colour, no S-curve",
+  "motion": "still",
+  "vibe": ["1-bit & stipple"],
+  "palette": "white ground, black ink dots",
+  "nouns": ["yin-yang", "taijitu", "halftone", "dot screen", "gradient", "circle", "dots"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

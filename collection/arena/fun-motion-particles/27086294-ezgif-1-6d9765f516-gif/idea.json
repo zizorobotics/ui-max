@@ -1,0 +1,15 @@
+{
+  "id": "arena-27086294",
+  "name": "Solid block punched into grains",
+  "see": "3D animation: a tall grey block on white, its face a fine dot grid shading light to near-black, casts a soft shadow; a hole opens near the base and a studded shape like a shoe sole bursts through, crumbling the face.",
+  "move": "The block looks solid and lit like a product until a shape punches through, and only then does its face crumble into the grains it was made of.",
+  "moves": ["cut-open", "single-object"],
+  "steal": "Show a product's box as a clean solid on white, then let the product punch out through it, crumbling the box into grains.",
+  "refuses": "no colour, no background scene, no text",
+  "motion": "a hole opens, then a studded shape bursts through and the face crumbles",
+  "vibe": ["dust & smoke"],
+  "palette": "white ground, grey to near-black block, soft grey shadow",
+  "nouns": ["block", "dot grid", "hole", "shoe sole", "crumbs", "shadow", "particles"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

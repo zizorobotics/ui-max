@@ -1,0 +1,15 @@
+{
+  "id": "arena-27848686",
+  "name": "Smoke morphing under a moving lamp",
+  "see": "Animated gif: on black, a dim sphere of grey grains, lit only at its rim, swells into a billowing smoke mass with a dark hollow, then reshapes into a lumpy cloud pocked with round holes, lit from below right.",
+  "move": "Self-shadowed smoke changes shape under a moving light, from dim crescent to hollow to pocked lump, so one mass reads as moon, cave and sponge in turn.",
+  "moves": ["single-object", "material-swap"],
+  "steal": "Morph one self-shadowed cloud of grain into a different product for each page section, and move the lamp with every change.",
+  "refuses": "no colour, no ground, no hard edges",
+  "motion": "a rim-lit sphere swells into smoke, then morphs through hollows and holes",
+  "vibe": ["dust & smoke"],
+  "palette": "black ground, grey and white smoke",
+  "nouns": ["smoke", "grains", "sphere", "hollow", "holes", "cloud", "rim light"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

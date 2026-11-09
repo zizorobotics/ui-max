@@ -1,0 +1,15 @@
+{
+  "id": "arena-271317",
+  "name": "Scanned bust drawn by edges",
+  "see": "Animated gif: a 3D scan of a man's head with short curled locks and a cut neck, like a portrait bust, drawn only as broken white edge lines on black; it turns to a right profile, then shows its open back.",
+  "move": "An edge filter keeps only the creases of a turning 3D scan, so it becomes a white line drawing whose hollow back reads as a second face.",
+  "moves": ["process-shows", "single-object"],
+  "steal": "Spin a 3D scan of the product on black and draw only the creases an edge filter finds, in white, letting strokes break and flicker as it turns.",
+  "refuses": "no shading, no fill, no colour",
+  "motion": "the head turns from three-quarter view to profile to its hollow back",
+  "vibe": ["noir line"],
+  "palette": "black ground, white lines",
+  "nouns": ["head", "bust", "3D scan", "edge lines", "curls", "profile", "hollow mask"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

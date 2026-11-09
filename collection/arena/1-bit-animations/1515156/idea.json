@@ -1,0 +1,15 @@
+{
+  "id": "arena-1515156",
+  "name": "Letter melting into a dot grid",
+  "see": "Looping animation: a black capital R drifts over a square grid of black dots on white; where its edge meets a dot the two fuse with a neck like liquid, so every edge, inner ones too, is beaded with bumps.",
+  "move": "Letter and dot grid melt together like one liquid, so every dot the edge passes fuses on and the outline is beaded by the grid below.",
+  "moves": ["type-object", "material-swap"],
+  "steal": "Slide a logo over a dot grid and fuse any dot near its edge to it like a droplet, so the outline beads as it moves.",
+  "refuses": "no grey, no colour, no clean edges",
+  "motion": "the R drifts across the grid; dots fuse to its edge and let go",
+  "vibe": ["type as matter", "1-bit & stipple"],
+  "palette": "white ground, black dots, black letter",
+  "nouns": ["capital R", "dot grid", "droplets", "metaballs", "liquid", "outline", "beads"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

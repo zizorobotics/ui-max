@@ -1,0 +1,15 @@
+{
+  "id": "arena-35125532",
+  "name": "Squares trailing their own outlines",
+  "see": "Generative drawing: on white, a round tangle of dozens of looping ribbons, each built from hundreds of thin square outlines stamped along a path, shifting between red, yellow, blue and magenta, and ending in one solid square.",
+  "move": "Each square leaves its outline at every step of a looping path, so its history becomes a ribbon and the solid square marks where it is now.",
+  "moves": ["time-trace", "repeat-shift"],
+  "steal": "Animate a logo mark along a looping path, leaving a thin outline of itself at every step, so the trail becomes a ribbon and the solid mark leads.",
+  "refuses": "no shading, no shadows, no straight paths",
+  "motion": "still",
+  "vibe": ["op & warp", "colour bloom"],
+  "palette": "white ground, coral red, mustard yellow, teal blue, magenta",
+  "nouns": ["ribbons", "square outlines", "tangle", "knot", "trails", "squares", "tubes"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

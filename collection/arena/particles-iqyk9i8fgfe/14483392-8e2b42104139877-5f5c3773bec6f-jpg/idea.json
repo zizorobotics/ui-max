@@ -1,0 +1,15 @@
+{
+  "id": "arena-14483392",
+  "name": "Marbling laid in beads",
+  "see": "3D render: a surface carpeted with tiny beads, seen at a low angle with shallow focus; the beads carry swirling marbled bands and eddies of violet, indigo, magenta, pink and gold, sharp across the middle and blurred front and back.",
+  "move": "A liquid marbling swirl is laid in loose beads instead of ink and shot close with shallow focus, so a flat flow pattern becomes a tabletop of grains.",
+  "moves": ["material-swap", "scale-jump"],
+  "steal": "Lay the brand's colours in a marbled swirl made of loose beads, and shoot it at a low angle with a narrow band of focus.",
+  "refuses": "no smooth surfaces, no objects, no horizon",
+  "motion": "still",
+  "vibe": ["dust & smoke", "colour bloom"],
+  "palette": "violet, indigo, magenta, pink, gold, near-black",
+  "nouns": ["beads", "grains", "marbling", "swirls", "eddies", "depth of field", "particles", "sprinkles"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

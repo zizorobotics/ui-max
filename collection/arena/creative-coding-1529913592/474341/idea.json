@@ -1,0 +1,15 @@
+{
+  "id": "arena-474341",
+  "name": "Pattern sampler with type in tiles",
+  "see": "Scan of a book cover: 37 square tiles in a five-column grid on textured ultramarine paper, each a different white line pattern in one stroke weight: stripes, petals, arcs, cubes, chevrons; \"One Hundred Patterns\" and \"Ben Barry\" sit in empty tile slots.",
+  "move": "One stroke weight and one square frame hold 37 different pattern rules together, and the title and name take the place of missing tiles.",
+  "moves": ["hard-limit", "repeat-shift"],
+  "steal": "Give each product its own line pattern in an identical square, one stroke weight, in a grid on one flat colour, with the name filling empty cells.",
+  "refuses": "no fills, no second colour, no shading",
+  "motion": "still",
+  "vibe": ["flat editorial", "noir line"],
+  "palette": "ultramarine paper, white lines",
+  "nouns": ["book cover", "tiles", "grid", "line patterns", "square frames", "title", "pattern specimen", "petals", "cubes"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

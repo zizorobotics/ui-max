@@ -1,0 +1,15 @@
+{
+  "id": "arena-4274046",
+  "name": "Hollow glyph with grain walls",
+  "see": "Digital lettering: one interlocking glyph of thick rounded strokes fills a rounded square on black; every stroke is an open tube with a white rim in front, its inner walls shaded by grainy stipple from white at the rim to black in the depth.",
+  "move": "The glyph is drawn as open tubes: a white rim in front and stippled walls falling to black inside, so one flat outline gains depth from grain alone.",
+  "moves": ["type-object", "hard-limit"],
+  "steal": "Draw a monogram as open tubes with a white rim and inner walls that fade to black through grainy stipple, and fit its strokes into a rounded square.",
+  "refuses": "no colour, no smooth grey, no second glyph",
+  "motion": "still",
+  "vibe": ["1-bit & stipple", "type as matter"],
+  "palette": "black ground, white rim, grainy white-to-black walls",
+  "nouns": ["glyph", "monogram", "tubes", "rim", "stipple", "grain", "extrusion", "rounded square"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

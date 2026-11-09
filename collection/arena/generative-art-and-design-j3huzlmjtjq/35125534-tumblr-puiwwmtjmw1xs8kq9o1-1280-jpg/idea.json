@@ -1,0 +1,15 @@
+{
+  "id": "arena-35125534",
+  "name": "Glyph swell against a box maze",
+  "see": "Pixel code render, pale cyan on black: rows of short dashes and bracket-shaped marks bend into one large wave around a black hollow; bottom right, the rows run into a right-angled maze of small square boxes and corridors; thin yellow lines thread through.",
+  "move": "One small mark repeated along bent rows makes a swell with pixel moiré, and the swell runs into a right-angled maze that does not bend.",
+  "moves": ["repeat-shift", "frame-break"],
+  "steal": "Fill a page with one small glyph on rows that bend into a swell, and let the swell crash into a strict grid of boxes holding the content.",
+  "refuses": "no curves in the maze, no gradients, no anti-aliasing",
+  "motion": "still",
+  "vibe": ["op & warp", "signal & glitch"],
+  "palette": "black ground, pale cyan, bright cyan, yellow, green",
+  "nouns": ["dashes", "glyphs", "wave", "stripes", "maze", "boxes", "corridors", "moiré", "pixels"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

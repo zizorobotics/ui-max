@@ -1,0 +1,15 @@
+{
+  "id": "arena-1417254",
+  "name": "Conference map that keeps regrouping",
+  "see": "Animated diagram: on black, nine thin white circles labelled in small capitals (\"ATTENDEES\", \"LIBRARIANS\", \"THE SPHERE OF STRUGGLES\") drift inside dashed hulls named \"TALKS\", \"WORKSHOPS\", \"LIBRARY\", \"SIMULATION\"; dotted arrows link circles, and labels overlap as clusters merge and split.",
+  "move": "Each group is a dashed hull stretched around circles that keep drifting, so nine parts reshuffle among four groups and the overlaps show what belongs twice.",
+  "moves": ["notation"],
+  "steal": "Draw a menu's items as labelled circles inside dashed outlines for each category, and let them drift between outlines so shared items sit in the overlap.",
+  "refuses": "no fills, no colour, no fixed layout",
+  "motion": "circles drift, merge and split; dashed hulls stretch to follow; the layout loops back",
+  "vibe": ["noir line"],
+  "palette": "black ground, white line and capitals",
+  "nouns": ["circles", "dashed hulls", "dotted arrows", "labels", "clusters", "conference", "diagram", "small capitals"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

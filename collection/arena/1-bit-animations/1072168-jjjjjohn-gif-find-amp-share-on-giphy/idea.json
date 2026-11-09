@@ -1,0 +1,15 @@
+{
+  "id": "arena-1072168",
+  "name": "Graph-paper room, near and far",
+  "see": "Animated gif: a room drawn as black grid lines on white in one-point perspective; floor, ceiling and left wall recede to a small gridded back wall, and a flat wall of large squares fills the right half up to one vertical seam.",
+  "move": "The room is nothing but graph-paper grid, so depth is carried by cell size and line weight, and a flat near panel cuts it off at one seam.",
+  "moves": ["hard-limit", "frame-break"],
+  "steal": "Set the content on a flat grid panel up front and let the same grid recede into a corridor beside it, so one page holds near and far.",
+  "refuses": "no shading, no objects, no colour",
+  "motion": "the near grid wall sweeps across the view and the corridor recentres; loops",
+  "vibe": ["op & warp"],
+  "palette": "white ground, black lines",
+  "nouns": ["grid", "graph paper", "room", "corridor", "one-point perspective", "wall", "seam"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

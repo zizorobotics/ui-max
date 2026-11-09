@@ -1,0 +1,15 @@
+{
+  "id": "arena-195588",
+  "name": "Two symbols raked across a page",
+  "see": "Scan of a printed score page: \"RYOANJI\" and \"JOHN CAGE\" at the top; rows of single-line staves down the page, each filled with evenly spaced small note and rest symbols, bar lines at uneven places with small numbers above them.",
+  "move": "Single-line staves hold only notes and rests at even spacing, so the page becomes a raked field of ticks, broken only by uneven bar lines.",
+  "moves": ["hard-limit", "notation"],
+  "steal": "Set a year of opening days as even rows of two tiny marks, open or shut, and break the rows only with thin rules at uneven places.",
+  "refuses": "no pitch, no dynamics, no second staff line",
+  "motion": "still",
+  "vibe": ["paper & ink"],
+  "palette": "white paper, black print",
+  "nouns": ["John Cage", "Ryoanji", "score", "single-line staves", "notes", "rests", "bar lines", "numbers"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

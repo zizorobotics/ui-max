@@ -1,0 +1,15 @@
+{
+  "id": "arena-258400",
+  "name": "Screen streaks printed as dots",
+  "see": "Photo of prints on a wall: five white sheets covered in grids of small round dots, one colour each, running in horizontal streaks of pink, blue, yellow and green; one small sheet is dark green and black, another splits blue above green.",
+  "move": "Every pixel is printed as its own round dot with white paper showing between, so screen colour turns pastel and row streaks read like cross-stitch.",
+  "moves": ["hard-limit", "material-swap"],
+  "steal": "Render product photos as grids of separate round dots, one colour per dot with white gaps between, so every image turns pastel and textile-like.",
+  "refuses": "no glow, no black ground, no blending between dots",
+  "motion": "still",
+  "vibe": ["signal & glitch"],
+  "palette": "white paper; pastel pink, sky blue, yellow, green, dark green",
+  "nouns": ["prints", "dot grid", "round dots", "sheets", "wall", "streaks", "cross-stitch", "horizon"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

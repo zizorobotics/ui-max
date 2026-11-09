@@ -1,0 +1,15 @@
+{
+  "id": "arena-2318208",
+  "name": "Sunburst cut through a tile grid",
+  "see": "Code animation: a ten-by-ten grid of black square tiles with a grainy stone texture on pale grey; white wedges radiate from one point near the centre and slice every tile into trapezoids; later the cuts curl into a ring.",
+  "move": "One white sunburst is cut through a fixed grid of tiles, so each tile keeps only its local slice and the burst exists only in the gaps.",
+  "moves": ["field-of-force", "cut-open"],
+  "steal": "Lay a grid of solid tiles over the page and cut one large burst of white rays through all of them, moving its centre to follow the cursor.",
+  "refuses": "no colour, no outlines, no depth",
+  "motion": "the burst's centre wanders, then the cuts swirl into a ring and back",
+  "vibe": ["op & warp", "1-bit & stipple"],
+  "palette": "pale grey ground, grainy black tiles, white cuts",
+  "nouns": ["tiles", "grid", "sunburst", "rays", "wedges", "ring", "cuts", "trapezoids"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

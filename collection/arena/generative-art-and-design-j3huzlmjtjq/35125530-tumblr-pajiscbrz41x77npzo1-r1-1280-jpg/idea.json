@@ -1,0 +1,15 @@
+{
+  "id": "arena-35125530",
+  "name": "Red sliver block leaning one way",
+  "see": "Generative render: on white, thousands of thin red slivers and quads fill a ragged square, nearly all leaning the same diagonal way; they are fine and dense at the top left, larger toward the bottom right, and turn orange along the bottom edge.",
+  "move": "Thousands of flat red slivers share one tilt and grow toward the lower right, so crisp vector shards build a deep, leaning block of space in one hue.",
+  "moves": ["repeat-shift", "hard-limit"],
+  "steal": "Fill a square with thousands of flat slivers in one brand colour, all leaning one way and growing toward a corner, so the panel gains depth without shading.",
+  "refuses": "no blur, no glow, no black",
+  "motion": "still",
+  "vibe": ["flat editorial", "op & warp"],
+  "palette": "white ground, reds from crimson to scarlet, orange at the bottom",
+  "nouns": ["slivers", "shards", "quads", "flakes", "square", "perspective"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

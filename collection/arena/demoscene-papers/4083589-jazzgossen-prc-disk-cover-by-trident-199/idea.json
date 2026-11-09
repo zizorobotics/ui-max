@@ -1,0 +1,15 @@
+{
+  "id": "arena-4083589",
+  "name": "Dithered singer, upside-down back",
+  "see": "Scan of a printed fold-over disk cover: top half, a coarsely dithered photo of a singer with open mouth and round earring, \"ACTIVE\" in white stencil capitals above and \"Jazzgossen prv.\" in white rounded letters below; bottom half upside down: \"Active Homepage\", a URL and a rough dithered face.",
+  "move": "A singer photo is dithered to one-bit printer dots with white stencil capitals knocked out, and the back panel below is printed upside down for folding.",
+  "moves": ["process-shows", "hard-limit"],
+  "steal": "Dither a photo to coarse one-bit dots, knock the name out of it in white stencil capitals, and print the lower half upside down as a fold-over back.",
+  "refuses": "no colour, no smooth greys",
+  "motion": "still",
+  "vibe": ["1-bit & stipple", "toner & grit"],
+  "palette": "white paper, black printer dots",
+  "nouns": ["disk cover", "dithered photo", "singer", "stencil capitals", "URL", "fold", "earring", "face"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

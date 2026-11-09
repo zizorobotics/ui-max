@@ -1,0 +1,15 @@
+{
+  "id": "arena-13916983",
+  "name": "Smoke plume lit copper and teal",
+  "see": "3D render: a thick plume of billowing puffs, built from tiny points, crosses black on a diagonal from lower left to upper right; the lit tops of the puffs are copper-orange and the shaded undersides teal-blue.",
+  "move": "A smoke plume of separate points is lit in two hues, copper where light hits and teal in shadow, so colour, not haze, shapes each billow.",
+  "moves": ["hard-limit", "material-swap"],
+  "steal": "Shade a hero shape built of points with two hues instead of light and dark: warm orange on every lit face, cool teal in every shadow.",
+  "refuses": "no haze, no ground, no third colour",
+  "motion": "still",
+  "vibe": ["dust & smoke"],
+  "palette": "black ground, copper-orange lit points, teal-blue shadows",
+  "nouns": ["plume", "puffs", "points", "smoke", "billows", "shadows"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

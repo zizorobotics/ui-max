@@ -1,0 +1,15 @@
+{
+  "id": "arena-1791826",
+  "name": "Middle of the sentence tripled",
+  "see": "Close-up of a newspaper ad: under the rule-boxed heading \"CARPETING.\", a drop-cap \"NEW\", then \"SPRING AND SUMMER\" three times in centred capitals with short rules between the lines, and \"FABRICS.\" to close.",
+  "move": "Only the middle of the sentence repeats: \"NEW\" and \"FABRICS.\" appear once, \"SPRING AND SUMMER\" three times, so the season is said louder without bigger type.",
+  "moves": ["repeat-shift", "hard-limit"],
+  "steal": "Repeat only the middle of a headline three times between short rules, keeping its first and last words single, so the key phrase gets louder without growing.",
+  "refuses": "no pictures, no bigger type, no colour",
+  "motion": "still",
+  "vibe": ["paper & ink"],
+  "palette": "white page, black ink",
+  "nouns": ["newspaper ad", "drop cap", "heading", "short rules", "repeated phrase", "carpets", "season", "Brooklyn Daily Eagle"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

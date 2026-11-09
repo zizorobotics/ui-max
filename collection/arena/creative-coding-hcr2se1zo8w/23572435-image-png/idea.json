@@ -1,0 +1,15 @@
+{
+  "id": "arena-23572435",
+  "name": "Tiles bursting to one vanishing point",
+  "see": "Printed poster: on charcoal, a burst of white squares whose long sides recede to one vanishing point at the centre, the sides coloured by direction: mustard, magenta, red-orange and blue; below, \"Exhibition of works by Yusaku Kamekura\" in mustard, then Japanese lines in white.",
+  "move": "Every white square is extruded toward one central vanishing point and each side direction gets its own flat colour, so tiles burst into towers seen from above.",
+  "moves": ["field-of-force", "hard-limit"],
+  "steal": "Extrude a scatter of white squares toward one central point and paint each of the four side directions its own flat colour, so the page bursts open.",
+  "refuses": "no shading, no gradients, no outlines",
+  "motion": "still",
+  "vibe": ["flat editorial", "op & warp"],
+  "palette": "charcoal ground, white, mustard, magenta, red-orange, blue",
+  "nouns": ["poster", "squares", "extrusions", "vanishing point", "towers", "burst", "Japanese text", "exhibition"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

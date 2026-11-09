@@ -1,0 +1,15 @@
+{
+  "id": "arena-9602191",
+  "name": "Growth pattern dripping downward",
+  "see": "Screen recording of an audio visualiser: a translucent left panel of sliders (\"feedRate: 0.0118\", c1r to c4b, \"distance: 0.9444\") over a full field of pink and lilac rounded lobes with blue streaks running down beneath them, edged in thin green and yellow fringes.",
+  "move": "A feed-rate growth pattern is pulled downward as it grows, so every rounded lobe trails a drip, and four colour stops band each edge.",
+  "moves": ["grow-rule", "field-of-force"],
+  "steal": "Grow a pattern of rounded cells from the brand's logo, pull it downward every frame so each cell drips, and let music or scrolling feed the growth.",
+  "refuses": "no black, no hard edges, no figure",
+  "motion": "lobes swell, merge and drip downward; the field keeps rebuilding",
+  "vibe": ["colour bloom"],
+  "palette": "pink, lilac, blue, violet, thin green and yellow fringes, grey panel",
+  "nouns": ["reaction-diffusion", "lobes", "drips", "streaks", "sliders", "audio visualiser", "colour fringes"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

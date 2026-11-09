@@ -1,0 +1,15 @@
+{
+  "id": "arena-31705903",
+  "name": "Dust column fills into a rod",
+  "see": "Animated gif: on black, a tall column of white grains hangs from a bright blob at the top edge, wide at both ends and pinched in the middle; it fills in from sparse dust to a dense rod with a solid white line down its right side.",
+  "move": "The form is never drawn, only filled: grains keep arriving until density alone turns a faint dust column into a solid rod with a hard bright edge.",
+  "moves": ["process-shows", "material-swap"],
+  "steal": "Show progress as grains filling a shape: faint dust at the start, a solid silhouette with a hard bright edge at the end.",
+  "refuses": "no colour, no outline, no ground",
+  "motion": "sparse grains thicken until the column turns solid",
+  "vibe": ["dust & smoke", "1-bit & stipple"],
+  "palette": "black ground, white and grey grains",
+  "nouns": ["column", "grains", "dust", "rod", "pour", "silhouette"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

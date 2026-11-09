@@ -1,0 +1,15 @@
+{
+  "id": "arena-32412060",
+  "name": "Every letter a different substance",
+  "see": "Demoscene pixel logo: a row of letters, each a different material: pitted lavender stone, a twisted grey frame trailing smoke, a pink pipe on beige rock, a purple tentacle, a spiked mint moon and a brown cratered sponge dripping blood; blurred teal orbs on black.",
+  "move": "Every letter is cast in a different substance, from stone to tentacle to spiked moon, so the word becomes a specimen tray of materials.",
+  "moves": ["material-swap", "type-object"],
+  "steal": "Build each letter of a name from a different material the business deals in, and light them all from one side so they still read as one word.",
+  "refuses": "no repeated material, no straight baseline",
+  "motion": "still",
+  "vibe": ["chrome & bevel", "pixel craft"],
+  "palette": "black ground, teal orbs, lavender, pink, mint, brown, purple, blood red",
+  "nouns": ["logo", "stone", "smoke", "pipe", "tentacle", "spiked ball", "sponge", "blood drops", "orbs", "demoscene"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

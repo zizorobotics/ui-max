@@ -1,0 +1,15 @@
+{
+  "id": "arena-4351192",
+  "name": "Dithered title screen with pipes",
+  "see": "1-bit game title screen: a spiky extruded logo with dithered faces tops a nebula of ordered-dither clouds, crossed by ridged metal pipes and bullet-tipped pillars; a riveted \"START GAME\" button sits centre, \"ZiNGOT\" and \"www.zingot.com\" below.",
+  "move": "Ordered dither fakes every grey, soft clouds, metal sheen, bevelled letters, so one bit carries a full title screen with depth and shine.",
+  "moves": ["hard-limit", "era-echo"],
+  "steal": "Build a landing page in one bit: a bevelled dithered logo over a dithered sky, framed by metal pipes, with one riveted button as the only action.",
+  "refuses": "no colour, no characters, no smooth grey",
+  "motion": "still",
+  "vibe": ["1-bit & stipple", "chrome & bevel"],
+  "palette": "black, white, dithered greys",
+  "nouns": ["title screen", "logo", "nebula", "clouds", "pipes", "bullets", "start button", "dither", "game"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

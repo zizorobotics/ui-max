@@ -1,0 +1,15 @@
+{
+  "id": "arena-3360125",
+  "name": "Letters drafted as machine parts",
+  "see": "Letter animation (Marius Roosendaal, 36 Days of Type): one letter at a time on white, each built as a different isometric object: three A's woven from square bars into an impossible knot, a black I-beam, a glossy ball with a rod and bar, a folded black ribbon Z.",
+  "move": "One drafting style holds, isometric with thin edge lines, while each letter is built from a different part: beam, ribbon, rod and ball, impossible weave.",
+  "moves": ["type-object", "frame-break"],
+  "steal": "Draft each letter of a brand name as an isometric object in one line style, each from a different part, and make one letter an impossible weave.",
+  "refuses": "no colour, no grey, no texture",
+  "motion": "letters cut one to the next: A, I-beam, ball and rods, ribbon Z",
+  "vibe": ["type as matter", "flat editorial"],
+  "palette": "white ground, black solids, thin black and white edge lines",
+  "nouns": ["letters", "impossible figure", "I-beam", "ribbon", "sphere", "cylinder", "isometric drawing", "36 Days of Type"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

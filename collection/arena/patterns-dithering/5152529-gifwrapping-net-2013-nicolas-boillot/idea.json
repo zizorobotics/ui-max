@@ -1,0 +1,15 @@
+{
+  "id": "arena-5152529",
+  "name": "GIF patterns as wrapping paper",
+  "see": "1-bit 3D animation: a crumpled mass of hundreds of small triangles turns on a draped ground; every triangle and the ground are filled with fine woven dither textures, regular rows of facets on the left, spiky shards on the right.",
+  "move": "1-bit GIF patterns are used as wrapping paper on a crumpled 3D mesh, so every facet is shaded by its pattern's density and direction, not by grey.",
+  "moves": ["material-swap", "process-shows"],
+  "steal": "Wrap a 3D model of the product in tiny one-bit patterns like gift paper, one per face, so its folds show without a single grey.",
+  "refuses": "no grey pixels, no colour, no untextured face",
+  "motion": "the mass turns; darker folded panels swing into view and out again",
+  "vibe": ["1-bit & stipple"],
+  "palette": "black ground, white pixels",
+  "nouns": ["mesh", "triangles", "facets", "shards", "wrapping paper", "dither texture", "GIF", "weave"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

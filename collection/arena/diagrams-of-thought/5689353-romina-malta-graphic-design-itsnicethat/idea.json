@@ -1,0 +1,15 @@
+{
+  "id": "arena-5689353",
+  "name": "A word caught in a whirl",
+  "see": "Digital line drawing: two flattened spiral whirls of thin, broken, jagged black strokes in a thin square frame on pale grey; the letters S, W, I, M, S sit spaced around the upper rim, and the lower whirl is its left-right mirror, letters reversed.",
+  "move": "The word \"SWIMS\" is split into single letters caught on the rim of a spiral whirl, read along its spin; a mirrored copy below reverses spin and letters.",
+  "moves": ["type-object", "field-of-force", "repeat-shift"],
+  "steal": "Scatter a shop's name letter by letter around a drawn whirl, in order along its spin, then repeat the whirl mirrored below so the name reads backwards.",
+  "refuses": "no fill, no colour, no whole words",
+  "motion": "still",
+  "vibe": ["flat editorial", "paper & ink"],
+  "palette": "pale grey paper, black hairlines",
+  "nouns": ["whirlpool", "spiral", "hairline strokes", "letters", "SWIMS", "mirror image", "square frame"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

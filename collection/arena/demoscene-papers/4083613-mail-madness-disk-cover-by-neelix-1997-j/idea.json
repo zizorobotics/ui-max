@@ -1,0 +1,15 @@
+{
+  "id": "arena-4083613",
+  "name": "Every overlap flips the fill",
+  "see": "Photocopy of a hand-painted disk sleeve net: \"MAIL MADNESS\" in bold capitals crossed by wavy vertical bands that flip each letter from black to white, tangled-line doodles in the corners; below, overlapping circles whose overlaps alternate black and white; doodled cats in the margin, German folding instructions at right.",
+  "move": "Every overlap swaps black and white: wavy bands flip the title letters, and stacked circles turn into a chequer of lens shapes, like an XOR fill.",
+  "moves": ["hard-limit", "type-object"],
+  "steal": "Cross a shop name with wavy bands that swap black and white wherever they overlap, and pattern the backdrop with overlapping circles filled the same way.",
+  "refuses": "no grey, no colour, no outlined shapes",
+  "motion": "still",
+  "vibe": ["op & warp", "toner & grit"],
+  "palette": "white paper, black toner",
+  "nouns": ["disk sleeve", "capitals", "wavy bands", "circles", "lens shapes", "doodles", "cats", "flaps"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

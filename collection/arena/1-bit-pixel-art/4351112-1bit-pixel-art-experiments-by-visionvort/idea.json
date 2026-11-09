@@ -1,0 +1,15 @@
+{
+  "id": "arena-4351112",
+  "name": "Robot sprite with its stat block",
+  "see": "1-bit pixel art: a two-legged walking robot with a visored head, backpack and a raised arm cannon trailing a curl of smoke stands on a black ground line; above it, a small stat block of glyphs and pip rows; a \"VV\" signature box sits bottom right.",
+  "move": "A sprite gets a stat block drawn in the same pixels, with pips and tally bars, so a single figure reads as a playable game unit.",
+  "moves": ["notation", "hard-limit"],
+  "steal": "Give each menu item a pixel portrait with a tiny stat block of pips beside it, such as price, size and weight, like a game unit card.",
+  "refuses": "no grey, no colour, no background scene",
+  "motion": "still",
+  "vibe": ["pixel craft", "1-bit & stipple"],
+  "palette": "white ground, black pixels",
+  "nouns": ["robot", "mech", "arm cannon", "smoke", "stat block", "pips", "sprite", "signature"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

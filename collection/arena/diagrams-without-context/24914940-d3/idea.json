@@ -1,0 +1,15 @@
+{
+  "id": "arena-24914940",
+  "name": "Atoms on matching ray tiles",
+  "see": "Digital line drawing: sixteen square tiles in a 4×4 grid on black, each ruled with thin white rays from its centre to its border; at each centre sits a cluster of John Dalton's 1808 atom symbols, circles with dots, crosses, bars or solid fills; centred caption below.",
+  "move": "Each compound sits alone at the centre of an identical square of rays, so sixteen atom symbols become matching emblems that differ only at the core.",
+  "moves": ["notation", "repeat-shift"],
+  "steal": "Give every menu item a small symbol built from circles, dots and bars, and centre each in the same ray-ruled square tile, sixteen to a grid.",
+  "refuses": "no element names, no colour, no shading",
+  "motion": "still",
+  "vibe": ["noir line"],
+  "palette": "black ground, white lines",
+  "nouns": ["atom symbols", "John Dalton", "tiles", "rays", "grid", "circles", "caption", "chemical philosophy"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

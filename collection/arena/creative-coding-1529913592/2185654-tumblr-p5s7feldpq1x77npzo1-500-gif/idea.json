@@ -1,0 +1,15 @@
+{
+  "id": "arena-2185654",
+  "name": "Wind through a slat grid",
+  "see": "Code animation: a square grid of about 20 columns of small outlined rectangles, black line on white, like window slats; each slat tilts by its own angle and the tilts form diagonal currents across the grid.",
+  "move": "A hidden flow field is shown only by rotating identical slats in a fixed grid, so the eye reads wind from tilt alone.",
+  "moves": ["field-of-force", "repeat-shift"],
+  "steal": "Cover a page with a grid of identical small tiles and let one hidden force tilt them, so movement reads as rotation.",
+  "refuses": "no fill, no colour, no depth",
+  "motion": "tilt waves roll through the grid; slats flip at different moments",
+  "vibe": ["op & warp"],
+  "palette": "white ground, black outlines",
+  "nouns": ["slats", "grid", "rectangles", "louvres", "flow field", "wind"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "arena-30693521",
+  "name": "Strokes from turned half-discs",
+  "see": "Vector graphic: a grid of thin black outlined circles on orange with irregular gaps; some circles are half-filled black, the straight edge of each half-disc turned to a different angle, and these line up into vertical stems and curved strokes like parts of cropped letters.",
+  "move": "Strokes are drawn on a circle grid by half-filling cells and turning each half-disc to follow the stroke, so rotation alone bends stems into curves.",
+  "moves": ["repeat-shift", "hard-limit"],
+  "steal": "Lay a grid of outlined circles, half-fill the cells along a word's strokes and rotate each half-disc to follow the stroke's direction, leaving the rest empty.",
+  "refuses": "no full discs, no grey, no third colour",
+  "motion": "still",
+  "vibe": ["flat editorial", "type as matter"],
+  "palette": "orange ground, black outlines and half-discs",
+  "nouns": ["circles", "half-discs", "grid", "dials", "stems", "strokes", "letters", "moon phases"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

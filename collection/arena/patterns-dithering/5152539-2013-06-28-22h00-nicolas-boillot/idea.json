@@ -1,0 +1,15 @@
+{
+  "id": "arena-5152539",
+  "name": "Sphere stack in colour dither",
+  "see": "Dithered 3D animation: a block of dozens of spheres stacked in a staggered lattice on black, each shaded with fine dots of blue, orange and yellow on a regular pixel grid; as the block turns, the rows shift between offset and aligned.",
+  "move": "A 3D stack of spheres turns slowly under a coarse colour dither, so the packing flips between offset and square rows while the dots shift hue.",
+  "moves": ["repeat-shift", "process-shows"],
+  "steal": "Stack many copies of one product into a 3D crate lattice, turn it slowly in a coarse colour dither, and let the rows snap between staggered and square.",
+  "refuses": "no smooth gradients, no background, no outlines",
+  "motion": "the stack turns; rows realign and the dots shift blue, green, red, pink",
+  "vibe": ["1-bit & stipple", "op & warp"],
+  "palette": "black ground, blue, orange, yellow, green and red dots",
+  "nouns": ["spheres", "balls", "lattice", "stack", "colour dither", "dot grid", "packing"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

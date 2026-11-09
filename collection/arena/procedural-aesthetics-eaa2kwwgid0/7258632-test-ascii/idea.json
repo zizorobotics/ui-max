@@ -1,0 +1,15 @@
+{
+  "id": "arena-7258632",
+  "name": "One ramp, nine character sets",
+  "see": "Video frame of ASCII text: black monospace characters in nine vertical columns, alternate columns on cyan that fades to white mid-height; each column runs from dense \"0\", \"8\" and \"N\" at the top through sparse dots, bars and brackets to woven \"ZNZNZN\" rows at the bottom.",
+  "move": "One light ramp, dense to sparse to dense, is typed down nine columns, each with its own character set, so the same gradient comes out as nine textures.",
+  "moves": ["material-swap", "repeat-shift"],
+  "steal": "Shade a background gradient with typed characters, then repeat it in vertical columns, each column using a different character set and alternate columns tinted.",
+  "refuses": "no images, no proportional type, no second tint",
+  "motion": "video; only one frame is on file",
+  "vibe": ["type as matter", "flat editorial"],
+  "palette": "white and cyan columns, black monospace characters",
+  "nouns": ["ASCII", "characters", "monospace", "columns", "gradient", "ramp", "stripes", "character set"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

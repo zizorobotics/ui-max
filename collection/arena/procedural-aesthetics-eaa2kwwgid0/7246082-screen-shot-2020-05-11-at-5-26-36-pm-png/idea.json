@@ -1,0 +1,15 @@
+{
+  "id": "arena-7246082",
+  "name": "Wireframe that turns to gauze",
+  "see": "3D render: folded ridges and valleys like draped cloth or brain folds fill the frame, drawn only as a white wireframe of small, slightly wobbly squares on black; lines glow on the ridges and fade into the folds.",
+  "move": "The wireframe is jittered and shaded by light, so its grid stops reading as geometry and becomes woven gauze over the folds.",
+  "moves": ["material-swap", "process-shows"],
+  "steal": "Render a product as a shaded wireframe with a slightly wobbly grid, so its surface reads as gauze stretched over the form.",
+  "refuses": "no solid surface, no colour, no background",
+  "motion": "still",
+  "vibe": ["noir line", "scan & relief"],
+  "palette": "black ground, white to grey lines",
+  "nouns": ["wireframe", "mesh", "gauze", "cheesecloth", "folds", "ridges", "cloth", "net"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "arena-32412052",
+  "name": "Chrome cut from its own sky",
+  "see": "Demoscene pixel logo: \"Possessed\" in spiky gothic chrome letters with thorn flourishes, laid over a capsule-shaped window holding a purple dusk sky, a pale moon, a hollow black box and a dark peak; horizontal streaks trail left; black all around.",
+  "move": "Chrome letters and the dusk scene behind them share one lilac hue, and the scene is clipped to a capsule, so letters and sky read as one material.",
+  "moves": ["hard-limit", "type-object"],
+  "steal": "Clip a small landscape into a capsule behind a wordmark and render the letters as polished metal in that landscape's single hue.",
+  "refuses": "no second hue, no flat letter faces",
+  "motion": "still",
+  "vibe": ["chrome & bevel", "pixel craft"],
+  "palette": "black ground, lilac, violet, grey, white glints",
+  "nouns": ["logo", "chrome letters", "gothic letters", "moon", "capsule window", "dusk sky", "box", "streaks"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

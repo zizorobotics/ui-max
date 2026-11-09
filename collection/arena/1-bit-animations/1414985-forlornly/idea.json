@@ -1,0 +1,15 @@
+{
+  "id": "arena-1414985",
+  "name": "Snake head, only the skin moves",
+  "see": "1-bit animated gif: a close-up of a snake's head facing left, forked tongue out, rendered in black and white pixel dither; the pose never changes, but the scales go from pale, to dark across the crown, to white plates edged by a black net.",
+  "move": "The head never moves; only the scale markings and shading change under the dither, so the whole animation happens on the skin.",
+  "moves": ["hard-limit", "repeat-shift"],
+  "steal": "Hold a product photo perfectly still and cycle only its surface, finishes or patterns, under a 1-bit dither, so the page moves while the object never does.",
+  "refuses": "no grey, no colour, no head movement",
+  "motion": "the head stays still while its scale markings and shading change",
+  "vibe": ["1-bit & stipple"],
+  "palette": "white ground, black pixels",
+  "nouns": ["snake", "head", "scales", "forked tongue", "eye", "dither", "skin pattern"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

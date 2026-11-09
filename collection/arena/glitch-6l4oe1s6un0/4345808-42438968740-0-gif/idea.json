@@ -1,0 +1,15 @@
+{
+  "id": "arena-4345808",
+  "name": "A face in sandstone strata",
+  "see": "Glitched video loop: a tall frame of wavy brown and pale aqua stripes like sandstone strata, with a dark brown face in blocky patches at the centre right; rows to its left are torn into horizontal streaks, and a dark blob sits bottom left.",
+  "move": "Smooth tones become thin alternating brown and aqua contour bands, so light areas read as sandstone strata and only the deep shadows still draw a face.",
+  "moves": ["material-swap", "hidden-image"],
+  "steal": "Posterize a photo's smooth gradients into thin alternating bands of two earth colours, so surfaces turn to stone strata while the dark shapes keep the subject.",
+  "refuses": "no bright colour, no smooth gradient, no hard outline",
+  "motion": "torn rows flicker and the face shifts a few pixels; the strata hold",
+  "vibe": ["signal & glitch", "colour bloom"],
+  "palette": "pale aqua, tan brown, dark umber",
+  "nouns": ["face", "strata", "sandstone", "contour bands", "streaks", "marbling", "posterization"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

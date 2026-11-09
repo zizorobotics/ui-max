@@ -1,0 +1,15 @@
+{
+  "id": "arena-5915492",
+  "name": "Garden as coloured dots on black",
+  "see": "Web page, animated preview: a point cloud of a garden on black; yellow-green leaves fill the centre, purple flowers sit at the left, dark red foliage at the top right, and a pale grey band of points winds across the right side; black shows between the points.",
+  "move": "A garden is rebuilt from points that keep the plants' own colours, with black showing between them, so foliage reads as a pointillist painting at night.",
+  "moves": ["material-swap"],
+  "steal": "Rebuild a real shopfront or dining room as dots in its own colours on black, leaving the gaps dark so the place turns into a dot painting.",
+  "refuses": "no solid surfaces, no lines, no sky",
+  "motion": "slow camera drift through the garden; the points shift with parallax",
+  "vibe": ["dust & smoke"],
+  "palette": "black ground, yellow-green, olive, purple, dark red, pale grey",
+  "nouns": ["point cloud", "garden", "leaves", "flowers", "foliage", "dots"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

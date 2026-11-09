@@ -1,0 +1,15 @@
+{
+  "id": "arena-8311285",
+  "name": "Statue condensing out of grey static",
+  "see": "Point cloud render: a stone statue of a seated animal with a curly mane, on a two-tier plinth, built of white and grey specks on a mid-grey ground; stray specks scatter to every edge and a horizontal smear of points crosses behind it.",
+  "move": "A stone statue is shown as points on a grey that matches the stone, with stray points left across the frame, so the figure condenses out of static.",
+  "moves": ["process-shows", "material-swap"],
+  "steal": "Draw a product in points on a ground of its own colour and sprinkle stray points to the page edges, so it condenses out of static.",
+  "refuses": "no colour, no hard edges, no clean ground",
+  "motion": "still",
+  "vibe": ["dust & smoke"],
+  "palette": "mid-grey ground, white and grey specks",
+  "nouns": ["point cloud", "statue", "plinth", "mane", "specks", "static"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

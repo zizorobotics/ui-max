@@ -1,0 +1,15 @@
+{
+  "id": "arena-47743789",
+  "name": "Straight strokes fading hue to hue",
+  "see": "Video thumbnail for a coding lecture: on light grey, dozens of straight round-capped strokes cross at many angles, each fading from one saturated hue to another, red to cyan, green to grey, many thinning toward one end; a white title ends in \"Day2\".",
+  "move": "Every stroke is a straight capsule whose hue and width both change end to end, so a heap of plain lines reads as tapered tubes in depth.",
+  "moves": ["hard-limit"],
+  "steal": "Scatter straight capsules across a page as a backdrop, each fading between two brand hues and narrowing toward one end, so flat lines gain depth.",
+  "refuses": "no curves, no shadows, no outlines",
+  "motion": "video lecture; only the thumbnail seen",
+  "vibe": ["colour bloom", "flat editorial"],
+  "palette": "light grey ground, red, cyan, green, violet, yellow, blue, pink",
+  "nouns": ["strokes", "capsules", "lines", "gradients", "thumbnail", "lecture", "title text"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

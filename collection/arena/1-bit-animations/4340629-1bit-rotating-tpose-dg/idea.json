@@ -1,0 +1,15 @@
+{
+  "id": "arena-4340629",
+  "name": "Rig-pose man on a 1-bit turntable",
+  "see": "1-bit 3D animation: a man in shirt and trousers, in a rigging pose with arms angled down and out, stands as a white silhouette on black and turns on the spot; stray white pixels spray around his outline.",
+  "move": "A 3D figure in its default rigging pose turns on the spot, dithered to one bit, so its shading survives only as stray pixels fraying off the outline.",
+  "moves": ["single-object", "hard-limit"],
+  "steal": "Turn a mascot in a stiff rest pose on a slow turntable, rendered in one bit on black, so its edges fizz with stray pixels.",
+  "refuses": "no floor, no shadow, no grey, no colour",
+  "motion": "turns on the spot; its unlit side fades to a few stray pixels",
+  "vibe": ["1-bit & stipple"],
+  "palette": "black ground, white pixels",
+  "nouns": ["figure", "man", "T-pose", "turntable", "silhouette", "stray pixels", "3D model", "dither"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

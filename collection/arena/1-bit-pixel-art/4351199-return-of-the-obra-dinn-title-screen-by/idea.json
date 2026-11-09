@@ -1,0 +1,15 @@
+{
+  "id": "arena-4351199",
+  "name": "Black sea drawn by its reflection",
+  "see": "1-bit animated title screen: a full moon over bands of ordered-dither cloud that brighten toward the horizon; \"Return of the\" in white blackletter above \"Obra Dinn\" in black blackletter; a small sailing ship sits on the horizon over a black sea split by a column of white reflection streaks.",
+  "move": "The sea is left solid black and drawn only by its moon reflection, broken horizontal streaks that flicker, so the lower half moves while staying almost empty.",
+  "moves": ["hard-limit", "era-echo"],
+  "steal": "Leave the lower half of a hero banner solid black, drawn only by flickering white streaks reflecting one light above, such as a neon sign.",
+  "refuses": "no grey, no colour, no detail in the sea",
+  "motion": "reflection streaks flicker on the black sea; clouds drift slowly",
+  "vibe": ["1-bit & stipple", "pixel craft"],
+  "palette": "black, white, dithered greys",
+  "nouns": ["title screen", "moon", "clouds", "blackletter", "ship", "sea", "reflection", "horizon", "Obra Dinn"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "arena-6046064",
+  "name": "Gradient made of bubble cells",
+  "see": "1-bit screenshot: a wide frame, white at the top and solid black at the bottom; between them a band of crowded round cells, outlined and speckled like foam, carries the change from white to black.",
+  "move": "The midtones between white and black are carried by a texture of bubble cells instead of a dither pattern, so the gradient itself becomes foam.",
+  "moves": ["material-swap", "process-shows"],
+  "steal": "Threshold a page's light-to-dark gradient through a photographed texture, such as gravel or crumpled paper, so the midtones turn into that material.",
+  "refuses": "no grey, no colour, no object",
+  "motion": "still",
+  "vibe": ["1-bit & stipple", "toner & grit"],
+  "palette": "white top, black bottom",
+  "nouns": ["gradient", "bubbles", "cells", "foam", "threshold", "band", "speckle"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

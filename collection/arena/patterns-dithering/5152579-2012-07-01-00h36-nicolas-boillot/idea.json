@@ -1,0 +1,15 @@
+{
+  "id": "arena-5152579",
+  "name": "Colour churning behind a fixed weave",
+  "see": "Dithered animation: a fine lattice of tiny pixel crosses fills the frame; under it, blotches of red, green, blue, ochre and pink shift like a stain, and the whole field swings from mottled to ochre and back.",
+  "move": "A fixed pixel weave works as a screen over churning colour blotches, so the motion is only hue moving through a grid that never moves.",
+  "moves": ["process-shows", "hard-limit"],
+  "steal": "Lay a fixed fine pixel lattice over a slowly churning colour field, so a page background moves only in hue while its texture stays locked.",
+  "refuses": "no figure, no edges, no plain colour",
+  "motion": "colour blotches churn under the still weave; the field turns ochre, then dark",
+  "vibe": ["1-bit & stipple", "colour bloom"],
+  "palette": "red, green, blue, ochre, pink and black pixels",
+  "nouns": ["weave", "lattice", "pixel crosses", "blotches", "colour dither", "screen", "stain"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

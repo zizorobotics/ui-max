@@ -1,0 +1,15 @@
+{
+  "id": "arena-1449744",
+  "name": "Random wiring between straight columns",
+  "see": "Scan of a 1960 technical figure: \"ORGANIZATION OF THE MARK I PERCEPTRON\"; two dotted plates in perspective (\"RETNA\", \"SENSORY UNITS\") send loose wires through a column of small circles to eight staggered 1/0 boxes, R1 to R8; brackets below label the \"RANDOM\" and \"MANY-TO-ONE\" connections.",
+  "move": "Every unit sits in a straight row or column, but the wires between them are drawn loose and crossing, so the tangle itself says \"random\".",
+  "moves": ["notation"],
+  "steal": "Lay out a delivery service as three straight columns, senders, riders, doors, and join them with loose crossing wires, bracketing each span with a one-line label.",
+  "refuses": "no shading, no colour, no straight wires",
+  "motion": "still",
+  "vibe": ["paper & ink"],
+  "palette": "white paper, black ink",
+  "nouns": ["perceptron", "retina", "wires", "association units", "response units", "1/0 boxes", "brackets", "plates"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

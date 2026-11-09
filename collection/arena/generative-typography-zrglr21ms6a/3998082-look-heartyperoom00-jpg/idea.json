@@ -1,0 +1,15 @@
+{
+  "id": "arena-3998082",
+  "name": "One module per letter",
+  "see": "Photo collage: a white band across a black-and-white city street, towers above and walking legs on a zebra crossing below, holds eight black capitals in two rows; each is built from its own repeated module, squares, blobs, diamonds, triangles or bars, most trailing off into dots.",
+  "move": "Every letter gets its own module on a grid, big inside the letter and small outside, so eight textures still read as one set.",
+  "moves": ["repeat-shift", "type-object"],
+  "steal": "Build each letter of a sign from its own module, square, circle or triangle, full size inside the letter and shrinking to dots beside it.",
+  "refuses": "no grey in the type, no colour, no outlines",
+  "motion": "still",
+  "vibe": ["1-bit & stipple", "type as matter"],
+  "palette": "white band, black type, grey street photo",
+  "nouns": ["capitals", "modules", "squares", "diamonds", "triangles", "dot grid", "street photo", "zebra crossing", "band"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

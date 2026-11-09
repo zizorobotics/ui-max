@@ -1,0 +1,15 @@
+{
+  "id": "arena-1092219",
+  "name": "Map shaded by three characters",
+  "see": "Scan of a computer printout map: under \"PCT 1&2 CANADIAN\" and a three-line legend (\"SYMBOL 0\", \"SYMBOL X\", \"SYMBOL #\" with value limits), the outline of New Hampshire is printed in rows of 0s and Xs, dark #s at its narrow north end, inside a field of dots.",
+  "move": "Three characters of rising ink weight, 0, X and #, stand for three value bands, so printed letters shade a map that has no drawn line.",
+  "moves": ["data-shape", "hard-limit", "notation"],
+  "steal": "Type a map of a shop's orders as a character grid, one character per value band from light to heavy (., 0, X, #), with no drawn borders.",
+  "refuses": "no borders, no colour, no drawn lines",
+  "motion": "still",
+  "vibe": ["type as matter", "paper & ink"],
+  "palette": "cream paper, black printed characters",
+  "nouns": ["computer printout", "choropleth map", "legend", "characters", "New Hampshire", "dot field", "value bands"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

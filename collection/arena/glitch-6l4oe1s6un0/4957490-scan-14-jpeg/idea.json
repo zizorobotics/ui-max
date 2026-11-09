@@ -1,0 +1,15 @@
+{
+  "id": "arena-4957490",
+  "name": "Bottle moved during the scan",
+  "see": "Flatbed scan on black: a clear Crystal Geyser \"ALPINE SPRING WATER\" bottle lying sideways appears twice, its red-and-white label and barcode at top and bottom; the ribbed plastic between smears into bands with rainbow fringes of yellow, red and blue.",
+  "move": "The bottle is moved while the scanner's light bar passes, so one object is recorded twice and its clear ribbed plastic smears into rainbow-fringed bands.",
+  "moves": ["process-shows", "wrong-use"],
+  "steal": "Slide a product across a flatbed scanner while the light bar passes, and use the doubled, rainbow-smeared scan as the hero image.",
+  "refuses": "no software effects, no background, no lighting setup",
+  "motion": "still",
+  "vibe": ["signal & glitch"],
+  "palette": "black ground, clear plastic, red label, white, yellow, blue fringes",
+  "nouns": ["flatbed scan", "water bottle", "label", "barcode", "cap", "ribbed plastic", "rainbow fringes", "scanner"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

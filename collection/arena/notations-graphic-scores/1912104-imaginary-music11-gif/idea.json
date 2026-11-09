@@ -1,0 +1,15 @@
+{
+  "id": "arena-1912104",
+  "name": "Three staves crossed into a triangle",
+  "see": "Scan of a printed page: three five-line music staves form a large empty triangle, crossing at each corner, where small clusters of note heads sit on the overlapping lines; the caption reads \"11. Összefonódott ötös hangzat\".",
+  "move": "Three straight staves are laid as a triangle and notes sit only where they cross, so every chord belongs to two staves at once.",
+  "moves": ["notation", "wrong-use"],
+  "steal": "Lay three five-line timelines as a closed triangle and mark events only where the lines cross at the corners, so each event joins two timelines.",
+  "refuses": "no clef, no bar lines, no notes mid-staff",
+  "motion": "still",
+  "vibe": ["paper & ink"],
+  "palette": "white paper, black ink",
+  "nouns": ["staves", "staff lines", "note heads", "triangle", "chord", "corners", "caption", "graphic score"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

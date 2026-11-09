@@ -1,0 +1,15 @@
+{
+  "id": "arena-4083595",
+  "name": "Hand-drawn ballot read by turning",
+  "see": "Scan of a hand-drawn vote sheet: a hatched wildstyle logo fills the top half; below, hand-lettered categories \"GROUPS\", \"demos\", \"coders\", \"MAGS\" with blank lines 1 to 3, \"BEST OF THE BEST!\" sideways, \"WORST LAMER\" upside down, and contact addresses running round all four edges.",
+  "move": "A ballot is drawn by hand and its text turns with the sheet, addresses circling the border, worst-of votes upside down, so filling it means rotating it.",
+  "moves": ["notation", "era-echo"],
+  "steal": "Hand-letter a feedback card with best-of fields upright, worst-of fields upside down, and the address running round all four edges.",
+  "refuses": "no typeset text, no ruled lines, no colour",
+  "motion": "still",
+  "vibe": ["paper & ink"],
+  "palette": "white paper, black ink",
+  "nouns": ["vote sheet", "ballot", "wildstyle logo", "hand lettering", "categories", "address", "border text", "hatching"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

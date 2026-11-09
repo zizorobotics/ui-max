@@ -1,0 +1,15 @@
+{
+  "id": "arena-24977581",
+  "name": "Filled core, widening hairline rings",
+  "see": "Line drawing on black: a pale grey disc cut by one thick and one thin black ring, a dotted halo, then five thin white concentric circles whose gaps widen outward; caption from Garrett Putnam Serviss, 1901, \"Pleasures of the Telescope\".",
+  "move": "Only the centre is filled, a grey disc cut by black rings; hairline rings around it spread farther apart outward, so weight drains from the middle to nothing.",
+  "moves": ["repeat-shift", "notation"],
+  "steal": "Fill only the centre of a logo, a solid disc with rings cut into it, and surround it with hairline circles spaced wider apart toward the edge.",
+  "refuses": "no labels, no colour, no fill outside the centre",
+  "motion": "still",
+  "vibe": ["noir line"],
+  "palette": "black ground, white hairlines, pale grey disc",
+  "nouns": ["concentric circles", "disc", "rings", "dotted halo", "target", "telescope", "Serviss"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

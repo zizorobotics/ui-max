@@ -1,0 +1,15 @@
+{
+  "id": "arena-4083591",
+  "name": "Initials as low walls",
+  "see": "Scan of a black-printed sticker: the initials \"ISS\" as thick slabs in steep one-point perspective, top faces solid black, front faces empty white boxes outlined in black; \"ITALIAN SPREADING SERVICE\" in wide spaced capitals underneath; a maroon backing shows at the edges.",
+  "move": "Initials are extruded into low walls seen in steep perspective, tops inked black and fronts left as empty white boxes, so the logo reads as architecture.",
+  "moves": ["type-object", "hard-limit"],
+  "steal": "Extrude a monogram into low walls in steep perspective, fill only the top faces black, leave the fronts as white outlined boxes, and set the full name beneath.",
+  "refuses": "no shading, no grey, no second ink",
+  "motion": "still",
+  "vibe": ["flat editorial"],
+  "palette": "white sticker, black ink, maroon backing",
+  "nouns": ["sticker", "initials", "slabs", "walls", "perspective", "extrusion", "capitals", "monogram"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

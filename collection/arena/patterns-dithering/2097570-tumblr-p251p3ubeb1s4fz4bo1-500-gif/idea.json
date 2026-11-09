@@ -1,0 +1,15 @@
+{
+  "id": "arena-2097570",
+  "name": "A tear that slides like drawers",
+  "see": "Glitched render loop: on grainy black, a stack of horizontal slabs of mixed thickness, each lit cyan-white at the left and fading to grey and black at the right, with streaked ragged edges; the bottom slabs are dim teal.",
+  "move": "A lit solid is cut into horizontal slabs that slide sideways on their own, so a video tear reads as drawers sliding in and out.",
+  "moves": ["material-swap", "repeat-shift"],
+  "steal": "Slice a product shot into horizontal slabs and slide each sideways by its own amount on scroll, so the glitch looks like drawers opening.",
+  "refuses": "no warm colour, no curves, no clean surface",
+  "motion": "slabs slide left and right out of step, then settle back into the stack",
+  "vibe": ["signal & glitch"],
+  "palette": "black ground, cyan, white, grey, dim teal, film grain",
+  "nouns": ["slabs", "stack", "drawers", "tear", "grain", "gradient", "render"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

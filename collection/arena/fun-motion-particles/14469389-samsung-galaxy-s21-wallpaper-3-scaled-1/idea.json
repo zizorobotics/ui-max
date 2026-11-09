@@ -1,0 +1,15 @@
+{
+  "id": "arena-14469389",
+  "name": "Powder held by one circle",
+  "see": "Particle render: folded sheets of fine grains in orange, peach, coral, pink and crimson sweep in from the left on a pale blue-white ground; their right side ends on a clean circular arc, and the bottom breaks into loose speckle.",
+  "move": "Loose folded powder is cut by one exact circle on the right, so a spill of grains reads as a sphere: soft inside, true at the edge.",
+  "moves": ["material-swap", "single-object"],
+  "steal": "Fill a perfect circle with loose coloured grains folded like cloth, keep the arc edge exact, and let only the bottom spill out.",
+  "refuses": "no outline, no dark ground, no hard objects",
+  "motion": "still",
+  "vibe": ["dust & smoke", "colour bloom"],
+  "palette": "pale blue-white ground, orange, peach, coral, pink, crimson, magenta",
+  "nouns": ["particles", "grains", "powder", "sphere", "arc", "folds", "speckle", "wallpaper"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

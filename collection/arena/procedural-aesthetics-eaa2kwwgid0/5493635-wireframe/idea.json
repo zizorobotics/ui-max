@@ -1,0 +1,15 @@
+{
+  "id": "arena-5493635",
+  "name": "Sphere lit by line overlap",
+  "see": "Screenshot of a 3D wireframe view: thousands of thin white lines, arcs and circles on black pile into a sphere that goes solid white at its centre; a ticked horizontal line crosses the middle, and a tiny numeric readout sits bottom right.",
+  "move": "Every line is drawn with nothing hidden, so overlap does the shading: where thousands of wires cross, the sphere turns solid white, and the edges stay sparse.",
+  "moves": ["process-shows", "hard-limit"],
+  "steal": "Draw a product in white wireframe on black with every hidden line left in, adding layers until the overlaps fill its core with solid white.",
+  "refuses": "no fills, no colour, no hidden-line removal",
+  "motion": "still",
+  "vibe": ["noir line"],
+  "palette": "black ground, white lines",
+  "nouns": ["wireframe", "sphere", "lines", "arcs", "circles", "horizon line", "readout", "viewport"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

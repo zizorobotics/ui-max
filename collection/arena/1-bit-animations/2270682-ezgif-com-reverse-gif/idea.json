@@ -1,0 +1,15 @@
+{
+  "id": "arena-2270682",
+  "name": "Word rows filling as they climb",
+  "see": "Looping animation: rows of \"THANKS2000\" in wide heavy capitals climb up a white frame, squashed near the top and bottom edges like print on a turning drum; low rows are outlines, middle rows are black below a split line, top rows solid black and clipped.",
+  "move": "As rows of one word climb a turning drum, a hard line fills each letter black from the bottom up, so two-tone type is shaded without grey.",
+  "moves": ["repeat-shift", "hard-limit"],
+  "steal": "Scroll a headline in stacked rows that squash near the edges, and fill each row's letters black from outline to solid as it rises.",
+  "refuses": "no grey, no colour, no gradient fills",
+  "motion": "rows climb and squash over the drum, filling black as they rise",
+  "vibe": ["type as matter", "1-bit & stipple"],
+  "palette": "white ground, black fill, black outlines",
+  "nouns": ["rows", "drum", "cylinder", "outline letters", "fill line", "kinetic type", "wide capitals"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

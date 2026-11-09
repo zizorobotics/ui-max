@@ -1,0 +1,15 @@
+{
+  "id": "arena-35125528",
+  "name": "Landscape scribbled in sampled thread",
+  "see": "Generative drawing: thousands of looping scribbled lines fill a rectangle on white and spill past its edges; their colours make bands like a landscape: maroon and navy at the top, a white streak, a pale lilac band, then olive, ochre and yellow, with red tangles at left.",
+  "move": "Each looping stroke takes its colour from a source picture at the spot it wanders through, so a tangle of thread still reads as sky over field.",
+  "moves": ["hidden-image", "process-shows", "frame-break"],
+  "steal": "Redraw a photo as thousands of loose looping strokes, each coloured from the photo where it passes, and let the loops run past the frame.",
+  "refuses": "no straight lines, no drawn objects",
+  "motion": "still",
+  "vibe": ["paper & ink"],
+  "palette": "white margin, maroon, navy, white, lilac-grey, olive, ochre, yellow, red, black",
+  "nouns": ["scribbles", "loops", "thread", "landscape", "colour bands", "rectangle", "margin"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "arena-25006612",
+  "name": "One sphere, six tilts",
+  "see": "Line drawing on black: six circles in two rows of three, each crossed by three parallel bands, with a small arrow, an axis stub and tick marks; the axis tilts from circle to circle, so the bands turn from tilted arcs to level arcs to straight diagonals; Guillemin, 1867.",
+  "move": "One banded sphere is repeated six times with only its axis tilted, so its turning is read from the bands alone as they go from curved to straight.",
+  "moves": ["repeat-shift", "notation"],
+  "steal": "Show a coin six times in a grid, three stripes across it and only its tilt changing, so the stripes' bend tells which way it faces.",
+  "refuses": "no shading, no fills, no labels",
+  "motion": "still",
+  "vibe": ["noir line"],
+  "palette": "black ground, white line",
+  "nouns": ["spheres", "bands", "axis", "arrows", "tick marks", "rotation", "grid of six", "Guillemin"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

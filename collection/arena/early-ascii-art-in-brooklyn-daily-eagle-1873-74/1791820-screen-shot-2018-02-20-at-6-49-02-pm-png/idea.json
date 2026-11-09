@@ -1,0 +1,15 @@
+{
+  "id": "arena-1791820",
+  "name": "One initial atop five columns",
+  "see": "Screenshot of an 1873 newspaper front page: below the masthead five \"FREDERICK LOESER & CO.\" columns each hold a giant \"L\" built from small Ls, a centre spine of short rules, sparse small lines and one word built of small letters: \"SILKS\", \"KID\", \"BERLIN\", \"BEAD\", \"LACES\".",
+  "move": "Five columns share one template, a giant L and dashed centre spine, and each swaps in its own built word, so the page reads as five product banners.",
+  "moves": ["repeat-shift", "type-object"],
+  "steal": "Repeat a bank's initial, built from tiny copies of itself, atop five tall columns with dashed centre spines, and give each column one product word.",
+  "refuses": "no pictures, no display type, no packed text",
+  "motion": "still",
+  "vibe": ["type as matter", "paper & ink"],
+  "palette": "white page, black type, grey speckle",
+  "nouns": ["front page", "masthead", "initial", "columns", "short rules", "giant letters", "dry goods", "Brooklyn Daily Eagle"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

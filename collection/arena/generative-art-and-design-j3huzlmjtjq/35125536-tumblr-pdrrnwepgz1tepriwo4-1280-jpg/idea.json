@@ -1,0 +1,15 @@
+{
+  "id": "arena-35125536",
+  "name": "Storm clouds as big dark loops",
+  "see": "Generative drawing: thousands of looping lines on white form a landscape: big dark slate-grey loops as clouds at top left, a pale sky of sparse lines where white shows through, a black-green band and red edge at left, an olive field below.",
+  "move": "Clouds are big loose loops of dark grey over a sparse pale sky where the white ground shows through, so weather is drawn by line darkness and spacing.",
+  "moves": ["hidden-image", "hard-limit"],
+  "steal": "Draw the bright parts of a scene as sparse lines with the page showing through, and the heavy parts as big dark loops piled on top.",
+  "refuses": "no fills, no straight lines",
+  "motion": "still",
+  "vibe": ["paper & ink"],
+  "palette": "white ground, slate grey, pale grey, cream, light blue, olive, black-green, red",
+  "nouns": ["scribbles", "loops", "clouds", "sky", "field", "landscape", "white ground"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

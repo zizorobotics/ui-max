@@ -1,0 +1,15 @@
+{
+  "id": "arena-2674148",
+  "name": "Dam break in a wireframe channel",
+  "see": "Fluid simulation render: a long strip of wavy terrain drawn as an orange-red wireframe grid runs diagonally across black; a block of green-cyan water lines sits at its top end, then floods down the strip.",
+  "move": "An engineering simulation view is left as it is: ground as an open orange grid, water as packed green lines, so a flood plays out in drafting marks.",
+  "moves": ["wrong-use", "data-shape"],
+  "steal": "Stage a hero as an untextured simulation viewport: the ground an open wireframe in one colour, the subject a packed mesh in another, released to flood across it.",
+  "refuses": "no sky, no solid ground, no texture",
+  "motion": "the water block breaks loose and floods down the channel, then resets",
+  "vibe": ["noir line"],
+  "palette": "black ground, orange-red wireframe, green, cyan and blue water",
+  "nouns": ["wireframe", "terrain", "channel", "fluid simulation", "dam break", "water", "flood", "mesh"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

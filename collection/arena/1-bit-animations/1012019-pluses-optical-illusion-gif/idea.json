@@ -1,0 +1,15 @@
+{
+  "id": "arena-1012019",
+  "name": "Plus tiles that spin back in",
+  "see": "Animated gif: a square tiled with interlocking plus signs, alternately charcoal and white, with no gaps; in two columns a few crosses lift out, tilted, and spin while the rest of the tiling holds still.",
+  "move": "A plus looks the same after a quarter turn, so single tiles can spin out of a tight tessellation and drop back into their slot without a seam.",
+  "moves": ["repeat-shift", "hard-limit"],
+  "steal": "Tile a page with one interlocking symbol from the brand, and spin a few tiles by its symmetry angle so they pop out and click back in place.",
+  "refuses": "no gaps, no third tone, no curves",
+  "motion": "columns of tilting crosses sweep left to right, each cross spinning back into place",
+  "vibe": ["op & warp", "flat editorial"],
+  "palette": "charcoal grey and white",
+  "nouns": ["plus signs", "crosses", "tessellation", "tiles", "checker", "quarter turn"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

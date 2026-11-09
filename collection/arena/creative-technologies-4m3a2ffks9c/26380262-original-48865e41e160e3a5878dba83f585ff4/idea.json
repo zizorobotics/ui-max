@@ -1,0 +1,15 @@
+{
+  "id": "arena-26380262",
+  "name": "People as tracked dot clouds",
+  "see": "Point-cloud tracking visualisation: people as white dot clouds on black, each tagged in mono type like \"USER 144220\", a seconds count and \"REGISTERED\", trailed by a white line of the path walked, a black-and-white camera photo hung above.",
+  "move": "A person is shown only as a tracker sees them: a dot cloud, an ID number, a dwell count and a trail, with the captured photo pinned overhead.",
+  "moves": ["data-shape", "time-trace", "notation"],
+  "steal": "Show each order as a dot cloud with an ID number, a seconds counter and a trail of every stage it passed through.",
+  "refuses": "no colour, no floor, no surfaces",
+  "motion": "the camera circles as figures walk, trails lengthen and the counters tick up",
+  "vibe": ["dust & smoke", "noir line"],
+  "palette": "black ground, white dots, lines and type, grey photos",
+  "nouns": ["point cloud", "tracking", "user ID", "counter", "path trail", "photo", "surveillance", "label"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

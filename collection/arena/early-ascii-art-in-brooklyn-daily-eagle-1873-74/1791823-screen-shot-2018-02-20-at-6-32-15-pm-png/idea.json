@@ -1,0 +1,15 @@
+{
+  "id": "arena-1791823",
+  "name": "Word pillars framing the prices",
+  "see": "Screenshot of an 1873 newspaper page: in four ads of repeated lines, \"LEMON,\" and three more flavours, priced per quart, slide down in diagonal ramps, \"TEN THOUSAND\" and \"10,000\" stack into a narrow tower, and pillars of \"BLACK\", \"DRESS\", \"IRON\" face pillars of \"SILKS\", \"GOODS\", \"GRENADINES\" across a centred column.",
+  "move": "A two-word name is split to the column's two edges and each word stacked into a pillar, so \"BLACK\" and \"SILKS\" pair across the prices between them.",
+  "moves": ["type-object", "repeat-shift"],
+  "steal": "Split a bank product's two-word name to both edges of a page, stack each word into a tall pillar, and set the rates in the gap between.",
+  "refuses": "no pictures, no big type",
+  "motion": "still",
+  "vibe": ["type as matter", "paper & ink"],
+  "palette": "white page, black type",
+  "nouns": ["newspaper ads", "pillars", "tower", "ramps", "ice cream flavours", "silks", "prices", "Brooklyn Daily Eagle"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

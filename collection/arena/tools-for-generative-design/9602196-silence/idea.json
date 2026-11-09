@@ -1,0 +1,15 @@
+{
+  "id": "arena-9602196",
+  "name": "Word tearing as it reads",
+  "see": "Screen recording of a type tool: on black, \"SILENCE\" in bold white sans capitals rises diagonally; \"SIL\" stays clean while the later letters tear into ragged, displaced noise; blue sliders sit at the top and bottom edges, a cursor dragging them.",
+  "move": "Distortion ramps along the word, zero at the first letter and full at the last, so the word comes apart as it is read.",
+  "moves": ["type-object", "process-shows"],
+  "steal": "Set a slogan in one bold line and ramp a noise distortion across it, clean at the first letter and torn at the last.",
+  "refuses": "no colour beyond slider blue, no second word",
+  "motion": "a cursor drags the sliders and the torn end re-tears into new shapes",
+  "vibe": ["type as matter", "signal & glitch"],
+  "palette": "black ground, white, blue sliders",
+  "nouns": ["type tool", "capitals", "noise", "displacement", "sliders", "cursor", "diagonal word"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

@@ -1,0 +1,75 @@
+{
+ "name": "max-vision-sheet-loop-2030934",
+ "note": "Max Vision's backdrop, moving. The same glossy blue sheet as 2030932 (one vinyl sheet in a few large drapes, lit from the top left with a glossy sheen, one pale blue), its drapes breathing slowly: the noise that warps the folds and the crests where they turn travel once round a closed circle in a loop of 30 seconds, small circles that start and end at the still's own sheet (2030932), so the last frame leads into the first and the turn cannot be seen. Refuses: a second colour, an object, an edge, grain, a visible loop point.",
+ "ref": "2030932-max-vision-sheet",
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "loop": 900,
+ "seed": 20531,
+ "systems": {
+  "folds": {
+   "type": "shader",
+   "params": {
+    "aspect": 1.7778,
+    "scale": 0.62,
+    "stretch": 1.25,
+    "warp": 0.85,
+    "crest": 0.2,
+    "ax": {
+     "driver": "expr",
+     "expr": "0.1 * (cos(TAU * phase) - 1)"
+    },
+    "ay": {
+     "driver": "expr",
+     "expr": "0.1 * sin(TAU * phase)"
+    },
+    "bx": {
+     "driver": "expr",
+     "expr": "0.08 * (cos(TAU * phase + 1.9) - cos(1.9))"
+    },
+    "by": {
+     "driver": "expr",
+     "expr": "0.08 * (sin(TAU * phase + 1.9) - sin(1.9))"
+    }
+   },
+   "into": "height",
+   "blend": "opaque",
+   "fs": "// the sheet's height as luma: a few large drapes (two octaves, gently warped) and the crests where it folds over;\n// the warp's noise and the crests' noise each travel once round a circle per loop (ax, ay; bx, by), so the loop closes\n@fragment fn fs(i: VSOut) -> @location(0) vec4f {\n  let p = vec2f(i.uv.x * U.aspect, i.uv.y * U.stretch);\n  let q = p * U.scale * 1.8;\n  let wx = fbm2(q + vec2f(0.3, 0.0) + vec2f(U.ax, U.ay), 2);\n  let wy = fbm2(q + vec2f(5.2, 1.3) + vec2f(-U.ay, U.ax), 2);\n  let v = fbm2(q + U.warp * vec2f(wx, wy), 2);\n  let r = 1.0 - abs(snoise2(q * 0.9 + vec2f(3.1, -2.7) + 0.6 * vec2f(wx, wy) + vec2f(U.bx, U.by)));\n  let h = 0.5 + 0.3 * v + U.crest * (r * r * r * r - 0.35);   // kept inside 0..1: no clipped plateaus\n  return vec4f(vec3f(h), 1.0);\n}"
+  },
+  "sheet": {
+   "type": "shader",
+   "params": {
+    "k": 1
+   },
+   "blend": "opaque",
+   "fs": "// the surface the lamp lights: one flat colour (relief's albedo sets it)\n@fragment fn fs(i: VSOut) -> @location(0) vec4f { return vec4f(0.6, 0.7, 0.78, 1.0); }"
+  }
+ },
+ "post": [
+  [
+   "relief",
+   {
+    "height": "@height",
+    "strength": 30,
+    "azimuth": 135,
+    "elevation": 40,
+    "ambient": 0.74,
+    "sheen": 0.32,
+    "cavity": 0.1,
+    "albedo": "#cfe0ea",
+    "radius": 3
+   }
+  ],
+  [
+   "blur",
+   {
+    "radius": 0.8
+   }
+  ]
+ ],
+ "display": {
+  "tonemap": "none",
+  "exposure": 1
+ }
+}

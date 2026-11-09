@@ -1,0 +1,15 @@
+{
+  "id": "arena-12646571",
+  "name": "Boulder combed into sand hair",
+  "see": "Animated gif: a boulder sits on a stony desert plain under a pale overcast sky, flat-topped hills on the horizon, other rocks scattered behind; strands of sand begin to lift off its top and stream right, curling like hair while the rock stays put.",
+  "move": "Sand leaves the still rock in long curling strands, not dust, so the stone looks combed by the wind like hair.",
+  "moves": ["material-swap", "field-of-force"],
+  "steal": "Make a hard object shed long curling strands of its own grain from its top edge while it stays put, like hair lifted by wind.",
+  "refuses": "no breakage, no people, no text",
+  "motion": "a still boulder starts shedding sand strands that whip up and curl right",
+  "vibe": ["dust & smoke"],
+  "palette": "brown earth, pale grey-blue sky, tan sand strands",
+  "nouns": ["boulder", "desert plain", "sand strands", "hair", "wind", "rocks"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "arena-1111906",
+  "name": "One loop folding into coral",
+  "see": "Code animation: one thin black closed line on white starts as a small circle and grows into a disc that nearly fills the frame, its outline folded into radial fingers at the rim and a maze of wiggles at the centre, never crossing itself.",
+  "move": "Points are added evenly along one loop while neighbours repel, so the line can only grow by folding: fingers at the rim, a maze inside.",
+  "moves": ["grow-rule", "hard-limit"],
+  "steal": "Grow a logo outline as one loop that keeps adding points and never crosses itself, so the mark crumples into folds during a page load.",
+  "refuses": "no fill, no crossings, no second line",
+  "motion": "the circle grows and buckles into fingers until the disc nearly fills the frame",
+  "vibe": ["op & warp"],
+  "palette": "white ground, one black line",
+  "nouns": ["differential growth", "loop", "line", "coral", "brain folds", "fingers", "maze", "disc"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

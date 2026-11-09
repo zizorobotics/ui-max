@@ -1,0 +1,15 @@
+{
+  "id": "arena-13916955",
+  "name": "Pearl walls frosted at the rims",
+  "see": "3D render, macro: folded walls built from thousands of glossy beads rise against a dark brick-red ground tiled with a faint logo; one wall is sharp, the rest blur; beads are white-pink on the rims, red, orange and olive deeper in; credit text runs up the left edge.",
+  "move": "Rim beads turn white like frost while beads deep in the folds stay red, orange and olive, so every fold edge is drawn in white.",
+  "moves": ["material-swap"],
+  "steal": "Build a product from small glossy beads that turn white wherever they sit on an edge and warm deeper in, so its outline draws itself in frost.",
+  "refuses": "no smooth surface, no black, no sharp background",
+  "motion": "still",
+  "vibe": ["dust & smoke"],
+  "palette": "brick-red ground, white-pink, red, orange, olive and cream beads",
+  "nouns": ["beads", "pearls", "walls", "folds", "rims", "logo pattern", "credit text"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

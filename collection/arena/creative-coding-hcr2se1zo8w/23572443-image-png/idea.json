@@ -1,0 +1,15 @@
+{
+  "id": "arena-23572443",
+  "name": "Sunburst crops around a sky window",
+  "see": "Printed poster: a patchwork of overlapping rectangles, each filled with black rays radiating from a centre off the tile, over pink, orange, red, purple or ochre; one small square holds a burst's centre; one tall tile shows blue sky with white clouds; a black band below carries Japanese festival text.",
+  "move": "Tiles cropped from sunbursts with off-tile centres clash in every direction, and one tile is swapped for blue sky with clouds, the only still spot.",
+  "moves": ["repeat-shift", "collage-clash"],
+  "steal": "Tile a page with crops of striped sunbursts in different colours, their centres scattered off-tile, and swap one tile for a flat picture of sky.",
+  "refuses": "no figures, no empty space",
+  "motion": "still",
+  "vibe": ["op & warp", "flat editorial"],
+  "palette": "pink, orange, red, purple, ochre, black rays, sky blue, white",
+  "nouns": ["poster", "sunburst", "rays", "tiles", "patchwork", "sky", "clouds", "festival"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "arena-1791821",
+  "name": "Repeated lines stepping in staircases",
+  "see": "Screenshot of an 1873 newspaper front page: in the shop ads each line repeats two to five times, stepping sideways, so \"FINE CHINA,\" and, in two identical \"FURMAN T. NUTT\" hat columns, \"300 FULTON ST.\" and \"DIFFERENT\" fall in diagonal staircases; \"PIANOS\" is built from small letters.",
+  "move": "Each repeated line is indented a step further than the last, so plain body type zigzags down the column in diagonal staircases.",
+  "moves": ["repeat-shift", "type-object"],
+  "steal": "Repeat each line of a menu three or four times, stepping right on one item and left on the next, so the menu zigzags down the page.",
+  "refuses": "no pictures, no big type in the ads",
+  "motion": "still",
+  "vibe": ["paper & ink", "type as matter"],
+  "palette": "white page, black type",
+  "nouns": ["front page", "masthead", "staircase", "indents", "repeated lines", "hat shop", "piano ad", "Brooklyn Daily Eagle"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "arena-264977",
+  "name": "Line screen bent like cloth",
+  "see": "Code render: a wide band of about 25 horizontal black lines on off-white; each line swells into beads and thins to a hair, and rises and falls in waves, so dark and light patches drift across the band like a line-screen print.",
+  "move": "Each line carries two signals: width sets tone like an engraving, height bends like cloth, so the band shows shading and folds with nothing but strokes.",
+  "moves": ["repeat-shift", "field-of-force"],
+  "steal": "Render a product photo as rows of horizontal strokes whose width carries the tone, then bend the rows so the photo hangs like cloth.",
+  "refuses": "no outline, no fill, no colour",
+  "motion": "still",
+  "vibe": ["op & warp", "1-bit & stipple"],
+  "palette": "off-white ground, charcoal black lines",
+  "nouns": ["lines", "strokes", "line screen", "engraving", "band", "waves", "halftone", "cloth"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

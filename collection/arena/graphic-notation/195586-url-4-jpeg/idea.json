@@ -1,0 +1,15 @@
+{
+  "id": "arena-195586",
+  "name": "Notes packed as numbered blocks",
+  "see": "Pen drawing of a score page: beside the label \"AY\", two treble and two bass clefs on short staves, joined by double-headed arrows; to their right dozens of small rectangles, lying flat or standing up, overlap in a block, each holding a handwritten digit.",
+  "move": "Sound events are numbered rectangles, lying flat or standing up, packed into one block like a street plan, while clefs and arrows at the left set the range.",
+  "moves": ["notation", "hard-limit"],
+  "steal": "Pack a price list into a field of numbered rectangles, some lying flat and some standing up, like city blocks, with one key at the left edge.",
+  "refuses": "no note heads, no diagonals, no colour",
+  "motion": "still",
+  "vibe": ["paper & ink"],
+  "palette": "white paper, black ink",
+  "nouns": ["score", "rectangles", "digits", "treble clef", "bass clef", "arrows", "block", "label"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

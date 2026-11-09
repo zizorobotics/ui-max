@@ -1,0 +1,15 @@
+{
+  "id": "arena-1205218",
+  "name": "Solid and dashed runs overlap",
+  "see": "Scan of a 1975 journal page: a line graph of \"PROBABILITY OF RESPONSE\" against \"TIME PER PICTURE IN MILLISECONDS - LOG SCALE\", 125 to 2000; two four-point runs, solid and dashed, run side by side between 250 and 333; an italic caption hangs right-aligned in the left margin.",
+  "move": "Two groups are drawn as a solid run and a dashed run that overlap side by side instead of joining, so one rising curve shows its handover.",
+  "moves": ["notation", "data-shape"],
+  "steal": "Draw a shop's past sales as a solid stroke and the forecast as a dashed one that begins before the solid ends, leaving the two unjoined.",
+  "refuses": "no colour, no gridlines, no fills",
+  "motion": "still",
+  "vibe": ["paper & ink"],
+  "palette": "white paper, black ink",
+  "nouns": ["line graph", "dashed line", "data points", "log scale", "axis labels", "margin caption", "journal page"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

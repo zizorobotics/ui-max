@@ -1,0 +1,15 @@
+{
+  "id": "arena-4030148",
+  "name": "Dithered halo around sharp capitals",
+  "see": "Video frame of dithered lettering: two black condensed capitals, \"EN\", cropped on a white ground; each letter sits in a blurred halo, spreading left, that is rendered as error-diffusion specks and worms, with some edges kept sharp.",
+  "move": "Each capital gets a soft halo and is dithered to pure black and white at a coarse dot size, so the glow becomes specks while the edges survive.",
+  "moves": ["process-shows", "hard-limit"],
+  "steal": "Blur a logo into a soft halo, then dither it to one ink at a coarse dot size, so the glow prints as specks around crisp edges.",
+  "refuses": "no grey, no colour, no second ink",
+  "motion": "video; only one frame is on file",
+  "vibe": ["1-bit & stipple", "type as matter"],
+  "palette": "off-white ground, black specks",
+  "nouns": ["capitals", "lettering", "dither", "error diffusion", "halo", "blur", "specks", "print"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

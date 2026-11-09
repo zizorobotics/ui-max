@@ -1,0 +1,15 @@
+{
+  "id": "arena-2226798",
+  "name": "Score drawn as a cratered moon",
+  "see": "Scan of a printed score page: Klaus Huber's \"Ascensus\" as one circle of small rings, starbursts, hatched strokes and dotted wandering lines, like a moon map; three instrument rules stop at its rim, lettered \"A\" left and \"D\" right; a dashed arc \"B\" and dash-dot line \"C\" cross it.",
+  "move": "Three instrument rows stop at the rim of one circle drawn as a cratered moon; inside, the music is rings, rays and dotted paths instead of staves.",
+  "moves": ["notation", "material-swap"],
+  "steal": "Stop a timeline's rows at the rim of one big circle, scatter the events inside as rings, bursts and dotted paths, and letter each entry and exit.",
+  "refuses": "no staves inside the circle, no note heads, no colour",
+  "motion": "still",
+  "vibe": ["paper & ink"],
+  "palette": "white paper, black ink",
+  "nouns": ["graphic score", "circle", "craters", "starbursts", "dotted lines", "hatched strokes", "section letters", "Klaus Huber"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "arena-3998069",
+  "name": "Capitals extruded into light wedges",
+  "see": "Screenshot of a type tool with sliders: two rows of white capitals on black, each built from flat segments that trail long translucent white-to-black wedges down-right at one angle; blue slider bars labelled \"SEGMENTE\", \"TRANSPARENZ\", \"GRADZAHL\", \"STROKES\" top left and \"EINS\", \"ZWEI\", \"DREI\" top right.",
+  "move": "Every segment of each capital is dragged down-right at one angle into a translucent wedge fading to black, so words turn into beams and overlaps brighten.",
+  "moves": ["type-object", "process-shows"],
+  "steal": "Extrude every letter of a headline down-right at one shared angle into translucent wedges that fade to black, and leave the parameter sliders on screen.",
+  "refuses": "no curves, no outlines, no colour in the type",
+  "motion": "still",
+  "vibe": ["type as matter"],
+  "palette": "black ground, white-to-black gradients, blue sliders",
+  "nouns": ["capitals", "wedges", "extrusion", "gradients", "beams", "sliders", "control panel", "segments"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

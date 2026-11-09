@@ -1,0 +1,15 @@
+{
+  "id": "arena-9600275",
+  "name": "Dollar sign in nested outlines",
+  "see": "Screen recording of a type tool: on a red desktop, slider panels for font size, weight, shear, x-height and margins edit a square canvas where a \"$\" sits inside about ten concentric chamfered outlines that fill the square; the bands switch from black and white to a grey ramp.",
+  "move": "A single glyph is outlined again and again with chamfered corners until its rings fill the square, so the character becomes a stepped target, then a grey relief.",
+  "moves": ["repeat-shift", "process-shows"],
+  "steal": "Outline a single symbol over and over with clipped corners until the rings fill a square tile, then colour the rings as a grey step ramp.",
+  "refuses": "no curves, no colour on the canvas",
+  "motion": "sliders change size and weight, the nested outlines follow, then the bands turn grey",
+  "vibe": ["op & warp", "type as matter"],
+  "palette": "red desktop, grey panels, black, white and grey bands",
+  "nouns": ["dollar sign", "outlines", "concentric bands", "sliders", "panels", "canvas", "grey ramp", "type tool"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

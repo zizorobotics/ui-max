@@ -1,0 +1,15 @@
+{
+  "id": "arena-5966399",
+  "name": "Stipple ring that thins and fills",
+  "see": "Stipple animation: a thick ring of near-black dots on pale grey, soft at its edges; one arc of the ring thins to a spray of loose dots, and that thin arc travels around the ring until it closes, then opens again.",
+  "move": "A ring is drawn only by stipple density, and a thinning arc travels around it, so rotation reads as dots dissolving and returning.",
+  "moves": ["process-shows", "time-trace"],
+  "steal": "Draw a band's record or a bank's coin only from scattered dots, and let one arc thin to loose grain as it travels round.",
+  "refuses": "no outline, no solid edge, no colour",
+  "motion": "a thin, dissolving arc travels around the ring; the ring closes, then reopens",
+  "vibe": ["1-bit & stipple"],
+  "palette": "pale grey ground, near-black dots",
+  "nouns": ["ring", "doughnut", "stipple", "dots", "arc", "spray", "grain"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

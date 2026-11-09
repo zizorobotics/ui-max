@@ -1,0 +1,15 @@
+{
+  "id": "arena-1965622",
+  "name": "Folded cells rising into hills",
+  "see": "3D render, greyscale: thousands of thin folded walls form open cells like crumpled paper tubes, seen from above at a slant and filling the frame; they rise tall in clustered mounds, flatten to triangular floor tiles between, and a low light throws long shadows.",
+  "move": "Folded cells grow tall in patches and flatten to tiles between, raked by low light, so a surface texture reads as hills seen from a plane.",
+  "moves": ["scale-jump", "repeat-shift"],
+  "steal": "Tile a background with small thin-walled cells, grow them into tall mounds under each product and flat between, and rake it with a low light.",
+  "refuses": "no colour, no horizon, no single focus",
+  "motion": "still",
+  "vibe": ["scan & relief"],
+  "palette": "white and pale grey walls, blue-grey shadows",
+  "nouns": ["cells", "folded walls", "mounds", "floor tiles", "terrain", "shadows"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

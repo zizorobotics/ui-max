@@ -1,0 +1,15 @@
+{
+  "id": "arena-14483138",
+  "name": "Light-streak spiral at a glancing angle",
+  "see": "3D render: hundreds of thin light streaks curve in a wide spiral around a centre just above the frame, seen from a low angle; most are blue and violet, a few orange, with bright dashes along them; the nearest and farthest streaks blur out of focus.",
+  "move": "The camera skims a spiral of light streaks and focuses on one middle band, so blur in front and behind turns a flat disc into depth.",
+  "moves": ["time-trace", "field-of-force"],
+  "steal": "Render a hero background as a swirl of thin streaks from a low angle, keep one band sharp, and set the headline on that band.",
+  "refuses": "no visible centre, no solid shapes",
+  "motion": "still",
+  "vibe": ["noir line", "colour bloom"],
+  "palette": "black ground, blue, cyan, violet, a few orange streaks",
+  "nouns": ["light streaks", "spiral", "vortex", "fibres", "depth of field", "focus band"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

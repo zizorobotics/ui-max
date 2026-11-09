@@ -1,0 +1,15 @@
+{
+  "id": "arena-2559816",
+  "name": "Face made of denser static",
+  "see": "Animated gif: on black static, a face built only from denser white grains, with dark eye sockets, a nose shadow and a pale forehead; it grows and changes into a wider head, while a small bright dot stays fixed at the top edge.",
+  "move": "The face is only a higher density of white grains in noise re-rolled every frame, so the portrait boils and morphs like a weak signal.",
+  "moves": ["hidden-image", "process-shows"],
+  "steal": "Show a product as white noise on black whose grain density follows its shape, re-rolled every frame, and morph one product into the next.",
+  "refuses": "no edges, no lines, no smooth grey",
+  "motion": "the grain boils every frame as the face grows and changes into another",
+  "vibe": ["signal & glitch", "dust & smoke"],
+  "palette": "black ground, white and grey grain",
+  "nouns": ["face", "portrait", "noise", "static", "grain", "eye sockets", "bright dot"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

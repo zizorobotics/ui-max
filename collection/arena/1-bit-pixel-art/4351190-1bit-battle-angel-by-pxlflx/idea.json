@@ -1,0 +1,15 @@
+{
+  "id": "arena-4351190",
+  "name": "Stare cropped to the eye band",
+  "see": "1-bit pixel art: an extreme crop of Alita from Battle Angel, forehead to nose tip, a white face on black framed by black hair; two large staring eyes with black streaks running out beneath them, the nose a single black wedge.",
+  "move": "The frame is cropped to the eye band and the face left as flat white, so the whole image is a stare carried by black streaks and pupils.",
+  "moves": ["scale-jump", "hard-limit"],
+  "steal": "Crop a mascot down to its eye band, leave the face flat white with no shading, and let a few black marks under the eyes carry it.",
+  "refuses": "no mouth, no dither, no grey",
+  "motion": "still",
+  "vibe": ["pixel craft", "1-bit & stipple"],
+  "palette": "black ground, white face, black marks",
+  "nouns": ["Alita", "Battle Angel", "eyes", "stare", "face", "hair", "eye streaks", "crop"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

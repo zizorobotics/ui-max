@@ -1,0 +1,15 @@
+{
+  "id": "arena-27635060",
+  "name": "Two numbers in one colour",
+  "see": "Scientific figure, four panels: a scatter of thousands of points coloured by a two-axis scheme (navy top left, green top right, red bottom left, yellow bottom right), a latitude bar of the same four colours, a world map painted in them, and a relief close-up of western North America.",
+  "move": "Two measures mix into one four-corner colour scheme, so the scatter plot doubles as its own legend and the map shows both numbers at every point.",
+  "moves": ["data-shape", "notation"],
+  "steal": "Colour a branch map by two numbers at once through four corner colours, and plot the branches as a scatter that doubles as the key.",
+  "refuses": "no legend box, no ocean colour, no map grid",
+  "motion": "still",
+  "vibe": ["signal & glitch", "colour bloom"],
+  "palette": "white page, navy, green, red, yellow, black axis text",
+  "nouns": ["scatter plot", "bivariate colour", "world map", "latitude bar", "relief map", "legend", "axes", "North America"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "arena-9601242",
+  "name": "Liquid warp with ripple outlines",
+  "see": "Screen recording of a warp tool: \"YEP. OKAY!\" in seven rows of heavy white capitals on a blue square, two thin sliders above and below; the block starts flat, then letters bulge, twist and narrow into blades, with red striped echo outlines rippling out from every letter.",
+  "move": "A flat block of repeated words is warped like liquid while each letter's outline is echoed outward in red stripes, so the distortion leaves ripples in the gaps.",
+  "moves": ["type-object", "repeat-shift"],
+  "steal": "Stack a two-word slogan in heavy capitals, warp the block like liquid with one slider, and fill the gaps with striped echo outlines of each letter.",
+  "refuses": "no gradients, no shadows, no lower case",
+  "motion": "flat rows bulge, twist and pinch as a slider moves, red ripples spreading between letters",
+  "vibe": ["type as matter", "op & warp"],
+  "palette": "blue ground, white letters, red stripes",
+  "nouns": ["capitals", "rows", "slogan", "warp", "ripples", "echo outlines", "stripes", "sliders"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

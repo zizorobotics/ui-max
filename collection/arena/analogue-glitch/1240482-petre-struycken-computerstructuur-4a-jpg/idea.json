@@ -1,0 +1,15 @@
+{
+  "id": "arena-1240482",
+  "name": "Cell grid fading dark to light",
+  "see": "Photo of a square black and white panel: a grid of about 50 by 50 cells; black dominates at left, where white cells join into dashes and bars, and white dominates at right, where single black squares sit in a regular lattice; diagonal stair-steps fill the middle.",
+  "move": "Tone is the share of black cells in a fixed grid, so a gradient runs from white-on-black to black-on-white, ordered lattices at the ends, broken steps between.",
+  "moves": ["hard-limit", "repeat-shift"],
+  "steal": "Fade a bank's annual-report cover from dark to light with a coarse square-cell grid, ordered dots at both ends and scrambled steps in the middle.",
+  "refuses": "no curves, no grey, no cell off the grid",
+  "motion": "still",
+  "vibe": ["1-bit & stipple", "op & warp"],
+  "palette": "black and white, grey photo cast",
+  "nouns": ["grid", "cells", "squares", "bars", "lattice", "gradient", "computer structure", "maze"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

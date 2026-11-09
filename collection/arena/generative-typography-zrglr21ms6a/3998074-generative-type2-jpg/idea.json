@@ -1,0 +1,15 @@
+{
+  "id": "arena-3998074",
+  "name": "Smoke A under its own beam",
+  "see": "3D render: a capital \"A\" made of grey and white particles folded like smoke on black, dense and bright at the apex and feet, ragged and dark through the middle; a faint grey triangle of light, wider than the letter, spreads down from the top centre behind it.",
+  "move": "A letter of smoke-like particles stands in a faint light cone shaped like a wider copy of itself, so the lighting repeats the letterform.",
+  "moves": ["material-swap", "single-object"],
+  "steal": "Build a single initial from loose smoke-like particles, stage it alone on black, and shape the faint light behind it as a wider echo of its outline.",
+  "refuses": "no colour, no hard edges, no other letters",
+  "motion": "still",
+  "vibe": ["dust & smoke", "type as matter"],
+  "palette": "black ground, grey and white particles, faint grey light",
+  "nouns": ["capital A", "particles", "smoke", "point cloud", "light cone", "spotlight", "triangle"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "arena-35125533",
+  "name": "Gust of flying rectangles",
+  "see": "Generative 1-bit image: thousands of small rectangles, some solid black, some outlined or striped, swarm across white; each is turned along a swirling current, packed dense at lower left and centre and thinning to scattered chips at the top right.",
+  "move": "Small rectangles each turn to follow one hidden swirl, and their density does the shading, so a flow field reads as a gust of flying cards.",
+  "moves": ["field-of-force", "repeat-shift"],
+  "steal": "Scatter thousands of tickets or receipts and turn each along one swirling current, so the page shows a gust without drawing wind.",
+  "refuses": "no grey, no colour, no curved marks",
+  "motion": "still",
+  "vibe": ["1-bit & stipple", "dust & smoke"],
+  "palette": "white ground, black rectangles",
+  "nouns": ["rectangles", "chips", "cards", "swirl", "flow field", "swarm", "debris"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

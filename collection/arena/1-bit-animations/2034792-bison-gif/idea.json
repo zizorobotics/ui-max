@@ -1,0 +1,15 @@
+{
+  "id": "arena-2034792",
+  "name": "Bison stretched into a ridge",
+  "see": "Animated gif: an engraving of an American bison, head down, in black hatching on white; stretched copies of it rise into tall pointed peaks, overlapping side by side, until it is a jagged ridge of hatched spikes with heads and hooves along the bottom.",
+  "move": "An engraving is used as terrain: copies of the animal are pulled up into peaks, so its hatching becomes the rock face of a ridge.",
+  "moves": ["material-swap", "repeat-shift"],
+  "steal": "Take an old engraving tied to the brand and drag copies of it upward into a skyline of peaks, keeping the hatching as the only texture.",
+  "refuses": "no new drawing, no grey, no colour",
+  "motion": "stretched copies rise from the bison and pile into a row of peaks",
+  "vibe": ["1-bit & stipple", "paper & ink"],
+  "palette": "white ground, black hatching",
+  "nouns": ["bison", "engraving", "hatching", "peaks", "spikes", "ridge", "hooves", "copies"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

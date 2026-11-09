@@ -1,0 +1,15 @@
+{
+  "id": "arena-7246097",
+  "name": "Graph grid pinched like cloth",
+  "see": "Screenshot of a wireframe cloth: a square green grid of about 30 by 30 cells on black, stretched flat at three corners, while the fourth corner is gathered into a tight twisted bunch, with long fold ridges running from it.",
+  "move": "The grid that should measure space is itself the cloth: one corner is gathered into a knot, so the reference lines show the pull as folds.",
+  "moves": ["frame-break", "field-of-force"],
+  "steal": "Lay the page on a square graph-paper grid, then grab one corner and gather it into a twisted bunch, so the layout's own grid shows the pull.",
+  "refuses": "no fill, no shading, no second colour",
+  "motion": "still",
+  "vibe": ["noir line", "op & warp"],
+  "palette": "black ground, phosphor green lines",
+  "nouns": ["wireframe", "grid", "cloth", "sheet", "pinch", "folds", "graph paper", "corner"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

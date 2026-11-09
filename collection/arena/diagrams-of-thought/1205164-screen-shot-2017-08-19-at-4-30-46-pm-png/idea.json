@@ -1,0 +1,15 @@
+{
+  "id": "arena-1205164",
+  "name": "Cube that wobbles out of phase",
+  "see": "Screenshot of a paper page: a paragraph on strobing a spinning wire cube above two red wire cubes on black axes with blue spin arrows, one crisp, \"Rhythmic, In Phase\", one warped, \"Arhythmic, Out of Phase\"; above sits an ellipse redrawn as tilted dashes, \"Velocity Vectors\".",
+  "move": "One red wire cube is drawn twice on a spin axis: strobed in step it stays a cube, out of step it wobbles, so timing decides solidity.",
+  "moves": ["repeat-shift", "time-trace"],
+  "steal": "Animate a logo's outline in step with a beat so it holds its shape, then shift the timing so its straight edges wobble like rubber.",
+  "refuses": "no solid sides, no shading, no backdrop",
+  "motion": "still",
+  "vibe": ["paper & ink"],
+  "palette": "white page, black text, red cubes, blue arrows, grey square",
+  "nouns": ["wire cube", "spin axis", "rotation arrows", "strobe", "ellipse", "velocity vectors", "paragraph", "caption"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "arena-670775",
+  "name": "Elements read off a square",
+  "see": "Printed diagram: a square with a diamond drawn inside it, its points on the side midpoints; corners labelled \"AIR\", \"FIRE\", \"EARTH\", \"WATER\" in capitals set diagonally, midpoints labelled \"Hot\", \"Dry\", \"Cold\", \"Fluid (moist)\" in serif type, side labels turned along the edges.",
+  "move": "Elements sit at a square's corners and qualities at its midpoints; an inscribed diamond cuts off each corner, so each element reads as the two qualities beside it.",
+  "moves": ["notation", "hard-limit"],
+  "steal": "Place four products at the corners of a square and four traits at its midpoints, inscribe a diamond, and let each corner be its two neighbouring traits.",
+  "refuses": "no colour, no icons, no arrows",
+  "motion": "still",
+  "vibe": ["paper & ink"],
+  "palette": "white paper, black print",
+  "nouns": ["four elements", "square", "diamond", "corners", "midpoints", "serif labels", "fire", "water"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

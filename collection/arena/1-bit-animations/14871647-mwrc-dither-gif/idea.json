@@ -1,0 +1,15 @@
+{
+  "id": "arena-14871647",
+  "name": "Chunky dithered torus turning",
+  "see": "1-bit 3D animation: a torus about 45 pixels wide, black square pixels on putty grey, shaded by ordered dither in checker steps; it turns on its vertical axis, from a full ring to a narrow ellipse with a slit hole and back.",
+  "move": "A shaded 3D torus is rendered at a few dozen pixels, then enlarged, so the ordered dither's checker steps become the visible texture as it turns.",
+  "moves": ["process-shows", "hard-limit"],
+  "steal": "Render the product in 3D at a few dozen pixels, scale it up hard, and let its dither checkers become the texture as it turns.",
+  "refuses": "no anti-aliasing, no second ink, no shadow",
+  "motion": "the torus turns on its vertical axis, ring to slit and back",
+  "vibe": ["1-bit & stipple"],
+  "palette": "putty grey ground, black pixels",
+  "nouns": ["torus", "doughnut", "ordered dither", "checker", "pixels", "ring"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

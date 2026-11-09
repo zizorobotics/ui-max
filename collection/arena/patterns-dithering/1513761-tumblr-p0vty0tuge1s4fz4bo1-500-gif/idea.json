@@ -1,0 +1,15 @@
+{
+  "id": "arena-1513761",
+  "name": "Dash bands that fray",
+  "see": "Animated loop: four horizontal bands of glowing cyan dashes on black, laid in tight rows like a terminal screen; the lower edge of each band frays into loose wavy threads of single dashes.",
+  "move": "Bands are woven from rows of tiny cyan dashes, and each band's trailing rows come loose into single wavy threads, so its edge frays like cloth.",
+  "moves": ["hard-limit", "era-echo"],
+  "steal": "Build page bands from rows of one small glowing dash, unravel each band's last rows into wavy single threads, and roll the bands down slowly.",
+  "refuses": "no second colour, no shapes, no gradient",
+  "motion": "the bands roll down the frame; new bands enter from the top",
+  "vibe": ["signal & glitch", "1-bit & stipple"],
+  "palette": "black ground, cyan dashes, teal glow",
+  "nouns": ["bands", "dashes", "dot matrix", "threads", "terminal screen", "roll bars", "glow"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

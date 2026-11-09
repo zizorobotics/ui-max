@@ -1,0 +1,15 @@
+{
+  "id": "arena-981092",
+  "name": "Ridge crawling under stacked lines",
+  "see": "Animated gif: about 100 thin black horizontal lines on white in a tall frame; along two parallel diagonals the lines lift into a smooth ridge, each line hiding the ones above it, like a rug rucked over a rolling pipe.",
+  "move": "Each line is filled white below, so it hides the lines above; a bump pushed along the stack becomes a solid ridge sliding under a striped sheet.",
+  "moves": ["repeat-shift"],
+  "steal": "Rule a menu or statement page with stacked horizontal lines that each mask the lines above, and roll a bump under them as the visitor scrolls.",
+  "refuses": "no shading, no grey, no vertical lines",
+  "motion": "bumps roll along the two diagonal ridges, rising and sinking in a loop",
+  "vibe": ["op & warp"],
+  "palette": "white ground, black lines",
+  "nouns": ["horizontal lines", "ridge", "ridgeline plot", "hidden lines", "stripes", "fold", "rug"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

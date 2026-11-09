@@ -1,0 +1,15 @@
+{
+  "id": "arena-35125535",
+  "name": "Pen speed written in dots",
+  "see": "Code render, specimen grid: 100 cells of a ten-by-ten grid on charcoal, each holding one white pen gesture like a letter of an unknown script; every stroke is a chain of dots that spreads apart on fast flicks and fuses into a line on slow curves.",
+  "move": "Each gesture is drawn as points sampled at equal time steps, so dot spacing records pen speed and a still glyph shows how fast it was written.",
+  "moves": ["time-trace", "notation"],
+  "steal": "Draw a signature or logo stroke as dots placed at equal time steps, so fast flicks break into dotted trails and slow turns stay solid.",
+  "refuses": "no colour, no repeated glyph, no baseline",
+  "motion": "still",
+  "vibe": ["noir line", "type as matter"],
+  "palette": "charcoal ground, grey grid lines, white strokes",
+  "nouns": ["glyphs", "pen strokes", "dots", "grid", "handwriting", "asemic script", "gestures", "specimen"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

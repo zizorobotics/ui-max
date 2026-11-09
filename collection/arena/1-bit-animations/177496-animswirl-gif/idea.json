@@ -1,0 +1,15 @@
+{
+  "id": "arena-177496",
+  "name": "Dot spiral whose arms re-form",
+  "see": "Code animation: several hundred single white pixels on black fill a disc, dense at the centre and sparse at the rim; the dots line up into about twenty curved spiral arms, like a sunflower head.",
+  "move": "No line is drawn: the arms are dots that happen to line up, so as the dots circle, arms dissolve and new ones form.",
+  "moves": ["repeat-shift", "field-of-force"],
+  "steal": "Build a loading screen or hero from a few hundred dots placed at one fixed turning angle, and spin them so spiral arms break and re-form.",
+  "refuses": "no drawn lines, no grey, no colour",
+  "motion": "arms curl, straighten and re-form as the dots circle the centre",
+  "vibe": ["noir line", "1-bit & stipple"],
+  "palette": "black ground, white pixels",
+  "nouns": ["dots", "pixels", "spiral arms", "disc", "sunflower head", "swirl", "vortex"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

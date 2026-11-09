@@ -1,0 +1,15 @@
+{
+  "id": "arena-3284907",
+  "name": "Os reshaped by cursor distance",
+  "see": "Code sketch video (Zach Lieberman): a five-by-five grid of white letter Os on black; far from the cursor at bottom right they are identical wide, heavy ovals; near it each O turns tall, thin, round or slanted.",
+  "move": "Distance to the cursor sets each letter's shape parameters, so identical Os far away break into a spread of weights, widths and slants near the pointer.",
+  "moves": ["type-object", "field-of-force"],
+  "steal": "Fill a hero with copies of one logo glyph and let distance to the cursor set each copy's weight, width and slant, reshaping the grid around the pointer.",
+  "refuses": "no other letters, no colour, no grey",
+  "motion": "Os near the moving cursor swap width, weight and slant; far ones hold",
+  "vibe": ["type as matter", "flat editorial"],
+  "palette": "black ground, white letters",
+  "nouns": ["letter O", "grid", "cursor", "variable font", "weight", "slant", "openFrameworks", "Zach Lieberman"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

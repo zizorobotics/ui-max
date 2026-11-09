@@ -1,0 +1,15 @@
+{
+  "id": "arena-1791824",
+  "name": "Shop name stacked into a brick",
+  "see": "Close-up of a newspaper ad: under a drop-cap \"WHAT CAN BE HAD AT\", \"E. LEWIS'S DRY GOODS STORE,\" fifteen times in heavy slab capitals, then the address and a wider block of \"SO WELL KNOWN TO ALL BROOKLYN LADIES.\" five times; worn letters differ from copy to copy.",
+  "move": "Fifteen identical lines of heavy capitals stack into a black brick where the letters line up in columns, and print wear makes every copy differ slightly.",
+  "moves": ["repeat-shift", "process-shows"],
+  "steal": "Stack a shop name fifteen times in heavy capitals, flush and tight, and wear each copy differently, so the name becomes a brick of texture.",
+  "refuses": "no pictures, no colour, no clean edges",
+  "motion": "still",
+  "vibe": ["paper & ink", "type as matter"],
+  "palette": "white page, black ink",
+  "nouns": ["newspaper ad", "slab capitals", "drop cap", "repeated line", "dry goods store", "block", "ink wear", "Brooklyn Daily Eagle"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

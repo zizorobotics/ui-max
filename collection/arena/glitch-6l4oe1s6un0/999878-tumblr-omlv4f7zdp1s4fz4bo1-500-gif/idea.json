@@ -1,0 +1,15 @@
+{
+  "id": "arena-999878",
+  "name": "Bands broken into delayed strips",
+  "see": "Glitched video loop: a square of blurred lavender-white and violet-black horizontal bands cut by vertical strips of uneven width; where strips meet, the bands jump to new heights, forming staircase edges, with thin white vertical hairlines and dark green tints.",
+  "move": "Vertical strips of uneven width each play the clip at a different delay, so every moving horizontal edge breaks into steps.",
+  "moves": ["time-trace", "repeat-shift"],
+  "steal": "Cut a video header into vertical strips of uneven width and delay each by a few frames, so every moving edge breaks into steps.",
+  "refuses": "no recognisable subject, no curves, no warm colour",
+  "motion": "the black bands sink in stairs from left to right, then the loop snaps back",
+  "vibe": ["signal & glitch", "op & warp"],
+  "palette": "lavender, periwinkle blue, violet-black, dark green",
+  "nouns": ["strips", "bands", "staircase edges", "hairlines", "time delay", "blocks", "plaid"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

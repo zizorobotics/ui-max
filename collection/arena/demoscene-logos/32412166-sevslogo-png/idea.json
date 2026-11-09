@@ -1,0 +1,15 @@
+{
+  "id": "arena-32412166",
+  "name": "Word stacked into a tower",
+  "see": "Demoscene pixel logo: a word turned on its side and stacked into a tall column of cream marble letters, seen from below as it rises and narrows into a lavender sky of clouds, stars and a cratered moon; dark leaf silhouettes frame the lower corners; \"FAIRFAX\" bottom left.",
+  "move": "The word is set vertically and extruded into one solid pillar seen from the ground, so the logo becomes a tower rising into cloud.",
+  "moves": ["type-object", "scale-jump"],
+  "steal": "Stack the letters of a name sideways into one carved column, shoot it from below so it narrows upward, and set it against open sky.",
+  "refuses": "no horizontal reading, no visible base",
+  "motion": "still",
+  "vibe": ["chrome & bevel", "pixel craft"],
+  "palette": "lavender sky, white clouds, cream marble, olive, pale blue moon",
+  "nouns": ["column", "tower", "marble", "letters", "moon", "clouds", "leaves", "signature", "demoscene"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

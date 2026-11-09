@@ -1,0 +1,15 @@
+{
+  "id": "arena-4083586",
+  "name": "Wand that casts the logo",
+  "see": "Scan of a black-on-magenta sticker: \"Hardline\" twice in chiselled gothic letters, top left and bottom right; between them a long-nosed wizard in a floppy pointed hat sprawls on the ground and points a wand whose trail of stars ends at the second \"Hardline\"; a thick black border.",
+  "move": "The logo is printed twice and the second copy sits where the wand's sparks land, so the second logo reads as the spell's result.",
+  "moves": ["type-object", "hard-limit"],
+  "steal": "Print the brand name twice, the second copy where the mascot's gesture ends, such as a pen stroke, so the character makes the logo.",
+  "refuses": "no second ink, no grey, no typeset text",
+  "motion": "still",
+  "vibe": ["paper & ink"],
+  "palette": "fluorescent magenta paper, black ink",
+  "nouns": ["sticker", "wizard", "pointed hat", "wand", "stars", "gothic letters", "logo", "border"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

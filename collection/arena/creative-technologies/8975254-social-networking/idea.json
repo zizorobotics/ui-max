@@ -1,0 +1,15 @@
+{
+  "id": "arena-8975254",
+  "name": "Friend list split into bursts",
+  "see": "Network graph: more than a thousand small dark grey dots on white, tied by thin blue lines to about twelve hub nodes, so the field breaks into overlapping bursts; hubs are larger circles in grey, white, pink and one deep red; a few thick blue arrows run hub to hub.",
+  "move": "One person's friend list is laid out as dots tied to shared contacts, so it splits into bursts around a few hubs, and only the hubs get colour.",
+  "moves": ["data-shape", "notation"],
+  "steal": "Plot every customer as a grey dot tied by a hairline to each product they buy, so best-sellers become bursts, and colour only the biggest hubs red.",
+  "refuses": "no names, no labels, no axes",
+  "motion": "still",
+  "vibe": ["flat editorial", "dust & smoke"],
+  "palette": "white ground, dark grey dots, blue lines, pink and red hubs",
+  "nouns": ["network graph", "nodes", "hubs", "edges", "bursts", "friend list", "Facebook", "arrows"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "arena-24914941",
+  "name": "Dashed planet, solid axes",
+  "see": "Line drawing on black: a large sphere drawn only in white dashes, outline, meridian and equator, crossed by solid vertical and horizontal axes and one solid tilted diameter; a dashed line runs right to a small circle in solid line; caption from Johannes von Gumpach, 1856, on the Moon's rotation.",
+  "move": "The big sphere is drawn only in dashes while its axes and the small far circle are solid, so the body turns ghost and the relations stay firm.",
+  "moves": ["notation", "hard-limit"],
+  "steal": "Outline the main product in dashes only, keep its measuring lines solid, and tether it with dashes to one small circle in solid line.",
+  "refuses": "no fills, no shading, no labels on the drawing",
+  "motion": "still",
+  "vibe": ["noir line"],
+  "palette": "black ground, white line",
+  "nouns": ["sphere", "dashed lines", "axes", "meridian", "equator", "moon", "tether line", "caption"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

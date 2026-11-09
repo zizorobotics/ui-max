@@ -1,0 +1,15 @@
+{
+  "id": "arena-1160619",
+  "name": "Half rings out of phase",
+  "see": "Code animation: about 15 concentric black arcs, each exactly half a ring, on white; aligned they form a solid black semicircle split by white hairlines, then they turn at different speeds and scatter into a full circle of broken arcs before closing up again.",
+  "move": "Each ring is half a circle turning at its own speed, so the set is a solid semicircle only when all phases meet, and a broken target between.",
+  "moves": ["repeat-shift", "hard-limit"],
+  "steal": "Split a round logo into concentric half rings that turn at different speeds, so it scatters into a broken target while loading and snaps solid when ready.",
+  "refuses": "no grey, no colour, no other shape",
+  "motion": "half rings fan out at different speeds, then realign into the semicircle",
+  "vibe": ["op & warp", "flat editorial"],
+  "palette": "white ground, black arcs, white hairlines",
+  "nouns": ["half rings", "arcs", "semicircle", "concentric rings", "target", "phase"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

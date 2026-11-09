@@ -1,0 +1,15 @@
+{
+  "id": "arena-9602123",
+  "name": "Noise cube with its sliders",
+  "see": "Screen recording of a generative tool: a left panel of sliders (Seed 4893, Threshold, Octaves, Color A to D, Grain amount) beside a turning cube of eroded noise on black, shaded in four-colour gradients, orange to white to magenta, with black holes.",
+  "move": "A noise volume cut at a threshold inside a cube is shaded through four picked colour stops, with the sliders on screen, so the palette is the variable.",
+  "moves": ["process-shows", "single-object"],
+  "steal": "Put a slider panel beside a turning 3D form, such as a coin, and let visitors pick four colours that shade it live.",
+  "refuses": "no ground, no outlines, no smooth surfaces",
+  "motion": "cube turns slowly; the palette changes as colour pickers move",
+  "vibe": ["colour bloom"],
+  "palette": "black, orange, cream white, magenta, violet, cyan, grey panel",
+  "nouns": ["control panel", "sliders", "colour picker", "noise cube", "threshold", "colour stops", "screen recording"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

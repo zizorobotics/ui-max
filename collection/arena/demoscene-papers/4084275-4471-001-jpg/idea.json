@@ -1,0 +1,15 @@
+{
+  "id": "arena-4084275",
+  "name": "Magazine from one dot-matrix printer",
+  "see": "Dot-matrix printout of a magazine page: \"ILLEGAL !\" in pixel blackletter on a sign carried by two running figures over \"Raubkopierer Magazin\"; two columns of German game reviews with scores, bold pixel headlines \"THE LIVING DAYLIGHTS\" and \"REBEL\", pixel drawings of a 007 figure and a top-hatted animal.",
+  "move": "One dot-matrix printer makes the whole page: masthead, headlines, pictures and reviews are the same dots in different modes, so the printer's limits set the house style.",
+  "moves": ["hard-limit", "era-echo"],
+  "steal": "Make a menu or newsletter entirely with one printer's built-in modes, pixel blackletter masthead carried by two running sprites, items in two columns with prices flush right.",
+  "refuses": "no photos, no colour, no smooth curves",
+  "motion": "still",
+  "vibe": ["1-bit & stipple", "pixel craft"],
+  "palette": "yellowed paper, black ribbon ink, brown coffee stain",
+  "nouns": ["dot-matrix printout", "masthead", "blackletter", "sprites", "reviews", "scores", "columns", "coffee ring"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

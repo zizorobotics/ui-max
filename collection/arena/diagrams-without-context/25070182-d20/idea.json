@@ -1,0 +1,15 @@
+{
+  "id": "arena-25070182",
+  "name": "Twelve slides of a black disc",
+  "see": "Flat graphic on black: twelve circles in three rows of four, each a pale grey disc overlapped by an equal black disc at a different offset, so some show a thin grey crescent and others a grey disc with a black bite; a white hairline completes each outline.",
+  "move": "One pale disc and one equal black disc overlap at twelve offsets, while a hairline keeps each circle whole, so crescents and bites all come from one slide.",
+  "moves": ["repeat-shift", "hard-limit"],
+  "steal": "Make a set of twelve icons from one coin and an equal black disc slid over it in a different direction each time, a hairline keeping the outline.",
+  "refuses": "no shading, no gradients, no labels",
+  "motion": "still",
+  "vibe": ["flat editorial"],
+  "palette": "black ground, pale grey discs, white hairlines",
+  "nouns": ["discs", "crescents", "eclipses", "grid", "overlap", "hairline", "Galt"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

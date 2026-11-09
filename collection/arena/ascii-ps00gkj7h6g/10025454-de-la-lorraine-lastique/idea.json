@@ -1,0 +1,15 @@
+{
+  "id": "arena-10025454",
+  "name": "Alphabet built from one dash",
+  "see": "Type animation, one frame: an alphabet in three rows of eight condensed capitals on black, \"D\" to \"X\" legible, each letter built from short slanted white dashes on a fixed grid over dim grey dashes; the first three cells, where \"A\" to \"C\" belong, hold only scattered slashes and bars.",
+  "move": "Every letter is one slanted dash repeated on a fixed grid, bright inside the letter and dim outside, so letters can form out of scattered dashes.",
+  "moves": ["hard-limit", "material-swap"],
+  "steal": "Draw a whole word with one short slanted dash on a fixed grid, bright inside the letters and dim around them, and let letters gather from scattered dashes.",
+  "refuses": "no curves, no colour, no second mark",
+  "motion": "video; only one frame is on file",
+  "vibe": ["type as matter", "noir line"],
+  "palette": "black ground, white and dim grey dashes",
+  "nouns": ["alphabet", "capitals", "dashes", "slashes", "grid", "condensed letters", "rain"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

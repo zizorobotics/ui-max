@@ -1,0 +1,15 @@
+{
+  "id": "arena-1791813",
+  "name": "Names spelled across column rules",
+  "see": "Scan of an 1873 newspaper ad page: nine columns where giant capitals are built from rows of small letters (\"LACE\", \"CORSET\", \"PANIC\"); three middle columns repeat lines like \"CHARLES H. SPURGEON\" dozens of times and share huge letters spelling \"TALMAGE\" and \"SPURGEON AND BONAR\" across their rules.",
+  "move": "Three narrow ads repeat the same lines side by side, but each carries different giant letters, so the names only read across the column rules.",
+  "moves": ["type-object", "frame-break"],
+  "steal": "Build a bank's name from rows of small letters and split it over three narrow columns that repeat the same lines, so the name reads only across them.",
+  "refuses": "no pictures, no display type, no colour",
+  "motion": "still",
+  "vibe": ["type as matter", "paper & ink"],
+  "palette": "white page, black type, grey speckle",
+  "nouns": ["newspaper page", "advertisements", "columns", "giant letters", "small type", "column rules", "Brooklyn Daily Eagle", "repeated lines"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

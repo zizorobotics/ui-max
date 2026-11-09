@@ -1,0 +1,15 @@
+{
+  "id": "arena-1205215",
+  "name": "Three ways equal looks unequal",
+  "see": "Scan of a journal figure: (a) photos of a café wall, black and grey tiles in offset rows, and of white tiles in staggered columns; (b) two equal lines, one ending in arrowheads, one in forks; (c) two stippled blocks, one capped by an empty box.",
+  "move": "Equal things read unequal by context alone: offset tile rows tilt straight lines, forks stretch one of two equal lines, an empty top lightens a block.",
+  "moves": ["repeat-shift", "notation"],
+  "steal": "Make two equal things read unequal by context alone: add outward forks to one bar, offset alternate tile rows, or give one box an empty top.",
+  "refuses": "no colour, no labels beyond (a), (b), (c)",
+  "motion": "still",
+  "vibe": ["op & warp", "paper & ink"],
+  "palette": "white page, black and grey tiles, black stipple",
+  "nouns": ["café wall", "tiles", "offset rows", "Müller-Lyer", "arrowheads", "stippled blocks", "photos", "illusion"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "arena-1528603",
+  "name": "Dither caught mid-pass on David",
+  "see": "Animated gif: a photo of the head of Michelangelo's David, his hand at his shoulder, turned to black and white error-diffusion dither; a straight line sweeps down the face, dithered above it, the grey photo below, until the whole frame is specks.",
+  "move": "The dither is shown mid-pass: a line moves down the photo, specks above and grey below, so the algorithm's reading order becomes the animation.",
+  "moves": ["process-shows", "hard-limit"],
+  "steal": "Reveal a hero photo by running its 1-bit conversion top to bottom on load, so a scan line leaves specks above it and the untouched photo below.",
+  "refuses": "no colour, no soft wipe edge",
+  "motion": "a dither line sweeps down the photo, then the frame holds fully dithered",
+  "vibe": ["1-bit & stipple"],
+  "palette": "black and white specks, grey photo tones",
+  "nouns": ["Michelangelo's David", "statue", "head", "curls", "hand", "error diffusion", "dither", "scan line"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

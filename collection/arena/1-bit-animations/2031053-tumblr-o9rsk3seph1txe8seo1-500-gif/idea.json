@@ -1,0 +1,15 @@
+{
+  "id": "arena-2031053",
+  "name": "Wire sheet, half shell, half shred",
+  "see": "Code animation: a white wireframe sheet tumbles on black, folding between a smooth shell, a rolled cone and a curled pod; one half is crinkled into jagged ridges, two thin fins trail off; \"PI-SLICES\" sits bottom right.",
+  "move": "The mesh is smooth on one half and crinkled by noise on the other, and overlapping folds pack solid white, so it turns between shell and net.",
+  "moves": ["frame-break", "process-shows"],
+  "steal": "Model a logo as a dense white wire mesh, smooth on one half and crinkled on the other, and turn it slowly so folds flash solid.",
+  "refuses": "no shading, no colour, no fill",
+  "motion": "the sheet tumbles and refolds from jagged fan to shell to curled pod",
+  "vibe": ["noir line"],
+  "palette": "near-black ground, white lines",
+  "nouns": ["wireframe", "mesh", "sheet", "shell", "fins", "ridges", "pod", "watermark"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

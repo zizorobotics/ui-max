@@ -1,0 +1,15 @@
+{
+  "id": "arena-32412198",
+  "name": "Shard ring on an empty screen",
+  "see": "Demoscene pixel logo: on a dark navy screen, a small ring of seven violet crystal shards pointing outward, each casting a soft shadow; below, \"UNDERGROUND\" and \"LABEL\" in thin white capitals split by a hairline that fades at both ends; the rest of the screen is empty.",
+  "move": "One crystal shard is repeated around a centre, each copy casting a soft shadow on the ground, so a single facet becomes a floating emblem.",
+  "moves": ["repeat-shift", "single-object"],
+  "steal": "Build a brand mark from one faceted shard rotated around a point, give each copy a soft shadow, and set it small above a thin two-line name.",
+  "refuses": "no second hue, no texture, no frame",
+  "motion": "still",
+  "vibe": ["chrome & bevel", "noir line"],
+  "palette": "dark navy ground, violet, lilac, white",
+  "nouns": ["emblem", "crystal shards", "ring", "shadows", "hairline", "capitals", "empty field", "demoscene"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

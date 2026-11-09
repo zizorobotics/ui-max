@@ -1,0 +1,15 @@
+{
+  "id": "arena-1385328",
+  "name": "Front page emptied but one photo",
+  "see": "Photostat of a newspaper front page: the \"Il Messaggero\" masthead, \"edizione straordinaria\" twice and the dateline stay; all text below is erased; one photo remains lower left, Aldo Moro under a \"BRIGATE ROSSE\" banner with a star, holding \"la Repubblica\".",
+  "move": "All text below the masthead is erased and the one photo keeps its printed size and place, so the empty page shows how the paper framed it.",
+  "moves": ["wrong-use", "hard-limit"],
+  "steal": "Show a bank's past adverts with every word blanked except the logo, each photo kept at its exact printed size and place on the empty sheet.",
+  "refuses": "no body text, no headlines, no captions",
+  "motion": "still",
+  "vibe": ["flat editorial", "toner & grit"],
+  "palette": "white page, black masthead, grey newsprint photo",
+  "nouns": ["front page", "masthead", "newspaper", "photo", "banner", "star", "blank space", "Aldo Moro"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

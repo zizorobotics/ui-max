@@ -1,0 +1,15 @@
+{
+  "id": "arena-4083590",
+  "name": "Disk cover shown as its net",
+  "see": "Scan of a photocopied ink drawing: an unfolded disk-sleeve template with flaps and fold lines, stippled hand lettering \"Leming\", an eye in a splash of black ink, an upside-down hanging figure, and margin slogans about the C64 scene.",
+  "move": "The cover is shown flat as its own cut-and-fold template, so the packaging net, with upside-down panels and margin notes, becomes the picture.",
+  "moves": ["process-shows", "hard-limit"],
+  "steal": "Present packaging as its flat die-cut net, fold lines and flaps visible, with the drawing running across the folds and some panels upside down.",
+  "refuses": "no colour, no grey fills, no typeset text",
+  "motion": "still",
+  "vibe": ["paper & ink", "1-bit & stipple"],
+  "palette": "white paper, black ink",
+  "nouns": ["disk sleeve", "template", "flaps", "fold lines", "stipple", "eye", "hand lettering", "slogan"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

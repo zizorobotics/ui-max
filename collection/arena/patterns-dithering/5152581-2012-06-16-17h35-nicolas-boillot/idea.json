@@ -1,0 +1,15 @@
+{
+  "id": "arena-5152581",
+  "name": "Heap of bitmap pattern scraps",
+  "see": "Bitmap animation: a dense cluster of overlapping fragments on black, rectangles, spires, scribbled strokes and flat grey shapes, each filled with a different bitmap pattern (checker, diamonds, grid, hatch); thin horizontal lines shoot out to both sides.",
+  "move": "Scraps cut from different bitmap fill patterns pile into one heap, so shapes are told apart only by pattern, and the heap keeps rebuilding itself.",
+  "moves": ["collage-clash", "hard-limit"],
+  "steal": "Build a hero image from scraps of different one-bit fill patterns piled into a heap, letting shapes separate only by their pattern, never by outline.",
+  "refuses": "no outlines, no colour, no ground",
+  "motion": "the heap keeps reshaping; spires, blocks and strokes come and go",
+  "vibe": ["1-bit & stipple"],
+  "palette": "black ground, white patterns, one mid grey",
+  "nouns": ["heap", "fill patterns", "checkerboard", "spire", "scraps", "horizon line", "bitmap", "collage"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

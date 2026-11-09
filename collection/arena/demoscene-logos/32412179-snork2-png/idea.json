@@ -1,0 +1,15 @@
+{
+  "id": "arena-32412179",
+  "name": "Melting letters cut in one colour",
+  "see": "Demoscene pixel logo: \"SNORK\" in tall white letters on black, one colour only; the letters warp, sag and drip into hairline tendrils at their feet, and their folds are drawn as thin black slits cut through the white; the lower third of the screen is empty.",
+  "move": "Two colours only: the folds and drips of melting letters are cut as thin black slits inside white shapes, so volume comes from line, not shading.",
+  "moves": ["hard-limit", "type-object"],
+  "steal": "Draw a name in one flat colour as tall melting letters, and show every fold only as a thin cut of background through the shape.",
+  "refuses": "no grey, no shading, no outline",
+  "motion": "still",
+  "vibe": ["1-bit & stipple", "type as matter"],
+  "palette": "black ground, white",
+  "nouns": ["logo", "melting letters", "drips", "slits", "tendrils", "demoscene"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

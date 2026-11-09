@@ -1,0 +1,15 @@
+{
+  "id": "arena-5152583",
+  "name": "Figure drawn by stripe angle",
+  "see": "1-bit animation: diagonal black and white stripes fill the frame; a large rounded outline in the centre and a band along the bottom switch to vertical stripes, edged by white crackle lines that flicker between frames.",
+  "move": "The figure exists only as a change of stripe angle, diagonal for the ground and vertical for the form, so one line screen carries both.",
+  "moves": ["hidden-image", "hard-limit"],
+  "steal": "Fill a page with diagonal stripes and draw the logo only by turning the stripes vertical inside it, with no outline or second colour.",
+  "refuses": "no grey, no colour, no solid areas",
+  "motion": "stripes hold their angle; crackle edges and the figure's inside flicker",
+  "vibe": ["op & warp", "1-bit & stipple"],
+  "palette": "black and white only",
+  "nouns": ["stripes", "line screen", "diagonal lines", "vertical lines", "outline", "crackle", "figure"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

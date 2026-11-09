@@ -1,0 +1,15 @@
+{
+  "id": "arena-205264",
+  "name": "Pinstripes rippling like water",
+  "see": "Animated gif: a square filled edge to edge with about 130 vertical black lines on white, each two or three pixels wide; in patches the lines kink sideways, pinch together and split apart, making ripples like wood grain.",
+  "move": "No shape is drawn: near pixel-thin parallel lines are pushed sideways by a drifting field, so pinches and gaps alone read as a rippling surface.",
+  "moves": ["field-of-force", "repeat-shift"],
+  "steal": "Cover a page in fine vertical pinstripes and push them sideways with slow noise or the cursor, so a flat cloth surface ripples without shading.",
+  "refuses": "no figure, no grey, no horizontal lines",
+  "motion": "kinks and pinches ripple in place while the lines stay upright",
+  "vibe": ["op & warp", "1-bit & stipple"],
+  "palette": "black lines, white ground",
+  "nouns": ["vertical lines", "pinstripes", "ripples", "wood grain", "kinks", "line field"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

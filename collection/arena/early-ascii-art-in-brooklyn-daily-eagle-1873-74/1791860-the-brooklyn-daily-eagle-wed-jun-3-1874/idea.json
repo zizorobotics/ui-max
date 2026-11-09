@@ -1,0 +1,15 @@
+{
+  "id": "arena-1791860",
+  "name": "Ad name outsizes the masthead",
+  "see": "Scan of an 1874 newspaper front page: under \"THE BROOKLYN DAILY EAGLE.\" five dry-goods columns spell \"KINZEY\" in letters built from small type, three times taller than the masthead's, then \"767 & 769 BROADWAY & EAST 9TH ST.\", a row that runs on from \"VOSS'\" in the neighbouring ad.",
+  "move": "An advertiser builds its name from small type across five front-page columns, so \"KINZEY\" outsizes the masthead above it without one piece of display type.",
+  "moves": ["type-object", "frame-break"],
+  "steal": "Build a band's name from rows of tiny type across a page's full width, taller than the site header above it, so the act outsizes the venue.",
+  "refuses": "no display type in the ads, no colour",
+  "motion": "still",
+  "vibe": ["type as matter", "paper & ink"],
+  "palette": "white page, black type, grey speckle",
+  "nouns": ["front page", "masthead", "giant letters", "small type", "columns", "dry goods", "address", "Brooklyn Daily Eagle"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

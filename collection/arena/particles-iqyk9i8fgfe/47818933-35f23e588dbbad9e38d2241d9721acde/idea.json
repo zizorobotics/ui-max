@@ -1,0 +1,15 @@
+{
+  "id": "arena-47818933",
+  "name": "Slogan inside its own crater",
+  "see": "3D render, top-down: a bed of black beads fills the frame; in the middle a cleared round crater holds the line \"MAKE YOUR IMPACT\" in small white capitals, with a yellow-green ball in place of the I; the beads pushed into the rim turn cyan and blue.",
+  "move": "A ball standing in for the I has cleared a crater in black beads, and every moved bead turns cyan, so the slogan sits inside its own impact.",
+  "moves": ["type-object", "field-of-force"],
+  "steal": "Let one letter of a headline be a real object that has just struck the page, clearing a crater for the words and tinting everything it pushed.",
+  "refuses": "no big type, no logo, no second object",
+  "motion": "still",
+  "vibe": ["dust & smoke"],
+  "palette": "black beads, dark grey floor, cyan, blue, green, yellow-green ball, white type",
+  "nouns": ["beads", "crater", "ball", "slogan", "capitals", "impact", "rim"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "arena-4084237",
+  "name": "Name and year as counters",
+  "see": "Scan of a black square sticker: a white pixel icon of a boxy compact computer whose screen shows one square-wave pulse; below, two rows of eight chunky pixel digits with slashed zeros, \"00000D55\" over \"00002014\".",
+  "move": "The sticker's text is padded with zeros into two eight-digit hex readouts, so letters and a year pass as machine numbers under a computer with a pulse.",
+  "moves": ["wrong-use", "era-echo"],
+  "steal": "Write a brand name and its founding year as zero-padded eight-digit counter readouts in a pixel font, so the logo reads like a machine register.",
+  "refuses": "no colour, no grey, no lower case",
+  "motion": "still",
+  "vibe": ["pixel craft", "1-bit & stipple"],
+  "palette": "black sticker, white pixels",
+  "nouns": ["sticker", "computer icon", "pixel digits", "slashed zeros", "counter", "hex number", "pulse", "year"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

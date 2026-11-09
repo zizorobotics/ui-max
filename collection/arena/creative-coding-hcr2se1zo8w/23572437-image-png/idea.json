@@ -1,0 +1,15 @@
+{
+  "id": "arena-23572437",
+  "name": "Grid of discs, only centres change",
+  "see": "Printed poster: on black, a large gold disc holding an 8 by 8 grid of black circles; only their centre dots change, ring by ring inward: big sky-blue, small green, big lilac, small pink, with pale orange dots between; gold and white \"1st INTERNATIONAL DESIGN FESTIVAL, OSAKA 1983\" below.",
+  "move": "One black disc repeats 64 times and only its centre dot changes, by size and colour per square ring, so nested squares appear inside a grid of circles.",
+  "moves": ["repeat-shift", "hidden-image"],
+  "steal": "Repeat one round unit in a square grid and change only its centre, ring by ring from the edge inward, so nested squares appear without being drawn.",
+  "refuses": "no lines, no gradients, no photos",
+  "motion": "still",
+  "vibe": ["flat editorial", "op & warp"],
+  "palette": "black ground, gold disc, sky blue, green, lilac, pink, pale orange",
+  "nouns": ["poster", "disc", "grid", "circles", "dots", "rings", "nested squares", "festival"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

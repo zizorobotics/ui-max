@@ -1,0 +1,15 @@
+{
+  "id": "arena-1205216",
+  "name": "Corner that flips its shadow",
+  "see": "Scan of a journal figure: an isometric folded corner, two faces ruled with horizontal stripes like stacked boards, one inner face in fine grey hatching with a black wedge at its foot; caption \"Mach's corner\": the dark region looks brighter when the corner flips in.",
+  "move": "An isometric striped corner flips between poking out and folding in, and its one grey face looks lighter when read as shadow, though the ink is unchanged.",
+  "moves": ["frame-break", "hidden-image"],
+  "steal": "Draw a box or a shopfront in isometric with one face shaded grey, so the corner flips in and out and the grey shifts with it.",
+  "refuses": "no perspective, no colour, no cast shadow",
+  "motion": "still",
+  "vibe": ["1-bit & stipple", "paper & ink"],
+  "palette": "white page, black line, grey hatching",
+  "nouns": ["Mach's corner", "folded card", "isometric", "stripes", "hatching", "black wedge", "caption"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

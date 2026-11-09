@@ -1,0 +1,15 @@
+{
+  "id": "arena-1791818",
+  "name": "Eight words fill a front page",
+  "see": "Scan of a newspaper front page: under \"THE BROOKLYN DAILY EAGLE.\" eight columns each open with the same ice cream \"DISSOLUTION.\" notice, then repeat one word about 140 times to the foot: \"SPECIALTY.\", \"WHOLESALE.\", \"RETAIL.\", \"ANNIVERSARY.\", \"RESTAURANTS.\", \"PICNICS.\", \"SABBATH SCHOOLS.\", \"PEOPLE.\"",
+  "move": "Each of eight columns repeats one word to the page foot, so a product's eight uses become eight tall stripes filling the whole front page.",
+  "moves": ["repeat-shift", "wrong-use"],
+  "steal": "List a product's uses as full-height columns, each repeating one word to the bottom, so a bank's homepage reads as tall stripes of words.",
+  "refuses": "no news, no pictures, no big type",
+  "motion": "still",
+  "vibe": ["paper & ink", "type as matter"],
+  "palette": "white page, black type",
+  "nouns": ["front page", "masthead", "columns", "repeated words", "ice cream", "advertisement", "stripes", "Brooklyn Daily Eagle"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

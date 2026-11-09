@@ -1,0 +1,15 @@
+{
+  "id": "arena-3998079",
+  "name": "Letters spun as string art",
+  "see": "Digital wireframe drawing: eight letters, \"A B C D\" over \"E F G H\", on black, each spun from dozens of thin straight cyan threads joining points on a fattened outline; the letters reduce to a triangle, squares and circles, told apart by small empty counters and notches.",
+  "move": "Each letter is spun from straight threads between points on a fattened outline, so the alphabet collapses into triangle, square and circle, read only by small gaps.",
+  "moves": ["hard-limit", "type-object"],
+  "steal": "Reduce each letter of a name to a triangle, square or circle spun from thin straight threads, keeping only small gaps to tell letters apart.",
+  "refuses": "no fills, no curves, no second colour",
+  "motion": "still",
+  "vibe": ["noir line", "type as matter"],
+  "palette": "black ground, cyan lines",
+  "nouns": ["letters", "string art", "threads", "wireframe", "triangle", "squares", "circles", "counters", "mesh"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

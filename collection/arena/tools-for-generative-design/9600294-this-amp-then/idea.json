@@ -1,0 +1,15 @@
+{
+  "id": "arena-9600294",
+  "name": "Type ribbons drawn with a mouse",
+  "see": "Screen recording of a drawing tool: on a grey ground a cursor drags looping ribbons that carry \"THIS & THEN\" in black capitals, a black band with a Basho haiku in Japanese, a striped racetrack band and cyan-to-red gradient tapes; five colour swatches sit top left.",
+  "move": "Text is a brush: the mouse path becomes a ribbon and the words flow along it, so writing a sentence and drawing a road are one gesture.",
+  "moves": ["type-object", "time-trace"],
+  "steal": "Let visitors drag a ribbon across the page that carries a headline along its path, then switch the ribbon fill between words, stripes and gradients.",
+  "refuses": "no straight baselines, no shadows, no texture",
+  "motion": "ribbons are drawn stroke by stroke, then the page clears and starts again",
+  "vibe": ["type as matter", "flat editorial"],
+  "palette": "grey ground, black, white, cyan, navy, red",
+  "nouns": ["ribbons", "tape", "capitals", "haiku", "racetrack stripes", "gradient", "cursor", "swatches"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

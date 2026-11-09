@@ -1,0 +1,15 @@
+{
+  "id": "arena-1310006",
+  "name": "Letters wrapped on turning balls",
+  "see": "Looping 3D animation: a 7 by 4 grid of black balls on black, visible only by thin white rim lines; thick white letter strokes (R, F, T, Z, S) wrap around each ball, bend with its curve and slide off the edge as it turns.",
+  "move": "Each ball spins the same letters a beat after its neighbour, so one turn ripples through the grid and the black balls show only through their type.",
+  "moves": ["type-object", "repeat-shift"],
+  "steal": "Wrap a band's name around rows of black balls on black and spin each a beat after the last, so the letters ripple through the grid.",
+  "refuses": "no colour, no shaded ball surfaces, no flat letters",
+  "motion": "letters roll over each ball's curve and off its edge, ball after ball",
+  "vibe": ["type as matter"],
+  "palette": "black ground, white letters, thin white rims",
+  "nouns": ["balls", "spheres", "letters", "grid", "rim light", "wave", "kinetic type"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

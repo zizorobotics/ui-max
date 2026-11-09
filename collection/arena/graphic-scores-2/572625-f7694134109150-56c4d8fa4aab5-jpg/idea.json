@@ -1,0 +1,15 @@
+{
+  "id": "arena-572625",
+  "name": "Strokes act out the word",
+  "see": "Sheet of logotypes: a grid of black Chinese-character wordmarks on pale grey, each with a small English caption; strokes end in teardrops for \"THE TEAR DROP\", ripple as waves for \"Rafting letter\" and the Yangtze, scatter as dots around \"lonely night\", and sprout fruit in four fruit names.",
+  "move": "Each wordmark rebuilds its strokes to act out the meaning: tears drip from stroke ends, river words ripple, night scatters into dots, fruit names sprout fruit.",
+  "moves": ["type-object", "material-swap"],
+  "steal": "Redraw the strokes of a shop's name so they act out what it sells, such as ripples for a pool.",
+  "refuses": "no colour, no unaltered characters",
+  "motion": "still",
+  "vibe": ["flat editorial", "type as matter"],
+  "palette": "pale grey ground, black, one grey gradient",
+  "nouns": ["wordmarks", "Chinese characters", "strokes", "teardrops", "waves", "dots", "fruit", "captions", "logotype sheet"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

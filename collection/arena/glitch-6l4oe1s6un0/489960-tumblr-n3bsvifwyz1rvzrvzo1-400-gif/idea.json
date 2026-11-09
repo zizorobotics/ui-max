@@ -1,0 +1,15 @@
+{
+  "id": "arena-489960",
+  "name": "Walkers made of the field",
+  "see": "Datamoshed video loop: three walkers in shirts and trousers cross grass beside trees and a pale stream; their bodies turn see-through and fill with the green leaf and grass pixels around them, while the background smears into horizontal streaks.",
+  "move": "Motion data from the walkers is applied to the landscape's pixels, so each body is a moving cut-out filled with the grass and trees it passes.",
+  "moves": ["material-swap", "process-shows"],
+  "steal": "Drop the keyframes from footage of a product turning in front of a textured wall, so it moves as a cut-out made of that wall.",
+  "refuses": "no clean frames, no outlines, no added colour",
+  "motion": "the walkers keep stepping while grass and leaf pixels slide through their bodies",
+  "vibe": ["signal & glitch"],
+  "palette": "leaf green, grass green, khaki, black, pale grey water",
+  "nouns": ["datamosh", "walkers", "grass", "trees", "stream", "silhouettes", "camouflage", "codec smear"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

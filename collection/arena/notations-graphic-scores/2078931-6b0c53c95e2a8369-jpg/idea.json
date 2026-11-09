@@ -1,0 +1,15 @@
+{
+  "id": "arena-2078931",
+  "name": "Ovals stretching into one arc",
+  "see": "Scan of a printed score page: Cardew's Treatise; thin ellipses sit on a thick ruled line, a tall one tied by parallel lines to a tilted pair, a grid-filled circle, then three ovals each longer and flatter, ending in one long low arc; two empty staves below.",
+  "move": "One oval repeats left to right, longer and flatter each time, until it lies down as one long arc: a stretch shown as frames.",
+  "moves": ["repeat-shift", "notation"],
+  "steal": "Repeat a round logo along the header, each copy wider and flatter, until the last lies down as the underline.",
+  "refuses": "no clefs, no shading, no colour",
+  "motion": "still",
+  "vibe": ["paper & ink"],
+  "palette": "white paper, black ink",
+  "nouns": ["Treatise", "Cornelius Cardew", "ellipses", "thick line", "grid circle", "arc", "parallel lines", "empty staves"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

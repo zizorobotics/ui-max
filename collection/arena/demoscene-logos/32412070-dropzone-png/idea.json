@@ -1,0 +1,15 @@
+{
+  "id": "arena-32412070",
+  "name": "Two words, two materials, interlocked",
+  "see": "Demoscene pixel logo, wide screen: \"DROP\" in heavy grey-green marbled letters across the top, \"ZONE\" in thin pink spiky letters wedged up into it from below; both rest on a thin chrome rule above a grainy plum field with faint scribbles; signed \"LAZUR'95\"; a black \"NAH\" bottom left.",
+  "move": "The two words get two materials and weights, heavy stone above and thin pink shards below, and the shards wedge up between the stones like interlocking teeth.",
+  "moves": ["type-object", "material-swap"],
+  "steal": "Split a two-word name into two materials, one heavy and one sharp, and stack them so the lower word's points push into the upper word's gaps.",
+  "refuses": "no shared material, no clean edges",
+  "motion": "still",
+  "vibe": ["chrome & bevel", "pixel craft"],
+  "palette": "black, plum, grey-green, pink, magenta, chrome grey",
+  "nouns": ["logo", "marble", "shards", "chrome rule", "noise field", "scribbles", "signature", "demoscene"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}

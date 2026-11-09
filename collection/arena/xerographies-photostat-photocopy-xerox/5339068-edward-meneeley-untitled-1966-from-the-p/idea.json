@@ -1,0 +1,15 @@
+{
+  "id": "arena-5339068",
+  "name": "Disc grid sliced and slid",
+  "see": "Photocopy on bright green coated paper: rows of round knobbly discs with spokes and centre rings, like bottle caps, in black toner; the image is sliced into vertical strips of uneven width, each slid up or down, so most discs are split and spliced to a neighbour.",
+  "move": "A grid of copied discs is sliced into vertical strips, each slid a little, so the rows stutter and discs are halved and rejoined to wrong partners.",
+  "moves": ["repeat-shift", "hard-limit"],
+  "steal": "Tile a wallpaper with copies of the shop's coaster, slice it into vertical strips, slide each strip a little, and print black on acid green.",
+  "refuses": "no grey, no second colour, no clean repeat",
+  "motion": "still",
+  "vibe": ["toner & grit", "op & warp"],
+  "palette": "acid green paper, black toner",
+  "nouns": ["discs", "strips", "seams", "repeat", "grid", "photocopy", "green paper", "spokes"],
+  "by": "claude-opus-5-5",
+  "written": "2026-11-04"
+}
