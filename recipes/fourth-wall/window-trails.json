@@ -1,0 +1,144 @@
+{
+ "name": "window-trails",
+ "ref": "arena-859600",
+ "label": "a desktop that never repaints, as one shader: K copies of a window at fixed places round a measured path, each pixel the most recent copy covering it (the live window, then back one lap), so the drag direction turns a flat box into a twisted ribbon",
+ "note": "fourth wall / signal & glitch / process: a window dragged anticlockwise round a closed path on a frozen desktop: each refresh left a copy, so the path holds a lap of copies at fixed places (3 px apart) and the newest always lies on top; which edge of the older copies stays visible turns with the drag (right edges along the top, title bars down the left, left edges along the bottom, bottom edges up the right), so the flat box stacks into a twisted ribbon; the lap before is already there at frame 0. The clip shows the window dragged a fifth of a lap and jumps back, as the gif does. Filmed off a screen: grey, a blur, light grain. Refuses colour.",
+ "source": [
+  "reference: the window centre path (ring inner edge + half the window), the drag over the clip (black pane tracked per frame), the window parts and grey levels, the small window and the desk band; the editor's code is stand-in dashes (unreadable 4 px text)"
+ ],
+ "width": 400,
+ "height": 225,
+ "fps": 16.667,
+ "loop": 68,
+ "seed": 7,
+ "background": [
+  0,
+  0,
+  0
+ ],
+ "systems": {
+  "screen": {
+   "type": "shader",
+   "fs": "file:window-trails/trails.wgsl",
+   "params": {
+    "phi": {
+     "driver": "keys",
+     "interp": "linear",
+     "keys": [
+      [
+       0,
+       0.7453
+      ],
+      [
+       1,
+       2.1047
+      ]
+     ]
+    },
+    "pc": [
+     202,
+     107
+    ],
+    "rx": 77.5,
+    "ry": 74.0,
+    "pathN": 2.5,
+    "K": 140.0,
+    "pace": 0.35,
+    "paceAt": 4.7124,
+    "win": [
+     40,
+     47
+    ],
+    "pane": [
+     3,
+     11,
+     37,
+     44
+    ],
+    "marks": [
+     9,
+     11
+    ],
+    "dark": 0.15,
+    "mid": 0.43,
+    "frameL": 0.7,
+    "markL": 0.45,
+    "paneL": 0.08,
+    "paneRim": 0.02,
+    "paper": 0.9,
+    "vig": 0.12,
+    "codeX": 118.0,
+    "code": [
+     6,
+     7,
+     200
+    ],
+    "ink": 0.35,
+    "small": [
+     31,
+     29,
+     76,
+     86
+    ],
+    "smallL": 0.86,
+    "band": 199.0,
+    "bandL": 0.1
+   }
+  }
+ },
+ "post": [
+  [
+   "blur",
+   {
+    "radius": 0.35
+   }
+  ],
+  [
+   "silver",
+   {
+    "amount": 0.15,
+    "size": 1.0,
+    "crystals": 8,
+    "mono": 1
+   }
+  ]
+ ],
+ "display": {
+  "flat": true
+ },
+ "recipe": {
+  "family": "fourth-wall",
+  "vibe": [
+   "signal & glitch",
+   "op & warp"
+  ],
+  "origin": "bot-made",
+  "by": "signal-glitch-2",
+  "reference": "arena-859600",
+  "note": "A never-repainted desktop without a persistent layer: a lap of copies of a drawn window at fixed places round a closed path (pathAt: a superellipse in polar form, so the copies stay even), each pixel showing the most recent copy that covers it (the live window at U.phi, then back one lap: a bounded loop with an early exit), so the drag direction alone decides which edge of the older copies shows and a box stacks into a twisted ribbon; paced() spaces the copies by the drag pace round the lap. Under it a stand-in editor (code dashes, a second window, the desk band). Swap windowShade for any sprite and pathAt for any closed path; a path by hand with stops needs a never-cleared layer instead.",
+  "verified": "2026-11-09",
+  "rounds": 4,
+  "eye": 55,
+  "derivedFrom": null,
+  "capture": {
+   "frames": "0:68:2"
+  },
+  "metrics": {
+   "overall": 0.787,
+   "ink": 0.948,
+   "cover": 0.996,
+   "detail": 0.727,
+   "scale": 0.685,
+   "motion": 0.299,
+   "radial": 0.991,
+   "layout": 0.955,
+   "palette": 0.886,
+   "fg": 0.983,
+   "edges": 0.859,
+   "orientation": 0.946,
+   "colour": 1.0,
+   "grain": 0.907,
+   "region": 0.482
+  }
+ }
+}

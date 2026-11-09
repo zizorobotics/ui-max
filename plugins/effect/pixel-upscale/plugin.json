@@ -1,7 +1,7 @@
 {
   "name": "effect/pixel-upscale",
   "kind": "effect",
-  "summary": "Pixel art at a fractional scale shown the way it was posted: exported big and shrunk by the site's tent filter (or upscaled straight by a bicubic or bilinear resizer), each document pixel re-sampled from the art cells in display values at the art's own pitch per axis",
+  "summary": "Pixel art at a fractional scale shown the way it was posted: exported big and shrunk by the site's tent filter (export) or bicubic filter (export-cubic), or upscaled straight by a bicubic or bilinear resizer, each document pixel re-sampled from the art cells in display values at the art's own pitch per axis",
   "vibe": [
     "pixel craft",
     "1-bit & stipple"

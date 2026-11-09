@@ -1,0 +1,35 @@
+{
+ "id": "arena-32412096",
+ "lane": "chrome-bevel",
+ "bot": "chrome-bevel-2",
+ "piece": "sketches/chrome-logo/32412096-ice-board",
+ "label": "ice letters see the board through themselves: the material marches the bent view ray on through the solid to the stone behind",
+ "predicted": { "verdict": "partly", "expected": 52 },
+ "reached": { "by_eye": 60, "compare": { "overall": 0.688, "region": 0.079 } },
+ "rounds": 8,
+ "minutes": 22,
+ "searches": [
+  { "q": "list --vibe \"chrome & bevel\"", "found": ["templates/shard-ring", "templates/tipped-letters", "templates/interference", "templates/letters-possessed", "systems/text3d", "plugins/effect/ramp-dither", "passes/amiga"] },
+  { "q": "translucent ice letters standing on a checkerboard in space", "found": ["generators/text", "templates/tipped-letters", "templates/letters-possessed", "templates/interference"] },
+  { "q": "raytraced scene letters and cubes on a floating board under one light", "found": ["templates/tipped-letters", "templates/dither-ring", "templates/interference"] },
+  { "q": "checker floor tiles marble granite", "found": ["patterns/checker", "systems/text3d (floor: an endless plane, one checker of two colours and grain; props at most 6, flat colour)", "systems/pixels"] },
+  { "q": "starfield nebula planets", "found": [] },
+  { "q": "raymarch sdf scene", "found": ["plugins/system/raymarch", "rules/sdfCollide", "sdf/box", "templates/dither-ring"] }
+ ],
+ "reused": ["plugins/system/raymarch", "plugins/effect/ramp-dither", "systems/shader", "systems/strokes"],
+ "made": { "templates": ["ice-board"], "plugins": [] },
+ "source": [
+  "measured: the camera (fov 83.8, no roll) and the board's frame from the picture's two vanishing points; the tile seams' spacing and phase from the brown and blue runs along board lines (measure/camera.py, tiles.py, place.py)",
+  "measured: each letter's and cube's place on the board read through that camera (measure/layout.json, overlay.py)",
+  "the letterforms are drawn as distance functions (block D, A, N, E), not traced"
+ ],
+ "gaps": [
+  { "tag": "translucent-material", "need": "ice that shows what lies behind it, bent: sdfPass shades opaque surfaces only; done here inside material() by marching the refracted view ray through the solid and on to the board (no light on the stone seen through, no second refraction)", "points": 6 },
+  { "tag": "typeface-missing", "need": "the original's block letterforms: the A's arch, the N lying on its side and the D's square counter are hand-written distance functions, close but not the face", "points": 4 },
+  { "tag": "face-texture", "need": "the granite's hand-retouched speckle and the marble's soft clouds: fbm in the material gets the grain direction and palette, not the hand", "points": 3 },
+  { "tag": "raymarch-env", "need": "system/raymarch has no env or mirror bounces: the polished tiles and the ice reflect nothing", "points": 2 }
+ ],
+ "what_helped": "system/raymarch (scan-relief-1) made the whole board game one distance field: board, letters and cubes share one march, so shadows fall from letters onto tiles and the ice can see the stone. The two vanishing points of the board's edges gave the camera without guessing: the focal length from their orthogonality ((v1 - c) . (v2 - c) = -f^2), the board's frame from their directions, its scale from the seams' runs. overlay.py drew every letter's box over the reference through that camera, so placing cost no captures. effect/ramp-dither laid down the reference's 29 colours as five ranges (space, slate-to-ice blues, browns, greys).",
+ "what_misled": "The verdict's route (text3d per letter, a text3d floor) would have drawn each letter in its own pass: no letter shadows on the board, no see-through, and the floor is an endless plane with flat props. The engine's camera keys have no roll, so the board carries the tilt (a 4 degree horizon). Which wall of a standing letter shows depends on its turn against the direction to the camera, not the camera's axis: I misjudged it twice (rounds 4, 5).",
+ "notes": "Round 1's capture failed on a shader error (U.stars.x on a scalar param). The nebula is noise (not traced), so its wisps lie elsewhere than the original's: the region map stays near 0.1 for that and for the stone textures, and overall sat at 0.68-0.70 from round 3 on; by eye the board, its perspective, seams and thickness, the planets and the letters' places match; the ice reads paler and more solid than the original's glassy letters, and the N lying on its side reads less clearly."
+}

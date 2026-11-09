@@ -1,0 +1,73 @@
+{
+ "name": "179934-tali-bam",
+ "ref": "arena-179934",
+ "label": "type sheared as data by the new effect/shear: TALI an italic by a horizontal skew, BAM! climbing by a vertical one with upright stems, one 13.28 deg angle measured off the poster",
+ "width": 495,
+ "height": 700,
+ "fps": 30,
+ "loop": 1,
+ "seed": 7,
+ "background": "#f6f6f6",
+ "plugins": ["effect/shear"],
+ "systems": {
+  "tT": { "type": "glyphs", "text": "T", "font": "condensed 700 200px Bahnschrift", "box": [95.5, 31.21, 124.2, 98.39], "color": "#000000", "into": "tali" },
+  "tA": { "type": "glyphs", "text": "A", "font": "condensed 700 200px Bahnschrift", "box": [192.17, 31.16, 233.1, 120.7], "color": "#000000", "into": "tali" },
+  "tL": { "type": "glyphs", "text": "L", "font": "condensed 700 200px Bahnschrift", "box": [308.9, 30.98, 347.3, 143.0], "color": "#000000", "into": "tali" },
+  "tI": { "type": "glyphs", "text": "I", "font": "condensed 700 200px Bahnschrift", "box": [432.53, 31.26, 449.8, 164.99], "color": "#000000", "into": "tali" },
+
+  "bB": { "type": "glyphs", "text": "B", "font": "condensed 700 200px Bahnschrift", "box": [155.04, 172.5, 216.11, 332.4], "grow": 0.6, "color": "#000000", "into": "bam" },
+  "bA": { "type": "glyphs", "text": "A", "font": "condensed 700 200px Bahnschrift", "box": [224.68, 172.5, 294.04, 332.4], "grow": 0.6, "color": "#000000", "into": "bam" },
+  "bM": { "type": "glyphs", "text": "M", "font": "700 200px \"Arial Narrow\"", "box": [304.76, 172.5, 390.03, 332.4], "grow": 0.6, "color": "#000000", "into": "bam" },
+  "bX": { "type": "glyphs", "text": "!", "font": "condensed 700 200px Bahnschrift", "box": [417.04, 172.5, 434.6, 332.4], "color": "#000000", "into": "bam" },
+  "taliItalic": { "type": "finish", "src": "@tali", "post": [["shear", { "skew": [-13.28, 0], "origin": [0, 31.2] }]], "into": "taliS" },
+  "bamClimb": { "type": "finish", "src": "@bam", "post": [["shear", { "skew": [0, -13.28], "origin": [158, 0] }]], "into": "bamS" },
+  "shear": { "type": "shader", "blend": "multiply", "inputs": { "tali": "@taliS", "bam": "@bamS" }, "params": { "paper": 0.9647 }, "fs": "file:shear.wgsl" },
+
+  "hH": { "type": "glyphs", "text": "H", "font": "900 100px \"Arial Black\"", "box": [103.76, 458.96, 190.17, 537.28], "gamma": "srgb", "color": "#000000" },
+  "hE": { "type": "glyphs", "text": "E", "font": "900 100px \"Segoe UI Black\"", "box": [212.71, 404.25, 287.08, 481.74], "gamma": "srgb", "color": "#000000" },
+  "hY": { "type": "glyphs", "text": "Y", "font": "900 100px \"Arial Black\"", "box": [281.87, 348.95, 373.54, 427.05], "gamma": "srgb", "color": "#000000" },
+
+  "discs": { "type": "shape", "gamma": "srgb", "fill": "#000000", "shapes": [
+   { "shape": "circle", "at": [174.6, 585.63], "r": 16.28 },
+   { "shape": "circle", "at": [220.45, 585.32], "r": 16.28 },
+   { "shape": "circle", "at": [266.13, 544.81], "r": 16.28 },
+   { "shape": "circle", "at": [311.94, 503.99], "r": 16.28 },
+   { "shape": "circle", "at": [357.76, 503.83], "r": 16.28 }
+  ] },
+  "oT": { "type": "glyphs", "text": "T", "font": "condensed 400 100px Bahnschrift", "box": [157.86, 577.92, 165.64, 593.5], "gamma": "srgb", "color": "#ffffff" },
+  "oO": { "type": "glyphs", "text": "O", "font": "condensed 400 100px Bahnschrift", "box": [208.96, 577.51, 217.07, 593.67], "gamma": "srgb", "color": "#ffffff" },
+  "oN": { "type": "glyphs", "text": "N", "font": "condensed 400 100px Bahnschrift", "box": [262.39, 536.87, 270.09, 552.82], "gamma": "srgb", "color": "#ffffff" },
+  "oA": { "type": "glyphs", "text": "A", "font": "condensed 400 100px Bahnschrift", "box": [314.29, 495.97, 322.56, 511.76], "gamma": "srgb", "color": "#ffffff" },
+  "oL": { "type": "glyphs", "text": "L", "font": "condensed 400 100px Bahnschrift", "box": [366.97, 495.88, 373.3, 511.8], "gamma": "srgb", "color": "#ffffff" },
+
+  "bang": { "type": "glyphs", "text": "!", "font": "900 100px \"Arial Black\"", "box": [401.18, 503.4, 433.42, 581.49], "gamma": "srgb", "color": "#000000" },
+
+  "aA": { "type": "glyphs", "text": "A", "font": "700 100px Arial", "box": [313.96, 617.33, 335.3, 640.1], "grow": 0.5, "gamma": "srgb", "color": "#000000" },
+  "aL1": { "type": "glyphs", "text": "L", "font": "700 100px Arial", "box": [338.7, 617.27, 353.76, 640.03], "grow": 0.5, "gamma": "srgb", "color": "#000000" },
+  "aL2": { "type": "glyphs", "text": "L", "font": "700 100px Arial", "box": [356.98, 617.25, 372.35, 639.82], "grow": 0.5, "gamma": "srgb", "color": "#000000" },
+  "rR": { "type": "glyphs", "text": "R", "font": "700 100px Arial", "box": [375.73, 646.42, 394.33, 669.22], "grow": 0.5, "gamma": "srgb", "color": "#000000" },
+  "rO": { "type": "glyphs", "text": "O", "font": "700 100px Arial", "box": [405.94, 645.81, 428.59, 669.53], "grow": 0.5, "gamma": "srgb", "color": "#000000" },
+  "rH": { "type": "glyphs", "text": "H", "font": "700 100px Arial", "box": [443.22, 645.95, 462.22, 669.11], "grow": 0.5, "gamma": "srgb", "color": "#000000" },
+
+  "d14": { "type": "glyphs", "text": "14", "font": "900 60px \"Arial Black\"", "box": [33.62, 298.0, 56.93, 311.41], "gamma": "srgb", "color": "#000000" },
+  "d03": { "type": "glyphs", "text": "03", "font": "900 60px \"Arial Black\"", "box": [79.29, 324.0, 108.65, 337.86], "gamma": "srgb", "color": "#000000" },
+  "y2010": { "type": "glyphs", "text": "2010", "font": "700 40px Arial", "box": [133.53, 355.1, 152.43, 359.67], "gamma": "srgb", "color": "#000000" },
+  "kab": { "type": "glyphs", "text": "Kab", "font": "400 60px Arial", "box": [32.29, 376.68, 65.34, 390.5], "gamma": "srgb", "color": "#000000" },
+  "kaba": { "type": "glyphs", "text": "à", "font": "400 60px Arial", "box": [79.19, 376.54, 87.85, 390.0], "gamma": "srgb", "color": "#000000" },
+  "kabe": { "type": "glyphs", "text": "l’Écurie", "font": "400 60px Arial", "box": [104.11, 376.36, 168.69, 390.32], "gamma": "srgb", "color": "#000000" },
+  "kabx": { "type": "glyphs", "text": "!", "font": "400 60px Arial", "box": [173.39, 376.36, 175.91, 389.92], "gamma": "srgb", "color": "#000000" },
+  "ad1": { "type": "glyphs", "text": "20h30 • 10.–", "font": "700 40px Arial", "box": [104.59, 404.7, 139.56, 408.79], "gamma": "srgb", "color": "#000000" },
+  "ad2": { "type": "glyphs", "text": "Rue Montbrillant 14", "font": "700 40px Arial", "box": [104.46, 412.25, 161.64, 416.61], "gamma": "srgb", "color": "#000000" },
+  "ad3": { "type": "glyphs", "text": "1201 Genève", "font": "700 40px Arial", "box": [104.65, 419.39, 141.75, 423.87], "gamma": "srgb", "color": "#000000" },
+  "ad4": { "type": "glyphs", "text": "lekab.ch", "font": "700 40px Arial", "box": [104.56, 427.5, 128.66, 431.79], "gamma": "srgb", "color": "#000000" },
+  "u1": { "type": "glyphs", "text": "USA", "font": "700 40px Arial", "box": [411.46, 298.51, 423.74, 303.37], "gamma": "srgb", "color": "#000000" },
+  "u2": { "type": "glyphs", "text": "puff up the volume!", "font": "700 40px Arial", "box": [388.52, 306.36, 446.7, 311.47], "gamma": "srgb", "color": "#000000" },
+  "u3": { "type": "glyphs", "text": "USA", "font": "700 40px Arial", "box": [411.31, 459.48, 423.7, 464.35], "gamma": "srgb", "color": "#000000" },
+  "u4": { "type": "glyphs", "text": "experimental", "font": "700 40px Arial", "box": [398.12, 467.43, 436.71, 472.39], "gamma": "srgb", "color": "#000000" },
+  "u5": { "type": "glyphs", "text": "ALL", "font": "700 40px Arial", "box": [412.2, 621.18, 422.37, 624.89], "gamma": "srgb", "color": "#000000" },
+  "u6": { "type": "glyphs", "text": "experimental", "font": "700 40px Arial", "box": [398.15, 628.48, 436.63, 633.38], "gamma": "srgb", "color": "#000000" }
+ },
+ "post": [["sharpen", { "amount": 0.2, "radius": 1.0 }]],
+ "display": { "flat": true },
+ "source": []
+}

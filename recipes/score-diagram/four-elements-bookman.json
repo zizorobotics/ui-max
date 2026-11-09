@@ -1,0 +1,287 @@
+{
+ "name": "four-elements-bookman",
+ "label": "the labels set in Bookman Old Style, the print's own old-style face, on the measured turned boxes; the pen thinned for paper's spread",
+ "width": 400,
+ "height": 386,
+ "fps": 30,
+ "loop": 0,
+ "seed": 11,
+ "params": {
+  "weight": {
+   "value": 1.85,
+   "min": 1,
+   "max": 5,
+   "step": 0.05
+  },
+  "squash": {
+   "value": 0.35,
+   "min": 0,
+   "max": 0.6,
+   "step": 0.01
+  },
+  "bleed": {
+   "value": 0.1,
+   "min": 0,
+   "max": 3,
+   "step": 0.05
+  }
+ },
+ "background": [
+  0,
+  0,
+  0
+ ],
+ "systems": {
+  "figure": {
+   "type": "strokes",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "blend": "max",
+   "join": "miter",
+   "cap": "butt",
+   "width": "$weight",
+   "seed": 2,
+   "tremor": {
+    "amp": 0.12,
+    "wavelength": 70,
+    "jitter": 0.2,
+    "weight": "$squash"
+   },
+   "paths": [
+    {
+     "points": [
+      [
+       58,
+       37.85
+      ],
+      [
+       344.4,
+       37.85
+      ],
+      [
+       344.4,
+       331.6
+      ],
+      [
+       58,
+       331.6
+      ]
+     ],
+     "closed": true
+    },
+    {
+     "points": [
+      [
+       201.8,
+       37.85
+      ],
+      [
+       344.4,
+       184.5
+      ],
+      [
+       201.8,
+       331.6
+      ],
+      [
+       58,
+       184.5
+      ]
+     ],
+     "closed": true
+    }
+   ]
+  },
+  "AIR": {
+   "type": "glyphs",
+   "text": "AIR",
+   "font": "400 64px \"Bookman Old Style\"",
+   "box": [
+    26.27,
+    14.77,
+    57.56,
+    29.07
+   ],
+   "rotate": 45,
+   "color": "#ffffff",
+   "grow": 0.1
+  },
+  "hot": {
+   "type": "glyphs",
+   "text": "Hot",
+   "font": "400 64px \"Bookman Old Style\"",
+   "box": [
+    176.4,
+    10.16,
+    203.72,
+    24.49
+   ],
+   "rotate": 45,
+   "color": "#ffffff",
+   "grow": 0.1
+  },
+  "FIRE": {
+   "type": "glyphs",
+   "text": "FIRE",
+   "font": "400 64px \"Bookman Old Style\"",
+   "box": [
+    335.87,
+    21.7,
+    375.9,
+    36.25
+   ],
+   "rotate": 45,
+   "color": "#ffffff",
+   "grow": 0.1
+  },
+  "fluid": {
+   "type": "glyphs",
+   "text": "Fluid",
+   "font": "400 64px \"Bookman Old Style\"",
+   "box": [
+    17.43,
+    158.72,
+    53.97,
+    172.52
+   ],
+   "rotate": 45,
+   "color": "#ffffff",
+   "grow": 0.1
+  },
+  "moist": {
+   "type": "glyphs",
+   "text": "(moist)",
+   "font": "400 64px \"Bookman Old Style\"",
+   "box": [
+    1.98,
+    175.12,
+    48.53,
+    192.69
+   ],
+   "rotate": 45,
+   "color": "#ffffff",
+   "grow": 0.1
+  },
+  "dry": {
+   "type": "glyphs",
+   "text": "Dry",
+   "font": "400 64px \"Bookman Old Style\"",
+   "box": [
+    349.7,
+    190.77,
+    378,
+    208.08
+   ],
+   "rotate": 45,
+   "color": "#ffffff",
+   "grow": 0.1
+  },
+  "WATER": {
+   "type": "glyphs",
+   "text": "WATER",
+   "font": "400 64px \"Bookman Old Style\"",
+   "box": [
+    15.13,
+    335.69,
+    76.7,
+    350.52
+   ],
+   "rotate": 45,
+   "color": "#ffffff",
+   "grow": 0.1
+  },
+  "cold": {
+   "type": "glyphs",
+   "text": "Cold",
+   "font": "400 64px \"Bookman Old Style\"",
+   "box": [
+    199.97,
+    345.05,
+    232.03,
+    358.65
+   ],
+   "rotate": 45,
+   "color": "#ffffff",
+   "grow": 0.1
+  },
+  "EARTH": {
+   "type": "glyphs",
+   "text": "EARTH",
+   "font": "400 64px \"Bookman Old Style\"",
+   "box": [
+    339.03,
+    350.27,
+    397.56,
+    364.79
+   ],
+   "rotate": 45,
+   "color": "#ffffff",
+   "grow": 0.1
+  }
+ },
+ "post": [
+  [
+   "paper",
+   {
+    "tone": "#ffffff",
+    "ink": "#0a0a0a",
+    "fibre": 0.02,
+    "vignette": 0,
+    "bleed": "$bleed",
+    "ragged": 0.7,
+    "level": 0.32,
+    "skew": -0.1,
+    "noise": 0.006,
+    "seed": 4
+   }
+  ]
+ ],
+ "display": {
+  "tonemap": "none",
+  "exposure": 1
+ },
+ "note": "paper & ink / process: a letterpress line block scanned. The ruled square and diamond are white coverage (max blend, mitred), the nine labels are set type: Bookman Old Style Bold (the Victorian Old Style Antique family such book blocks used) fitted to each label's ink box measured with the scan turned back 45 degrees, turned 45 degrees; then paper lays the coverage on the sheet. Refuses: written letters, blur, colour.",
+ "source": [
+  "reference: the rule positions and the nine label boxes measured off the scan (four-elements, four-elements-written); the label words transcribed"
+ ],
+ "recipe": {
+  "family": "score-diagram",
+  "vibe": [
+   "paper & ink"
+  ],
+  "origin": "bot-made",
+  "by": "paper-ink-2",
+  "reference": "arena-670775",
+  "note": "A letterpress line block scanned, with its labels SET in the face the print used rather than written: Bookman Old Style (regular, 400; the descendant of the Victorian Old Style Antique that bold labels in such book blocks were set in), each label a glyphs system fitted to its ink box measured with the scan turned back 45 degrees (four-elements-written's boxes) and turned 45 degrees, grow 0.1. The ruled square and diamond are white coverage (max blend, mitred) with a 1.85 px pen: paper's bleed and level add about 1 px, so the rules print at the scan's 2.6-2.8 px (the templates' 2.3 px pen printed at 3.3). Tremor weight 0.35 squashes the ink unevenly along each rule like the press. Then paper. Measured: Bookman Bold far too heavy (0.881), regular at grow 0.25 too heavy in the label cells (region 0.856), blur 0.25 after paper too soft (0.889: the scan's edge hardness is 0.74, a crisp render 0.84). For any old-style labelled book diagram: try Bookman Old Style regular on measured boxes before writing letters.",
+  "verified": "2026-11-09",
+  "metrics": {
+   "overall": 0.944,
+   "ink": 0.996,
+   "cover": 0.998,
+   "detail": 0.999,
+   "scale": 0.974,
+   "radial": 0.953,
+   "layout": 0.973,
+   "palette": 0.845,
+   "fg": 0.967,
+   "edges": 0.855,
+   "orientation": 0.977,
+   "colour": 1.0,
+   "strokes": 0.978,
+   "grain": 1.0,
+   "region": 0.882
+  },
+  "rounds": 7,
+  "derivedFrom": "four-elements-written",
+  "comparer": "region map (day 3)",
+  "capture": {
+   "frames": "0"
+  },
+  "source": [
+   "reference: the rule positions and the nine label boxes measured off the scan (four-elements, four-elements-written); the label words transcribed"
+  ]
+ }
+}

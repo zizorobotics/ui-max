@@ -31,3 +31,22 @@ r / g / b at the left, cubic): leave `light` out, fit the falloff on the referen
 a `shader` system (`blend: "multiply"`) after paper, and solve the inks under full light by dividing the measured colours
 by it. A brush's uneven load: multiply a stroke field into the masks before paper and `drag` it (mean, along the strokes)
 in a `finish` from the masks into a second layer. `recipes/xerox-print/banded-wash.json` does all of it.
+
+# paper widens a pen by about 1 px (paper-ink-2, 2026-11-09)
+
+With `bleed` 0.1 and `level` 0.32 (four-elements' settings) a 2.3 px strokes pen prints about 3.3 px wide: the scan's rules
+were 2.5-2.8 px (arena-670775). Dump a cross-section of one rule on the scan and on your render (a column of grey values)
+and set the pen about 1 px under the printed width; there 1.85 px took the strokes term from 0.93 to 0.98.
+
+# paper: a graded wash is a density field, not a lamp (scan-relief-2, 2026-11-09)
+
+Before fitting a lamp falloff to a photographed painting, look at a band that should share the light: on arena-1240485
+(the other Agnes Martin) the field darkens 0.6x toward the top right while the cream band above it is flat across, so
+the grading is the paint. Lay it as a wash whose DENSITY varies: fit the smoothed log colour of the field as
+alpha_k + beta_k D(x, y) with D a cubic in u, v plus a few edge exponentials (a pooled line under a ruled stripe, a thin
+rim at the edge the brush started from), then the even wash's ink is exp(alpha_k) on a tone of 1 and the grey wash's ink
+is exp(beta_k) per unit density; D goes into the coverage (`g`) through a shader multiplied into the masks.
+`sketches/xerox-print/1240485-two-squares/measure/fit.py` does the fit and `recipes/xerox-print/graded-wash` is the
+template. Two notes: a `drag` mean after the load carries any edge term 10-15 px along the drag (shorten the rim's
+width), and a fitted D extrapolates below 0 in the corners the fit did not sample: floor it (`dMin` 0.1), or the corner
+turns to the pure first ink (cyan here).

@@ -1,0 +1,29 @@
+{
+  "id": "arena-50121193",
+  "lane": "noir-line",
+  "bot": "noir-line-2",
+  "piece": "sketches/score-diagram/50121193-bell-curves",
+  "label": "a plate's caption set straight from its ink marks (words and descender fragments, caption.py/.mjs); five bells traced, not Gaussians",
+  "predicted": { "verdict": "now", "expected": 93 },
+  "reached": {
+    "by_eye": 94,
+    "compare": { "overall": 0.99, "region": 0.989, "ink": 1.0, "cover": 0.983, "edges": 0.991, "strokes": 0.977, "orientation": 0.978, "fg": 0.984 }
+  },
+  "rounds": 7,
+  "minutes": 12,
+  "searches": [
+    { "q": "white bell curves stacked outlines on a baseline with an axis and a caption", "found": ["templates/thread-on-copy", "templates/band-stairs", "generators/text", "templates/taste-rings-hands", "templates/kunst-tunnels", "templates/stamp-tube", "templates/trimmed-staves"] },
+    { "q": "gaussian curves of equal area computed by a script as strokes paths", "found": ["systems/strokes", "generators/text", "templates/taste-rings-hands", "templates/strand-ring", "templates/disc-bites", "generators/rings"] },
+    { "q": "caption glyphs grotesk measured boxes", "found": ["systems/glyphs", "templates/figure-screenshot", "templates/line-printer-map", "templates/disc-bites", "templates/trimmed-staves", "templates/talk-normal", "templates/hundred-patterns"] },
+    { "q": "list --vibe \"noir line\"", "found": ["templates/ring-wave", "templates/ring-sway", "templates/strand-ring", "templates/hundred-patterns", "plugins/generator/hull", "systems/strokes", "systems/glyphs", "generators/circle", "generators/rings", "generators/rays"] }
+  ],
+  "reused": ["templates/disc-bites (the same plate series: 1200 x 1200, #dcdcdc on black, the caption in Arial per word on measured ink boxes, display flat)", "systems/strokes (explicit paths, butt caps, gamma srgb, blend max)", "systems/glyphs (box, grow)", "tools/boxes.py"],
+  "made": { "templates": ["bell-plate"], "plugins": [] },
+  "source": ["reference: the five curves fitted and traced off the plate (measure.py: column cuts, a smooth free-exponent bell per curve plus its residual pooled about the axis); the axis, the baseline and the line ends measured; the caption's ink boxes from boxes.py, grouped by caption.py"],
+  "gaps": [
+    { "tag": "typeface-missing", "need": "the caption's neo-grotesk (larger x-height, a straight-tailed y); Arial on the plate's own ink boxes with grow -0.12 is the stand-in", "points": 3 }
+  ],
+  "what_helped": "disc-bites, from the same plate series, was the right start rather than kunst-tunnels: its caption method (one glyphs system per word on boxes.py ink boxes, Arial) carried over as is. Measuring by script again: every column cut through the curves, each cut given to the bell it is unambiguously nearest (no other within tolerance + 4 px, run mass within 1.6 x the pen), one fit per curve, then the residual pooled about the axis and laid back along the normal. The render measured with the same script showed the pens equal to the plate's (2.15 / 2.12 / 2.00 px), which left the caption as the ink excess. Captions are now one call: caption.py groups the marks into lines, words and descender fragments, caption.mjs sets them and fails loudly when the written text and the measured words disagree.",
+  "what_misled": "The verdict's 'Gaussians of equal area': the plate's bells are neither. A x sigma falls 9 % from the spike to the swell, and a plain Gaussian sits 3 px off the spike's flanks, so those cuts were dropped and the flank came out a pixel narrow until the assignment followed a free-exponent bell (p 1.65-2.02). The obvious free exponent, exp(-|u|^p / 2), has a cusp for p < 2 and drew a pointed tip 5 px high: the smooth form (2/p)((1 + u^2)^(p/2) - 1) keeps the top round. Past the last measured cut the tails must hold their correction and stay above the baseline's centre, or they lift off the baseline (+13 % ink at the ends). grow -0.25 matched the stem width of an i but left the caption 12 % short of the plate's ink; -0.12 matches the ink.",
+  "notes": "Round by round: 0.978 (Gaussian fit, cusp tip), 0.978 (round top), 0.979 (assignment by the free-exponent bell), 0.983 (tails held to the baseline), 0.982 (grow -0.25), 0.990 (grow -0.12), 0.990 (the same document rebuilt through caption.py/.mjs). A still: captured frame 0. Curves: A 402 / 283 / 198 / 141 / 70 px over the baseline at y 721.72, all centred on x 600.0, p 1.65 / 1.76 / 2.02 / 1.79 / 1.74, traced rms 0.24 / 0.18 / 0.28 / 0.08 / 0.06 px; axis 2.0 px from y 275.43; baseline 2.12 px from x 296.93 to 903.07, the curves ending with it. Clock: 17:26:56 to 17:38:54."
+}

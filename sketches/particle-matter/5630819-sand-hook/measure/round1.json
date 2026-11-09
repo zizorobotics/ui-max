@@ -1,0 +1,101 @@
+{
+  "name": "5630819-sand-hook",
+  "label": "sand thrown along a hooked path, frozen: grains laid at birth around a Catmull-Rom centre line with a dense core and a spray thrown to the outside of the curve",
+  "width": 564,
+  "height": 376,
+  "fps": 12.5,
+  "loop": 1,
+  "seed": 11,
+  "note": "dust & smoke / process: a handful of sand thrown in a hooked arc and frozen mid-flight: the grains lie around the arc's centre line, packed in its core and loose in a spray that the throw flung to the outside of the curve, and one lamp lights the sand through its own opacity. Refuses: glow, motion, colour other than tan.",
+  "params": {
+    "gain": { "value": 1, "min": 0, "max": 4, "step": 0.01 }
+  },
+  "camera": {
+    "dolly": { "from": [0, 0, 3], "to": [0, 0, 3], "target": [0, 0, 0] },
+    "fov": 50
+  },
+  "background": [0, 0, 0],
+  "systems": {
+    "sand": {
+      "type": "particles",
+      "capacity": 2200000,
+      "size": 0.8,
+      "screenSpace": true,
+      "blend": "premultiplied",
+      "sort": "depth",
+      "zrange": [1, 5],
+      "shade": "smoke",
+      "shadow": {
+        "light": [-0.2, 0.9, 0.4],
+        "res": 256,
+        "slices": 32,
+        "bias": 1,
+        "absorb": 2.5,
+        "ambient": 0.05,
+        "intensity": 1.0,
+        "forward": 0.3,
+        "grain": 0.6,
+        "thin": 0.3
+      },
+      "emitters": [
+        {
+          "id": "throw",
+          "shape": "point",
+          "emit": 2000000,
+          "life": [100000, 100000],
+          "velocity": "none",
+          "palette": [
+            [0.58, 0.36, 0.15, 0.0],
+            [0.58, 0.36, 0.15, 0.06],
+            [0.66, 0.45, 0.22, 0.12],
+            [0.45, 0.28, 0.12, 0.2]
+          ],
+          "paletteBy": "noise",
+          "paletteScale": 3.0,
+          "paletteBlend": 1
+        }
+      ],
+      "rules": [
+        {
+          "id": "hook",
+          "rule": {
+            "phase": "emit",
+            "vec4s": ["pts"],
+            "params": {
+              "pts": [
+                -1.80, 0.69, 0.0, 0.335,
+                -1.205, 0.58, 0.0, 0.41,
+                -0.61, 0.47, 0.0, 0.37,
+                -0.015, 0.394, 0.0, 0.22,
+                0.43, 0.32, 0.0, 0.19,
+                0.69, 0.097, 0.0, 0.16,
+                0.80, -0.238, 0.0, 0.134,
+                0.878, -0.536, 0.0, 0.11,
+                0.99, -0.76, 0.0, 0.06
+              ],
+              "n": 9,
+              "core": 0.5,
+              "depth": 0.6,
+              "spray": 0.35,
+              "reach": 0.8,
+              "bias": 0.8,
+              "sprayAlpha": 0.35
+            },
+            "wgsl": "let $n = u32(R.n); let $h = rand3(vec3u(p.seed, 17u, 5u)); let $h2 = rand3(vec3u(p.seed, 29u, 3u)); let $s = $h.x * f32($n - 1u); let $i = min(u32(floor($s)), $n - 2u); let $t = $s - f32($i); let $i0 = select($i - 1u, 0u, $i == 0u); let $i3 = min($i + 2u, $n - 1u); let $a = R.pts[$i0]; let $b = R.pts[$i]; let $c = R.pts[$i + 1u]; let $d = R.pts[$i3]; let $t2 = $t * $t; let $t3 = $t2 * $t; let $q = 0.5 * ((2.0 * $b) + (-$a + $c) * $t + (2.0 * $a - 5.0 * $b + 4.0 * $c - $d) * $t2 + (-$a + 3.0 * $b - 3.0 * $c + $d) * $t3); let $dq = 0.5 * ((-$a + $c) + 2.0 * (2.0 * $a - 5.0 * $b + 4.0 * $c - $d) * $t + 3.0 * (-$a + 3.0 * $b - 3.0 * $c + $d) * $t2); let $T = normalize($dq.xyz + vec3f(1e-6, 0.0, 0.0)); let $N = normalize(vec3f(-$T.y, $T.x, 0.0) + vec3f(0.0, 1e-6, 0.0)); let $B = cross($T, $N); let $rr = sqrt(-2.0 * log(max($h.y, 1e-6))); var $off = vec2f($rr * cos(6.2831853 * $h.z), $rr * sin(6.2831853 * $h.z)) * R.core; if ($h2.x < R.spray) { let $r = R.reach * -log(max($h2.y, 1e-6)); let $dir = normalize(vec2f(cos(6.2831853 * $h2.z), sin(6.2831853 * $h2.z)) + vec2f(R.bias, 0.0)); $off = $dir * (1.0 + $r); p.color.a *= R.sprayAlpha; } p.pos = $q.xyz + ($N * $off.x + $B * $off.y * R.depth) * $q.w;"
+          }
+        },
+        {
+          "id": "lit",
+          "rule": { "phase": "update", "params": { "gain": 1 }, "wgsl": "p.aux.w = R.gain;" },
+          "gain": "$gain"
+        }
+      ]
+    }
+  },
+  "post": [
+    ["blur", { "radius": 0.25 }]
+  ],
+  "display": { "tonemap": "aces", "exposure": 1.3 },
+  "source": ["reference: the hook's centre line and half-widths read off the photograph (nine points, measure/ref-grid.png)"],
+  "ref": "arena-5630819"
+}

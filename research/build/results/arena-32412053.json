@@ -1,0 +1,31 @@
+{
+ "id": "arena-32412053",
+ "lane": "chrome-bevel",
+ "bot": "chrome-bevel-2",
+ "piece": "sketches/chrome-logo/32412053-salmon-seal",
+ "label": "the walls point inward because the lens is wide and centred: one text3d of the traced faces, deep, its walls stepped red to maroon by depth stripes",
+ "predicted": { "verdict": "partly", "expected": 50 },
+ "reached": { "by_eye": 72, "compare": { "overall": 0.942, "region": 0.945 } },
+ "rounds": 7,
+ "minutes": 8,
+ "searches": [
+  { "q": "list --vibe \"chrome & bevel\"", "found": ["templates/tipped-letters", "templates/letters-possessed", "systems/text3d", "plugins/effect/ramp-dither"] },
+  { "q": "salmon script letters with deep red extrusions squeezed into a small block", "found": ["templates/letters-yep-okay", "templates/tipped-letters", "templates/letters-possessed", "systems/text3d"] },
+  { "q": "traced letter faces extruded and turned so the walls show", "found": ["templates/tipped-letters", "templates/letters-possessed", "systems/text3d", "templates/interference"] },
+  { "q": "text3d mask side material walls bevel", "found": ["systems/text3d", "templates/tipped-letters", "passes/ssao", "plugins/effect/ramp-dither"] }
+ ],
+ "reused": ["systems/text3d (mask, side stripes, ramp)", "plugins/effect/ramp-dither", "templates/tipped-letters (the traced-face route)"],
+ "made": { "templates": ["salmon-seal"], "plugins": [] },
+ "source": [
+  "reference: the four letters' faces thresholded from the picture's eight salmon entries (faces.png, measure/faces.py)",
+  "measured: the 16-colour palette as a wall ramp and a face ramp, the 2 px art grid; the walls' direction read by eye (inward, toward the emblem's middle) after a parallel sweep fit (18 px left, IoU 0.82) proved the wrong model"
+ ],
+ "gaps": [
+  { "tag": "fake-3d-extrusion", "need": "letters at different depths overlapping (the C cut straight by the last letter's walls, that letter partly behind): one traced mask puts every face in one plane", "points": 5 },
+  { "tag": "hand-shaded-pixels", "need": "the airbrushed shading inside the faces (dark patches, light middles) and the walls' soft red-to-maroon fall: a ramp across x and depth stripes step it", "points": 3 },
+  { "tag": "fluent-letterforms", "need": "the script itself is traced (borrowed content), not written", "points": 4 }
+ ],
+ "what_helped": "tipped-letters' traced-face route (one mask, 1:1 framing) and effect/ramp-dither with one ramp for the walls and one for the faces. text3d's side stripes into emissive gave the walls a hand's stepped ramp along depth (red at the face, maroon behind). A wide lens (70 degrees) close to the word, the face kept 1:1 by moving the solid back by half its depth, made every wall point toward the emblem's middle as the original's do.",
+ "what_misled": "A parallel sweep fit of the face mask over the whole emblem (best: 18 px to the left, IoU 0.82) suggested one turned extrusion; rounds 1-2 built that and showed the left letter's walls on the wrong side. Per-letter sweeps in column bands hit their search limits (other letters' walls in the band). The walls converge: read each letter's wall side by eye first. The verdict's 'turned a few degrees so the walls show to the right' was the same trap.",
+ "notes": "The emblem is the whole picture (the rest is one flat green), so compare runs high; judged by eye on a 3x zoom (measure/zoom.py). Round 7 kept: overall 0.942, region 0.945, colour 0.909. The score carries borrowed letterforms (traced faces): as a process score it is lower."
+}

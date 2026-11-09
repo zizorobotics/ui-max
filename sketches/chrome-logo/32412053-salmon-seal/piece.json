@@ -1,0 +1,57 @@
+{
+ "name": "32412053-salmon-seal",
+ "ref": "arena-32412053",
+ "label": "the walls point inward because the lens is wide and centred: one text3d of the traced faces, deep, its walls stepped red to maroon by depth stripes",
+ "source": [
+  "reference: the four letters' faces thresholded from the picture's eight salmon entries (faces.png, measure/faces.py)",
+  "measured: the 16-colour palette as a wall ramp and a face ramp, the 2 px art grid; the walls' direction read by eye (inward, toward the emblem's middle)"
+ ],
+ "width": 640,
+ "height": 512,
+ "fps": 1,
+ "loop": 0,
+ "seed": 32412053,
+ "background": "#0e1d1a",
+ "plugins": ["effect/ramp-dither"],
+ "images": { "faces": "faces.png" },
+ "camera": { "fov": 70, "keys": [{ "t": 0, "position": [0, 0, 1.4281], "target": [0, 0, 0] }] },
+ "systems": {
+  "seal": {
+   "type": "text3d",
+   "mask": "@faces",
+   "channel": "luma",
+   "smooth": 5,
+   "size": 0.95312,
+   "position": [-0.04688, 0.08594, -0.55],
+   "rotate": [0, 0, 0],
+   "scale": [1, 1, 1],
+   "depth": 1.1,
+   "bevel": 0.016,
+   "grow": 0,
+   "bevelShape": "round",
+   "faceEdge": [0.2, 0.5],
+   "material": { "albedo": "#c08c6e", "metallic": 0, "roughness": 0.75 },
+   "ramp": { "stops": [[0, "#c6a080"], [0.3, "#c08c6e"], [0.6, "#b9745c"], [1, "#b05545"]], "axis": "x", "into": "albedo" },
+   "side": { "albedo": "#000000", "metallic": 0, "roughness": 0.55, "stripes": 8, "colors": ["#970000", "#8f0505", "#830c17", "#771220", "#65182a", "#65182a", "#65182a", "#65182a"], "into": "emissive" },
+   "env": { "preset": "black" },
+   "reflections": 0,
+   "lights": [{ "pos": [-6, 4, 49.5], "color": [1, 1, 1], "intensity": 8600, "radius": 2 }],
+   "ambient": [0.1, 0.03, 0.04],
+   "shadows": "none",
+   "ao": false,
+   "background": "transparent"
+  }
+ },
+ "post": [
+  ["rampDither", {
+   "ramps": [
+    ["#65182a", "#771220", "#830c17", "#8f0505", "#970000", "#a1241a", "#a7392d"],
+    ["#a7392d", "#af5141", "#b55d4b", "#b56953", "#b9745c", "#bb7f65", "#c08c6e", "#c29476", "#c6a080"],
+    ["#0e1d1a"]
+   ],
+   "dither": "bayer2",
+   "cell": 2
+  }]
+ ],
+ "display": { "flat": true }
+}

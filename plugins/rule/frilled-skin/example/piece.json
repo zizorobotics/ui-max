@@ -1,0 +1,28 @@
+{
+  "name": "frilled-skin-example",
+  "width": 480, "height": 480, "fps": 16.67, "loop": 34, "seed": 9,
+  "background": [0, 0, 0],
+  "plugins": ["rule/frilled-skin"],
+  "camera": { "dolly": { "from": [0, 0, 3.6], "to": [0, 0, 3.6], "target": [0, 0, 0] }, "fov": 50 },
+  "systems": {
+    "coral": {
+      "type": "particles",
+      "capacity": 900000,
+      "size": 0.8,
+      "screenSpace": true,
+      "blend": "premultiplied",
+      "sort": "depth",
+      "zrange": [1, 6],
+      "shade": "smoke",
+      "shadow": { "light": [-0.7, 0.4, 0.6], "res": 256, "slices": 32, "bias": 1, "absorb": 6, "ambient": 0.02, "intensity": 0.85, "forward": 0.3, "grain": 0.6, "thin": 0.3 },
+      "emitters": [
+        { "id": "skin", "shape": "point", "emit": 800000, "life": [100000, 100000], "velocity": "none", "color": [0.8, 0.62, 0.42, 0.3], "color2": [0.7, 0.55, 0.38, 0.3] }
+      ],
+      "rules": [
+        { "id": "frill", "rule": "frilledSkin", "radius": 0.65, "amp": 0.9, "freq": 1.4, "warp": 0.4, "lumps": 0.35, "fill": 0.15, "core": 0.1, "speed": 0.15, "turn": 0.3 }
+      ]
+    }
+  },
+  "post": [["blur", { "radius": 0.3 }]],
+  "display": { "tonemap": "aces", "exposure": 1.0 }
+}

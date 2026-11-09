@@ -1,0 +1,54 @@
+{
+  "name": "25926722-slid-city",
+  "ref": "arena-25926722",
+  "label": "the original slid on the glass while the bar ran: each strip of the copy sees it where it lay (effect/scan-sweep), then a steep toner curve",
+  "source": [],
+  "width": 1900,
+  "height": 1297,
+  "fps": 1,
+  "loop": 1,
+  "seed": 9,
+  "plugins": ["effect/scan-sweep", "effect/scan-grain"],
+  "background": [1, 1, 1],
+  "systems": {
+    "photo": {
+      "type": "shader",
+      "into": "photo",
+      "fs": "file:city.wgsl",
+      "params": {
+        "PW": 1500, "PH": 1170, "vanish": 6,
+        "street": 0.92, "farLight": 0.92, "nearLight": 0.9, "windowTone": 0.1, "roofTone": 0.3, "shadeSide": 0.8,
+        "winU": 0.32, "winV": 0.18, "carTone": 0.12, "cars": 0.3, "avenueEvery": 520, "avenueHalf": 28,
+        "burn": 0.1, "burnScale": 70, "gap": 0.05
+      }
+    },
+    "glass": {
+      "type": "finish",
+      "src": "@photo",
+      "into": "expo",
+      "post": [["scanSweep", {
+        "steps": [[0, -20, 325], [110, 80, 225], [270, 200, 145], [470, 420, 28], [1110, 600, 10], [1450, 700, 160]],
+        "slide": 80, "bar": 60, "size": [1500, 1170], "corner": 40, "lid": 0.54, "samples": 16
+      }]]
+    },
+    "drum": {
+      "type": "shader",
+      "inputs": { "expo": "@expo" },
+      "fs": "file:drum.wgsl",
+      "params": { "cutLo": 0.3, "cutHi": 0.6, "gamma": 1.0, "ink": 0.08, "paper": 0.97 }
+    },
+    "pencil": {
+      "type": "strokes",
+      "color": "#8c8c8c",
+      "width": 1.6,
+      "opacity": 0.85,
+      "cap": "round",
+      "generate": [
+        { "shape": "text", "text": "MUNARI 1968", "style": "hand", "box": [577, 1262, 733, 1284], "seed": 3 },
+        { "shape": "text", "text": "spostamenti di foto", "style": "hand", "box": [835, 1262, 1097, 1287], "seed": 5 }
+      ]
+    }
+  },
+  "post": [["blur", { "radius": 0.3 }], ["scanGrain", { "amount": 0.01, "mono": 0.9, "soft": 0.3, "block": 0, "dark": 0.4, "seed": 3, "animate": 0 }]],
+  "display": { "flat": true }
+}

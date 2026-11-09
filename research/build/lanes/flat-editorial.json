@@ -25,7 +25,7 @@
     "flat editorial"
    ],
    "verdict": "now",
-   "expected": 93.0,
+   "expected": 93,
    "confidence": "high",
    "level": "foundation",
    "what": "Twelve circles in three rows of four on black (after Cassell's Popular Science, 1906): each a pale grey disc overlapped by an equal black disc at a different offset, showing crescents and bites, a white hairline keeping each circle whole; a three-line caption below.",
@@ -57,7 +57,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 66.0,
+   "expected": 66,
    "confidence": "medium",
    "level": "foundation",
    "what": "Both sides of a one-ink royal-blue riso flyer on black: PALM in heavy wide capitals edge to edge, SHADOW EXPERT TOUR WITH and Palberta in a soft serif on the front; a grainy blue photo of a sunlit room, a 23-row date table and a vertical URL on the back.",
@@ -94,7 +94,7 @@
     "noir line"
    ],
    "verdict": "partly",
-   "expected": 56.0,
+   "expected": 56,
    "confidence": "low",
    "level": "foundation",
    "what": "A scanned book cover (One Hundred Patterns, Ben Barry): 37 square tiles in a five-column grid on textured ultramarine paper, each a different white line pattern in one stroke weight (stripes, petals, arcs, cubes, chevrons); title and name in empty tile slots.",
@@ -127,7 +127,7 @@
     "flat editorial"
    ],
    "verdict": "now",
-   "expected": 90.0,
+   "expected": 90,
    "confidence": "high",
    "level": "recipe",
    "what": "A Kab/Usine concert poster: a giant condensed N and O at the two edges holding a tiny serif WAVE, a thick rule, talk normal in heavy lowercase force-justified with uneven gaps, 19.04, Usine and small listings.",
@@ -146,7 +146,7 @@
    "blocker": null,
    "verdict_file": "research/feasibility/items/arena-179933.json",
    "notes": "talk-normal is this reference's recipe (0.939 today, 0.975 when built; near a facsimile by eye). Reuse as is; its drift param gives a kinetic version.",
-   "wave": null,
+   "wave": 2,
    "order": 4
   },
   {
@@ -160,7 +160,7 @@
     "op & warp"
    ],
    "verdict": "now",
-   "expected": 88.0,
+   "expected": 88,
    "confidence": "high",
    "level": "recipe",
    "what": "The KUNST sale poster gif: six black blocks on pale grey, each setting its words by its own rule (nested square frames round 14, a card stack with a giant 2, a funnel where KUNST shrinks, a hexagon tunnel round JETZT, a letter grid), then a cut to the hexagon alone turning and a blank.",
@@ -180,7 +180,7 @@
    "blocker": null,
    "verdict_file": "research/feasibility/items/arena-174106.json",
    "notes": "This is the flat editorial calibration reference: kunst-tunnels is its recipe (compare 0.989, 88 by eye). A build bot reuses it as is; the only visible gaps are stand-in faces and slightly round U corners.",
-   "wave": null,
+   "wave": 2,
    "order": 5
   },
   {
@@ -193,7 +193,7 @@
     "flat editorial"
    ],
    "verdict": "now",
-   "expected": 86.0,
+   "expected": 86,
    "confidence": "high",
    "level": "foundation",
    "what": "A slide diagram in thin mint-green line: one big circle holding four nested stroked squares with sans labels, and a dashed Natural-to-Artificial arrow at left.",
@@ -206,6 +206,7 @@
     "display: flat"
    ],
    "start_from": [
+    "disc-bites",
     "kunst-tunnels"
    ],
    "missing": [
@@ -227,7 +228,7 @@
     "flat editorial"
    ],
    "verdict": "now",
-   "expected": 85.0,
+   "expected": 85,
    "confidence": "medium",
    "level": "foundation",
    "what": "A one-frame radial graphic score: a thick circle cut into eight slices sends out eight thick spokes, each with a tick-mark ruler and a column of small black, grey and outlined squares turned to its angle, left and right spokes mirrored.",
@@ -238,6 +239,7 @@
     "display: flat"
    ],
    "start_from": [
+    "disc-bites",
     "kunst-tunnels",
     "fan-notes"
    ],
@@ -259,7 +261,7 @@
     "op & warp"
    ],
    "verdict": "now",
-   "expected": 84.0,
+   "expected": 84,
    "confidence": "high",
    "level": "foundation",
    "what": "Kamekura's 1st International Design Festival Osaka 1983 poster: on black, a large gold disc holding an 8 x 8 grid of black circles whose centre dots change by square ring (big sky-blue, small green, big lilac, small pink) with pale orange dots between; a small orange logo and gold and white type below.",
@@ -271,6 +273,7 @@
     "display: flat"
    ],
    "start_from": [
+    "tali-bam",
     "kunst-tunnels"
    ],
    "missing": [
@@ -292,7 +295,7 @@
     "flat editorial"
    ],
    "verdict": "now",
-   "expected": 83.0,
+   "expected": 83,
    "confidence": "high",
    "level": "foundation",
    "what": "A flat event poster: a green pitch in white lines extended into the layout grid, red and blue player discs over it, STRELKA, 28.05, 21:00 and a Cyrillic title set in the cells, two sponsor logos, one diagonal line top right.",
@@ -304,6 +307,7 @@
     "display: flat"
    ],
    "start_from": [
+    "disc-bites",
     "kunst-tunnels"
    ],
    "missing": [
@@ -326,7 +330,7 @@
     "flat editorial"
    ],
    "verdict": "now",
-   "expected": 82.0,
+   "expected": 82,
    "confidence": "medium",
    "level": "foundation",
    "what": "A research diagram of comic page layouts: twelve page wireframes lettered A to L (Grid ... Steranko), panels as thin black outlines separated by gutters, flat orange, red, blue, purple, green and yellow discs and outlined squares on gutter joints, and a nine-entry legend.",
@@ -338,6 +342,7 @@
     "display: flat, gamma srgb"
    ],
    "start_from": [
+    "disc-bites",
     "kunst-tunnels"
    ],
    "missing": [],
@@ -357,7 +362,7 @@
     "flat editorial"
    ],
    "verdict": "now",
-   "expected": 80.0,
+   "expected": 80,
    "confidence": "medium",
    "level": "foundation",
    "what": "A Kab/Usine concert poster on off-white: a thin double-line frame with fretwork corners, old-style serif band names tapering down past its lower corner, a heavy black ribbon folded into a rhombus over \"solo\", a ring of growing dots, a small ring of squares, small sans listings.",
@@ -369,6 +374,7 @@
     "display: flat"
    ],
    "start_from": [
+    "tali-bam",
     "talk-normal"
    ],
    "missing": [
@@ -390,7 +396,7 @@
     "flat editorial"
    ],
    "verdict": "now",
-   "expected": 80.0,
+   "expected": 80,
    "confidence": "medium",
    "level": "foundation",
    "what": "A code animation: a 10 x 8 grid of pale discs outlined in blue-violet, each over a solid blue copy of itself offset down-right by its own changing amount, flush to a third of its width.",
@@ -402,6 +408,7 @@
     "display: flat, gamma srgb"
    ],
    "start_from": [
+    "hundred-patterns",
     "ring-wave"
    ],
    "missing": [
@@ -425,7 +432,7 @@
     "type as matter"
    ],
    "verdict": "now",
-   "expected": 80.0,
+   "expected": 80,
    "confidence": "medium",
    "level": "foundation",
    "what": "A vector graphic on orange: a grid of thin black outlined circles with irregular gaps; some circles are half-filled black, each half-disc's straight edge turned to its own angle, lining up into stems and curves of cropped letters.",
@@ -457,7 +464,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 77.0,
+   "expected": 77,
    "confidence": "medium",
    "level": "inline",
    "what": "A Kab/Usine concert poster: TALI in spaced condensed italics over BAM! sheared tall and leaning, HEY in heavy capitals climbing a diagonal, TONAL as white letters in black discs climbing beside it, a big !, ALL ROH spaced at the bottom, small listings at left.",
@@ -479,7 +486,7 @@
    "blocker": "BAM!'s shear needs inline shader code today",
    "verdict_file": "research/feasibility/items/arena-179934.json",
    "notes": "Per-letter boxes make the staircases exact. TALI's I runs into the top of BAM!'s ! (they overlap): keep that. Five discs for TONAL climb from left to right, each with a white letter centred.",
-   "wave": null,
+   "wave": 2,
    "order": 14
   },
   {
@@ -493,7 +500,7 @@
     "chrome & bevel"
    ],
    "verdict": "close",
-   "expected": 77.0,
+   "expected": 77,
    "confidence": "medium",
    "level": "foundation",
    "what": "Kamekura's Top Office '70 poster: on pale grey, a tall cluster of blocky rectilinear fragments, each with a red face fading to pink at its lower edge and a deep black oblique extrusion down-right; small red and black Japanese and English lines bottom right.",
@@ -504,6 +511,7 @@
     "post: paper light for the photographed print, display flat"
    ],
    "start_from": [
+    "tali-bam",
     "kunst-tunnels"
    ],
    "missing": [
@@ -526,7 +534,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 77.0,
+   "expected": 77,
    "confidence": "medium",
    "level": "foundation",
    "what": "A scanned black-printed sticker (Italian Spreading Service, 198x): the initials ISS as thick slabs in steep one-point perspective, top faces solid black, front faces empty white boxes outlined in black, ITALIAN SPREADING SERVICE in wide spaced capitals below, maroon backing at the edges.",
@@ -538,6 +546,7 @@
     "display: flat"
    ],
    "start_from": [
+    "palm-riso",
     "kunst-tunnels",
     "telescope-copy"
    ],
@@ -560,7 +569,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 76.0,
+   "expected": 76,
    "confidence": "medium",
    "level": "inline",
    "what": "A Kab/Usine concert poster: ZENI in tall condensed capitals top right, GEVA in huge condensed capitals clipped at the bottom, the venue split into Usi and ne in a wide bold face, the date 20.04 sheared almost flat and stretched across the middle, small listings between.",
@@ -571,6 +580,7 @@
     "display: flat"
    ],
    "start_from": [
+    "tali-bam",
     "talk-normal"
    ],
    "missing": [
@@ -593,7 +603,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 74.0,
+   "expected": 74,
    "confidence": "medium",
    "level": "foundation",
    "what": "A Kab/Usine concert poster: bold black grotesque lines with every a missing (C sp r Brötzm nn, M ss ker, Ultr -Cult, Deutschl nd), the a's tumbling down as tilted italics until a whole Renaissance!, then an empty engraved baroque frame over small serif listings.",
@@ -606,6 +616,7 @@
     "display: flat"
    ],
    "start_from": [
+    "tali-bam",
     "talk-normal"
    ],
    "missing": [
@@ -629,7 +640,7 @@
     "pixel craft"
    ],
    "verdict": "close",
-   "expected": 74.0,
+   "expected": 74,
    "confidence": "medium",
    "level": "recipe",
    "what": "A demoscene pixel logo: INTERFERENCE in angular black letters fading to grey along a white band that crosses the screen and curls once after the F, over dark red, grey and navy bars with hairlines on black.",
@@ -659,7 +670,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 72.0,
+   "expected": 72,
    "confidence": "medium",
    "level": "foundation",
    "what": "Kosuth's photostat: a square near-black panel carrying one dictionary entry for \"Meaning\" in white old dictionary serif, justified, bold head and italic examples, photographed on a white wall.",
@@ -694,7 +705,7 @@
     "op & warp"
    ],
    "verdict": "close",
-   "expected": 72.0,
+   "expected": 72,
    "confidence": "medium",
    "level": "inline",
    "what": "A Kab/Usine concert poster: a big X of short black dashes on a grid whose angle turns from 45 deg at the edges to vertical inside, the two fans crossing into a lattice diamond; Z and S step below; listings run sideways on both edges and 2010 upside down.",
@@ -706,6 +717,7 @@
     "display: flat"
    ],
    "start_from": [
+    "tali-bam",
     "talk-normal"
    ],
    "missing": [
@@ -728,7 +740,7 @@
     "op & warp"
    ],
    "verdict": "close",
-   "expected": 66.0,
+   "expected": 66,
    "confidence": "low",
    "level": "foundation",
    "what": "Kamekura's exhibition poster: on charcoal, a burst of about 50 white squares whose sides recede to one central vanishing point, each side direction its own flat colour (mustard below, magenta right, red-orange above, blue left); mustard English title and white Japanese lines below.",
@@ -739,6 +751,7 @@
     "display: flat"
    ],
    "start_from": [
+    "tali-bam",
     "kunst-tunnels"
    ],
    "missing": [
@@ -762,7 +775,7 @@
     "dust & smoke"
    ],
    "verdict": "close",
-   "expected": 66.0,
+   "expected": 66,
    "confidence": "medium",
    "level": "foundation",
    "what": "A friend-network graph on white: about 1500 small dark grey dots tied by thin translucent blue lines to about twelve hub nodes, breaking into overlapping bursts; hubs are larger circles in grey, white, pink and one deep red; a few thick blue arrows run hub to hub.",
@@ -774,6 +787,7 @@
     "display: flat"
    ],
    "start_from": [
+    "disc-bites",
     "fan-notes"
    ],
    "missing": [
@@ -795,7 +809,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 64.0,
+   "expected": 64,
    "confidence": "medium",
    "level": "foundation",
    "what": "A sepia photostat of a gouache textile design: a cream 13-petal star flower with a grey scalloped centre over a dark scalloped flower, leaves, cloud shapes and black stripes in four flat tones, three swatch squares bottom right.",
@@ -827,7 +841,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 64.0,
+   "expected": 64,
    "confidence": "low",
    "level": "foundation",
    "what": "A scanned green-ink sticker sheet: top row three identical Hitmen in a fat brush script in thick ruled frames; bottom row three identical HITMEN in tall condensed flared capitals, the H standing taller with 1996 tucked above the other letters.",
@@ -839,6 +853,7 @@
     "display: flat"
    ],
    "start_from": [
+    "palm-riso",
     "talk-normal"
    ],
    "missing": [
@@ -861,7 +876,7 @@
     "colour bloom"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "medium",
    "level": "foundation",
    "what": "A riso tour poster: a grainy rainbow field arcing orange, yellow, pink and blue under a grey slab-serif header, and a twelve-row date table whose leaning column rules run up through the colour.",
@@ -898,7 +913,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "low",
    "level": "foundation",
    "what": "Romina Malta's SWIMS whirl: two flattened spiral whirls of thin, broken, tapering black strokes with a few jagged sawtooth edges, in a thin square frame on pale grey; the letters S W I M S sit spaced around the upper rim, the lower whirl its left-right mirror with letters reversed.",
@@ -911,6 +926,7 @@
     "display: flat"
    ],
    "start_from": [
+    "disc-bites",
     "ring-wave",
     "four-elements"
    ],
@@ -934,7 +950,7 @@
     "op & warp"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "low",
    "level": "inline",
    "what": "A generative render on white: thousands of thin flat red slivers and quads with hairline white edges fill a ragged square, nearly all leaning one diagonal, fine and dense at top left, larger toward bottom right, turning orange along the bottom.",
@@ -966,7 +982,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "low",
    "level": "foundation",
    "what": "A layout-system animation: sixteen pale grey cards in a 4 x 4 grid on white, each moving bold black grotesque capitals by its own rule (TITLE CARD stacks line by line, T I T L E bobs in a wave with faint trails, a justified card spaces out, THIS IS A WAVE TITLE CARD loses letters in a wave, TYPE scatters and regroups).",
@@ -979,6 +995,7 @@
     "display: flat, gamma srgb"
    ],
    "start_from": [
+    "tali-bam",
     "talk-normal",
     "letters-yep-okay"
    ],
@@ -1002,7 +1019,7 @@
     "flat editorial"
    ],
    "verdict": "partly",
-   "expected": 52.0,
+   "expected": 52,
    "confidence": "low",
    "level": "foundation",
    "what": "A photographed newspaper horoscope page (20 Minuten, 28 April 2017): twelve panels of thin black isometric line drawings, each holding one translucent colour disc, twelve star-sign texts on matching discs below, and two discs stretched into pink and green teardrops joining picture to text.",
@@ -1015,6 +1032,7 @@
     "display: flat"
    ],
    "start_from": [
+    "disc-bites",
     "four-elements"
    ],
    "missing": [
@@ -1039,7 +1057,7 @@
     "toner & grit"
    ],
    "verdict": "partly",
-   "expected": 48.0,
+   "expected": 48,
    "confidence": "medium",
    "level": "foundation",
    "what": "Kruger's photostat: a coarse halftone of Michelangelo's two nearly touching hands with plaster cracks, crossed by five black bars carrying white bold oblique sans (\"You invest in the\", \"divinity\", \"of the masterpiece\"), two bars empty, in a red frame.",
@@ -1075,7 +1093,7 @@
     "toner & grit"
    ],
    "verdict": "partly",
-   "expected": 42.0,
+   "expected": 42,
    "confidence": "medium",
    "level": "foundation",
    "what": "An olive-on-lime one-ink poster: Soil is the Future in a heavy rounded 70s stencil-cut display face whose o is a stippled topsoil pie chart, a ladybird engraving, a berry sprig, six gardening photos in a grid and a tall leaf photo strip at right.",
@@ -1089,6 +1107,7 @@
     "display: flat"
    ],
    "start_from": [
+    "palm-riso",
     "telescope-copy",
     "toner-mailer"
    ],
@@ -1114,7 +1133,7 @@
     "toner & grit"
    ],
    "verdict": "partly",
-   "expected": 40.0,
+   "expected": 40,
    "confidence": "medium",
    "level": "foundation",
    "what": "Charlesworth's erased front page: the Il Messaggero blackletter masthead with its two edizione straordinaria boxes and tiny price tables, everything else white, and one grey newsprint photo lower left (Moro under the Brigate Rosse banner).",
@@ -1151,7 +1170,7 @@
     "1-bit & stipple"
    ],
    "verdict": "partly",
-   "expected": 40.0,
+   "expected": 40,
    "confidence": "medium",
    "level": "foundation",
    "what": "A brand identity board in cream on dark olive brown: WOODEN SPOON HERBS in a flared serif curling into a spiral that continues inward as a small-capitals manifesto, surrounded by stippled botanical engravings, a daisy on a photo of Earth, a computer sprouting mushrooms, a tag, serif and outline headlines cut off at the edges.",
@@ -1163,7 +1182,9 @@
     "image + finish stipple or onebit (cream on brown) for stand-in engravings and Earth photos",
     "display: flat"
    ],
-   "start_from": [],
+   "start_from": [
+    "palm-riso"
+   ],
    "missing": [
     "engraving-figure",
     "type-on-path",
@@ -1187,7 +1208,7 @@
     "signal & glitch"
    ],
    "verdict": "partly",
-   "expected": 38.0,
+   "expected": 38,
    "confidence": "medium",
    "level": "foundation",
    "what": "A product graphic: a cut-out Nike sneaker (black camo knit, orange tag, clear air sole) running diagonally across five horizontal bands, four orange and one teal, each band sliding the shoe sideways; hairlines and small black squares mark the band edges.",
@@ -1219,7 +1240,7 @@
     "type as matter"
    ],
    "verdict": "not-yet",
-   "expected": 25.0,
+   "expected": 25,
    "confidence": "high",
    "level": "foundation",
    "what": "A portfolio sheet of about sixteen black Chinese-character wordmarks on pale grey, each with a small English caption; strokes end in teardrops (THE TEAR DROP), ripple as waves (Rafting letter, the Yangtze), scatter into dots (lonely night), sprout fruit (four fruit names), and one fades through a grey gradient (Moonrise Kingdom).",
@@ -1229,7 +1250,9 @@
     "shape or strokes: the added marks (teardrops, dots, waves) over the stand-in strokes",
     "display: flat"
    ],
-   "start_from": [],
+   "start_from": [
+    "tali-bam"
+   ],
    "missing": [
     "fluent-letterforms",
     "typeface-missing"
@@ -1251,7 +1274,7 @@
     "signal & glitch"
    ],
    "verdict": "not-yet",
-   "expected": 18.0,
+   "expected": 18,
    "confidence": "high",
    "level": "foundation",
    "what": "A Japanese TV drama poster (Elpis): three actors photographed on grey, broken up by horizontal stacks of paper, files and folders of uneven length with pink and green sticky tabs; thin white katakana title and credits.",
@@ -1272,6 +1295,92 @@
    "notes": "Not recreation material: a commercial photo poster of real actors. The idea (a glitch tear built from stacked objects) is worth stealing as a scatter of strips in a new piece, not as a recreation of this one.",
    "wave": null,
    "order": 37
+  }
+ ],
+ "wave2": [
+  "arena-179933",
+  "arena-174106",
+  "arena-179934"
+ ],
+ "shifts": [
+  {
+   "shift": 1,
+   "bot": "flat-editorial-1",
+   "report": "research/build/reports/flat-editorial-1.md",
+   "references": [
+    {
+     "id": "arena-1489014",
+     "by_eye": 80,
+     "expected": 66,
+     "compare": 0.947,
+     "label": "a riso screen finer than the camera: the photo screened at 2x and averaged back, type inked as dye, the print 0.36 deg off its sheet"
+    },
+    {
+     "id": "arena-25070182",
+     "by_eye": 95,
+     "expected": 93,
+     "compare": 0.996,
+     "label": "a disc clipped by a disc: each black bite is the exact two-arc lens of an equal disc slid over its circle"
+    },
+    {
+     "id": "arena-474341",
+     "by_eye": 88,
+     "expected": 56,
+     "compare": 0.967,
+     "label": "a centre-line tracer with corner snapping: 37 tiles of line drawing redrawn by one pen from their own traced centre lines"
+    }
+   ],
+   "templates": [
+    "hundred-patterns",
+    "disc-bites",
+    "palm-riso"
+   ],
+   "plugins": [],
+   "notes": [
+    "library/notes/passes/paper.md",
+    "library/notes/systems/shape.md",
+    "library/notes/systems/strokes.md (a printed line drawing, traced and redrawn by one pen)"
+   ],
+   "lessons": "Measure every edge off the reference; nested outlines step by a fixed ratio (a tunnel); glyphs fitted to measured boxes fragment by fragment (grow gives a lighter stand-in face the weight); blocks, rays, rules and dotted grids as shape data; tools/trace.py for pattern tiles (hundred-patterns); a riso screen finer than the camera (palm-riso); display flat."
+  },
+  {
+   "shift": 2,
+   "bot": "flat-editorial-2",
+   "report": "research/build/reports/flat-editorial-2.md",
+   "references": [
+    {
+     "id": "arena-174106",
+     "by_eye": 88,
+     "expected": 88,
+     "compare": 0.989,
+     "label": "nothing new: kunst-tunnels as is, its own reference, re-measured at 0.989 over the gif's 15 frames"
+    },
+    {
+     "id": "arena-179933",
+     "by_eye": 93,
+     "expected": 90,
+     "compare": 0.967,
+     "label": "talk-normal refitted letter by letter, each letter's stand-in face picked by its own pixel error, the O no installed face makes drawn as two measured capsules"
+    },
+    {
+     "id": "arena-179934",
+     "by_eye": 85,
+     "expected": 77,
+     "compare": 0.922,
+     "label": "type sheared as data by the new effect/shear: TALI an italic by a horizontal skew, BAM! climbing by a vertical one with upright stems, one 13.28 deg angle measured off the poster"
+    }
+   ],
+   "templates": [
+    "tali-bam"
+   ],
+   "plugins": [
+    "effect/shear"
+   ],
+   "notes": [
+    "library/notes/systems/glyphs.md (pick the stand-in face letter by letter by each letter's own error; a letter no face makes as shapes)",
+    "library/notes/systems/glyphs.md (an italic is a skew: set it upright and shear it; a box fit of an italic face straightens its slant)"
+   ],
+   "lessons": "Choose each stand-in face by each letter's measured pixel error, not by eye: Arial Black squeezed beats Impact for most lowercase; the pick differs letter to letter. An italic face under a box fit straightens: set the word upright and shear its layer (effect/shear, one measured angle for TALI's lean and BAM!'s climb). A letter no installed face makes (a 3 : 1 O) is two measured capsules. A finish without into lays its result opaque: give it blend alpha. compare counts colours at 1 % share, so a crisp render of a resampled gif reads one colour short. talk-normal's own data had slips (the (us) box 8 px high, the listing one Arial line): the piece 179933-talk-normal holds the corrected values."
   }
  ]
 }

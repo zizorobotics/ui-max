@@ -26,7 +26,7 @@
     "op & warp"
    ],
    "verdict": "now",
-   "expected": 94.0,
+   "expected": 94,
    "confidence": "high",
    "level": "recipe",
    "what": "Code animation: about 20 thin white concentric circles on black form a disc, gaps shrinking toward the rim where the rings crowd into a bright edge, like a dome's contour lines; the rings sway with a lag.",
@@ -58,7 +58,7 @@
     "colour bloom"
    ],
    "verdict": "close",
-   "expected": 65.0,
+   "expected": 65,
    "confidence": "low",
    "level": "foundation",
    "what": "3D particle-flow render: a few dozen thin glowing strands swing round an open ring on black, red on the left through magenta to blue and cyan on the right, a gap at top left, a faint reflection below.",
@@ -92,7 +92,7 @@
     "noir line"
    ],
    "verdict": "partly",
-   "expected": 55.0,
+   "expected": 55,
    "confidence": "low",
    "level": "inline",
    "what": "Animated conference diagram: nine thin white labelled circles drift on black inside dashed hulls named TALKS, WORKSHOPS, LIBRARY, SIMULATION, linked by dotted arrows; clusters merge and split.",
@@ -125,7 +125,7 @@
     "noir line"
    ],
    "verdict": "now",
-   "expected": 93.0,
+   "expected": 93,
    "confidence": "high",
    "level": "foundation",
    "what": "Five white bell curves on one baseline, centred on a vertical axis, from a tall narrow spike to a low wide swell, their flanks crossing; Webster 1904 caption.",
@@ -144,7 +144,7 @@
    "blocker": null,
    "verdict_file": "research/feasibility/items/arena-50121193.json",
    "notes": "Calibration role 'trio'. Trace strokes 2.2 px median. Peaks sit at about y 322, 439, 525, 580, 651 on a baseline near 720 (check with boxes.py line v at the axis); confirm the equal-area assumption at one flank crossing.",
-   "wave": null,
+   "wave": 2,
    "order": 4
   },
   {
@@ -157,7 +157,7 @@
     "noir line"
    ],
    "verdict": "now",
-   "expected": 92.0,
+   "expected": 92,
    "confidence": "high",
    "level": "foundation",
    "what": "A white wave of two and a half cycles with straight flanks above a row of about 55 thin vertical lines that crowd into three dense clusters, like a barcode; Miller 1916 caption.",
@@ -168,6 +168,8 @@
     "display flat"
    ],
    "start_from": [
+    "bell-plate",
+    "tide-arrows",
     "kunst-tunnels"
    ],
    "missing": [
@@ -189,7 +191,7 @@
     "noir line"
    ],
    "verdict": "now",
-   "expected": 92.0,
+   "expected": 92,
    "confidence": "high",
    "level": "foundation",
    "what": "A pale grey disc cut by one thick and one thin black ring, a dotted halo, then five thin white concentric circles whose gaps widen outward; Serviss 1901 caption.",
@@ -202,6 +204,8 @@
     "display flat"
    ],
    "start_from": [
+    "bell-plate",
+    "tide-arrows",
     "ring-wave"
    ],
    "missing": [
@@ -224,7 +228,7 @@
     "flat editorial"
    ],
    "verdict": "now",
-   "expected": 92.0,
+   "expected": 92,
    "confidence": "high",
    "level": "foundation",
    "what": "A cube in oblique projection divided into a ten-by-ten-by-ten grid in white line on black, one small unit cube floating at its upper left; Dupin 1827 caption.",
@@ -256,7 +260,7 @@
     "noir line"
    ],
    "verdict": "now",
-   "expected": 91.0,
+   "expected": 91,
    "confidence": "high",
    "level": "foundation",
    "what": "A large sphere drawn only in white dashes (outline, meridian, equator) crossed by solid axes and a tilted diameter, a dashed tether to a small solid circle; Gumpach 1856 caption.",
@@ -267,6 +271,8 @@
     "display flat"
    ],
    "start_from": [
+    "bell-plate",
+    "tide-arrows",
     "kunst-tunnels"
    ],
    "missing": [
@@ -288,7 +294,7 @@
     "noir line"
    ],
    "verdict": "now",
-   "expected": 91.0,
+   "expected": 91,
    "confidence": "high",
    "level": "foundation",
    "what": "A thick white circle split by a dashed horizontal diameter; eight thin straight chords cross it at shallow slants, each strung with small evenly spaced dots; Todd 1898 caption.",
@@ -300,6 +306,8 @@
     "display flat"
    ],
    "start_from": [
+    "bell-plate",
+    "tide-arrows",
     "kunst-tunnels"
    ],
    "missing": [
@@ -321,7 +329,7 @@
     "noir line"
    ],
    "verdict": "now",
-   "expected": 90.0,
+   "expected": 90,
    "confidence": "high",
    "level": "foundation",
    "what": "A circle broken into arcs with about 18 arrows on its rim, pressing in at top and bottom and pulling out at the sides, their tips tracing an almond round a starburst of thin lines; Darwin 1898 tides caption.",
@@ -341,7 +349,7 @@
    "blocker": null,
    "verdict_file": "research/feasibility/items/arena-25014376.json",
    "notes": "Calibration role 'trio'. Trace: convergence at (598.2, 508.5), 21 rays, reach p50 95.5 / p90 114.6; stroke width median 3.2 px (the arrowheads widen it; the lines are ~2.3). Left-right mirror symmetry: measure one half.",
-   "wave": null,
+   "wave": 2,
    "order": 10
   },
   {
@@ -354,7 +362,7 @@
     "noir line"
    ],
    "verdict": "now",
-   "expected": 90.0,
+   "expected": 90,
    "confidence": "high",
    "level": "foundation",
    "what": "Two points on a dashed horizontal axis: solid white circles of several sizes all pass through both points, while dashed circles nest round each point and widen into arcs off the edges; J.J. Thomson 1897 caption.",
@@ -373,7 +381,7 @@
    "blocker": null,
    "verdict_file": "research/feasibility/items/arena-28239883.json",
    "notes": "Calibration role 'trio'. Trace: two colours #000000 / #dadada, strokes 2.6 px straight-edged, hard edges. Both families follow from the two points' positions: measure the points and each circle's crossing on the axis, compute the rest. The large dashed arcs are clipped at x ~185 and ~1015.",
-   "wave": null,
+   "wave": 2,
    "order": 11
   },
   {
@@ -386,7 +394,7 @@
     "noir line"
    ],
    "verdict": "now",
-   "expected": 88.0,
+   "expected": 88,
    "confidence": "high",
    "level": "foundation",
    "what": "A circle at left, its right half split by about twenty rays from the centre; horizontal lines carry each ray's end across to one cycle of a wave whose two lobes are filled with a fine grid; Mary Adams 1914 caption.",
@@ -398,6 +406,8 @@
     "display flat"
    ],
    "start_from": [
+    "bell-plate",
+    "tide-arrows",
     "kunst-tunnels"
    ],
    "missing": [
@@ -419,7 +429,7 @@
     "noir line"
    ],
    "verdict": "now",
-   "expected": 86.0,
+   "expected": 86,
    "confidence": "medium",
    "level": "foundation",
    "what": "Sixteen square tiles in a 4x4 grid on black, each ruled with thin rays from its centre to its border, a cluster of Dalton's 1808 atom symbols (circles with dots, crosses, bars, solid discs, a triangle) at each centre; three-line caption.",
@@ -431,6 +441,8 @@
     "display flat"
    ],
    "start_from": [
+    "bell-plate",
+    "tide-arrows",
     "kunst-tunnels"
    ],
    "missing": [
@@ -452,7 +464,7 @@
     "noir line"
    ],
    "verdict": "now",
-   "expected": 86.0,
+   "expected": 86,
    "confidence": "medium",
    "level": "foundation",
    "what": "Straight white rays run from an upright ellipse at left through a twisted waist to a tilted ellipse at right; eight dashed drop-lines carry cross-sections to a row of outlines below; Tigerstedt 1906 caption.",
@@ -465,6 +477,8 @@
     "display flat"
    ],
    "start_from": [
+    "bell-plate",
+    "tide-arrows",
     "kunst-tunnels"
    ],
    "missing": [
@@ -486,7 +500,7 @@
     "noir line"
    ],
    "verdict": "now",
-   "expected": 86.0,
+   "expected": 86,
    "confidence": "medium",
    "level": "foundation",
    "what": "Six circles in two rows of three, each crossed by three parallel bands with a small arrow, an axis stub, a pole dot and tick marks; only the axis tilt changes, so the bands go from tilted arcs to level arcs to straight diagonals; Guillemin 1867 caption.",
@@ -498,6 +512,8 @@
     "display flat"
    ],
    "start_from": [
+    "bell-plate",
+    "tide-arrows",
     "kunst-tunnels"
    ],
    "missing": [
@@ -519,7 +535,7 @@
     "noir line"
    ],
    "verdict": "now",
-   "expected": 82.0,
+   "expected": 82,
    "confidence": "medium",
    "level": "foundation",
    "what": "Fred Sandback study as a negative photostat: a pale isometric grid on charcoal, three white pencil lines meeting at a room corner and a long outlined strip with quarter-circle ends, the sheet on a white mat.",
@@ -549,7 +565,7 @@
     "noir line"
    ],
    "verdict": "now",
-   "expected": 82.0,
+   "expected": 82,
    "confidence": "medium",
    "level": "foundation",
    "what": "About 60 thin white arrows of mixed length, all pointing away from one empty spot left of centre, most flying up, right and down-right; Guillemin 1877 comets caption.",
@@ -561,6 +577,8 @@
     "display flat"
    ],
    "start_from": [
+    "bell-plate",
+    "tide-arrows",
     "kunst-tunnels"
    ],
    "missing": [
@@ -584,7 +602,7 @@
     "1-bit & stipple"
    ],
    "verdict": "now",
-   "expected": 80.0,
+   "expected": 80,
    "confidence": "medium",
    "level": "foundation",
    "what": "1-bit code animation: several hundred single white pixels fill a disc, dense at the centre, lined up into about twenty curved spiral arms that turn rigidly.",
@@ -615,7 +633,7 @@
     "noir line"
    ],
    "verdict": "now",
-   "expected": 80.0,
+   "expected": 80,
    "confidence": "medium",
    "level": "foundation",
    "what": "About 55 white dots in three sizes where thin white circles cross: a family of loops through the centre, rings about it, four large arcs making a four-lobed outline on a crosshair; Bragg 1915 caption.",
@@ -627,6 +645,8 @@
     "display flat"
    ],
    "start_from": [
+    "bell-plate",
+    "tide-arrows",
     "ring-wave"
    ],
    "missing": [
@@ -648,7 +668,7 @@
     "noir line"
    ],
    "verdict": "close",
-   "expected": 75.0,
+   "expected": 75,
    "confidence": "medium",
    "level": "foundation",
    "what": "Code animation: an iris of several hundred thin white wavy lines from a round black pupil out to an even rim, many ending in a small dot; the fibres waver and the pupil widens and narrows.",
@@ -683,7 +703,7 @@
     "op & warp"
    ],
    "verdict": "close",
-   "expected": 70.0,
+   "expected": 70,
    "confidence": "medium",
    "level": "inline",
    "what": "Screenshot of a wireframe cloth: a square phosphor-green grid of about 30 by 30 cells on black, stretched flat at three corners while the fourth is gathered into a tight twisted bunch with long fold ridges running from it.",
@@ -715,7 +735,7 @@
     "type as matter"
    ],
    "verdict": "close",
-   "expected": 68.0,
+   "expected": 68,
    "confidence": "medium",
    "level": "inline",
    "what": "Specimen grid: 100 cells of a ten-by-ten grid on charcoal, each holding one white pen gesture like a letter of an unknown script, every stroke a chain of dots that spreads apart on fast flicks and fuses on slow curves.",
@@ -747,7 +767,7 @@
     "noir line"
    ],
    "verdict": "close",
-   "expected": 68.0,
+   "expected": 68,
    "confidence": "low",
    "level": "foundation",
    "what": "Screenshot of a 3D wireframe view: thousands of thin white lines, arcs and circles on black pile into a sphere that goes solid white at its centre; a ticked horizontal line crosses the middle; a tiny numeric readout bottom right.",
@@ -780,7 +800,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 66.0,
+   "expected": 66,
    "confidence": "medium",
    "level": "foundation",
    "what": "Vector graphic score: thin navy horizontal rails across white, threaded through large circles drawn solid, dashed and dotted (one dashed orange), tiny squares, red dots and pale blue-grey leaf shapes along the rails, a long dashed loop round most of it.",
@@ -790,7 +810,10 @@
     "shape system: tiny squares (box), red and navy dots (circle), leaf shapes as polygon or capsule with pale blue-grey fill and navy outline",
     "white background, display flat"
    ],
-   "start_from": [],
+   "start_from": [
+    "bell-plate",
+    "tide-arrows"
+   ],
    "missing": [
     "marks-to-data"
    ],
@@ -811,7 +834,7 @@
     "chrome & bevel"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "high",
    "level": "recipe",
    "what": "3D render: a cube built from a grid of short silver strands floats on black; the strands bend into swirls and vortices across its faces like combed fur, rows of dots where they point at the camera; the cube turns.",
@@ -845,7 +868,7 @@
     "type as matter"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "low",
    "level": "foundation",
    "what": "The alphabet in four rows on black, each letter a bundle of hundreds of thin translucent orange-red loops on one shared four-lobed body; overlaps burn a bright cross at each centre; letters differ by a missing lobe or a thin stem.",
@@ -876,7 +899,7 @@
     "scan & relief"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "low",
    "level": "inline",
    "what": "3D render: folded ridges and valleys like draped cloth or brain folds fill the frame, drawn only as a white wireframe of small slightly wobbly squares on black; lines glow on the ridges and fade into the folds.",
@@ -908,7 +931,7 @@
     "dust & smoke"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "low",
    "level": "inline",
    "what": "1-bit animated gif: inside a thin white frame on black, hundreds of thin white trails run top to bottom, braiding and splitting like rivulets on glass, dense near the top and breaking into specks lower down.",
@@ -942,7 +965,7 @@
     "type as matter"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "low",
    "level": "inline",
    "what": "Eight letters, A B C D over E F G H, on black, each spun from dozens of thin straight cyan threads between points on a fattened outline, so the alphabet collapses into a triangle, squares and circles told apart by small counters and notches.",
@@ -974,7 +997,7 @@
     "colour bloom"
    ],
    "verdict": "partly",
-   "expected": 55.0,
+   "expected": 55,
    "confidence": "low",
    "level": "inline",
    "what": "3D render: hundreds of thin light streaks curve in a wide spiral round a centre just above the frame, seen from a low angle, blue and violet with a few orange, bright dashes along them, near and far streaks out of focus.",
@@ -986,7 +1009,9 @@
     "post bloom",
     "depth stand-in: arcs split into 3-4 depth bands drawn into layers, each blurred by a finish system, or one shader system mixing sharp and blurred layers by screen height (a focus band)"
    ],
-   "start_from": [],
+   "start_from": [
+    "strand-ring"
+   ],
    "missing": [
     "depth-of-field",
     "colour-along-path"
@@ -1007,7 +1032,7 @@
     "noir line"
    ],
    "verdict": "partly",
-   "expected": 55.0,
+   "expected": 55,
    "confidence": "low",
    "level": "foundation",
    "what": "Negative video still of a hand-marked score: two five-line staves across black, about thirty notes with sharps, flats and ledger lines, each inside a wobbly hand-drawn loop tagged with a handwritten number.",
@@ -1021,6 +1046,8 @@
     "post blur ~0.6 and silver grain for the video softness"
    ],
    "start_from": [
+    "bell-plate",
+    "tide-arrows",
     "fan-notes"
    ],
    "missing": [
@@ -1043,7 +1070,7 @@
     "noir line"
    ],
    "verdict": "partly",
-   "expected": 45.0,
+   "expected": 45,
    "confidence": "low",
    "level": "inline",
    "what": "Code animation: a dense white wireframe sheet tumbles on black, refolding between a smooth shell, a rolled cone and a curled pod, one half crinkled into jagged ridges; 'PI-SLICES' bottom right.",
@@ -1075,7 +1102,7 @@
     "noir line"
    ],
    "verdict": "partly",
-   "expected": 45.0,
+   "expected": 45,
    "confidence": "low",
    "level": "inline",
    "what": "Fluid simulation viewport: a long strip of wavy terrain as an orange-red wireframe grid runs diagonally across black; a block of green-cyan water lines at its top end breaks loose and floods down the strip, then resets.",
@@ -1108,7 +1135,7 @@
     "chrome & bevel"
    ],
    "verdict": "partly",
-   "expected": 40.0,
+   "expected": 40,
    "confidence": "low",
    "level": "inline",
    "what": "Old-OpenGL data visualisation: a white wireframe grid box on black filled with thousands of small blue arrows and blobby cyan isosurfaces; where blobs reach the screen they are cut into flat dark faces showing green, yellow and red bursts of radiating lines.",
@@ -1142,7 +1169,7 @@
     "noir line"
    ],
    "verdict": "partly",
-   "expected": 38.0,
+   "expected": 38,
    "confidence": "low",
    "level": "foundation",
    "what": "A sheet of patent-style white line figures on black: a paint tool palette, hands with keyboard letters, FIG. 1A/1B pinch gestures, a man with a tablet before a projected frame, a stylus hand, a Macintosh saying hello.",
@@ -1154,7 +1181,10 @@
     "hand captured for the one script word (tools/hand.py on 'hello')",
     "display flat"
    ],
-   "start_from": [],
+   "start_from": [
+    "bell-plate",
+    "tide-arrows"
+   ],
    "missing": [
     "line-art-capture",
     "joined-script"
@@ -1175,7 +1205,7 @@
     "noir line"
    ],
    "verdict": "not-yet",
-   "expected": 20.0,
+   "expected": 20,
    "confidence": "medium",
    "level": "plugin",
    "what": "1-bit animated gif: a 3D scan of a Roman-style portrait bust with curled locks and a cut neck, drawn only as broken white edge lines on black, turning from three-quarter view to profile to its hollow back.",
@@ -1206,7 +1236,7 @@
     "paper & ink"
    ],
    "verdict": "not-yet",
-   "expected": 15.0,
+   "expected": 15,
    "confidence": "medium",
    "level": "foundation",
    "what": "Video preview of a pen plotter: an aluminium arm holds a white pen over black card clipped to a board on a wooden desk, drawing a disc filled with wavy contour lines like a topographic globe.",
@@ -1226,6 +1256,84 @@
    "notes": "Embed: only a 480x360 preview with a player overlay. Not recreation material as a whole; the plotted contour globe alone would be an easy noir-line piece (80+) if taken as its own reference.",
    "wave": null,
    "order": 37
+  }
+ ],
+ "wave2": [
+  "arena-50121193",
+  "arena-25014376",
+  "arena-28239883"
+ ],
+ "shifts": [
+  {
+   "shift": 1,
+   "bot": "noir-line-1",
+   "report": "research/build/reports/noir-line-1.md",
+   "references": [
+    {
+     "id": "arena-1417254",
+     "by_eye": 60,
+     "expected": 55,
+     "compare": 0.925
+    },
+    {
+     "id": "arena-14255254",
+     "by_eye": 68,
+     "expected": 65,
+     "compare": 0.89
+    },
+    {
+     "id": "arena-841677",
+     "by_eye": 94,
+     "expected": 94,
+     "compare": 0.984
+    }
+   ],
+   "templates": [
+    "strand-ring"
+   ],
+   "plugins": [
+    "generator/hull"
+   ],
+   "notes": [
+    "library/notes/templates/ring-wave.md"
+   ],
+   "lessons": "Strokes hairlines with blend max; against Processing or Canvas references keep the trace's width and set gamma srgb; each + per + a formula for a lag across many paths (ring-wave: twenty rings as one system and one formula). Wire globes and knots in world space."
+  },
+  {
+   "shift": 2,
+   "bot": "noir-line-2",
+   "report": "research/build/reports/noir-line-2.md",
+   "references": [
+    {
+     "id": "arena-25014376",
+     "by_eye": 94,
+     "expected": 90,
+     "compare": 0.991,
+     "label": "filled swept-back arrowheads as shape paths at measured tips (tip, barb, notch, barb); arcs, rays and shafts measured"
+    },
+    {
+     "id": "arena-28239883",
+     "by_eye": 95,
+     "expected": 90,
+     "compare": 0.994,
+     "label": "dashes aligned to corners: a whole number of periods per quarter, a dash centred on each quarter point, the period stretched per circle"
+    },
+    {
+     "id": "arena-50121193",
+     "by_eye": 94,
+     "expected": 93,
+     "compare": 0.99,
+     "label": "a plate's caption set straight from its ink marks (words and descender fragments, caption.py/.mjs); five bells traced, not Gaussians"
+    }
+   ],
+   "templates": [
+    "bell-plate",
+    "tide-arrows",
+    "two-pins"
+   ],
+   "plugins": [],
+   "notes": [],
+   "lessons": "The plates are exact geometry, so the work is measurement: a CPU script per plate (cuts across every line, sub-pixel fits, one element at a time) turns the plate into tables and the first capture lands at 0.99. Integrated coverage is the pen (the trace's width disagrees by up to 0.8 px; one plate may have three pens; measure your own render with the same script). Fit each element, then read the rule off the fits: the verdicts describe the textbook figure, not the redrawn plate. bell-plate's caption.py / caption.mjs set a plate's caption from its ink marks in one call. Vector-tool dashes: whole periods per quarter, a dash centred on each quarter point (dash [d, P − d], dashOffset d / 2). Notched arrowheads as shape paths (tide-arrows). kunst-tunnels is not the plates' start; the plate templates are. Only the caption's typeface differs (3 points on every plate)."
   }
  ]
 }

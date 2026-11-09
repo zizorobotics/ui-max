@@ -1,0 +1,41 @@
+{
+ "id": "arena-4351166",
+ "lane": "pixel-craft",
+ "bot": "pixel-craft-2",
+ "piece": "sketches/pixel-1bit/4351166-pilot-portrait",
+ "label": "the hair's one grey as a rule: a 75 % staggered dot screen (black where y % 2 == 0 && (x + y / 2) % 2 == 1) inside its solid silhouette, not the checker the verdict guessed; the frame one quarter mirrored both ways",
+ "predicted": { "verdict": "now", "expected": 97 },
+ "reached": {
+  "by_eye": 100,
+  "compare": { "overall": 1.0, "region": 1.0, "edges": 1.0, "pixel": 1.0, "grain": 1.0 },
+  "pixels_differ": 0,
+  "art_pixels_differ": 0
+ },
+ "rounds": 1,
+ "minutes": 4,
+ "clock": { "start": "18:47", "end": "18:51" },
+ "searches": [
+  { "q": "1-bit portrait in a rounded white frame stars checker dithered hair", "found": ["patterns/checker", "templates/shard-ring", "templates/lambeaux-scatter", "passes/errorDiffuse", "templates/woven-rug"], "note": "the checker is a bitmap fill for shapes, not a pixels rule" },
+  { "q": "checker dither clipped to a region by an outline", "found": ["templates/dither-ring", "passes/dither", "passes/amiga", "plugins/effect/ramp-dither", "patterns/checker"], "note": "screens over a tone field; nothing clips a screen to a drawn silhouette in pixels" },
+  { "q": "checker where rule x + y mod 2 pixels", "found": ["systems/pixels", "patterns/checker", "templates/house-props-doc"] },
+  { "q": "staggered dots 75 percent grey pattern fill", "found": ["patterns/dots", "patterns/checker"], "note": "patterns/bayer2 and bayer4 at 75 % put the dots on a square lattice; the pilot's are staggered (basis (2, 0) and (1, 2)): no entry" }
+ ],
+ "reused": ["templates/house-props-doc (the frame: onebit 0.5, display flat)", "systems/pixels (runs, element mirror + mirrorY together, a where rule with color paper)", "passes/onebit", "passes/display", "tools/resample.py (a hand-written grid.json at phase (0, 3))"],
+ "made": {
+  "templates": [],
+  "plugins": [],
+  "notes": [],
+  "measure_tools": ["sketches/pixel-1bit/4351166-pilot-portrait/measure/hair.py (finds the cells a given screen covers: every 4 x 2 window that matches the screen everywhere; writes the frame, the silhouette and the dot rule as structure.json)", "measure/transcribe.py, raster.mjs, frame_check.py (from the beast's folder)"]
+ },
+ "source": ["reference: the face, the band, the suit, the stars, the planet's edge, the frame's two cuts and the hair's silhouette transcribed from the cells (140 x 124 art px on the exact 4 px grid at phase (0, 3), read by tools/resample.py, 0 doubtful cells); the hair's dot screen and the frame said as a rule and a mirrored quarter"],
+ "structure": {
+  "frame": "a rounded border 3 cells thick: one quarter as runs (rows 5-9 the corner, rows 10-62 the side) with mirror 69.5 and mirrorY 62.5 on the same element (four images); its two 7-cell cuts (right side rows 108-110, bottom row 118-120 at columns 22-24) are the only paper breaks",
+  "hair": "1,696 cells in three pieces covered by the screen: their silhouette as 83 solid runs, then one where rule paints the black dots in paper over the bounding box [45, 15, 108, 72]; outside the silhouette the dots fall on black or under the transcription painted after",
+  "said_by_structure": "2,586 of 7,749 white cells (33 %); 756 runs in all against 1,424 for a plain transcription",
+  "transcribed": "5,163 white cells as 748 ink runs: the face, the band, the suit, the stars, the planet's edge"
+ },
+ "gaps": [],
+ "what_helped": "The window test: a 4 x 2 window whose eight cells all match the screen marks hair and nothing else (solid white and solid black windows never match), so the silhouette falls out of the cells. An element may carry mirror and mirrorY together (four images): the frame is a quarter.",
+ "what_misled": "The verdict's '(x + y) % 2 checker': the hair is a 75 % staggered dot screen (odd rows solid, even rows every other cell, the phase flipping every 4 rows). A where rule from the verdict would have been wrong on half the hair's cells; read the pattern off the cells first. Not a library entry, so no note on one; said in library/notes/systems/pixels.md.",
+ "notes": "One round: compare.py 1.000 on every metric, 0 pixels differ at a 0.5 cut, ink share 0.5572 both (measure/frame_check.json). The black partial strips (rows 0-2 and 499) are the document's black background. The 100 is a transcription score in content; what is the engine's: the hair's screen as one rule over a silhouette and the frame as a mirrored quarter. No template: the look is house-props-doc's, white on black."
+}

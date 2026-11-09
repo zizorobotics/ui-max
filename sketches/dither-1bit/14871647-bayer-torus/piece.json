@@ -1,0 +1,51 @@
+{
+  "name": "14871647-bayer-torus",
+  "label": "the gif's own screen and enlargement, measured: the 8 x 8 Bayer two cells off the engine's, a torus and light fitted to its 77 x 77 cells frame by frame, the cells enlarged by effect/pixel-upscale's export tent",
+  "note": "dither-ring rebuilt on the gif's measurements. The gif is a 77-cell render (pitch 7.786 x 7.7925 px, origin 0.243, -0.0075: measure.py), screened by the standard 8 x 8 Bayer matrix shifted two cells in x and y (screen.py: the engine's bayer8 sits at offset 0, so errorDiffuse's lattice opens in the wrong cells), enlarged by a big nearest export shrunk with a one-pixel tent (the straddled pixel's grey matches the tent's share within 0.01). torus.wgsl renders one sample per cell and screens it itself; fit.py fitted the torus, its turn and the light to the gif's cells (95.4 % of 77 x 77 x 54 agree; the template 93.5 %).",
+  "width": 600,
+  "height": 600,
+  "fps": 12.5,
+  "loop": 54,
+  "seed": 1,
+  "background": [1, 1, 1],
+  "plugins": ["effect/pixel-upscale"],
+  "systems": {
+    "ring": {
+      "type": "shader",
+      "params": {
+        "major": 0.665,
+        "minor": 0.2175,
+        "view": 2.2575,
+        "dist": 6.45,
+        "turns": 1,
+        "start": 0.004,
+        "tilt": 0,
+        "light": [-0.3851, -0.8889, 0.2479],
+        "gain": 0.59,
+        "gamma": 0.515,
+        "pitch": [7.786, 7.7925],
+        "origin": [0.243, -0.0075],
+        "shift": [-0.5, -0.5],
+        "ink": [0, 0, 0],
+        "paper": [0.4564, 0.4233, 0.3419]
+      },
+      "fs": "file:torus.wgsl"
+    }
+  },
+  "post": [
+    ["pixelUpscale", { "scale": [7.786, 7.7925], "origin": [0.243, -0.0075], "kernel": "export", "radius": 1, "space": "display" }]
+  ],
+  "display": {
+    "tonemap": "none",
+    "dither": 0
+  },
+  "source": [
+    "measured: the art grid (77 x 77 cells, pitch and origin per axis) and the enlargement (export tent, radius 1 px), from the gif's 54 frames (measure.py, screen.py)",
+    "measured: the screen (the standard 8 x 8 Bayer at offset 2, 2) and the torus, turn and light fitted to the gif's cells (fit.py)"
+  ],
+  "derivedFrom": {
+    "name": "dither-ring",
+    "edits": ["fs: torus.wgsl (one sample per cell, the measured screen inline)", "post: errorDiffuse + blur -> pixelUpscale"]
+  },
+  "ref": "arena-14871647"
+}

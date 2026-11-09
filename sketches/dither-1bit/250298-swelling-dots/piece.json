@@ -1,0 +1,59 @@
+{
+  "name": "250298-swelling-dots",
+  "label": "the dots where the gif has them (1,136 read at their smallest, 41 just outside the frame read from what they ink when they swell) on one measured radius curve, a wave of 9.9 px a frame, anti-aliased as the gif is: 8 samples a pixel resolved in linear light",
+  "width": 500,
+  "height": 500,
+  "fps": 33.333,
+  "loop": 64,
+  "seed": 1,
+  "background": [
+    1,
+    1,
+    1
+  ],
+  "systems": {
+    "dots": {
+      "type": "shader",
+      "blend": "opaque",
+      "params": {
+        "centre": [
+          250,
+          244
+        ],
+        "speed": 9.8907,
+        "phase": 0,
+        "rmax": 10.96,
+        "ink": [
+          0.014444,
+          0.014444,
+          0.014444
+        ],
+        "paper": [
+          0.87137,
+          0.87137,
+          0.87137
+        ]
+      },
+      "fs": "file:dots.wgsl"
+    }
+  },
+  "post": [],
+  "display": {
+    "tonemap": "none",
+    "dither": 0
+  },
+  "source": [
+    "reference: the 1,136 dot centres, read off the gif with every dot at its smallest (dots2.py), and 41 off-frame centres inferred from the border ink (offframe.py)",
+    "measured: the wave (the radius by phase, speed 9.89 px a frame from both fronts, centre 6 px above the middle) with exact overlaps (wave.py); the 8-sample linear anti-aliasing from the gif 9 grey levels"
+  ],
+  "derivedFrom": {
+    "name": "dither-ring",
+    "edits": [
+      "fs: dots.wgsl (discs at the measured centres, radius by the wave phase)",
+      "post: none",
+      "size 500, fps 33.3, loop 64"
+    ]
+  },
+  "ref": "arena-250298",
+  "note": "Fixed dots swelling with one radial wave. Measured: the 1,136 centres from a composite that reads every place at the phase where its dots are smallest (dots2.py; a single frame merges the dots where the wave begins), the radius as one curve of the wave phase with exact overlaps (wave.py: equal discs ink the pixels nearer than R to a centre; the speed from the fronts, 9.97 up and 9.81 down), the 41 off-frame dots from the border ink on the plateau (offframe.py), and the anti-aliasing from the gif 9 grey levels (coverage k / 8 mixed in linear light). The stipple pass with the same wave (round 1) reached 0.950: the measured positions are the rest."
+}

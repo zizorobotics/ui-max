@@ -19,3 +19,16 @@ Found building `recipes/particle-matter/glitter-lanes.json` (arena-19237636, add
   brightness after them use an inline update rule `p.aux.w *= R.g;`.
 - **stage2d's depth range is ±100 px around z = 0** (camera at z 10, near −100, far 100): an emitter `spread` or a 3D
   curl gives particles z velocity and they can leave the view; zero `p.vel.z` / `p.pos.z` in a rule on a flat stage.
+
+## Added by dust-smoke-2 (2026-11-09)
+Found building `sketches/particle-matter/5630819-sand-hook` (`plugins/rule/path-birth`) and `recipes/particle-matter/spark-orb.json`.
+- **A rule's vec4-list param (`vec4s`) holds no more entries than its default.** `shapeValue` copies the value into a
+  copy of the default, so a list longer than the default is cut without a word: give the default every slot you will
+  need (path-birth reserves 16 points of zeros).
+- **Spray from a band, flat to the picture: spread it along the band too.** Thrown only along each place's normal, the
+  grains of every bend focus where the normals meet and draw bright cones (a caustic). It looks like a bad hash; it is
+  geometry. Path-birth's `scatter` spreads the thrown share along the path by a share of how far it flew.
+- **Spray or haze that must read as grains: few opaque specks under one a pixel**, not many faint ones (those add up to
+  smoke). A photograph's spray of sand is separate one-pixel specks.
+- **A kind can be switched while a grain lives** (`p.kind` is stored back): `plugins/rule/let-go` lets grains go from a
+  held shape that way, so the held kind's rules (`only`) stop and the new kind's start.

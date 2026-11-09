@@ -24,7 +24,7 @@
     "pixel craft"
    ],
    "verdict": "now",
-   "expected": 100.0,
+   "expected": 100,
    "confidence": "high",
    "level": "recipe",
    "what": "A 1-bit game asset sheet: a house in handheld-RPG cheat view, tiled roof from above over a porch with posts, railings, shuttered windows, a barred door and steps; below, two character sprites, a bush, a stump, a round tree and grass tufts",
@@ -54,7 +54,7 @@
     "1-bit & stipple"
    ],
    "verdict": "close",
-   "expected": 74.0,
+   "expected": 74,
    "confidence": "low",
    "level": "values",
    "what": "1-bit pixel art like a woven rug, mirrored top to bottom: two columns of three hatched figures in headdresses lying sideways, stepped checkerboard pyramids, zigzag bands, triangles, fishbone arrows, a circle at the left edge and diamond borders; cropped at the right",
@@ -87,7 +87,7 @@
     "1-bit & stipple"
    ],
    "verdict": "now",
-   "expected": 97.0,
+   "expected": 97,
    "confidence": "high",
    "level": "values",
    "what": "1-bit pixel art: a two-legged walking robot with a visored head, backpack and a raised arm cannon trailing a curl of smoke, standing on a black ground line; a small stat block of glyphs and pip rows above it; a 'VV' signature box bottom right",
@@ -97,6 +97,7 @@
     "display: flat, onebit"
    ],
    "start_from": [
+    "woven-rug",
     "house-props-doc"
    ],
    "missing": [],
@@ -117,7 +118,7 @@
     "1-bit & stipple"
    ],
    "verdict": "now",
-   "expected": 97.0,
+   "expected": 97,
    "confidence": "high",
    "level": "values",
    "what": "1-bit pixel art: a tree with a twisting black trunk, its crown a pile of white rectangular blocks outlined in black, its roots below a rocky clump straightening into circuit-board traces with angled bends that run off the bottom edge; 'VV' box bottom right",
@@ -127,6 +128,7 @@
     "display: flat, onebit"
    ],
    "start_from": [
+    "woven-rug",
     "house-props-doc"
    ],
    "missing": [],
@@ -147,7 +149,7 @@
     "1-bit & stipple"
    ],
    "verdict": "now",
-   "expected": 97.0,
+   "expected": 97,
    "confidence": "high",
    "level": "values",
    "what": "1-bit pixel art: an upright wolf-headed beast with clawed hands spread and snout raised howls at a small hollow circle that hangs under a stat block of icons and pip rows; a 'VV' box bottom right",
@@ -157,13 +159,14 @@
     "display: flat, onebit"
    ],
    "start_from": [
+    "woven-rug",
     "house-props-doc"
    ],
    "missing": [],
    "blocker": null,
    "verdict_file": "research/feasibility/items/arena-4351120.json",
    "notes": "Calibration 'easy' piece. Trace: exactly 2 colours, hard edges, pixel_grid 4 px at phase (0, 0). Trap: the trace hints 'swirling, curving structure: curl / flow field' (linearity 0.37); that is the figure's outline, not a flow: transcribe, do not simulate.",
-   "wave": null,
+   "wave": 2,
    "order": 5
   },
   {
@@ -177,7 +180,7 @@
     "1-bit & stipple"
    ],
    "verdict": "now",
-   "expected": 97.0,
+   "expected": 97,
    "confidence": "high",
    "level": "values",
    "what": "A 1-bit sprite sheet, white on black, inside a double-line frame with title plates '1 bit characters' and 'pmlomb.wordpress.com': a 7-column grid of tiny heroes and monsters in four rows above a row of items (chest, heart, key, skull, padlock, sword)",
@@ -187,6 +190,7 @@
     "display: flat, onebit"
    ],
    "start_from": [
+    "woven-rug",
     "house-props-doc"
    ],
    "missing": [],
@@ -207,7 +211,7 @@
     "1-bit & stipple"
    ],
    "verdict": "now",
-   "expected": 97.0,
+   "expected": 97,
    "confidence": "high",
    "level": "values",
    "what": "A 1-bit 128 x 128 pixel portrait of an anime-style young space pilot with a bob haircut and a striped band over the bangs, high-collared flight suit, framed in a rounded white square; stars and a planet's edge behind; the hair filled with a fine checker dither",
@@ -217,13 +221,14 @@
     "display: flat, onebit"
    ],
    "start_from": [
+    "woven-rug",
     "house-props-doc"
    ],
    "missing": [],
    "blocker": null,
    "verdict_file": "research/feasibility/items/arena-4351166.json",
    "notes": "Trace: exactly 2 colours, hard edges, pixel_grid 4 px at phase (0, 3) with share 1.0: pixelgrid.py reads it directly (140 x 125 art px). Transcription; the one process worth saying as data is the checker hair (a where rule clipped by the hair outline).",
-   "wave": null,
+   "wave": 2,
    "order": 7
   },
   {
@@ -237,7 +242,7 @@
     "1-bit & stipple"
    ],
    "verdict": "now",
-   "expected": 96.0,
+   "expected": 96,
    "confidence": "high",
    "level": "values",
    "what": "1-bit pixel art: a tight crop of Genos from One Punch Man, head bowed on black; shaggy white hair drawn with black pixel strokes, a solid black band of shadow across the eyes, only nose, closed mouth and chin lit, shoulders cut by the bottom edge",
@@ -247,6 +252,7 @@
     "display: flat, onebit"
    ],
    "start_from": [
+    "woven-rug",
     "house-props-doc"
    ],
    "missing": [
@@ -255,7 +261,7 @@
    "blocker": null,
    "verdict_file": "research/feasibility/items/arena-4351170.json",
    "notes": "Trace: JPEG source, 29 exact colours but two tones (91 %) plus edge blends, hard edges, pixel_grid 6 px at phase (0, 0), share 1.0. Threshold the art-pixel centres at 0.5 and transcribe; the result is exactly two colours, which the reference only approximates (its JPEG ringing is not worth copying).",
-   "wave": null,
+   "wave": 2,
    "order": 8
   },
   {
@@ -269,7 +275,7 @@
     "1-bit & stipple"
    ],
    "verdict": "now",
-   "expected": 95.0,
+   "expected": 95,
    "confidence": "high",
    "level": "values",
    "what": "A 1-bit pixel sheet of about thirty rounded-corner cards packed into a mosaic, each a landscape in white line hatching on black (swirl-striped planets, an obelisk over waves, rockets, peaks, a balloon, a city, a sunset sea), each tabbed 'HAMMERBEAM' or 'HAMMER'",
@@ -279,6 +285,7 @@
     "display: flat, onebit"
    ],
    "start_from": [
+    "woven-rug",
     "house-props-doc"
    ],
    "missing": [],
@@ -299,7 +306,7 @@
     "flat editorial"
    ],
    "verdict": "now",
-   "expected": 92.0,
+   "expected": 92,
    "confidence": "medium",
    "level": "values",
    "what": "A demoscene pixel logo on beige: a grey circled-A anarchy symbol crossed by crosshair construction lines, 'ANARCHY' in outlined grey pixel letters, a painted eye with a green slit pupil and orange skin over the centre; 'what you see is what you believe.' and 'so dont' in pixel type",
@@ -331,7 +338,7 @@
     "1-bit & stipple"
    ],
    "verdict": "now",
-   "expected": 80.0,
+   "expected": 80,
    "confidence": "medium",
    "level": "foundation",
    "what": "Scan of a black square demoscene sticker: a white pixel icon of a boxy compact computer whose screen shows one square-wave pulse; below, two rows of eight chunky pixel digits with slashed zeros, '00000D55' over '00002014'",
@@ -366,7 +373,7 @@
     "1-bit & stipple"
    ],
    "verdict": "close",
-   "expected": 80.0,
+   "expected": 80,
    "confidence": "medium",
    "level": "values",
    "what": "1-bit pixel art: an extreme crop of Alita from Battle Angel, forehead to nose tip, a flat white face on black framed by black hair; two large staring eyes with black streaks running out beneath them, the nose a single black wedge",
@@ -386,7 +393,7 @@
    "blocker": "pixelgrid.py cannot read a 4.8 px pitch; the bot must measure it and resample by its own script",
    "verdict_file": "research/feasibility/items/arena-4351190.json",
    "notes": "Trace: JPEG, monochrome, medium edges (1.6 px), pixel_grid size 1 (none found), hint '3 flat grey levels: posterize 3' is JPEG noise. Measured pitch 4.8 px from 0 (480 / 100). Once resampled it is a clean 100 x 100 transcription; with a fractional pixelgrid this is a 95. Shift 1 (pixel-craft-1): read the pitch with tools/pitch.py (search a range that excludes its double and half) and the cells with tools/resample.py --exact; draw them with pixels at that fractional scale and finish with effect/pixel-upscale (export kernel, the pitch per axis), not post.blur, which measured worse than no blur on such a picture; prove the document against the cells in node (measure/raster.mjs in the rug's folder) before a capture.",
-   "wave": null,
+   "wave": 2,
    "order": 12
   },
   {
@@ -400,7 +407,7 @@
     "signal & glitch"
    ],
    "verdict": "not-yet",
-   "expected": 30.0,
+   "expected": 30,
    "confidence": "medium",
    "level": "inline",
    "what": "Diane Meyer's 'New Jersey I': a snapshot of orange pumpkins on dry grass before dark trees, a blond child and a red cart among them, with three patches of cross-stitch pixel blocks sewn over the child, one pumpkin and a corner of trees",
@@ -422,5 +429,86 @@
    "wave": null,
    "order": 13
   }
+ ],
+ "shifts": [
+  {
+   "shift": 1,
+   "bot": "pixel-craft-1",
+   "report": "research/build/reports/pixel-craft-1.md",
+   "references": [
+    {
+     "id": "arena-4351144",
+     "by_eye": 100,
+     "expected": 100,
+     "compare": 1,
+     "label": "nothing new: house-props-doc as is, 0 px different (roof bonds as where rules, porch and window mirrored, balustrade a copy; props transcribed)"
+    },
+    {
+     "id": "arena-4351174",
+     "by_eye": 97,
+     "expected": 74,
+     "compare": 0.983,
+     "label": "the site's shrink as a process (effect/pixel-upscale, export kernel) over cells read at a measured 2.734 px pitch; the rug a fold about row 219 and a 90-row repeat"
+    }
+   ],
+   "templates": [
+    "woven-rug"
+   ],
+   "plugins": [
+    "effect/pixel-upscale"
+   ],
+   "notes": [
+    "library/notes/systems/pixels.md",
+    "library/notes/passes/blur.md (a section)"
+   ],
+   "lessons": "A picture a site resampled is not blurred: read its fractional pitch and cells (tools/pitch.py, tools/resample.py), draw them with pixels at that scale and finish with effect/pixel-upscale (export kernel), never post.blur. Say a rug's structure as a fold, a repeat and the hand's breaks; test mirrors, moves and periods per band. Prove a pixel document against the cells in node (pixels.js rasterizes in node) before a capture. house-props-doc renders its reference exactly."
+  },
+  {
+   "shift": 2,
+   "bot": "pixel-craft-2",
+   "report": "research/build/reports/pixel-craft-2.md",
+   "references": [
+    {
+     "id": "arena-4351120",
+     "by_eye": 100,
+     "expected": 97,
+     "compare": 1,
+     "label": "the moon as one distance rule (|hypot - 3.9| < 0.4) under a stat block whose binary digits are a 0 and a 1 copied; the beast transcribed"
+    },
+    {
+     "id": "arena-4351166",
+     "by_eye": 100,
+     "expected": 97,
+     "compare": 1,
+     "label": "the hair's one grey as a rule: a 75 % staggered dot screen (black where y % 2 == 0 && (x + y / 2) % 2 == 1) inside its solid silhouette, not the checker the verdict guessed; the frame one quarter mirrored both ways"
+    },
+    {
+     "id": "arena-4351170",
+     "by_eye": 98,
+     "expected": 96,
+     "compare": 0.963,
+     "label": "nothing new: a plain transcription of 100 x 100 cells read at their centres; the JPEG's ringing left out (0 px differ at a 0.5 cut, error 0.0024)"
+    },
+    {
+     "id": "arena-4351190",
+     "by_eye": 98,
+     "expected": 80,
+     "compare": 0.941,
+     "label": "the site's bicubic shrink as a process: effect/pixel-upscale's new export-cubic kernel (each cell's exact share of Keys' kernel) over cells read at a measured 4.8 px pitch; the face transcribed"
+    }
+   ],
+   "templates": [],
+   "plugins": [],
+   "notes": [
+    "library/notes/systems/pixels.md (a section)"
+   ],
+   "lessons": "One method for every pixel piece: tools/resample.py for the cells (an integer grid through a hand-written grid.json; a fractional one after tools/pitch.py), a document built from a frame, a structure list and the cells with the breaks appended (transcribe.py), proved exact in node before any capture (raster.mjs), then frame_check.py after it. Read a dither off the cells before writing its rule: the pilot's hair is a 75 % staggered dot screen, not the verdict's checker. Not every site shrinks with a tent: measure the shrink (shrink_test.py exports the cells at 5, 10 and 20x and shrinks them with every filter); Alita's site used a bicubic, so effect/pixel-upscale gained the export-cubic kernel. compare on a JPEG of 1-bit art counts the JPEG's edge greys: 0.94–0.96 is a facsimile. Four of four at 98–100."
+  }
+ ],
+ "wave2": [
+  "arena-4351120",
+  "arena-4351166",
+  "arena-4351170",
+  "arena-4351190"
  ]
 }

@@ -26,3 +26,11 @@ grain on, the copy prints **0.15-0.2 coverage lighter than its master**: set the
 measured (a field scanned at 55 wanted `#0a0a0a`; a band at 146 wanted `#7a7a7a`) and the `ink` darker than the
 darkest field (`#1d1d1d`). Lighter washes in the copy are feathered shapes in the master, not `uneven`.
 `recipes/xerox-print/thread-on-copy.json`.
+
+# copyGeneration is a screen: an analog copier's high-key copy is not (scan-relief-2, 2026-11-09)
+
+A 1960s xerographic copy of a photograph (arena-25926722, Munari) is continuous tone: smooth grey where the lid was,
+solid black window grids, everything else burnt out white, and no dot structure anywhere. copyGeneration's random screen
+printed the lid's grey as coarse speckle (round 1: grain 0.48). Use a steep curve instead: `smoothstep(0.3, 0.6, e)` on
+the exposure, ink 0.08, paper 0.97 (an inline shader, `recipes/xerox-print/slid-copy/drum.wgsl`), then a 0.3 blur and
+`effect/scan-grain` 0.01. If the original moved on the glass while the bar ran, `effect/scan-sweep` makes the exposure.

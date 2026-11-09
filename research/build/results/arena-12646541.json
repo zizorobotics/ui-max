@@ -1,0 +1,37 @@
+{
+  "id": "arena-12646541",
+  "lane": "dust-smoke",
+  "bot": "dust-smoke-2",
+  "piece": "sketches/particle-matter/12646541-coral-ball",
+  "label": "rule/frilled-skin: grains held in closed form to a ball pushed out by a domain-warped ridged noise, so its crests stand as thin curly leaves that ripple, lit through their own opacity",
+  "predicted": { "verdict": "close", "expected": 62 },
+  "reached": {
+    "by_eye": 55,
+    "compare": { "overall": 0.737, "region": 0.173, "ink": 0.909, "cover": 0.954, "detail": 0.698, "scale": 0.606, "motion": 0.911,
+                 "radial": 0.879, "layout": 0.74, "palette": 0.923, "fg": 0.788, "edges": 0.898, "orientation": 0.893, "colour": 0.901, "grain": 0.95 },
+    "measured_over": "all 17 frames (0:17)",
+    "kept_over_higher": "none higher; round 8 (0.734) had more radial spikes; the kept version is round 7 (0.738) rebuilt on the plugin (0.737)"
+  },
+  "rounds": 8,
+  "minutes": 8,
+  "searches": [
+    { "q": "crumpled ball of grains with frilled coral ridges lit from the side", "found": ["templates/smoke-rings-lit", "templates/smoke-fibres", "templates/smoke-holes", "templates/smoke-ball", "rules/morph"], "verdict": "lit dust masses on primitives; no frills" },
+    { "q": "grains settle on a frilled rippling surface displaced sphere", "found": ["sdf/sphere", "emitters/sphere", "rules/sphereCollide", "rules/spawnOnDeath", "rules/morph", "emitters/shell"], "verdict": "morph knows six primitives, no displacement" },
+    { "q": "ridged noise displacement morph skin sdf", "found": ["rules/morph", "rules/sdfCollide", "rules/sdfAttract", "rules/noiseDisplace", "sdf/*"], "verdict": "sdfAttract needs a baked mesh distance texture; noiseDisplace wobbles, it makes no form" },
+    { "q": "frilled skin ridged displaced sphere particles on a surface", "found": ["sdf/sphere", "systems/particles", "emitters/sphere", "rules/morph", "rules/sdfAttract"], "verdict": "nothing; the gap tag particles-on-sdf names it" }
+  ],
+  "reused": ["templates/smoke-fibres (the lit-smoke setup: premultiplied, sort depth, smoke shade, shadow with grain and thin)", "systems/particles", "emitters/point", "shades/smoke", "passes/blur", "passes/display"],
+  "made": {
+    "templates": ["particle-matter/frilled-ball"],
+    "plugins": ["rule/frilled-skin"],
+    "inline": ["update rule lit (one brightness)"]
+  },
+  "source": [],
+  "gaps": [
+    { "tag": "fold-pattern", "need": "the reference's leaves are crisper, more opaque and deeper-shadowed, with a ragged outline of big protruding leaves; ours are softer (grains spread through each leaf) inside a rounder outline. Leaves as sheets of oriented grains (a lit bead or flake shade) would carry the crispness", "points": 5 },
+    { "tag": "particles-on-sdf", "need": "made: rule/frilled-skin (a frilled skin as data); a general WGSL distance string for morph is still missing", "points": 2 }
+  ],
+  "what_helped": "Placing every grain in closed form on the skin each frame (no settling, the form exact from frame 0). A solid core under the frills made the far side of the lamp go dark (round 2: the thin shell let the light through and the ball glowed evenly). Domain-warping the ridged noise turned straight crests into curly leaves (round 7: 0.690 to 0.738, region 0.05 to 0.175, motion 0.75 to 0.91). Moving the lamp from above to the left and in front matched the reference's lit side.",
+  "what_misled": "The researcher's light from the top left (y 0.8) lit our top and left the right side black; the reference's lamp is lower and more frontal. A thick fill (the leaves filled to the base) and a big core read as haze and hid the frills (rounds 2-3). A strong warp (0.55) made radial spikes (round 8: spokes 0.37 against the reference's 0.11).",
+  "notes": "No stand-ins (a render). 17 frames; the reference grows about 17% over them (a camera dolly stands in). The kept capture is round 7 on rule/frilled-skin."
+}

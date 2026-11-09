@@ -1,0 +1,32 @@
+{
+ "id": "arena-5966399",
+ "lane": "1-bit-stipple",
+ "bot": "1-bit-stipple-2",
+ "piece": "sketches/dither-1bit/5966399-speck-ring",
+ "label": "the density said as the gif's own two factors, a ring profile by radius times a travelling dip per frame (measured), thrown through a lightly blurred white noise that holds still",
+ "predicted": { "verdict": "now", "expected": 84 },
+ "reached": {
+  "by_eye": 95,
+  "compare": { "overall": 0.977, "region": 0.931, "detail": 0.994, "scale": 0.992, "motion": 0.954, "palette": 0.935, "edges": 1.0 }
+ },
+ "rounds": 6,
+ "minutes": 12,
+ "searches": [
+  { "q": "thick ring of near-black specks on pale grey soft grainy edges", "found": ["templates/ring-wave", "templates/ring-sway", "templates/half-ring-turns", "emitters/ring", "templates/dither-ring", "passes/copyGeneration"] },
+  { "q": "soft tone ring thinned along a travelling arc thresholded through white noise", "found": ["passes/copyGeneration", "emitters/ring", "templates/half-ring-turns", "rules/vortexRing", "passes/tone", "shades/ring"] },
+  { "q": "random screen grain animate density ring dip angle", "found": ["patterns/grain", "plugins/effect/dye-grain", "emitters/ring", "rules/density", "plugins/effect/scan-grain", "plugins/effect/weave-screen"] },
+  { "q": "list --vibe \"1-bit & stipple\"", "found": ["passes/errorDiffuse (kernel random)", "patterns/grain", "templates/dither-ring", "systems/shader"] }
+ ],
+ "reused": ["templates/dither-ring (the frame: a shader system, display flat)", "passes/errorDiffuse kernel random (round 1, 0.963; replaced by the inline screen)", "systems/shader", "wgsl hash12"],
+ "made": { "templates": ["speck-ring"], "plugins": [] },
+ "source": [
+  "measured: the ring's ink density by radius (29 bins of 8 px) and the angular factor per frame (17 x 72 bins of 5 degrees), from the gif's 17 frames (measure.py, polar.py): the dip's motion is the gif's, as tables; the specks are the engine's own noise"
+ ],
+ "gaps": [
+  { "tag": "wave-profile-fit", "need": "the dip's path and depth per frame: measured here by a rank-one split of the polar density (polar.py), carried as tables; a parametric dip (centre, depth, width keys) would make it remixable", "points": 1 },
+  { "tag": "screen-clump", "need": "errorDiffuse's random kernel is per-pixel white noise with no correlation knob; the gif's grain clumps slightly (done inline: clump 0.045)", "points": 1 }
+ ],
+ "what_helped": "Two numbers before any look-alike: the share of ink that stays ink frame to frame (0.84-0.998: the specks hold still, so animate 0, not the verdict's animate 1), and the rank-one residual of the polar density per frame (0.04-0.08, the sampling noise of the cells: the density is exactly a radial profile, the same in every frame, times an angular factor). With both as tables, round 1 was 0.963 with nothing to tune. compare.py's detail and palette then steered the grain: plain white noise had too much detail (0.129 against 0.114), a blurred noise at clump 0.15 too little (0.093); 0.045 gave detail 0.994, overall 0.977.",
+ "what_misled": "The verdict's 'animate 1 (a new grain each frame)' (it hedged: the specks hold still). The idea that the gap is a lit torus with a circling light (dither-ring's own process): the density is separable in radius and angle, which a lit torus is not. My round 4 (a zero-mean neighbour mix to keep the threshold uniform) put thresholds below 0 and sprinkled specks over the empty paper (0.944): keep a noise mix inside 0..1.",
+ "notes": "Box 17:45-17:57 by the clock. The gif's frame delays are 0 (browsers show 100 ms): fps 10, loop 17. Rounds: 0.963 (errorDiffuse random) -> 0.946 (clump 0.15) -> 0.971 (0.06) -> 0.944 (zero-mean mix) -> 0.965 (0.08) -> 0.977 (0.045). By eye the frames read as the gif's; the speck positions differ (white noise), which the eye cannot tell. The density field is measured (borrowed motion), recorded in source."
+}

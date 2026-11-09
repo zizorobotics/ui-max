@@ -1,0 +1,28 @@
+{
+ "id": "arena-263741",
+ "lane": "signal-glitch",
+ "bot": "signal-glitch-2",
+ "by": "signal-glitch-2",
+ "piece": "sketches/glitch-signal/263741-streak-field",
+ "label": "colour placement as a measured table: the reference's mean colour in 24 bins across the slant by 2 down, read bilinearly by the dot palette rule and calibrated per bin against the capture",
+ "predicted": { "verdict": "close", "expected": 66 },
+ "reached": { "by_eye": 63, "compare": { "overall": 0.785, "region": 0.374, "edges": 0.969, "palette": 0.881, "colour": 0.928, "detail": 0.808, "grain": 0.777 } },
+ "rounds": 5,
+ "minutes": 4,
+ "searches": [
+  { "q": "node tools/library.mjs show templates/noise-smear", "found": ["templates/noise-smear: built for this reference (0.784, 65 by eye); its note names the misses: S-fold seams with rainbow lips, more dark gaps, colour placement per region 0.31"] },
+  { "q": "node tools/library.mjs list --vibe \"signal & glitch\"", "found": ["noise-smear, noise-drag (the lane's smear templates), passes/drag (tears with fold, lip, crack), effect/scan-grain; nothing that places colour by region"] },
+  { "q": "colour placement palette sampled from a coarse colour field (searched by reading the drag and particles sections of the manual and the lane file)", "found": ["no paletteBy image for particles; an inline emit rule with a local array built from params can be indexed: used"] }
+ ],
+ "reused": ["templates/noise-smear (as is, then values)", "systems/particles (dot field, the band)", "passes/drag (mean with flowAs angle and tears; random in the band)", "passes/silver", "passes/blur", "passes/grade"],
+ "made": { "templates": [], "plugins": [] },
+ "source": ["reference: the mean colour of 24 x 2 bins across and down the slant (linear RGB), calibrated against the capture; no pixels of the image are used"],
+ "gaps": [
+  { "tag": "drag-seam-folds", "need": "the seams are thick S-folds with rainbow lips that bend the streaks round them; the drag's tears give a dark zigzag crack with a thin lip and fold (wobble, crack, lip, fold), so the seams read as cracks, not folds", "points": 6 },
+  { "tag": "colour-placement", "need": "partly met here by a measured table across the slant (region 0.314 -> 0.374); the rest is the mean of saturated streaks of different hues, which a per-bin mean cannot hold: a table of hue shares per bin (olive, teal, blue, purple) for the palette to draw from would keep both the place and the saturation", "points": 4 },
+  { "tag": "streak-softness", "need": "the reference's streaks are broad and smooth with white grain over them; ours stay stringy under a mono silver grain that throws dark speckle as well as white", "points": 3 }
+ ],
+ "what_helped": "The slant makes colour placement nearly one-dimensional: x0 = x + 0.27 y is constant along a streak, so the reference's mean colour in 24 bins across x0 (by 2 bands down) is the colour field the streaks carry; the dot palette rule reads it from a function-scope array built from 48 vec3 params (an inline rule may index its own local array, never a uniform vector), bilinearly. Calibrating the table per bin and channel against the capture (table *= reference / ours) took two passes and fixed the level the dot coverage, the drag and the grain take off. A denser band of smaller dots with fewer accents reads closer to the reference's clumped teal-and-yellow band.",
+ "what_misled": "Lightening the silver grain to make the colour read saturated cost the grain and detail metrics (0.785 -> 0.700): the reference's grain is strong (0.106), only white rather than white and dark. The table alone holds the region means but not the saturation, since a bin's mean of olive, teal and purple streaks is grey; the grade's saturation does part of the rest.",
+ "notes": "Rounds (compares): template as is 0.780 / region 0.314 -> table from the reference's means 0.650 / 0.0 (too dark: dots cover only part of the field) -> calibrated 0.779 / 0.376 -> silver 0.6, saturation 1.8, band 2600 dots of 5-9 px, recalibrated 0.700 / 0.357 -> silver 0.9, saturation 1.6, band accents 0.15, recalibrated 0.785 / 0.374. Seven captures in all (two only fed the calibration). Stopped there: the seams, the remaining miss by eye, need a drag-tear feature (bend and rainbow lip), not values. No template: the look is noise-smear's and that template stays its home; the colour-table trick is in library/notes/templates/noise-smear.md. Measuring scripts: work/palette.py (init / calib), work/post.mjs, work/label.mjs, work/pair.py."
+}

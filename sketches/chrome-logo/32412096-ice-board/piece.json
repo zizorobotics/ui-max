@@ -1,0 +1,116 @@
+{
+ "name": "32412096-ice-board",
+ "ref": "arena-32412096",
+ "label": "ice letters see the board through themselves: the material marches the bent view ray on through the solid to the stone behind",
+ "source": [
+  "measured: the camera (fov 83.8, no roll) and the board's frame from the picture's two vanishing points; the tile seams' spacing and phase from the brown and blue runs along board lines (measure/camera.py, tiles.py, place.py)",
+  "measured: each letter's and cube's place on the board read through that camera (measure/layout.json, overlay.py)",
+  "the letterforms are drawn as distance functions (block D, A, N, E), not traced"
+ ],
+ "width": 704,
+ "height": 556,
+ "fps": 1,
+ "loop": 0,
+ "seed": 1,
+ "pixelated": true,
+ "background": [0, 0, 0],
+ "plugins": ["system/raymarch", "effect/ramp-dither"],
+ "camera": { "fov": 83.755, "keys": [{ "t": 0, "position": [0, 0, 0], "target": [0, 0, -1], "fov": 83.755 }] },
+ "systems": {
+  "sky": {
+   "type": "shader",
+   "blend": "opaque",
+   "fs": "file:sky.wgsl",
+   "params": {
+    "nebula": [30, 170],
+    "levels": [0.55, 0.63, 0.7, 0.75],
+    "seedSky": 3,
+    "stars": 0.955,
+    "glint": [366, 145, 9],
+    "p1": [125, 65, 18],
+    "p2": [491, 96, 13],
+    "p3": [529, 123, 27]
+   }
+  },
+  "board": {
+   "type": "raymarch",
+   "scene": "file:scene.wgsl",
+   "material": "file:ice-material.wgsl",
+   "params": {
+    "O": [0.69367, -1.35958, -0.1881],
+    "ex": [-0.81518, 0.30583, -0.49188],
+    "ey": [0.07633, 0.89855, 0.43218],
+    "ez": [0.57415, 0.31476, -0.75583],
+    "tileZ": 0.875,
+    "thick": 0.1,
+    "cham": 0.03,
+    "iceRound": 0.018,
+    "Da": [1.84, 0.38, 42, 0.6],
+    "Db": [0.16, 0, 0, 0],
+    "Aa": [2.25, 1.1, 175, 1.0],
+    "Ab": [0.2, 10, 0, 0],
+    "Na": [1.27, 1.9, 0, 0.8],
+    "Nb": [0.16, 0, 0, 0],
+    "Ea": [0.8, 3.65, 155, 0.86],
+    "Eb": [0.18, 0, 0, 0],
+    "c1": [2.74, 0.66, 75, 0.3],
+    "c2": [1.69, 1.39, 36, 0.27],
+    "c3": [0.5, 2.67, 69, 0.24],
+    "graniteScale": [10, 40],
+    "marbleScale": 2.2,
+    "eta": 0.77,
+    "trans": 0.5,
+    "iceAlbedo": [0.55, 0.92, 1.4],
+    "iceTint": [0.7, 0.85, 1.1],
+    "seeLight": 0.75,
+    "spaceSeen": [0, 0, 0.02],
+    "streak": [32, 0.16, 0.9]
+   },
+   "sun": { "azimuth": 230, "elevation": 37, "intensity": 3.0, "softness": 20, "distance": 400 },
+   "ambient": [0.18, 0.2, 0.28],
+   "steps": 200,
+   "maxDist": 40,
+   "epsilon": 0.0008,
+   "stepScale": 0.9,
+   "aoDistance": 0.15,
+   "shadowBias": 0.004,
+   "background": "transparent"
+  },
+  "sigShade": {
+   "type": "strokes",
+   "color": "#906040",
+   "join": "round",
+   "cap": "round",
+   "width": 2.2,
+   "paths": [
+    [[22, 431], [22, 447]], [[22, 431], [27, 431], [29, 434], [27, 438], [23, 438]], [[25, 439], [30, 447]],
+    [[33, 442], [35, 447], [38, 441]], [[44, 441], [41, 443], [42, 447], [46, 446], [47, 442], [44, 441]]
+   ]
+  },
+  "sig": {
+   "type": "strokes",
+   "color": "#80a0c0",
+   "join": "round",
+   "cap": "round",
+   "width": 1.6,
+   "paths": [
+    [[21, 430], [21, 445]], [[21, 430], [26, 430], [28, 433], [26, 437], [22, 437]], [[24, 438], [28, 445]],
+    [[32, 441], [34, 446], [37, 440]], [[43, 440], [40, 442], [41, 446], [45, 445], [46, 441], [43, 440]]
+   ]
+  }
+ },
+ "post": [
+  ["rampDither", {
+   "ramps": [
+    ["#000000", "#000030", "#000040", "#202050", "#203060"],
+    ["#405060", "#406080", "#507090", "#6080a0", "#7090b0", "#80a0c0", "#90b0d0", "#a0c0e0", "#b0d0f0", "#c0e0f0", "#d0e0f0"],
+    ["#302010", "#503010", "#704020", "#906040", "#a07050", "#b09070", "#c0a090"],
+    ["#000000", "#303030", "#404040"],
+    ["#b0b0b0", "#f0f0f0"]
+   ],
+   "dither": "bayer2",
+   "cell": 2
+  }]
+ ],
+ "display": { "flat": true }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "arena-2601514",
+ "lane": "scan-relief",
+ "bot": "scan-relief-2",
+ "piece": "sketches/score-diagram/2601514-phobos-net",
+ "label": "a crater field as a height layer (four power-law scales of soft, elongated bowls and banded grooves) under relief, cut by a traced net",
+ "predicted": { "verdict": "close", "expected": 63 },
+ "reached": { "by_eye": 61, "compare": { "overall": 0.889, "region": 0.772 } },
+ "rounds": 8,
+ "minutes": 20,
+ "searches": [
+  { "q": "a cratered moon's relief map unfolded into a cut-and-fold net with lettered edges", "found": ["passes/gradientMap", "passes/relief", "templates/lace-relief", "systems/shape", "templates/line-printer-map"], "note": "relief is there; no crater field, no net" },
+  { "q": "crater height field shaded by a raking light, grey gradient map", "found": ["passes/gradientMap", "fields/gradient", "passes/relief", "templates/lace-relief", "plugins/system/raymarch"], "note": "nothing writes craters: an inline height shader" },
+  { "q": "trace a region outline into polygon points, graticule arcs rays about a pole", "found": ["generators/rays", "generators/polygon", "templates/ring-wave", "templates/tide-arrows", "systems/shape"], "note": "no outline tracer (the verdict's tone-trace gap): measure/net.py; the graticule's lines through tools/trace.py --dark" }
+ ],
+ "reused": ["passes/relief", "systems/shader", "systems/finish", "systems/shape (polygon mask, circles)", "systems/strokes (svg paths)", "systems/glyphs", "tools/trace.py (flat-editorial-1's tracer)", "tools/hand.py rdp", "passes/blur"],
+ "made": { "templates": ["crater-net"], "plugins": [] },
+ "source": [
+  "reference: the net outline (traced, measure/net.py), its red and orange edge runs, the corner, notch and pin dots and the label boxes",
+  "reference: the black graticule and the magenta route, traced to centre lines (tools/trace.py --dark)"
+ ],
+ "gaps": [
+  { "tag": "map-data", "need": "Phobos's own relief (its craters, the striated middle, the bright plains): generic craters stand in", "points": 12 },
+  { "tag": "crater-field", "need": "now an inline height shader (craters.wgsl in recipes/score-diagram/crater-net); as a generator it would take counts per scale, a size law, rim and ejecta, elongation, grooves", "points": 3 },
+  { "tag": "tone-trace", "need": "an outline tracer for a flat region with its edge colours (measure/net.py does it: largest non-white region, Moore trace, RDP, colour runs); worth a tool", "points": 3 }
+ ],
+ "what_helped": "Tracing instead of placing: the outline (14 334 boundary px to 1 253 points), the edge runs by the colour just inside the outline (red outer cut, orange inner fold), the graticule and the route through tools/trace.py --dark on colour masks, the dots from blob detection, the letters on their ink boxes. The relief pass on a height layer: soft bowls (no kink at the rim) lit from the bottom right read as the poster's soft bumps.",
+ "what_misled": "The template sketch.js (sketches/_template) imports '../../lib/...': a piece in sketches/<family>/<id>/ needs '../../../lib/...' (my first capture timed out on the 404; recipes.mjs new writes the right depth, a hand copy does not). Craters with a d^2 - 1 bowl read as flat discs with a hard rim; a brighter albedo (#b2) made the net too light (region 0.63); strong swells (30) made big dark patches. The green 'm.' letters measured as blobs the size of the pins (r 23 against 24.5): filter by size.",
+ "notes": "Still image, captured at --frames 0 at full size (2369 x 3145, 14 ms a frame). Rounds: 0.801 (graticule broken by the length filter, grooves one diagonal, too smooth) -> 0.836 (lamp turned, roughness) -> 0.883 (graticule threshold 88, bigger craters) -> 0.874 (albedo too light) -> 0.900 / 0.769 -> 0.876 (soft bowls, strong swells) -> 0.889 / 0.772 -> 0.870 (fewer big craters, lighter): round 7 restored and confirmed by one verification capture past the 8-round box. By eye: the poster's layout is near exact (borrowed geometry, so the score is not a process score; with placed geometry it would be ~40), the moon is a generic crater field: right kind, wrong surface (no striated middle, craters too uniform and dark-sided), the scale bar and the S are approximate."
+}

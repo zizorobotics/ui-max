@@ -26,7 +26,7 @@
     "flat editorial"
    ],
    "verdict": "now",
-   "expected": 85.0,
+   "expected": 85,
    "confidence": "medium",
    "level": "values",
    "what": "About fifteen concentric black half rings on white, ~13 px bands split by white hairlines; aligned they make a solid semicircle, then each turns at its own speed and they scatter into a broken target before closing up again.",
@@ -59,7 +59,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "medium",
    "level": "foundation",
    "what": "A winking Mickey Mouse head on a tube built from hundreds of stacked white outlines with black edges, like a slinky, looping into a cursive knot in front of a black square and a flat black mouse-ear silhouette of the same path.",
@@ -95,7 +95,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 52.0,
+   "expected": 52,
    "confidence": "medium",
    "level": "foundation",
    "what": "A scanned journal figure in three panels: (a) two dark halftone photographs, a cafe-wall of offset black and grey tiles and a wall of staggered white tiles with a small sign; (b) two equal vertical lines, one with arrowheads, one with forks; (c) two stippled blocks on a baseline, one capped by an empty box.",
@@ -132,7 +132,7 @@
     "1-bit & stipple"
    ],
    "verdict": "now",
-   "expected": 78.0,
+   "expected": 78,
    "confidence": "medium",
    "level": "foundation",
    "what": "A square filled edge to edge with ~130 vertical black lines on white, 2-3 px wide; in patches the lines kink sideways, pinch together and split apart like wood grain, rippling as the field drifts.",
@@ -144,6 +144,7 @@
     "display: flat, dither 0"
    ],
    "start_from": [
+    "half-ring-turns",
     "letters-yep-okay"
    ],
    "missing": [
@@ -152,7 +153,7 @@
    "blocker": null,
    "verdict_file": "research/feasibility/items/arena-205264.json",
    "notes": "Trace: 14 frames at 100 ms (no loop found), hard edges, parallel 0.99 at 91 deg, strokes ~2 px (p10 1, p90 4: pinched and merged lines), motion a slow translate of the field (-3, -3 px a frame). Warp without a layer warps the whole image bilinearly, so threshold after it. A shader system with step(fract((x + A * fbm(x, y, t)) / period)) is the 5-line alternative and gives exact 1-bit edges. Keep the field's x frequency high enough that lines split, not just bend.",
-   "wave": null,
+   "wave": 2,
    "order": 4
   },
   {
@@ -165,7 +166,7 @@
     "op & warp"
    ],
    "verdict": "close",
-   "expected": 76.0,
+   "expected": 76,
    "confidence": "medium",
    "level": "inline",
    "what": "About 100 thin black horizontal lines on white in a tall frame; along zigzag diagonals each line lifts into a smooth bump and hides the lines above it, so the stack reads as a rug rucked over a pipe rolling beneath it.",
@@ -176,6 +177,8 @@
     "display: flat, gamma srgb"
    ],
    "start_from": [
+    "grain-screen",
+    "half-ring-turns",
     "ring-wave"
    ],
    "missing": [
@@ -199,7 +202,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 74.0,
+   "expected": 74,
    "confidence": "medium",
    "level": "foundation",
    "what": "A charcoal and white tessellation of interlocking plus signs; in diagonal columns single crosses lift, turn a quarter and drop back into their slot while the rest holds still.",
@@ -211,6 +214,8 @@
     "display: flat, gamma srgb (soft 0.7 px edges)"
    ],
    "start_from": [
+    "grain-screen",
+    "half-ring-turns",
     "kunst-tunnels"
    ],
    "missing": [
@@ -234,7 +239,7 @@
     "1-bit & stipple"
    ],
    "verdict": "close",
-   "expected": 72.0,
+   "expected": 72,
    "confidence": "medium",
    "level": "inline",
    "what": "A ten-by-ten grid of grainy charcoal stone tiles on pale grey with a soft vignette; white wedges radiate from one wandering point near the centre and slice every tile into trapezoids; later the cuts curl into a ring and back.",
@@ -246,6 +251,7 @@
     "display: flat, gamma srgb"
    ],
    "start_from": [
+    "slat-currents",
     "kunst-tunnels"
    ],
    "missing": [
@@ -268,7 +274,7 @@
     "op & warp"
    ],
    "verdict": "close",
-   "expected": 66.0,
+   "expected": 66,
    "confidence": "medium",
    "level": "foundation",
    "what": "A square grid of ~20 columns by ~50 rows of small outlined rectangles, black line on white like window slats; each slat tilts by its own angle and the tilts form diagonal currents that roll through the grid.",
@@ -288,7 +294,7 @@
    "blocker": "the exact flow cannot be recovered: tilts follow a guessed noise field, so the currents sit in different places",
    "verdict_file": "research/feasibility/items/arena-2185654.json",
    "notes": "Trace: 100 frames at 40 ms, loops (99), hard edges, strokes ~2.1 px, a regular 8.9 px vertical period (the rows). Formulas have noise(x, y, z), mod and floor, so one strokes system with one each.rotate formula carries the whole grid; for a seamless loop move the noise along a circle in phase. Some slats flip past vertical: allow angles beyond +-90 deg. Slats keep their grid centres; nothing translates.",
-   "wave": null,
+   "wave": 2,
    "order": 8
   },
   {
@@ -301,7 +307,7 @@
     "op & warp"
    ],
    "verdict": "close",
-   "expected": 64.0,
+   "expected": 64,
    "confidence": "low",
    "level": "inline",
    "what": "A room drawn only as black graph-paper grid on white in one-point perspective: floor, ceiling and left wall recede to a small gridded back wall, and a flat near wall of large squares fills the right half; the near wall sweeps across as the view moves.",
@@ -311,7 +317,10 @@
     "drivers: keys on the camera's x (the pan) and the near panel's offset",
     "display: flat"
    ],
-   "start_from": [],
+   "start_from": [
+    "grain-screen",
+    "half-ring-turns"
+   ],
    "missing": [
     "world-width-strokes",
     "analysis-false-staves"
@@ -333,7 +342,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 64.0,
+   "expected": 64,
    "confidence": "medium",
    "level": "foundation",
    "what": "A Japanese festival poster: a patchwork of ~25 overlapping rectangles, each a crop of black rays from a centre off the tile over pink, orange, red, purple or ochre; one small square holds a burst's centre, one tall tile is blue sky with airbrushed clouds; a black band below carries the festival's Japanese text.",
@@ -371,7 +380,7 @@
     "1-bit & stipple"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "medium",
    "level": "inline",
    "what": "1-bit animation: diagonal black and white stripes fill the frame; a large rounded figure in the centre and a band along the bottom switch to vertical stripes, edged by white crackle that flickers between frames.",
@@ -382,6 +391,8 @@
     "display: flat, tonemap none, dither 0"
    ],
    "start_from": [
+    "grain-screen",
+    "half-ring-turns",
     "lambeaux-scatter"
    ],
    "missing": [
@@ -405,7 +416,7 @@
     "noir line"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "medium",
    "level": "inline",
    "what": "A trefoil knot as a thick black tube with two or three white stripes running along its length, turning in front of thin horizontal white lines on black that stop at the knot's edge and show again through its loops.",
@@ -417,6 +428,7 @@
     "camera: a slow tumble (keys on rotation); display flat"
    ],
    "start_from": [
+    "stamp-tube",
     "ring-wave"
    ],
    "missing": [
@@ -426,7 +438,7 @@
    "blocker": "no document system draws a tube along a curve; the surface stripes need a frame along the knot written in code",
    "verdict_file": "research/feasibility/items/arena-549724.json",
    "notes": "Trace: 20 frames at 30 ms (no loop found: a short excerpt), hard edges, strokes ~1.3 px, background lines horizontal ~12 px apart with slight ripples. The tube is pure black on black: only its surface lines and the gap in the background lines draw it, so occlusion is the whole effect. A shader system raymarching the tube (distance to the sampled knot curve, stripes by the angle around it) is the single-system alternative.",
-   "wave": null,
+   "wave": 2,
    "order": 12
   },
   {
@@ -439,7 +451,7 @@
     "op & warp"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "medium",
    "level": "inline",
    "what": "One thin black closed line on white that grows from a small circle into a disc nearly filling the frame, buckled into radial fingers at the rim and a maze of wiggles inside, never crossing itself.",
@@ -449,7 +461,10 @@
     "strokes: the loop as one closed path (or dots at the nodes for the beaded look), set every frame with a rebuild",
     "display: flat"
    ],
-   "start_from": [],
+   "start_from": [
+    "grain-screen",
+    "half-ring-turns"
+   ],
    "missing": [
     "differential-growth"
    ],
@@ -470,7 +485,7 @@
     "1-bit & stipple"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "medium",
    "level": "inline",
    "what": "A wide band of ~25 horizontal charcoal lines on off-white; each line swells into beads and thins to a hair and rises and falls in waves, so dark and light patches drift across the band like a line-screen print bent like cloth.",
@@ -481,7 +496,9 @@
     "post: hatch with direction '@phase', field 'phase', spacing ~10 px, ink #333, paper #f7f7f7 (lines swell with darkness)",
     "display: flat"
    ],
-   "start_from": [],
+   "start_from": [
+    "slat-currents"
+   ],
    "missing": [
     "tone-field-recovery"
    ],
@@ -502,7 +519,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "medium",
    "level": "inline",
    "what": "Screen recording of a type generator: HERE TODAY. GONE TOMORROW. repeated in ~22 rows on red, yellow, blue and white bands, mirrored top to bottom; in every letter-wide column the row heights swell and pinch along one wave, so letters stretch tall or squash to slivers in a staircase; slider panels at left and a SPACE TYPE GENERATOR box bottom right.",
@@ -540,7 +557,7 @@
     "colour bloom"
    ],
    "verdict": "close",
-   "expected": 58.0,
+   "expected": 58,
    "confidence": "low",
    "level": "inline",
    "what": "On white, a round tangle of dozens of looping ribbons, each built from hundreds of thin square outlines stamped along a path and turning in 3D, shifting between coral red, mustard, teal and magenta, each ending in one solid square.",
@@ -572,7 +589,7 @@
     "toner & grit"
    ],
    "verdict": "partly",
-   "expected": 52.0,
+   "expected": 52,
    "confidence": "medium",
    "level": "inline",
    "what": "A photocopied, hand-painted disk sleeve net: MAIL MADNESS in painted capitals crossed by wavy vertical bands that flip each letter black to white, tangled-line doodles in the corners; below, overlapping circles whose overlaps alternate black and white; a black band with a jagged edge, doodled cats and a face in the margin, dotted fold lines and German folding instructions turned on their side.",
@@ -612,7 +629,7 @@
     "toner & grit"
    ],
    "verdict": "partly",
-   "expected": 50.0,
+   "expected": 50,
    "confidence": "low",
    "level": "foundation",
    "what": "Bruno Munari's Xerografia cover: a photocopy of a perforated dot screen and a pleated striped sheet folded into four zigzag peaks, with white smears where the sheet lifted off the glass; heavy black XEROGRAFIA, a subtitle, a blue ink note dated 1970 and a blue owner's stamp.",
@@ -652,7 +669,7 @@
     "type as matter"
    ],
    "verdict": "partly",
-   "expected": 50.0,
+   "expected": 50,
    "confidence": "low",
    "level": "inline",
    "what": "Screen recording of a type tool on a red desktop: slider panels (font size, weight, shear, x-height, margins) edit a square canvas where a blocky $ sits inside ~10 concentric chamfered outlines that fill the square; the bands switch from black and white to a grey ramp.",
@@ -689,7 +706,7 @@
     "toner & grit"
    ],
    "verdict": "partly",
-   "expected": 48.0,
+   "expected": 48,
    "confidence": "medium",
    "level": "foundation",
    "what": "Anni Albers' rug study: a rectangle packed with looping cords, each a white band striped lengthwise with three black lines, crossing over and under one another, flat orange-red in every gap, ragged photostat edges, pencil notes below.",
@@ -724,7 +741,7 @@
     "signal & glitch"
    ],
    "verdict": "partly",
-   "expected": 45.0,
+   "expected": 45,
    "confidence": "low",
    "level": "inline",
    "what": "A pixel render, pale cyan on black: rows of short dashes and bracket-shaped glyphs bend into one large wave around a black hollow; bottom right the rows run into a right-angled maze of small square boxes and corridors; thin yellow and green lines thread through.",
@@ -735,7 +752,9 @@
     "post: pixelScale ~3 (exact blocks), then a 0.6 px blur for the jpeg's softness",
     "display: flat"
    ],
-   "start_from": [],
+   "start_from": [
+    "slat-currents"
+   ],
    "missing": [
     "ascii-field-glyphs",
     "maze-transcription"
@@ -746,5 +765,94 @@
    "wave": null,
    "order": 21
   }
+ ],
+ "shifts": [
+  {
+   "shift": 1,
+   "bot": "op-warp-1",
+   "report": "research/build/reports/op-warp-1.md",
+   "references": [
+    {
+     "id": "arena-1160619",
+     "by_eye": 97,
+     "expected": 85,
+     "compare": 0.942,
+     "label": "ring i turns i + 1 times a loop under one sine ease (one rotate formula), and a gif-palette snap: the export's 16 greys crush the antialiasing"
+    },
+    {
+     "id": "arena-1205215",
+     "by_eye": 66,
+     "expected": 52,
+     "compare": 0.938,
+     "label": "nothing new to the library: the cafe wall as measured tile rows, and a photo layer laid on the page with print grain that scales with tone (inline)"
+    },
+    {
+     "id": "arena-35125526",
+     "by_eye": 63,
+     "expected": 62,
+     "compare": 0.786,
+     "label": "system/stamp (new plugin): one outline pressed every 8 px along a drawn spine, each copy over the last, so the line becomes a tube"
+    }
+   ],
+   "templates": [
+    "half-ring-turns",
+    "stamp-tube",
+    "cafe-wall-figure"
+   ],
+   "plugins": [
+    "system/stamp"
+   ],
+   "notes": [
+    "library/notes/generators/rings.md"
+   ],
+   "lessons": "Ring i turns i + 1 times a loop under one sine ease, one rotate formula, the gif's 16 greys snapped (half-ring-turns, 97); one outline pressed every 8 px along a drawn spine (stamp-tube, system/stamp); an instances lattice combed by a curl flow with ssao (glossy-lattice-cube); strokes waves / hatch / flow for line fields."
+  },
+  {
+   "shift": 2,
+   "bot": "op-warp-2",
+   "report": "research/build/reports/op-warp-2.md",
+   "references": [
+    {
+     "id": "arena-205264",
+     "by_eye": 64,
+     "expected": 78,
+     "compare": 0.892,
+     "label": "a line screen drawn as the level sets of x plus a drifting push (inline shader): coverage from the phase gradient keeps bends and pinches 1-bit crisp"
+    },
+    {
+     "id": "arena-2185654",
+     "by_eye": 60,
+     "expected": 66,
+     "compare": 0.916,
+     "label": "a slat turned about an axis in the picture plane, drawn as rotate + scale from one projection (long edge, area): 1000 slats, three formulas"
+    },
+    {
+     "id": "arena-549724",
+     "by_eye": 66,
+     "expected": 62,
+     "compare": 0.851,
+     "label": "system/tube (new plugin): a tube as a sweep of spheres; seen orthographically its picture is the union of discs, so one pass finds the front surface and its stripes"
+    }
+   ],
+   "templates": [
+    "grain-screen",
+    "striped-knot",
+    "slat-currents"
+   ],
+   "plugins": [
+    "system/tube"
+   ],
+   "notes": [
+    "library/notes/systems/shader.md (patch is reserved; a line screen as the level sets of a phase)",
+    "library/notes/systems/strokes.md (a path's motion is R S; a turn about an in-picture axis drawn as long edge + area; cos is even; shared edges)",
+    "library/notes/systems/shader.md (derivatives need uniform control flow: compute everywhere, mask after)"
+   ],
+   "lessons": "Measure the motion before modelling it, one line of numpy per question (frame-to-frame coherence, a best-shift search, the time spectrum per element, one tracked column): every verdict guessed the motion wrong (a field changing in place with irregular line steps, a tilt swinging once a loop without travelling, a knot holding still while its stripes roll). Fit on the CPU, capture to confirm (a union of discs against a mask chose the trefoil; texture statistics against the frames drove the screen). Even functions double frequencies: a squash by cos(theta) swinging about 0 beats at twice the loop, so give it an offset. A path's motion is R S (scale first, then turn): a turned slat is drawn as the rectangle with the same long edge and area. system/tube: a tube along a 3D path as a sweep of spheres, stripes rolling and twisting, crossings by depth. grain-screen: a line screen as level sets of x plus a drifting push, coverage from the phase gradient. A stepped capture (--frames a:b:step) is for statistics only: compare pairs our frame k with the reference's frame k. patch is a reserved WGSL word; dpdx / fwidth must sit outside pixel-dependent branches. Two below prediction (64 against 78, 60 against 66): the gif's own field and currents are not copied, only their kind."
+  }
+ ],
+ "wave2": [
+  "arena-205264",
+  "arena-2185654",
+  "arena-549724"
  ]
 }

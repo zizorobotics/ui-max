@@ -1,0 +1,21 @@
+{
+ "label": "a photocopy copied again: its photographs de-toned (blurred back to continuous tone) and printed again by collage tone at speckle 0.8-0.9, level 0.32 (at 0.5 / 0.5 a re-copy loses a third of its ink), around the letter written word for word by the writer's captured hand",
+ "source": [
+  "reference: the disc heaps and the ear block, its own photograph recovered by blurring its toner out (measure/build.py, sigma 2 px) and printed again by collage tone; the ear lent under the integrator's ruling for this batch",
+  "reference: the Chromance logo, the side credit 'DESIGN BY CHOM' and the closing arrow, traced masks (a threshold of its own pixels)",
+  "reference: the letter's hand (hands/chromance-letter.json, captured from this picture) and every word's box and baseline",
+  "not taken: the face close-up top left (a person): a stand-in, Sonia in Time's closed eye (arena-5328912)"
+ ],
+ "note": "toner & grit / process: a demoscene letter paper pasted up from photocopied close-ups around a white window, the letter handwritten in the window, the sheet photocopied again. Derived from toner-mailer with its layout re-measured (the window runs y 755-1606, rules 4 px at 752 and 1607; the template had it end at 1292). Every word of the letter is a strokes text item in hands/chromance-letter.json on its captured box and baseline at its line's cap and slant (the method of taste-rings-hands), pen 4.4 px. The disc heaps and the ear are the reference's own photograph with its toner blurred out (sigma 2) and printed again by collage tone; the region greys were matched per paste-up band (measure/regions.py). Face: a stand-in. Refuses: halftone dots, a grade, colour.",
+ "pen": 4.4,
+ "capScale": 1,
+ "pick": "typical",
+ "paper": "#ffffff",
+ "ink": "#1a1a1a",
+ "bleed": 0,
+ "blur": 0.2,
+ "faceCrop": [0.52, 0.59, 0.88, 0.795],
+ "discs": { "level": 0.32, "soft": 0.08, "contrast": 1.2, "exposure": 1, "speckle": 0.8, "grain": 2, "ink": "#1a1a1a", "paper": "#ffffff" },
+ "ear": { "level": 0.32, "soft": 0.1, "contrast": 1.0, "exposure": 0.9, "speckle": 0.9, "grain": 1.5, "ink": "#1a1a1a", "paper": "#ffffff" },
+ "face": { "level": 0.26, "soft": 0.1, "contrast": 1.4, "exposure": 0.28, "speckle": 0.9, "grain": 1.5, "ink": "#1a1a1a", "paper": "#ffffff" }
+}

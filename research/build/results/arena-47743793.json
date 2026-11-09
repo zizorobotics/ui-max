@@ -1,0 +1,42 @@
+{
+ "id": "arena-47743793",
+ "lane": "colour-bloom",
+ "bot": "colour-bloom-2",
+ "piece": "sketches/chroma-field/47743793-stick-spill",
+ "label": "stick-heap's fitter on the Day3 thumbnail; new: the white title's soft shadow, a blurred grey copy multiplied under it (a finish system), measured as a ring 2-3 px out and masked out of the fit so no pale stick explains it",
+ "predicted": { "verdict": "close", "expected": 70 },
+ "reached": {
+  "by_eye": 76,
+  "compare": { "overall": 0.895, "region": 0.786, "ink": 0.978, "cover": 0.98, "detail": 0.749, "scale": 0.99, "layout": 0.997, "palette": 0.769, "edges": 0.82, "orientation": 0.982, "colour": 0.943 }
+ },
+ "rounds": 5,
+ "minutes": 11,
+ "searches": [
+  { "q": "list --vibe \"colour bloom\" (this shift)", "found": ["templates/orb-bleed", "templates/chemigram-run", "templates/scan-clip", "systems/shape", "systems/shader"] },
+  { "q": "neon sticks swelling from a sharp tip to a round head on white", "found": ["templates/tipped-letters", "templates/thread-on-copy", "generators/text", "templates/kunst-tunnels", "templates/swelling-dots", "templates/stamp-tube"] },
+  { "q": "teardrop strokes hue shift spilled sticks white title reveals", "found": ["systems/strokes", "passes/grade", "generators/text", "templates/kunst-tunnels", "templates/four-elements", "templates/half-ring-turns"] },
+  { "q": "uneven capsule tip radius gradient fill white glyphs", "found": ["systems/glyphs", "sdf/capsule", "patterns/gradient", "fields/gradient", "passes/gradientMap", "fields/fillField", "templates/lambeaux-scatter", "passes/blur"] },
+  { "q": "show systems/finish (a lookup for the title's shadow, not a search)", "found": ["systems/finish (palm-riso, thread-on-copy: a chain on one layer blended into another)"] }
+ ],
+ "reused": ["templates/stick-heap (this shift's: capsules.py, build.py)", "systems/shape (uneven capsules, sRGB gradients, gamma srgb)", "systems/glyphs (Century Gothic stand-in)", "systems/finish (the shadow: a blurred layer multiplied in)", "display flat"],
+ "made": {
+  "templates": [],
+  "plugins": [],
+  "notes": [],
+  "tools": [
+   "recipes/chroma-field/stick-heap/shadow.py (a title's shadow ring: mean grey by distance from the letters on bare ground)",
+   "capsules.py --mask-shadow and build.py --shadow, --drop-grey, --pale (a white title's soft shadow drawn instead of fitted)"
+  ]
+ },
+ "source": [
+  "measured: every stick (ends, radii, end colours, order) fitted to the thumbnail by stick-heap/capsules.py; no pixels of the reference are drawn",
+  "measured: the title's box (the same as Day2's) and its shadow (darkest 225 on 255, 2-3 px out, gone by 5-6 px: measure/shadow.py); its face a stand-in (Century Gothic)"
+ ],
+ "gaps": [
+  { "tag": "segment-detect", "need": "what the fitter still misses: a few sticks seen only in pieces, and pale leftovers under the title where the shadow was (two dropped by a rule, one or two remain)", "points": 3 },
+  { "tag": "typeface-missing", "need": "the title's rounded geometric face; Century Gothic stands in", "points": 2 }
+ ],
+ "what_helped": "The template from reference 2 did it: the same fitter on the Day3 thumbnail gave 0.876 on its first run and 0.890 after one --init pass, with no stick placed by hand; the two fits ran in parallel on the CPU while reference 2 was still being captured. Looking at the leftovers under the title named the one real difference between the two thumbnails: the white title on white is readable only through a soft grey shadow (measured off bare ground: 225 at 2-3 px from the letters, 250 by 5-6 px), which the fitter had been explaining with pale sticks.",
+ "what_misled": "The verdict's 'a white title shows only where it crosses the sticks': it shows everywhere, through its shadow. The fitter's pale sticks under the title looked like real sticks until the shadow was measured. compare's softening hint again (blur ~0.5) went against scale; no blur kept. The palette metric stays near 0.77 for every round (it is the k-means one that flips; colour and region moved instead). One shell-guard refusal: a command whose quoted grep pattern read as a path (C:/note); not retried, its copy step done with Read and Edit.",
+ "notes": "Rounds: 1 the first fit, 53 sticks (0.876, region 0.747); 2 --init: 3 pruned, 12 more, 3 passes (0.890); 3 the title's shadow drawn and one grey stick dropped (0.888); 4 refit with the shadow masked out of the fit (0.896, region 0.785); 5 two more pale sticks under the title dropped (0.895, region 0.786), kept as the cleaner by eye. By eye 76: the heap is the thumbnail's, stick by stick, with sharp tips, round heads and the hue shifts, and the title reads through its shadow as in the original; a few sticks in the crowded middle and the pale leftovers under '2020: Day3' differ, and the face is a stand-in. Clock: 19:18:30 to 19:29:26 (its first six minutes beside reference 2's last rounds). No template: the same look as stick-heap (one per look); its tools grew instead."
+}

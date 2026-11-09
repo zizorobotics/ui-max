@@ -1,0 +1,31 @@
+{
+ "id": "arena-2185654",
+ "lane": "op-warp",
+ "bot": "op-warp-2",
+ "piece": "sketches/line-geometry/2185654-slat-currents",
+ "label": "a slat turned about an axis in the picture plane, drawn as rotate + scale from one projection (long edge, area): 1000 slats, three formulas",
+ "predicted": { "verdict": "close", "expected": 66 },
+ "reached": {
+  "by_eye": 60,
+  "compare": { "overall": 0.916, "motion": 0.837, "ink": 0.991, "detail": 0.983, "edges": 0.938, "orientation": 0.882, "strokes": 0.888, "palette": 0.948, "layout": 0.962, "region": 0.808 }
+ },
+ "rounds": 8,
+ "minutes": 15,
+ "searches": [
+  { "q": "grid of outlined rectangles turning like window slats", "found": ["generators/grid", "plugins/system/mark-grid", "templates/kunst-tunnels", "templates/window-trails", "templates/tower-screen"] },
+  { "q": "each copy rotated by a noise field per cell grid currents", "found": ["passes/copyGeneration", "templates/weave-field", "templates/noise-smear", "plugins/system/mark-grid", "generators/grid"] },
+  { "q": "rotate per path formula col row mod floor strokes each", "found": ["systems/strokes", "templates/ring-wave", "templates/tide-arrows", "templates/half-ring-turns", "generators/rings"] },
+  { "q": "mark grid one mark per cell", "found": ["plugins/system/mark-grid (refuses marks that differ per cell in angle)", "templates/dash-alphabet", "templates/star-specimen", "generators/grid"] }
+ ],
+ "reused": ["systems/strokes (1000 closed paths, per-path each.rotate and each.scale formulas, the formula language's noise / atan2 / mod / floor)", "templates/ring-wave (one strokes system, formulas over i)", "templates/half-ring-turns (the gif-palette snap shader, with this gif's five values)"],
+ "made": { "templates": ["slat-currents"], "plugins": [], "notes": ["library/notes/systems/strokes.md (a path's motion is R S; a turn about an in-picture axis drawn as long edge + area; cos is even; shared edges)"] },
+ "source": ["reference: the grid (20 x 50 slats, 22.95 x 8.98 px from x 20.5, y 25.5) read off the frames' mean profiles"],
+ "gaps": [
+  { "tag": "local-motion-map", "need": "the currents in the gif's own places: per-slat tilt and squash measured per frame and fitted to 3-4 harmonics a loop would go in per tables (7 numbers a slat a quantity); not done in the box", "points": 12 },
+  { "tag": "shape-per-copy-motion", "need": "a path's motion is R S (rotate after scale), so a slat turned about an in-plane axis (a shear) is approximated by the rectangle with the same long edge and area; an each.matrix (a 2 x 2 per path) would draw it exactly", "points": 3 },
+  { "tag": "slat-lean-without-squash", "need": "the gif's slats often lean while keeping their height; the axis model ties lean to flattening (a separate in-plane field would fix it, one more round)", "points": 5 }
+ ],
+ "what_helped": "The grid from the frames' mean profiles (21 column edges, 51 row edges: 22.95 x 8.98 px; the resting edges as 2 px pairs, so slats inset 0.5 px); the tilt field measured at every slat centre for all 100 frames (structure tensor): it does not travel (best shift 0, 0), it swings mostly once a loop (harmonics 1 : 0.46 : 0.16), and its correlation length is ~25 px; statistics scripts against the same moments (ink, tilt percentiles, lean shares, lag-1 correlation, tilt speed, harmonics) moved one number a round; the formula language's noise() and atan2, which carry the whole projection per path.",
+ "what_misled": "The verdict's 'each slat tilts by its own angle' (in-plane rotate alone) misses that slats also narrow, flatten and collapse to lines; '~2 px pens' (1.2 px, with neighbours' edges side by side making the 2 px). My own first model swung theta about 0: cos is even, so the squash beat at twice the loop and motion fell to 0.64 until a static offset per slat brought harmonic 1 back.",
+ "notes": "100 frames at 40 ms, a seamless loop: captured 0:100 at 25 fps (100 frames, under the cap) for the last four rounds; the first four used 0:100:10 for statistics only. measure/: frames.py, cells.py (grid), tilt.py (tilt field, harmonics), tiltcmp.py, motioncmp.py, zoom8.py, side.py, setp.mjs, to_recipe.py; build.py writes piece.json (keeps tuned params)."
+}

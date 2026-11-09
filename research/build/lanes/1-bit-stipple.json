@@ -26,7 +26,7 @@
     "type as matter"
    ],
    "verdict": "now",
-   "expected": 90.0,
+   "expected": 90,
    "confidence": "medium",
    "level": "values",
    "what": "a demoscene pixel logo, 'SNORK' in tall melting light-grey letters on black, one colour only, folds and drips cut as thin black slits, the lower third empty (640 x 512, Amiga screen)",
@@ -60,7 +60,7 @@
     "colour bloom"
    ],
    "verdict": "close",
-   "expected": 64.0,
+   "expected": 64,
    "confidence": "low",
    "level": "inline",
    "what": "a fixed fine lattice of tiny pixel crosses over churning blotches of red, green, blue, ochre and pink; the whole field swings from mottled to ochre and back while the weave never moves (25 frames, 80 ms)",
@@ -93,7 +93,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 58.0,
+   "expected": 58,
    "confidence": "low",
    "level": "inline",
    "what": "a 19th-century engraving of a bison, head down; copies of it are pulled upward into tall hatched peaks, overlapping side by side, until the animal is a jagged ridge with heads and hooves along the bottom (306 frames, 25 fps)",
@@ -128,7 +128,7 @@
     "chrome & bevel"
    ],
    "verdict": "now",
-   "expected": 88.0,
+   "expected": 88,
    "confidence": "medium",
    "level": "values",
    "what": "a 1-bit game title screen: a spiky extruded logo with dithered faces over a nebula of ordered-dither clouds, ridged metal pipes and bullet-tipped pillars, a riveted 'START GAME' button, 'ZiNGOT' and 'www.zingot.com' below",
@@ -160,7 +160,7 @@
     "1-bit & stipple"
    ],
    "verdict": "now",
-   "expected": 86.0,
+   "expected": 86,
    "confidence": "high",
    "level": "recipe",
    "what": "a chunky 8x8-Bayer-dithered torus turning once about its vertical axis, black on putty grey, 54 frames",
@@ -181,7 +181,7 @@
    "blocker": null,
    "verdict_file": "research/feasibility/items/arena-14871647.json",
    "notes": "This is the dither-ring recipe's own reference (verified 0.865; region 0.70). Reuse it as is; tune only the light vector and the start phase against frames 1, 7 and 14 (the slit). Keep display tonemap none and dither 0; drop the blur for a pure two-colour gif.",
-   "wave": null,
+   "wave": 2,
    "order": 5
   },
   {
@@ -194,7 +194,7 @@
     "1-bit & stipple"
    ],
    "verdict": "now",
-   "expected": 84.0,
+   "expected": 84,
    "confidence": "medium",
    "level": "foundation",
    "what": "a thick ring of near-black 1 px specks on pale grey with soft grainy edges; one arc of it thins to a loose spray and that thin arc travels round until the ring closes, then opens again (17 frames, 100 ms)",
@@ -214,7 +214,7 @@
    "blocker": null,
    "verdict_file": "research/feasibility/items/arena-5966399.json",
    "notes": "Calibration trio item. Trace: exact two colours #e8e8e8 / #171717, hard 0.8 px edges, 17 frames at 100 ms, pulse. Grain is white noise (clumps), not blue noise: try random first. If the reference's specks hold still between frames, use animate 0.",
-   "wave": null,
+   "wave": 2,
    "order": 6
   },
   {
@@ -228,7 +228,7 @@
     "op & warp"
    ],
    "verdict": "now",
-   "expected": 82.0,
+   "expected": 82,
    "confidence": "medium",
    "level": "foundation",
    "what": "a photo of Struycken's Computerstructuur 4A: a ~52 x 52 grid of black and white cells, white dashes in black at left, a lattice of single black squares at right, diagonal stair-steps between",
@@ -239,6 +239,10 @@
     "display flat"
    ],
    "start_from": [
+    "bayer-torus",
+    "speck-ring",
+    "bison-ridge",
+    "weave-field",
     "house-props-doc"
    ],
    "missing": [
@@ -261,7 +265,7 @@
     "1-bit & stipple"
    ],
    "verdict": "now",
-   "expected": 82.0,
+   "expected": 82,
    "confidence": "medium",
    "level": "foundation",
    "what": "about 1,100 fixed black dots scattered evenly on light grey; a ring wave from the centre swells them into overlapping discs until black floods the frame, then a white hole opens at the centre and spreads (64 frames, 30 ms)",
@@ -278,7 +282,7 @@
    "blocker": null,
    "verdict_file": "research/feasibility/items/arena-250298.json",
    "notes": "Trace: 64 frames at 33 fps, loop 63, pulse +-91 %, two tones #f0f0f0 / #202020 with anti-aliased edges, ~1,115 dots, median 5 px. Stipple drops dots whose rank beats the darkness; gamma 0 (pow(d, 0) = 1) keeps all of them and lets size alone follow the wave. Dot positions will differ (seeded), which the eye forgives. Alternatively strokes dots with x, y in a per table and a width formula.",
-   "wave": null,
+   "wave": 2,
    "order": 8
   },
   {
@@ -292,7 +296,7 @@
     "paper & ink"
    ],
    "verdict": "now",
-   "expected": 80.0,
+   "expected": 80,
    "confidence": "medium",
    "level": "foundation",
    "what": "a scanned journal figure: an isometric folded corner whose two outer faces are ruled into eight boards, one inner face in fine vertical hatching with a black wedge at its foot, and a four-line serif caption",
@@ -327,7 +331,7 @@
     "1-bit & stipple"
    ],
    "verdict": "now",
-   "expected": 80.0,
+   "expected": 80,
    "confidence": "medium",
    "level": "foundation",
    "what": "a grey photo of the head of Michelangelo's David being error-diffused to 1 bit top to bottom: a hard line sweeps down, specks above, the untouched photo below, then the frame holds dithered (25 frames, 150 ms, first and last held 300 ms)",
@@ -340,6 +344,10 @@
     "display tonemap none, dither 0"
    ],
    "start_from": [
+    "bayer-torus",
+    "speck-ring",
+    "bison-ridge",
+    "weave-field",
     "dither-ring"
    ],
    "missing": [
@@ -362,7 +370,7 @@
     "1-bit & stipple"
    ],
    "verdict": "now",
-   "expected": 80.0,
+   "expected": 80,
    "confidence": "medium",
    "level": "foundation",
    "what": "a yin-yang with no S-curve: a black-outlined disc screened by a halftone running diagonally from solid black at left to white at right, keeping only the white dot top left and the black dot bottom right",
@@ -394,7 +402,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 72.0,
+   "expected": 72,
    "confidence": "medium",
    "level": "foundation",
    "what": "a Labanotation sheet: two framed blocks of three rows x 15 columns, each column a flag or notched block, a tall bar and a split diamond, filled solid, hatched or dotted, under two lines of mono capitals",
@@ -429,7 +437,7 @@
     "pixel craft"
    ],
    "verdict": "close",
-   "expected": 72.0,
+   "expected": 72,
    "confidence": "medium",
    "level": "inline",
    "what": "the Return of the Obra Dinn title screen in 1 bit on a 2 px grid: a full moon over bands of ordered-dither cloud brightening toward the horizon, 'Return of the' in white and 'Obra Dinn' in black blackletter, a small ship on the horizon over a black sea split by a column of flickering white reflection streaks (120 frames, 10 fps)",
@@ -467,7 +475,7 @@
     "signal & glitch"
    ],
    "verdict": "close",
-   "expected": 70.0,
+   "expected": 70,
    "confidence": "medium",
    "level": "foundation",
    "what": "a photo of Agnes Martin's White Flower: a dark umber square covered, inside a thin margin, by a hand-painted grid of hundreds of tiny white dashes, with faint darker and lighter patches",
@@ -501,7 +509,7 @@
     "op & warp"
    ],
    "verdict": "close",
-   "expected": 66.0,
+   "expected": 66,
    "confidence": "medium",
    "level": "foundation",
    "what": "a block of ~30 spheres stacked in a staggered lattice on black, each shaded with fine dots of blue, sky blue, orange and yellow on a regular pixel grid; as the block turns, the rows shift between offset and aligned (25 frames, 70 ms)",
@@ -514,6 +522,10 @@
     "display tonemap none, dither 0"
    ],
    "start_from": [
+    "bayer-torus",
+    "speck-ring",
+    "bison-ridge",
+    "weave-field",
     "glossy-lattice-cube",
     "dither-ring"
    ],
@@ -538,7 +550,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 66.0,
+   "expected": 66,
    "confidence": "medium",
    "level": "foundation",
    "what": "a club poster under a coarse halftone: a black silhouette of a man striding right through a tall orange-red door slab on a blue dotted field; '21.04' and 'ВЕЛЬВЕТ' across the top, 'VIRGIN PETE' and 'ALL NIGHT LONG' running up the sides, 'КОНТРОЛЬ' at the bottom in a squarish face",
@@ -576,7 +588,7 @@
     "type as matter"
    ],
    "verdict": "close",
-   "expected": 64.0,
+   "expected": 64,
    "confidence": "medium",
    "level": "inline",
    "what": "a capital Q on black built from overlapping pill-shaped stamps laid along its stroke at one fixed angle, each edged in black and filled solid white or with a coarse dot screen, so the letter reads as a ribbed lit tube",
@@ -609,7 +621,7 @@
     "type as matter"
    ],
    "verdict": "close",
-   "expected": 64.0,
+   "expected": 64,
    "confidence": "low",
    "level": "inline",
    "what": "one frame of a lettering video: condensed black capitals 'EN' cropped on white, each in a soft halo spreading left, all of it error-diffused to one ink at a coarse dot size so the halo turns into round specks and worms while some edges stay sharp",
@@ -623,6 +635,10 @@
     "display flat"
    ],
    "start_from": [
+    "bayer-torus",
+    "speck-ring",
+    "bison-ridge",
+    "weave-field",
     "telescope-copy"
    ],
    "missing": [
@@ -647,7 +663,7 @@
     "toner & grit"
    ],
    "verdict": "close",
-   "expected": 64.0,
+   "expected": 64,
    "confidence": "medium",
    "level": "inline",
    "what": "a wide 1-bit screenshot, white at the top and solid black at the bottom; between them a band of crowded round cells, outlined and speckled like foam or bubble wrap, carries the change from white to black",
@@ -657,7 +673,12 @@
     "or: the foam as a layer, then finish threshold on (ramp + foam - 0.5)",
     "display flat, onebit"
    ],
-   "start_from": [],
+   "start_from": [
+    "bayer-torus",
+    "speck-ring",
+    "bison-ridge",
+    "weave-field"
+   ],
    "missing": [
     "texture-content",
     "texture-screen"
@@ -679,7 +700,7 @@
     "dust & smoke"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "medium",
    "level": "foundation",
    "what": "a generative 1-bit still: thousands of small rectangles, solid black, outlined or striped, each turned along one swirling current, packed dense at lower left and centre and thinning to scattered chips at the top right",
@@ -691,6 +712,10 @@
     "display flat"
    ],
    "start_from": [
+    "bayer-torus",
+    "speck-ring",
+    "bison-ridge",
+    "weave-field",
     "lambeaux-scatter"
    ],
    "missing": [
@@ -715,7 +740,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "low",
    "level": "foundation",
    "what": "a diagram pair on white: '9 Layers of Letters' and '9 Layers of Sounds' in bold grotesque above two perspective cubes of small black lattice dots, where some points swell into large black balls, seen head-on as receding tubes at left and as tilted slabs at right",
@@ -750,7 +775,7 @@
     "op & warp"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "low",
    "level": "inline",
    "what": "a frame-filling lattice of tiny pixel crosses in olive, brown, red and green; a large faint oval of warmer red sits in the centre inside a darker ring, and grey-blue patches drift slowly across the top (25 frames, 80 ms)",
@@ -762,7 +787,12 @@
     "post: errorDiffuse mono 0 kernel bayer levels 2-3, or amiga with the measured palette",
     "display tonemap none"
    ],
-   "start_from": [],
+   "start_from": [
+    "bayer-torus",
+    "speck-ring",
+    "bison-ridge",
+    "weave-field"
+   ],
    "missing": [
     "weave-screen",
     "field-recovery"
@@ -784,7 +814,7 @@
     "type as matter"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "low",
    "level": "inline",
    "what": "one interlocking monogram of thick rounded strokes fitted into a rounded square on black; every stroke is an open channel with a white rim in front and inner walls shaded by fine grainy stipple from white at the rim to black in the depth",
@@ -822,7 +852,7 @@
     "type as matter"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "low",
    "level": "inline",
    "what": "a 1-bit field of fine vertical dotted lines holding a cloud of blobs and broken letters drawn in denser zigzag, diamond and horizontal-rule patterns; bold capitals 'ARS' bottom right; which fragments are readable changes every frame (25 frames, 80 ms)",
@@ -834,6 +864,10 @@
     "display flat, onebit"
    ],
    "start_from": [
+    "bayer-torus",
+    "speck-ring",
+    "bison-ridge",
+    "weave-field",
     "lambeaux-scatter"
    ],
    "missing": [
@@ -858,7 +892,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 58.0,
+   "expected": 58,
    "confidence": "low",
    "level": "foundation",
    "what": "a phone photo of a book page, 'fig 6': three dot-matrix plots, a disc of wandering dotted loops, a disc of dense radial hatched fans, and a big flower of ~16 tapered hatched petals overlapping round a ringed centre with tiny labels at the tips; two typed lines top right",
@@ -897,7 +931,7 @@
     "1-bit & stipple"
    ],
    "verdict": "partly",
-   "expected": 55.0,
+   "expected": 55,
    "confidence": "high",
    "level": "recipe",
    "what": "'Lambeaux': a dense heap of overlapping scraps on black, rectangles, spires, scribbled strokes and flat grey shapes, each filled with a different bitmap pattern, thin dashed lines shooting out to both sides; the heap is re-thrown every frame (25 frames, 80 ms)",
@@ -908,6 +942,10 @@
     "display tonemap none, dither 0"
    ],
    "start_from": [
+    "bayer-torus",
+    "speck-ring",
+    "bison-ridge",
+    "weave-field",
     "lambeaux-scatter",
     "lambeaux-shreds"
    ],
@@ -932,7 +970,7 @@
     "flat editorial"
    ],
    "verdict": "partly",
-   "expected": 52.0,
+   "expected": 52,
    "confidence": "medium",
    "level": "foundation",
    "what": "a printed postcard on pale blue-grey card: a shaggy-haired man's head as a coarse grid of black dots, a glossy yellow sine wave across his eyes, 'sceen' in square letters inside a radiating burst top right, and a yellow line plus four white lines of genres in a bold extended sans at the bottom",
@@ -970,7 +1008,7 @@
     "flat editorial"
    ],
    "verdict": "partly",
-   "expected": 52.0,
+   "expected": 52,
    "confidence": "medium",
    "level": "foundation",
    "what": "six figure-ground maps of downtown Detroit, building footprints in white on black in two rows of three dated 1916, 1950, 1960, 1969, 1994 and 2004; the solid white mass around a radial street fan thins to scattered blocks while a few large rectangles appear late",
@@ -1006,7 +1044,7 @@
     "type as matter"
    ],
    "verdict": "partly",
-   "expected": 50.0,
+   "expected": 50,
    "confidence": "low",
    "level": "inline",
    "what": "a variation sheet: 77 renderings of one white letter O on black in 11 columns and 7 rows, each built from a different module (faint dot grids, horizontal bars, stacked diamonds with an X counter, scattered squares, swollen bubbles), neighbours stepping from sparse to solid and back",
@@ -1040,7 +1078,7 @@
     "toner & grit"
    ],
    "verdict": "partly",
-   "expected": 50.0,
+   "expected": 50,
    "confidence": "medium",
    "level": "foundation",
    "what": "a scanned fold-over disk cover: top, a printer-dithered photo of a singer with open mouth and round earring under white stencil capitals 'ACTIVE' and white rounded 'Jazzgossen prv.'; bottom, upside down, 'Active Homepage', a URL, a credit line and a rough thresholded drawing of a face",
@@ -1079,7 +1117,7 @@
     "flat editorial"
    ],
    "verdict": "partly",
-   "expected": 50.0,
+   "expected": 50,
    "confidence": "medium",
    "level": "foundation",
    "what": "Weingart's Kunsthalle Basel 'Kunstkredit 1976/77' poster in black: rectangles of coarse and fine halftone (a lens-like machine part, a perspective grid with a Swiss cross, a building facade, crumpled paper, a face), black diagonal bars, screened and knocked-out grotesque type, opening hours on white strips at left, the dates white on black",
@@ -1116,7 +1154,7 @@
     "1-bit & stipple"
    ],
    "verdict": "partly",
-   "expected": 48.0,
+   "expected": 48,
    "confidence": "low",
    "level": "inline",
    "what": "a crumpled mass of hundreds of small triangles turning on a draped ground, every facet and the ground filled with fine woven 1-bit GIF textures, regular rows of facets on the left, spiky shards on the right (25 frames, 50 ms)",
@@ -1128,6 +1166,10 @@
     "display tonemap none"
    ],
    "start_from": [
+    "bayer-torus",
+    "speck-ring",
+    "bison-ridge",
+    "weave-field",
     "dither-ring",
     "lambeaux-scatter"
    ],
@@ -1152,7 +1194,7 @@
     "type as matter"
    ],
    "verdict": "partly",
-   "expected": 46.0,
+   "expected": 46,
    "confidence": "low",
    "level": "inline",
    "what": "a white band across a black-and-white street photo (towers above, legs on a zebra crossing below) holding eight black capitals, H E L O / A R O K, each built from its own repeated module (squares, blobs, diamonds, triangles, bars) that is full size inside the letter and shrinks to dots beside it",
@@ -1187,7 +1229,7 @@
     "1-bit & stipple"
    ],
    "verdict": "partly",
-   "expected": 45.0,
+   "expected": 45,
    "confidence": "low",
    "level": "inline",
    "what": "a 3D man in shirt and trousers in a default rig pose, arms angled down and out, turning on the spot as a white 1-bit figure on black; his unlit side survives only as stray white pixels fraying off the outline (30 frames, 30 ms)",
@@ -1200,6 +1242,10 @@
     "display tonemap none, dither 0"
    ],
    "start_from": [
+    "bayer-torus",
+    "speck-ring",
+    "bison-ridge",
+    "weave-field",
     "dither-ring"
    ],
    "missing": [
@@ -1223,7 +1269,7 @@
     "toner & grit"
    ],
    "verdict": "partly",
-   "expected": 44.0,
+   "expected": 44,
    "confidence": "medium",
    "level": "inline",
    "what": "a bitmap collage animation: photo fragments (a figure, a boxy screen frame, objects) each posterized into paint-program fills (crosshatch, grid, diagonal lines, stripes) with patches of grey; scenes swap and reshuffle and the ground flips between light and dark (25 frames, 80 ms)",
@@ -1235,6 +1281,10 @@
     "display flat"
    ],
    "start_from": [
+    "bayer-torus",
+    "speck-ring",
+    "bison-ridge",
+    "weave-field",
     "lambeaux-scatter",
     "toner-mailer"
    ],
@@ -1260,7 +1310,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 42.0,
+   "expected": 42,
    "confidence": "low",
    "level": "inline",
    "what": "a textbook stipple plate in motion: ink-outlined dotted spheres fall onto a stack of soft wavy slabs, the slabs press flat into dark dotted strata and the pile settles into a striped mountain (223 frames, 20 fps)",
@@ -1272,6 +1322,10 @@
     "display flat"
    ],
    "start_from": [
+    "bayer-torus",
+    "speck-ring",
+    "bison-ridge",
+    "weave-field",
     "dither-ring"
    ],
    "missing": [
@@ -1296,7 +1350,7 @@
     "pixel craft"
    ],
    "verdict": "partly",
-   "expected": 40.0,
+   "expected": 40,
    "confidence": "medium",
    "level": "foundation",
    "what": "a two-part comparison: MacPaint's fill-pattern palette and tool box above, two ink drawings of Memphis interiors (tables, chairs, cabinets on crackle, squiggle and terrazzo floors) below",
@@ -1332,7 +1386,7 @@
     "pixel craft"
    ],
    "verdict": "partly",
-   "expected": 40.0,
+   "expected": 40,
    "confidence": "medium",
    "level": "foundation",
    "what": "a dot-matrix printout of a cracker-scene magazine page: 'ILLEGAL !' in pixel blackletter on a sign carried by two running sprites, 'Raubkopierer Magazin', two columns of German game reviews with scores, bold pixel headlines 'THE LIVING DAYLIGHTS' and 'REBEL', pixel drawings of a 007 figure and a top-hatted animal, on yellowed paper with a coffee stain",
@@ -1371,7 +1425,7 @@
     "dust & smoke"
    ],
    "verdict": "not-yet",
-   "expected": 25.0,
+   "expected": 25,
    "confidence": "high",
    "level": "inline",
    "what": "a point cloud of a classical female bust with bound curls, black dots on light grey, sitting in neat columns face-on and fraying into loose scatter as the head swings to profile and back (62 frames, 70 ms)",
@@ -1403,7 +1457,7 @@
     "1-bit & stipple"
    ],
    "verdict": "not-yet",
-   "expected": 22.0,
+   "expected": 22,
    "confidence": "high",
    "level": "foundation",
    "what": "a 1-bit close-up of a snake's head, tongue out, held still while its scale markings morph from pale to dark crown to white plates in a black net (50 frames, 25 fps)",
@@ -1413,7 +1467,12 @@
     "finish: errorDiffuse floyd scale 1 tile 32 (still parts stay still) or threshold",
     "display tonemap none, dither 0"
    ],
-   "start_from": [],
+   "start_from": [
+    "bayer-torus",
+    "speck-ring",
+    "bison-ridge",
+    "weave-field"
+   ],
    "missing": [
     "photo-content",
     "texture-morph"
@@ -1423,6 +1482,92 @@
    "notes": "The trace calls it pulse and finds '5 five-line staves' in the scales: a false positive, ignore it. 1-bit exact, hard edges; per-frame change ~5 %. A stand-in reptile from noise (Voronoi scales on a head silhouette) would only carry the vibe.",
    "wave": null,
    "order": 40
+  }
+ ],
+ "wave2": [
+  "arena-14871647",
+  "arena-5966399",
+  "arena-250298"
+ ],
+ "shifts": [
+  {
+   "shift": 1,
+   "bot": "1-bit-stipple-1",
+   "report": "research/build/reports/1-bit-stipple-1.md",
+   "references": [
+    {
+     "id": "arena-2034792",
+     "by_eye": 92,
+     "expected": 58,
+     "compare": 0.981,
+     "label": "nothing is stretched: in every column the engraving above a gap falls a pixel a frame until it lands; the columns with no gap stand as the peaks"
+    },
+    {
+     "id": "arena-32412179",
+     "by_eye": 100,
+     "expected": 90,
+     "compare": 1,
+     "label": "the melting logo as a mass and its carve: silhouette runs in ink, then the 1 px fold slits cut back in paper"
+    },
+    {
+     "id": "arena-5152579",
+     "by_eye": 63,
+     "expected": 64,
+     "compare": 0.907,
+     "label": "the woven screen measured off the gif: its own 8 x 8 cell of thresholds on the 640 x 480 grid it was cut down from (effect/weave-screen)"
+    }
+   ],
+   "templates": [
+    "snork-carve",
+    "bison-ridge",
+    "weave-field"
+   ],
+   "plugins": [
+    "effect/weave-screen"
+   ],
+   "notes": [
+    "library/notes/plugins/effect/weave-screen.md"
+   ],
+   "lessons": "An animated 1-bit gif whose ink count never changes moves pixels: test that with one line of numpy before any stretch, smear or drag. errorDiffuse (every classic kernel, bit-exact), onebit, stipple on lit forms, a finish system dithering one layer, scatter tearing shreds from it; snork-carve, dither-ring, lambeaux-scatter, lambeaux-shreds."
+  },
+  {
+   "shift": 2,
+   "bot": "1-bit-stipple-2",
+   "report": "research/build/reports/1-bit-stipple-2.md",
+   "references": [
+    {
+     "id": "arena-14871647",
+     "by_eye": 90,
+     "expected": 86,
+     "compare": 0.936,
+     "label": "the gif's own screen and enlargement, measured: the 8 x 8 Bayer two cells off the engine's, a torus and light fitted to its 77 x 77 cells frame by frame, the cells enlarged by effect/pixel-upscale's export tent"
+    },
+    {
+     "id": "arena-250298",
+     "by_eye": 96,
+     "expected": 82,
+     "compare": 0.982,
+     "label": "the dots where the gif has them (1,136 read at their smallest, 41 just outside the frame read from what they ink when they swell) on one measured radius curve, a wave of 9.9 px a frame, anti-aliased as the gif is: 8 samples a pixel resolved in linear light"
+    },
+    {
+     "id": "arena-5966399",
+     "by_eye": 95,
+     "expected": 84,
+     "compare": 0.977,
+     "label": "the density said as the gif's own two factors, a ring profile by radius times a travelling dip per frame (measured), thrown through a lightly blurred white noise that holds still"
+    }
+   ],
+   "templates": [
+    "bayer-torus",
+    "speck-ring",
+    "swelling-dots"
+   ],
+   "plugins": [],
+   "notes": [
+    "library/notes/templates/dither-ring.md",
+    "library/notes/passes/errorDiffuse.md (a section)"
+   ],
+   "lessons": "Read each gif as its renderer's numbers before any look-alike: does the grain hold still (the share of ink that stays ink), which level is the ink (by share, not by name: the dark can be the commoner), what the few greys are (8 samples in linear light, an export tent, or none). bayer-torus: the gif's own 8 × 8 screen at a measured offset (errorDiffuse's bayer kernel has no offset: inline), the torus and light fitted to its 77 × 77 cells, the enlargement by effect/pixel-upscale. speck-ring: the density as a ring profile times a travelling dip, thrown through a lightly clumped white noise. swelling-dots: 1,136 dots read at their smallest, swollen by one measured wave (stipple cannot take centres). compare's strokes delta misleads on a dithered field; its palette moves with a 1 px grain's clumping."
   }
  ]
 }

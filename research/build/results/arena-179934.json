@@ -1,0 +1,27 @@
+{
+  "id": "arena-179934",
+  "lane": "flat-editorial",
+  "bot": "flat-editorial-2",
+  "piece": "sketches/editorial-poster/179934-tali-bam",
+  "label": "type sheared as data by the new effect/shear: TALI an italic by a horizontal skew, BAM! climbing by a vertical one with upright stems, one 13.28 deg angle measured off the poster",
+  "predicted": { "verdict": "close", "expected": 77 },
+  "reached": { "by_eye": 85, "compare": { "overall": 0.922, "region": 0.804, "detail": 0.981, "fg": 0.974, "layout": 0.987, "palette": 0.97, "edges": 0.933, "colour": 0.683 } },
+  "rounds": 8,
+  "minutes": 26,
+  "searches": [
+    { "q": "type sheared vertically leaning letters baseline climbing", "found": ["templates/letters-yep-okay", "templates/tipped-letters", "templates/letters-possessed", "generators/text", "passes/warp", "templates/yep-okay-warp"] },
+    { "q": "letters on a rising staircase per letter boxes knocked out of discs", "found": ["templates/palm-riso", "systems/glyphs", "templates/tipped-letters", "generators/text", "templates/letters-possessed", "templates/ring-wave"] },
+    { "q": "skew shear uv glyphs layer image system", "found": ["templates/thread-on-copy", "passes/copyGeneration", "templates/glitter-lanes", "templates/letters-yep-okay", "systems/glyphs", "systems/image", "plugins/system/raymarch", "plugins/system/stamp", "plugins/system/ribbon"] }
+  ],
+  "reused": ["systems/glyphs (box fits, grow, gamma srgb, into layers)", "systems/shape (the five discs)", "systems/finish (the shear on one layer, into another)", "systems/shader (an inline file: WGSL laying the two sheared layers on in display space)", "passes/sharpen (the export's halo)", "passes/display"],
+  "made": { "templates": ["tali-bam (with shear.wgsl in its folder)"], "plugins": ["effect/shear"], "notes": ["library/notes/systems/glyphs.md (an italic is a skew: set it upright and shear it; a box fit of an italic face straightens its slant)"] },
+  "source": [],
+  "gaps": [
+    { "tag": "type-shear", "need": "closed as a plugin: effect/shear slants a layer (or the frame) by skew [ax, ay] about an origin, the shape system's convention; checked by plugins.mjs check --gpu. The researcher's smallest addition (skew on the glyphs block and the image system) would still be tidier in the engine; arena-179932's sheared date can use the plugin today", "points": 0 },
+    { "tag": "typeface-missing", "need": "the poster's condensed grotesque and its heavy face: BAM!'s B and A (errors 26 and 30 by letter) are heavier with smaller counters than Bahnschrift, HEY's E (24) and TALI's A (25) differ in shape; Impact and Arial Narrow were measured worse for those letters", "points": 5 },
+    { "tag": "export-edges", "need": "the gif's edges are a resampled export (a 2 px ramp plus a halo to 248-255); a light sharpen gives the halo but not the grey ramp, so compare counts 2 colours where the reference has 3 (colour 0.683)", "points": 2 }
+  ],
+  "what_helped": "boxes.py line scans turned the poster's two distortions into one number each: BAM!'s tops and bottoms rise 0.235-0.238 px per px with upright stems (a vertical skew), TALI's stems lean 0.234-0.236 with level tops (a horizontal skew), the same 13.28 deg; with that, every letter's box could be unsheared by arithmetic and set upright. The per-letter error script from arena-179933 chose the faces (Arial Narrow for the M only, Segoe UI Black for the E only). The plugin gate's example capture caught a trap (a finish without into lays its result opaque).",
+  "what_misled": "The verdict's 'TALI in spaced condensed italics' suggested an italic face: Arial Narrow Bold Italic fitted to each letter's box lost its slant (a box fit stretches the glyph, so a taller box makes the italic more upright: the L leaned 0.12 against the poster's 0.236). An italic here is a skew of the upright face. The verdict also did not say TALI's letters grow (67, 89, 112, 134 px: uniform scaling with level tops), which per-letter boxes carry.",
+  "notes": "A still (one-frame gif): captured frame 0. Rounds: 1 all elements on measured boxes, TALI in Arial Narrow Bold Italic, BAM! upright in a layer read through a vertical shear in an inline shader 0.908 (region 0.729); 2 TALI upright and sheared horizontally in the same shader 0.903 / 0.773 (TALI's error fell, palette count moved); 3 a sharpen 0.3 for the export's halo 0.913; 4 BAM! grown 0.6, sharpen 0.2 0.917; 5 Arial Narrow for all sheared letters (per-letter test) 0.915; 6 Arial Narrow kept for the M only, Segoe UI Black for the E 0.921 / 0.804; 7 Impact for B, A and TALI's A (per-letter test, worse) 0.889; 8 back to round 6 0.921 / 0.804. Then the inline shear moved into the plugin effect/shear (one verification capture: 0.922, every letter's error unchanged) and the gate (plugins.mjs check effect/shear --gpu: ok, after its example got blend alpha). By eye 85: the composition, both shears, the staircases and the discs are the poster's; the stand-in faces show in BAM!'s B and A and in HEY's E. White letters of TONAL overrun their discs as on the poster (white on #f6f6f6)."
+}

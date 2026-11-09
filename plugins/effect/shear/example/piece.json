@@ -1,0 +1,13 @@
+{
+ "name": "shear-example",
+ "width": 495, "height": 360, "fps": 30, "loop": 1, "seed": 3,
+ "background": "#f6f6f6",
+ "plugins": ["effect/shear"],
+ "systems": {
+  "tali": { "type": "glyphs", "text": "TALI", "font": "condensed 700 200px Bahnschrift", "box": [60, 30, 300, 120], "letterSpacing": 60, "color": "#000000", "into": "a" },
+  "italic": { "type": "finish", "src": "@a", "blend": "alpha", "post": [["shear", { "skew": [-13.28, 0], "origin": [0, 30] }]] },
+  "bam": { "type": "glyphs", "text": "BAM!", "font": "condensed 700 200px Bahnschrift", "box": [150, 170, 420, 330], "color": "#000000", "into": "b" },
+  "climb": { "type": "finish", "src": "@b", "blend": "alpha", "post": [["shear", { "skew": [0, -13.28], "origin": [150, 0] }]] }
+ },
+ "display": { "flat": true }
+}

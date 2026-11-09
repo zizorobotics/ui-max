@@ -1,0 +1,29 @@
+{
+ "id": "arena-1513761",
+ "lane": "signal-glitch",
+ "bot": "signal-glitch-2",
+ "by": "signal-glitch-2",
+ "piece": "sketches/glitch-signal/1513761-dash-fray",
+ "label": "a terminal of dash cells on a fixed diagonal lattice (5.436 x 3.578 px, each row a quarter pitch on, sliding one pitch a loop) lit by bands whose edges are measured keys per band slot; below each band the rows come loose into spreading wavy threads",
+ "predicted": { "verdict": "close", "expected": 66 },
+ "reached": { "by_eye": 68, "compare": { "overall": 0.863, "region": 0.804, "edges": 0.904, "palette": 0.91, "detail": 0.982, "scale": 0.764, "motion": 0.841, "grain": 0.34 } },
+ "rounds": 8,
+ "minutes": 16,
+ "searches": [
+  { "q": "rows of tiny glowing dashes text mode terminal screen cells", "found": ["generators/text", "templates/tower-screen", "plugins/effect/weave-screen (a locked 8 x 8 woven screen over a colour field, not dash cells)", "templates/line-printer-map", "passes/amiga", "passes/errorDiffuse", "nothing for a dash-cell screen"] },
+  { "q": "rows come loose and fray wavy threads below a band scrolling", "found": ["templates/band-stairs", "templates/galaxy-threads", "templates/thread-on-copy", "templates/banded-wash", "systems/pixels", "nothing for loose rows"] },
+  { "q": "cell grid glyph screen pixelate dash bloom glow", "found": ["passes/bloom: used", "passes/pixelate (box or round cells, no dash shape)", "shades/glow", "plugins/effect/weave-screen", "generators/grid", "systems/glyphs", "templates/weave-field"] },
+  { "q": "node tools/library.mjs list --vibe \"signal & glitch\"", "found": ["28 entries: band-stairs, tower-screen, noise-smear, noise-drag, effect/scan-grain, the vibe's passes; none with cells or rows"] }
+ ],
+ "reused": ["systems/shader (inline WGSL with bounded loops)", "drivers keys (vec2 values per band slot, linear)", "passes/blur", "passes/bloom", "passes/gradientMap (gamma 2.2, see library/notes/passes/gradientMap.md)", "display flat"],
+ "made": { "templates": ["dash-fray"], "plugins": [] },
+ "source": ["reference: band top and bottom heights per band every 3 frames (row-profile measurement tracked into five slots), the dash lattice's pitch, phase and per-row drift, the screen rectangle; no pixels of the gif are used"],
+ "gaps": [
+  { "tag": "cell-glyph-screen", "need": "a screen of one repeated glyph cell (a dash per cell) on a measured lattice with a per-row drift: written inline here (dashAt in dash.wgsl); a finishing step that lights such cells from a layer's tone would serve the band field but not the loose threads, which leave the lattice", "points": 3 },
+  { "tag": "row-fray", "need": "rows that come loose under a band edge: inline here (frayAt: loose row m hangs at m*py + c*(m*py)^2, waves by a noise growing with depth, keeps runs of dashes by a noise); the reference's threads peel off the band's own rows with more variety (long single threads sloping, rows that break in the band's lower third)", "points": 4 },
+  { "tag": "event-transcription", "need": "a tool that tracks band edges over a gif (I wrote a row-profile threshold and a slot tracker, work/build.py); the same would serve every scrolling band reference", "points": 2 }
+ ],
+ "what_helped": "Measuring before building: the rows sit at fixed heights (a column-over-time image shows horizontal lines inside the moving bands), so the lattice is a fixed screen and only the band field moves; a parabola fit on row-profile maxima gave the row pitch 3.578 and phase (coherence 0.98); dash maxima along rows gave the pitch 5.436 and a quarter-pitch drift per row; the same rows a few frames apart showed the lattice sliding one pitch per loop. Band edges measured every 3 frames and tracked into five slots, each slot a keys driver, with slot s at t = 1 equal to slot s + 1 at t = 0: the loop closes by construction, and every per-band noise reads the band's age (slot + phase), never the slot, so the seam is clean. The region metric follows mean luma closely: means.py (mean luma, lit and dark shares against the reference) steered the tone in two rounds.",
+ "what_misled": "The verdict's 'rows ~4 px apart' and 'dash cells ~6 x 3 px' are close but the lattice is a diagonal one (each row a quarter pitch on), which the trace reports as a 5.05 px cell at -45 degrees. Rows measured in pixel indices sit half a pixel above fragment coordinates (i.pos is the pixel centre): fixing that halved the per-pixel error. A 0.5 blur over the dashes cost detail and the screen (overall 0.715); 0.25 was right. Region swung from 0.67 to 0.07 and back with the mean luma (0.17 to 0.39 against 0.274): tune the tone against the reference's mean before anything else.",
+ "notes": "Rounds: 0.709 (unlit cells and bloom too bright, gaps filled) -> 0.730 (fat dashes, region 0.35) -> 0.594 (too dark) -> 0.672 (too bright) -> 0.732 (thin dashes) -> 0.715 (row phase fixed, blur 0.5 too soft) -> 0.862 (blur 0.25, mean 0.276 vs 0.274, region 0.798) -> 0.863 (the entering band kept above the screen until it shows, sparser longer threads, a bright lip on band tops; region 0.804). By eye: the bands sit and breathe where the gif's do, the dash screen, glow and cyan are the gif's; our band edges are straighter and the threads more uniform than the gif's, whose threads peel off the bands' lower rows. Captured every third frame (0:90:3) within the 120-frame cap; the piece runs the whole 90-frame loop at 33.3 fps. The tiny glyph watermark at the bottom right is left out. generator: sketches/glitch-signal/1513761-dash-fray/work/build.py writes piece.json from the measurement."
+}

@@ -1,0 +1,354 @@
+{
+ "name": "crumble-tag",
+ "label": "a band crumbling into the screen's own 32 px squares as 24-bit row masks; the wildstyle as two traced layers, a dark silhouette base under pillowed faces",
+ "source": [
+  "reference: the tag's silhouette (every entry of its aqua ramp) and its faces (#6f9e9d and lighter) thresholded from the picture (measure/tag.png, faces.png: measure/faces.py), the jigsaw pieces, arrows and dots with them",
+  "reference: the band's block occupancy read off the picture on its 32 px grid at phase (28, 30) (measure/blocks.py), the lighter strip's rows",
+  "measured: the 22-colour palette as one aqua ramp and the ground's three colours, the 2 px art grid; the 'nose' signature is pen strokes"
+ ],
+ "width": 736,
+ "height": 566,
+ "fps": 1,
+ "loop": 0,
+ "seed": 32412129,
+ "background": "#000000",
+ "plugins": [
+  "effect/ramp-dither"
+ ],
+ "images": {
+  "faces": "crumble-tag/faces.png",
+  "tag": "crumble-tag/tag.png"
+ },
+ "camera": {
+  "fov": 10,
+  "keys": [
+   {
+    "t": 0,
+    "position": [
+     0,
+     0,
+     11.43
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "systems": {
+  "band": {
+   "type": "shader",
+   "blend": "opaque",
+   "fs": "file:crumble-tag/band.wgsl",
+   "params": {
+    "grid": [
+     -4,
+     -2,
+     32
+    ],
+    "strip": [
+     336,
+     364
+    ],
+    "rA": [
+     9,
+     5276199,
+     6430879,
+     8165247
+    ],
+    "rB": [
+     16777215,
+     16777215,
+     16777215,
+     16777215
+    ],
+    "rC": [
+     16777215,
+     16743799,
+     14436506,
+     10617860
+    ],
+    "rD": [
+     4198400,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "base": {
+   "type": "text3d",
+   "mask": "@tag",
+   "channel": "luma",
+   "smooth": 5,
+   "size": 2.50883,
+   "position": [
+    0.06007,
+    0.0636,
+    -0.06
+   ],
+   "rotate": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "depth": 0.06,
+   "bevel": 0.012,
+   "grow": 0,
+   "bevelShape": "round",
+   "faceEdge": [
+    0,
+    0.02
+   ],
+   "material": {
+    "albedo": "#447777",
+    "metallic": 0,
+    "roughness": 0.6
+   },
+   "env": {
+    "preset": "black"
+   },
+   "reflections": 0,
+   "lights": [
+    {
+     "pos": [
+      -25,
+      25,
+      35
+     ],
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "intensity": 9000,
+     "radius": 2
+    }
+   ],
+   "ambient": [
+    0.02,
+    0.05,
+    0.06
+   ],
+   "shadows": "none",
+   "ao": false,
+   "background": "transparent"
+  },
+  "tag": {
+   "type": "text3d",
+   "mask": "@faces",
+   "channel": "luma",
+   "smooth": 5,
+   "size": 2.50883,
+   "position": [
+    0.06007,
+    0.0636,
+    0
+   ],
+   "rotate": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "depth": 0.06,
+   "bevel": 0.03,
+   "grow": 0,
+   "bevelShape": "round",
+   "faceEdge": [
+    0,
+    0.02
+   ],
+   "material": {
+    "albedo": "#aadddd",
+    "metallic": 0,
+    "roughness": 0.65
+   },
+   "side": {
+    "albedo": "#558888",
+    "metallic": 0,
+    "roughness": 0.5
+   },
+   "env": {
+    "preset": "black"
+   },
+   "reflections": 0,
+   "lights": [
+    {
+     "pos": [
+      -25,
+      25,
+      35
+     ],
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "intensity": 10500,
+     "radius": 2
+    }
+   ],
+   "ambient": [
+    0.03,
+    0.07,
+    0.08
+   ],
+   "shadows": "none",
+   "ao": false,
+   "background": "transparent"
+  },
+  "signature": {
+   "type": "strokes",
+   "color": "#3d6c7f",
+   "blend": "max",
+   "join": "round",
+   "cap": "round",
+   "width": 2,
+   "generate": [
+    {
+     "shape": "text",
+     "text": "n",
+     "box": [
+      511,
+      340,
+      521,
+      364
+     ],
+     "style": "architect",
+     "pressure": 0,
+     "jitter": 0,
+     "seed": 1
+    },
+    {
+     "shape": "text",
+     "text": "o",
+     "box": [
+      524,
+      340,
+      534,
+      364
+     ],
+     "style": "architect",
+     "pressure": 0,
+     "jitter": 0,
+     "seed": 2
+    },
+    {
+     "shape": "text",
+     "text": "s",
+     "box": [
+      537,
+      340,
+      547,
+      364
+     ],
+     "style": "architect",
+     "pressure": 0,
+     "jitter": 0,
+     "seed": 3
+    },
+    {
+     "shape": "text",
+     "text": "e",
+     "box": [
+      550,
+      340,
+      560,
+      364
+     ],
+     "style": "architect",
+     "pressure": 0,
+     "jitter": 0,
+     "seed": 4
+    }
+   ]
+  }
+ },
+ "post": [
+  [
+   "rampDither",
+   {
+    "ramps": [
+     [
+      "#0c334b",
+      "#13334e",
+      "#1a4452",
+      "#225554",
+      "#336666",
+      "#447777",
+      "#558888",
+      "#6f9e9d",
+      "#77aaaa",
+      "#88bbbb",
+      "#99cccc",
+      "#aadddd",
+      "#bbeeee",
+      "#ccffff",
+      "#ddffff",
+      "#eeffff",
+      "#ffffff"
+     ],
+     [
+      "#000000",
+      "#0c2233",
+      "#18384c"
+     ],
+     [
+      "#3d6c7f"
+     ]
+    ],
+    "dither": "bayer2",
+    "cell": 2
+   }
+  ]
+ ],
+ "display": {
+  "flat": true
+ },
+ "recipe": {
+  "family": "chrome-logo",
+  "vibe": [
+   "chrome & bevel",
+   "pixel craft"
+  ],
+  "origin": "bot-made",
+  "by": "chrome-bevel-2",
+  "reference": "arena-32412129",
+  "note": "A graffiti wildstyle word as hand-shaded pixel sculpture on a backing band that crumbles into the screen's own big squares (a 736 x 566 Amiga screen on 2 px art pixels, 22 colours). The band is data on its grid: 32 px blocks at phase (28, 30), one 24-bit row mask per block row (bit j = the block from x = -4 + 32 j) read off the picture by sketches/chrome-logo/32412129-crumble-tag/measure/blocks.py and drawn by a shader with one u32 test per pixel, full in the middle rows and losing blocks as it leaves them, a lighter strip under the word. The tag is two traced layers of text3d: the whole silhouette (every entry of its aqua ramp) as a dark teal base set back, and the light faces (the ramp from #6f9e9d up) in front, pillowed by a 0.03 round bevel (about 8 px) under a far light from the upper left, so each part is light in the middle, lit on its upper-left rim and dark on its lower-right one, and the base shows as the dark seams between overlapping parts. effect/ramp-dither lays it into one aqua ramp (17 entries) and the ground's three colours on 2 px cells; the signature is the strokes architect pen. By eye 68 with borrowed letterforms and block layout (traced): the original's airbrushed tube shading along each stroke and its drawn walls are a cushion bevel here. For another tag on a band: blocks.py for the grid and the row masks, faces.py with the face threshold that keeps the seams (try three: fragments, merges, keeps).",
+  "verified": "2026-11-09",
+  "metrics": {
+   "overall": 0.902,
+   "ink": 0.968,
+   "cover": 0.868,
+   "detail": 0.929,
+   "scale": 0.897,
+   "radial": 0.996,
+   "layout": 0.993,
+   "palette": 0.698,
+   "fg": 0.987,
+   "edges": 0.813,
+   "orientation": 0.925,
+   "colour": 0.952,
+   "grain": 1,
+   "pixel": 1,
+   "region": 0.864
+  },
+  "rounds": 8,
+  "derivedFrom": "tipped-letters",
+  "capture": {
+   "frames": "0"
+  }
+ }
+}

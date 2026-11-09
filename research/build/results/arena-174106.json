@@ -1,0 +1,25 @@
+{
+  "id": "arena-174106",
+  "lane": "flat-editorial",
+  "bot": "flat-editorial-2",
+  "piece": "sketches/editorial-poster/174106-kunst-tunnels",
+  "label": "nothing new: kunst-tunnels as is, its own reference, re-measured at 0.989 over the gif's 15 frames",
+  "predicted": { "verdict": "now", "expected": 88 },
+  "reached": { "by_eye": 88, "compare": { "overall": 0.989, "region": 0.993, "detail": 0.941, "scale": 0.972, "motion": 0.991, "spin": 0.996, "edges": 0.972, "strokes": 0.994 } },
+  "rounds": 1,
+  "minutes": 1,
+  "searches": [
+    { "q": "black blocks on pale grey each setting words by its own rule", "found": ["templates/kunst-tunnels", "generators/text", "templates/cafe-wall-figure", "passes/copyGeneration"] },
+    { "q": "nested outlines stepping by a fixed ratio tunnel gif hold cut quarter turns", "found": ["templates/kunst-tunnels", "templates/half-ring-turns", "templates/galaxy-threads", "passes/copyGeneration"] },
+    { "q": "hexagon rings turning a quarter per frame shader edit", "found": ["templates/kunst-tunnels", "generators/rings", "systems/shader", "templates/ring-wave"] }
+  ],
+  "reused": ["templates/kunst-tunnels (placed with recipes.mjs new kunst-tunnels sketches/editorial-poster/174106-kunst-tunnels --ref arena-174106, no edits)", "systems/shape", "systems/glyphs", "systems/shader", "sdf/box", "passes/display"],
+  "made": { "templates": [], "plugins": [], "notes": [] },
+  "source": [],
+  "gaps": [
+    { "tag": "typeface-missing", "need": "the giant 2 and the grid's spaced capitals are stand-in faces (Arial Bold, Consolas Bold); the U's corners slightly round", "points": 3 }
+  ],
+  "what_helped": "The template is this reference's own build: placed in its slot it reproduces its recorded numbers exactly (0.989, region 0.993), so the slot was a one-capture job and the box's time went to the other two references.",
+  "what_misled": "Nothing. The capture range matters: the gif is 15 frames (a 5 s hold, then 14 frames of 100 ms), and the template lines its frames 49-63 up with them one to one; compare.py averages frames without their durations, so --frames 49:64 is the comparable capture.",
+  "notes": "Structure carried as data: six black blocks on #f0f0f0 as shape data with measured edges; the hexagon tunnel is six rings each 0.81 of the last (ring 0.1 of its radius) round a solid core; the ALLE TAGE card is a stack of seven black cards stepping (19.4, 4.85) px, each with a white band of half a step, holding seven frames anchored at the lower-right corner that end in the 14 box; the address bar is nine nested rectangles; the K lying on its back is three polygons; every other letter is a glyph on its measured ink box (Arial Bold, Consolas Bold for the mono grid and the spaced small caps). Everything draws into two layers, and one shader system is the gif's edit: the poster held, a blank, the hexagon alone turned a quarter per frame for three turns at measured offsets, a blank (fps 10, loop 64); the same shader lays coverage in display values and softens by a 3-tap [0.04, 0.92, 0.04] filter, as the export did. One round: placed, captured 49:64, compared; no quick gain showed (the remaining differences are the stand-in faces), so nothing was changed."
+}

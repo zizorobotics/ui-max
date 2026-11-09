@@ -1,0 +1,243 @@
+{
+  "name": "5630819-sand-hook",
+  "label": "sand thrown along a hooked path, frozen: grains laid at birth around a Catmull-Rom centre line with a dense core and a spray thrown to the outside of the curve",
+  "width": 564,
+  "height": 376,
+  "fps": 12.5,
+  "loop": 1,
+  "seed": 11,
+  "note": "dust & smoke / process: a handful of sand thrown in a hooked arc and frozen mid-flight: the grains lie around the arc's centre line, packed in its core and loose in a spray that the throw flung to the outside of the curve, and one lamp lights the sand through its own opacity. Refuses: glow, motion, colour other than tan.",
+  "params": {
+    "gain": {
+      "value": 1,
+      "min": 0,
+      "max": 4,
+      "step": 0.01
+    }
+  },
+  "camera": {
+    "dolly": {
+      "from": [
+        0,
+        0,
+        3
+      ],
+      "to": [
+        0,
+        0,
+        3
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "fov": 50
+  },
+  "background": [
+    0,
+    0,
+    0
+  ],
+  "systems": {
+    "sand": {
+      "type": "particles",
+      "capacity": 2200000,
+      "size": 0.9,
+      "screenSpace": true,
+      "blend": "premultiplied",
+      "sort": "depth",
+      "zrange": [
+        1,
+        5
+      ],
+      "shade": "smoke",
+      "shadow": {
+        "light": [
+          -0.2,
+          0.9,
+          0.4
+        ],
+        "res": 256,
+        "slices": 32,
+        "bias": 1,
+        "absorb": 2.5,
+        "ambient": 0.08,
+        "intensity": 2,
+        "forward": 0.3,
+        "grain": 0.6,
+        "thin": 0.3
+      },
+      "emitters": [
+        {
+          "id": "throw",
+          "shape": "point",
+          "emit": 450000,
+          "life": [
+            100000,
+            100000
+          ],
+          "velocity": "none",
+          "palette": [
+            [
+              0.55,
+              0.42,
+              0.26,
+              0
+            ],
+            [
+              0.55,
+              0.42,
+              0.26,
+              0.25
+            ],
+            [
+              0.66,
+              0.52,
+              0.34,
+              0.45
+            ],
+            [
+              0.44,
+              0.32,
+              0.19,
+              0.65
+            ]
+          ],
+          "paletteBy": "noise",
+          "paletteScale": 9,
+          "paletteBlend": 1
+        }
+      ],
+      "rules": [
+        {
+          "id": "hook",
+          "rule": {
+            "phase": "emit",
+            "vec4s": [
+              "pts"
+            ],
+            "params": {
+              "pts": [
+                -1.8378,
+                0.6548,
+                0,
+                0.2232,
+                -1.3914,
+                0.5952,
+                0,
+                0.2604,
+                -0.9821,
+                0.4836,
+                0,
+                0.3348,
+                -0.6101,
+                0.4167,
+                0,
+                0.3571,
+                -0.2381,
+                0.3199,
+                0,
+                0.4464,
+                0.1339,
+                0.3943,
+                0,
+                0.3348,
+                0.4688,
+                0.4167,
+                0,
+                0.2604,
+                0.7143,
+                0.2083,
+                0,
+                0.2455,
+                0.8631,
+                -0.0521,
+                0,
+                0.2083,
+                0.8929,
+                -0.3125,
+                0,
+                0.1786,
+                0.9375,
+                -0.5357,
+                0,
+                0.1339,
+                0.997,
+                -0.7217,
+                0,
+                0.0595
+              ],
+              "cdf": [
+                0,
+                0.10645,
+                0.22983,
+                0.35766,
+                0.50861,
+                0.65346,
+                0.75107,
+                0.83069,
+                0.89721,
+                0.94677,
+                0.98154,
+                1
+              ],
+              "n": 12,
+              "edge": 0.5,
+              "depth": 0.6,
+              "spray": 0.05,
+              "reach": 0.3,
+              "bias": 0.3,
+              "speckA": 0.45,
+              "haze": 0.08,
+              "hazeReach": 0.1,
+              "hazeA": 0.08,
+              "fadeIn": 0.08,
+              "fadeFloor": 0.3,
+              "along": 1.2,
+              "across": 1.5,
+              "voff": [
+                3.1,
+                1.7,
+                5.3
+              ],
+              "vlo": 0.05,
+              "vhi": 0.3,
+              "vfloor": 0.08,
+              "tailMax": 4
+            },
+            "wgsl": "let $n = u32(R.n); let $h = rand3(vec3u(p.seed, 17u, 5u)); let $h2 = rand3(vec3u(p.seed, 29u, 3u)); var $i = 0u; for (var $k = 1u; $k < 15u; $k++) { if ($k < $n - 1u && $h.x > R.cdf[$k]) { $i = $k; } } let $c0 = R.cdf[$i]; let $c1 = R.cdf[$i + 1u]; let $t = clamp(($h.x - $c0) / max($c1 - $c0, 1e-6), 0.0, 1.0); let $s = f32($i) + $t; let $i0 = select($i - 1u, 0u, $i == 0u); let $i3 = min($i + 2u, $n - 1u); let $a = R.pts[$i0]; let $b = R.pts[$i]; let $c = R.pts[$i + 1u]; let $d = R.pts[$i3]; let $t2 = $t * $t; let $t3 = $t2 * $t; let $q = 0.5 * ((2.0 * $b) + (-$a + $c) * $t + (2.0 * $a - 5.0 * $b + 4.0 * $c - $d) * $t2 + (-$a + 3.0 * $b - 3.0 * $c + $d) * $t3); let $dq = 0.5 * ((-$a + $c) + 2.0 * (2.0 * $a - 5.0 * $b + 4.0 * $c - $d) * $t + 3.0 * (-$a + 3.0 * $b - 3.0 * $c + $d) * $t2); let $T = normalize($dq.xyz + vec3f(1e-6, 0.0, 0.0)); let $N = normalize(vec3f(-$T.y, $T.x, 0.0) + vec3f(0.0, 1e-6, 0.0)); let $B = cross($T, $N); let $ang = 6.2831853 * $h.z; var $off = vec2f(cos($ang), sin($ang)) * pow($h.y, R.edge); var $rad = $q.w; let $u = vec3f($s * R.along, $off.x * R.across, $off.y * R.across); var $alpha = p.color.a * mix(R.vfloor, 1.0, smoothstep(R.vlo, R.vhi, fbm3($u + R.voff, 3))) * mix(R.fadeFloor, 1.0, smoothstep(0.0, R.fadeIn, $h.x)); let $dir = normalize(vec2f(cos(6.2831853 * $h2.z), sin(6.2831853 * $h2.z)) + vec2f(R.bias, 0.0)); if ($h2.x < R.spray) { $off = $dir; $rad = $q.w + R.reach * min(-log(max($h2.y, 1e-6)), R.tailMax); $alpha = R.speckA * (0.5 + 0.5 * fract($h2.x * 7919.0)); } else if ($h2.x < R.spray + R.haze) { $off = $dir; $rad = $q.w + R.hazeReach * min(-log(max($h2.y, 1e-6)), R.tailMax); $alpha = R.hazeA; } p.color.a = $alpha; p.pos = $q.xyz + ($N * $off.x + $B * $off.y * R.depth) * $rad; p.vel = vec3f(0.0);"
+          }
+        },
+        {
+          "id": "lit",
+          "rule": {
+            "phase": "update",
+            "params": {
+              "gain": 1
+            },
+            "wgsl": "p.aux.w = R.gain;"
+          },
+          "gain": "$gain"
+        }
+      ]
+    }
+  },
+  "post": [
+    [
+      "blur",
+      {
+        "radius": 0.4
+      }
+    ]
+  ],
+  "display": {
+    "tonemap": "aces",
+    "exposure": 1.5
+  },
+  "source": [
+    "reference: the hook's centre line and half-widths read off the photograph (nine points, measure/ref-grid.png)"
+  ],
+  "ref": "arena-5630819"
+}

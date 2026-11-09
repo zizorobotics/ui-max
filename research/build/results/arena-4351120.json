@@ -1,0 +1,42 @@
+{
+ "id": "arena-4351120",
+ "lane": "pixel-craft",
+ "bot": "pixel-craft-2",
+ "piece": "sketches/pixel-1bit/4351120-howling-beast",
+ "label": "the moon as one distance rule (|hypot - 3.9| < 0.4) under a stat block whose binary digits are a 0 and a 1 copied; the beast transcribed",
+ "predicted": { "verdict": "now", "expected": 97 },
+ "reached": {
+  "by_eye": 100,
+  "compare": { "overall": 1.0, "region": 1.0, "edges": 1.0, "pixel": 1.0, "strokes": 1.0 },
+  "pixels_differ": 0,
+  "art_pixels_differ": 0
+ },
+ "rounds": 1,
+ "minutes": 5,
+ "clock": { "start": "18:42", "end": "18:47" },
+ "searches": [
+  { "q": "1-bit beast howling at a ring under a stat block of icons", "found": ["templates/ring-wave", "emitters/ring", "templates/shard-ring", "shades/ring", "templates/woven-rug"], "note": "rings as strokes and particles; nothing for a pixel ring or a stat block" },
+  { "q": "hand-placed pixel figure transcribed rows runs copies", "found": ["systems/pixels", "templates/woven-rug", "plugins/effect/pixel-upscale", "passes/pixelScale", "templates/house-props-doc"] },
+  { "q": "pip rows copies sprite icons pixels", "found": ["systems/pixels", "templates/snork-carve", "templates/woven-rug", "templates/house-props-doc", "templates/house-props"] },
+  { "q": "list --vibe \"pixel craft\"", "found": ["29 entries: systems/pixels, house-props-doc, woven-rug, effect/pixel-upscale, passes/onebit, pixelScale, patterns/checker"] }
+ ],
+ "reused": ["templates/house-props-doc (the frame: white ground, onebit 0.5, display flat)", "systems/pixels (rows, runs, rects, pixels, copies, a where rule with hypot)", "passes/onebit", "passes/display", "tools/resample.py (cells on the integer grid: a hand-written grid.json, --sx 4 --sy 4)"],
+ "made": {
+  "templates": [],
+  "plugins": [],
+  "notes": [],
+  "measure_tools": ["sketches/pixel-1bit/4351120-howling-beast/measure/transcribe.py (structure.json first, then the breaks computed against the engine's own rasterizer, then the proof)", "measure/raster.mjs (the rug's checker generalised: any pixels system, slots mapped to white or black by luma, writes raster.npy)", "measure/frame_check.py", "measure/ascii.py"]
+ },
+ "source": ["reference: the beast, its ground shadow and the seven icons transcribed from the cells (160 x 160 art px on the exact 4 px grid at phase (0, 0), read by tools/resample.py, 0 px different); the stat block's digits, dots and rule, the ring and the VV box said as glyphs, copies and a rule"],
+ "structure": {
+  "stat_block": "a 1-cell rule (rect 78, 15-33); four stat rows on a 4-row pitch, each an icon, a separator dot (one pixel copied 3 times) and a binary number: the digit 0 one 3 x 3 glyph copied 4 times at a 4-column advance, the digit 1 one 1 x 3 rect copied 6 times at a 2-column advance; the rows read 001, 0111, 011, 01",
+  "moon": "rect 73-83 x 34-44, where abs(hypot(x - 78, y - 39) - 3.9) < 0.4: every cell whose centre lies 3.5 to 4.3 cells from the centre, exactly the artist's ring",
+  "vv_box": "four rects for the frame, one V glyph and its copy at +4",
+  "transcribed": "the beast and its ground shadow (1,305 ink cells, 249 runs), the seven icons as rows",
+  "said_by_structure": "205 of 1,510 ink cells; no structure element paints a wrong cell (0 paper breaks)"
+ },
+ "gaps": [],
+ "what_helped": "systems/pixels as data and tools/resample.py with a hand-written grid.json (integer pitch, phase 0): the cells redraw the reference exactly before any document is written. The engine's rasterizer in node proves the document (0 art pixels differ) before the capture.",
+ "what_misled": "Nothing in the library; the trace's 'curl / flow field' hint is the beast's outline (ignored, as the verdict said). capture.mjs needs index.html in the folder (copied from sketches/_template's shape): the first capture printed its usage line and stopped.",
+ "notes": "One round: compare.py 1.000 on every metric and 0 pixels differ at a 0.5 cut (measure/frame_check.json). The 100 is a transcription score in content; what is the engine's: the moon as a distance rule and the stat block's binary digits as two glyphs copied. No template: the look is house-props-doc's (a 1-bit sheet as pure data)."
+}

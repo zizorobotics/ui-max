@@ -1,0 +1,214 @@
+{
+ "name": "salmon-seal",
+ "label": "the walls point inward because the lens is wide and centred: one text3d of the traced faces, deep, its walls stepped red to maroon by depth stripes",
+ "source": [
+  "reference: the four letters' faces thresholded from the picture's eight salmon entries (faces.png, measure/faces.py)",
+  "measured: the 16-colour palette as a wall ramp and a face ramp, the 2 px art grid; the walls' direction read by eye (inward, toward the emblem's middle)"
+ ],
+ "width": 640,
+ "height": 512,
+ "fps": 1,
+ "loop": 0,
+ "seed": 32412053,
+ "background": "#0e1d1a",
+ "plugins": [
+  "effect/ramp-dither"
+ ],
+ "images": {
+  "faces": "salmon-seal/faces.png"
+ },
+ "camera": {
+  "fov": 70,
+  "keys": [
+   {
+    "t": 0,
+    "position": [
+     0,
+     0,
+     1.4281
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "systems": {
+  "seal": {
+   "type": "text3d",
+   "mask": "@faces",
+   "channel": "luma",
+   "smooth": 5,
+   "size": 0.95312,
+   "position": [
+    -0.04688,
+    0.08594,
+    -0.55
+   ],
+   "rotate": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "depth": 1.1,
+   "bevel": 0.016,
+   "grow": 0,
+   "bevelShape": "round",
+   "faceEdge": [
+    0.2,
+    0.5
+   ],
+   "material": {
+    "albedo": "#c08c6e",
+    "metallic": 0,
+    "roughness": 0.75
+   },
+   "ramp": {
+    "stops": [
+     [
+      0,
+      "#c6a080"
+     ],
+     [
+      0.3,
+      "#c08c6e"
+     ],
+     [
+      0.6,
+      "#b9745c"
+     ],
+     [
+      1,
+      "#b05545"
+     ]
+    ],
+    "axis": "x",
+    "into": "albedo"
+   },
+   "side": {
+    "albedo": "#000000",
+    "metallic": 0,
+    "roughness": 0.55,
+    "stripes": 8,
+    "colors": [
+     "#970000",
+     "#8f0505",
+     "#830c17",
+     "#771220",
+     "#65182a",
+     "#65182a",
+     "#65182a",
+     "#65182a"
+    ],
+    "into": "emissive"
+   },
+   "env": {
+    "preset": "black"
+   },
+   "reflections": 0,
+   "lights": [
+    {
+     "pos": [
+      -6,
+      4,
+      49.5
+     ],
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "intensity": 8600,
+     "radius": 2
+    }
+   ],
+   "ambient": [
+    0.1,
+    0.03,
+    0.04
+   ],
+   "shadows": "none",
+   "ao": false,
+   "background": "transparent"
+  }
+ },
+ "post": [
+  [
+   "rampDither",
+   {
+    "ramps": [
+     [
+      "#65182a",
+      "#771220",
+      "#830c17",
+      "#8f0505",
+      "#970000",
+      "#a1241a",
+      "#a7392d"
+     ],
+     [
+      "#a7392d",
+      "#af5141",
+      "#b55d4b",
+      "#b56953",
+      "#b9745c",
+      "#bb7f65",
+      "#c08c6e",
+      "#c29476",
+      "#c6a080"
+     ],
+     [
+      "#0e1d1a"
+     ]
+    ],
+    "dither": "bayer2",
+    "cell": 2
+   }
+  ]
+ ],
+ "display": {
+  "flat": true
+ },
+ "recipe": {
+  "family": "chrome-logo",
+  "vibe": [
+   "chrome & bevel",
+   "pixel craft"
+  ],
+  "origin": "bot-made",
+  "by": "chrome-bevel-2",
+  "reference": "arena-32412053",
+  "note": "A short word condensed into one small extruded seal (four narrow script letters, a 640 x 512 Amiga screen on 2 px art pixels, 16 colours): salmon faces over deep crimson walls that all point inward, toward the emblem's middle, the way a wide lens close to the word shows them. One text3d of the traced faces (faces.png: the picture's eight salmon entries), extruded deep (1.1 world for a 0.95 tall mask) under a 70 degree lens 1.43 away, the solid moved back by half its depth so the face stays 1:1 with the picture; untilted, so the left letters show their right walls and the right letters their left. The walls take a hand's stepped ramp by depth: side stripes into emissive, red at the face to maroon behind (8 slices, the last four maroon); the faces a ramp across x (light salmon at the left to a darker one at the right) under a nearly frontal far light, a round bevel of 4 px darkening their rims. effect/ramp-dither lays it into a wall range and a face range on 2 px cells: the faces' fine checker of two salmons. By eye 72 with borrowed letterforms (traced): one plane of faces cannot overlap letters in depth as the original does, and the airbrushed patches inside the faces are a ramp. For another seal: trace its faces, read which side each letter shows its walls (inward = a centred wide lens; all one way = a turned long lens, tipped-letters), set the stripes from its wall colours.",
+  "verified": "2026-11-09",
+  "metrics": {
+   "overall": 0.942,
+   "ink": 0.994,
+   "cover": 0.792,
+   "detail": 0.963,
+   "scale": 0.863,
+   "radial": 0.999,
+   "layout": 0.996,
+   "palette": 0.949,
+   "fg": 0.961,
+   "edges": 0.914,
+   "orientation": 0.961,
+   "colour": 0.909,
+   "strokes": 0.954,
+   "grain": 1,
+   "pixel": 1,
+   "region": 0.945
+  },
+  "rounds": 7,
+  "derivedFrom": "tipped-letters",
+  "capture": {
+   "frames": "0"
+  }
+ }
+}

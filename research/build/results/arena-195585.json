@@ -1,0 +1,31 @@
+{
+ "id": "arena-195585",
+ "lane": "paper-ink",
+ "bot": "paper-ink-2",
+ "piece": "sketches/score-diagram/195585-pithoprakta",
+ "label": "crossing glissando lines found as straight segments (a line-filter bank, grown along each line), the knots they cannot split filled by a seeded cloud thrown where the scan still holds ink",
+ "predicted": { "verdict": "close", "expected": 60 },
+ "reached": { "by_eye": 62, "compare": { "overall": 0.84, "region": 0.796 } },
+ "rounds": 8,
+ "minutes": 9,
+ "clock": "17:41:34 - 17:50:53",
+ "searches": [
+  { "q": "graph paper sketch hundreds of short straight pen lines crossing in a swelling band", "found": ["passes/paper", "generators/text", "templates/line-printer-map", "templates/fan-notes", "templates/fan-written", "templates/thread-on-copy", "templates/hundred-patterns", "templates/fan-score"] },
+  { "q": "trace a pen drawing to centre lines as strokes paths", "found": ["systems/strokes", "templates/hundred-patterns", "templates/ring-wave", "generators/text", "templates/taste-rings-hands", "templates/thread-on-copy"] },
+  { "q": "grid generator graph paper major minor rules grey", "found": ["generators/grid", "passes/paper", "plugins/generator/hull", "patterns/rules-45", "patterns/rules0", "templates/fan-written"] },
+  { "q": "read: tools/trace.py (new since shift 1) and library/notes/systems/strokes.md (flat-editorial-1's trace-and-redraw recipe)", "found": ["the skeleton trace of a line drawing into one strokes system's SVG path; it fails on a mesh of crossing hairlines (a web of cells)"] }
+ ],
+ "reused": ["tools/trace.py (the handwriting zones' skeleton)", "generators/grid (major and minor rules)", "systems/strokes (per-path opacity, svg)", "systems/glyphs (Times on measured word boxes, gamma srgb)", "passes/paper", "passes/blur", "sketches/score-diagram/1205181-nested-scales/words.py (my shift-1 caption word boxes)"],
+ "made": { "templates": ["graph-glissandi"], "plugins": [], "notes": ["library/notes/systems/strokes.md (a mesh of crossing straight lines is not a skeleton)"] },
+ "source": [
+  "reference: 456 glissando segments found on the scan by measure/segments.py, and 900 seeded segments placed by the scan's remaining ink with the found slopes (the knots); the handwriting zones' centre lines traced by tools/trace.py (--dark --level 0.18); the grid's pitch and phase measured; the caption transcribed and set on measured word boxes"
+ ],
+ "gaps": [
+  { "tag": "line-tracing", "need": "a tools/ command that finds straight segments in a scan (measure/segments.py is a working draft): it finds the lines the eye can follow, but the knots are seeded, not traced", "points": 6 },
+  { "tag": "tiny-writing", "need": "the 4-6 px handwritten labels, numbers and the formula come out as skeleton fragments", "points": 4 },
+  { "tag": "lettering-greek", "need": "the hand-lettered title ΠΙΘΟΠΡΑΚΤΑ (twice) is skeleton fragments: the lettering has no Greek capitals", "points": 1 }
+ ],
+ "what_helped": "tools/trace.py (new since shift 1) for the handwriting zones; numpy + scipy for a line-filter bank; the deficit idea from the fan's per-block ink check (shift 2, ref 2): compare where the scan holds ink, not just how much; my shift-1 words.py for the caption's word boxes.",
+ "what_misled": "tools/trace.py on the whole drawing: at level 0.5 it lost the hairlines (0.41x the ink), at 0.25 it turned the crossing mesh into a web of cells that scores 0.795 because the ink sits in the right places, but reads wrong. The comparer's raster estimate of the fill ran lighter than paper + blur print it (fill to 0.12 of the deficit: 1.28x the ink). The dotted graph rules count as ink in the scan's darkness until masked.",
+ "notes": "Round scores: 0.699 / 0.383 (trace.py level 0.5), 0.795 / 0.616 (trace.py level 0.25: the web), 0.703 / 0.448 (found segments + hand chains), 0.669 / 0.388 (looser detector, blur 0.5), 0.755 / 0.454 (+ seeded fill to 0.12, 1.28x ink), 0.840 / 0.796 (rules masked, 0.9 px pen, fill to 0.25 at 0.55), 0.801 / 0.675 (darker, shorter, sparser fill), 0.840 / 0.796 (round 6 restored: kept). By eye about 62: the band swells, pinches and opens its hole where the sketch's does, in fine straight hairlines on faint graph paper under the exact caption; the knots are seeded rather than the drawn lines, the lines read greyer than the photocopy's, and the handwriting, numbers and Greek title are fragments. A single frame."
+}

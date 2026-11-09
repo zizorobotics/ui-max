@@ -1,0 +1,42 @@
+{
+ "id": "arena-47743789",
+ "lane": "colour-bloom",
+ "bot": "colour-bloom-2",
+ "piece": "sketches/chroma-field/47743789-stick-heap",
+ "label": "segment-detect: the tapered two-colour sticks fitted to the thumbnail by a capsule twin (greedy analysis by synthesis, end colours in closed form, the order read off the overlaps), written as shape capsules with sRGB gradients",
+ "predicted": { "verdict": "close", "expected": 70 },
+ "reached": {
+  "by_eye": 72,
+  "compare": { "overall": 0.898, "region": 0.807, "ink": 0.984, "cover": 0.977, "detail": 0.649, "scale": 0.949, "layout": 0.997, "palette": 0.975, "edges": 0.796, "orientation": 0.985, "colour": 0.906 }
+ },
+ "rounds": 6,
+ "minutes": 21,
+ "searches": [
+  { "q": "list --vibe \"colour bloom\" (this shift)", "found": ["templates/orb-bleed", "templates/chemigram-run", "templates/scan-clip", "systems/shape", "systems/shader", "plugins/effect/scan-grain"] },
+  { "q": "tapered sticks crossing two-colour gradient tubes on grey", "found": ["passes/gradientMap", "fields/gradient", "patterns/gradient", "templates/kunst-tunnels", "templates/two-pins", "systems/strokes"] },
+  { "q": "straight capsules hue ramp width taper drawn one over another", "found": ["rules/colorOverLife", "rules/colorRamp", "templates/hundred-patterns", "templates/graded-wash", "rules/sizeOverLife", "templates/ring-wave"] },
+  { "q": "capsule linear gradient srgb segment fit strokes from a picture", "found": ["systems/strokes", "sdf/capsule", "patterns/gradient", "systems/glyphs", "templates/half-ring-turns", "rules/morph"] }
+ ],
+ "reused": ["systems/shape (the uneven capsule, a linear gradient fill with space srgb, gamma srgb)", "systems/glyphs (the title, Century Gothic as the stand-in)", "display flat"],
+ "made": {
+  "templates": ["stick-heap"],
+  "plugins": [],
+  "notes": [],
+  "tools": [
+   "recipes/chroma-field/stick-heap/capsules.py (segment-detect: fits straight tapered two-colour capsules to a picture: greedy analysis by synthesis on a half-size twin with a truncated loss, end colours by reweighted least squares, the order from which gradient shows in each overlap, every stick refitted against the stack above and below it; --init prunes, extends and refits a fit)",
+   "recipes/chroma-field/stick-heap/build.py (the document from the fit: capsules, bars, the title)",
+   "recipes/chroma-field/stick-heap/title.py (a white title's ink box)"
+  ]
+ },
+ "source": [
+  "measured: every stick (ends, radii, end colours, order) fitted to the thumbnail by measure/capsules.py; no pixels of the reference are drawn",
+  "measured: the letterbox bars (rows 0-49 and 310-359) and the title's box; its face a stand-in (Century Gothic, a geometric sans with a single-storey a)"
+ ],
+ "gaps": [
+  { "tag": "segment-detect", "need": "closed here by capsules.py; what it still misses: a stick seen only in short pieces between others (a thin violet one at the left), a teardrop read as a blob with a pale tail, and anything under a white title (it paints a pale stick there, since the masked letters leave that area unscored)", "points": 4 },
+  { "tag": "typeface-missing", "need": "the title's rounded geometric face; Century Gothic stands in", "points": 2 }
+ ],
+ "what_helped": "Reading the picture as its own process: a p5 sketch sweeping circles along segments, radius and colour lerped end to end in sRGB (red to cyan passes through grey), so each stick is exactly the shape system's uneven capsule with an sRGB linear gradient and gamma srgb, and the whole picture is a list of sticks in drawing order. Fitting that list instead of placing it: the greedy search on a half-size twin found the sticks in a minute or two, and refitting each stick against the stack above and below it took the rms from 0.112 to 0.074. A truncated loss and reweighted end colours were what made the sticks clean: with plain least squares the first sticks were fat averaging blobs (radius 40) that greyed the picture.",
+ "what_misled": "Plain squared error in a greedy shape fit rewards fat shapes that average colours; cap the radius and truncate the loss. My stopping rule (a share of the residual) fired after 16 sticks once the loss was truncated, since the gains shrink with it. The title's anti-aliased rim slipped past a near-white mask and the fitter painted a pale grey stick to explain it; dilating the mask by a pixel helped, but the area under the letters is still unscored, so a pale stick can sit there. compare's 'soften: post.blur ~0.5' hint cost more than it gave: any blur (0.5, 0.27, 0.15) lowered scale and region more than it raised edges; the thumbnail's 1.5 px edges are its scaling, and 0.898 without blur was the best. The region map's numbered top row is the first content strip, not the letterbox bar.",
+ "notes": "Rounds: 1 a 16-stick smoke test of the document (0.765); 2 the first full fit, 50 sticks, blur 0.5 (0.818); 3 the same, blur 0.27 (0.852); 4 a refit with the title's rim masked and four passes, 39 sticks (0.887); 5 pruned and extended from round 4 (--init), 51 sticks (0.898, region 0.807), kept; 6 round 5 with blur 0.15 (0.886), reverted. By eye 72: almost every stick is in its place with its taper and its two colours, the title sits on the measured box; a pale stick under '2020: Day2', the blue teardrop as a blob with a pale tail, a missing thin violet stick at the left and a few wrong pieces in the crowded lower left are the differences. Clock: 19:02:41 to 19:24:05 (reference 3's box opened at 19:18:30, its fit running beside this one's last two)."
+}

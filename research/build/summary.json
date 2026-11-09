@@ -1,29 +1,30 @@
 {
- "built": 35,
+ "built": 76,
  "lanes": {
-  "1-bit-stipple": 3,
-  "chrome-bevel": 2,
-  "colour-bloom": 3,
-  "dust-smoke": 3,
-  "flat-editorial": 3,
-  "noir-line": 3,
-  "op-warp": 3,
-  "paper-ink": 3,
-  "pixel-craft": 2,
-  "scan-relief": 3,
-  "signal-glitch": 2,
-  "toner-grit": 2,
-  "type-as-matter": 3
+  "1-bit-stipple": 6,
+  "chrome-bevel": 5,
+  "colour-bloom": 6,
+  "dust-smoke": 6,
+  "flat-editorial": 6,
+  "noir-line": 6,
+  "op-warp": 6,
+  "paper-ink": 6,
+  "pixel-craft": 6,
+  "scan-relief": 6,
+  "signal-glitch": 6,
+  "toner-grit": 5,
+  "type-as-matter": 6
  },
  "gained": {
-  "templates": 27,
-  "plugins": 11,
-  "notes": 17,
-  "tools": 1,
+  "templates": 56,
+  "plugins": 20,
+  "notes": 32,
+  "tools": 8,
   "plugin_updates": 1,
-  "inline": 7,
+  "inline": 12,
   "tools_for_the_integrator": 3,
-  "files": 5
+  "measure_tools": 13,
+  "files": 21
  },
  "gaps": {
   "pixelgrid-to-doc": {
@@ -31,8 +32,8 @@
    "points": 0.0
   },
   "fluent-letterforms": {
-   "n": 1,
-   "points": 0.0
+   "n": 3,
+   "points": 12.0
   },
   "weave-screen": {
    "n": 1,
@@ -51,8 +52,8 @@
    "points": 6.0
   },
   "photo-content": {
-   "n": 5,
-   "points": 42.0
+   "n": 8,
+   "points": 76.0
   },
   "column-fall": {
    "n": 1,
@@ -62,33 +63,77 @@
    "n": 1,
    "points": 1.0
   },
-  "hand-shaded-pixels": {
+  "upscale-softness": {
+   "n": 1,
+   "points": 0.0
+  },
+  "screen-offset": {
+   "n": 1,
+   "points": 2.0
+  },
+  "light-fit": {
+   "n": 1,
+   "points": 1.0
+  },
+  "render-model": {
+   "n": 1,
+   "points": 2.0
+  },
+  "wave-profile-fit": {
    "n": 2,
-   "points": 7.0
+   "points": 2.0
+  },
+  "screen-clump": {
+   "n": 1,
+   "points": 1.0
+  },
+  "stipple-positions": {
+   "n": 1,
+   "points": 2.0
+  },
+  "two-speed-fronts": {
+   "n": 1,
+   "points": 1.0
+  },
+  "hand-shaded-pixels": {
+   "n": 4,
+   "points": 15.0
   },
   "typeface-missing": {
-   "n": 10,
-   "points": 33.0
+   "n": 22,
+   "points": 64.0
   },
   "signature": {
    "n": 1,
    "points": 1.0
   },
   "fake-3d-extrusion": {
-   "n": 1,
-   "points": 6.0
+   "n": 2,
+   "points": 11.0
   },
   "per-glyph-3d-transform": {
    "n": 1,
    "points": 3.0
+  },
+  "translucent-material": {
+   "n": 1,
+   "points": 6.0
+  },
+  "face-texture": {
+   "n": 1,
+   "points": 3.0
+  },
+  "raymarch-env": {
+   "n": 1,
+   "points": 2.0
   },
   "soft-slab": {
    "n": 1,
    "points": 4.0
   },
   "local-motion-map": {
-   "n": 3,
-   "points": 15.0
+   "n": 5,
+   "points": 37.0
   },
   "comparer-pixel-grid": {
    "n": 1,
@@ -114,6 +159,22 @@
    "n": 1,
    "points": 2.0
   },
+  "brush-edge": {
+   "n": 1,
+   "points": 2.0
+  },
+  "stroke-paint": {
+   "n": 1,
+   "points": 3.0
+  },
+  "dye-run-profile": {
+   "n": 1,
+   "points": 1.0
+  },
+  "segment-detect": {
+   "n": 2,
+   "points": 7.0
+  },
   "follow-lanes": {
    "n": 1,
    "points": 6.0
@@ -131,8 +192,8 @@
    "points": 2.0
   },
   "smoke-choreography": {
-   "n": 1,
-   "points": 8.0
+   "n": 2,
+   "points": 13.0
   },
   "volume-softness": {
    "n": 1,
@@ -158,6 +219,30 @@
    "n": 1,
    "points": 2.0
   },
+  "arm-threads": {
+   "n": 1,
+   "points": 3.0
+  },
+  "surface-lanes": {
+   "n": 1,
+   "points": 2.0
+  },
+  "sheet-section": {
+   "n": 1,
+   "points": 6.0
+  },
+  "path-emitter": {
+   "n": 1,
+   "points": 1.0
+  },
+  "fold-pattern": {
+   "n": 1,
+   "points": 5.0
+  },
+  "particles-on-sdf": {
+   "n": 1,
+   "points": 2.0
+  },
   "shape-clip": {
    "n": 1,
    "points": 1.0
@@ -167,14 +252,30 @@
    "points": 2.0
   },
   "line-tracing": {
-   "n": 1,
-   "points": 0.0
+   "n": 3,
+   "points": 11.0
   },
   "stock-texture": {
    "n": 1,
    "points": 3.0
   },
   "tangent-merge": {
+   "n": 1,
+   "points": 2.0
+  },
+  "template-update": {
+   "n": 1,
+   "points": 0.0
+  },
+  "shape-motion": {
+   "n": 1,
+   "points": 0.0
+  },
+  "type-shear": {
+   "n": 1,
+   "points": 0.0
+  },
+  "export-edges": {
    "n": 1,
    "points": 2.0
   },
@@ -202,6 +303,14 @@
    "n": 1,
    "points": 2.0
   },
+  "arrowhead-notch": {
+   "n": 1,
+   "points": 1.0
+  },
+  "dash-align": {
+   "n": 1,
+   "points": 1.0
+  },
   "capture-cap": {
    "n": 1,
    "points": 2.0
@@ -223,12 +332,36 @@
    "points": 4.0
   },
   "tiny-writing": {
-   "n": 1,
-   "points": 1.0
+   "n": 4,
+   "points": 10.0
   },
   "italic-at-6px": {
    "n": 1,
    "points": 1.0
+  },
+  "frame-to-frame-phase": {
+   "n": 1,
+   "points": 4.0
+  },
+  "shape-per-copy-motion": {
+   "n": 1,
+   "points": 3.0
+  },
+  "slat-lean-without-squash": {
+   "n": 1,
+   "points": 5.0
+  },
+  "knot-shape": {
+   "n": 1,
+   "points": 8.0
+  },
+  "stripe-roll-as-pulse": {
+   "n": 1,
+   "points": 4.0
+  },
+  "tube-in-perspective": {
+   "n": 1,
+   "points": 2.0
   },
   "lcd-subpixel-text": {
    "n": 1,
@@ -247,8 +380,8 @@
    "points": 3.0
   },
   "joined-script": {
-   "n": 1,
-   "points": 3.0
+   "n": 2,
+   "points": 7.0
   },
   "rotated-box-measure": {
    "n": 1,
@@ -266,6 +399,14 @@
    "n": 1,
    "points": 2.0
   },
+  "notation-transcription": {
+   "n": 1,
+   "points": 8.0
+  },
+  "lettering-greek": {
+   "n": 1,
+   "points": 1.0
+  },
   "pixelgrid-scan": {
    "n": 1,
    "points": 0.0
@@ -274,9 +415,13 @@
    "n": 1,
    "points": 1.0
   },
-  "jpeg-blocks": {
+  "jpeg-codec": {
    "n": 1,
    "points": 3.0
+  },
+  "jpeg-blocks": {
+   "n": 2,
+   "points": 4.0
   },
   "lamp-falloff": {
    "n": 1,
@@ -306,13 +451,37 @@
    "n": 1,
    "points": 3.0
   },
+  "paint-wash": {
+   "n": 1,
+   "points": 2.0
+  },
+  "map-data": {
+   "n": 1,
+   "points": 12.0
+  },
+  "crater-field": {
+   "n": 1,
+   "points": 3.0
+  },
+  "tone-trace": {
+   "n": 1,
+   "points": 3.0
+  },
+  "scan-sweep": {
+   "n": 1,
+   "points": 0.0
+  },
+  "copy-smear": {
+   "n": 1,
+   "points": 3.0
+  },
   "layer-slices": {
    "n": 1,
    "points": 4.0
   },
   "event-transcription": {
-   "n": 1,
-   "points": 3.0
+   "n": 2,
+   "points": 5.0
   },
   "composition": {
    "n": 1,
@@ -322,17 +491,77 @@
    "n": 1,
    "points": 4.0
   },
-  "line-art-trace": {
+  "cell-glyph-screen": {
    "n": 1,
+   "points": 3.0
+  },
+  "row-fray": {
+   "n": 1,
+   "points": 4.0
+  },
+  "drag-seam-folds": {
+   "n": 1,
+   "points": 6.0
+  },
+  "colour-placement": {
+   "n": 1,
+   "points": 4.0
+  },
+  "streak-softness": {
+   "n": 1,
+   "points": 3.0
+  },
+  "spiral-gradient": {
+   "n": 1,
+   "points": 3.0
+  },
+  "line-field-texture": {
+   "n": 1,
+   "points": 4.0
+  },
+  "colour-field-keys": {
+   "n": 1,
+   "points": 3.0
+  },
+  "persistent-layer": {
+   "n": 1,
+   "points": 2.0
+  },
+  "object-track": {
+   "n": 1,
+   "points": 6.0
+  },
+  "camera-flicker": {
+   "n": 1,
+   "points": 3.0
+  },
+  "line-art-trace": {
+   "n": 2,
    "points": 0.0
   },
   "colour-plate-solve": {
-   "n": 1,
-   "points": 4.0
+   "n": 2,
+   "points": 7.0
   },
   "standin-search": {
    "n": 1,
    "points": 4.0
+  },
+  "silhouette-trace": {
+   "n": 1,
+   "points": 6.0
+  },
+  "slice-and-slide": {
+   "n": 1,
+   "points": 1.0
+  },
+  "sheet-edges": {
+   "n": 1,
+   "points": 2.0
+  },
+  "dithered-print-texture": {
+   "n": 1,
+   "points": 3.0
   },
   "embed-no-file": {
    "n": 1,
@@ -343,7 +572,7 @@
    "points": 0.0
   },
   "mark-grid-from-mask": {
-   "n": 1,
+   "n": 3,
    "points": 0.0
   },
   "text-on-path": {
@@ -355,8 +584,32 @@
    "points": 8.0
   },
   "motion-choreography-guess": {
-   "n": 1,
+   "n": 2,
    "points": 12.0
+  },
+  "distance-smooth-union": {
+   "n": 1,
+   "points": 0.0
+  },
+  "gif-palette-fringe": {
+   "n": 1,
+   "points": 3.0
+  },
+  "video-ghosts": {
+   "n": 1,
+   "points": 4.0
+  },
+  "elastic-animation": {
+   "n": 1,
+   "points": 0.0
+  },
+  "letter-bitmap-transcription": {
+   "n": 1,
+   "points": 0.0
+  },
+  "letter-cell-boxes": {
+   "n": 1,
+   "points": 1.0
   }
  }
 }

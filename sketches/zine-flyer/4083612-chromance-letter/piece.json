@@ -1,0 +1,1436 @@
+{
+ "name": "4083612-chromance-letter",
+ "ref": "arena-4083612",
+ "by": "toner-grit-2",
+ "label": "a photocopy copied again: its photographs de-toned (blurred back to continuous tone) and printed again by collage tone at speckle 0.8-0.9, level 0.32 (at 0.5 / 0.5 a re-copy loses a third of its ink), around the letter written word for word by the writer's captured hand",
+ "source": [
+  "reference: the disc heaps and the ear block, its own photograph recovered by blurring its toner out (measure/build.py, sigma 2 px) and printed again by collage tone; the ear lent under the integrator's ruling for this batch",
+  "reference: the Chromance logo, the side credit 'DESIGN BY CHOM' and the closing arrow, traced masks (a threshold of its own pixels)",
+  "reference: the letter's hand (hands/chromance-letter.json, captured from this picture) and every word's box and baseline",
+  "not taken: the face close-up top left (a person): a stand-in, Sonia in Time's closed eye (arena-5328912)"
+ ],
+ "note": "toner & grit / process: a demoscene letter paper pasted up from photocopied close-ups around a white window, the letter handwritten in the window, the sheet photocopied again. Derived from toner-mailer with its layout re-measured (the window runs y 755-1606, rules 4 px at 752 and 1607; the template had it end at 1292). Every word of the letter is a strokes text item in hands/chromance-letter.json on its captured box and baseline at its line's cap and slant (the method of taste-rings-hands), pen 4.4 px. The disc heaps and the ear are the reference's own photograph with its toner blurred out (sigma 2) and printed again by collage tone; the region greys were matched per paste-up band (measure/regions.py). Face: a stand-in. Refuses: halftone dots, a grade, colour.",
+ "width": 1755,
+ "height": 2418,
+ "fps": 30,
+ "loop": 0,
+ "seed": 4,
+ "images": {
+  "scan": "scan_soft.png",
+  "face": "/collection/arena/xerographies-photostat-photocopy-xerox/5328912-sonia-landy-sheridan-sonia-in-time-1970/original.jpg",
+  "logo": "logo_ink.png",
+  "credit": "credit_ink.png",
+  "arrow": "arrow_ink.png"
+ },
+ "background": [
+  0,
+  0,
+  0
+ ],
+ "systems": {
+  "letter": {
+   "type": "strokes",
+   "color": [
+    1,
+    1
+   ],
+   "blend": "max",
+   "cap": "round",
+   "join": "round",
+   "width": 4.4,
+   "generate": [
+    {
+     "shape": "text",
+     "text": "Yo",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      40,
+      769,
+      129,
+      854.5
+     ],
+     "boxFit": "width",
+     "at": [
+      40,
+      846.35
+     ],
+     "size": 58.94,
+     "slant": -1.5,
+     "seed": 200,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "Adam,",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      148.5,
+      776,
+      346,
+      852.5
+     ],
+     "boxFit": "width",
+     "at": [
+      148.5,
+      837.56
+     ],
+     "size": 58.94,
+     "slant": -1.5,
+     "seed": 201,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "8/9/94",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      1530.5,
+      762,
+      1707,
+      839
+     ],
+     "boxFit": "width",
+     "at": [
+      1530.5,
+      824.81
+     ],
+     "size": 54.37,
+     "slant": 1.5,
+     "seed": 202,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "Thanks",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      16.5,
+      900,
+      222,
+      972.5
+     ],
+     "boxFit": "width",
+     "at": [
+      16.5,
+      962.79
+     ],
+     "size": 51.96,
+     "slant": -1.5,
+     "seed": 203,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "for",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      243.5,
+      900.5,
+      341,
+      994
+     ],
+     "boxFit": "width",
+     "at": [
+      243.5,
+      962.55
+     ],
+     "size": 51.96,
+     "slant": -1.5,
+     "seed": 204,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "your",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      365,
+      929,
+      527,
+      998
+     ],
+     "boxFit": "width",
+     "at": [
+      365,
+      962.29
+     ],
+     "size": 51.96,
+     "slant": -1.5,
+     "seed": 205,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "2nd",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      548,
+      899,
+      690,
+      960
+     ],
+     "boxFit": "width",
+     "at": [
+      548,
+      962.04
+     ],
+     "size": 51.96,
+     "slant": -1.5,
+     "seed": 206,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "sending.",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      731.5,
+      907,
+      1000,
+      1005
+     ],
+     "boxFit": "width",
+     "at": [
+      731.5,
+      961.66
+     ],
+     "size": 51.96,
+     "slant": -1.5,
+     "seed": 207,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "I",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      1068.5,
+      900,
+      1094.5,
+      969.5
+     ],
+     "boxFit": "width",
+     "at": [
+      1068.5,
+      961.34
+     ],
+     "size": 51.96,
+     "slant": -1.5,
+     "seed": 208,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "was",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      1138,
+      921,
+      1249,
+      962.5
+     ],
+     "boxFit": "width",
+     "at": [
+      1138,
+      961.15
+     ],
+     "size": 51.96,
+     "slant": -1.5,
+     "seed": 209,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "just",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      1290.5,
+      909.5,
+      1424.5,
+      995
+     ],
+     "boxFit": "width",
+     "at": [
+      1290.5,
+      960.94
+     ],
+     "size": 51.96,
+     "slant": -1.5,
+     "seed": 210,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "packing",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      1463.5,
+      911,
+      1689,
+      1010.5
+     ],
+     "boxFit": "width",
+     "at": [
+      1463.5,
+      960.59
+     ],
+     "size": 51.96,
+     "slant": -1.5,
+     "seed": 211,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "your",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      31.5,
+      1022,
+      168,
+      1101
+     ],
+     "boxFit": "width",
+     "at": [
+      31.5,
+      1051.36
+     ],
+     "size": 52.21,
+     "slant": -0.5,
+     "seed": 212,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "package",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      217,
+      997,
+      495,
+      1117
+     ],
+     "boxFit": "width",
+     "at": [
+      217,
+      1050.89
+     ],
+     "size": 52.21,
+     "slant": -0.5,
+     "seed": 213,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "when",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      540.5,
+      995,
+      703.5,
+      1054.5
+     ],
+     "boxFit": "width",
+     "at": [
+      540.5,
+      1050.35
+     ],
+     "size": 52.21,
+     "slant": -0.5,
+     "seed": 214,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "I",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      760,
+      991,
+      785,
+      1049
+     ],
+     "boxFit": "width",
+     "at": [
+      760,
+      1050.06
+     ],
+     "size": 52.21,
+     "slant": -0.5,
+     "seed": 215,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "got",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      838.5,
+      995,
+      969.5,
+      1094.5
+     ],
+     "boxFit": "width",
+     "at": [
+      838.5,
+      1049.81
+     ],
+     "size": 52.21,
+     "slant": -0.5,
+     "seed": 216,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "your",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      1006,
+      1019,
+      1171.5,
+      1088
+     ],
+     "boxFit": "width",
+     "at": [
+      1006,
+      1049.42
+     ],
+     "size": 52.21,
+     "slant": -0.5,
+     "seed": 217,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "sending.",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      1219,
+      1000,
+      1506.5,
+      1092.5
+     ],
+     "boxFit": "width",
+     "at": [
+      1219,
+      1048.9
+     ],
+     "size": 52.21,
+     "slant": -0.5,
+     "seed": 218,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "Good",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      33,
+      1091.5,
+      207,
+      1178
+     ],
+     "boxFit": "width",
+     "at": [
+      33,
+      1161.95
+     ],
+     "size": 66.91,
+     "slant": -0.5,
+     "seed": 219,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "timing,",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      227,
+      1074,
+      485.5,
+      1201.5
+     ],
+     "boxFit": "width",
+     "at": [
+      227,
+      1159.47
+     ],
+     "size": 66.91,
+     "slant": -0.5,
+     "seed": 220,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "indeed!",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      514.5,
+      1086,
+      801,
+      1163
+     ],
+     "boxFit": "width",
+     "at": [
+      514.5,
+      1156.13
+     ],
+     "size": 66.91,
+     "slant": -0.5,
+     "seed": 221,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "Well,",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      902.5,
+      1090,
+      1054,
+      1189.5
+     ],
+     "boxFit": "width",
+     "at": [
+      902.5,
+      1152.47
+     ],
+     "size": 66.91,
+     "slant": -0.5,
+     "seed": 222,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "the",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      1085.5,
+      1091,
+      1200,
+      1154
+     ],
+     "boxFit": "width",
+     "at": [
+      1085.5,
+      1151.01
+     ],
+     "size": 66.91,
+     "slant": -0.5,
+     "seed": 223,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "reason+",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      1236,
+      1099,
+      1489,
+      1152.5
+     ],
+     "boxFit": "width",
+     "at": [
+      1236,
+      1148.57
+     ],
+     "size": 66.91,
+     "slant": -0.5,
+     "seed": 224,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "explanation",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      40,
+      1192,
+      481,
+      1306
+     ],
+     "boxFit": "width",
+     "at": [
+      40,
+      1252.44
+     ],
+     "size": 55.44,
+     "slant": -1.5,
+     "seed": 225,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "of",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      528,
+      1190,
+      604.5,
+      1269.5
+     ],
+     "boxFit": "width",
+     "at": [
+      528,
+      1252.14
+     ],
+     "size": 55.44,
+     "slant": -1.5,
+     "seed": 226,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "my",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      655,
+      1212,
+      742.5,
+      1306
+     ],
+     "boxFit": "width",
+     "at": [
+      655,
+      1252
+     ],
+     "size": 55.44,
+     "slant": -1.5,
+     "seed": 227,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "delay",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      800,
+      1184,
+      998.5,
+      1304
+     ],
+     "boxFit": "width",
+     "at": [
+      800,
+      1251.8
+     ],
+     "size": 55.44,
+     "slant": -1.5,
+     "seed": 228,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "stands",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      1007,
+      1183.5,
+      1255,
+      1255.5
+     ],
+     "boxFit": "width",
+     "at": [
+      1007,
+      1251.58
+     ],
+     "size": 55.44,
+     "slant": -1.5,
+     "seed": 229,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "in",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      1302,
+      1198.5,
+      1361,
+      1254
+     ],
+     "boxFit": "width",
+     "at": [
+      1302,
+      1251.37
+     ],
+     "size": 55.44,
+     "slant": -1.5,
+     "seed": 230,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "my",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      1409,
+      1218.5,
+      1489.5,
+      1296
+     ],
+     "boxFit": "width",
+     "at": [
+      1409,
+      1251.25
+     ],
+     "size": 55.44,
+     "slant": -1.5,
+     "seed": 231,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "disc",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      1543,
+      1193.5,
+      1706,
+      1256
+     ],
+     "boxFit": "width",
+     "at": [
+      1543,
+      1251.08
+     ],
+     "size": 55.44,
+     "slant": -1.5,
+     "seed": 232,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "note",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      29,
+      1303,
+      181,
+      1379
+     ],
+     "boxFit": "width",
+     "at": [
+      29,
+      1368.09
+     ],
+     "size": 65.35,
+     "slant": -0.25,
+     "seed": 233,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "so",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      227,
+      1319,
+      302,
+      1366.5
+     ],
+     "boxFit": "width",
+     "at": [
+      227,
+      1365.76
+     ],
+     "size": 65.35,
+     "slant": -0.25,
+     "seed": 234,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "I",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      348,
+      1295,
+      376,
+      1367.5
+     ],
+     "boxFit": "width",
+     "at": [
+      348,
+      1364.23
+     ],
+     "size": 65.35,
+     "slant": -0.25,
+     "seed": 235,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "won't",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      420,
+      1296,
+      619,
+      1373
+     ],
+     "boxFit": "width",
+     "at": [
+      420,
+      1361.65
+     ],
+     "size": 65.35,
+     "slant": -0.25,
+     "seed": 236,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "write",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      658,
+      1298.5,
+      875,
+      1362
+     ],
+     "boxFit": "width",
+     "at": [
+      658,
+      1358.04
+     ],
+     "size": 65.35,
+     "slant": -0.25,
+     "seed": 237,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "it",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      926.5,
+      1303,
+      1000,
+      1356.5
+     ],
+     "boxFit": "width",
+     "at": [
+      926.5,
+      1355.1
+     ],
+     "size": 65.35,
+     "slant": -0.25,
+     "seed": 238,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "here",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      1036.5,
+      1292.5,
+      1200,
+      1357
+     ],
+     "boxFit": "width",
+     "at": [
+      1036.5,
+      1352.68
+     ],
+     "size": 65.35,
+     "slant": -0.25,
+     "seed": 239,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "once",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      1259,
+      1310,
+      1450.5,
+      1354
+     ],
+     "boxFit": "width",
+     "at": [
+      1259,
+      1349.09
+     ],
+     "size": 65.35,
+     "slant": -0.25,
+     "seed": 240,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "again.",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      1482.5,
+      1310.5,
+      1692,
+      1388
+     ],
+     "boxFit": "width",
+     "at": [
+      1482.5,
+      1345.25
+     ],
+     "size": 65.35,
+     "slant": -0.25,
+     "seed": 241,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "Ofcoz",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      34,
+      1406.5,
+      233,
+      1505.5
+     ],
+     "boxFit": "width",
+     "at": [
+      34,
+      1463.63
+     ],
+     "size": 56.74,
+     "slant": 0.38,
+     "seed": 242,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "you",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      294,
+      1424,
+      421,
+      1501
+     ],
+     "boxFit": "width",
+     "at": [
+      294,
+      1460.58
+     ],
+     "size": 56.74,
+     "slant": 0.38,
+     "seed": 243,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "can",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      463,
+      1420,
+      589.5,
+      1459
+     ],
+     "boxFit": "width",
+     "at": [
+      463,
+      1458.35
+     ],
+     "size": 56.74,
+     "slant": 0.38,
+     "seed": 244,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "re-join",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      639,
+      1397.5,
+      891,
+      1477
+     ],
+     "boxFit": "width",
+     "at": [
+      639,
+      1455.18
+     ],
+     "size": 56.74,
+     "slant": 0.38,
+     "seed": 245,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "<C>",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      948.5,
+      1395,
+      1044,
+      1469
+     ],
+     "boxFit": "width",
+     "at": [
+      948.5,
+      1452.06
+     ],
+     "size": 56.74,
+     "slant": 0.38,
+     "seed": 246,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": ",",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      1092,
+      1441,
+      1105,
+      1471.5
+     ],
+     "boxFit": "width",
+     "at": [
+      1092,
+      1450.68
+     ],
+     "size": 56.74,
+     "slant": 0.38,
+     "seed": 247,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "it's",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      1155,
+      1385,
+      1267,
+      1445.5
+     ],
+     "boxFit": "width",
+     "at": [
+      1155,
+      1449.12
+     ],
+     "size": 56.74,
+     "slant": 0.38,
+     "seed": 248,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "no",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      1325,
+      1412,
+      1413,
+      1451.5
+     ],
+     "boxFit": "width",
+     "at": [
+      1325,
+      1447
+     ],
+     "size": 56.74,
+     "slant": 0.38,
+     "seed": 249,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "question",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      1452.5,
+      1392.5,
+      1704,
+      1473
+     ],
+     "boxFit": "width",
+     "at": [
+      1452.5,
+      1444.03
+     ],
+     "size": 56.74,
+     "slant": 0.38,
+     "seed": 250,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "between",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      66,
+      1503,
+      345,
+      1579
+     ],
+     "boxFit": "width",
+     "at": [
+      66,
+      1570.05
+     ],
+     "size": 59.19,
+     "slant": -1.5,
+     "seed": 251,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "old",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      400.5,
+      1504.5,
+      539,
+      1565
+     ],
+     "boxFit": "width",
+     "at": [
+      400.5,
+      1567.27
+     ],
+     "size": 59.19,
+     "slant": -1.5,
+     "seed": 252,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "friends",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      579,
+      1494,
+      850,
+      1578
+     ],
+     "boxFit": "width",
+     "at": [
+      579,
+      1564.46
+     ],
+     "size": 59.19,
+     "slant": -1.5,
+     "seed": 253,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "like",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      912.5,
+      1499.5,
+      1080,
+      1565.5
+     ],
+     "boxFit": "width",
+     "at": [
+      912.5,
+      1561.43
+     ],
+     "size": 59.19,
+     "slant": -1.5,
+     "seed": 254,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "you",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      1130.5,
+      1523,
+      1271.5,
+      1583
+     ],
+     "boxFit": "width",
+     "at": [
+      1130.5,
+      1558.97
+     ],
+     "size": 59.19,
+     "slant": -1.5,
+     "seed": 255,
+     "pick": "typical"
+    },
+    {
+     "shape": "text",
+     "text": "+me.",
+     "hand": "file:chromance-letter.json",
+     "box": [
+      1297.5,
+      1523,
+      1472,
+      1564
+     ],
+     "boxFit": "width",
+     "at": [
+      1297.5,
+      1556.81
+     ],
+     "size": 59.19,
+     "slant": -1.5,
+     "seed": 256,
+     "pick": "typical"
+    }
+   ]
+  }
+ },
+ "post": [
+  [
+   "paper",
+   {
+    "tone": "#ffffff",
+    "ink": "#1a1a1a",
+    "fibre": 0,
+    "vignette": 0,
+    "mottle": 0,
+    "tooth": 0,
+    "bleed": 0,
+    "noise": 0,
+    "seed": 1
+   }
+  ],
+  [
+   "collage",
+   {
+    "canvas": [
+     1755,
+     2418
+    ],
+    "seed": 4,
+    "layers": [
+     {
+      "src": "@scan",
+      "rect": [
+       0,
+       390,
+       1755,
+       361
+      ],
+      "crop": [
+       0,
+       0.1613,
+       1,
+       0.3106
+      ],
+      "fit": "stretch",
+      "mask": "none",
+      "tone": {
+       "level": 0.32,
+       "soft": 0.08,
+       "contrast": 1.2,
+       "exposure": 1,
+       "speckle": 0.8,
+       "grain": 2,
+       "ink": "#1a1a1a",
+       "paper": "#ffffff"
+      }
+     },
+     {
+      "src": "@scan",
+      "rect": [
+       0,
+       1611,
+       1755,
+       807
+      ],
+      "crop": [
+       0,
+       0.6663,
+       1,
+       1
+      ],
+      "fit": "stretch",
+      "mask": "none",
+      "tone": {
+       "level": 0.32,
+       "soft": 0.08,
+       "contrast": 1.2,
+       "exposure": 1,
+       "speckle": 0.8,
+       "grain": 2,
+       "ink": "#1a1a1a",
+       "paper": "#ffffff"
+      }
+     },
+     {
+      "src": "@scan",
+      "rect": [
+       755,
+       1696,
+       1000,
+       722
+      ],
+      "crop": [
+       0.4302,
+       0.7014,
+       1,
+       1
+      ],
+      "fit": "stretch",
+      "mask": "none",
+      "tone": {
+       "level": 0.32,
+       "soft": 0.1,
+       "contrast": 1,
+       "exposure": 0.9,
+       "speckle": 0.9,
+       "grain": 1.5,
+       "ink": "#1a1a1a",
+       "paper": "#ffffff"
+      }
+     },
+     {
+      "src": "@face",
+      "rect": [
+       0,
+       0,
+       887,
+       522
+      ],
+      "crop": [
+       0.52,
+       0.59,
+       0.88,
+       0.795
+      ],
+      "fit": "cover",
+      "mask": "none",
+      "tone": {
+       "level": 0.26,
+       "soft": 0.1,
+       "contrast": 1.4,
+       "exposure": 0.28,
+       "speckle": 0.9,
+       "grain": 1.5,
+       "ink": "#1a1a1a",
+       "paper": "#ffffff"
+      }
+     },
+     {
+      "src": {
+       "text": "",
+       "background": "#1a1a1a",
+       "width": 8,
+       "height": 8
+      },
+      "mask": "none",
+      "rect": [
+       884,
+       -30,
+       873,
+       423
+      ],
+      "edge": {
+       "radius": 26
+      }
+     },
+     {
+      "src": {
+       "text": "",
+       "background": "#ffffff",
+       "width": 8,
+       "height": 8
+      },
+      "mask": "none",
+      "rect": [
+       890,
+       -30,
+       859,
+       414
+      ],
+      "edge": {
+       "radius": 20
+      }
+     },
+     {
+      "src": "@logo",
+      "rect": [
+       897,
+       4,
+       850,
+       377
+      ],
+      "mask": "none",
+      "blend": "multiply",
+      "ink": "#1a1a1a",
+      "paper": "#ffffff"
+     },
+     {
+      "src": {
+       "text": "",
+       "background": "#1a1a1a",
+       "width": 8,
+       "height": 8
+      },
+      "mask": "none",
+      "rect": [
+       0,
+       752,
+       1755,
+       4
+      ]
+     },
+     {
+      "src": {
+       "text": "",
+       "background": "#1a1a1a",
+       "width": 8,
+       "height": 8
+      },
+      "mask": "none",
+      "rect": [
+       0,
+       1607,
+       1755,
+       4
+      ]
+     },
+     {
+      "src": "@credit",
+      "rect": [
+       1700,
+       1334,
+       55,
+       277
+      ],
+      "mask": "none",
+      "blend": "multiply",
+      "ink": "#1a1a1a",
+      "paper": "#ffffff"
+     },
+     {
+      "src": "@arrow",
+      "rect": [
+       1540,
+       1505,
+       150,
+       75
+      ],
+      "mask": "none",
+      "blend": "multiply",
+      "ink": "#1a1a1a",
+      "paper": "#ffffff"
+     }
+    ]
+   }
+  ],
+  [
+   "blur",
+   {
+    "radius": 0.2
+   }
+  ]
+ ],
+ "display": {
+  "tonemap": "none",
+  "dither": 0
+ }
+}

@@ -1,0 +1,232 @@
+{
+  "name": "5630819-sand-hook",
+  "label": "rule/path-birth: sand born along a measured Catmull-Rom path with a half-width at each point, spread by area, veined by a noise in path coordinates, and sprayed off the outside of the bend",
+  "width": 564,
+  "height": 376,
+  "fps": 12.5,
+  "loop": 1,
+  "seed": 11,
+  "note": "dust & smoke / process: a handful of sand thrown in a hooked arc and frozen mid-flight. rule/path-birth lays 450k grains at birth around a centre line through twelve points measured off the photograph (each with its half-width), in proportion to area so the band stays even, in a round section with a crisp edge, their alpha veined by a noise along the path; 5% are thrown out as specks and 8% as haze, leaning to the outside of the bend and spread along the path as they fly. Lit as occluding smoke under one lamp from above (premultiplied, sorted, shadow with grain), ACES, a light blur for the photograph. Refuses: glow, motion, colour other than tan. Misses: the reference band is crisper and brighter, its spray finer and dimmer.",
+  "plugins": [
+    "rule/path-birth"
+  ],
+  "params": {
+    "gain": {
+      "value": 1,
+      "min": 0,
+      "max": 4,
+      "step": 0.01
+    }
+  },
+  "camera": {
+    "dolly": {
+      "from": [
+        0,
+        0,
+        3
+      ],
+      "to": [
+        0,
+        0,
+        3
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "fov": 50
+  },
+  "background": [
+    0,
+    0,
+    0
+  ],
+  "systems": {
+    "sand": {
+      "type": "particles",
+      "capacity": 2200000,
+      "size": 0.9,
+      "screenSpace": true,
+      "blend": "premultiplied",
+      "sort": "depth",
+      "zrange": [
+        1,
+        5
+      ],
+      "shade": "smoke",
+      "shadow": {
+        "light": [
+          -0.2,
+          0.9,
+          0.4
+        ],
+        "res": 256,
+        "slices": 32,
+        "bias": 1,
+        "absorb": 2.5,
+        "ambient": 0.08,
+        "intensity": 2,
+        "forward": 0.3,
+        "grain": 0.6,
+        "thin": 0.3
+      },
+      "emitters": [
+        {
+          "id": "throw",
+          "shape": "point",
+          "emit": 450000,
+          "life": [
+            100000,
+            100000
+          ],
+          "velocity": "none",
+          "palette": [
+            [
+              0.55,
+              0.42,
+              0.26,
+              0
+            ],
+            [
+              0.55,
+              0.42,
+              0.26,
+              0.25
+            ],
+            [
+              0.66,
+              0.52,
+              0.34,
+              0.45
+            ],
+            [
+              0.44,
+              0.32,
+              0.19,
+              0.65
+            ]
+          ],
+          "paletteBy": "noise",
+          "paletteScale": 9,
+          "paletteBlend": 1
+        }
+      ],
+      "rules": [
+        {
+          "id": "hook",
+          "rule": "pathBirth",
+          "pts": [
+            -1.8378,
+            0.6548,
+            0,
+            0.2232,
+            -1.3914,
+            0.5952,
+            0,
+            0.2604,
+            -0.9821,
+            0.4836,
+            0,
+            0.3348,
+            -0.6101,
+            0.4167,
+            0,
+            0.3571,
+            -0.2381,
+            0.3199,
+            0,
+            0.4464,
+            0.1339,
+            0.3943,
+            0,
+            0.3348,
+            0.4688,
+            0.4167,
+            0,
+            0.2604,
+            0.7143,
+            0.2083,
+            0,
+            0.2455,
+            0.8631,
+            -0.0521,
+            0,
+            0.2083,
+            0.8929,
+            -0.3125,
+            0,
+            0.1786,
+            0.9375,
+            -0.5357,
+            0,
+            0.1339,
+            0.997,
+            -0.7217,
+            0,
+            0.0595
+          ],
+          "n": 12,
+          "up": [
+            0,
+            0,
+            1
+          ],
+          "byArea": 1,
+          "edge": 0.5,
+          "depth": 0.6,
+          "along": 1.2,
+          "across": 1.5,
+          "voff": [
+            3.1,
+            1.7,
+            5.3
+          ],
+          "vlo": 0.05,
+          "vhi": 0.3,
+          "vfloor": 0.08,
+          "fadeIn": 0.08,
+          "fadeFloor": 0.3,
+          "spray": 0.05,
+          "reach": 0.3,
+          "sprayAlpha": 0.45,
+          "haze": 0.08,
+          "hazeReach": 0.1,
+          "hazeAlpha": 0.08,
+          "bias": 0.3,
+          "sprayDepth": 0.15,
+          "tailMax": 4,
+          "speed": 0
+        },
+        {
+          "id": "lit",
+          "rule": {
+            "phase": "update",
+            "params": {
+              "gain": 1
+            },
+            "wgsl": "p.aux.w = R.gain;"
+          },
+          "gain": "$gain"
+        }
+      ]
+    }
+  },
+  "post": [
+    [
+      "blur",
+      {
+        "radius": 0.4
+      }
+    ]
+  ],
+  "display": {
+    "tonemap": "aces",
+    "exposure": 1.5
+  },
+  "source": [
+    "reference: the hook centre line and its half-widths read off the photograph, columns for the band and rows for the hook (measure/band.py); measured geometry, no traced pixels"
+  ],
+  "ref": "arena-5630819"
+}

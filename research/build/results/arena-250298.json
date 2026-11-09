@@ -1,0 +1,35 @@
+{
+ "id": "arena-250298",
+ "lane": "1-bit-stipple",
+ "bot": "1-bit-stipple-2",
+ "piece": "sketches/dither-1bit/250298-swelling-dots",
+ "label": "the dots where the gif has them (1,136 read at their smallest, 41 just outside the frame read from what they ink when they swell) on one measured radius curve, a wave of 9.9 px a frame, anti-aliased as the gif is: 8 samples a pixel resolved in linear light",
+ "predicted": { "verdict": "now", "expected": 82 },
+ "reached": {
+  "by_eye": 96,
+  "compare": { "overall": 0.982, "region": 0.968, "radial": 0.994, "layout": 0.997, "palette": 0.997, "motion": 0.998, "colour": 0.912 },
+  "pixels": "94.5 % of pixels at exactly the gif's grey over the 64 frames; mean coverage difference 0.016"
+ },
+ "rounds": 5,
+ "minutes": 14,
+ "searches": [
+  { "q": "fixed black dots scattered evenly on light grey swelling into discs", "found": ["patterns/dots", "templates/dither-ring", "templates/disc-bites", "templates/kunst-tunnels", "templates/trimmed-staves"] },
+  { "q": "radial wave from the centre grows each dot until black floods then a hole drains", "found": ["templates/ring-wave", "generators/rings", "generators/dot", "passes/stipple", "templates/dither-ring"] },
+  { "q": "stipple dot size from tone gamma jitter spacing", "found": ["passes/stipple", "generators/dot", "passes/tone", "passes/errorDiffuse", "patterns/dots"] },
+  { "q": "list --vibe \"1-bit & stipple\"", "found": ["passes/stipple", "generators/dot", "shades/disc", "templates/dither-ring"] }
+ ],
+ "reused": ["passes/stipple (round 1: the measured wave as a tone, gamma 0, grow 1000: 0.950, region 0.807)", "templates/dither-ring (the frame)", "systems/shader"],
+ "made": { "templates": ["swelling-dots"], "plugins": [] },
+ "source": [
+  "reference: the 1,136 dot centres, read off the gif with every dot at its smallest (dots2.py), and 41 off-frame centres inferred from the border ink on the plateau (offframe.py)",
+  "measured: the wave (the dots' radius by phase, speed 9.89 px a frame from both fronts, centre 6 px above the middle) with exact overlaps (wave.py); the anti-aliasing (8 samples, linear) from the gif's 9 grey levels"
+ ],
+ "gaps": [
+  { "tag": "wave-profile-fit", "need": "the wave's radius curve and speed per reference: done by hand (wave.py: the radius as the quantile of the pixels' nearest-centre distances at the measured ink share, exact through overlaps; the speed from the fronts); the analyzer could do both", "points": 1 },
+  { "tag": "stipple-positions", "need": "the stipple pass places its own jittered grid; it cannot take a table of centres (the gif's dots are blue-noise-like, nearest neighbour 10.3 px, not a 15 px grid): done inline in dots.wgsl", "points": 2 },
+  { "tag": "two-speed-fronts", "need": "the growth front runs 9.97 px a frame, the shrink front 9.81; one speed for both leaves ours ~1 % light in the shrink frames", "points": 1 }
+ ],
+ "what_helped": "The ink check first: the gif is half ink (#202020 48 %, #f0f0f0 48 %), and my first pass took the commoner dark as paper. Then: a composite that reads each place at the phase where its dots are smallest (frame 2 merged the dots where the wave starts, and our flooded centre showed a white hole round one dot: round 2's ΔE 0.12); the radius as a quantile of nearest-centre distances (equal discs ink the pixels nearer than R), exact through any overlap; the speed from the two fronts (straight lines within 0.13 frames); the gif's 9 greys read as 8-sample coverage resolved in linear light (1/8 -> 98, 4/8 -> 178, 7/8 -> 227); the off-frame dots from the border ink (border band 0.53 -> 0.87 coverage). Rounds: 0.950 (stipple) -> 0.939 (frame-2 dots) -> 0.968 (composite dots, 8 samples) -> 0.968 (mirrored edge dots: no change) -> 0.982.",
+ "what_misled": "The verdict's stipple numbers: spacing ~15 px on a jittered grid (the gif's dots are evenly spread with nearest neighbour 10.3 px), size ~20 (the flooded radius is 11), and 'dot positions will differ, which the eye forgives' (they do, at 0.950; the gif's own place them exactly). The trace's two tones were reported as paper #f0f0f0 / ink #202020, but by share the dark is the commoner. My fit of the speed by the curve's spread found a flat optimum at 8.15; the fronts said 9.89. Mirroring the inner dots across the edges as stand-ins for the unseen ones changed nothing measurable: the border's gaps are where real off-frame dots are, so they had to be read from the border ink.",
+ "notes": "Box 17:58-18:12 by the clock. Six captures (round 4 captured twice to check that the shader file had been read: it had; the mirrored dots simply did nothing). The dots' positions are the reference's (borrowed geometry, in source); the process (fixed dots, one radial wave, 8-sample linear anti-aliasing) is the engine's shader. wave.wgsl in the piece is round 1's tone for the stipple pass: the route for new dots."
+}

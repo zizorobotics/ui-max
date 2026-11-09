@@ -25,7 +25,7 @@
     "op & warp"
    ],
    "verdict": "close",
-   "expected": 64.0,
+   "expected": 64,
    "confidence": "medium",
    "level": "inline",
    "what": "Glitched video loop: a square of blurred lavender-white and violet-black horizontal bands cut by vertical strips of uneven width; where strips meet the bands jump to new heights, forming staircase edges, with thin white vertical hairlines and dark green tints.",
@@ -58,7 +58,7 @@
     "op & warp"
    ],
    "verdict": "partly",
-   "expected": 57.0,
+   "expected": 57,
    "confidence": "low",
    "level": "foundation",
    "what": "Photo of residential tower facades filling the frame edge to edge with no sky or ground: thousands of small windows in grids, walls pink above and pale sea-green below with the change at a different height on each tower, split by dark recessed slots.",
@@ -92,7 +92,7 @@
     "noir line"
    ],
    "verdict": "close",
-   "expected": 74.0,
+   "expected": 74,
    "confidence": "medium",
    "level": "foundation",
    "what": "A screen graphic: five glowing mint signal traces run top to bottom in columns labelled in rotated orange condensed capitals, with olive-to-blue gradient bands between them, an orange tick ruler at left and one red line across.",
@@ -104,7 +104,12 @@
     "post: bloom (glow on traces, labels and the red line)",
     "display: aces"
    ],
-   "start_from": [],
+   "start_from": [
+    "crt-swirl",
+    "dash-fray",
+    "band-stairs",
+    "tower-screen"
+   ],
    "missing": [
     "signal-trace-generator",
     "typeface-missing"
@@ -126,7 +131,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 70.0,
+   "expected": 70,
    "confidence": "medium",
    "level": "foundation",
    "what": "Photo of a printed camera test chart on grey: spoked star wheels in the corners, grey step scales top and bottom, colour patch columns at both sides, two tilted black H shapes, numbered line wedges from 200 to 800, ring targets and a rainbow hue ring at the centre.",
@@ -141,6 +146,10 @@
     "display: flat"
    ],
    "start_from": [
+    "crt-swirl",
+    "dash-fray",
+    "band-stairs",
+    "tower-screen",
     "kunst-tunnels"
    ],
    "missing": [
@@ -163,7 +172,7 @@
     "signal & glitch"
    ],
    "verdict": "close",
-   "expected": 68.0,
+   "expected": 68,
    "confidence": "medium",
    "level": "foundation",
    "what": "Glitched render loop: on grainy black, a stack of horizontal slabs of mixed thickness, lit cyan-white at the left and fading to grey and black at the right, with streaked ragged edges; the bottom slabs dim teal.",
@@ -175,6 +184,10 @@
     "display: aces"
    ],
    "start_from": [
+    "crt-swirl",
+    "dash-fray",
+    "band-stairs",
+    "tower-screen",
     "noise-smear"
    ],
    "missing": [
@@ -198,7 +211,7 @@
     "1-bit & stipple"
    ],
    "verdict": "close",
-   "expected": 66.0,
+   "expected": 66,
    "confidence": "medium",
    "level": "inline",
    "what": "Four horizontal bands woven from rows of tiny glowing cyan dashes on black, like a text-mode screen; each band's lower rows fray into loose wavy threads of single dashes, and the bands roll down.",
@@ -216,7 +229,7 @@
    "blocker": null,
    "verdict_file": "research/feasibility/items/arena-1513761.json",
    "notes": "90 frames, loop 89, ~30 ms per frame (fps 33.3): match it. Duotone: black and one cyan (#3fd6c8-ish) plus the glow; refuses a second colour. Band edges are noise, so the region map will hold but threads will not match one for one. Count the dash cell pitch on frame 001 before writing (dashes ~4 px long, 1-2 px gaps, rows ~4 px apart).",
-   "wave": null,
+   "wave": 2,
    "order": 6
   },
   {
@@ -229,7 +242,7 @@
     "signal & glitch"
    ],
    "verdict": "close",
-   "expected": 66.0,
+   "expected": 66,
    "confidence": "medium",
    "level": "foundation",
    "what": "Photo of prints on a wall: five white sheets covered in grids of small round dots, one colour each, running in horizontal streaks of pastel pink, blue, yellow and green; one small sheet dark green and black, another blue above green.",
@@ -242,6 +255,10 @@
     "display: flat"
    ],
    "start_from": [
+    "crt-swirl",
+    "dash-fray",
+    "band-stairs",
+    "tower-screen",
     "noise-drag"
    ],
    "missing": [
@@ -264,7 +281,7 @@
     "signal & glitch"
    ],
    "verdict": "close",
-   "expected": 66.0,
+   "expected": 66,
    "confidence": "high",
    "level": "recipe",
    "what": "Digital still: diagonal streaks of olive-yellow, teal, blue, purple and magenta fill the frame under white grain; one band of crisp round dots (yellow, teal, white, red on black) runs down the centre, with zigzag seams either side.",
@@ -284,7 +301,7 @@
    "blocker": null,
    "verdict_file": "research/feasibility/items/arena-263741.json",
    "notes": "Calibration reference: noise-smear verifies at 0.784 and was scored 65 by eye after the drag round (13 minutes). A new bot gains little in 30 minutes without the two additions; the streaks' dark gaps are the other visible miss (more black between streaks).",
-   "wave": null,
+   "wave": 2,
    "order": 8
   },
   {
@@ -298,7 +315,7 @@
     "dust & smoke"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "medium",
    "level": "foundation",
    "what": "Animated static: on black noise, a face built only from denser white grains (pale forehead, dark eye sockets, nose shadow) grows and changes into a wider head, while a small bright dot stays fixed at the top edge.",
@@ -330,7 +347,7 @@
     "colour bloom"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "medium",
    "level": "inline",
    "what": "Video of a CRT screen: a rainbow spiral (blue, green, orange, pink, violet) fills the rounded tube, its whole surface made of fine wavy ridges like a fingerprint; the colours cycle round the centre.",
@@ -349,7 +366,7 @@
    "blocker": null,
    "verdict_file": "research/feasibility/items/arena-3900170.json",
    "notes": "39 frames at 60 ms (fps 16.7), motion pulse (the colour cycle), centre ~(250, 184) of 500 x 369, linearity 0.66, parallel 0.74. The ridges run mostly horizontal with a wobble and bend into the swirl; their spacing and wobble carry the look more than the exact colour placement. Refuses flat colour and straight lines.",
-   "wave": null,
+   "wave": 2,
    "order": 10
   },
   {
@@ -363,7 +380,7 @@
     "op & warp"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "medium",
    "level": "inline",
    "what": "Greyscale footage of a computer screen: over a code editor, one small app window with a black pane leaves hundreds of copies of itself as it moves in a loop, and the stacked copies build a thick twisted ring.",
@@ -384,7 +401,7 @@
    "blocker": "no never-cleared layer in documents: the stacking is code-piece history or a shader loop",
    "verdict_file": "research/feasibility/items/arena-859600.json",
    "notes": "68 frames at 60 ms (fps 16.7), monochrome; motion reads as flicker because the camera and the stack change every frame. The ring's depth comes from the copies' frame lines: draw the window frame 1 px darker on its right and bottom edges. The ring is already full in frame 001: pre-roll a whole earlier lap of copies before frame 0 so the loop shows only the newest copies arriving on top.",
-   "wave": null,
+   "wave": 2,
    "order": 11
   },
   {
@@ -398,7 +415,7 @@
     "dust & smoke"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "medium",
    "level": "inline",
    "what": "Screen recording of a Unity game view: a LiDAR point cloud of a street on black, concentric scan rings on the floor around an empty centre, kerbs, walls, parked cars and people as point shells coloured purple near to red far; editor toolbar along the top.",
@@ -432,7 +449,7 @@
     "colour bloom"
    ],
    "verdict": "close",
-   "expected": 58.0,
+   "expected": 58,
    "confidence": "low",
    "level": "foundation",
    "what": "Glitched video loop on black: vertical pillars of glittering gold-orange and cyan noise with edges frayed into short white dashes, and flat rainbow shards (green, magenta, pink, white) that tear in sideways between them and vanish.",
@@ -444,7 +461,12 @@
     "post: vhs (wobble 1.5, bleed 6, noise 0.4), scanlines period 2 strength 0.3, bloom",
     "display: aces"
    ],
-   "start_from": [],
+   "start_from": [
+    "crt-swirl",
+    "dash-fray",
+    "band-stairs",
+    "tower-screen"
+   ],
    "missing": [
     "video-feedback",
     "event-transcription"
@@ -466,7 +488,7 @@
     "colour bloom"
    ],
    "verdict": "partly",
-   "expected": 55.0,
+   "expected": 55,
    "confidence": "low",
    "level": "inline",
    "what": "Slit-scan of one video shot: a wide strip of side-by-side vertical colour blocks (blue, red, green, orange, pink, yellow, red, a broad teal field) holding hourglass, diamond and swirl shapes, all in fine LED-like dots.",
@@ -476,7 +498,12 @@
     "post: pixelate shape circle size ~3 (LED dots) or a dot screen, bloom light, blur 0.5 (the seams' softness)",
     "display: aces"
    ],
-   "start_from": [],
+   "start_from": [
+    "crt-swirl",
+    "dash-fray",
+    "band-stairs",
+    "tower-screen"
+   ],
    "missing": [
     "video-footage",
     "time-displacement"
@@ -498,7 +525,7 @@
     "type as matter"
    ],
    "verdict": "partly",
-   "expected": 52.0,
+   "expected": 52,
    "confidence": "low",
    "level": "foundation",
    "what": "Two black posters on grey with white outline type edged in red, green and blue: left, 'friday,friday,friday,' rows each paired with an upside-down stretched copy; right, squarish capitals 'THIS' and 'IS TO BE' repeated and smeared downward into streaks, cut by colour bars.",
@@ -534,7 +561,7 @@
     "colour bloom"
    ],
    "verdict": "partly",
-   "expected": 50.0,
+   "expected": 50,
    "confidence": "low",
    "level": "inline",
    "what": "Night photograph of a media facade: the building's upper front is one tiled screen of grainy acid-green streaks with purple and black blotches curling round an eddy; below, a row of white light boxes, two furled parasols and a lit café window.",
@@ -572,7 +599,7 @@
     "signal & glitch"
    ],
    "verdict": "partly",
-   "expected": 48.0,
+   "expected": 48,
    "confidence": "low",
    "level": "foundation",
    "what": "Glitched video loop: a topless woman in sunglasses, arms raised behind her head, posterized into a few flat tones with stepped edges among small white blocks; it flips between dark red with black scanlines and black with white, cyan and pink.",
@@ -584,7 +611,12 @@
     "finish @pose: same chain with stops black / pink / cyan / white, no scanlines, visible = the other half",
     "display: flat"
    ],
-   "start_from": [],
+   "start_from": [
+    "crt-swirl",
+    "dash-fray",
+    "band-stairs",
+    "tower-screen"
+   ],
    "missing": [
     "photo-content",
     "tone-trace"
@@ -606,7 +638,7 @@
     "1-bit & stipple"
    ],
    "verdict": "partly",
-   "expected": 48.0,
+   "expected": 48,
    "confidence": "low",
    "level": "inline",
    "what": "Digital illustration: a rounded TV-screen shape with wobbly edges on black, filled with wavy worm-like lines in lavender on blue-violet with pink and cyan fringes; a face in three-quarter view surfaces where the lines bend and darken, beside dark vertical bands.",
@@ -618,7 +650,12 @@
     "shape: the screen as a rounded box with edge wave (wobbly hand-cut outline) as a mask over black",
     "display: flat"
    ],
-   "start_from": [],
+   "start_from": [
+    "crt-swirl",
+    "dash-fray",
+    "band-stairs",
+    "tower-screen"
+   ],
    "missing": [
     "worm-line-field",
     "photo-content"
@@ -640,7 +677,7 @@
     "colour bloom"
    ],
    "verdict": "partly",
-   "expected": 45.0,
+   "expected": 45,
    "confidence": "low",
    "level": "foundation",
    "what": "Glitched video loop: a tall frame of wavy brown and pale aqua stripes like sandstone strata, with a dark brown face in blocky patches at the centre right; rows to its left are torn into horizontal streaks and a dark blob sits bottom left.",
@@ -651,7 +688,12 @@
     "post: drag strands angle 180 masked to torn rows (row mask by hash per 4 px row, left half), glitch blocks 40 amount 0.2",
     "display: flat"
    ],
-   "start_from": [],
+   "start_from": [
+    "crt-swirl",
+    "dash-fray",
+    "band-stairs",
+    "tower-screen"
+   ],
    "missing": [
     "photo-content",
     "contour-bands"
@@ -672,7 +714,7 @@
     "signal & glitch"
    ],
    "verdict": "partly",
-   "expected": 42.0,
+   "expected": 42,
    "confidence": "low",
    "level": "foundation",
    "what": "A photographed CRT split by one vertical hairline: a teal figure in profile torn by horizontal block offsets on the left, a false-colour close-up face (orange, pink, deep blue, cyan) on the right, black bezel.",
@@ -684,7 +726,12 @@
     "shape: 1 px seam at x 718, rounded-box bezel (black, radius ~60)",
     "post: crt (lines ~300, mask 0.3, curve 0.03), lens vignette, silver grain"
    ],
-   "start_from": [],
+   "start_from": [
+    "crt-swirl",
+    "dash-fray",
+    "band-stairs",
+    "tower-screen"
+   ],
    "missing": [
     "photo-content",
     "photo-content"
@@ -706,7 +753,7 @@
     "noir line"
    ],
    "verdict": "partly",
-   "expected": 42.0,
+   "expected": 42,
    "confidence": "low",
    "level": "inline",
    "what": "Black-and-white photo of a screen: a man's head and shoulders drawn only by bent horizontal scan lines; left of the face the lines smear flat, right of it they peel into dozens of curling white ribbons.",
@@ -718,6 +765,10 @@
     "display: flat, grade saturation 0"
    ],
    "start_from": [
+    "crt-swirl",
+    "dash-fray",
+    "band-stairs",
+    "tower-screen",
     "noise-smear"
    ],
    "missing": [
@@ -740,7 +791,7 @@
     "signal & glitch"
    ],
    "verdict": "partly",
-   "expected": 38.0,
+   "expected": 38,
    "confidence": "medium",
    "level": "foundation",
    "what": "Thermal camera screenshot: a concert crowd seen from behind in purple, magenta, orange and yellow on black; raised phones and skin glow hottest, a singer with a microphone rises above the heads at top centre.",
@@ -750,7 +801,12 @@
     "post: blur ~1.5 (sensor softness), gradientMap stops measured from the image (black, #3a0a6e deep purple, #a01aa0 magenta, #f07a10 orange, #fff0a0 yellow-white)",
     "display: flat"
    ],
-   "start_from": [],
+   "start_from": [
+    "crt-swirl",
+    "dash-fray",
+    "band-stairs",
+    "tower-screen"
+   ],
    "missing": [
     "photo-content",
     "photo-content"
@@ -771,7 +827,7 @@
     "signal & glitch"
    ],
    "verdict": "partly",
-   "expected": 38.0,
+   "expected": 38,
    "confidence": "low",
    "level": "inline",
    "what": "Video of a CRT screen: inside the dark bezel a slim figure turns and steps before a pale horizon, every edge broken into stacked horizontal ripples that look embossed in grey-green and white, with small dark blocks scattered across.",
@@ -783,7 +839,12 @@
     "shape: dark bezel round the tube",
     "display: aces"
    ],
-   "start_from": [],
+   "start_from": [
+    "crt-swirl",
+    "dash-fray",
+    "band-stairs",
+    "tower-screen"
+   ],
    "missing": [
     "signal-ringing",
     "video-footage"
@@ -804,7 +865,7 @@
     "signal & glitch"
    ],
    "verdict": "partly",
-   "expected": 36.0,
+   "expected": 36,
    "confidence": "low",
    "level": "inline",
    "what": "Screenshot of a broken video frame: a dim close-up face in a dark room with a doorway at right, rebuilt from square compression blocks of mixed sizes in mauve, grey and brown, blocks from different moments side by side.",
@@ -815,7 +876,12 @@
     "post: grade (desaturated mauve, lift), silver grain light",
     "display: flat"
    ],
-   "start_from": [],
+   "start_from": [
+    "crt-swirl",
+    "dash-fray",
+    "band-stairs",
+    "tower-screen"
+   ],
    "missing": [
     "datamosh",
     "photo-content"
@@ -836,7 +902,7 @@
     "signal & glitch"
    ],
    "verdict": "not-yet",
-   "expected": 30.0,
+   "expected": 30,
    "confidence": "medium",
    "level": "inline",
    "what": "A filmed head-and-shoulders portrait, warm skin on black, cut into vertical slats that each show a different moment; the slat count rises from two to dozens and back.",
@@ -847,7 +913,12 @@
     "post: grade (warm copper), no blur",
     "display: aces"
    ],
-   "start_from": [],
+   "start_from": [
+    "crt-swirl",
+    "dash-fray",
+    "band-stairs",
+    "tower-screen"
+   ],
    "missing": [
     "video-footage",
     "time-displacement",
@@ -870,7 +941,7 @@
     "colour bloom"
    ],
    "verdict": "not-yet",
-   "expected": 30.0,
+   "expected": 30,
    "confidence": "medium",
    "level": "inline",
    "what": "A four-panel scientific figure: a scatter of thousands of points coloured by a two-axis scheme (navy, green, red, yellow corners), a latitude bar in the same four colours, a world map painted in them, and a shaded-relief close-up of western North America.",
@@ -903,7 +974,7 @@
     "signal & glitch"
    ],
    "verdict": "not-yet",
-   "expected": 28.0,
+   "expected": 28,
    "confidence": "medium",
    "level": "inline",
    "what": "Slit-scan loop of a woman in a yellow bikini skipping rope before a teal-grey backdrop, split down the middle; the gap between her halves is wavy bands of skin, black hair and two yellow stripes.",
@@ -914,7 +985,12 @@
     "composite: left and right halves of the live frame at the edges, the history between",
     "post: grade, silver light grain"
    ],
-   "start_from": [],
+   "start_from": [
+    "crt-swirl",
+    "dash-fray",
+    "band-stairs",
+    "tower-screen"
+   ],
    "missing": [
     "video-footage",
     "time-displacement"
@@ -935,7 +1011,7 @@
     "signal & glitch"
    ],
    "verdict": "not-yet",
-   "expected": 28.0,
+   "expected": 28,
    "confidence": "medium",
    "level": "inline",
    "what": "Glitched video loop, all grey: a dancer on the floor kicks, rolls and spreads their arms with a dark oval patch of horizontal lines behind them; vertical streaks hang from the top edge down to the body over a mottled grey floor.",
@@ -946,7 +1022,12 @@
     "posterize levels 6 mono (stepped greys), silver light",
     "display: flat"
    ],
-   "start_from": [],
+   "start_from": [
+    "crt-swirl",
+    "dash-fray",
+    "band-stairs",
+    "tower-screen"
+   ],
    "missing": [
     "video-footage",
     "pixel-sorting"
@@ -967,7 +1048,7 @@
     "signal & glitch"
    ],
    "verdict": "not-yet",
-   "expected": 28.0,
+   "expected": 28,
    "confidence": "medium",
    "level": "inline",
    "what": "Glitched video loop on white: a woman's head-and-shoulders portrait (hair pulled back, dark collar) appears out of blank white through a pale half-transparent stage split by a vertical seam into misaligned halves with blocky smears, holds one clean moment, then drops back to white.",
@@ -978,7 +1059,12 @@
     "drivers: keys for the white -> smear -> clean -> white timeline with the reference's hold",
     "display: flat"
    ],
-   "start_from": [],
+   "start_from": [
+    "crt-swirl",
+    "dash-fray",
+    "band-stairs",
+    "tower-screen"
+   ],
    "missing": [
     "video-footage",
     "datamosh"
@@ -999,7 +1085,7 @@
     "signal & glitch"
    ],
    "verdict": "not-yet",
-   "expected": 28.0,
+   "expected": 28,
    "confidence": "medium",
    "level": "inline",
    "what": "Flatbed scan on black: a clear water bottle lying sideways appears twice, its red-and-white label and barcode at top and bottom, the ribbed plastic between smeared into bands with rainbow fringes of yellow, red and blue.",
@@ -1010,7 +1096,12 @@
     "post: blur 0.6, grade (deep black), silver light",
     "display: flat"
    ],
-   "start_from": [],
+   "start_from": [
+    "crt-swirl",
+    "dash-fray",
+    "band-stairs",
+    "tower-screen"
+   ],
    "missing": [
     "photo-content",
     "scan-sweep",
@@ -1032,7 +1123,7 @@
     "signal & glitch"
    ],
    "verdict": "not-yet",
-   "expected": 22.0,
+   "expected": 22,
    "confidence": "high",
    "level": "inline",
    "what": "Glitched video loop: side view of commuters walking over a zebra crossing; horizontal bands at foot level slip and smear sideways, so feet trail into long flat runners, a red handbag stretches into a slab, and the buildings behind blur into stripes.",
@@ -1043,7 +1134,12 @@
     "post: drag mean angle 180 masked to the foot band and the building band, grade cool",
     "display: aces"
    ],
-   "start_from": [],
+   "start_from": [
+    "crt-swirl",
+    "dash-fray",
+    "band-stairs",
+    "tower-screen"
+   ],
    "missing": [
     "video-footage",
     "time-displacement"
@@ -1065,7 +1161,7 @@
     "colour bloom"
    ],
    "verdict": "not-yet",
-   "expected": 20.0,
+   "expected": 20,
    "confidence": "high",
    "level": "foundation",
    "what": "A neural-network loop: oil-painting landscapes (storm sky over rocks, a coastline, tall trees by a pond, bare winter trees) melt into one another without cuts.",
@@ -1075,7 +1171,12 @@
     "warp on each layer (noise field, amp rising during the transition) with a keyed crossfade (visible / opacity drivers)",
     "post: drag mean short (brush texture), sharpen, grade"
    ],
-   "start_from": [],
+   "start_from": [
+    "crt-swirl",
+    "dash-fray",
+    "band-stairs",
+    "tower-screen"
+   ],
    "missing": [
     "gan-imagery",
     "image-morph"
@@ -1096,7 +1197,7 @@
     "signal & glitch"
    ],
    "verdict": "not-yet",
-   "expected": 18.0,
+   "expected": 18,
    "confidence": "high",
    "level": "inline",
    "what": "Datamoshed video loop: three walkers in shirts and trousers cross grass beside trees and a pale stream; their bodies turn see-through and fill with the green leaf and grass pixels around them while the background smears into horizontal streaks.",
@@ -1107,7 +1208,12 @@
     "post: drag mean angle 180 short (the streaked background), grade green",
     "display: aces"
    ],
-   "start_from": [],
+   "start_from": [
+    "crt-swirl",
+    "dash-fray",
+    "band-stairs",
+    "tower-screen"
+   ],
    "missing": [
     "video-footage",
     "datamosh"
@@ -1117,6 +1223,87 @@
    "notes": "27 frames at 100 ms (fps 10, 2.7 s), motion pulse. Not recreation material until footage and a mosh step exist.",
    "wave": null,
    "order": 33
+  }
+ ],
+ "wave2": [
+  "arena-1513761",
+  "arena-263741",
+  "arena-3900170",
+  "arena-859600"
+ ],
+ "shifts": [
+  {
+   "shift": 1,
+   "bot": "signal-glitch-1",
+   "report": "research/build/reports/signal-glitch-1.md",
+   "references": [
+    {
+     "id": "arena-6319988",
+     "by_eye": 52,
+     "expected": 57,
+     "compare": 0.729,
+     "label": "windows as data: a frame grid plus one grid per pane position (symmetric mullions) and a sill grid per tower, on 35 measured tower columns split pink over sea-green"
+    },
+    {
+     "id": "arena-999878",
+     "by_eye": 55,
+     "expected": 64,
+     "compare": 0.693,
+     "label": "time slices as data: one grey clip of rising soft bands read per strip at quantised delays (plateaus and staircase ramps that snap back), re-cut at five epochs"
+    }
+   ],
+   "templates": [
+    "band-stairs",
+    "tower-screen"
+   ],
+   "plugins": [],
+   "notes": [
+    "library/notes/passes/gradientMap.md"
+   ],
+   "lessons": "Time slices as data (band-stairs: one grey clip of rising bands read per strip at quantised delays), windows as data (tower-screen), drag modes random / mean / strands with tears (noise-smear, noise-drag), gradientMap palettes. Both shift-1 pieces fell short (the motion of the bands, the facades)."
+  },
+  {
+   "shift": 2,
+   "bot": "signal-glitch-2",
+   "report": "research/build/reports/signal-glitch-2.md",
+   "references": [
+    {
+     "id": "arena-1513761",
+     "by_eye": 68,
+     "expected": 66,
+     "compare": 0.863,
+     "label": "a terminal of dash cells on a fixed diagonal lattice (5.436 x 3.578 px, each row a quarter pitch on, sliding one pitch a loop) lit by bands whose edges are measured keys per band slot; below each band the rows come loose into spreading wavy threads"
+    },
+    {
+     "id": "arena-263741",
+     "by_eye": 63,
+     "expected": 66,
+     "compare": 0.785,
+     "label": "colour placement as a measured table: the reference's mean colour in 24 bins across the slant by 2 down, read bilinearly by the dot palette rule and calibrated per bin against the capture"
+    },
+    {
+     "id": "arena-3900170",
+     "by_eye": 70,
+     "expected": 62,
+     "compare": 0.866,
+     "label": "a hue cycle on a measured field: four coarse keys of the swirl (hue as a saturation-scaled vector, value), each turned to now by the measured uneven cycle and blended by hat weights, under a ridge raster twisted about the centre, in a tube with its own corner radii"
+    },
+    {
+     "id": "arena-859600",
+     "by_eye": 55,
+     "expected": 62,
+     "compare": 0.787,
+     "label": "a desktop that never repaints, as one shader: a lap of window copies at fixed places round a measured path, each pixel the most recent copy covering it, so the drag direction turns a flat box into a twisted ribbon (no persistent layer needed)"
+    }
+   ],
+   "templates": [
+    "window-trails",
+    "crt-swirl",
+    "dash-fray"
+   ],
+   "plugins": [],
+   "notes": [],
+   "lessons": "One shader system per piece with bounded loops and early exits; keys drivers carrying measurements (band slots as vec2 keys, a hue cycle, vec4 hat weights); coarse fields as data (images with srgb false). Measure first: a column-over-time image shows whether a lattice moves or only its lit field (dash-fray: a fixed diagonal lattice, 5.436 × 3.578 px); a residual-hue test shows a field cycling in place with no turn (crt-swirl); a pane's track shows the stack is fixed and the camera shakes (window-trails). On a dark-ground piece compare's region follows the mean luma: tone first. A WGSL compile error in a capture shows only as a 120 s timeout; TAU and PI are predefined; a wrapped keys list must not have a key at t = 1. The verdicts' procedural recipes misled three times."
   }
  ]
 }

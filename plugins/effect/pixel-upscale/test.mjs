@@ -1,7 +1,7 @@
 // effect/pixel-upscale: the plugin's own test (node --test plugins/effect/pixel-upscale/test.mjs; plugins check runs it)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import plugin, { keys, tent, tentCdf, exportWeights, cellOf, readPixelOf, upscaleLine } from './index.js';
+import plugin, { keys, tent, tentCdf, exportWeights, keysCdf, exportCubicWeights, cellOf, readPixelOf, upscaleLine } from './index.js';
 import { validatePlugin } from '../../../lib/engine/plugins.js';
 
 test('effect/pixel-upscale: the definitions pass the plugin check', () => {
@@ -97,6 +97,47 @@ test('effect/pixel-upscale: export keeps a cell\'s exact width as its mass and p
   // the continuous 10-90 % rise of a tent of radius 1 is 2 (1 - sqrt(0.2)) = 1.11 px: the reference's measured edges are
   // 1.61 px wide on pixels (metrics.py), the model's 1.59
   assert.ok(Math.abs(2 * (1 - Math.sqrt(0.2)) - 1.1056) < 1e-3);
+});
+
+test('effect/pixel-upscale: export-cubic weights are the cells\' exact shares of Keys\' kernel: its integral, summing to one', () => {
+  for (const a of [-0.5, -0.75]) {
+    assert.equal(keysCdf(-2, a), 0);
+    assert.equal(keysCdf(0, a), 0.5);
+    assert.equal(keysCdf(2, a), 1);
+    assert.equal(keysCdf(3.5, a), 1);
+    assert.ok(Math.abs(keysCdf(1, a) - (0.5 + (6 - a) / 12)) < 1e-12);   // past 1: the lobes' overshoot
+    // its slope is the kernel everywhere on -2 … 2 (a central difference)
+    for (let u = -1.95; u < 2; u += 0.1) {
+      const h = 1e-5, d = (keysCdf(u + h, a) - keysCdf(u - h, a)) / (2 * h);
+      assert.ok(Math.abs(d - keys(u, a)) < 1e-6, `a ${a} u ${u}: slope ${d} against the kernel ${keys(u, a)}`);
+    }
+  }
+  for (const scale of [1080 / 395, 4.8, 8.6, 1.5]) {
+    for (let c = 0.5; c < 40; c += 0.37) {
+      const sum = exportCubicWeights(c, scale, 0.3, 1).reduce((s, v) => s + v.w, 0);
+      assert.ok(Math.abs(sum - 1) < 1e-12, `scale ${scale} centre ${c}: ${sum}`);
+    }
+  }
+});
+
+test('effect/pixel-upscale: export-cubic puts a step\'s half on the edge, is sharper than export, keeps a line\'s mass', () => {
+  const s = 4.8;
+  const step = [0, 0, 0, 0, 1, 1, 1, 1];
+  const out = upscaleLine(step, Math.floor(step.length * s), s, { kernel: 'export-cubic' });
+  for (let x = 0; x < out.length; x++) {
+    const d = x + 0.5 - 4 * s;   // pixel centre minus the edge
+    assert.ok(Math.abs(out[x] - Math.min(1, Math.max(0, keysCdf(d)))) < 1e-12, `x ${x}: ${out[x]} against C(${d})`);
+  }
+  // half a pixel from an edge the bicubic has collected less than the tent: a sharper ramp (1.40 px on arena-4351190
+  // against the tent's 1.56, the reference's 1.44)
+  assert.ok(keysCdf(-0.5) < tentCdf(-0.5) && keysCdf(0.5) > tentCdf(0.5));
+  const line = [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0];
+  const o2 = upscaleLine(line, Math.floor(line.length * s), s, { kernel: 'export-cubic' });
+  const mass = o2.reduce((p, v) => p + v, 0);
+  // the cell's true width, give or take the lobes clipped on both sides: the overshoot past white in the middle and
+  // the undershoot past black outside (4.78 against 4.8 at a 4.8 px pitch)
+  assert.ok(Math.abs(mass - s) / s < 0.05, `mass ${mass} against the cell's width ${s}`);
+  assert.ok(Math.max(...o2) === 1, 'the overshoot is clamped at white');
 });
 
 test('effect/pixel-upscale: the tent (linear) reproduces each cell exactly at its centre, and in between mixes two', () => {

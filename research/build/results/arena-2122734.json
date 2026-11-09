@@ -1,0 +1,42 @@
+{
+ "id": "arena-2122734",
+ "lane": "colour-bloom",
+ "bot": "colour-bloom-2",
+ "piece": "sketches/chroma-field/2122734-orb-run",
+ "label": "a chemigram's dye run fitted to the print through a numpy twin of its own shader (the core narrows in a V, a fast cyan front), the emulsion brushed on in measured vertical strokes whose ends cut the pink",
+ "predicted": { "verdict": "close", "expected": 72 },
+ "reached": {
+  "by_eye": 76,
+  "compare": { "overall": 0.967, "region": 0.91, "ink": 0.999, "cover": 1.0, "detail": 0.998, "scale": 0.976, "palette": 0.982, "edges": 0.991, "orientation": 0.953, "colour": 0.95, "grain": 0.93 }
+ },
+ "rounds": 5,
+ "minutes": 20,
+ "searches": [
+  { "q": "list --vibe \"colour bloom\" (this shift)", "found": ["templates/orb-bleed", "templates/chemigram-run", "templates/scan-clip", "passes/paper", "plugins/effect/scan-grain", "systems/shader", "systems/shape", "passes/silver", "passes/blur"] },
+  { "q": "black disc soft blue violet bloom running down cream paper pink pool", "found": ["passes/paper", "passes/bloom", "templates/chemigram-run", "emitters/disc", "templates/orb-bleed", "shades/soft", "systems/shape", "templates/disc-bites"] },
+  { "q": "dyes released from a disc run down wet paper by gravity Beer-Lambert density", "found": ["templates/chemigram-run", "passes/paper", "templates/orb-bleed", "templates/stretched-plant-dyes", "rules/density", "rules/gravity", "passes/copyGeneration"] },
+  { "q": "dry brush bristle streaks ragged emulsion edge", "found": ["templates/orb-bleed", "passes/copyGeneration", "templates/banded-wash", "passes/xerox", "passes/paper", "templates/telescope-copy", "templates/palm-riso", "systems/shape"] }
+ ],
+ "reused": ["templates/orb-bleed (its shader, via recipes.mjs new; every number refitted)", "systems/shader", "display flat"],
+ "made": {
+  "templates": ["orb-run"],
+  "plugins": [],
+  "notes": ["library/notes/templates/orb-bleed.md"],
+  "tools": [
+   "recipes/chroma-field/orb-run/twin.py (a numpy twin of the shader, noise at its mean, fitted by least squares in OKLab; write puts the numbers in piece.json)",
+   "recipes/chroma-field/orb-run/edge.py (the emulsion's brushed edge per column, from the blue channel's step to the border's white) and brush.py (where the pink stops in each column)"
+  ]
+ },
+ "source": [
+  "measured: every number of the shader fitted to the reference in OKLab by measure/twin.py (the dyes' reach, absorbances, the core's V, the cyan front, the paper and border colours); no pixels of the reference are drawn",
+  "measured: the emulsion's lower edge per column (measure/edge.py), where the pink stops in each stroke (measure/brush.py, brushv.py), the paper's texture (measure/fibre.py)"
+ ],
+ "gaps": [
+  { "tag": "brush-edge", "need": "done here as data inside the shader (strokes [x0, x1, end] for the emulsion and [x0, x1, end, tail] for the pink, bristle teeth and streaks); a finishing step that brushes any layer's edge would let a document say it without a shader", "points": 2 },
+  { "tag": "stroke-paint", "need": "the paint inside each stroke: the reference's stroke ends are painterly (density varies along each stroke, the dense band's edge is straight, the pale tails streaked); ours are clean blocks with teeth", "points": 3 },
+  { "tag": "dye-run-profile", "need": "closed by the fit: the core's V, the indigo's absorbance, the run widening, the fast cyan front (stronger on the left); the left rim is still a little narrower and darker than the print's", "points": 1 }
+ ],
+ "what_helped": "Fitting the template's own shader to the reference instead of tuning it: a numpy twin (capsule distance, smoothsteps, Beer-Lambert, the noise at its mean) and scipy least_squares in OKLab on a 2 px grid took the mean colour error from 0.026 to 0.012 in four minutes and compare's region from 0.726 to 0.907 in one round. Reading the blue channel alone across the column showed the black core narrowing in a V under the orb (half-width 42 px at y 215, 30 at y 250, gone by 290), which the deep blue hides in a luma view. The blue channel's step to the border's white (247 against the cream's 232) found the emulsion's own edge, stroke by stroke.",
+ "what_misled": "The template's known misses said 'a neck under the orb: lower kMax to about 6'; the fit went the other way (kMax 68, kIn 0.42): the core does narrow, in a V, and what was wrong was its sharp edge and the indigo's absorbance (epsB 3.6, 3.1, 1 sent the end to 4, 4, 68 where the print is 31, 13, 99; the fit says 2.1, 2.3, 0.68). A free fit on a 2 px grid softened the disc's crisp outline (edges 0.989 to 0.783); hold sK.x at 0.9 or below. My first edge measure read the paler cream at x 27-40 as border and cut a notch there; a zoom caught it. Bristle streaks over the whole pink read as a curtain, and a paper fibre matched by eye on the border (sd 1.64) still pushed compare's grain to 0.82: the comparer reads grain in the flattest 40 %, so keep the fibre faint (0.015).",
+ "notes": "Rounds: 1 orb-bleed as it is 0.923 (region 0.726; the navy end too dark); 2 the twin's first fit 0.939 (region 0.907, edges 0.783: the disc softened); 3 the disc's edge held, a fourth dye (the blue's fast cyan front), the emulsion's brushed edge in five measured strokes with bristle teeth 0.968; 4 the pink's own stroke ends, pooling at the ends, the cyan front stronger on the left, paper fibre 0.950 (fibre too strong: grain 0.82, detail 0.85); 5 fibre 0.015, teeth on the pink's ends, the pale tail under the dense band 0.967 (region 0.910), kept. By eye 76: the run, its colours (black-brown core in a V, indigo end, cyan front, pink), the white border and the brushed staircase of stroke ends are the print's; its stroke ends are painterly where ours are clean blocks with teeth, and the left cyan rim is narrower. compare's colour count flips between 9 and 10 (0.984 / 0.95) with no visible change. Clock: 18:42:06 to 19:01:54."
+}

@@ -1,0 +1,26 @@
+{
+ "id": "arena-1240485",
+ "lane": "scan-relief",
+ "bot": "scan-relief-2",
+ "piece": "sketches/xerox-print/1240485-two-squares",
+ "label": "a wash whose thickness is measured: a warm grey dye's density fitted on the photograph's log colour, over an even blue wash, under opaque paint",
+ "predicted": { "verdict": "now", "expected": 83 },
+ "reached": { "by_eye": 82, "compare": { "overall": 0.939, "region": 0.872 } },
+ "rounds": 7,
+ "minutes": 16,
+ "searches": [
+  { "q": "grey-blue painted wash with vertical brush streaks, a photographed painting", "found": ["templates/banded-wash", "templates/telescope-copy", "templates/palm-riso", "passes/paper", "passes/copyGeneration", "templates/noise-smear"], "note": "banded-wash, my own from shift 1, is the start" },
+  { "q": "wash dragged vertically with a wide brush, flat black squares painted over", "found": ["templates/banded-wash", "patterns/flat", "templates/kunst-tunnels", "systems/shape"], "note": "nothing for a graded wash or vertical drags" },
+  { "q": "brush load streak drag mean paper inks", "found": ["passes/paper", "passes/drag", "templates/banded-wash", "templates/noise-drag", "templates/noise-smear", "plugins/effect/dye-grain"], "note": "drag mean is the sideways pull; the vertical drags went inline into the load shader" }
+ ],
+ "reused": ["templates/banded-wash (paper with inks, a load shader multiplied into the masks, drag mean, soften.wgsl, effect/scan-grain)", "systems/shape (boxes, even-odd polygons)", "systems/shader", "systems/finish", "passes/paper", "passes/drag"],
+ "made": { "templates": ["graded-wash"], "plugins": [] },
+ "source": [],
+ "gaps": [
+  { "tag": "paint-wash", "need": "a wash fill whose density is a field: today a shader with a fitted polynomial (wash.wgsl) and the fit script (measure/fit.py); a 'density from a fitted surface' option on shape fills or paper would make it data", "points": 2 },
+  { "tag": "jpeg-blocks", "need": "the photograph's JPEG 8 x 8 blocks and its colour clusters (compare's colour 0.71: the reference reads 'limited, 8 colours', ours 'full, 6')", "points": 1 }
+ ],
+ "what_helped": "Measuring first (the shift-1 lesson): the row and column means showed the field graded to the bottom left while the cream band above it is flat across, so the grading is the paint, not a lamp (banded-wash's light falloff would have been wrong). A log-colour fit of one varying wash density (cubic + edge exponentials, measure/fit.py) put every zone within 1-5 levels. Sub-pixel edge crossings for the stripe and squares; reading the frame line's width from each edge row's coverage (1.9 px) rather than the darkest pixel.",
+ "what_misled": "The verdict's 'faint vertical brush streaks' again: the stretched field is horizontal brushwork with three or four vertical drags, and a plain noise for the drags makes a corrugation (round 4, column spread 5.4 against the reference's 4.4); only the noise's peaks (a signed power) read as drags. My edge script's darkest-pixel positions were pixel indices, half a pixel above the shape coordinates (round 1's frame line sat half a pixel high). The two-density refit (measure/fit2.py) did not beat one density.",
+ "notes": "Still image, captured at --frames 0. Rounds: 0.894 / 0.858 (frame line half a pixel high, the left rim too dark) -> 0.919 / 0.843 (rim, fine mottle; the rim's tail dragged 15 px by drag mean) -> 0.938 / 0.876 (density floor, cream fade, frame from coverage, shorter drag) -> 0.936 / 0.861 (broad plain drags: a corrugation) -> 0.932 / 0.842 (peaked drags, too strong) -> 0.936 / 0.872 -> 0.939 / 0.872 (more fine mottle). By eye: the same painting with visible differences: the cloud and drag pattern of the wash is placed by noise, the lightest corner is a touch cyan, the squares and stripe are flat where the reference's have a faint texture. One shell-guard refusal: a stderr redirect to a variable target ('2>$null'); not retried, the script ran plainly."
+}

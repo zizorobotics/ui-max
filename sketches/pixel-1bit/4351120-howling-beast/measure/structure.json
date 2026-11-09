@@ -1,0 +1,16 @@
+[
+ { "rect": [78, 15, 78, 33], "note": "the stat block's rule" },
+ { "rows": ["#..", ".##", ".##"], "at": [81, 17], "note": "stat icon 1" },
+ { "rows": [".#.", "###", ".#."], "at": [81, 21], "note": "stat icon 2: a cross" },
+ { "rows": ["###", "#.#", ".#."], "at": [81, 25], "note": "stat icon 3: a shield" },
+ { "rows": [".#.", ".#.", "###"], "at": [81, 29], "note": "stat icon 4: a tack" },
+ { "pixels": [[86, 18]], "copies": [[0, 4], [0, 8], [0, 12]], "note": "the separator dot of every stat row" },
+ { "rows": ["###", "#.#", "###"], "at": [89, 17], "copies": [[4, 0], [0, 4], [0, 8], [0, 12]], "note": "the binary digit 0, at a 4-column advance" },
+ { "rect": [97, 17, 97, 19], "copies": [[-4, 4], [-2, 4], [0, 4], [-4, 8], [-2, 8], [-4, 12]], "note": "the binary digit 1 (a 2-column advance): the rows read 001, 0111, 011, 01" },
+ { "rows": [".#.#", "..#.", ".#.#", "#..."], "at": [60, 28], "note": "left icon: a crossed blade" },
+ { "rows": [".##.", "#..#", "#..#", "####"], "at": [66, 28], "note": "left icon: a bell" },
+ { "rows": ["####", "####", "#..#", ".##."], "at": [72, 28], "note": "left icon: a pot" },
+ { "rect": [73, 34, 83, 44], "where": "abs(hypot(x - 78, y - 39) - 3.9) < 0.4", "note": "the moon: every cell whose centre lies 3.5 to 4.3 cells from (78, 39)" },
+ { "rects": [[116, 151, 126, 151], [116, 158, 126, 158], [116, 152, 116, 157], [126, 152, 126, 157]], "note": "the VV box" },
+ { "rows": ["#.#", "#.#", "#.#", ".#."], "at": [118, 153], "copies": [[4, 0]], "note": "VV: one V and its copy" }
+]

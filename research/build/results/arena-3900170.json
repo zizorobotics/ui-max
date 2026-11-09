@@ -1,0 +1,28 @@
+{
+ "id": "arena-3900170",
+ "lane": "signal-glitch",
+ "bot": "signal-glitch-2",
+ "by": "signal-glitch-2",
+ "piece": "sketches/glitch-signal/3900170-crt-swirl",
+ "label": "a hue cycle on a measured field: four coarse keys of the swirl (hue as a saturation-scaled vector, value), each turned to now by the measured uneven cycle and blended by hat weights, under a ridge raster twisted about the centre, in a tube with its own corner radii",
+ "predicted": { "verdict": "close", "expected": 62 },
+ "reached": { "by_eye": 70, "compare": { "overall": 0.866, "region": 0.771, "edges": 0.962, "palette": 0.816, "colour": 0.944, "detail": 0.804, "scale": 0.775, "motion": 0.842, "orientation": 0.879 } },
+ "rounds": 6,
+ "minutes": 18,
+ "searches": [
+  { "q": "node tools/library.mjs list --vibe \"signal & glitch\" (the lane's list)", "found": ["passes/crt, passes/gradientMap, passes/vhs, passes/scanlines; no spiral or hue-cycle field, no ridge texture"] },
+  { "q": "spiral gradient hue turning round a centre conic twist (searched the manual's shape gradients and the shader system)", "found": ["systems/shape conic gradients (no twist with radius); systems/shader (inline WGSL): used"] },
+  { "q": "a coarse data map loaded into a shader (the manual: images, image.js)", "found": ["document \"images\" with { url, srgb: false } keeps the numbers (data maps), read by a shader's inputs: used"] }
+ ],
+ "reused": ["systems/shader (inline WGSL, file:)", "document images as data (srgb false)", "drivers keys (vec4 hat weights, the cycle)", "lib WGSL hsv2rgb, srgb_to_linear, fbm2, snoise2", "passes/blur", "passes/bloom", "display flat"],
+ "made": { "templates": ["crt-swirl"], "plugins": [] },
+ "source": ["reference: the colour field at frames 0, 10, 21 and 30, blurred (3 px) and coarse (4 px cells: hue, saturation, value), the hue cycle per frame, the tube outline; the ridges, their twist and the cycle between the keys are procedural"],
+ "gaps": [
+  { "tag": "spiral-gradient", "need": "met here as measured content, not as a process: the swirl's hue field is four coarse keys off the gif; a procedural swirl (hue turning with angle and twisting with radius) would not have matched the measured field, which is not a conic (on a ring it spans only half the hue circle)", "points": 3 },
+  { "tag": "line-field-texture", "need": "the fingerprint ridges: inline here as lines in a frame twisted about the centre, broken into segments by a sine and a noise; the reference's ridges bend into the swirl more strongly and vary in pitch and contrast from place to place", "points": 4 },
+  { "tag": "colour-field-keys", "need": "a way to say 'this field of hues, cycling' as data: a key-framed colour field whose keys blend as hue vectors (never through grey) turned by a driver", "points": 3 }
+ ],
+ "what_helped": "Testing the motion before building: the residual hue_f - hue_0 + f/N over saturated pixels showed one field cycling in place (no turn: the best rotation of frame 0 was 0 degrees in every frame), one rainbow turn per loop, up to 0.12 turns uneven; that turned the gif into a field plus a phase curve. Storing hue as a vector scaled by saturation in r and g (and value in b) of a PNG loaded with srgb false lets the shader blend fields and turn hues without crossing grey. Four keys (frames 0, 10, 21, 30) with hat weights, each turned by the cycle since its frame, lifted region from 0.273 (one key) to 0.422 (two) to 0.771 (four).",
+ "what_misled": "The verdict's procedural recipe (hue = angle / TAU + twist * r + phase) does not fit the measured field: on a ring round the centre the hue spans only half the circle, the swirl is an S-shaped arm between two hue regions. My own ridge tilt measurement (top right turning from -24 to +19 degrees) made me tilt the whole raster over the loop, which compare read as a spin the reference does not have; a fixed tilt was right. Three captures failed before the first render: a const TAU of my own (the WGSL library defines TAU and PI), and a keys driver with wrap: true and a key at t = 1 (a wrapped key list must span less than the period); the capture's page error names the second, not the first.",
+ "notes": "Rounds: 0.630 / region 0.046 (too dark, regular ridges) -> 0.648 / 0.273 (brighter, crest wash; frame 20's arm wrong) -> 0.727 / 0.422 (a second field key at frame 21) -> 0.812 / 0.560 (sharper ridges, saturation) -> 0.860 / 0.696 (four keys, fixed tilt, stronger twist) -> 0.866 / 0.771 (brighter, ridges broken into shorter pieces). By eye the composition, the cycle and the tube are the gif's at every frame; the ridges are more regular than its fingerprint, and the tube's rim is darker. Three failed captures before the first render are not counted as rounds. Scripts: work/extract.py, hue.py, stable.py (the motion test), field.py (the four keys), build.py (writes piece.json), pair.py, sheet.py, zoom.py."
+}

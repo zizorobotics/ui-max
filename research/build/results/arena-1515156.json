@@ -1,0 +1,42 @@
+{
+ "id": "arena-1515156",
+ "lane": "type-as-matter",
+ "bot": "type-as-matter-2",
+ "piece": "sketches/type-ascii/1515156-beaded-r",
+ "label": "a gooey cut as data: the traced R and a 32 px dot grid drawn white into one layer, blurred (sigma 6) and cut at 0.4, so dots near the letter grow necks and let go as it drifts (fitted against smooth unions)",
+ "predicted": { "verdict": "close", "expected": 78 },
+ "reached": {
+  "by_eye": 92,
+  "compare": { "overall": 0.938, "region": 0.944, "ink": 0.997, "cover": 0.989, "detail": 0.762, "scale": 0.966, "motion": 0.964, "palette": 0.993, "fg": 0.982, "edges": 0.98, "orientation": 0.991, "colour": 0.647, "grain": 1.0 }
+ },
+ "rounds": 5,
+ "minutes": 21,
+ "searches": [
+  { "q": "list --vibe \"type as matter\" (shift start)", "found": ["templates/font-periods", "templates/line-printer-map", "plugins/system/ribbon", "templates/letters-yep-okay", "templates/yep-okay-warp", "templates/snork-carve", "systems/glyphs", "systems/shape"], "verdict": "nothing fuses a letter with a pattern" },
+  { "q": "letter fused with a dot grid, liquid beads along its edge", "found": ["generators/dot", "generators/grid", "passes/copyGeneration", "templates/kunst-tunnels", "systems/shape"], "verdict": "dots and grids as data; no fusion" },
+  { "q": "smooth union of two distance fields metaball smin threshold", "found": ["passes/threshold", "passes/blur", "fields/curlOf", "templates/folded-walls", "plugins/system/raymarch"], "verdict": "no smooth union; passes/threshold's doc says blur then threshold, which is the gooey cut: used" },
+  { "q": "glyphs distance output layer shader reads it", "found": ["systems/glyphs", "systems/shader", "templates/letters-yep-okay", "templates/yep-okay-warp"], "verdict": "the distance route the verdict proposed (built as round 1, beaten by blur and cut)" },
+  { "q": "gooey blur threshold metaball letter (after the build)", "found": ["passes/blur", "passes/threshold", "templates/letters-yep-okay"], "verdict": "no template of the look: gooey-letter is new" },
+  { "q": "gif export palette quantize dither fringe colours", "found": ["passes/dither", "plugins/effect/ramp-dither", "passes/amiga", "passes/display"], "verdict": "no gif encoder's palette fringe: left out" }
+ ],
+ "reused": ["systems/shape (the R polygon and the dot grid as one repeat)", "passes/blur (sigma 6 as 8 passes, in a finish system into a layer)", "systems/shader (the cut)", "systems/shape output field (round 1's smooth-union version, kept as --mode smin)"],
+ "made": {
+  "templates": ["gooey-letter"],
+  "plugins": [],
+  "notes": ["library/notes/passes/threshold.md (the gooey cut and its soft edge after a wide blur)", "library/notes/passes/blur.md (radius is not sigma: 1.69 r per pass, passes in quadrature)"],
+  "files": ["recipes/type-ascii/gooey-letter/cut.wgsl", "recipes/type-ascii/gooey-letter/build.py", "recipes/type-ascii/gooey-letter/frames.py", "recipes/type-ascii/gooey-letter/measure/track.py", "recipes/type-ascii/gooey-letter/measure/outline.py", "recipes/type-ascii/gooey-letter/measure/model.py"]
+ },
+ "source": [
+  "reference: the R's outline, traced off the gif's 120 frames (a low percentile of the letter's ink moved back by each frame's drift, so the fused dots drop out; marching squares, 364 points after a 1 px inset)",
+  "reference: the R's drift per frame by cross-correlation against that outline, averaged over the palindrome's pairs (frame 60 + j = frame 60 - j)"
+ ],
+ "gaps": [
+  { "tag": "distance-smooth-union", "need": "the verdict's smin of a glyph distance and the lattice: built (shape output field + melt.wgsl) and fitted, but the reference is a blur and cut, which the foundation already has", "points": 0 },
+  { "tag": "motion-choreography-guess", "need": "solved by measuring: the drift keyed per frame from the gif itself", "points": 0 },
+  { "tag": "typeface-missing", "need": "Helvetica Bold's R (vertical leg) is not installed: traced instead", "points": 0 },
+  { "tag": "gif-palette-fringe", "need": "the gif encoder's yellow and blue fringe colours and the faint dither in its white (compare colour 0.65, detail 0.76)", "points": 3 }
+ ],
+ "what_helped": "Extracting the gif's own frames; tracking the letter by its biggest blob, then a low percentile of the aligned frames (a median kept the beads: the start and end of the drift share one grid phase and the R rests there half the loop); a CPU model of each candidate process scored in the band round the letter, which picked blur-and-cut over every smin before a single capture; the shape system's polygon with contours (the counter by even-odd).",
+ "what_misled": "The verdict's process (a smooth union of distance fields, 'tune smin k') is close but not the reference's: the gif's necks reach farther and stay thinner, as a blur and cut makes them. The blur pass's radius read as sigma (it is 1.69 r per pass): round 2 came out at sigma 7.2, dots shrunk, edges soft (0.728). passes/threshold's fixed soft gives a 2-3 px edge after a wide blur: an inline cut divided by the gradient keeps 1 px.",
+ "notes": "Round 1: the verdict's smin (shape field + cubic smin k 18) 0.859 on every 6th frame. Round 2: blur and passes/threshold 0.728 (blur too wide, edges soft). Round 3: blur fixed, gradient cut 0.865 (every 6th frame). Round 4: all 120 frames 0.923 (motion 0.965). Round 5: edge ramp 1.35 px, 0.938. The piece's content (the R's outline and its drift) is measured from the gif, so 92 is near a facsimile; the process (gooey fusion over a fixed grid) is the engine's. The gif's yellow and blue edge fringes are left out."
+}

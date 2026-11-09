@@ -1,0 +1,35 @@
+{
+ "id": "arena-11579709",
+ "lane": "type-as-matter",
+ "bot": "type-as-matter-2",
+ "piece": "sketches/type-ascii/11579709-star-specimen",
+ "label": "a pixel face whose only pixel is a star outline: plugins/system/mark-grid stamps one concave four-point star per lit cell, touching tip to tip, each letter on its own lattice (285 stars found by correlation)",
+ "predicted": { "verdict": "close", "expected": 72 },
+ "reached": {
+  "by_eye": 95,
+  "compare": { "overall": 0.976, "region": 0.992, "ink": 0.999, "cover": 0.997, "detail": 0.958, "scale": 0.992, "palette": 0.989, "fg": 0.918, "edges": 0.927, "orientation": 0.969, "colour": 0.997, "strokes": 0.946, "grain": 1.0 }
+ },
+ "rounds": 2,
+ "minutes": 6,
+ "searches": [
+  { "q": "the lane's library list and the three searches of arena-10025454 (same move: one mark per lit cell)", "found": ["plugins/system/mark-grid (made for arena-10025454 this shift)", "templates/dash-fray", "passes/halftone", "systems/pixels", "systems/shape"], "verdict": "mark-grid with a star mark is the process; the star needed its waist as a parameter (added, test 8/8, gate re-run)" }
+ ],
+ "reused": ["plugins/system/mark-grid (16 grids, rows of '#')", "systems/shape (the letter cells, gamma srgb)"],
+ "made": {
+  "templates": ["star-specimen"],
+  "plugins": ["system/mark-grid (the star's waist: the corner circle through both tips and a chosen waist)"],
+  "notes": [],
+  "files": ["recipes/type-ascii/star-specimen/build.py", "recipes/type-ascii/star-specimen/measure/stars.py", "recipes/type-ascii/star-specimen/measure/letters.py", "recipes/type-ascii/star-specimen/measure/lattice.py", "recipes/type-ascii/star-specimen/measure/cells.py"]
+ },
+ "source": [
+  "reference: every star's centre (285), found by correlating the picture with the plugin's star outline (measure/stars.py), and each letter's lattice (pitch 19.89 px, a phase per letter; measure/letters.py); the letter cells as the stars' extent plus 20 px"
+ ],
+ "gaps": [
+  { "tag": "mark-grid-from-mask", "need": "each lit pixel drawn as a star outline: plugins/system/mark-grid", "points": 0 },
+  { "tag": "letter-bitmap-transcription", "need": "solved by correlation: the stars found and put on their letters' lattices in one script, no transcription by eye", "points": 0 },
+  { "tag": "letter-cell-boxes", "need": "the barely whiter cells (3 levels of red over the ground) are too faint to measure cleanly: set as each letter's stars plus 20 px", "points": 1 }
+ ],
+ "what_helped": "Correlating the picture's darkness with the plugin's own star outline found all 285 stars at once (scores 0.77-1.0, nearest neighbours 19.5 px) and, run with six waists, chose the star's shape (0.33: the peaks rose from 3.17 at the default circle to 3.59); single linkage at 29 px split the stars into letters (O and G in two parts each), and each letter's own phase put every star within 1.3 px of its cell.",
+ "what_misled": "The verdict's 'some on half steps for diagonals': no star is on a half step once each letter has its own lattice; a lattice shared by a whole word left 2-3 px residuals and looked like half steps. 'About 350 star positions': 285.",
+ "notes": "A still, captured --frames 0. Round 1 (the plugin's default star, a circle about each corner; #444, 1.2 px) 0.970; round 2 (waist 0.33, span 1.016 pitch, #5c5c5c, 1.35 px) 0.976 with the same line darkness as the picture (0.0144 against 0.0142). The stars' places are borrowed from the reference, so 95 is near a facsimile; the process (one star stamped per lit cell, a face set on a lattice) is the plugin's."
+}

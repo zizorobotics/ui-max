@@ -1,0 +1,30 @@
+{
+  "id": "arena-28239883",
+  "lane": "noir-line",
+  "bot": "noir-line-2",
+  "piece": "sketches/score-diagram/28239883-two-pins",
+  "label": "dashes aligned to corners: a whole number of periods per quarter, a dash centred on each quarter point, the period stretched per circle",
+  "predicted": { "verdict": "now", "expected": 90 },
+  "reached": {
+    "by_eye": 95,
+    "compare": { "overall": 0.994, "region": 0.993, "ink": 0.997, "cover": 0.979, "edges": 0.993, "strokes": 0.99, "orientation": 0.996, "fg": 0.973 }
+  },
+  "rounds": 2,
+  "minutes": 6,
+  "searches": [
+    { "q": "solid circles through two points with dashed apollonian circles round each point", "found": ["shades/point", "templates/disc-bites", "emitters/point", "generators/rings", "templates/ring-wave", "generators/text"] },
+    { "q": "dashed circle arcs clipped to the plate width", "found": ["generators/circle", "templates/bell-plate", "generators/text", "generators/handCircle", "templates/ring-wave", "templates/disc-bites", "plugins/generator/hull"] },
+    { "q": "dash pattern on a circle dashOffset phase", "found": ["templates/dash-fray", "generators/circle", "generators/handCircle", "templates/half-ring-turns", "templates/ring-sway", "systems/shape"] },
+    { "q": "list --vibe \"noir line\" (this shift)", "found": ["templates/bell-plate", "templates/tide-arrows", "systems/strokes", "generators/circle", "generators/rings"] }
+  ],
+  "reused": ["templates/bell-plate (the plate frame, caption.py and caption.mjs, the measure / make / look pattern)", "templates/tide-arrows (the radial-cut circle fit)", "systems/strokes (explicit paths, dash and dashOffset, butt caps, gamma srgb, blend max)", "systems/glyphs", "tools/boxes.py"],
+  "made": { "templates": ["two-pins"], "plugins": [] },
+  "source": ["reference: every circle fitted off the plate (measure.py: radial cuts, rms 0.05-0.2 px), the pins where the solid circles meet, each dashed line's pattern (period, dash, phase) and the axes' ends read off its coverage; the caption's ink boxes from caption.py"],
+  "gaps": [
+    { "tag": "typeface-missing", "need": "the caption's neo-grotesk; Arial on the plate's ink boxes (grow -0.12) is the stand-in", "points": 3 },
+    { "tag": "dash-align", "need": "strokes repeats a dash pattern as given; a vector tool's 'align to corners' (a whole number of periods per segment between anchors, a dash centred on each anchor) is computed by hand per line (library/notes/systems/strokes.md). A strokes option dashAlign: 'corners' would make it one key and let one system hold many such lines", "points": 1 }
+  ],
+  "what_helped": "The plate tools from the two earlier references: caption.py set the caption (Theory, Electricity and Magnetism split round their descenders) with no box typed; the radial-cut circle fit from tide-arrows fitted all fifteen circles to 0.05-0.2 px. Reading each dashed line's runs in arc length showed the pattern at once: a whole number of periods per quarter (4, 9, 13, 30) and a dash centred on each quarter point, so the phase needed no guessing and every dash lands on the plate's (the difference image is black along all ten dashed circles). Integrated coverage gave three pens where the trace saw one: solid 2.67, dashed 2.17, axes 2.0 px.",
+  "what_misled": "The verdict's 'dashed Apollonian circles round each point computed by a script': the dashed circles are not Apollonian (d^2 - r^2 runs from 31 000 to 38 000 where a coaxal family keeps it constant; the inner one is centred on the pin itself), so computing them from the pins would have put them several px off; fitting each one did not. Two lines that look like separate arcs between the pins (through y 423 and 625) are the big circles' far sides. An outer arc fitted only to +-80 degrees sat 0.4 px high at the frame: fit an arc out to its ends.",
+  "notes": "Round 1 0.993 (all fitted, dashes aligned), round 2 0.994 (the outer arcs fitted to +-99 degrees). A still: captured frame 0. Pins (417.91, 523.83) and (782.09, 523.83); solid circles c (600, 410.02) / (600, 637.64) r 214.73, (600, 523.82) r 182.09, lens arcs c (600, 909.07) r 426.25 and (600, 138.23) r 426.6; dashed circles c x 417.93 / 385.29 / 364.49 / 238.71 (mirrored about x 600) on the axis row 523.67, r 42.07 / 91.75 / 129.59 / 308.85; axes: horizontal 165.15-1034.85 (54 dashes of 8.45), vertical 162.0-885.87 (46 dashes of 8.24). The library note on vector-tool dashes is in library/notes/systems/strokes.md. Clock: 17:46:32 to 17:52:42."
+}

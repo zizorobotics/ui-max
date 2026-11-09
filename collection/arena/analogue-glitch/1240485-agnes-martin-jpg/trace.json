@@ -1,0 +1,394 @@
+{
+ "size": [
+  400,
+  403
+ ],
+ "frames": 1,
+ "fps_est": null,
+ "loop_est": null,
+ "onebit": false,
+ "dark_background": false,
+ "foreground_share": 0.1188,
+ "luma": {
+  "mean": 0.6317,
+  "std": 0.205
+ },
+ "palette": [
+  {
+   "hex": "#a7b7c2",
+   "share": 0.25
+  },
+  {
+   "hex": "#929fa9",
+   "share": 0.23
+  },
+  {
+   "hex": "#c4d1cf",
+   "share": 0.225
+  },
+  {
+   "hex": "#9ba8b1",
+   "share": 0.175
+  },
+  {
+   "hex": "#555b68",
+   "share": 0.119
+  }
+ ],
+ "detail": 0.0271,
+ "spectrum": {
+  "scale": 0.0714,
+  "grain": 0.0263
+ },
+ "centroid": [
+  205.4,
+  138.1
+ ],
+ "radial": {
+  "profile": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.1328,
+   0.1368,
+   0.1582,
+   0.1488,
+   0.1264,
+   0.1511,
+   0.1774,
+   0.1637,
+   0.0809,
+   0.0351,
+   0.0424,
+   0.0913
+  ],
+  "arms_by_ring": [
+   null,
+   null,
+   null,
+   1,
+   1,
+   1,
+   3,
+   3,
+   5,
+   5,
+   4,
+   1,
+   1,
+   5,
+   5
+  ]
+ },
+ "blobs": {
+  "count": 70,
+  "size_median": 2.0,
+  "size_p90": 23.200000000000003,
+  "single_pixel_share": 0.371
+ },
+ "motion": [],
+ "edges": {
+  "hardness": 0.548,
+  "hist": [
+   0.0,
+   0.001,
+   0.752,
+   0.195,
+   0.052
+  ],
+  "width_px": 1.71,
+  "width_p90": 2.0,
+  "blur_px": 0.59,
+  "contrast": 0.689,
+  "edge_share": 0.0115,
+  "samples": 1856,
+  "soft_share": 0.001,
+  "ramp_share": 0.539
+ },
+ "orientation": {
+  "rose": [
+   0.6204,
+   0.0271,
+   0.0129,
+   0.0097,
+   0.0071,
+   0.0058,
+   0.004,
+   0.0032,
+   0.0023,
+   0.0022,
+   0.0022,
+   0.0021,
+   0.0019,
+   0.0021,
+   0.0023,
+   0.0024,
+   0.0031,
+   0.008,
+   0.205,
+   0.0087,
+   0.0038,
+   0.0026,
+   0.002,
+   0.0019,
+   0.0019,
+   0.0019,
+   0.0019,
+   0.0019,
+   0.0021,
+   0.0024,
+   0.0031,
+   0.0036,
+   0.0046,
+   0.0063,
+   0.0094,
+   0.018
+  ],
+  "bin_deg": 5,
+  "dominant": [
+   {
+    "angle": 0.1,
+    "share": 0.688
+   }
+  ],
+  "angle": 0.1,
+  "coherence": 0.803,
+  "linearity": 0.815,
+  "parallel": 0.479,
+  "radial": 0.0,
+  "tangential": 0.17,
+  "spiral": 0.009,
+  "centre": [
+   199.5,
+   201.0
+  ],
+  "centre_from": "image"
+ },
+ "palette_stats": {
+  "count": 8,
+  "label": "limited",
+  "colours": [
+   {
+    "hex": "#9eacb6",
+    "share": 0.376,
+    "L": 0.736,
+    "C": 0.021
+   },
+   {
+    "hex": "#b3c6d1",
+    "share": 0.238,
+    "L": 0.816,
+    "C": 0.026
+   },
+   {
+    "hex": "#89949b",
+    "share": 0.156,
+    "L": 0.659,
+    "C": 0.016
+   },
+   {
+    "hex": "#ddd7b8",
+    "share": 0.08,
+    "L": 0.875,
+    "C": 0.042
+   },
+   {
+    "hex": "#101006",
+    "share": 0.057,
+    "L": 0.17,
+    "C": 0.022
+   },
+   {
+    "hex": "#10165a",
+    "share": 0.037,
+    "L": 0.252,
+    "C": 0.119
+   },
+   {
+    "hex": "#cae0e8",
+    "share": 0.032,
+    "L": 0.894,
+    "C": 0.026
+   },
+   {
+    "hex": "#72777c",
+    "share": 0.014,
+    "L": 0.558,
+    "C": 0.011
+   }
+  ],
+  "ends": null,
+  "two_tone": 0.614,
+  "exact_colours": null,
+  "chroma_mean": 0.0277,
+  "chroma_median": 0.0239,
+  "chroma_p95": 0.0505,
+  "colourfulness": 27.0,
+  "flatness": 0.871,
+  "lightness": {
+   "mean": 0.703,
+   "p5": 0.179,
+   "p95": 0.879
+  }
+ },
+ "strokes": {
+  "line_likeness": 0.0,
+  "ink_share": 0.106,
+  "polarity": "dark on light",
+  "dots": 11,
+  "shading": 0.035,
+  "levels": [
+   0.689,
+   0.054
+  ],
+  "length": 1548.0,
+  "density": 9.602,
+  "endpoints": 12,
+  "junctions": 3,
+  "strokes": 9,
+  "width": {
+   "median": 1.59,
+   "p10": 0.84,
+   "p90": 18.5
+  },
+  "width_var": 11.09,
+  "curvature": {
+   "turn_deg_per_px": 0.0,
+   "turn_p90": 1.01,
+   "straight_share": 0.871,
+   "wobble": 0.32
+  },
+  "elongation": 0.15,
+  "aspect": 162.0,
+  "samples": 1301
+ },
+ "grain": {
+  "amplitude": 0.0087,
+  "size_px": 2.31,
+  "flat_share": 0.4
+ },
+ "pixel_grid": {
+  "size": 1,
+  "phase": null,
+  "share": 0.202,
+  "score": 0.148,
+  "regions": []
+ },
+ "screen": null,
+ "gradient_stops": [
+  [
+   0.085,
+   "#101338"
+  ],
+  [
+   0.197,
+   "#2f3051"
+  ],
+  [
+   0.32,
+   "#50525b"
+  ],
+  [
+   0.418,
+   "#696b71"
+  ],
+  [
+   0.536,
+   "#818a92"
+  ],
+  [
+   0.623,
+   "#95a1aa"
+  ],
+  [
+   0.716,
+   "#a8b9c4"
+  ],
+  [
+   0.823,
+   "#cbd5d0"
+  ]
+ ],
+ "convergence": null,
+ "staves": {
+  "count": 2,
+  "spacing": 3.46,
+  "drift": -0.04,
+  "systems": [
+   {
+    "rect": [
+     25.5,
+     36.5,
+     238.0,
+     15.26
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 3.82,
+    "bars": [
+     145.0
+    ],
+    "tops": [
+     36.5
+    ],
+    "pitch_err": 0.0,
+    "drift": -0.0,
+    "ink": 0.572
+   },
+   {
+    "rect": [
+     269.5,
+     36.66,
+     26.0,
+     12.38
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 3.09,
+    "bars": [
+     282.5
+    ],
+    "tops": [
+     36.66
+    ],
+    "pitch_err": 0.0,
+    "drift": -0.07,
+    "ink": 0.583
+   }
+  ]
+ },
+ "motion_type": "still",
+ "hints": [
+  "smooth gradients over 54% of the picture: ramps and soft fields (blur, gradients), not flat fills",
+  "medium edges (0.55, 1.7 px): anti-aliased or slightly soft; blur radius \u2264 0.4, no threshold",
+  "straight structure (linearity 0.81) at 0\u00b0: line segments, not curves",
+  "2 five-line staves in 2 systems, 3.46 px between lines: one strokes generator per system, {\"shape\": \"staff\", \"rect\", \"staves\", \"spacing\", \"bars\"} from staves.systems (\"notes\" takes the same keys, \"staff\": true draws the staff too); the first: rect [25.5, 36.5, 238.0, 15.26], staves 1, bars [145.0]",
+  "8 flat colours (#9eacb6, #b3c6d1, #89949b, #ddd7b8, #101006, #10165a, #cae0e8, #72777c): posterize 8 or a fixed palette, no gradients"
+ ],
+ "vibe_guess": {
+  "top": [
+   [
+    "type as matter",
+    0.56
+   ],
+   [
+    "flat editorial",
+    0.48
+   ],
+   [
+    "colour bloom",
+    0.38
+   ]
+  ],
+  "confidence": "low",
+  "basis": [
+   "hv_both 0.222",
+   "label limited"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ },
+ "id": "arena-1240485",
+ "family": "xerox-print",
+ "role": false
+}

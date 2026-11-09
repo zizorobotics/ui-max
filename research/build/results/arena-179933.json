@@ -1,0 +1,27 @@
+{
+  "id": "arena-179933",
+  "lane": "flat-editorial",
+  "bot": "flat-editorial-2",
+  "piece": "sketches/editorial-poster/179933-talk-normal",
+  "label": "talk-normal refitted letter by letter, each letter's stand-in face picked by its own pixel error, the O no installed face makes drawn as two measured capsules",
+  "predicted": { "verdict": "now", "expected": 90 },
+  "reached": { "by_eye": 93, "compare": { "overall": 0.967, "region": 0.901, "detail": 0.958, "fg": 0.976, "edges": 0.978, "strokes": 0.933, "layout": 0.995 } },
+  "rounds": 6,
+  "minutes": 9,
+  "searches": [
+    { "q": "giant condensed capitals heavy lowercase force-justified concert poster", "found": ["templates/talk-normal", "generators/text", "passes/posterize", "templates/kunst-tunnels"] },
+    { "q": "stand-in typeface fitted letter by letter to measured ink boxes with grow", "found": ["templates/letters-possessed", "generators/text", "templates/line-printer-map", "templates/taste-rings-hands", "systems/glyphs", "templates/telescope-copy"] },
+    { "q": "letter O drawn as two capsules outer and counter", "found": ["templates/fan-written", "templates/palm-riso", "templates/tipped-letters", "templates/shard-ring", "templates/ring-wave", "generators/text"] }
+  ],
+  "reused": ["templates/talk-normal (placed with recipes.mjs new: its paper and rule shader, every fragment's face and box)", "systems/glyphs (box, grow, gamma srgb)", "systems/shape (capsule)", "passes/display"],
+  "made": { "templates": [], "plugins": [], "notes": ["library/notes/systems/glyphs.md (pick the stand-in face letter by letter by each letter's own error; a letter no face makes as shapes)"] },
+  "source": [],
+  "gaps": [
+    { "tag": "typeface-missing", "need": "the poster's heavy grotesque: the t's slanted top, the r's drop ear, the a's tail and the 9 and 4 still differ (per-letter errors 25-32 against 5-15 for the letters whose shape matches)", "points": 4 },
+    { "tag": "template-update", "need": "talk-normal is this reference's template (0.939, region 0.775); this piece's values (per-letter boxes, faces, grows, the capsule O, gamma srgb, the (us) box 8 px lower, the listing as seven Times fragments) reach 0.967 / 0.901. Folding them into the template is the integrator's call (recipes are their authors')", "points": 0 },
+    { "tag": "shape-motion", "need": "the template's drift param sways every fragment; the O as shapes does not sway with it (the reference is a still, so nothing is lost here)", "points": 0 }
+  ],
+  "what_helped": "The template was already this reference: placing it and re-measuring with boxes.py gave every letter's ink box in one call. A per-letter error script (mean abs difference inside each letter's box) turned the stand-in choice into a measurement: one capture per candidate face and the per-letter numbers decide. The grow law in the manual (with a box the fit shrinks by 2 x grow) let each letter's weight be computed from one stem.",
+  "what_misled": "The template's (us) box was 8 px high (measured [436, 404, 452, 414]; the ink is at [433.9, 413.9, 449.1, 422.1]) and its listing was one Arial line where the poster sets seven Times fragments. Impact, the verdict's stand-in for the lowercase, is the weaker one for t a k n r m a: squeezed Arial Black is closer. Thinning Impact's t by grow cannot work (its stem is 64 % of its width).",
+  "notes": "A still (one-frame gif): captured frame 0. Rounds: 1 template as is 0.939 (region 0.775); 2 per-letter boxes, gamma srgb, the O as two capsules, the N grown 1.1, the (us) box and the listing fixed 0.947 / 0.820; 3 Impact thinned by measured grow 0.965 / 0.888; 4 Arial Black for t a k r a, Impact digits 0.965 / 0.895; 5 Arial Black for n m, the 0 back to Bahnschrift 0.967 / 0.901; 6 t and r grow -1.5, o back to Impact 0.967 / 0.901 (t 41 -> 28, r 44 -> 32 by letter). By eye 93: N, O, the rule, the date and every letter's place and weight match; only letterform details differ. The shell guard refused one command of mine (a node one-liner editing piece.json whose 'a:-1.5' token read as a drive path); not re-run, the same edit made with the Edit tool."
+}

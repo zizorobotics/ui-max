@@ -1,0 +1,84 @@
+{
+  "name": "1240485-two-squares",
+  "ref": "arena-1240485",
+  "label": "a wash whose thickness is measured: a warm grey dye's density fitted on the photograph's log colour, over an even blue wash, under opaque paint",
+  "source": [],
+  "width": 400,
+  "height": 403,
+  "fps": 1,
+  "loop": 1,
+  "seed": 12,
+  "plugins": ["effect/scan-grain"],
+  "background": [0, 0, 0],
+  "systems": {
+    "washes": {
+      "type": "shape",
+      "into": "cov",
+      "shapes": [
+        { "shape": "box", "rect": [-10, -10, 420, 45.5], "fill": "#0000ff", "blend": "add", "feather": 8 },
+        { "shape": "box", "rect": [-10, 49, 420, 370], "fill": "#ffff00", "blend": "add", "feather": 1 }
+      ]
+    },
+    "load": {
+      "type": "shader",
+      "into": "cov",
+      "blend": "multiply",
+      "fs": "file:wash.wgsl",
+      "params": {
+        "seed": 2, "along": 34, "across": 9, "pool": 30, "load": 0.18, "blot": 0.22,
+        "dragWide": 30, "dragLong": 260, "drag": 0.15, "dragGain": 2, "dragPow": 2.5, "fineScale": 3, "fine": 0.21, "rim": 0.18, "wRim": 4, "dMin": 0.1,
+        "dCorner": 0.16, "x1": 398, "wCornerX": 30, "wCornerY": 40,
+        "d0": 0.32123, "du": 2.36666, "dv": -0.5272, "duu": -3.89882, "duv": -0.00601, "dvv": -0.30795,
+        "duuu": 2.22192, "dvvv": 0.35327,
+        "dLeft": 0.20717, "x0": 3, "wLeft": 45,
+        "dTop": 0.11557, "y0": 57, "wTop": 5,
+        "dBottom": -0.10137, "y1": 398, "wBottom": 12,
+        "grey": 1, "greyLoad": 1, "cream": 1.0
+      }
+    },
+    "brushed": {
+      "type": "finish",
+      "src": "@cov",
+      "into": "cov2",
+      "post": [["drag", { "mode": "mean", "angle": 0, "length": 6, "seed": 4 }]]
+    },
+    "canvas": {
+      "type": "finish",
+      "src": "@cov2",
+      "into": "photo",
+      "post": [["paper", {
+        "tone": [1.0, 1.0, 1.0],
+        "inks": [[0.6484, 0.8666, 0.9818], [0.2735, 0.2272, 0.2239], [0.7245, 0.6814, 0.4714]],
+        "opaque": 0,
+        "fibre": 0.15, "fibreAngle": 0, "fibreScale": 14, "mottle": 1, "tooth": 0.3,
+        "vignette": 0, "noise": 0.012, "seed": 3
+      }]]
+    },
+    "paint": {
+      "type": "shape",
+      "into": "photo",
+      "shapes": [
+        { "shape": "box", "rect": [-10, 35.5, 420, 16.8], "fill": "#0f1559", "feather": 0.8 },
+        { "shape": "box", "rect": [29.3, 71.4, 66.8, 66.45], "fill": "#101005", "feather": 0.8 },
+        { "shape": "box", "rect": [294.85, 294.3, 66.6, 68.0], "fill": "#101005", "feather": 0.8 }
+      ]
+    },
+    "frame": {
+      "type": "shape",
+      "into": "photo",
+      "shapes": [
+        { "shape": "polygon", "points": [[[-5, -5], [405, -5], [405, 408], [-5, 408]], [[2.0, 1.0], [400.7, 0.6], [405, 401.3], [-1.4, 404.5]]], "fill": "#a09e9a" },
+        { "shape": "polygon", "points": [[[2.0, 1.0], [400.7, 0.6], [405, 401.3], [-1.4, 404.5]], [[3.96, 2.94], [398.8, 2.7], [403, 399.4], [0.5, 402.6]]], "fill": "#17140e" }
+      ]
+    },
+    "soften": {
+      "type": "shader",
+      "inputs": { "photo": "@photo" },
+      "fs": "file:banded-wash/soften.wgsl",
+      "params": { "soften": 0.12 }
+    }
+  },
+  "post": [["scanGrain", { "amount": 0.01, "mono": 0.85, "soft": 0.2, "block": 0.3, "dark": 0.45, "seed": 3, "animate": 0 }]],
+  "display": { "flat": true },
+  "derivedFrom": { "name": "banded-wash", "edits": ["two washes in the field (blue even, warm grey by a fitted density)", "stripe and squares as opaque paint", "no lamp falloff", "frame as a keystoned dark line"] }
+}

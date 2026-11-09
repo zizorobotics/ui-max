@@ -1,0 +1,27 @@
+{
+ "id": "arena-25926722",
+ "lane": "scan-relief",
+ "bot": "scan-relief-2",
+ "piece": "sketches/xerox-print/25926722-slid-city",
+ "label": "the original slid on the glass while the bar ran: each strip of the copy sees it where it lay (effect/scan-sweep), then a steep toner curve",
+ "predicted": { "verdict": "partly", "expected": 45 },
+ "reached": { "by_eye": 36, "compare": { "overall": 0.806, "region": 0.553 } },
+ "rounds": 8,
+ "minutes": 12,
+ "searches": [
+  { "q": "photograph slid on the copier glass during exposure, stepped repeats, high-key toner", "found": ["passes/toner", "templates/toner-mailer", "passes/copyGeneration", "templates/thread-on-copy", "templates/telescope-copy", "templates/lace-relief"], "note": "every copy here is of a still original" },
+  { "q": "weighted mean of shifted copies, smear between steps, drum threshold", "found": ["passes/threshold", "templates/noise-smear", "passes/copyGeneration", "passes/silver"], "note": "drag smears along a direction; nothing resamples the original at stepped places per strip (the verdict's scan-sweep gap)" },
+  { "q": "aerial city towers window grid skyscrapers stand-in", "found": ["templates/window-trails", "generators/grid", "templates/tower-screen", "plugins/system/mark-grid"], "note": "no city: an inline stand-in" }
+ ],
+ "reused": ["systems/shader", "systems/finish", "systems/strokes (generators/text, the base hand)", "passes/blur", "plugins/effect/scan-grain"],
+ "made": { "templates": ["slid-copy"], "plugins": ["effect/scan-sweep"] },
+ "source": [],
+ "gaps": [
+  { "tag": "photo-content", "need": "the aerial photograph of Manhattan: a stand-in city (city.wgsl) carries the steps; its towers, roofs, streets and perspective are not the photograph's", "points": 18 },
+  { "tag": "scan-sweep", "need": "closed by effect/scan-sweep (checked): steps, slides, the bar's average, the lid round the print's rounded corners", "points": 0 },
+  { "tag": "copy-smear", "need": "the reference's long diagonal white smears (the print dragged while pressed, not only between steps): a slide along a curved path, or a drag mean masked to the slide bands", "points": 3 }
+ ],
+ "what_helped": "Reading the process off the copy: the stepped top edges at the left (the print's top at 325, 225, 145, 28 px) say that each strip of the copy saw the print at another place, which is a scanning copier's bar with the print moved between bar positions, not a stack of lightened copies (that would print a tower only where every copy is dark). Averaging over the bar gives the ghosts and the white smears for free. A continuous steep curve for the drum, not a dot screen.",
+ "what_misled": "copyGeneration's random screen (round 1: the lid printed as speckle; analog xerography is continuous tone); a dark-wall facade style (round 4-5: black blocks, region 0.0-0.09); wide slides and bar (round 7: the narrow left steps burnt out white); the verdict's 'image systems at 5-6 offsets combined with lighten'. The template's sketch.js depth (fixed by hand here, as on 2601514).",
+ "notes": "Still image, captured at --frames 0. Rounds: 0.752 / 0.527 (copyGeneration speckle) -> 0.675 (toner curve, too grey) -> 0.813 / 0.53 (high-key) -> 0.683 / 0.0 (dark walls, cars everywhere) -> 0.751 / 0.085 -> 0.742 / 0.40 (burnt patches, wide slides) -> 0.748 / 0.41 (denser city) -> 0.804 / 0.553 (round-3 slides back). Then the inline sweep became effect/scan-sweep (the gate captured its example once) and the piece was captured once more through the plugin: 0.806 / 0.553, the same. By eye: the right process and the stepped staircase, but a CG skyline instead of the photograph's dense Midtown, and the heavy diagonal smears are missing. The inline version sweep.wgsl stays in the folder as the record of rounds 1-8."
+}

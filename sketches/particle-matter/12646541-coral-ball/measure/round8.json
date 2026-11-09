@@ -1,0 +1,157 @@
+{
+  "name": "12646541-coral-ball",
+  "label": "grains held to a frilled skin in closed form: a sphere pushed out by ridged noise, the ridges filled down to the base so the narrow crests stand as thin leaves",
+  "width": 600,
+  "height": 600,
+  "fps": 16.67,
+  "loop": 17,
+  "seed": 9,
+  "note": "dust & smoke / process: millions of fine grains settle on a frilled skin (a ball pushed out by ridged noise, so its crests stand up as thin leaves) that ripples slowly while it turns, and one lamp from the upper left lights them through their own opacity, so the frills shade and shadow each other. Refuses: glow, colour other than warm grey, hard outlines.",
+  "params": {
+    "gain": {
+      "value": 1,
+      "min": 0,
+      "max": 4,
+      "step": 0.01
+    }
+  },
+  "camera": {
+    "dolly": {
+      "from": [
+        0,
+        0,
+        3.6
+      ],
+      "to": [
+        0,
+        0,
+        3.15
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "fov": 50
+  },
+  "background": [
+    0,
+    0,
+    0
+  ],
+  "systems": {
+    "coral": {
+      "type": "particles",
+      "capacity": 2600000,
+      "size": 0.7,
+      "screenSpace": true,
+      "blend": "premultiplied",
+      "sort": "depth",
+      "zrange": [
+        1,
+        6
+      ],
+      "shade": "smoke",
+      "shadow": {
+        "light": [
+          -0.7,
+          0.4,
+          0.6
+        ],
+        "res": 256,
+        "slices": 32,
+        "bias": 1,
+        "absorb": 6,
+        "ambient": 0.02,
+        "intensity": 0.85,
+        "forward": 0.3,
+        "grain": 0.6,
+        "thin": 0.3
+      },
+      "emitters": [
+        {
+          "id": "skin",
+          "shape": "point",
+          "emit": 1600000,
+          "life": [
+            100000,
+            100000
+          ],
+          "velocity": "none",
+          "color": [
+            0.8,
+            0.62,
+            0.42,
+            0.25
+          ],
+          "color2": [
+            0.7,
+            0.55,
+            0.38,
+            0.25
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "frill",
+          "rule": {
+            "phase": "post",
+            "params": {
+              "center": [
+                -0.05,
+                0,
+                0
+              ],
+              "radius": 0.65,
+              "amp": 1,
+              "freq": 1.4,
+              "offset": [
+                2.3,
+                7.1,
+                4.4
+              ],
+              "speed": 0.15,
+              "turn": 0.05,
+              "fill": 0.15,
+              "fillPow": 0.35,
+              "thick": 0.015,
+              "lumps": 0.35,
+              "core": 0.1,
+              "lumpFreq": 1.1,
+              "warp": 0.55,
+              "warpFreq": 1.3
+            },
+            "wgsl": "let $u = rand3(vec3u(p.seed, 3u, 41u)); let $v = rand3(vec3u(p.seed ^ 0x9e3779b9u, 59u, 7u)); let $z = 1.0 - 2.0 * $u.x; let $rr = sqrt(max(0.0, 1.0 - $z * $z)); let $ph = 6.2831853 * $u.y; let $d0 = vec3f($rr * cos($ph), $rr * sin($ph), $z); let $pp = $d0 * R.freq + R.offset + vec3f(0.0, 0.0, F.time * R.speed); let $wv = vec3f(snoise3($pp * R.warpFreq + vec3f(5.1, 0.0, 0.0)), snoise3($pp * R.warpFreq + vec3f(0.0, 9.2, 0.0)), snoise3($pp * R.warpFreq + vec3f(0.0, 0.0, 3.7))); let $pw = $pp + $wv * R.warp; var $sum = 0.0; var $amp = 0.5; var $f = 1.0; var $w = 1.0; for (var $o = 0u; $o < 4u; $o++) { let $nn = 1.0 - abs(snoise3($pw * $f)); let $vv = $nn * $nn * $w; $sum += $vv * $amp; $w = clamp($vv * 2.0, 0.0, 1.0); $f *= 2.0; $amp *= 0.5; } let $lump = snoise3($d0 * R.lumpFreq + R.offset.zxy) * R.lumps; var $h = $sum; if ($v.x < R.fill) { $h = $sum * pow($v.y, R.fillPow); } var $r = R.radius * (1.0 + $lump + R.amp * $h) * (1.0 - R.thick * $v.z); if ($u.z < R.core) { $r = R.radius * (1.0 + $lump) * pow($v.z, 0.33); } let $a = F.time * R.turn; let $ca = cos($a); let $sa = sin($a); let $dr = vec3f($ca * $d0.x + $sa * $d0.z, $d0.y, -$sa * $d0.x + $ca * $d0.z); p.pos = R.center + $dr * $r; p.vel = vec3f(0.0);"
+          }
+        },
+        {
+          "id": "lit",
+          "rule": {
+            "phase": "update",
+            "params": {
+              "gain": 1
+            },
+            "wgsl": "p.aux.w = R.gain;"
+          },
+          "gain": "$gain"
+        }
+      ]
+    }
+  },
+  "post": [
+    [
+      "blur",
+      {
+        "radius": 0.3
+      }
+    ]
+  ],
+  "display": {
+    "tonemap": "aces",
+    "exposure": 1
+  },
+  "source": [],
+  "ref": "arena-12646541"
+}

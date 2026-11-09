@@ -1,0 +1,15 @@
+{
+  "name": "mark-grid-example",
+  "width": 640, "height": 360, "fps": 30, "loop": 30, "seed": 3,
+  "background": "#000000",
+  "plugins": ["system/mark-grid"],
+  "systems": {
+    "caps": { "type": "glyphs", "text": "MARK", "font": "condensed 700 160px Bahnschrift", "box": [40, 40, 600, 220], "into": "caps" },
+    "dashes": { "type": "markGrid", "sample": "@caps", "size": [58, 9], "origin": [44, 42], "pitch": [9.7, 22.2], "channel": "alpha",
+                "on": 1, "off": 0.2, "mark": { "shape": "dash", "size": [4.2, 19.5], "lean": 6 }, "edge": 1.5, "ink": "#ffffff" },
+    "stars": { "type": "markGrid", "origin": [170, 270], "pitch": [7.5, 7.5],
+               "rows": ["9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9", ".......9.......9.......9.......9.......9.......9.......9.......9.......9......", "9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9"],
+               "mark": { "shape": "star", "size": [15, 15], "stroke": 1.2 }, "ink": "#d8d8d8" }
+  },
+  "display": { "flat": true }
+}

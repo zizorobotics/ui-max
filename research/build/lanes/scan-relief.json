@@ -25,7 +25,7 @@
     "scan & relief"
    ],
    "verdict": "now",
-   "expected": 84.0,
+   "expected": 84,
    "confidence": "high",
    "level": "foundation",
    "what": "Photo of a framed square painting (Agnes Martin, Gratitude, 2001): a pale blue wash with faint vertical brush streaks between cream strips at top and bottom; just above the middle a thin white band sits on a thin orange-red band, edge to edge.",
@@ -59,7 +59,7 @@
     "toner & grit"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "low",
    "level": "foundation",
    "what": "Thread on photocopy on card (Maria Lai, Via Crucis di Ulassai, 1981): a dark grey copy of white dotted stitch lines in angular outlines, framed by two rows of zigzag machine stitching on tan cardboard; loose white threads loop and tangle across the print and trail past its edge; a pencil signature dated 81.",
@@ -97,7 +97,7 @@
     "scan & relief"
    ],
    "verdict": "partly",
-   "expected": 52.0,
+   "expected": 52,
    "confidence": "low",
    "level": "inline",
    "what": "Greyscale 3D render: thousands of thin folded walls form open cells like crumpled paper tubes, seen from above at a slant and filling the frame; they rise tall in clustered mounds, flatten to triangular floor tiles between, under a low light with long shadows.",
@@ -131,7 +131,7 @@
     "flat editorial"
    ],
    "verdict": "now",
-   "expected": 83.0,
+   "expected": 83,
    "confidence": "high",
    "level": "foundation",
    "what": "Photo of a square painting (Agnes Martin): a cream band and a thin ultramarine stripe across the top; below, a grey-blue wash with faint vertical brush streaks holds two equal black squares near the top-left and bottom-right corners.",
@@ -144,6 +144,7 @@
    ],
    "start_from": [
     "banded-wash",
+    "thread-on-copy",
     "kunst-tunnels"
    ],
    "missing": [
@@ -152,7 +153,7 @@
    "blocker": null,
    "verdict_file": "research/feasibility/items/arena-1240485.json",
    "notes": "400 x 403. Squares are equal (~66 px) and their edges slightly soft; measure with boxes.py boxes. The wash is more mottled than 1240484's (visible vertical drags): raise the streak amount. Refuses a third block, curves and text. Shift 1 (scan-relief-1): banded-wash (paper with inks on measured edges, the brush load dragged, a lamp falloff fitted per channel, a display-space soften, scan-grain) reached 85 on Gratitude; measure the row and column means first, and check the brushwork's direction on the stretched picture (Gratitude's read horizontal, not vertical as the verdict said); compare's stroke deltas fire on JPEG blocks: ignore.",
-   "wave": null,
+   "wave": 2,
    "order": 4
   },
   {
@@ -166,7 +167,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 63.0,
+   "expected": 63,
    "confidence": "medium",
    "level": "inline",
    "what": "Poster: Phobos's grey cratered relief flattened into an X-shaped cut-and-fold net with red and orange edges; corners lettered 'a.' to 'e.', notches numbered 3 to 9, 'N.' and 'S.' poles, green 'm.' and 'n.' pins, a black graticule, one magenta route broken at a cut, and a scale bar.",
@@ -190,7 +191,7 @@
    "blocker": "the relief is a real moon's surface; generic craters stand in",
    "verdict_file": "research/feasibility/items/arena-2601514.json",
    "notes": "2369 x 3145 (work at ~1500 x 2000). The outline and labels carry the layout; the relief fills ~55 % of the sheet, so the generic craters cost most. Red edges are the outer cut edges, orange the inner ones; notch dots white with orange rims. Refuses colour on the relief, a legend and a frame.",
-   "wave": null,
+   "wave": 2,
    "order": 5
   },
   {
@@ -204,7 +205,7 @@
     "toner & grit"
    ],
    "verdict": "partly",
-   "expected": 45.0,
+   "expected": 45,
    "confidence": "low",
    "level": "foundation",
    "what": "Photocopy of a moved photograph (Bruno Munari, xerografia originale, 1968): an aerial view of Manhattan towers and avenues repeated in stepped, overlapping copies across the sheet, washed nearly white with black window grids and white streaks where the photo slid; pencil 'MUNARI 1968' and 'spostamenti di foto' below.",
@@ -217,6 +218,7 @@
     "post: paper (tone #f4f3ef, light ink), display flat"
    ],
    "start_from": [
+    "banded-wash",
     "thread-on-copy",
     "telescope-copy"
    ],
@@ -227,7 +229,7 @@
    "blocker": "the city is a photograph; stand-in towers carry the stepped repeats and the high-key toner",
    "verdict_file": "research/feasibility/items/arena-25926722.json",
    "notes": "1900 x 1297. Copies step mostly sideways by ~180-250 px with a small vertical drift; the leftmost copies are the faintest. The pencil lines are ~20-25 px tall soft pencil: hand.py capture reads pencil (grain over 0.23 smooths). Refuses grey midtones and colour. Shift 1 (scan-relief-1): telescope-copy's coarse copyGeneration (cell 4.5) makes blobs at 1700 px; a fine cell (1.4) with a 0.6 blur gave the velvety dark copy; measure the sheet's tone off the scan, not the verdict.",
-   "wave": null,
+   "wave": 2,
    "order": 6
   },
   {
@@ -241,7 +243,7 @@
     "toner & grit"
    ],
    "verdict": "partly",
-   "expected": 38.0,
+   "expected": 38,
    "confidence": "low",
    "level": "inline",
    "what": "Comb-bound book spread of photocopies (Barbara T. Smith): left, a smiling blonde woman in a white wrap dress on a grey dotted ground; right, grey scalloped marbling runs straight through the pale outline of a nude body in profile; white plastic comb binding between the pages.",
@@ -254,6 +256,9 @@
     "display: flat"
    ],
    "start_from": [
+    "graded-wash",
+    "slid-copy",
+    "banded-wash",
     "thread-on-copy",
     "telescope-copy",
     "toner-mailer"
@@ -278,7 +283,7 @@
     "scan & relief"
    ],
    "verdict": "not-yet",
-   "expected": 31.0,
+   "expected": 31,
    "confidence": "high",
    "level": "recipe",
    "what": "Photocopy of a face under lace (Barbara T. Smith): an embroidered veil band across the top, a floral Chantilly lace with eyelash edges over the lower left and an embroidered strip at right frame an eye, nose and mouth peering out on grey; 'Document Carrier' printed at bottom right.",
@@ -289,6 +294,10 @@
     "glyphs: 'Document Carrier' in a bold sans at its measured box (a small addition to the recipe)"
    ],
    "start_from": [
+    "graded-wash",
+    "slid-copy",
+    "banded-wash",
+    "thread-on-copy",
     "lace-relief"
    ],
    "missing": [
@@ -312,7 +321,7 @@
     "signal & glitch"
    ],
    "verdict": "not-yet",
-   "expected": 25.0,
+   "expected": 25,
    "confidence": "medium",
    "level": "inline",
    "what": "Photo: a fighter pilot seen from behind in a cockpit, wearing a pale grey helmet studded with about forty small domed studs (each with a dark centre), a dark tinted visor, olive flight suit and harness; the black canopy frame curves at right over blurred tarmac.",
@@ -337,5 +346,88 @@
    "wave": null,
    "order": 9
   }
+ ],
+ "shifts": [
+  {
+   "shift": 1,
+   "bot": "scan-relief-1",
+   "report": "research/build/reports/scan-relief-1.md",
+   "references": [
+    {
+     "id": "arena-1240484",
+     "by_eye": 85,
+     "expected": 84,
+     "compare": 0.924,
+     "label": "a painting photographed: Beer-Lambert washes whose brush load is dragged sideways, under a lamp falloff fitted per channel"
+    },
+    {
+     "id": "arena-1965622",
+     "by_eye": 47,
+     "expected": 52,
+     "compare": 0.686,
+     "label": "a tiling's walls each as tall as the taller of its two cells, tops folded: crumpled paper tubes raymarched as data (system/raymarch)"
+    },
+    {
+     "id": "arena-3923764",
+     "by_eye": 63,
+     "expected": 60,
+     "compare": 0.89,
+     "label": "a copy and its thread in one sheet: the traced stitch lines go through copyGeneration, the loose threads lie on top with their shadow"
+    }
+   ],
+   "templates": [
+    "folded-walls",
+    "banded-wash",
+    "thread-on-copy"
+   ],
+   "plugins": [
+    "system/raymarch"
+   ],
+   "notes": [],
+   "lessons": "A photographed painting is washes through paper with inks under a lamp falloff fitted per channel, a display-space soften and scan-grain (banded-wash, 85); a thread on a photocopy is traced stitch lines through copyGeneration at a fine cell plus a little blur, the loose threads as strokes over their shadow (thread-on-copy); a render of thin walls on a lattice is a distance-field scene drawn by system/raymarch (folded-walls, the research's sdf-system gap). relief over fine noise reads as watercolour paper: keep it for real height. Measure the row and column means first."
+  },
+  {
+   "shift": 2,
+   "bot": "scan-relief-2",
+   "report": "research/build/reports/scan-relief-2.md",
+   "references": [
+    {
+     "id": "arena-1240485",
+     "by_eye": 82,
+     "expected": 83,
+     "compare": 0.939,
+     "label": "a wash whose thickness is measured: a warm grey dye's density fitted on the photograph's log colour, over an even blue wash, under opaque paint"
+    },
+    {
+     "id": "arena-25926722",
+     "by_eye": 36,
+     "expected": 45,
+     "compare": 0.806,
+     "label": "the original slid on the glass while the bar ran: each strip of the copy sees it where it lay (effect/scan-sweep), then a steep toner curve"
+    },
+    {
+     "id": "arena-2601514",
+     "by_eye": 61,
+     "expected": 63,
+     "compare": 0.889,
+     "label": "a crater field as a height layer (four power-law scales of soft, elongated bowls and banded grooves) under relief, cut by a traced net"
+    }
+   ],
+   "templates": [
+    "crater-net",
+    "graded-wash",
+    "slid-copy"
+   ],
+   "plugins": [
+    "effect/scan-sweep"
+   ],
+   "notes": [],
+   "lessons": "Ask what the machine did before choosing the atoms: a field that darkens toward a corner while the band above stays flat is the paint, not a lamp (graded-wash, 82: a wash whose density is fitted on the photograph's log colour); stepped top edges on a photocopy mean a scanning bar passed while the original moved, not a stack of lightened copies (effect/scan-sweep: each strip of the copy sees the original where it lay; slid-copy, 36 with a stand-in city); a relief map is a crater height layer under relief, cut by a traced net (crater-net, 61: the bowl's profile decides the look, flip the azimuth before the heights, albedo sets the mean). An analog copy is continuous tone: no screen. Edges by sub-pixel crossings and coverage, never by the darkest pixel's index. A hand-copied piece must not copy the template's sketch.js (its ../../lib depth is wrong one level down). compare's stroke deltas fire on window grids and graticules too. The content is the cap: Phobos's surface and Manhattan are photographs."
+  }
+ ],
+ "wave2": [
+  "arena-1240485",
+  "arena-2601514",
+  "arena-25926722"
  ]
 }

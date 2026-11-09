@@ -1,0 +1,39 @@
+{
+  "id": "arena-13419164",
+  "lane": "dust-smoke",
+  "bot": "dust-smoke-2",
+  "piece": "sketches/particle-matter/13419164-spark-orb",
+  "label": "rule/let-go: grains leave a held spark shell one by one by a rising share and fly off along its spin, so its bright patches turn into sprinkler nozzles that draw the arms",
+  "predicted": { "verdict": "close", "expected": 68 },
+  "reached": {
+    "by_eye": 62,
+    "compare": { "overall": 0.891, "region": 0.568, "ink": 0.97, "cover": 0.969, "detail": 0.97, "scale": 0.999, "motion": 0.973,
+                 "radial": 0.99, "layout": 0.958, "palette": 0.933, "fg": 0.948, "edges": 0.874, "orientation": 0.923, "colour": 0.994, "grain": 0.95 },
+    "measured_over": "all 100 frames (0:100)",
+    "kept_over_higher": "round 4 scored 0.898 but had no crescent (the peeled sheet slid along the ball); the kept version (round 7) peels the crescent and regrows the late ball to the reference's size, closer by eye"
+  },
+  "rounds": 8,
+  "minutes": 18,
+  "searches": [
+    { "q": "glowing gold spark ball with a bright rim and dark swirls inside", "found": ["templates/strand-ring", "templates/galaxy-threads", "templates/smoke-ball", "templates/smoke-rings-lit", "templates/smoke-holes"], "verdict": "held or flowing masses; none sheds grains" },
+    { "q": "particles held to a sphere skin released into a vortex then gathered again", "found": ["systems/particles", "rules/vortex", "sdf/sphere", "rules/vortexRing", "emitters/sphere", "templates/smoke-fibres"], "verdict": "holding (morph) and flows exist; letting go is all at once (a morph strength key) or never" },
+    { "q": "morph sphere band strength keys spin about the view axis", "found": ["rules/morph", "sdf/sphere", "emitters/sphere", "rules/vortex", "rules/vortexRing"], "verdict": "morph with an ellipsoid blend and a keyed centre holds the ball" },
+    { "q": "grains let go of a held shape and fly off by a rising share", "found": ["systems/shape", "templates/thread-on-copy", "templates/folded-walls"], "verdict": "nothing" },
+    { "q": "switch particle kind release from morph", "found": ["rules/morph", "systems/particles", "rules/spawnOnDeath", "rules/interact", "emitters/texture"], "verdict": "spawnOnDeath makes new grains at death; nothing switches a living grain's kind" }
+  ],
+  "reused": ["templates/ring-ink", "systems/particles", "emitters/shell", "rules/morph", "rules/attract", "rules/gravity", "rules/drag", "rules/flicker", "shades/soft", "passes/bloom", "passes/blur", "passes/display"],
+  "made": {
+    "templates": ["particle-matter/spark-orb"],
+    "plugins": ["rule/let-go"],
+    "inline": ["emit rule birth (a birth noise as brightness in misc.z, every grain placed on the frame-0 ellipsoid)", "update rule spin (solid-body about the vertical, a flat rotation curve about the view axis, plus the keyed centre's drift)", "update rule lit (brightness keyed to the reference's luma; released sparks fade far from the ball)"]
+  },
+  "source": ["reference: the ball centre path and its size read off the bright core per frame (measure/track.py), and its brightness level per frame (measure/lumas.py); measured values, no traced content"],
+  "gaps": [
+    { "tag": "smoke-choreography", "need": "the crescent is smaller and dimmer than the reference's; the regathered ball lacks its bright vertical seam (a sheet inside the ball seen edge on) and its curled bands; the tail is looser than the reference's compact cloud of sparks", "points": 5 },
+    { "tag": "arm-threads", "need": "the reference's arms are thin chains of sparks curling out 250 px; ours are a scatter: smaller nozzles (a narrower gate) and streak mode for the sparks would draw threads", "points": 3 },
+    { "tag": "surface-lanes", "need": "the reference's ball surface is streaky lanes of sparks swirling along it; ours is fBm patches wound by the spin", "points": 2 }
+  ],
+  "what_helped": "Measuring before building: block-matching flow (measure/flow.py) gave the spin's sense and speed (clockwise on screen, about 1.2 px a frame at every radius: a flat rotation curve, so the face winds into a spiral), and the bright core's centroid per frame gave the ball's path. Letting grains go by a rising share, gated to the bright patches of the birth noise, turned a uniform blanket of sparks (rounds 1-3) into arms (round 4: detail 0.64 to 1.0, scale 0.52 to 0.97, motion 0.57 to 0.97). Adding the keyed centre's own speed to the spin made the shell follow its path.",
+  "what_misled": "rules/morph: its damping slows the speed away from the band even at strength 0, so a sheet let go from the ball slid along its surface instead of leaving (round 3: no crescent); key damping with strength. A thick band (-0.18) lets the shell lag a moving centre (grains inside the band are never pulled): add the centre's velocity. The researcher's vortex force about the view axis (it empties a core: the shift-1 note) and sizeRange kinds (a grain's size is set at birth; let-go's grow sets it when it leaves). Fading the far sparks to tidy the tail cost detail, scale and motion (round 5: 0.823): the sparks carry those numbers. My slip: a node -e one-liner in bash double quotes ate the WGSL $locals (round 5 failed to compile once); edits are script files since.",
+  "notes": "No stand-ins (a render). Frames that matter: 0-20 the wide ball spraying to the left, 36-56 the wring with its crescent and arms, 64-99 the regathered ball with a tail. The renders are the kept round 7 rebuilt on the plugin (identical numbers)."
+}

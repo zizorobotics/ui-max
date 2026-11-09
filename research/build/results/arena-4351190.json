@@ -1,0 +1,45 @@
+{
+ "id": "arena-4351190",
+ "lane": "pixel-craft",
+ "bot": "pixel-craft-2",
+ "piece": "sketches/pixel-1bit/4351190-alita-stare",
+ "label": "the site's bicubic shrink as a process: effect/pixel-upscale's new export-cubic kernel (each cell's exact share of Keys' kernel) over cells read at a measured 4.8 px pitch; the face transcribed",
+ "predicted": { "verdict": "close", "expected": 80 },
+ "reached": {
+  "by_eye": 98,
+  "compare": { "overall": 0.941, "region": 0.912, "edges": 0.987, "scale": 0.993, "detail": 0.912, "palette": 0.903, "colour": 0.623, "orientation": 0.994 },
+  "pixels_differ": 30,
+  "art_pixels_differ": 0,
+  "frame_mae": 0.00264
+ },
+ "rounds": 2,
+ "minutes": 7,
+ "clock": { "start": "18:54", "end": "19:01", "note": "the plugin's extension (export-cubic, tests, gate) inside those 7 minutes" },
+ "searches": [
+  { "q": "extreme crop of a face, two staring eyes, flat white on black, 1-bit", "found": ["templates/font-periods", "templates/thread-on-copy", "templates/kunst-tunnels", "templates/bison-ridge", "generators/text"], "note": "nothing for the content" },
+  { "q": "pixel art at a fractional pitch upscaled and shrunk by a site", "found": ["plugins/effect/pixel-upscale", "templates/woven-rug", "systems/pixels"] },
+  { "q": "pixel-upscale export kernel scale per axis", "found": ["plugins/effect/pixel-upscale", "passes/pixelScale", "templates/woven-rug", "systems/pixels"], "note": "the plugin's kernels: export (a tent shrink), cubic and linear (direct upscales of the small art); no bicubic shrink" },
+  { "q": "jpeg compression ringing blocks artefacts (with arena-4351170)", "found": ["passes/glitch", "templates/woven-rug"], "note": "no JPEG encoder" }
+ ],
+ "reused": ["templates/woven-rug (its process: pitch, cells, fractional sprite, pixel-upscale)", "plugins/effect/pixel-upscale", "systems/pixels (fractional scale 4.8)", "passes/display", "tools/pitch.py", "tools/resample.py"],
+ "made": {
+  "templates": [],
+  "plugins": ["effect/pixel-upscale: a new kernel, export-cubic (keysCdf and exportCubicWeights in JS, pu_C and pu_ecw in WGSL), 2 new tests (10 pass), DESIGN.md and summary updated, gate passed 19:01; status set back to checked for re-review (the default and the other three kernels are unchanged)"],
+  "notes": ["library/notes/systems/pixels.md (a section)"],
+  "measure_tools": ["sketches/pixel-1bit/4351190-alita-stare/measure/shrink_test.py (which shrink made the posted picture: the cells exported at 5, 10, 20x and shrunk by Pillow's five filters, error and edge ramp against the reference)", "measure/mirror.py (best mirror axis per band)", "measure/fold.py", "measure/edges_profile.py"]
+ },
+ "source": ["reference: the face transcribed from the cells (100 x 100 art px on a measured 4.8 px pitch, tools/pitch.py R 0.99 and tools/resample.py --exact, each cell read over the middle half of its span and cut at 0.5, 0 doubtful cells)"],
+ "measured": {
+  "pitch": "tools/pitch.py --lo 4.3 --hi 5.3: x 4.79982, y 4.80072, phase (0.015, -0.037), R 0.991 and 0.990: exactly 480 / 100",
+  "cells": "tools/resample.py --exact: 0 doubtful cells; the nearest redraw differs from the reference cut at 0.5 on 61 px",
+  "structure": "a fold about column 51 agrees on 78 % of the white (the eyes' band 75 %, the rug's fold 95 %): fold + breaks is 613 runs against 473 for the plain transcription, so the face is transcribed",
+  "shrink": "measure/shrink_test.py: Pillow bicubic from a 10x export 0.00243 (ramp 1.40 px), hamming 20x 0.00255, bicubic 20x 0.00260, bilinear 5x 0.00261, lanczos 10x 0.00270; the reference's ramp 1.44 px. The capture with export (the tent): 0.00372, ramp 1.56; with export-cubic: 0.00264. The rug, same test: bilinear 20x 0.0097 = its capture, bicubic 0.0108: sites differ",
+  "jpeg": "the reference's luma table is libjpeg's quality-80 table (6 4 4 6 10 16 20 24 ...), 4:2:0; our capture encoded at quality 80: 0.00264 -> 0.00208, the rest of the error; the JPEG is also what compare's colour (4 levels against 2), palette and region (near-black blocks: the JPEG's black averages 0.28 / 255, which OKLab's cube root turns into dE 0.02-0.03) measure"
+ },
+ "gaps": [
+  { "tag": "jpeg-codec", "need": "a finishing step that encodes and decodes the picture as a JPEG at a quality (libjpeg's tables, 8 x 8 DCT, 4:2:0 chroma): the posting's last step, which compare's colour, palette and region scores see on every JPEG reference", "points": 3, "smallest_addition": "plugins/effect/jpeg: two screen passes (block DCT with quantise and dequantise into a float texture, then the inverse DCT), quality and subsampling as params; measure with measure/jpeg_test.py" }
+ ],
+ "what_helped": "woven-rug's whole process carried it: tools/pitch.py read the 4.8 px grid at R 0.99, tools/resample.py the cells with none in doubt, systems/pixels drew them at 4.8, effect/pixel-upscale did the shrink. The node proof (raster.mjs) before the capture.",
+ "what_misled": "Assuming the rug's tent fits every site: the shrink filter is a measurement per source (the Instagram rug a tent, pxlflx's 480 px post a bicubic). The verdict's 'post: blur 0.3' (shift 1's note on passes/blur already says why not). The '3 flat grey levels' hint is the JPEG, as the verdict said.",
+ "notes": "Two rounds: 1 export (0.934, MAE 0.0037), 2 export-cubic (0.941, MAE 0.0026; scale 0.946 -> 0.993, edges 0.971 -> 0.987). By eye 98: every cell right and the edges' softness the site's; only the JPEG's grain on black and its ringing are missing. compare's deltas: none above its thresholds."
+}

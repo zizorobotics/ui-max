@@ -171,6 +171,91 @@ document route for a raymarched scene and the sun's distance²; compare's stroke
 from `tipped-letters`; pixel craft's fractional pieces from `woven-rug`; scan & relief's other Martin from `banded-wash`, the
 Munari and Smith copies from `thread-on-copy`, the helmet from `system/raymarch`).
 
+## Shift 2, bots 1–7 (2026-11-09, evening): the same bots continued, calibration pieces first
+With the check wave complete and committed (3cdf7cb), the user asked for the second shift of the first seven lanes (paper &
+ink, dust & smoke, noir line, 1-bit & stipple, flat editorial, signal & glitch, type as matter), "for now", and that the bots
+keep the context of what they built. The lanes are one per vibe, so a shift-2 batch is the same kind of reference as the
+bot's first; and the bot that built shift 1 is continued in its own session (each at 34–59 % of a 1M-token window) rather
+than started fresh, told that its lane file was re-cut, its manual row rewritten and the library grown. The batch is cut to
+the session's room: 3 references, 4 for signal & glitch (the emptiest session). Within a lane the unbuilt calibration
+pieces whose verdict is now or close come first (the user's Calibration Set), then the lane's order; the "partly" calibration
+pieces wait for the templates the easier ones leave. The batches are `wave2` in each lane file and
+`research/build/shift2-batches.json`; signed `<lane>-2`; the brief unchanged (30-minute box, minutes by the clock); the
+6-minute watch against a fresh baseline. Bots 8–13's shift 2 follows when the user says.
+
+| bot | lane | shift-2 batch (calibration role, verdict, expected) |
+|---|---|---|
+| 1 | paper & ink | arena-670775 (easy, now 86), arena-195587 (medium, close 69), arena-195585 (hard, close 60) |
+| 2 | dust & smoke | arena-13419164 (trio, close 68, gif), arena-5630819 (trio, close 68), arena-12646541 (trio, close 62, gif) |
+| 3 | noir line | arena-50121193, arena-25014376, arena-28239883 (trio, now 93 / 90 / 90) |
+| 4 | 1-bit & stipple | arena-14871647, arena-5966399, arena-250298 (trio, now 86 / 84 / 82, all gifs) |
+| 5 | flat editorial | arena-179933 (trio, now 90, gif), arena-174106 (medium, now 88, gif: `kunst-tunnels`' own reference), arena-179934 (trio, close 77, gif) |
+| 6 | signal & glitch | arena-1513761 (easy, close 66, gif), arena-263741 (medium, close 66), arena-3900170 (trio, close 62, gif), arena-859600 (trio, close 62, gif, family fourth-wall) |
+| 7 | type as matter | arena-1515156 (trio, close 78, gif), arena-10025454 (trio, close 72, embed), arena-11579709 (trio, close 72) |
+
+Outcome (integrated 2026-11-09, evening): 22 references in 55 minutes of wall time (17:25–18:20), mean 79.5 by eye against
+76.0 predicted: above 16, even 1 (the KUNST gif, its template as is), below 5 (all three dust & smoke pieces, 62 / 48 / 55
+against 68 / 68 / 62; the colour streak still 63 against 66; the window trails 55 against 62). By lane: paper & ink 90 / 70
+/ 62 against 86 / 69 / 60; noir line 94 / 94 / 95 against 93 / 90 / 90; 1-bit & stipple 90 / 95 / 96 against 86 / 84 / 82;
+flat editorial 93 / 88 / 85 against 90 / 88 / 77; signal & glitch 68 / 63 / 70 / 55 against 66 / 66 / 62 / 62; type as matter
+92 / 90 / 95 against 78 / 72 / 72. Every box held by the clock (1–26 minutes a reference). Five plugins (`rule/let-go`,
+`rule/path-birth`, `rule/frilled-skin`, `effect/shear`, `system/mark-grid`, all reviewed), 17 templates, eight new notes and
+six sections appended to existing ones (flagged by the watch, allowed). GPU 6–11 % and 41–44 °C between captures, the lock
+never held long, nothing written outside the bots' folders. Continuity worked: no session compacted, and the bots reused
+their own shift-1 scripts, templates and findings. Library 170 atoms, 79 templates, 17 plugins (60 bot-made); 57 of 389
+built; the app at 66 with a code version, 42 of the 78 calibration pieces.
+
+A correction, owned here: the shift-2 message told every bot its lane file had been re-cut with a "Shift 1" note and
+re-ordered `start_from`. That had been done only for the last four lanes (toner & grit, chrome & bevel, pixel craft, scan &
+relief), not for these seven, and six bots said so and worked from their shift-1 reports instead. Fixed for all 13 lanes:
+each lane file now carries a top-level `shifts` record (per shift: bot, report, references with scores, templates,
+plugins, notes, the integrator's digest of the lessons), and every unbuilt item's `start_from` leads with the lane's newest
+templates of the same family; the next shift's message points bots at `shifts`. Lessons applied: the manual (the seven
+lane rows; the `finish` system's opaque default; data images with `srgb: false`; the keys `wrap` rule and the capture's
+compile-error symptom; strokes `dash` semantics and notched heads; vec4-list capacity and `p.kind` in the plugins section),
+the brief (no WGSL or `$` in a one-liner; `a:-1.5` tokens), and `lib/engine/post.js`'s blur comment (one pass ≈ σ 1.64 ×
+radius; the library summary quotes it). Open: fold the corrected boxes of `179933-talk-normal` into the `talk-normal`
+template (flat-editorial-2's finding); the three dust & smoke misses name the lane's gaps (photo content, a twisted sheet
+section, crisper leaves).
+
+## Shift 2, bots 8–13 (2026-11-09, evening): the last six lanes, the same way
+Started on the user's word right after bots 1–7's shift 2 was integrated: the six shift-1 sessions continued (op & warp
+47 %, toner & grit 47 %, colour bloom 55 %, chrome & bevel 43 %, pixel craft 35 %, scan & relief 56 % of their windows),
+3 references each and 4 for pixel craft, the unbuilt calibration pieces with a now or close verdict first, then the lane's
+order (`wave2` in the lane files, `research/build/shift2-batches.json`). This time the message points the bots at their
+lane file's `shifts` record, which exists. Signed `<lane>-2`; the brief unchanged; the 6-minute watch against a fresh
+baseline.
+
+| bot | lane | shift-2 batch (calibration role, verdict, expected) |
+|---|---|---|
+| 8 | op & warp | arena-205264 (easy, now 78, gif), arena-2185654 (easy, close 66, gif), arena-549724 (trio, close 62, gif, family fourth-wall) |
+| 9 | toner & grit | arena-4083612 (hard, close 60, family zine-flyer), arena-5329014 (trio, close 60), arena-5339068 (close 66) |
+| 10 | colour bloom | arena-2122734 (medium, close 72), arena-47743789 (close 70, embed), arena-47743793 (close 70, embed) |
+| 11 | chrome & bevel | arena-32412096 (hard, partly 52), arena-32412053 (partly 50), arena-32412129 (partly 48): no now or close calibration piece is left in the lane |
+| 12 | pixel craft | arena-4351120 (easy, now 97), arena-4351166 (trio, now 97), arena-4351170 (trio, now 96), arena-4351190 (trio, close 80, a 4.8 px pitch) |
+| 13 | scan & relief | arena-1240485 (now 83), arena-2601514 (close 63, family score-diagram), arena-25926722 (partly 45): the lane has no calibration piece left |
+
+Outcome (18:40–19:32 by the clock, 52 minutes from the first message to the last report; the bots' own boxes 11–21 minutes
+a reference, counted by `date` as the brief now asks): 19 references, all in, mean by eye 74.5 against 69.2 expected (13
+above, none even, 6 below: op & warp's two gifs, 64 against 78 and 60 against 66, whose own fields and currents are not
+copied, only their kind; toner & grit's product sheet, 58 against 66, products as geometry only; scan & relief's three, 82
+against 83, 61 against 63 and 36 against 45 with a stand-in city). Pixel craft 98–100 on all four with one method
+(resample → transcribe → prove in node → capture). Two plugins made, `system/tube` and `effect/scan-sweep`, and one
+extended, `effect/pixel-upscale` with the `export-cubic` kernel, all three reviewed; 12 templates (`grain-screen`,
+`slat-currents`, `striped-knot`, `sliced-caps`, `orb-run`, `stick-heap`, `salmon-seal`, `crumble-tag`, `ice-board`,
+`graded-wash`, `crater-net`, `slid-copy`); three fitters in colour bloom now (a chemigram twin, a capsule fitter, the
+feathered masses). Notes appended to raymarch, pixels, text3d, copyGeneration, paper and strokes; new notes relief,
+shader, toner-mailer, dye-grain and orb-bleed. Gates: 19 plugins, 91 recipes, 280 library entries; aggregate 76 of 389
+built; the app 83 of 389 on-target and 51 of 78 calibration pieces digitised, 112 versions. GPU 4–7 %, 40–43 °C throughout; every modified file was a bot's own shift-1 file; five shell-guard refusals in all (a
+`k:` token in a `python -c`, a `cd` chain through `../../../..`, a grep pattern read as a path, a `..` argument from inside
+a `measure/` folder, `2>$null`), none retried; chrome & bevel had none. Lessons applied: the manual (the six lane rows; a stepped capture's pairing in step 3; strokes R S placement
+and the even-function beat; raymarch `material()` and `F.*`; the camera's missing roll; scalar `params`; the pixel method
+and the shrink test; products as a cap), the brief (the `sketch.js` depth in step 3, `a:b` end-exclusive and stepped
+captures in step 4, branded objects in the policy), the lane files' `shifts` records (shift 2 for all 13 lanes). Open: the
+comparer's hints the bots flagged (a blur hint before reading scale, the grain metric on a white border, the palette
+count, stroke deltas on window grids and graticules) are `tools/` work; `transcribe.py`, `raster.mjs`, `capsules.py` and
+`net.py` could be lifted to `tools/`; fold `179933-talk-normal`'s boxes into its template.
+
 ## Where things land
 - pieces `sketches/<family>/<id>-<name>/`, templates `recipes/`, plugins `plugins/`, notes `library/notes/`
 - results `research/build/results/arena-<id>.json`, reports `research/build/reports/<lane>-<shift>.md`

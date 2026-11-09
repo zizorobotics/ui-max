@@ -1,0 +1,47 @@
+{
+  "name": "speck-ring",
+  "note": "A ring of near-black specks on pale grey (arena-5966399): one arc thins to a loose spray, the thin arc travels round until the ring closes, then opens again. speck-ring/ring.wgsl holds the gif's ink density as its own two factors, measured: RAD, the ring by radius (a solid core from r ~120 to 240 px with grainy tails both sides, 29 bins of 8 px, the same in every frame) times ANG, the angular factor per frame (17 x 72 bins of 5 degrees: the dip fully open and ~170 degrees wide in frames 0-5, filling in to ~0.06 deep by frame 11, deepening again, travelling ~20 degrees a frame). The screen is inline: a lightly blurred white noise held still (clump 0.045 of the four neighbours' noise), so the specks never move and only appear and vanish where the density changes. For a new ring, edit the tables (make.py in the piece writes them from polar.py's fit).",
+  "width": 717,
+  "height": 717,
+  "fps": 10,
+  "loop": 17,
+  "seed": 1,
+  "background": [1, 1, 1],
+  "systems": {
+    "ring": {
+      "type": "shader",
+      "blend": "opaque",
+      "params": {
+        "centre": [358.9, 358.6],
+        "r0": 64,
+        "gain": 1,
+        "clump": 0.045,
+        "seed": 1,
+        "ink": [0.008568, 0.008568, 0.008568],
+        "paper": [0.80695, 0.80695, 0.80695]
+      },
+      "fs": "file:speck-ring/ring.wgsl"
+    }
+  },
+  "post": [],
+  "display": {
+    "tonemap": "none",
+    "dither": 0
+  },
+  "source": [
+    "measured: the ring's ink density by radius and the angular factor per frame, from the gif's 17 frames (the motion of the dip is the gif's, as tables)"
+  ],
+  "recipe": {
+    "family": "dither-1bit",
+    "vibe": ["1-bit & stipple"],
+    "origin": "bot-made",
+    "by": "1-bit-stipple-2",
+    "reference": "arena-5966399",
+    "note": "Density alone draws the form: a tone field thresholded through a fixed noise. Two measurements decided it: the specks hold still (84-99.8 % of ink stays ink frame to frame), and the density splits into a radial profile times an angular factor per frame (polar.py: the rank-one residual is the sampling noise). The grain is a lightly blurred white noise, normalised to 0..1 (clump 0.045: detail 0.882 -> 0.994 against plain white noise).",
+    "verified": "2026-11-09",
+    "metrics": { "overall": 0.977, "region": 0.931, "ink": 0.999, "cover": 0.999, "detail": 0.994, "scale": 0.992, "motion": 0.954, "radial": 1.0, "layout": 0.999, "palette": 0.935, "fg": 0.996, "edges": 1.0, "orientation": 0.963, "colour": 1.0, "grain": 1.0 },
+    "rounds": 6,
+    "derivedFrom": "dither-ring",
+    "capture": { "frames": "0:17" }
+  }
+}

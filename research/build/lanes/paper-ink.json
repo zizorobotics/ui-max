@@ -25,7 +25,7 @@
     "paper & ink"
    ],
    "verdict": "now",
-   "expected": 88.0,
+   "expected": 88,
    "confidence": "high",
    "level": "foundation",
    "what": "Screenshot of a paper figure: in a double-line frame, three thick black rings round a small circle 'S', labelled S+1 to S+3, tiny opposed arrow pairs crossing the borders; a five-line justified Arial caption.",
@@ -56,7 +56,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 66.0,
+   "expected": 66,
    "confidence": "medium",
    "level": "foundation",
    "what": "Roland Kayn's Allotropie score reproduced small: grey pointed spires, each filled with fine horizontal staff lines and black note dots, rise from and hang below a long horizontal rule; rows numbered 1-6 in groups v, x, y, z down the left; a two-line caption below.",
@@ -90,7 +90,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 58.0,
+   "expected": 58,
    "confidence": "medium",
    "level": "foundation",
    "what": "Walt Disney Productions' 1957 hand-lettered chart: about 40 arrows tie boxes (TV, MUSIC, 16mm FILMS, MERCHANDISE LICENSING, PUBLICATIONS, Disneyland, COMIC STRIPS ...) to a central bulb-lit marquee 'CREATIVE TALENT of STUDIO THEATRICAL FILMS', each arrow lettered along its length with its verb phrase; small Mickey, Donald, Pluto and Tinker Bell drawings perch on the boxes; cream paper with faint show-through.",
@@ -126,7 +126,7 @@
     "paper & ink"
    ],
    "verdict": "now",
-   "expected": 88.0,
+   "expected": 88,
    "confidence": "high",
    "level": "foundation",
    "what": "Screenshot of a paper figure 'Perception of a Square': a square 'Object' sends three arrows to a circle 'Brain'; below a rule, the square becomes a fan of rotated copies ringed by curved arrows, 'Past' and 'Present' beneath; a Times caption.",
@@ -138,6 +138,10 @@
     "display flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements"
    ],
    "missing": [],
@@ -157,7 +161,7 @@
     "paper & ink"
    ],
    "verdict": "now",
-   "expected": 88.0,
+   "expected": 88,
    "confidence": "high",
    "level": "foundation",
    "what": "Scan of a printed page: three five-line staves form a large empty triangle, crossing at each corner where small clusters of note heads sit on the overlapping lines; caption '11. Összefonódott ötös hangzat'.",
@@ -189,7 +193,7 @@
     "paper & ink"
    ],
    "verdict": "now",
-   "expected": 87.0,
+   "expected": 87,
    "confidence": "high",
    "level": "foundation",
    "what": "Pen drawing of a score page: a box labelled 'BB' holds twelve black dots; five straight lines in five dash patterns (solid, dotted, dashed, dot-dash, long dash) cross it, each with the same hand-lettered letter at both ends: A, D, F, O, S.",
@@ -201,6 +205,10 @@
     "post: paper (white, light bleed)"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "fan-written"
    ],
    "missing": [],
@@ -220,7 +228,7 @@
     "paper & ink"
    ],
    "verdict": "now",
-   "expected": 86.0,
+   "expected": 86,
    "confidence": "high",
    "level": "foundation",
    "what": "Scan of a 1975 journal page: a line graph of probability of response against time per picture on a log scale, a solid four-point run and a dashed four-point run overlapping side by side, open circle markers; italic margin caption, sans caption below.",
@@ -231,6 +239,10 @@
     "post: paper light or display flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements"
    ],
    "missing": [
@@ -252,7 +264,7 @@
     "paper & ink"
    ],
    "verdict": "now",
-   "expected": 86.0,
+   "expected": 86,
    "confidence": "high",
    "level": "recipe",
    "what": "Pen drawing in a hand-drawn frame: three nested off-centre circles with leader lines to felt-pen capitals, three lines of backslanted handwriting underneath about taste and pretension.",
@@ -263,6 +275,10 @@
     "display flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "taste-rings-hands"
    ],
    "missing": [],
@@ -282,7 +298,7 @@
     "paper & ink"
    ],
    "verdict": "now",
-   "expected": 86.0,
+   "expected": 86,
    "confidence": "high",
    "level": "recipe",
    "what": "Printed diagram of the four elements: a square with a diamond inscribed on its side midpoints; AIR, FIRE, EARTH, WATER at the corners in capitals set diagonally, Hot, Dry, Cold, Fluid (moist) at the midpoints in a bold old-style serif, side labels turned along the edges.",
@@ -301,7 +317,7 @@
    "blocker": null,
    "verdict_file": "research/feasibility/items/arena-670775.json",
    "notes": "This is the calibration easy reference: both recipes were built on it (four-elements 0.918 with Times labels, four-elements-written 0.915 with written labels). A build bot reuses one and spends its time on the labels' weight. Trace (collection): two colours #ffffff / #090909, edges 0.74, strokes ~2.8 px (2.1-4.9), concentric about (200, 192).",
-   "wave": null,
+   "wave": 2,
    "order": 9
   },
   {
@@ -314,7 +330,7 @@
     "paper & ink"
    ],
    "verdict": "now",
-   "expected": 84.0,
+   "expected": 84,
    "confidence": "medium",
    "level": "foundation",
    "what": "Screenshot of two PDF figures: dashed arrows bursting from one point under a zigzag mountain horizon with a yellow spark, and the same burst on a runway in perspective beside a hangar; Times Bold captions.",
@@ -327,6 +343,10 @@
     "display flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "fan-notes",
     "four-elements"
    ],
@@ -347,7 +367,7 @@
     "paper & ink"
    ],
    "verdict": "now",
-   "expected": 84.0,
+   "expected": 84,
    "confidence": "high",
    "level": "foundation",
    "what": "Screenshot of a paper figure: inside a shadowed frame, two tone-pattern trees from N3 through N2 and N1 to eight tone numbers, split by a thick black bar; small Times labels and a justified Arial caption below.",
@@ -359,6 +379,10 @@
     "display flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements"
    ],
    "missing": [],
@@ -378,7 +402,7 @@
     "paper & ink"
    ],
    "verdict": "now",
-   "expected": 84.0,
+   "expected": 84,
    "confidence": "medium",
    "level": "foundation",
    "what": "Cardew's Treatise page 75: one thick line crosses the page; thin horizontal strokes branch off it and jog up or down in right-angled steps, a column of five small rings, a chain link, two circles at the left (one heavy with a diagonal); two empty staves and the page number below.",
@@ -389,6 +413,10 @@
     "post: paper (invert, white, very faint show-through); display: flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements"
    ],
    "missing": [
@@ -410,7 +438,7 @@
     "paper & ink"
    ],
    "verdict": "now",
-   "expected": 82.0,
+   "expected": 82,
    "confidence": "medium",
    "level": "foundation",
    "what": "Screenshot of a PDF figure 'Construction of a Hologram': triple arrows of laser light from both sides, three bars of plane waves, a slab plate fronted by stacked wave arcs, a tiny prism and ring as the scene, Times Bold labels.",
@@ -423,6 +451,10 @@
     "display flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements"
    ],
    "missing": [],
@@ -442,7 +474,7 @@
     "paper & ink"
    ],
    "verdict": "now",
-   "expected": 82.0,
+   "expected": 82,
    "confidence": "medium",
    "level": "foundation",
    "what": "Screenshot of a journal figure: a red wire cube under a blue cone with circled corners wired by leader arrows to four vertex labels and on to a green ring 'Object Label'; below, the same red corners scattered loose and wired the same way.",
@@ -454,6 +486,10 @@
     "display flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements"
    ],
    "missing": [],
@@ -473,7 +509,7 @@
     "paper & ink"
    ],
    "verdict": "now",
-   "expected": 82.0,
+   "expected": 82,
    "confidence": "medium",
    "level": "foundation",
    "what": "Cardew's Treatise page: thin tilted ellipses on a thick ruled line, a tall oval tied by parallel lines to a tilted pair, a grid-filled circle, small boxes and brackets, then ovals growing longer and flatter into one long arc; two empty staves below.",
@@ -486,6 +522,10 @@
     "display: flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements"
    ],
    "missing": [
@@ -508,7 +548,7 @@
     "op & warp"
    ],
    "verdict": "now",
-   "expected": 82.0,
+   "expected": 82,
    "confidence": "medium",
    "level": "foundation",
    "what": "Penrose diagram: a diamond on its tip filled with a curved grid that pinches into all four corners, labelled TIMELIKE INFINITY, SPACELIKE INFINITY, DISTANT FUTURE, DISTANT PAST, DISTANT SPACETIME and 'LIGHTLIKE INFINITY'; a PHOTON RAY arrow climbs at 45 degrees; italic time and space axes outside.",
@@ -520,6 +560,10 @@
     "post: paper (invert, white), slight JPEG softness (blur 0.3); display: flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements"
    ],
    "missing": [
@@ -541,7 +585,7 @@
     "paper & ink"
    ],
    "verdict": "now",
-   "expected": 82.0,
+   "expected": 82,
    "confidence": "medium",
    "level": "foundation",
    "what": "Cardew's Treatise page: under a ruled line numbered 2, 8, 3, two overlapping circles hold a bass clef, two flats and a note; a thick bent line and short staff lines run out of them into open brackets; a shallow arc mid-page, crossing hairlines top right; two empty staves below.",
@@ -553,6 +597,10 @@
     "post: paper (invert, white); display: flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements"
    ],
    "missing": [
@@ -574,7 +622,7 @@
     "paper & ink"
    ],
    "verdict": "now",
-   "expected": 80.0,
+   "expected": 80,
    "confidence": "medium",
    "level": "foundation",
    "what": "Screenshot of a PDF page: a grey square with an ellipse beside an ellipse of tilted dashes, a justified Times paragraph about strobing a wire cube, and two red wire cubes on black spin axes with blue spin arrows, one crisp and one warped.",
@@ -587,6 +635,10 @@
     "display flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements"
    ],
    "missing": [
@@ -608,7 +660,7 @@
     "paper & ink"
    ],
    "verdict": "now",
-   "expected": 80.0,
+   "expected": 80,
    "confidence": "medium",
    "level": "foundation",
    "what": "Scan of a journal figure: a flowchart of flat labelled boxes round a white 3D cube 'hypothesis generator', ripples 'sensed reality' below, a drawn martini glass 'objects explored', and a diagonal 'qualia' arrow leaving top right; a serif caption.",
@@ -620,6 +672,10 @@
     "post: paper (low fibre; a light scan) or display flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements"
    ],
    "missing": [
@@ -642,7 +698,7 @@
     "op & warp"
    ],
    "verdict": "now",
-   "expected": 80.0,
+   "expected": 80,
    "confidence": "medium",
    "level": "foundation",
    "what": "Cardew's Treatise page 42: dozens of parallel lines enter from the left in a rounded tip, pass a vertical bar with three small boxes, then swell into a wide flare around one thick line; two empty staves and the page number below, on cream paper.",
@@ -655,6 +711,10 @@
     "display: flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements"
    ],
    "missing": [
@@ -677,7 +737,7 @@
     "flat editorial"
    ],
    "verdict": "now",
-   "expected": 80.0,
+   "expected": 80,
    "confidence": "medium",
    "level": "foundation",
    "what": "Book cover: about 30 thin black arrows, straight and curved, crossing each other in every direction over burnt-orange speckled paper; one dashed curve, a vertical line with a small bump, two arrows ending in tiny loops; no words.",
@@ -710,7 +770,7 @@
     "paper & ink"
    ],
    "verdict": "now",
-   "expected": 80.0,
+   "expected": 80,
    "confidence": "medium",
    "level": "foundation",
    "what": "Photo of Cardew's Treatise page 17: a bundle of four parallel lines bends up from lower left, runs right with staggered ends and a sharp hook, and arches over a circle; staggered short rules around it, a faint grey diamond showing through the paper; two empty staves and the page number.",
@@ -722,6 +782,10 @@
     "post: paper (invert, grey tone ~#d8d6d0, light: { angle, amount } for the photographed falloff, fibre); display: flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements"
    ],
    "missing": [
@@ -744,7 +808,7 @@
     "1-bit & stipple"
    ],
    "verdict": "close",
-   "expected": 76.0,
+   "expected": 76,
    "confidence": "medium",
    "level": "foundation",
    "what": "Scan of a 1975 journal page: 'The Visual Field for Both Eyes', a polar chart of rings 10-90 and spokes every 10 degrees inside a dashed oval, grey stipple on both flanks, the shared centre white; italic margin note, sans caption, running head.",
@@ -756,6 +820,10 @@
     "post: paper light (a clean scan) or display flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "fan-notes",
     "four-elements"
    ],
@@ -779,7 +847,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 76.0,
+   "expected": 76,
    "confidence": "medium",
    "level": "foundation",
    "what": "Patent drawing FIG. 39 of US 6,938,209 B2: a square crossed by dashed arrowed axes Still-Active and Rhythm-Melody holding ten overlapping freehand outlines around groups of adjectives, reference numerals with leader lines, the patent header turned 90 degrees.",
@@ -791,6 +859,10 @@
     "post: paper light (a clean black scan) or threshold"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements-written"
    ],
    "missing": [
@@ -812,7 +884,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 76.0,
+   "expected": 76,
    "confidence": "medium",
    "level": "foundation",
    "what": "Small scan (350x237) of a Cage score on graph paper: two systems of about twenty-five thin horizontal bars of different lengths, each opened by a short vertical tick, stepping down the rows; tiny handwritten marks below them, a column of letters at the left, one tall vertical line.",
@@ -824,6 +896,10 @@
     "post: paper (grey-white photocopy, slight blur)"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "fan-notes"
    ],
    "missing": [
@@ -846,7 +922,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 74.0,
+   "expected": 74,
    "confidence": "medium",
    "level": "foundation",
    "what": "Archizoom's No-Stop City typewriter drawing (1970): rows of typed short dashes, dots and tiny circles run edge to edge on grey-white paper, with small boxed grid codes at even steps; about 30 thick black S-curves and hooks lie loose on top.",
@@ -879,7 +955,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 72.0,
+   "expected": 72,
    "confidence": "medium",
    "level": "foundation",
    "what": "Scanned 1-bit book figure: a wire egg-shaped torus, solid in front and dashed behind, arrowed loops through a centre dot 'Beginning/End', a dot 'Here & Now', a key 'Time' / 'Space'.",
@@ -892,6 +968,10 @@
     "display flat, tonemap none, dither 0"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements",
     "four-elements-written"
    ],
@@ -916,7 +996,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 72.0,
+   "expected": 72,
    "confidence": "medium",
    "level": "foundation",
    "what": "Klaus Huber's 'Ascensus' as one circle like a moon map: small rings, starbursts, hatched strokes and dotted wandering lines inside; three instrument rules stop at the rim lettered A and D; a dashed arc B and a dash-dot line C cross it; a German caption below.",
@@ -928,6 +1008,10 @@
     "post: paper (invert, warm white, light fibre); display: flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements-written"
    ],
    "missing": [
@@ -950,7 +1034,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 72.0,
+   "expected": 72,
    "confidence": "medium",
    "level": "foundation",
    "what": "Small printed diagram: twelve italic capitals (A, B, C, E, L, M, N, O, R, S, U, X) scattered down a tall page, joined by about thirty thin curved lines that loop and cross, each with one open arrowhead partway along.",
@@ -962,6 +1046,10 @@
     "post: paper (invert, white); display: flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements"
    ],
    "missing": [
@@ -984,7 +1072,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 70.0,
+   "expected": 70,
    "confidence": "medium",
    "level": "foundation",
    "what": "Scan of a 1960 technical figure 'Organization of the Mark I Perceptron': two dotted plates in perspective, loose crossing wires through a column of small circles to eight staggered 1/0 boxes R1-R8, braces and dimension brackets lettered with a Leroy guide.",
@@ -997,6 +1085,10 @@
     "post: paper (light fibre, grey ink of a 1960 print)"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements-written",
     "fan-written"
    ],
@@ -1019,7 +1111,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 70.0,
+   "expected": 70,
    "confidence": "medium",
    "level": "foundation",
    "what": "Small scan (320x240) of a Cage score page: two systems of eight numbered lanes, long thin wedges pointing left or right each tagged with a tiny handwritten abbreviation, hatched blocks in lane 8, a vertical line at the top right.",
@@ -1032,6 +1124,10 @@
     "post: paper (grey-white, light bleed)"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "fan-written"
    ],
    "missing": [
@@ -1054,7 +1150,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 70.0,
+   "expected": 70,
    "confidence": "medium",
    "level": "foundation",
    "what": "Pen drawing of a score page: beside the label 'AY', two treble and two bass clefs on short staves joined by double-headed arrows, then dozens of small rectangles lying flat or standing up, overlapping in one block, each holding a handwritten digit.",
@@ -1066,6 +1162,10 @@
     "post: paper (white, light bleed)"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "fan-written"
    ],
    "missing": [
@@ -1087,7 +1187,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 70.0,
+   "expected": 70,
    "confidence": "medium",
    "level": "foundation",
    "what": "Scan of a printed score page (Cage, Ryoanji, percussion): 'RYOANJI' and 'JOHN CAGE' at the top, about twenty single-line staves each filled with evenly spaced small notes and rests, bar lines at uneven places with tiny numbers above them.",
@@ -1099,6 +1199,10 @@
     "post: paper (white, light) or display flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "fan-notes"
    ],
    "missing": [
@@ -1122,7 +1226,7 @@
     "op & warp"
    ],
    "verdict": "close",
-   "expected": 70.0,
+   "expected": 70,
    "confidence": "medium",
    "level": "foundation",
    "what": "Printed score page 18: a frequency scale 100-1300 up the left and time marks below; rows of thin black horizontal spindles and wedges crowd the upper half and thin out to a few long needles lower right; faint grey show-through.",
@@ -1135,6 +1239,10 @@
     "display: flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements"
    ],
    "missing": [
@@ -1158,7 +1266,7 @@
     "op & warp"
    ],
    "verdict": "close",
-   "expected": 70.0,
+   "expected": 70,
    "confidence": "medium",
    "level": "foundation",
    "what": "Framed hand-drawn chart on graph paper: nine vertical columns of a dozen thin coloured lines, every row numbered in tiny ink; small squares in a rainbow cycle step in and out along each column, tracing chains of lenses and diamonds with pale tints inside and stacking into rainbow bars where paths cross; an eight-colour key top right.",
@@ -1191,7 +1299,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 69.0,
+   "expected": 69,
    "confidence": "high",
    "level": "recipe",
    "what": "Scan of a printed score page (Cage, Imaginary Landscape No. 3): four blocks of percussion staves under the lettered title and signature, hundreds of straight black hairlines running from one point beside the title to note heads in every block.",
@@ -1211,7 +1319,7 @@
    "blocker": "notation content: rhythms are picked unless transcribed",
    "verdict_file": "research/feasibility/items/arena-195587.json",
    "notes": "Judged from the calibration record, not by re-reading its trace. The calibration reference for paper & ink: measured 66 (fan-notes) and 69 (fan-written, 0.913, region 0.793) by eye. A build bot should re-run fan-written and spend its time only on transcription if anything.",
-   "wave": null,
+   "wave": 2,
    "order": 36
   },
   {
@@ -1225,7 +1333,7 @@
     "type as matter"
    ],
    "verdict": "close",
-   "expected": 68.0,
+   "expected": 68,
    "confidence": "medium",
    "level": "foundation",
    "what": "Microfilm scan of an 1873 newspaper column under 'CHINA, GLASSWARE, &c.': one sentence runs down the page with every phrase printed five times in centred bold capitals, short rules between groups, slivers of neighbouring columns at both edges.",
@@ -1262,7 +1370,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 68.0,
+   "expected": 68,
    "confidence": "medium",
    "level": "foundation",
    "what": "Stegall's graphic score Dappled Fields (1967): black and outlined squares, circles and triangles in many sizes, spiky ink starbursts along the top and right, rows of squiggles with arrow ends in the centre, thick diagonal bars and small zigzag clusters, with a small-caps caption.",
@@ -1275,6 +1383,10 @@
     "glyphs: the caption in a serif small-caps stand-in plus italic title; display: flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "kunst-tunnels"
    ],
    "missing": [
@@ -1298,7 +1410,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 68.0,
+   "expected": 68,
    "confidence": "medium",
    "level": "foundation",
    "what": "Scanned sheet: a key at left swaps six chess pieces for black shapes (dot, triangle, square, an L called 'Rangle', star, cross) plus special symbols; at right 'The Evolution of Chess Notation' sets one 1900 game in four columns, descriptive, algebraic, figurine and geometric, over three small boards.",
@@ -1310,6 +1422,10 @@
     "post: a light copyGeneration or grain for the scan's softness; display: flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "talk-normal"
    ],
    "missing": [
@@ -1332,7 +1448,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 66.0,
+   "expected": 66,
    "confidence": "medium",
    "level": "foundation",
    "what": "Scan of a printed cosmology diagram on cream paper: a thick spiral of octaves ticked like a ruler, split by a vertical 'INERTIA LINE' with dots at each crossing, plus-minus signs growing outward, an inset spiral of the inner octaves, lettered text boxes above and below, a serif caption.",
@@ -1345,6 +1461,10 @@
     "post: paper (cream tone, age 0.3, fibre)"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements"
    ],
    "missing": [
@@ -1368,7 +1488,7 @@
     "type as matter"
    ],
    "verdict": "close",
-   "expected": 66.0,
+   "expected": 66,
    "confidence": "medium",
    "level": "foundation",
    "what": "Microfilm scan of an 1873 newspaper front page: under the masthead 'THE BROOKLYN DAILY EAGLE.' eight columns each open with the same ice cream 'DISSOLUTION.' notice, then repeat one word about 140 times to the foot.",
@@ -1404,7 +1524,7 @@
     "op & warp"
    ],
    "verdict": "close",
-   "expected": 66.0,
+   "expected": 66,
    "confidence": "medium",
    "level": "foundation",
    "what": "Small photo of a hand-drawn chart on graph paper: eight circled row numbers at left, each row's crossing diagonals drawn alone in black beside them; the wide middle a dense diamond lattice of green, blue, violet, red, orange and yellow diagonals; handwritten colour and angle labels down the right.",
@@ -1437,7 +1557,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 64.0,
+   "expected": 64,
    "confidence": "medium",
    "level": "foundation",
    "what": "Screenshot of a journal page: a clip-art striped cat seen from behind looks up a triangle of dashed rows ('Texture Gradient') to a ground line A-D with a mouse at C, the line also the x-axis of a rising V_Min curve; margin line numbers and a Times caption.",
@@ -1449,6 +1569,10 @@
     "display flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements"
    ],
    "missing": [
@@ -1470,7 +1594,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 64.0,
+   "expected": 64,
    "confidence": "low",
    "level": "foundation",
    "what": "Typewritten physics diagram: A, one gridded sheet in oblique view with two funnels (BLACK HOLE, WHITE HOLE) joined underneath by a U-shaped ribbed tube (WORMHOLE); B, three stacked sheets (OUR UNIVERSE, two PARALLEL UNIVERSE) whose funnels are joined by short straight tubes; a tiny ship top left; typed captions and a bold paragraph below.",
@@ -1483,6 +1607,10 @@
     "post: paper (invert, white, light toner grain); display: flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements"
    ],
    "missing": [
@@ -1505,7 +1633,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 64.0,
+   "expected": 64,
    "confidence": "low",
    "level": "foundation",
    "what": "Holger Lippmann's DRAW2: thousands of thin looping lines fill a rectangle on white and spill past its edges, coloured in landscape bands: maroon and navy at the top, a white streak, a pale lilac band, olive, ochre and yellow below, red tangles at left; a small grey credit line under it.",
@@ -1538,7 +1666,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 64.0,
+   "expected": 64,
    "confidence": "low",
    "level": "foundation",
    "what": "Holger Lippmann's DRAW2 (a storm source): big dark slate-grey loops as clouds at top left over a pale sky of sparse lines where white shows through, a black-green band with a red edge at left, an olive field of dense loops below; grey credit line under it.",
@@ -1570,7 +1698,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 64.0,
+   "expected": 64,
    "confidence": "medium",
    "level": "foundation",
    "what": "Print on cream paper of a John Cage score: two blocks of six rows, each row three ruled boxes split by dashed lines into 5, 7 and 5 beats; tiny coloured sketches of birds, trees, hills and a hand sit in the boxes, dynamics such as ppp and mf below, small numbers above; a pencilled inscription lower right.",
@@ -1583,6 +1711,10 @@
     "post: paper (invert with three inks for black plus the colours, cream tone, faint fibre); display: flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "fan-written"
    ],
    "missing": [
@@ -1605,7 +1737,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "medium",
    "level": "foundation",
    "what": "Screenshot of a PDF figure: a cardioid of small hollow dots, the same over a halftone skull on a square grid, three thick head profiles stretched step by step with arrows, a Times Bold caption.",
@@ -1617,6 +1749,10 @@
     "display flat (a screen render: no paper, no grain)"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements"
    ],
    "missing": [
@@ -1639,7 +1775,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "medium",
    "level": "foundation",
    "what": "Book-page scan: a hexagram inside a dotted circle with dashed sub-triangles and dotted inner ellipses, small serif capitals set along every line and arc (some upside down), a three-line title below, and the reverse page's text showing through.",
@@ -1652,6 +1788,10 @@
     "display: flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements-written"
    ],
    "missing": [
@@ -1676,7 +1816,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "medium",
    "level": "foundation",
    "what": "Printed form chart PERSONAE (1990): a 0-1380 scale over three lanes SOLO VL / ENSEMBLE / TAPE, numbered section boxes split into thin sub-boxes, and solid, dashed and dash-dot lines projecting box corners from one lane to a stretched or squeezed copy in another.",
@@ -1689,6 +1829,10 @@
     "display: flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements"
    ],
    "missing": [
@@ -1711,7 +1855,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "medium",
    "level": "foundation",
    "what": "Archizoom's No-Stop City plan: an even grid of small circles (every fourth black) edge to edge, tables ringed by chairs, boxes and spoked wheels at loose angles, screened grey wall bands ending in crossed boxes, and a braided river with islands crossing everything and fraying into a delta at left.",
@@ -1725,6 +1869,10 @@
     "display: flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "telescope-copy"
    ],
    "missing": [
@@ -1747,7 +1895,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "low",
    "level": "foundation",
    "what": "Holger Lippmann's DRAW2 (another source): thousands of looping lines on white form a plum sky with tight white cloud scribbles, a pale lilac band, and a yellow-olive field of wide loose loops with knotted red tangles at left; loops spill past the rectangle.",
@@ -1779,7 +1927,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "low",
    "level": "foundation",
    "what": "Screenshot of a journal proof page: hollow-dot cardioids, one over a halftone skull, three thick head profiles joined by arrows, a horizon of peaks with radiating arrows, two justified Times columns, margin line numbers 331-358 and a faint diagonal watermark.",
@@ -1791,6 +1939,10 @@
     "display flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements"
    ],
    "missing": [
@@ -1815,7 +1967,7 @@
     "type as matter"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "low",
    "level": "foundation",
    "what": "Screenshot of an 1873 newspaper front page (top half): masthead, dateline, seven columns of ads where shop lines repeat two to five times stepping sideways into diagonal staircases ('FINE CHINA,', 'FURMAN T. NUTT', '300 FULTON ST.', 'DIFFERENT'), 'PIANOS' and '$5 to $20' built from small letters; dense body-text ads on the left.",
@@ -1851,7 +2003,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "low",
    "level": "foundation",
    "what": "Graph-paper sketch with a printed caption (Xenakis, Pithoprakta bars 52-59): hundreds of short straight pen lines at many slopes cross in one band that swells and pinches, handwritten labels down the left, 'ΠΙΘΟΠΡΑΚΤΑ' at the top, a circled 'α=35°'.",
@@ -1874,7 +2026,7 @@
    "blocker": "hundreds of specific crossing segments: the process is right, the drawing can only be matched statistically",
    "verdict_file": "research/feasibility/items/arena-195585.json",
    "notes": "Existing trace (calibration 'hard'): monochrome, strokes median 2.27 px but p10 0.73 (the hairlines), straight share 0.45 (grid plus segments), orientation peaks at 0° and 90° from the grid. Measure the band's top and bottom per grid column first; it is the envelope the eye reads. Graph grid is grey and lighter than the ink.",
-   "wave": null,
+   "wave": 2,
    "order": 55
   },
   {
@@ -1887,7 +2039,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "medium",
    "level": "foundation",
    "what": "Photocopied graphic score: about 85 small numbered shapes (rectangles and triangles part-filled black, parallelograms, dot pairs, rings with tails) in loose rings around a centre dot, inside a thin frame, signed lower right.",
@@ -1901,6 +2053,10 @@
     "display: flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements"
    ],
    "missing": [
@@ -1925,7 +2081,7 @@
     "1-bit & stipple"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "medium",
    "level": "foundation",
    "what": "Printed score page: three treble-and-bass systems timed 6\", 5\"25\" and 1\"10\"60\"; stippled blots, cross-hatch clusters, dotted ovals, a pasted strip of graph paper with a jagged trace and a black maze square sit on the staves; the middle system holds one small oval.",
@@ -1940,6 +2096,10 @@
     "display: flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "fan-notes"
    ],
    "missing": [
@@ -1962,7 +2122,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "low",
    "level": "foundation",
    "what": "Cardew's Treatise page 183: dozens of clefs, flats and naturals ride nested arcs rippling from black dots, a fan of bent parallel lines, a coil and a hanging chain, around one thick ruled line; two empty staves and the page number below.",
@@ -1975,6 +2135,10 @@
     "post: paper (invert, white); display: flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "fan-notes"
    ],
    "missing": [
@@ -1997,7 +2161,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "low",
    "level": "foundation",
    "what": "Photo of a brush painting: a tall white sheet covered edge to edge with black marks, flat chisel wedges, hooked hairlines and about 30 grey bands of short parallel ribs like stretched springs, scattered at every angle with no centre.",
@@ -2027,7 +2191,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 56.0,
+   "expected": 56,
    "confidence": "low",
    "level": "foundation",
    "what": "Scan of a hand-lettered table (Cage's preparations): a vertical staff of tones down the left edge with 16va / 8va braces, columns MATERIAL, STRINGS LEFT TO RIGHT and DISTANCE FROM DAMPER listing SCREW, MED. BOLT, FURNITURE BOLT, RUBBER, PLASTIC, ERASER key by key, a tone column at the right, '*MEASURE FROM BRIDGE.' at the foot.",
@@ -2039,6 +2203,10 @@
     "post: paper (white, photocopy grey, slight bleed)"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "taste-rings-hands",
     "fan-written"
    ],
@@ -2065,7 +2233,7 @@
     "flat editorial"
    ],
    "verdict": "partly",
-   "expected": 55.0,
+   "expected": 55,
    "confidence": "low",
    "level": "foundation",
    "what": "Poster: a grey crayon line strings 'less 少', 'is', 'more 多', 'more or less' with specks, one big dot, a scatter of dots and a scribbled solid disc around a typeset gallery poster (a pale grooved painting with a red loop), a small teal painting and a card with a pen Venn diagram.",
@@ -2078,6 +2246,10 @@
     "post: paper light (off-white, no bleed); display: flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "taste-rings-hands",
     "talk-normal"
    ],
@@ -2102,7 +2274,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 54.0,
+   "expected": 54,
    "confidence": "medium",
    "level": "foundation",
    "what": "Close-up of an 1873 newspaper ad 'CANDIES AND ICE CREAM.': blocks of identical lines split by short rules, the address five times, Court Street five, 'FRENCH BROKEN CANDY' three, 'PURE MIXED CANDY' two, 'A 5 LB. BOX PURE MIXED CANDY' ten.",
@@ -2136,7 +2308,7 @@
     "op & warp"
    ],
    "verdict": "partly",
-   "expected": 54.0,
+   "expected": 54,
    "confidence": "low",
    "level": "foundation",
    "what": "Pen sketch for a pavilion (Xenakis, 'Diatope de Beaubourg 11-1-1977'): a thick curved roof outline with a pointed peak over fans of thin curved lines dotted with points, a warped crosshatched net and a hatched plane, rows of tiny people at the base, handwriting bottom left.",
@@ -2149,6 +2321,10 @@
     "post: paper (white, grey pencil guidelines at low opacity)"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "fan-notes"
    ],
    "missing": [
@@ -2172,7 +2348,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 54.0,
+   "expected": 54,
    "confidence": "medium",
    "level": "foundation",
    "what": "Printed score sheet 'SCORE FOR TWO POINTS IN SPACE': a grand staff running off the page, a coastline map with piers and a clock dial marked 0 to 55 overlap; vertical lines drop from times along the top (0'00 to 7'25) to red-numbered points joined by straight lines.",
@@ -2185,6 +2361,10 @@
     "post: paper (white, very light) or display flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "fan-notes"
    ],
    "missing": [
@@ -2206,7 +2386,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 52.0,
+   "expected": 52,
    "confidence": "medium",
    "level": "foundation",
    "what": "Screenshot of a journal page: panels t1 and t2, each a yellow photo cut-out of a leaping cheetah over a grey circuit of two funnel 'Detectors', a delay box, a junction X and spiky bursts; italic running head, a cut-off text line at the foot.",
@@ -2219,6 +2399,10 @@
     "display flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "four-elements"
    ],
    "missing": [
@@ -2241,7 +2425,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 52.0,
+   "expected": 52,
    "confidence": "medium",
    "level": "foundation",
    "what": "Close-up of an 1873 newspaper ad: the rule-boxed heading 'CARPETING.', a drop-cap 'NEW', then 'SPRING AND SUMMER' three times in centred Antique capitals with short rules between, and 'FABRICS.' to close.",
@@ -2276,7 +2460,7 @@
     "type as matter"
    ],
    "verdict": "partly",
-   "expected": 52.0,
+   "expected": 52,
    "confidence": "medium",
    "level": "foundation",
    "what": "Close-up of an 1873 newspaper ad: under the rule-boxed heading 'STEEL PENS.' and a drop-cap 'SPENCERIAN', 'DOUBLE ELASTIC' six times over 'STEEL PENS.' six times with no space between lines, short rules between; a railroad bond notice above, neighbouring columns cropped at both edges.",
@@ -2310,7 +2494,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 52.0,
+   "expected": 52,
    "confidence": "medium",
    "level": "foundation",
    "what": "Scan of a printed score page: a horizontal strip of chords, beams and staff fragments crosses the middle; about ten thin looping curves sweep around it, swelling into black wedges and four-pointed black knots at the turns; dashed lines drop to stray notes above and below.",
@@ -2323,6 +2507,10 @@
     "post: threshold or paper (black on white, hard)"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "fan-notes"
    ],
    "missing": [
@@ -2347,7 +2535,7 @@
     "colour bloom"
    ],
    "verdict": "partly",
-   "expected": 52.0,
+   "expected": 52,
    "confidence": "low",
    "level": "inline",
    "what": "Mixed-media collage: a cream sheet stained with grey, black, teal and rust washes, netted by straight cream paper strips and black hairlines, with black cut-paper coastlines laid on top and running past the sheet's edges onto the white ground.",
@@ -2384,7 +2572,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 50.0,
+   "expected": 50,
    "confidence": "medium",
    "level": "foundation",
    "what": "Scan of a small printed bookshop ad: 'Middle Earth' in blackletter over a funky 'BOOkS', a round pen drawing of a branching tree with 'SYSTEMS' and 'CHILDRENS' arched round it, 'ARTS' stacked and 'ALTERNATiVES' angled beside it, 'OPEN TIL MIDNIGHT 7 DAYS/wk.' along the bottom; other-side text shows through.",
@@ -2422,7 +2610,7 @@
     "type as matter"
    ],
    "verdict": "partly",
-   "expected": 50.0,
+   "expected": 50,
    "confidence": "medium",
    "level": "foundation",
    "what": "Close-up of an 1873 newspaper ad: a drop-cap 'WHAT CAN BE HAD AT', 'E. LEWIS'S DRY GOODS STORE,' fifteen times in heavy slab capitals stacked into a black brick, the address, 'SO WELL KNOWN TO ALL BROOKLYN LADIES.' five times; worn letters differ copy to copy.",
@@ -2455,7 +2643,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 50.0,
+   "expected": 50,
    "confidence": "low",
    "level": "foundation",
    "what": "A video frame (480x360, pillarboxed) of a square painting: a grey band outlined in ochre folds back and forth down a cream canvas, black strokes, wedges and dots run along each fold, ochre bars and grey shards float at the edges, pale lilac inside the band.",
@@ -2467,6 +2655,10 @@
     "shape: black pillarbox bars; post: paper (cream tone, fibre), slight blur and JPEG softness"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "kunst-tunnels"
    ],
    "missing": [
@@ -2489,7 +2681,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 50.0,
+   "expected": 50,
    "confidence": "low",
    "level": "foundation",
    "what": "Dense pencil drawing: ruled rectangles, arcs and hatched blocks fill a white sheet, crossed by straight lines converging on black hub dots, hundreds of tiny open squares and circles in every gap, fingerprint-like whorl clusters at left and right, a branching scribble at the bottom.",
@@ -2502,6 +2694,10 @@
     "display: flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "fan-notes"
    ],
    "missing": [
@@ -2526,7 +2722,7 @@
     "flat editorial"
    ],
    "verdict": "partly",
-   "expected": 48.0,
+   "expected": 48,
    "confidence": "low",
    "level": "foundation",
    "what": "Photo of an open book spread on grey, pages 104-105 'Carattere musicale bodoniano': Bodoni music signs (clefs, accidentals, notes, flags, rests, dynamics, ornaments, braces, a double staff) each alone in a grid cell over a tiny grey Italian name.",
@@ -2539,6 +2735,10 @@
     "post: paper with light (a photographed sheet), slight blur"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "kunst-tunnels",
     "fan-written"
    ],
@@ -2563,7 +2763,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 48.0,
+   "expected": 48,
    "confidence": "medium",
    "level": "foundation",
    "what": "Scan of a printed score page on cream paper: six blocks lettered N, G, K, M, B, each its own notation: a page-wide grand staff of scattered notes, zigzags strung through looped note groups, giant clefs over a column of boxes, tangled wavy lines over a staff, a dense chromatic cluster.",
@@ -2575,6 +2775,10 @@
     "post: paper (cream tone, light fibre)"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "fan-notes",
     "fan-written"
    ],
@@ -2599,7 +2803,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 47.0,
+   "expected": 47,
    "confidence": "low",
    "level": "foundation",
    "what": "Scan of a hand-drawn demoscene vote sheet: a hatched wildstyle logo fills the top half; below, marker-lettered categories (GROUPS, demos, coders, MAGS ...) with blank lines 1 to 3, 'BEST OF THE BEST!' sideways, 'WORST LAMER' upside down, and contact addresses running round all four edges.",
@@ -2634,7 +2838,7 @@
     "type as matter"
    ],
    "verdict": "partly",
-   "expected": 45.0,
+   "expected": 45,
    "confidence": "low",
    "level": "foundation",
    "what": "Two stacked ink drawings: on the tall upper sheet hundreds of tiny handwritten notes tilted along sweeping arcs under looping bundles of thin lines; on the lower sheet thin red lines fan from hatched cocoons speared by arrows to a curve of notes.",
@@ -2647,6 +2851,10 @@
     "display: flat"
    ],
    "start_from": [
+    "four-elements-bookman",
+    "graph-glissandi",
+    "figure-screenshot",
+    "trimmed-staves",
     "taste-rings-hands"
    ],
    "missing": [
@@ -2670,7 +2878,7 @@
     "colour bloom"
    ],
    "verdict": "partly",
-   "expected": 45.0,
+   "expected": 45,
    "confidence": "low",
    "level": "inline",
    "what": "Photograph of an open score on a music stand: Dick Higgins' 'Clouds for Piano', nine grand-staff systems holding only scattered dynamics, printed over a full-bleed photo of blue sky and white clouds, in front of a grey wall.",
@@ -2706,7 +2914,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 45.0,
+   "expected": 45,
    "confidence": "low",
    "level": "foundation",
    "what": "Scanned letter on demoscene stationery: the crackle-textured 'Scoopex' logo runs sideways up the whole left margin under a ram skull with curled horns; top right a tilted 'KARPOW' rubber stamp with a pencilled date; about 25 lines of grey pencil handwriting ('Hi Risk!'); a fold across the middle.",
@@ -2743,7 +2951,7 @@
     "type as matter"
    ],
    "verdict": "partly",
-   "expected": 40.0,
+   "expected": 40,
    "confidence": "low",
    "level": "foundation",
    "what": "Scanned black-ink sticker: graffiti bubble letters of a group name tumble toward the bottom left, the rear letter shaded with horizontal hatching, the lead letter hitting the ground in a starburst; handwritten 'there's NO medicine against!' top left, 'TM' top right, a 'STYLE BY' credit bottom right.",
@@ -2779,7 +2987,7 @@
     "1-bit & stipple"
    ],
    "verdict": "partly",
-   "expected": 40.0,
+   "expected": 40,
    "confidence": "low",
    "level": "foundation",
    "what": "Scan of a photocopied ink drawing: an unfolded disk-sleeve template with flaps and fold lines, stippled hand lettering 'Leming' and 'NIPSON/FATUM', an eye in a splash of black ink, an upside-down hanging figure, hand-lettered margin slogans and an address set upside down and sideways.",
@@ -2815,7 +3023,7 @@
     "dust & smoke"
    ],
    "verdict": "partly",
-   "expected": 38.0,
+   "expected": 38,
    "confidence": "low",
    "level": "inline",
    "what": "Macro footage, greyscale, 48 frames at 40 ms: a lens racks from full blur into focus on a white grained surface strewn with hair-fine black marks that branch like trees and spread in radial bursts around bare white centres, with shallow focus keeping the edges soft.",
@@ -2851,7 +3059,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 35.0,
+   "expected": 35,
    "confidence": "low",
    "level": "foundation",
    "what": "Scanned demoscene sticker, black on fluorescent magenta: 'Hardline' twice in chiselled gothic letters, top left and bottom right; between them a long-nosed wizard in a floppy hat sprawls on the ground and points a wand whose trail of stars ends at the second logo; thick black border.",
@@ -2887,7 +3095,7 @@
     "type as matter"
    ],
    "verdict": "not-yet",
-   "expected": 30.0,
+   "expected": 30,
    "confidence": "medium",
    "level": "foundation",
    "what": "Scan of an ink-drawn disk sleeve net: on top, wildstyle graffiti letters over a skyscraper skyline and a subway train tagged PIXELPUNK and SALVA MEA; below, upside down, a dripping graffiti piece with a NEW YORK TOKYO banner; the scene runs onto the flaps; 'CUTTING PATH!' and 'FOLD' handwritten outside.",
@@ -2910,6 +3118,88 @@
    "notes": "Only the net, the fold marks and the ruled parts of the skyline are process; everything that reads is drawing. Solid black covers ~40% of the lower panel: get those masses right before any letter detail if a bot attempts it.",
    "wave": null,
    "order": 84
+  }
+ ],
+ "wave2": [
+  "arena-670775",
+  "arena-195587",
+  "arena-195585"
+ ],
+ "shifts": [
+  {
+   "shift": 1,
+   "bot": "paper-ink-1",
+   "report": "research/build/reports/paper-ink-1.md",
+   "references": [
+    {
+     "id": "arena-1205181",
+     "by_eye": 90,
+     "expected": 88,
+     "compare": 0.958
+    },
+    {
+     "id": "arena-2226792",
+     "by_eye": 76,
+     "expected": 66,
+     "compare": 0.932
+    },
+    {
+     "id": "arena-6854185",
+     "by_eye": 60,
+     "expected": 58,
+     "compare": 0.915
+    }
+   ],
+   "templates": [
+    "figure-screenshot",
+    "trimmed-staves"
+   ],
+   "plugins": [],
+   "notes": [
+    "library/notes/passes/blur.md",
+    "library/notes/generators/text.md"
+   ],
+   "lessons": "Handwriting captured from the picture itself (tools/hand.py find, capture, hand.mjs check) and every word written with it; lettering and labels as strokes text on boxes measured with boxes.py, never a handwriting font; coverage white on black, then paper. Templates taste-rings-hands, fan-written, four-elements-written, trimmed-staves, figure-screenshot."
+  },
+  {
+   "shift": 2,
+   "bot": "paper-ink-2",
+   "report": "research/build/reports/paper-ink-2.md",
+   "references": [
+    {
+     "id": "arena-195585",
+     "by_eye": 62,
+     "expected": 60,
+     "compare": 0.84,
+     "label": "crossing glissando lines found as straight segments (a line-filter bank, grown along each line), the knots they cannot split filled by a seeded cloud thrown where the scan still holds ink"
+    },
+    {
+     "id": "arena-195587",
+     "by_eye": 70,
+     "expected": 69,
+     "compare": 0.916,
+     "label": "the fan re-fitted to the photograph: each ray's angle searched for the line of most excess ink, its end where that ink stops"
+    },
+    {
+     "id": "arena-670775",
+     "by_eye": 90,
+     "expected": 86,
+     "compare": 0.944,
+     "label": "the labels set in Bookman Old Style, the print's own old-style face, on the measured turned boxes; the pen thinned for paper's spread"
+    }
+   ],
+   "templates": [
+    "four-elements-bookman",
+    "graph-glissandi"
+   ],
+   "plugins": [],
+   "notes": [
+    "library/notes/systems/strokes.md (a mesh of crossing straight lines is not a skeleton)",
+    "library/notes/generators/rays.md",
+    "library/notes/templates/four-elements.md",
+    "library/notes/passes/paper.md (paper widens a pen by about 1 px)"
+   ],
+   "lessons": "four-elements-bookman: set type in the print's own face (Bookman Old Style regular; Bold is far too heavy) on the measured turned boxes. graph-glissandi: the deficit fill, the lane's move for dense drawings: find what can be found (a line-filter bank, segments grown along their line), then a seeded cloud only where the scan still holds ink the found geometry does not, calibrated on a render. fan-written's rays re-fitted ray by ray to the photograph (refit.py). paper widens a pen by about 1 px; measure a region's ink before a spot's cross-section. A mesh of crossing straight lines is not a skeleton for tools/trace.py."
   }
  ]
 }

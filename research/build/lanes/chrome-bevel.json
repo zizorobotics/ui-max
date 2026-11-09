@@ -25,7 +25,7 @@
     "noir line"
    ],
    "verdict": "close",
-   "expected": 76.0,
+   "expected": 76,
    "confidence": "medium",
    "level": "foundation",
    "what": "Demoscene pixel logo (1280x960, mostly empty dark navy): a small ring of seven violet crystal shards pointing outward, each casting a soft shadow, above UNDERGROUND and LABEL in thin white condensed capitals split by a hairline that fades at both ends.",
@@ -61,7 +61,7 @@
     "pixel craft"
    ],
    "verdict": "partly",
-   "expected": 52.0,
+   "expected": 52,
    "confidence": "low",
    "level": "foundation",
    "what": "Demoscene pixel logo (724x566, 2 px art pixels, 16 colours): SCOOPEX in thick extruded flared-serif letters on black, cream faces shaded with a fine checker dither and teal-grey sides, each letter tipped to its own angle and overlapping the next in one long low row; a tiny M. bottom right.",
@@ -98,7 +98,7 @@
     "pixel craft"
    ],
    "verdict": "partly",
-   "expected": 52.0,
+   "expected": 52,
    "confidence": "low",
    "level": "inline",
    "what": "Demoscene pixel logo (704x556, 2 px art pixels, 29 colours): a tilted checkerboard of brown granite and blue marble tiles floats in a starfield with a blue nebula and three planets; translucent ice-blue block letters D, A, N, E stand on it with small cubes between them, the N lying on its side.",
@@ -112,6 +112,7 @@
     "display flat"
    ],
    "start_from": [
+    "shard-ring",
     "tipped-letters",
     "interference"
    ],
@@ -123,7 +124,7 @@
    "blocker": "the board's stone textures and edges; otherwise this is the most raytrace-like logo of the slice",
    "verdict_file": "research/feasibility/items/arena-32412096.json",
    "notes": "Trace: 2 px grid, 29 exact colours, smooth gradients over a third (nebula, letters). Unlike the other demoscene logos this one is a real 3D scene, so the process route fits it best. The letters are translucent: the board shows through them darker; 'ice' plus low opacity in the colour. A pixel copy would be near 95. Shift 1 (chrome-bevel-1): shade in ranges with effect/ramp-dither (one ramp per material; a global amiga snap turns a penumbra into a third colour); traced faces one text3d each, tipped about themselves (tipped-letters); text3d's rotate pivots at the middle of its depth, so move a tipped face back; small pixel type by the strokes architect pen, one text item per letter on its pitch.",
-   "wave": null,
+   "wave": 2,
    "order": 3
   },
   {
@@ -137,7 +138,7 @@
     "pixel craft"
    ],
    "verdict": "partly",
-   "expected": 50.0,
+   "expected": 50,
    "confidence": "low",
    "level": "foundation",
    "what": "Demoscene pixel logo (640x512): four tall, narrow script letters with salmon faces and deep red extrusions squeezed side by side into one small square block (about 200x170 px) in the centre of an otherwise empty near-black green screen.",
@@ -149,6 +150,7 @@
     "display flat"
    ],
    "start_from": [
+    "shard-ring",
     "tipped-letters",
     "letters-possessed"
    ],
@@ -159,7 +161,7 @@
    "blocker": "a small hand-drawn emblem: the traced silhouette carries it, the drawn walls do not quite match a real extrusion",
    "verdict_file": "research/feasibility/items/arena-32412053.json",
    "notes": "No trace on file; the picture is clear: art pixels look 2 px, the field is one flat colour, so the comparer's numbers will flatter it (most pixels are ground). Judge by eye on the emblem. Process route assumed; pixel transcription would be near 100 as a copy. Shift 1 (chrome-bevel-1): shade in ranges with effect/ramp-dither (one ramp per material; a global amiga snap turns a penumbra into a third colour); traced faces one text3d each, tipped about themselves (tipped-letters); text3d's rotate pivots at the middle of its depth, so move a tipped face back; small pixel type by the strokes architect pen, one text item per letter on its pitch.",
-   "wave": null,
+   "wave": 2,
    "order": 4
   },
   {
@@ -173,7 +175,7 @@
     "pixel craft"
    ],
    "verdict": "partly",
-   "expected": 48.0,
+   "expected": 48,
    "confidence": "low",
    "level": "foundation",
    "what": "Demoscene pixel logo (736x566): a graffiti wildstyle word in pale aqua extruded letters with arrows, spikes, dots and two jigsaw pieces breaking off it, on a dark teal band whose edges crumble into large square blocks over navy-black; 'nose' signed small below.",
@@ -187,6 +189,7 @@
     "display flat"
    ],
    "start_from": [
+    "shard-ring",
     "tipped-letters",
     "letters-possessed",
     "interference"
@@ -198,7 +201,7 @@
    "blocker": "the wildstyle drawing itself: overlaps and depth are drawn, not modelled",
    "verdict_file": "research/feasibility/items/arena-32412129.json",
    "notes": "No trace on file; art pixels look 2 px. The square-block band is exact as data and covers much of the frame: measure the block grid first (pixelgrid.py on a region). Process route assumed; a pixel copy would be near 95. Shift 1 (chrome-bevel-1): shade in ranges with effect/ramp-dither (one ramp per material; a global amiga snap turns a penumbra into a third colour); traced faces one text3d each, tipped about themselves (tipped-letters); text3d's rotate pivots at the middle of its depth, so move a tipped face back; small pixel type by the strokes architect pen, one text item per letter on its pitch.",
-   "wave": null,
+   "wave": 2,
    "order": 5
   },
   {
@@ -212,7 +215,7 @@
     "colour bloom"
    ],
    "verdict": "partly",
-   "expected": 48.0,
+   "expected": 48,
    "confidence": "low",
    "level": "foundation",
    "what": "Scan of a printed party flyer (1760x1228): Radwar in chrome bevelled letters with a white double outline and speed lines on black; below, an amber close-up of an eye behind rows of blurred light dots, horizontal hairlines, glowing rings and a large ghost of the logo; 'more than a party', 'WWW.RADWAR.COM' and '27th of may 2000' in a yellow-to-red gradient; small rivets.",
@@ -252,7 +255,7 @@
     "pixel craft"
    ],
    "verdict": "partly",
-   "expected": 45.0,
+   "expected": 45,
    "confidence": "low",
    "level": "foundation",
    "what": "Demoscene pixel logo (640x512, 2 px art pixels, 16 colours): 'rebels' as thick extruded block letters in khaki grey with a maze texture on their faces, standing on a pale tilted cog over a flat dark grey ground with a soft shadow.",
@@ -266,6 +269,9 @@
     "display flat"
    ],
    "start_from": [
+    "crumble-tag",
+    "ice-board",
+    "shard-ring",
     "tipped-letters",
     "interference",
     "letters-possessed"
@@ -292,7 +298,7 @@
     "pixel craft"
    ],
    "verdict": "partly",
-   "expected": 45.0,
+   "expected": 45,
    "confidence": "low",
    "level": "foundation",
    "what": "Demoscene pixel logo (640x512, 2 px art pixels, 31 colours): a few letters fused into one swollen, looping sculpture of pearly chrome with pink and mint glints on purple-black; its tips break into loose square blocks, a few hairlines flick off to the upper right, a small signature bottom left.",
@@ -305,6 +311,9 @@
     "display flat"
    ],
    "start_from": [
+    "crumble-tag",
+    "ice-board",
+    "shard-ring",
     "tipped-letters",
     "letters-possessed",
     "interference"
@@ -330,7 +339,7 @@
     "pixel craft"
    ],
    "verdict": "partly",
-   "expected": 45.0,
+   "expected": 45,
    "confidence": "low",
    "level": "inline",
    "what": "Demoscene pixel logo (640x512): 'control' in cyan chrome across a black screen spattered with grey stain texture; the outer letters are wide, clean, rounded lowercase while the middle letters swell and twist into spiky knotted forms.",
@@ -343,6 +352,9 @@
     "display flat"
    ],
    "start_from": [
+    "crumble-tag",
+    "ice-board",
+    "shard-ring",
     "tipped-letters",
     "letters-possessed",
     "interference"
@@ -368,7 +380,7 @@
     "pixel craft"
    ],
    "verdict": "partly",
-   "expected": 42.0,
+   "expected": 42,
    "confidence": "low",
    "level": "inline",
    "what": "Demoscene pixel logo (640x512): a word turned on its side and stacked into a tall column of cream marble letters, seen from below as it rises and narrows into a lavender sky of clouds, stars and a cratered moon; dark leaf silhouettes frame the lower corners; FAIRFAX bottom left.",
@@ -382,6 +394,9 @@
     "display flat"
    ],
    "start_from": [
+    "crumble-tag",
+    "ice-board",
+    "shard-ring",
     "tipped-letters",
     "interference"
    ],
@@ -407,7 +422,7 @@
     "pixel craft"
    ],
    "verdict": "partly",
-   "expected": 40.0,
+   "expected": 40,
    "confidence": "high",
    "level": "recipe",
    "what": "Demoscene pixel logo (640x512): Possessed in spiky gothic chrome letters with thorn flourishes over a capsule-shaped window holding a purple dusk sky, a pale moon, a hollow black box and a dark peak; horizontal streaks trail left; black all around.",
@@ -416,6 +431,10 @@
     "recipe letters-possessed as is: backdrop shader (capsule sky, haze, ridge), traced capitals in @caps corrected by strokes, lowercase brush calligraphy as strokes into @ink, two text3d extrusions (grow 3) on a chrome band prop, env stops (airbrushed bands with a hard horizon line), amiga with the reference's 26 colours on 2 px cells"
    ],
    "start_from": [
+    "crumble-tag",
+    "ice-board",
+    "shard-ring",
+    "tipped-letters",
     "letters-possessed",
     "possessed"
    ],
@@ -440,7 +459,7 @@
     "pixel craft"
    ],
    "verdict": "partly",
-   "expected": 40.0,
+   "expected": 40,
    "confidence": "low",
    "level": "inline",
    "what": "Demoscene pixel logo, wide screen (1280x512): DROP in heavy grey-green marbled letters across the top, ZONE in thin pink spiky letters wedged up into it from below, both on a thin chrome rule above a grainy plum field with faint scribbles; signed LAZUR'95; a black NAH bottom left.",
@@ -455,6 +474,9 @@
     "display flat"
    ],
    "start_from": [
+    "crumble-tag",
+    "ice-board",
+    "shard-ring",
     "tipped-letters",
     "letters-possessed",
     "interference"
@@ -480,7 +502,7 @@
     "pixel craft"
    ],
    "verdict": "partly",
-   "expected": 35.0,
+   "expected": 35,
    "confidence": "low",
    "level": "inline",
    "what": "Demoscene pixel logo (412x332) in one mauve-sepia ramp on black: 'desire' in a bevelled stone plaque, each letter filled with a different pattern (knots, drops, bubbles), a bevelled pipe linking it to a lower frame that holds a realistic human eye, a drop hanging from that frame.",
@@ -493,7 +515,10 @@
     "display flat"
    ],
    "start_from": [
+    "crumble-tag",
+    "ice-board",
     "shard-ring",
+    "tipped-letters",
     "interference"
    ],
    "missing": [
@@ -517,7 +542,7 @@
     "pixel craft"
    ],
    "verdict": "not-yet",
-   "expected": 30.0,
+   "expected": 30,
    "confidence": "medium",
    "level": "inline",
    "what": "Demoscene pixel logo (640x480): a row of letters each painted as a different substance, pitted lavender stone, a twisted grey frame trailing smoke, a pink pipe on beige rock, a purple tentacle, a spiked mint moon and a brown cratered sponge dripping blood, over blurred teal orbs on black; signed bottom right.",
@@ -530,7 +555,10 @@
     "display flat"
    ],
    "start_from": [
+    "crumble-tag",
+    "ice-board",
     "shard-ring",
+    "tipped-letters",
     "interference"
    ],
    "missing": [
@@ -543,5 +571,78 @@
    "wave": null,
    "order": 14
   }
+ ],
+ "shifts": [
+  {
+   "shift": 1,
+   "bot": "chrome-bevel-1",
+   "report": "research/build/reports/chrome-bevel-1.md",
+   "references": [
+    {
+     "id": "arena-32412051",
+     "by_eye": 66,
+     "expected": 52,
+     "compare": 0.861,
+     "label": "every traced face its own text3d tipped about itself (the depth-centred pivot taken back), cream and teal ranges laid down by effect/ramp-dither"
+    },
+    {
+     "id": "arena-32412198",
+     "by_eye": 82,
+     "expected": 76,
+     "compare": 0.981,
+     "label": "one lit crystal stamped round a centre, its light turning with each copy, its shadow not; shaded in Amiga ranges by effect/ramp-dither"
+    }
+   ],
+   "templates": [
+    "shard-ring",
+    "tipped-letters"
+   ],
+   "plugins": [
+    "effect/ramp-dither"
+   ],
+   "notes": [],
+   "lessons": "Shade in ranges with effect/ramp-dither (one dither ramp per material; a global amiga snap turns a penumbra into a third colour). Look at which facet is lit before choosing the light: shading that turns with each copy is one drawn object stamped (shard-ring). Traced faces one text3d each, tipped about themselves (tipped-letters); text3d's rotate pivots at the middle of its depth, so move a tipped face back. Small pixel type by the strokes architect pen, one text item per letter on its pitch. Most of a logo's frame is one flat colour: judge by eye on a zoom."
+  },
+  {
+   "shift": 2,
+   "bot": "chrome-bevel-2",
+   "report": "research/build/reports/chrome-bevel-2.md",
+   "references": [
+    {
+     "id": "arena-32412053",
+     "by_eye": 72,
+     "expected": 50,
+     "compare": 0.942,
+     "label": "the walls point inward because the lens is wide and centred: one text3d of the traced faces, deep, its walls stepped red to maroon by depth stripes"
+    },
+    {
+     "id": "arena-32412096",
+     "by_eye": 60,
+     "expected": 52,
+     "compare": 0.688,
+     "label": "ice letters see the board through themselves: the material marches the bent view ray on through the solid to the stone behind"
+    },
+    {
+     "id": "arena-32412129",
+     "by_eye": 68,
+     "expected": 48,
+     "compare": 0.902,
+     "label": "a band crumbling into the screen's own 32 px squares as 24-bit row masks; the wildstyle as two traced layers, a dark silhouette base under pillowed faces"
+    }
+   ],
+   "templates": [
+    "crumble-tag",
+    "ice-board",
+    "salmon-seal"
+   ],
+   "plugins": [],
+   "notes": [],
+   "lessons": "Read each letter's wall side before choosing the turn: all walls one way is a turned solid under a long lens (tipped-letters); walls pointing toward the emblem's middle is a wide lens close to an untilted word (salmon-seal, 72); darker tones that are shading on rounded parts, not walls, are two traced layers, a dark silhouette behind the light faces (crumble-tag, 68). A lettered scene whose letters stand on something is one raymarch field (ice-board, 60: shadows from letters onto tiles, a material that marches on through the ice to the board; system/raymarch's material() may call map() and march, and F.camPos, F.viewProj, F.res are there). The document camera has no roll: a tilted horizon goes into the scene's own frame. text3d side.stripes into emissive is a hand-shaded wall ramp by depth. A band crumbling into the screen's squares is data: one row mask per block row. A params entry given as a number is a scalar (U.stars.x fails). ramp-dither carried all three."
+  }
+ ],
+ "wave2": [
+  "arena-32412096",
+  "arena-32412053",
+  "arena-32412129"
  ]
 }

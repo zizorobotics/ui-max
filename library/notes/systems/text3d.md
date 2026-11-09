@@ -19,3 +19,28 @@ per-glyph overrides. `recipes/chrome-logo/tipped-letters.json` is the worked exa
   ridge the walls as vertical streaks: `smooth` 5 cures it.
 - Faces and walls in two palettes: run `effect/ramp-dither` with one ramp per material (six creams, ten teals) so a face
   pixel never dithers into a wall colour; `amiga`'s global snap does (library/notes/passes/amiga.md).
+
+# text3d: walls that point inward, and a wall ramp by depth (chrome-bevel-2, 2026-11-09)
+
+arena-32412053 (four salmon script letters condensed into a seal) is `recipes/chrome-logo/salmon-seal.json`.
+- **Read each letter's wall side before choosing the turn.** If every letter shows its walls on the same side, the logo is a
+  turned solid under a long lens (tipped-letters: `rotate`, fov 10). If the left letters show their right walls and the right
+  ones their left (all walls point toward the emblem's middle), it is a wide lens close to an untilted word: fov 50-70 at
+  distance 1 / tan(fov / 2) (the frame 2 units tall at z = 0), the solid moved back by half its `depth` (`position` z =
+  -depth / 2) so the traced face stays 1:1; the walls' length grows with the distance from the middle, depth / (distance +
+  depth) of it. A sweep fit of the face mask over the whole emblem (one shift for all) finds a parallel extrusion even when
+  the walls converge: it cost two rounds here.
+- **A hand's wall ramp**: `side: { albedo: "#000000", stripes: 8, colors: [red … maroon], into: "emissive" }` steps the walls
+  from the face's edge to the back in the picture's own colours, unlit; colours cycle past 8, so end on repeats of the
+  darkest. A round `bevel` of a few pixels with `faceEdge` [0.2, 0.5] keeps the rim in the face material and darkens it
+  as it turns from a frontal light (the pillowy faces of a hand-shaded logo).
+
+# text3d: a hand-shaded tag as two traced layers (chrome-bevel-2, 2026-11-09)
+
+arena-32412129 (a wildstyle tag of rounded, overlapping parts) is `recipes/chrome-logo/crumble-tag.json`.
+- When a logo's darker tones are shading on rounded parts rather than walls, tracing only the light faces fragments it, and
+  one pillowed silhouette (every entry of its ramp) melts the parts into a blob. Two text3d of the trace work: the whole
+  silhouette set back (`position` z -0.06) in the ramp's dark teal, and the faces in front with a round `bevel` of about
+  8 px (`faceEdge` [0, 0.02]: the bevel stays face) under a far light from the upper left; the base shows as the dark
+  seams between parts. The face threshold trades definition for fullness: try three entries of the ramp and keep the one
+  whose region map is best (#77aaaa fragments, #558888 merges, #6f9e9d kept). A glossy face (roughness 0.3) reads as gel.

@@ -32,7 +32,9 @@ derive from; code is the escape hatch. Both run, capture, inspect and compress t
    slime mould on agar), not a formula that paints it. Keep irregularities. Messy art, clean engine.
 3. `node tools/capture.mjs sketches/<family>/<piece> --frames 0:12` → `renders/frame_*.png` + `render.gif`, on the GPU.
    `a:b` is end-exclusive: `0:12` is frames 0–11, twelve frames (a 59-frame gif is `0:59`); `a:b:step` covers a long loop
-   inside the 120-frame cap (`0:306:3`, every third frame). Consecutive frames give the comparer motion; add spot frames (`--frames 0:12,60,150`) for the rest of the loop.
+   inside the 120-frame cap (`0:306:3`, every third frame) for statistics and time means: the comparer pairs our frame k
+   with the reference's frame k, so its motion number wants consecutive frames or a whole loop. Consecutive frames give the
+   comparer motion; add spot frames (`--frames 0:12,60,150`) for the rest of the loop.
    A capture with shader or GPU errors fails (non-zero exit) instead of leaving blank frames.
 4. `node tools/inspect.mjs sketches/<family>/<piece> --frame 60` → every pass of the frame as a PNG with statistics;
    `--stats` for numbers only; `--describe` prints the piece as data; `--rules` lists the vocabulary.
@@ -110,15 +112,34 @@ foundation that carries it, and what cost calibration bots rounds. Every compare
 the reference's whole length (`node tools/recipes.mjs verify` re-measures; a code recipe is measured in its own piece);
 "the cap" is what the engine cannot do for you.
 - **noir line**: `ring-wave` (0.983, 94: twenty swaying rings as one strokes system and one formula), `ring-sway` (0.956,
-  93, twenty systems). Strokes hairlines with `blend: "max"`; against Processing or Canvas references keep the trace's width
-  and set `gamma: "srgb"`; `each` + `per` + a formula for a lag across many paths. Wire globes and knots: `generate: sphere |
-  knot` in world space.
+  93, twenty systems); the plates of the diagrams-without-context series: `bell-plate` (0.990, 94: five traced bells and a
+  caption set straight from the plate's ink marks by its `caption.py` / `caption.mjs`, one call for the whole caption),
+  `tide-arrows` (0.991, 94: filled swept-back arrowheads as `shape` paths at measured tips), `two-pins` (0.994, 95: dashes
+  aligned to corners as a vector tool lays them). Strokes hairlines with `blend: "max"`; against Processing or Canvas
+  references keep the trace's width and set `gamma: "srgb"`; `each` + `per` + a formula for a lag across many paths. Wire
+  globes and knots: `generate: sphere | knot` in world space. A plate is exact geometry, so the work is measurement: a
+  CPU script per plate (cuts across every line, sub-pixel fits, one element at a time) turns it into tables, and the first
+  capture lands at 0.99; integrated coverage is the pen (the trace's width and the 50 % crossings disagree with it by up to
+  0.8 px, one plate may have three pens: measure your own render with the same script). Fit each element, then read the
+  rule off the fits: the verdicts describe the textbook figure (equal-area Gaussians, Apollonian circles), not the redrawn
+  plate. Vector-tool dashes are stretched per line: a whole number of periods per quarter, a dash centred on each quarter
+  point (`dash [d, P − d]`, `dashOffset d / 2` on a path that starts at 0°). `kunst-tunnels` is not the plates' start; the
+  plate templates are. The cap: the caption's typeface (a stand-in, 3 points on every plate).
 - **paper & ink**: `taste-rings-hands` (0.949, 86: a hand-drawn diagram whose capitals and three lines of handwriting are
   written by the two hands captured from the picture itself, every word on its measured box and baseline), `fan-written` (0.913,
   69: `fan-notes` with its title block, signature, headings and the panels' small annotations written as strokes `text` on
   measured boxes, a percussion clef on every staff), `four-elements-written` (0.915: the labels written with serifs and a broad
   nib, turned 45° on boxes measured with the scan turned back), `fan-notes` (0.913, 66: staves and notation as `notes`, the fan
-  as `rays` from the trace's `convergence`, ray ends as `dots`), `four-elements` (0.918, labels in Times), `fan-score` (0.891, 60).
+  as `rays` from the trace's `convergence`, ray ends as `dots`), `four-elements` (0.918, labels in Times), `fan-score` (0.891, 60),
+  `four-elements-bookman` (0.944, 90: the labels set in Bookman Old Style regular, the print's own old-style face, on the
+  measured turned boxes; Bold is far too heavy), `graph-glissandi` (0.840, 62: Xenakis' crossing glissando lines found as
+  straight segments by a line-filter bank, each grown along its own line, the knots the detector cannot split filled by a
+  seeded cloud where the scan still holds ink the found segments do not). **The deficit fill is the lane's move for dense
+  drawings**: trace what can be traced, then let a seeded process fill only where the reference's ink is still unmatched,
+  with the traced geometry's local slopes and lengths, calibrated on a render (paper and blur print darker than the raster
+  estimate). A mesh of crossing straight lines is not a skeleton: `tools/trace.py` turns it into a web of cells. `paper`
+  widens a pen by about 1 px through bleed and level (a 2.3 px pen prints at 3.3); measure a region's ink before a spot's
+  cross-section (one ray's section said twice the ink; the region said otherwise: the core saturates).
   Ink coverage drawn white on black, then `paper` (Beer–Lambert, fibre, skew, `light` for a photographed sheet). **Handwriting in
   the reference: capture the writer's hand** (`tools/hand.py find` → `capture` → `node tools/hand.mjs check`, below under
   Strokes) and write every word with it; lettering and labels with the `text` styles on boxes measured with boxes.py; never a
@@ -127,20 +148,38 @@ the reference's whole length (`node tools/recipes.mjs verify` re-measures; a cod
   keeps its outgoing join); letters a picture lacks come from the base style; rhythms are picked unless transcribed.
 - **toner & grit**: `stretched-plant-dyes` (0.944, 90: a colour-copier print solved into cyan, magenta and yellow dye plates,
   each pass grained by `effect/dye-grain` and laid by `paper` with `inks`; a Color-in-Color print is dye transfer, not toner, so
-  the lane's other colour copies start here), `telescope-copy` (0.648, 55: the copier texture in one `copyGeneration` step,
-  labels on measured boxes; its note holds shift 1's settings for the riso spread, 0.746), `toner-mailer` (0.711: its stand-in
-  photos hold the region map at 0), `telescope-riso` (0.580, stand-in photos). `collage` (cut, torn, keyed, pattern-filled and
-  text layers, shadows, misregistration) with `toner` / `xerox`; scans in one line from `/collection`. After a blur the 50 %
-  point is linear 0.5 = sRGB 0.735: use `space: 'linear'` or `copyGeneration`. The cap: photographs of people, which stay
-  stand-ins (pick them by measurement, a crop search over the collection's other photographs as `standin.py` did); a print
-  without people may lend its own plates under the reference policy, with `source` recorded.
+  the lane's other colour copies start here; its `solve.py` reads the dyes off a print's own raw fields, the shorter route:
+  0.955, 90 on a second print in six minutes), `sliced-caps` (0.748, 58: a sheet sliced and slid in one shader from a measured
+  cut list, the caps drawn as stand-ins because they are products), `telescope-copy` (0.648, 55: the copier texture in one
+  `copyGeneration` step, labels on measured boxes; its note holds shift 1's settings for the riso spread, 0.746),
+  `toner-mailer` (0.711, and 0.900 with its layout re-measured and a re-copy: its stand-in photos hold the region map at 0),
+  `telescope-riso` (0.580, stand-in photos). `collage` (cut, torn, keyed, pattern-filled and text layers, shadows,
+  misregistration) with `toner` / `xerox`; scans in one line from `/collection`. After a blur the 50 % point is linear 0.5 =
+  sRGB 0.735: use `space: 'linear'` or `copyGeneration`. A re-copy needs a dithering toner: a blurred toner field holds its
+  coverage as grey, collage `tone` at its defaults prints two thirds of it, speckle 0.8–0.9 with level about 0.32 keeps it.
+  `effect/dye-grain`'s grain belongs to the print: read the trace's grain amplitude, and under 0.01 start at 0.2 (1.0
+  lightens the fields and triples the grain). Measure the geometry before the first capture and check the render with the
+  same script (band greys, strip slides). The cap: photographs of people and products, which stay stand-ins (pick them by
+  measurement, a crop search over the collection's other photographs as `standin.py` did; branded objects are products, so
+  only their geometry is taken); a print without people may lend its own plates under the reference policy, with `source`
+  recorded, and the by-eye score follows what the policy lends.
 - **1-bit & stipple**: `bison-ridge` (0.981, 92: an engraving whose columns above a gap fall a pixel a frame until they land,
   nothing stretched), `weave-field` (0.907, 63: a colour field seen through a measured 8 × 8 woven screen, `effect/weave-screen`),
-  `snork-carve` (1.000, 100: a 1-bit logo transcribed, its fold slits cut back in paper), `dither-ring` (0.865), `lambeaux-scatter`
-  (0.849, 55: one `scatter` system, no shader code), `lambeaux-shreds` (0.868, 55, a hand shader). An animated 1-bit gif whose
-  ink count never changes moves pixels: test that (one line of numpy) before any stretch, smear or drag. `errorDiffuse` (every classic kernel, bit-exact), `onebit`, `stipple` on lit
-  forms, `hatch`, 17 bitmap fills (`<pattern>`); a `finish` system dithers one layer and a `scatter` can tear shreds from it
-  (`print-shreds`); a new throw each frame = `"reseed": "frame"`.
+  `snork-carve` (1.000, 100: a 1-bit logo transcribed, its fold slits cut back in paper), `swelling-dots` (0.982, 96: the
+  gif's 1,136 fixed dots read at their smallest, swollen by one measured wave, the gif's nine greys as 8 samples in linear
+  light), `speck-ring` (0.977, 95: the density as the gif's own two factors, a ring profile by radius times a travelling dip
+  per frame, thrown through a lightly clumped white noise), `bayer-torus` (0.936, 90: the gif's own 8 × 8 screen at its
+  measured offset, the torus and light fitted to its 77 × 77 cells frame by frame, the enlargement by `effect/pixel-upscale`),
+  `dither-ring` (0.865), `lambeaux-scatter` (0.849, 55: one `scatter` system, no shader code), `lambeaux-shreds` (0.868, 55, a
+  hand shader). An animated 1-bit gif whose ink count never changes moves pixels: test that (one line of numpy) before any
+  stretch, smear or drag. Three questions settle an animated 1-bit gif early: does the grain hold still (the share of ink
+  that stays ink frame to frame), which level is the ink (by share, not by name: the dark can be the commoner), and what the
+  gif's few greys are (a renderer's anti-aliasing, k / 8 in linear light; an export tent; or none). `errorDiffuse`'s bayer
+  kernel has no offset or grid origin, so a screen on a shifted lattice goes inline; `stipple` cannot take a table of
+  centres. compare's strokes delta on a dithered field follows a few lit cells splitting solid ink: ignore it there, and its
+  palette is read on a downscaled frame, so it moves with a 1 px grain's clumping. `errorDiffuse` (every classic kernel,
+  bit-exact), `onebit`, `stipple` on lit forms, `hatch`, 17 bitmap fills (`<pattern>`); a `finish` system dithers one layer
+  and a `scatter` can tear shreds from it (`print-shreds`); a new throw each frame = `"reseed": "frame"`.
 - **pixel craft**: `house-props-doc` (1.000 as pure data: a `pixels` system, 0 pixels different), `woven-rug` (0.983, 97: the
   cells read at a measured 2.734 px pitch, the rug said as a fold about one row, a 90-row repeat and the hand's breaks,
   finished by `effect/pixel-upscale`), `house-props` (1.00 by transcription, 98). `python tools/pixelgrid.py arena-<id>` prints
@@ -150,17 +189,43 @@ the reference's whole length (`node tools/recipes.mjs verify` re-measures; a cod
   rug's fold is half its structure). A picture a site shrank is not blurred: finish with `effect/pixel-upscale` (`kernel:
   "export"`, the pitch per axis as `scale`), never `blur`, whose linear-light mix brightens every white-on-black edge. Prove a
   pixel document against the cells in node before a capture (`pixels.js` rasterizes in node:
-  `sketches/pixel-1bit/4351174-woven-rug/measure/raster.mjs`). The cap: irregular art is still transcription.
-- **signal & glitch**: `band-stairs` (0.693, 55: time slices as data, one grey clip of rising bands read per strip at quantised
-  delays), `tower-screen` (0.729, 52: windows as data, a frame grid plus one grid per pane position and a sill grid per tower),
-  `noise-smear` (0.784, 65: smear streaks with torn seams), `noise-drag` (0.757, 50). `drag` (random,
-  mean, strands; tears), `gradientMap` palettes (thermal, ironbow, nightvision …), `vhs`, `glitch`, `crt`, `scanlines`.
+  `sketches/pixel-1bit/4351174-woven-rug/measure/raster.mjs`; `4351120-howling-beast/measure/transcribe.py` builds a
+  document from a frame, a structure list and the cells, appends the breaks and proves it). `tools/resample.py` reads an
+  integer grid too, through a hand-written `grid.json`. Read a dither off the cells before writing its rule (a 75 % staggered
+  dot screen, `y % 2 == 0 && (x + y / 2) % 2 == 1`, is not a checker). Not every site shrinks with a tent: measure the shrink
+  (`4351190-alita-stare/measure/shrink_test.py` exports the cells at 5, 10 and 20× and shrinks them with every filter);
+  Instagram's is the tent (`export`), pxlflx's a bicubic (`export-cubic`). compare on a JPEG of 1-bit art counts the JPEG's
+  edge greys and its noise on black: 0.94–0.96 is a facsimile there. The cap: irregular art is still transcription.
+- **signal & glitch**: `crt-swirl` (0.866, 70: a hue cycle on a measured field, four coarse keys of the swirl stored as
+  hue vectors scaled by saturation plus value, each turned to now and blended by hat weights, under fingerprint ridges in a
+  tube), `dash-fray` (0.863, 68: a text-mode screen of dash cells on a fixed diagonal lattice, lit by bands whose edges are
+  `vec2` keys per slot, the lower rows fraying into threads), `window-trails` (0.787, 55, family fourth-wall: a lap of window
+  copies at fixed places round a measured path, each pixel taking the most recent copy that covers it), `noise-smear`
+  (0.784, 65: smear streaks with torn seams; its note holds a colour table read bilinearly by the dot palette rule),
+  `band-stairs` (0.693, 55: time slices as data, one grey clip of rising bands read per strip at quantised delays),
+  `tower-screen` (0.729, 52: windows as data, a frame grid plus one grid per pane position and a sill grid per tower),
+  `noise-drag` (0.757, 50). `drag` (random, mean, strands; tears), `gradientMap` palettes (thermal, ironbow, nightvision …),
+  `vhs`, `glitch`, `crt`, `scanlines`. The lane's core processes live in one `shader` system per piece with bounded loops and
+  early exits, keys drivers carrying measurements (band slots, a hue cycle, `vec4` hat weights) and coarse fields as data
+  (`"images": { "keys": { "url": …, "srgb": false } }`). Measure first: a column-over-time image shows whether a lattice
+  moves or only its lit field, a residual-hue test whether a field cycles in place, a pane's track whether the stack changes
+  or the camera shakes. On a dark-ground piece compare's region follows the mean luma closely: get the tone right first.
   Pixel sorting is still missing (strands stretch pixels, they don't sort them).
-- **dust & smoke**: `smoke-fibres` (0.715, 55: the rings piece as fibrous lit dust), `smoke-holes` (0.771: the same torn into
-  rows of holes by `rule/perforate`, the lamp's brightness keyed off the reference), `smoke-rings-lit` (0.698, 50: the
-  same choreography as folded grey sheets), `glitter-lanes` (0.793: crisp one-pixel glitter thrown out of a head point into
-  lanes, pre-aged so the stream is there at frame 0), `galaxy-threads` (0.747: a disc of streak fibres with arms wound at
-  birth by `rule/wound-arms`), `smoke-ball` (0.681, 40), `ring-ink`, `physarum`. Particles with curl and
+- **dust & smoke**: `spark-orb` (0.891, 62: 700k sparks held to a morphing ellipsoid on a measured path, let go from the
+  bright patches by `rule/let-go` so the spinning ball draws arms like sprinkler nozzles, a sheet peeled and gathered back),
+  `frilled-ball` (0.737, 55: grains held in closed form to a frilled skin by `rule/frilled-skin`, a ball pushed out by a
+  domain-warped ridged noise), `rule/path-birth` (grains born along a drawn Catmull-Rom path with half-widths, veins, spray
+  and haze: the sand hook, 48), `smoke-fibres` (0.715, 55: the rings piece as fibrous lit dust), `smoke-holes` (0.771: the
+  same torn into rows of holes by `rule/perforate`, the lamp's brightness keyed off the reference), `smoke-rings-lit`
+  (0.698, 50: the same choreography as folded grey sheets), `glitter-lanes` (0.793: crisp one-pixel glitter thrown out of a
+  head point into lanes, pre-aged so the stream is there at frame 0), `galaxy-threads` (0.747: a disc of streak fibres with
+  arms wound at birth by `rule/wound-arms`), `smoke-ball` (0.681, 40), `ring-ink`, `physarum`. Closed form at birth is the
+  lane's lever every time: say where the matter is as a function (a shell, a path, a skin) and let rules move only what
+  moves. A mass that sheds parts is two kinds: the held one (spin and `morph` `only` on it) and the free one (gravity, drag,
+  a gathering morph `only` on it), with a rule switching `p.kind` across. Grains that must read as grains are few opaque
+  specks under a pixel: many faint grains add up to smoke, a fine net of crests to a web. Take the lamp from the reference,
+  not the verdict, and give a lit mass a solid core, or the lamp passes through the shell. `morph`'s damping applies at any
+  strength, so a morph keyed to gather later still holds released grains from frame 0. Particles with curl and
   drag; for smoke `sort: "depth"`, `blend: "premultiplied"`, `shade: "smoke"` and a `shadow`; for dust you can see grain
   in, `mode: "streak"` with the shadow's `grain` and `thin` and a birth density by noise; `vortexRing`, `morph`,
   `contain`; `deposit` into trail fields. The engine has no warm-up and a capture starts at frame 0, so apply the past in
@@ -168,10 +233,18 @@ the reference's whole length (`node tools/recipes.mjs verify` re-measures; a cod
   nearly stationary reference, compare's region map is built on time averages: place the composition against the
   reference's mean image and its column profiles before any single frame. The cap: choreography (curtains, a mass that
   grows, a fuzzy volume rather than crisp folded sheets), not the material.
-- **colour bloom**: `scan-clip` (0.916, 72: a blurred clip as seven feathered masses fitted to its time-mean and keyed per
-  frame by `scan-clip/fit.py`, under `effect/scan-grain`), `orb-bleed` (0.923, a hand shader, 70), `chemigram-run` (0.846: one
-  circle and one `paper` step). Per-ink `run`, `front`, `spread`, `bleed`, `density`; solve the dye colours from three sampled
-  points. Soft orbs and blurred colour fields as data: `shape` with `feather`, radial or distance gradients in OKLab,
+- **colour bloom**: `orb-run` (0.967, 76: orb-bleed's chemigram shader with every number fitted to the print by its numpy twin
+  in OKLab, plus a fast cyan front and the brushed emulsion edge), `scan-clip` (0.916, 72: a blurred clip as seven feathered
+  masses fitted to its time-mean and keyed per frame by `scan-clip/fit.py`, under `effect/scan-grain`), `stick-heap` (0.898,
+  72, and 0.895, 76 on its sibling: a p5 sketch's tapered two-colour sticks as uneven capsules with sRGB gradients, placed
+  by `stick-heap/capsules.py`, a greedy analysis-by-synthesis fitter for any picture of straight tapered strokes),
+  `orb-bleed` (0.923, a hand shader, 70), `chemigram-run` (0.846: one circle and one `paper` step). Per-ink `run`, `front`,
+  `spread`, `bleed`, `density`; solve the dye colours from three sampled points. **Fit the renderer's own model to the
+  reference**: write it as a numpy twin and let least squares or analysis by synthesis place it; the lane has three fitters
+  now (feathered ellipses, a chemigram shader, tapered capsules). A greedy shape fit wants a size cap, a truncated loss, each
+  shape's colours solved by reweighted least squares, and a refit of every shape against the stack above and below it.
+  Read one channel at a time (the blue channel alone showed a core narrowing in a V). What a fitter explains with shapes is a
+  clue (pale sticks under a white title were its soft shadow). A p5 `lerpColor` gradient is `space: "srgb"`, not OKLab. Soft orbs and blurred colour fields as data: `shape` with `feather`, radial or distance gradients in OKLab,
   `blend: "multiply"`. Measure a gif's grain off its own frames before choosing a step (per-channel σ, channel and neighbour
   correlation, frame to frame): a scan or a sensor is `effect/scan-grain` (display space, grey speckle on any hue); `silver` on
   saturated colour throws coloured salt, since its crystals develop in linear light. The cap: footage, whose masses' places and
@@ -187,27 +260,63 @@ the reference's whole length (`node tools/recipes.mjs verify` re-measures; a cod
   put is one lamp over the ring. Small pixel type: the strokes `architect` pen, one `text` item per letter on its measured
   pitch, cut to one bit. `text3d`'s `rotate` turns a mask about the middle of its depth, so a tipped face drops by
   (depth / 2) sin α: move it back. Most of a logo's frame is one flat colour, so compare's `overall` runs high: judge the
-  emblem by eye on a zoom. The cap: a fluent hand (strokes are placed point by point; template letters in unit space help),
-  and hand-drawn tube walls with highlights where an extrusion gives straight bands.
+  emblem by eye on a zoom. Shift 2 added `salmon-seal` (0.942, 72: one deep text3d of the traced faces under a wide centred
+  lens, so every wall points toward the emblem's middle as the original's do), `crumble-tag` (0.902, 68: two traced layers,
+  a dark silhouette behind the light faces, the crumbling band as one row mask per block row on the screen's own grid) and
+  `ice-board` (0.688, 60: a whole lettered scene as one `system/raymarch` field, the letters' shadows on the tiles, a
+  material that marches on through the ice to the board). **Read each letter's wall side before choosing the turn**: all
+  walls one way is a turned solid under a long lens; walls pointing inward is a wide lens close to an untilted word; darker
+  tones that are shading on rounded parts, not walls, are two layers. The document camera has no roll and no lens shift: a
+  tilted horizon goes into the scene's own frame. A raymarch `material()` may call `map()` and march on (`F.camPos`,
+  `F.viewProj`, `F.res` are there); text3d `side.stripes` into emissive is a hand-shaded wall ramp by depth; a `params`
+  entry given as a number is a scalar (`U.stars.x` fails). The cap: a fluent hand (strokes are placed point by point;
+  template letters in unit space help), hand-drawn tube walls with highlights where an extrusion gives straight bands, and
+  parts at different depths with walls between them.
 - **flat editorial**: `disc-bites` (0.996, 95: each black bite the exact two-arc lens of an equal disc slid over its circle),
   `hundred-patterns` (0.967, 88: forty pattern tiles traced to centre lines and redrawn by one pen, `tools/trace.py`), `palm-riso`
   (0.947, 80: a riso screen finer than the camera, the photo screened at 2× and averaged back, type inked as dye), `kunst-tunnels`
   (0.989, 88: blocks and nested tunnels as `shape` data, every letter a `glyphs` box,
-  the gif's hold, cut and quarter turns in one shader), `talk-normal` (0.939). Measure every edge off the reference; nested
-  outlines often step by a fixed ratio (a tunnel). `glyphs` fitted to measured boxes, fragment by fragment (`grow` gives a
-  lighter stand-in face the original's weight); a group turned or moved as a whole: a layer and an `image` system; blocks, rays, rules,
-  stars, arcs and dotted grids as `shape` data with exact edges; `display: flat`.
+  the gif's hold, cut and quarter turns in one shader), `talk-normal` (0.967 refitted letter by letter, 93), `tali-bam`
+  (0.922, 85: TALI an italic by a horizontal skew and BAM! climbing by a vertical one, both the same measured angle, through
+  `effect/shear`). Measure every edge off the reference; nested outlines often step by a fixed ratio (a tunnel). `glyphs`
+  fitted to measured boxes, fragment by fragment (`grow` gives a lighter stand-in face the original's weight); a group
+  turned or moved as a whole: a layer and an `image` system; blocks, rays, rules, stars, arcs and dotted grids as `shape`
+  data with exact edges; `display: flat`. **Choose each stand-in face by each letter's measured pixel error** (mean |ref −
+  ours| inside the letter's box), not by eye: Arial Black squeezed beats Impact for most lowercase, and the pick differs
+  letter to letter. An italic face under a box fit straightens: set the word upright and shear the layer. A letter no
+  installed face makes (a 3 : 1 O) is two measured capsules. compare counts colours at 1 % share, so a crisp render of a
+  resampled gif reads one colour short however close the shapes are.
 - **op & warp**: `half-ring-turns` (0.942, 97: ring i turns i + 1 times a loop under one sine ease, one rotate formula, the
-  gif's 16 greys snapped), `cafe-wall-figure` (0.938, 66), `stamp-tube` (0.786, 63: one outline pressed every 8 px along a drawn
-  spine, each copy over the last, `system/stamp`), `glossy-lattice-cube` (0.833, 60: an `instances` lattice combed by a curl
-  flow, with `ssao`), `flow-lattice-cube` (0.786, 55, a code piece). Strokes `waves`, `hatch`, `flow` for line fields.
+  gif's 16 greys snapped), `cafe-wall-figure` (0.938, 66), `slat-currents` (0.916, 60: a thousand slats turned about axes in
+  the picture plane as one strokes system and three formulas, each drawn as the rectangle with the same long edge and
+  area), `grain-screen` (0.892, 64: a line screen as the level sets of x plus a drifting push, coverage from the phase
+  gradient so bends and pinches stay 1-bit crisp), `striped-knot` (0.851, 66: a trefoil as a black tube with rolling white
+  stripes over a line field, `system/tube`), `stamp-tube` (0.786, 63: one outline pressed every 8 px along a drawn spine,
+  each copy over the last, `system/stamp`), `glossy-lattice-cube` (0.833, 60: an `instances` lattice combed by a curl flow,
+  with `ssao`), `flow-lattice-cube` (0.786, 55, a code piece). Strokes `waves`, `hatch`, `flow` for line fields. **Measure the
+  motion before modelling it**, one line of numpy per question: frame-to-frame coherence, a best-shift search, the time
+  spectrum per element, one tracked column (every verdict here guessed the motion wrong: a field changing in place, a tilt
+  swinging once a loop without travelling, a knot holding still while its stripes roll). Fit on the CPU, capture to
+  confirm. Even functions double frequencies: a squash by cos θ swinging about 0 beats at twice the loop, so give θ an
+  offset. A path's motion is R S, scale first then turn, which decides whether a projected shape can be drawn at all. The
+  cap: the gif's own field (its particular eyes, seams and currents) is the kind of texture, not the picture.
 - **type as matter**: `font-periods` (96 by eye: every font's full stop measured into shape data, one ellipse per period by
   its moments), `line-printer-map` (0.857, 75: a character grid read off the scan by k-means over its cells and typed back as
   one box-fitted glyphs system), `system/ribbon` (type as a brush: a text strip read at arc length and signed distance across
   a drawn path; 0.687, 48 on THIS & THEN, where the ribbon's redrawing motion was the miss), `letters-yep-okay` (0.828, 45),
-  `yep-okay-warp` (0.829, 45). `glyphs` with `output: "distance"` into a
-  layer and one `warp` step with an `echo` for contour stripes; or `text3d` `deform` (twist, bend, noise) with `side.stripes`
-  for ribbons and sliced extrusions (`letters-twist`). A row that twists like a ribbon but keeps its block is still missing.
+  `yep-okay-warp` (0.829, 45), `star-specimen` (0.976, 95: LEO GEMINI ARIES as one concave four-point star outline per
+  lit cell, the stars found by correlating the picture with the plugin's own mark), `gooey-letter` (0.938, 92: a traced
+  letter and a dot grid drawn white into one layer, blurred and cut at 0.4, so dots near the letter grow necks: a blur and
+  a cut, not a smooth union), `dash-alphabet` (0.917, 90: letters lit one slanted dash per cell of a fixed lattice).
+  `system/mark-grid` is the grid of one mark (dash, capsule, disc, box, star) whose tone per cell comes from rows of digits
+  or a layer: letters made of what they are printed with. `glyphs` with `output: "distance"` into a layer and one `warp`
+  step with an `echo` for contour stripes; or `text3d` `deform` (twist, bend, noise) with `side.stripes` for ribbons and
+  sliced extrusions (`letters-twist`). A moving letter is recovered from a gif as a low percentile of its frames aligned by
+  the drift (a median keeps the beads where the motion rests); score candidate processes against the frames on the CPU
+  before any capture. `post.blur`'s `radius` is not σ (one pass ≈ a gaussian of σ 1.64 × radius; passes add in quadrature),
+  and `threshold` with a fixed `soft` gives 2–3 px edges after a wide blur: cut with an edge one gradient-length wide.
+  compare's screen delta on a lattice of drawn marks is the lattice's Fourier peak, not a halftone. A row that twists like a
+  ribbon but keeps its block is still missing.
 - **scan & relief**: `banded-wash` (0.924, 85: a painting photographed, Beer-Lambert washes through `paper` with `inks` whose
   brush load is dragged sideways, under a lamp falloff fitted per channel, a display-space soften, `effect/scan-grain`),
   `thread-on-copy` (0.890, 63: traced stitch lines through `copyGeneration` at a fine cell with a little blur for a velvety
@@ -216,7 +325,15 @@ the reference's whole length (`node tools/recipes.mjs verify` re-measures; a cod
   part: a photographed painting or a thread on a copy decomposes into material processes (washes, toner, thread) plus a
   photograph step (the lamp's falloff, the frame, a display-space resample, grain); neither needed `relief`, which over fine
   noise reads as watercolour paper: keep it for real height (lace, embossing). Measure the reference's row and column means
-  before any tuning. The cap: the photograph's content, and a path-traced render's bright floors and deep contact shadows.
+  before any tuning. Shift 2 added `graded-wash` (0.939, 82: a wash whose density is a surface fitted on the photograph's log
+  colour, because a field that darkens toward one corner while the band above stays flat is the paint, not a lamp),
+  `crater-net` (0.889, 61: a crater field as a height layer under `relief`, cut by a traced net; the bowl's profile decides
+  the look, flip the azimuth before the heights, albedo sets the mean) and `slid-copy` (0.806, 36: an original slid on the
+  glass while the bar ran, `effect/scan-sweep`, each strip of the copy seeing the original where it lay, then a steep
+  continuous toner curve; the city a stand-in). **Ask what the machine did before choosing the atoms**: a lamp or the paint,
+  a stack of copies or a moving bar, a screen or continuous tone (an analog copy has no screen). Edges by sub-pixel
+  crossings and coverage, never by the darkest pixel's index. The cap: the photograph's content (Phobos's surface,
+  Manhattan), and a path-traced render's bright floors and deep contact shadows.
 
 ## A document piece
 
@@ -264,7 +381,8 @@ runDocumentAt(new URL('piece.json', import.meta.url));   // also loads "file:…
   `{ "id": "hold", "rule": { "phase": "post", "params": { "radius": 1 }, "wgsl": "…" }, "radius": { "driver": "keys", … } }`.
 - Systems draw in document order (later over earlier). `"into": "name"` (particles: `"draw": { "into": "name" }`) draws
   into a layer instead of the image; `"@name"` in post params or another system's options reads that layer, or an image
-  declared at the top: `"images": { "scan": "scan.jpg" }` (relative to the document). A layer starts transparent and holds
+  declared at the top: `"images": { "scan": "scan.jpg" }` (relative to the document; a data map such as a field of keys
+  is `{ "url": "keys.png", "srgb": false }`, so its numbers are read as stored). A layer starts transparent and holds
   premultiplied colour (composite it as `src + dst · (1 − src.a)`; an `image` system with `"src": "@layer"` does, and turns,
   scales or moves it: see the image system under Print). `"visible"` (a number or a driver) on any system hides
   it for a frame while it keeps its state: a held poster, a cut, a blink. A `shader` system's array params arrive as
@@ -280,7 +398,9 @@ runDocumentAt(new URL('piece.json', import.meta.url));   // also loads "file:…
 - `{ "type": "finish", "src": "@photo", "post": [["errorDiffuse", {…}], ["blur", {…}]], "into": "sheet" }` runs a finishing
   chain on one layer or image and draws the result into another (or the image), in document order: dither a photo into a
   sheet, then cut shreds from `@sheet`; toner one picture and not its neighbour. Params take drivers like `post`'s;
-  `blend` as for shader (multiply lays the result like ink over what is there). The chain runs at the source's resolution: a
+  `blend` as for shader (multiply lays the result like ink over what is there); without `into` and without `blend` the
+  result is laid **opaque**, so a finished layer of black type blacks out the frame: give it `"blend": "alpha"`. The chain
+  runs at the source's resolution: a
   half-size image as `src` gives half-size grain and blobs; draw it into a full-size layer first (an `image` system with `into`)
   when the finish belongs at the sheet's resolution.
 - `post`: a chain of `[name, params]` from the finishing kit; `display`: tone map and exposure, always last. Flat, pixel, 1-bit
@@ -626,6 +746,11 @@ lines.set({ each: { offset: (i, n, t) => [0, 6 * Math.sin(TAU * (t.phase - i / n
   pixels (noir wireframes); `transform` turns it; `occlude: true` hides it behind nearer surfaces. A path item takes a colour per
   point (`{ "points": [[x, y], …], "colors": ["#…", …] }`: colour along the stroke, as `strand-ring` does); generated paths
   drop them (`collectPaths` builds a generator's paths without `colors`), so a generator cannot yet colour along its paths.
+- `dash: [on, off]` and `dashOffset` belong to the system, not to a path item; `dashOffset` is the pattern's position at the
+  path's start (as in SVG), so `dashOffset: d / 2` centres a dash on the start. A vector tool stretches the period per line
+  to a whole number of periods per quarter: measure each closed path's period from its runs (`two-pins`). Arrowheads are an
+  open V or a filled triangle; a notched, swept-back head is a `shape` path placed at the tip, the shaft ending inside it
+  (`tide-arrows`).
 - **Every path moves on its own, live** (one system for twenty rings, a fan, a row of letters): `offset` [dx, dy], `rotate` (deg),
   `scale`, `origin`, `width`, `opacity`, `trim` [from, to], `color` on any item (`paths[k]`, `svg[k]`, `generate[k]`, `dots[k]`), or for
   every path in `each`. A formula is evaluated once per path: `"each": { "offset": ["=7 * cos(TAU * (phase - 0.25 - 0.55 * i / n))", 0] }`.
@@ -1134,6 +1259,9 @@ and prints the closest entries: read them before writing a line. Write the note,
   example that does not capture. When it passes, the manifest's status becomes `checked` and the library is rebuilt; the
   integrator's review makes it `reviewed`. Use your plugin in your piece straight away; it does not wait for the review.
 Never edit `lib/` for a plugin, never make one for a value or a one-off inline rule, and never make one without the search.
+- A vec4-list param (`vec4s`, such as a path's points) holds no more entries than its default: reserve the capacity in the
+  default (16 points of zeros, say), and a document fills what it needs. A rule may write `p.kind` (it is stored back): that
+  is how a grain changes population mid-life (`rule/let-go`), with the other rules gated by `only`.
 
 ## Diagnosing
 `node tools/inspect.mjs <piece> --frame 40` dumps every pass; `--stats` numbers only. `node tools/evalpiece.mjs <piece> --tier master
@@ -1141,5 +1269,8 @@ Never edit `lib/` for a plugin, never make one for a value or a one-off inline r
 (`node tools/serve.mjs`, then `http://127.0.0.1:8417/tools/preview/?piece=sketches/<family>/<piece>`) has params as sliders,
 a timeline, tier and seed, per-pass GPU ms, the inputs as they arrive, the guard's budgets and slow frames, live reload. A
 preview in a hidden tab or pane gets no animation frames from the browser and stands still: step it (◀ ▶, `__piece.step()`).
-A browser may quantize GPU times (the app's browser pane: 0.066 ms steps), so a light pass reads 0. `npm test` and `npm run test:gpu` must stay green; every GPU tool
+A browser may quantize GPU times (the app's browser pane: 0.066 ms steps), so a light pass reads 0. A WGSL compile error
+in a capture shows only as `Waiting failed: 120000ms exceeded`, with no page error: when a capture times out, read your
+shader first (`TAU` and `PI` are already defined by `<math>`; a keys driver with `wrap` must not have a key at t = 1; a
+`params` name may be a WGSL reserved word). `npm test` and `npm run test:gpu` must stay green; every GPU tool
 waits for the GPU lock, so run them one at a time.

@@ -1,0 +1,37 @@
+{
+  "id": "arena-5630819",
+  "lane": "dust-smoke",
+  "bot": "dust-smoke-2",
+  "piece": "sketches/particle-matter/5630819-sand-hook",
+  "label": "rule/path-birth: sand born along a measured Catmull-Rom path with a half-width at each point, spread by area, veined by a noise in path coordinates, and sprayed off the outside of the bend",
+  "predicted": { "verdict": "close", "expected": 68 },
+  "reached": {
+    "by_eye": 48,
+    "compare": { "overall": 0.702, "region": 0.0, "ink": 0.778, "cover": 0.608, "detail": 0.957, "scale": 0.972, "radial": 0.948,
+                 "layout": 0.828, "palette": 0.946, "fg": 0.696, "edges": 0.757, "orientation": 0.804, "colour": 0.934, "grain": 1.0 },
+    "measured_over": "the still (frame 0)",
+    "kept_over_higher": "none higher; round 6 (0.693, region 0.067, the only non-zero region) had smoother veins and a spray caustic; the kept version is round 8's values on the plugin, whose spray no longer focuses into rays"
+  },
+  "rounds": 8,
+  "minutes": 16,
+  "searches": [
+    { "q": "burst of tan sand frozen in a hooked ribbon with fine spray", "found": ["templates/ring-wave", "rules/fadeInOut", "plugins/system/ribbon", "templates/glitter-lanes"], "verdict": "ribbon draws filled bands, glitter-lanes keeps grains on straight lanes from one point; nothing lays grains along a curved path" },
+    { "q": "grains born along a curved path with a radius profile and loose spray", "found": ["templates/strand-ring", "templates/galaxy-threads", "generators/rings", "systems/shape", "plugins/system/stamp", "plugins/rule/perforate"], "verdict": "nothing" },
+    { "q": "emitter path points tension radius profile", "found": ["emitters/line", "emitters/cone", "emitters/torus", "emitters/shell", "generators/star"], "verdict": "the emitter shapes are a fixed set without a path; the researcher's gap tag path-emitter asks for exactly this" }
+  ],
+  "reused": ["templates/smoke-fibres (the lit-smoke setup: premultiplied, sort depth, smoke shade, shadow with grain and thin)", "systems/particles", "emitters/point", "shades/smoke", "passes/blur", "passes/display"],
+  "made": {
+    "templates": [],
+    "plugins": ["rule/path-birth"],
+    "inline": ["update rule lit (one brightness)"]
+  },
+  "source": ["reference: the hook centre line and its half-widths read off the photograph, columns for the band and rows for the hook (measure/band.py); measured geometry, no traced pixels"],
+  "gaps": [
+    { "tag": "photo-content", "need": "the photograph's band is a crisp sheet of packed sand with bright lumps and a sharp lit edge; ours is a softer speckled band (a round section of grains), and its spray is coarser and brighter than the photograph's fine haze (ink 1.44x)", "points": 8 },
+    { "tag": "sheet-section", "need": "the band reads as a folded sheet seen at an angle (a lit top face, a dark underside, an edge-on line down the hook); path-birth's section is round. A ribbon section (a flat band twisted along the path) would carry it", "points": 6 },
+    { "tag": "path-emitter", "need": "made: rule/path-birth", "points": 1 }
+  ],
+  "what_helped": "Measuring the band before placing it: band.py (centroid and extent of the bright pixels, by column for the band and by row for the hook) showed the band twice as thick as eyeballed and gave the centre line; spreading the grains along the path by area kept the wide start from going thin. The crop of the photograph showed the spray is separate one-pixel grains under one a pixel, not a smoky haze: few opaque specks (round 4 on) instead of many faint grains (round 3 smoke). Lumpier veins (a noise along and across the path) lifted detail and scale to 0.96-0.98.",
+  "what_misled": "The researcher's recipe (a sphere emitter driven along the hook, frozen at a frame) would have needed a simulation and a frame choice; laying the grains in closed form at birth needs neither. A vec4-list param's default sets its capacity: a short default silently drops the later points (the plugin's first test caught it). Keeping the spray flat to the picture (to stop perspective rays) made each place throw along one normal line, and the normals of every bend focused into bright cones (rounds 6-8, a caustic, first blamed on the hash): spray must spread along the path too (path-birth's scatter). Compare's region stayed 0 for every round: on a still with a thin diagonal subject the 8x8 map punishes any offset of the band and the spray.",
+  "notes": "A stock photograph of sand; no stand-ins needed (no person or product), CG grains stand for the real sand. The kept capture is round 8's values on rule/path-birth with the scatter term."
+}

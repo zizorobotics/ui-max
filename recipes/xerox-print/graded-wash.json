@@ -1,0 +1,348 @@
+{
+ "name": "graded-wash",
+ "ref": "arena-1240485",
+ "label": "a wash whose thickness is measured: a warm grey dye's density fitted on the photograph's log colour, over an even blue wash, under opaque paint",
+ "source": [],
+ "width": 400,
+ "height": 403,
+ "fps": 1,
+ "loop": 1,
+ "seed": 12,
+ "plugins": [
+  "effect/scan-grain"
+ ],
+ "background": [
+  0,
+  0,
+  0
+ ],
+ "systems": {
+  "washes": {
+   "type": "shape",
+   "into": "cov",
+   "shapes": [
+    {
+     "shape": "box",
+     "rect": [
+      -10,
+      -10,
+      420,
+      45.5
+     ],
+     "fill": "#0000ff",
+     "blend": "add",
+     "feather": 8
+    },
+    {
+     "shape": "box",
+     "rect": [
+      -10,
+      49,
+      420,
+      370
+     ],
+     "fill": "#ffff00",
+     "blend": "add",
+     "feather": 1
+    }
+   ]
+  },
+  "load": {
+   "type": "shader",
+   "into": "cov",
+   "blend": "multiply",
+   "fs": "file:graded-wash/wash.wgsl",
+   "params": {
+    "seed": 2,
+    "along": 34,
+    "across": 9,
+    "pool": 30,
+    "load": 0.18,
+    "blot": 0.22,
+    "dragWide": 30,
+    "dragLong": 260,
+    "drag": 0.15,
+    "dragGain": 2,
+    "dragPow": 2.5,
+    "fineScale": 3,
+    "fine": 0.21,
+    "rim": 0.18,
+    "wRim": 4,
+    "dMin": 0.1,
+    "dCorner": 0.16,
+    "x1": 398,
+    "wCornerX": 30,
+    "wCornerY": 40,
+    "d0": 0.32123,
+    "du": 2.36666,
+    "dv": -0.5272,
+    "duu": -3.89882,
+    "duv": -0.00601,
+    "dvv": -0.30795,
+    "duuu": 2.22192,
+    "dvvv": 0.35327,
+    "dLeft": 0.20717,
+    "x0": 3,
+    "wLeft": 45,
+    "dTop": 0.11557,
+    "y0": 57,
+    "wTop": 5,
+    "dBottom": -0.10137,
+    "y1": 398,
+    "wBottom": 12,
+    "grey": 1,
+    "greyLoad": 1,
+    "cream": 1
+   }
+  },
+  "brushed": {
+   "type": "finish",
+   "src": "@cov",
+   "into": "cov2",
+   "post": [
+    [
+     "drag",
+     {
+      "mode": "mean",
+      "angle": 0,
+      "length": 6,
+      "seed": 4
+     }
+    ]
+   ]
+  },
+  "canvas": {
+   "type": "finish",
+   "src": "@cov2",
+   "into": "photo",
+   "post": [
+    [
+     "paper",
+     {
+      "tone": [
+       1,
+       1,
+       1
+      ],
+      "inks": [
+       [
+        0.6484,
+        0.8666,
+        0.9818
+       ],
+       [
+        0.2735,
+        0.2272,
+        0.2239
+       ],
+       [
+        0.7245,
+        0.6814,
+        0.4714
+       ]
+      ],
+      "opaque": 0,
+      "fibre": 0.15,
+      "fibreAngle": 0,
+      "fibreScale": 14,
+      "mottle": 1,
+      "tooth": 0.3,
+      "vignette": 0,
+      "noise": 0.012,
+      "seed": 3
+     }
+    ]
+   ]
+  },
+  "paint": {
+   "type": "shape",
+   "into": "photo",
+   "shapes": [
+    {
+     "shape": "box",
+     "rect": [
+      -10,
+      35.5,
+      420,
+      16.8
+     ],
+     "fill": "#0f1559",
+     "feather": 0.8
+    },
+    {
+     "shape": "box",
+     "rect": [
+      29.3,
+      71.4,
+      66.8,
+      66.45
+     ],
+     "fill": "#101005",
+     "feather": 0.8
+    },
+    {
+     "shape": "box",
+     "rect": [
+      294.85,
+      294.3,
+      66.6,
+      68
+     ],
+     "fill": "#101005",
+     "feather": 0.8
+    }
+   ]
+  },
+  "frame": {
+   "type": "shape",
+   "into": "photo",
+   "shapes": [
+    {
+     "shape": "polygon",
+     "points": [
+      [
+       [
+        -5,
+        -5
+       ],
+       [
+        405,
+        -5
+       ],
+       [
+        405,
+        408
+       ],
+       [
+        -5,
+        408
+       ]
+      ],
+      [
+       [
+        2,
+        1
+       ],
+       [
+        400.7,
+        0.6
+       ],
+       [
+        405,
+        401.3
+       ],
+       [
+        -1.4,
+        404.5
+       ]
+      ]
+     ],
+     "fill": "#a09e9a"
+    },
+    {
+     "shape": "polygon",
+     "points": [
+      [
+       [
+        2,
+        1
+       ],
+       [
+        400.7,
+        0.6
+       ],
+       [
+        405,
+        401.3
+       ],
+       [
+        -1.4,
+        404.5
+       ]
+      ],
+      [
+       [
+        3.96,
+        2.94
+       ],
+       [
+        398.8,
+        2.7
+       ],
+       [
+        403,
+        399.4
+       ],
+       [
+        0.5,
+        402.6
+       ]
+      ]
+     ],
+     "fill": "#17140e"
+    }
+   ]
+  },
+  "soften": {
+   "type": "shader",
+   "inputs": {
+    "photo": "@photo"
+   },
+   "fs": "file:graded-wash/soften.wgsl",
+   "params": {
+    "soften": 0.12
+   }
+  }
+ },
+ "post": [
+  [
+   "scanGrain",
+   {
+    "amount": 0.01,
+    "mono": 0.85,
+    "soft": 0.2,
+    "block": 0.3,
+    "dark": 0.45,
+    "seed": 3,
+    "animate": 0
+   }
+  ]
+ ],
+ "display": {
+  "flat": true
+ },
+ "recipe": {
+  "family": "xerox-print",
+  "vibe": [
+   "scan & relief",
+   "flat editorial"
+  ],
+  "origin": "bot-made",
+  "by": "scan-relief-2",
+  "reference": "arena-1240485",
+  "note": "A colour-field painting photographed straight on (Agnes Martin: a cream band, a ruled ultramarine stripe, a grey-blue field holding two black squares). The field is graded, darker to the top right and lighter to the bottom left, and the cream band above it is not, so the grading is the paint, not the lamp: two Beer-Lambert washes through paper's inks on a white gesso tone (1, 1, 1): r an even blue wash (ink 0.648 0.867 0.982 linear), g a warm grey wash whose DENSITY D(x, y) is measured (wash.wgsl: a cubic in u, v plus three edge exponentials, a narrow pooled line under the stripe and a corner where the brush ran out; fitted on the reference's smoothed log colour by the piece's measure/fit.py, the grey ink being the transmittance per unit density, 0.27 0.23 0.22), b the cream band, its mask fading over its last 5 px above the stripe. The brush is a load multiplied into all three: horizontal strokes, pools, a fine mottle, a few vertical drags (the noise's peaks only: sign(n) |2n|^2.5, so the wide brush leaves three or four marks, not a corrugation; their column-mean spread matches the reference's 4.4), and a rim where both washes thin over the left edge's last px (the gesso shows); then drag mean 6 px sideways. The stripe and the squares are opaque paint drawn after paper on their measured edges (sub-pixel crossings, half way between neighbours). The frame is the dark gap round the canvas as one keystoned even-odd quad ring (its inner edge measured from the coverage of each edge row, not the darkest pixel: the line is 1.9 px wide). soften.wgsl resamples in display values, effect/scan-grain 0.01. To reuse on another graded wash: run measure/fit.py's model on the new picture (mask the opaque marks), paste the coefficients, and solve the two inks from its alpha and beta per channel. Misses: the field's clouds and drags are placed by noise, not where the painter's are (region 0.87); the light corner is a little cyan; the reference's colour clusters are 8 against our 6.",
+  "verified": "2026-11-09",
+  "metrics": {
+   "overall": 0.939,
+   "ink": 0.996,
+   "cover": 1,
+   "detail": 0.972,
+   "scale": 0.95,
+   "radial": 0.985,
+   "layout": 0.993,
+   "palette": 0.989,
+   "fg": 0.987,
+   "edges": 0.946,
+   "orientation": 0.98,
+   "colour": 0.707,
+   "grain": 0.98,
+   "region": 0.872
+  },
+  "rounds": 7,
+  "derivedFrom": "banded-wash",
+  "capture": {
+   "frames": "0"
+  },
+  "comparer": "region map (day 3)"
+ }
+}

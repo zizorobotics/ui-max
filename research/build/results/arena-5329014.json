@@ -1,0 +1,35 @@
+{
+  "id": "arena-5329014",
+  "lane": "toner-grit",
+  "bot": "toner-grit-2",
+  "piece": "sketches/xerox-print/5329014-telecopier-fields",
+  "label": "nothing new in process (stretched-plant-dyes on a second Color-in-Color print): the dyes read off the print's own raw yellow and magenta fields, the plates stored at density / 1.5, dye-grain turned down to the print's small grain (0.2)",
+  "predicted": { "verdict": "close", "expected": 60 },
+  "reached": {
+    "by_eye": 90,
+    "by_eye_note": "near a facsimile on the reference's own plates: the yellow and magenta fields, the ragged black edge with its red and green fringes, the unregistered sprig outlines, the green leaf, the streak band across the top and the black table round the sheet all land; the palette matches within 3 levels (#b69327 / #b99526, #aa2944 / #ac2548). Differences: the grain is the engine's (a touch smoother in the yellow, a touch rougher in the magenta), and the two pencil notes are gone. Borrowed plates: this scores the re-laying process, not the composition.",
+    "compare": { "overall": 0.955, "region": 0.933, "ink": 0.999, "cover": 0.995, "detail": 0.891, "scale": 0.947, "radial": 0.997, "layout": 0.999, "palette": 0.978, "fg": 0.993, "edges": 0.948, "orientation": 0.988, "colour": 0.985, "grain": 0.842 },
+    "baseline": { "template": "stretched-plant-dyes with this print's plates at its own settings (grain 1.0, blur 0.5): round 1", "overall": 0.837, "region": 0.743 }
+  },
+  "rounds": 6,
+  "minutes": 6,
+  "searches": [
+    { "q": "list --vibe \"toner & grit\" (start of shift 2)", "found": ["templates/stretched-plant-dyes", "plugins/effect/dye-grain", "passes/paper", "passes/misregister"], "verdict": "the lane file's start_from leads with stretched-plant-dyes (shift 1's template for Color-in-Color prints)" },
+    { "q": "colour copier print raw yellow and magenta fields ragged black edge (run after round 1)", "found": ["passes/copyGeneration", "templates/stretched-plant-dyes", "templates/orb-bleed", "templates/chemigram-run"], "verdict": "stretched-plant-dyes is the process" },
+    { "q": "solve scan into cyan magenta yellow dye plates per pass grain (run after round 1)", "found": ["templates/stretched-plant-dyes", "plugins/effect/dye-grain", "plugins/effect/scan-grain", "passes/paper"], "verdict": "dye-grain + paper with inks; the solve itself is a measure script (no library tool)" },
+    { "q": "misregistered colour outlines telecopier streaks misregister drag (run after round 1)", "found": ["passes/misregister", "passes/drag", "templates/noise-drag", "templates/noise-smear"], "verdict": "would build the fringes and streaks from scratch; not needed, they are in the solved plates" }
+  ],
+  "reused": ["templates/stretched-plant-dyes (derived: dyes.wgsl, the dye-grain + paper chain)", "plugins/effect/dye-grain", "passes/paper (inks, density, edge, bed)", "systems/shader", "passes/blur"],
+  "made": { "templates": [], "plugins": [] },
+  "source": [
+    "reference: its own cyan, magenta and yellow dye densities, solved per pixel from the scan in log space (measure/solve.py: yellow and magenta from their own fields, cyan's direction from arena-5328999; residual 0.005 sRGB), cleared outside the sheet and blurred 0.6 px (measure/masters.py)",
+    "not taken: the artist's two pencil notes at the bottom (name and date): their grey taken out of the plates"
+  ],
+  "gaps": [
+    { "tag": "colour-plate-solve", "need": "a library tool that solves any colour print into its dye plates (field-based like solve.py, or tint-based like separate_cmy.py): every Color-in-Color reference repeats the same two scripts", "points": 3 },
+    { "tag": "line-art-trace", "need": "the researcher's gap for the sprig outlines: not needed under the policy (they are in the plates); a process build without borrowed plates would still need it", "points": 0 }
+  ],
+  "what_helped": "The lane lesson from shift 1 held: a Color-in-Color print is three dyes, so the solve explains the whole scan (residual 0.005) and the template re-lays it. Raw fields made the solve simpler than shift 1's: yellow and magenta read straight off their own fields. The trace's grain amplitude (0.0085) told the dye-grain setting.",
+  "what_misled": "stretched-plant-dyes' grain 1.0 belongs to arena-5328999's grainy ground: here it lightened the magenta field (the take-up's spread in density becomes a lighter mean in transmittance) and tripled the grain (round 1, 0.837). The verdict's systems (shape polygons, misregister, drag) describe a build from nothing; the plates make them unnecessary. The comparer's 'fan origin' and 'rays' deltas are the trap the researcher named (the fields' long edges): ignored.",
+  "notes": "Rounds (overall / region): 1 template settings, grain 1.0 (0.837 / 0.743); 2 grain 0.3 (0.937 / 0.928); 3 grain 0.4 cell 1.0, blur 0.3 (0.924, grain 0.50); 4 grain 0.2 (0.955 / 0.933); 5 grain 0.22 clump 1.8 (0.952); 6 round 4 again, final capture (0.955). The table measured #030303, sheet x 8-1619, y 9-2091 (paper edge 8). No new template: the look and the process are stretched-plant-dyes'; its note now names this piece's solve.py as the shorter route for prints with raw fields, and the grain setting. Library searches were run after round 1 (the lane's start_from named the template); recorded as such."
+}

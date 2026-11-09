@@ -26,7 +26,7 @@
     "1-bit & stipple"
    ],
    "verdict": "now",
-   "expected": 88.0,
+   "expected": 88,
    "confidence": "high",
    "level": "foundation",
    "what": "One frame of a code video: a 10 by 10 grid of white periods on black, one per font, each scaled to fill its cell; most are round or oval, six are rectangles or slanted parallelograms.",
@@ -58,7 +58,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "medium",
    "level": "foundation",
    "what": "Scan of a line-printer map: a three-line legend, then New Hampshire shaded in rows of dots, 0s, Xs and #s on cream paper.",
@@ -94,7 +94,7 @@
     "flat editorial"
    ],
    "verdict": "partly",
-   "expected": 58.0,
+   "expected": 58,
    "confidence": "low",
    "level": "inline",
    "what": "Screen recording of a drawing tool (720x720, 149 frames at 33 fps): on grey, a cursor drags looping ribbons that carry THIS & THEN in black capitals on white, a black band with Basho's haiku in Japanese, a striped racetrack band and cyan-white-navy-red gradient tapes; five swatches top left.",
@@ -131,7 +131,7 @@
     "flat editorial"
    ],
    "verdict": "now",
-   "expected": 82.0,
+   "expected": 82,
    "confidence": "medium",
    "level": "foundation",
    "what": "One frame of a code-sketch video: a five-by-five grid of white letter Os on black; far from the cursor (bottom right) identical wide heavy ovals, near it Os that are tall, thin, round or slanted.",
@@ -165,7 +165,7 @@
     "1-bit & stipple"
    ],
    "verdict": "close",
-   "expected": 78.0,
+   "expected": 78,
    "confidence": "medium",
    "level": "inline",
    "what": "Looping animation (640x640, 120 frames at 33 fps): a black capital R drifts over a 32 px grid of black dots on white; wherever its edge meets a dot they fuse with a liquid neck, so every edge, counters too, is beaded.",
@@ -185,7 +185,7 @@
    "blocker": null,
    "verdict_file": "research/feasibility/items/arena-1515156.json",
    "notes": "Trace: 120 frames, 33 fps, screen of 32 px at 0 deg (the dot pitch), edges 0.73 (anti-aliased), five flat colours (the gif's yellow/blue edge fringes: ignore or quantize). The beading is the whole look: tune smin k against the neck width between the dots and the edge (about 10-14 px). The R sits partly off-frame in frames 1 and 4 and at the right in frame 3: it travels and returns.",
-   "wave": null,
+   "wave": 2,
    "order": 5
   },
   {
@@ -199,7 +199,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 78.0,
+   "expected": 78,
    "confidence": "medium",
    "level": "foundation",
    "what": "One frame of a code video: the alphabet A to Z in white on black in a five-column grid, each letter in a different weight or style of a geometric sans (black, hairline, italics) plus a serif W, the cursor inside the O.",
@@ -210,6 +210,9 @@
     "gamma srgb, display flat"
    ],
    "start_from": [
+    "dash-alphabet",
+    "gooey-letter",
+    "line-printer-map",
     "talk-normal",
     "kunst-tunnels"
    ],
@@ -234,7 +237,7 @@
     "noir line"
    ],
    "verdict": "close",
-   "expected": 72.0,
+   "expected": 72,
    "confidence": "medium",
    "level": "inline",
    "what": "One video frame: an alphabet in three rows of condensed capitals on black, every letter made of one short slanted white dash repeated on a fixed grid over dim grey dashes; the first cells still scattered.",
@@ -255,7 +258,7 @@
    "blocker": null,
    "verdict_file": "research/feasibility/items/arena-10025454.json",
    "notes": "Only one frame of the video is on file: match that frame; the gathering animation (scattered dashes in A-C) is a seeded hash, not measurable. Measure the dash pitch, slant and length with boxes.py; dim dashes are about a quarter of white. Letters read through the dash sampling, so a stand-in face costs little.",
-   "wave": null,
+   "wave": 2,
    "order": 7
   },
   {
@@ -269,7 +272,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 72.0,
+   "expected": 72,
    "confidence": "medium",
    "level": "foundation",
    "what": "Type specimen: LEO, GEMINI, ARIES in three centred lines of serif pixel capitals on off-white, every pixel a thin-outlined four-pointed star touching its neighbours tip to tip.",
@@ -290,7 +293,7 @@
    "blocker": "transcribing the star positions of ten distinct letters by eye",
    "verdict_file": "research/feasibility/items/arena-11579709.json",
    "notes": "Trace: monochrome, hard edges, strokes 1.2 px curvy (the star arcs). Star tips reach half the pitch so neighbours touch; the shape star (straight sides) is wrong, use a path with four concave arcs. Each letter sits on a barely whiter cell than the ground: keep those boxes. Repeated letters (E x3, I x3) cut the transcription to ten bitmaps.",
-   "wave": null,
+   "wave": 2,
    "order": 8
   },
   {
@@ -304,7 +307,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 70.0,
+   "expected": 70,
    "confidence": "medium",
    "level": "foundation",
    "what": "Screenshot of an 1873 newspaper page (3207x2238): three neighbouring ads each repeat one phrase in blocks of ten lines, OYSTERS blocks hopping left, centre, right, CHARLOTTE RUSSE stepping right line by line in sawtooth ramps, PURE ICE CREAM blocks alternating left and right.",
@@ -318,6 +321,9 @@
     "display flat"
    ],
    "start_from": [
+    "dash-alphabet",
+    "gooey-letter",
+    "line-printer-map",
     "four-elements"
    ],
    "missing": [
@@ -342,7 +348,7 @@
     "1-bit & stipple"
    ],
    "verdict": "close",
-   "expected": 65.0,
+   "expected": 65,
    "confidence": "medium",
    "level": "inline",
    "what": "Looping animation (800x600, 60 frames at 33 fps): rows of THANKS2000 in wide heavy capitals climb a white frame, squashed near the top and bottom like print on a turning drum; low rows are outlines, middle rows black below a split line, top rows solid and clipped.",
@@ -353,6 +359,9 @@
     "display flat (two tones plus anti-aliasing)"
    ],
    "start_from": [
+    "dash-alphabet",
+    "gooey-letter",
+    "line-printer-map",
     "letters-yep-okay"
    ],
    "missing": [
@@ -377,7 +386,7 @@
     "noir line"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "medium",
    "level": "inline",
    "what": "Type specimen (1200x750): the alphabet A to Z in three rows of white capitals on black, each letter hatched with dozens of straight strokes at mixed angles, every stroke a line of overlapping translucent circles that swell from pinpoints to fat discs.",
@@ -388,6 +397,9 @@
     "display flat"
    ],
    "start_from": [
+    "dash-alphabet",
+    "gooey-letter",
+    "line-printer-map",
     "ring-wave"
    ],
    "missing": [
@@ -412,7 +424,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "medium",
    "level": "foundation",
    "what": "One video frame (640x640) of ASCII text: black monospace characters in nine vertical columns, alternate columns on cyan fading to white mid-height; each column runs from dense 0, 8, N at the top through sparse dots, bars and brackets to woven ZNZNZN rows at the bottom.",
@@ -424,6 +436,9 @@
     "gamma srgb, display flat"
    ],
    "start_from": [
+    "dash-alphabet",
+    "gooey-letter",
+    "line-printer-map",
     "kunst-tunnels"
    ],
    "missing": [
@@ -447,7 +462,7 @@
     "type as matter"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "low",
    "level": "inline",
    "what": "Looping 3D animation (1920x1080, 192 frames at 25 fps): a 7 by 4 grid of black balls on black, seen only by thin white rims, each wrapped by thick white letters (R, F, T, Z, S) that bend round it and slide off its edge as it turns.",
@@ -457,7 +472,11 @@
     "shader system: per grid cell an analytic sphere hit, the hit point turned by angle(t - lag * cellIndex) about a tilted axis, mapped to the band's uv (longitude, latitude) and sampled for white; a thin rim where dot(n, v) is small; back hemisphere hidden",
     "display flat (two tones plus anti-aliasing)"
    ],
-   "start_from": [],
+   "start_from": [
+    "dash-alphabet",
+    "gooey-letter",
+    "line-printer-map"
+   ],
    "missing": [
     "layer-on-mesh",
     "motion-choreography-guess"
@@ -478,7 +497,7 @@
     "type as matter"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "low",
    "level": "inline",
    "what": "Screen capture of a code sketch (1024x640): two rows of six capitals on white (GENERA / TYPOGR), each a tangle of hundreds of straight black and grey hairlines fanning between points on its outline, over pale grey ghost letters; a blue slider reading 70.0 at bottom left.",
@@ -490,6 +509,9 @@
     "gamma srgb, display flat"
    ],
    "start_from": [
+    "dash-alphabet",
+    "gooey-letter",
+    "line-printer-map",
     "four-elements"
    ],
    "missing": [
@@ -513,7 +535,7 @@
     "op & warp"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "low",
    "level": "inline",
    "what": "Screen recording of a type tool (720x720, 72 frames at 33 fps): on black, POST - SPACE in hairline condensed outline capitals repeats in mirrored rows that shrink and multiply toward the middle until tiny text forms an elliptical moire lens; sliders COLUMNWIDTH, ROWS, LETTERHOLDER, SLOPEFACTOR, TRACKING, LETSTROKE along the bottom.",
@@ -550,7 +572,7 @@
     "signal & glitch"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "low",
    "level": "foundation",
    "what": "Screen recording of a type tool (720x720, 120 frames at 33 fps): on black, SILENCE in bold white sans capitals rises diagonally; SIL stays clean while the later letters tear into ragged, displaced noise; blue sliders at the top and bottom, a cursor dragging them.",
@@ -587,7 +609,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 56.0,
+   "expected": 56,
    "confidence": "low",
    "level": "foundation",
    "what": "Screenshot of an 1873 newspaper page (2038x2256): four ad columns of repeated lines where LEMON, VANILLA, STRAWBERRY, CHOCOLATE slide down in diagonal ramps, TEN THOUSAND and 10,000 stack into a narrow tower, and pillars of BLACK, DRESS, IRON face pillars of SILKS, GOODS, GRENADINES across a centred column.",
@@ -600,6 +622,9 @@
     "display flat"
    ],
    "start_from": [
+    "dash-alphabet",
+    "gooey-letter",
+    "line-printer-map",
     "four-elements"
    ],
    "missing": [
@@ -623,7 +648,7 @@
     "type as matter"
    ],
    "verdict": "partly",
-   "expected": 50.0,
+   "expected": 50,
    "confidence": "low",
    "level": "inline",
    "what": "Photo (530x353) of a printed sheet seen at a steep angle: a grid of small black dots on white, and lowercase letters built from larger marks, green circles and red and blue diamonds, overlapping out of register and turning near-black where they stack; marks shrink toward each letter's edge.",
@@ -634,7 +659,11 @@
     "shader system (inline): the flat sheet layer sampled through a perspective homography for the photographed angle, a soft fold at the lower right, a little light falloff",
     "display flat"
    ],
-   "start_from": [],
+   "start_from": [
+    "dash-alphabet",
+    "gooey-letter",
+    "line-printer-map"
+   ],
    "missing": [
     "mark-grid-from-mask",
     "layer-perspective",
@@ -657,7 +686,7 @@
     "op & warp"
    ],
    "verdict": "partly",
-   "expected": 50.0,
+   "expected": 50,
    "confidence": "low",
    "level": "inline",
    "what": "Poster (1200x1680): GEN-, ERATIVE, TYPOG-, RAPHY in four rows of white block capitals on black; inside each letter, patches of tiny white squares curl out into swirling dotted sheets and moire ripples while the rest stays flat; a caption top left and a Processing code listing top right.",
@@ -669,6 +698,9 @@
     "display flat"
    ],
    "start_from": [
+    "dash-alphabet",
+    "gooey-letter",
+    "line-printer-map",
     "smoke-ball"
    ],
    "missing": [
@@ -693,7 +725,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 48.0,
+   "expected": 48,
    "confidence": "low",
    "level": "foundation",
    "what": "Screenshot of an 1873 front page (3000x1618): masthead, dateline, and five FREDERICK LOESER & CO. columns each holding a giant L built from small Ls, a centre spine of short rules, sparse small lines and one word built of small letters (SILKS, KID, BERLIN, BEAD, LACES), between columns of dense text.",
@@ -707,6 +739,9 @@
     "display flat"
    ],
    "start_from": [
+    "dash-alphabet",
+    "gooey-letter",
+    "line-printer-map",
     "four-elements"
    ],
    "missing": [
@@ -731,7 +766,7 @@
     "op & warp"
    ],
    "verdict": "partly",
-   "expected": 46.0,
+   "expected": 46,
    "confidence": "high",
    "level": "recipe",
    "what": "Screen recording of a warp tool (720x720): YEP. OKAY! in seven rows of heavy white capitals on a blue square between two thin sliders; the block starts flat, then letters bulge, twist and narrow into blades while red striped echo outlines ripple out from every letter.",
@@ -741,6 +776,9 @@
     "alternative for the ribbon look: text3d deform twist with side.stripes (sketches/demo/letters-twist), which narrows rows into spindles"
    ],
    "start_from": [
+    "dash-alphabet",
+    "gooey-letter",
+    "line-printer-map",
     "letters-yep-okay",
     "yep-okay-warp"
    ],
@@ -763,7 +801,7 @@
     "type as matter"
    ],
    "verdict": "partly",
-   "expected": 45.0,
+   "expected": 45,
    "confidence": "low",
    "level": "foundation",
    "what": "Screenshot of a type tool (1024x640): two rows of white capitals on black, each built from flat segments that trail long translucent white-to-black wedges down-right at one angle; blue slider bars labelled SEGMENTE, TRANSPARENZ, GRADZAHL, STROKES, VERZCALLBACK top left and EINS, ZWEI, DREI top right.",
@@ -775,6 +813,9 @@
     "display flat"
    ],
    "start_from": [
+    "dash-alphabet",
+    "gooey-letter",
+    "line-printer-map",
     "kunst-tunnels",
     "noise-smear"
    ],
@@ -799,7 +840,7 @@
     "flat editorial"
    ],
    "verdict": "partly",
-   "expected": 40.0,
+   "expected": 40,
    "confidence": "low",
    "level": "foundation",
    "what": "36 Days of Type slideshow (750x750, 26 frames at 2.5 fps): one letter per frame on white, each drafted as a different isometric object in black solids with thin edge lines: an impossible woven A, a B block with inset panels, an N between brackets, a folded-plate X, an I-beam, a ball with rods.",
@@ -833,7 +874,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 38.0,
+   "expected": 38,
    "confidence": "low",
    "level": "foundation",
    "what": "Scan of a whole 1873 newspaper ad page (6722x8515): nine ruled columns of small type where giant capitals are built from rows of small letters (LACE, CORSET, PANIC), and three middle columns repeat lines like CHARLES H. SPURGEON while sharing huge letters that spell TALMAGE and SPURGEON AND BONAR across their rules.",
@@ -845,6 +886,9 @@
     "display flat"
    ],
    "start_from": [
+    "dash-alphabet",
+    "gooey-letter",
+    "line-printer-map",
     "four-elements"
    ],
    "missing": [
@@ -869,7 +913,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 35.0,
+   "expected": 35,
    "confidence": "low",
    "level": "foundation",
    "what": "Scan of an 1874 front page (6766x8605): under THE BROOKLYN DAILY EAGLE masthead, five dry-goods columns spell KINZEY in letters built from small type, three times taller than the masthead, over a row 767 & 769 BROADWAY & EAST 9TH ST. that runs on from VOSS' in the next ad; the rest is dense columns of small type.",
@@ -883,6 +927,9 @@
     "display flat"
    ],
    "start_from": [
+    "dash-alphabet",
+    "gooey-letter",
+    "line-printer-map",
     "four-elements"
    ],
    "missing": [
@@ -895,6 +942,94 @@
    "notes": "Close to not recreation material: a page of text whose idea (KINZEY out-sizing the masthead) is reachable but small in area. If the brief allows, crop to the masthead and the KINZEY band; at full page, stand-in text texture at the right pitch and darkness is what the eye compares.",
    "wave": null,
    "order": 25
+  }
+ ],
+ "wave2": [
+  "arena-1515156",
+  "arena-10025454",
+  "arena-11579709"
+ ],
+ "shifts": [
+  {
+   "shift": 1,
+   "bot": "type-as-matter-1",
+   "report": "research/build/reports/type-as-matter-1.md",
+   "references": [
+    {
+     "id": "arena-1092219",
+     "by_eye": 75,
+     "expected": 62,
+     "compare": 0.857,
+     "label": "a character grid read off the scan (k-means over 2250 cells) and typed back as one box-fitted glyphs system, each strike offset by its row's paper feed and its own jitter"
+    },
+    {
+     "id": "arena-3284909",
+     "by_eye": 96,
+     "expected": 88,
+     "compare": 0.9,
+     "label": "marks measured into shape data: one ellipse per period by its moments (italic tilt kept), the square ones as polygons from their edge lines (fit.py)"
+    },
+    {
+     "id": "arena-9600294",
+     "by_eye": 48,
+     "expected": 58,
+     "compare": 0.687,
+     "label": "type as a brush: plugins/system/ribbon reads a text strip at (arc length, signed distance across) a drawn path, so the words keep their side and turn over on the way back"
+    }
+   ],
+   "templates": [
+    "font-periods",
+    "line-printer-map"
+   ],
+   "plugins": [
+    "system/ribbon"
+   ],
+   "notes": [
+    "library/notes/systems/glyphs.md (a whole character grid as one system)",
+    "library/notes/systems/shape.md (a reference full of blobs, measured in one call)"
+   ],
+   "lessons": "Every font's full stop measured into shape data (font-periods); a character grid read off a scan by k-means and typed back as one box-fitted glyphs system (line-printer-map); type as a brush along a path (system/ribbon, 48: the redrawing motion was the miss); glyphs output distance into a layer with warp and echo for contour stripes; text3d deform for ribbons."
+  },
+  {
+   "shift": 2,
+   "bot": "type-as-matter-2",
+   "report": "research/build/reports/type-as-matter-2.md",
+   "references": [
+    {
+     "id": "arena-10025454",
+     "by_eye": 90,
+     "expected": 72,
+     "compare": 0.917,
+     "label": "letters made of what they are printed with: plugins/system/mark-grid lights one slanted dash per cell of a fixed lattice, and the alphabet is elastic (A, B, C on their own stretched lattices)"
+    },
+    {
+     "id": "arena-11579709",
+     "by_eye": 95,
+     "expected": 72,
+     "compare": 0.976,
+     "label": "a pixel face whose only pixel is a star outline: plugins/system/mark-grid stamps one concave four-point star per lit cell, touching tip to tip, each letter on its own lattice (285 stars found by correlation)"
+    },
+    {
+     "id": "arena-1515156",
+     "by_eye": 92,
+     "expected": 78,
+     "compare": 0.938,
+     "label": "a gooey cut as data: the traced R and a 32 px dot grid drawn white into one layer, blurred (sigma 6) and cut at 0.4, so dots near the letter grow necks and let go as it drifts (fitted against smooth unions)"
+    }
+   ],
+   "templates": [
+    "dash-alphabet",
+    "gooey-letter",
+    "star-specimen"
+   ],
+   "plugins": [
+    "system/mark-grid"
+   ],
+   "notes": [
+    "library/notes/passes/threshold.md (the gooey cut and its soft edge after a wide blur)",
+    "library/notes/passes/blur.md (radius is not sigma: 1.69 r per pass, passes in quadrature)"
+   ],
+   "lessons": "Measure the reference's own structure with a script beside the piece, then let the engine do the process: a moving letter recovered as a low percentile of its frames aligned by the drift (gooey-letter: a blur and a cut, not a smooth union); lattices from profiles and autocorrelation; marks found by correlating the picture with the plugin's own mark (star-specimen: 285 stars, the star's waist chosen by the correlation peak). system/mark-grid draws a grid of one mark whose tone per cell comes from rows or a layer, and carried two references. A CPU model of each candidate process scored against the frames before any capture. post.blur's radius is not sigma (1.64 × radius per pass, passes in quadrature); threshold with a fixed soft gives 2–3 px edges after a wide blur: a gradient cut. The verdicts' processes were guesses three times."
   }
  ]
 }

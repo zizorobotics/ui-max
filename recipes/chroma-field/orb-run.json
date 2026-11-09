@@ -1,0 +1,257 @@
+{
+ "name": "orb-run",
+ "width": 377,
+ "height": 475,
+ "fps": 1,
+ "loop": 1,
+ "seed": 7,
+ "background": [
+  0.863,
+  0.863,
+  0.93
+ ],
+ "systems": {
+  "print": {
+   "type": "shader",
+   "params": {
+    "size": [
+     377,
+     475
+    ],
+    "c": [
+     186.3514,
+     129.3434
+    ],
+    "r1": 72.4468,
+    "r2": 87.8149,
+    "h": 158.5587,
+    "y0": 135.3547,
+    "sK": [
+     0.9,
+     0.2882
+    ],
+    "kIn": 0.423,
+    "kMax": 68.0539,
+    "kFade": [
+     244.4344,
+     368.5467
+    ],
+    "sB": [
+     0.3,
+     0.1123
+    ],
+    "offB": -1.1702,
+    "bAmt": 1.5,
+    "bHaze": 0.4283,
+    "bFade": [
+     347.2237,
+     401.1535
+    ],
+    "sM": [
+     37.467,
+     0.2884
+    ],
+    "offM": -0.5878,
+    "mAmt": 2.3,
+    "mGate": [
+     305.1746,
+     451.1737
+    ],
+    "haze": 0.0533,
+    "hazeY": [
+     130.0442,
+     380.0442
+    ],
+    "pool": 0.0407,
+    "poolY": [
+     293.9131,
+     371.0707
+    ],
+    "rect": [
+     27,
+     27,
+     349,
+     428
+    ],
+    "epsK": [
+     4.215,
+     5.5063,
+     5.0799
+    ],
+    "epsB": [
+     2.1106,
+     2.3021,
+     0.6787
+    ],
+    "epsM": [
+     2.1746,
+     5.9454,
+     1.3458
+    ],
+    "cream": [
+     0.851,
+     0.8309,
+     0.7911
+    ],
+    "border": [
+     0.8686,
+     0.8696,
+     0.9226
+    ],
+    "grain": 0.02,
+    "bHazeD": [
+     -3.3603,
+     23.9547
+    ],
+    "mHazeD": [
+     51.0671,
+     41.5647
+    ],
+    "poolW": 21.4443,
+    "cAmt": 0.0527,
+    "cOff": 3.0557,
+    "sC": [
+     0.5,
+     0.1002
+    ],
+    "cFade": [
+     383.1141,
+     581.4149
+    ],
+    "epsC": [
+     3.9949,
+     0.0,
+     0.3456
+    ],
+    "edgeOut": 411,
+    "st0": [
+     20,
+     87,
+     411,
+     0
+    ],
+    "st1": [
+     87,
+     113,
+     423,
+     0
+    ],
+    "st2": [
+     113,
+     219,
+     437,
+     0
+    ],
+    "st3": [
+     219,
+     360,
+     416,
+     0
+    ],
+    "st4": [
+     360,
+     360,
+     416,
+     0
+    ],
+    "teeth": 6,
+    "teethF": 0.45,
+    "edgeSoft": 1.2,
+    "bristle": 0.1,
+    "bristleF": [
+     0.35,
+     0.015
+    ],
+    "cSide": 0.8398,
+    "endPool": 0.5615,
+    "endPoolW": 1.0,
+    "pinkOut": 999,
+    "pk0": [
+     88,
+     109,
+     398,
+     0
+    ],
+    "pk1": [
+     109,
+     125,
+     416,
+     0
+    ],
+    "pk2": [
+     125,
+     143,
+     430,
+     0
+    ],
+    "pk3": [
+     143,
+     202,
+     402,
+     0.55
+    ],
+    "pk4": [
+     202,
+     250,
+     411,
+     0
+    ],
+    "pk5": [
+     250,
+     289,
+     413,
+     0
+    ],
+    "pk6": [
+     289,
+     360,
+     395,
+     0
+    ],
+    "pinkSoft": 2.5,
+    "bristleL": [
+     20,
+     3
+    ],
+    "fibre": 0.015,
+    "pinkTeeth": 5
+   },
+   "fs": "file:orb-run/print.wgsl"
+  }
+ },
+ "post": [],
+ "display": {
+  "tonemap": "none",
+  "exposure": 1
+ },
+ "recipe": {
+  "family": "chroma-field",
+  "vibe": [
+   "colour bloom",
+   "paper & ink"
+  ],
+  "origin": "bot-made",
+  "by": "colour-bloom-2",
+  "reference": "arena-2122734",
+  "note": "orb-bleed refitted and finished. A chemigram: dyes released from one orb run down the sheet, each as far as its wetness lets it; colour is the emulsion times exp(-sum of density x absorbance). Every number was fitted to the reference by a numpy twin of the shader (orb-run/twin.py: least squares in OKLab, noise at its mean): the black core narrows in a V under the orb, the indigo absorbs red and green alike, the run widens as it falls. A fourth dye is the blue's fast cyan front (red only, stronger on one side). The emulsion was brushed on in vertical strokes: each stroke ends at a measured height (st0-st4, orb-run/edge.py), the pink stops at its own stroke ends above them (pk0-pk6: x0, x1, end, the share left below), pools just above each end and shows bristle streaks only in the last ~30 px; a row of bristle teeth on the edge. For another brushed print: measure the strokes with edge.py and brush.py, refit with twin.py.",
+  "verified": "2026-11-09",
+  "metrics": {
+   "overall": 0.967,
+   "region": 0.91,
+   "ink": 0.999,
+   "cover": 1.0,
+   "detail": 0.998,
+   "scale": 0.976,
+   "palette": 0.982,
+   "edges": 0.991,
+   "colour": 0.95,
+   "grain": 0.93
+  },
+  "rounds": 5,
+  "derivedFrom": "orb-bleed"
+ },
+ "derivedFrom": {
+  "name": "orb-bleed",
+  "edits": []
+ }
+}

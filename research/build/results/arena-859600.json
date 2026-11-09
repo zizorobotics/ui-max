@@ -1,0 +1,29 @@
+{
+ "id": "arena-859600",
+ "lane": "signal-glitch",
+ "bot": "signal-glitch-2",
+ "by": "signal-glitch-2",
+ "piece": "sketches/fourth-wall/859600-window-trails",
+ "label": "a desktop that never repaints, as one shader: a lap of window copies at fixed places round a measured path, each pixel the most recent copy covering it, so the drag direction turns a flat box into a twisted ribbon (no persistent layer needed)",
+ "predicted": { "verdict": "close", "expected": 62 },
+ "reached": { "by_eye": 55, "compare": { "overall": 0.787, "region": 0.482, "edges": 0.859, "palette": 0.886, "detail": 0.727, "scale": 0.685, "motion": 0.299, "orientation": 0.946 } },
+ "rounds": 4,
+ "minutes": 7,
+ "searches": [
+  { "q": "node tools/library.mjs list --vibe \"signal & glitch\"", "found": ["nothing for trails that occlude: drag (smears), the lane's templates; no persistent layer"] },
+  { "q": "never cleared layer stacked copies window trail persistent", "found": ["the manual: layers start transparent each frame; code pieces have ctx.history(); no document option: the verdict's blocker (persistent-layer)"] },
+  { "q": "a shader loop over copies at path(t_k), most recent on top (the verdict's second route)", "found": ["systems/shader with a bounded loop and an early exit: used"] }
+ ],
+ "reused": ["systems/shader (inline WGSL, bounded loop with early exit)", "drivers keys (the drag angle)", "lib WGSL hash12, srgb_to_linear", "passes/blur", "passes/silver", "display flat"],
+ "made": { "templates": ["window-trails"], "plugins": [] },
+ "source": ["reference: the window centre's path (the ring's inner edge plus half the window), the drag over the clip (the black pane tracked per frame), the window's parts and grey levels, the small window and the desk band; the editor's code is stand-in dashes (unreadable 4 px text)"],
+ "gaps": [
+  { "tag": "persistent-layer", "need": "met for this case without one: a lap of copies in closed form (the most recent copy covering a pixel wins); a never-cleared layer would still be needed where the path is not known in closed form (a drag by hand with stops and reversals)", "points": 2 },
+  { "tag": "object-track", "need": "the path of the hidden copies: the stack hides all but the newest, and its stripes (which copy edges show, how far apart) encode the real path and pace; read them and the ribbon's right side would turn the right way (ours shows bottom edges where the gif shows vertical slivers)", "points": 6 },
+  { "tag": "camera-flicker", "need": "the gif changes everywhere every frame (6000-8000 px of 90000: a hand-held camera and the gif's dither), ours only where the window moves: motion 0.30", "points": 3 },
+  { "tag": "tiny-writing", "need": "the editor's code is ~4 px text: stand-in grey dashes", "points": 1 }
+ ],
+ "what_helped": "Tracking the newest copy by its black pane (the darkest 26 px square per frame) showed the clip: the window dragged anticlockwise along the top arc, a fifth of a lap in 66 frames, then a jump back; the frame-difference box covering the whole ring every frame was the camera, not the stack. The ring's inner edge plus half the window gave the path. In closed form a never-repainted desktop is a loop from the newest copy back one lap with an early exit at the first copy that covers the pixel: which edge of the older copies shows follows from the drag direction alone (right edges along the top, title bars down the left), and a pace that varies round the lap (copies farther apart at the bottom) shows the panes as dark slivers there.",
+ "what_misled": "The superellipse in the |cos|^(2/n) form has an infinite slope at the axes, so copies spread apart there and the stripes went wrong; the polar form (|cos/rx|^n + |sin/ry|^n)^(-1/n) keeps them even. The verdict's 'the ring is already full in frame 001: pre-roll a lap' holds; its 'motion reads as flicker because the camera and the stack change every frame' is half right: the stack does not change, the camera does.",
+ "notes": "Rounds: 0.687 / region 0.227 (ring too tall, blur 0.7 too soft) -> 0.762 / 0.413 (path refitted to the ring's extent, blur 0.35, desk band at 199) -> 0.759 / 0.445 (polar superellipse: even copies) -> 0.787 / 0.482 (the drag's pace varies round the lap). By eye: the stack, the newest window gliding along the top, the editor, the second window and the filmed grey are the gif's; the ribbon's twist differs in detail (its right side shows the copies' bottom edges where the gif shows vertical slivers; the gif's inner wall at the lower left is missing) and the camera's flicker is absent. The clip jumps back at its end as the gif does. Scripts: work/extract.py, track.py, pane.py (the drag), ring.py (the path), zoom.py, sheet.py, pair.py, build.py (writes piece.json)."
+}

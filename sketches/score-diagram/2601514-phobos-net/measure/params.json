@@ -1,0 +1,17 @@
+{
+ "label": "a crater field as a height layer (four power-law scales of soft, elongated bowls and banded grooves) under relief, cut by a traced net",
+ "minLen": 20,
+ "lineWidth": 2.6,
+ "routeWidth": 5.5,
+ "edgeWidth": 4.5,
+ "paper": 1.0,
+ "scaleInset": 24,
+ "craters": {
+  "seed": 3, "unit": 40, "depth": 0.6, "rim": 0.06, "ejecta": 0.04, "elong": 1.1,
+  "cell0": 260, "prob0": 0.5, "cell1": 120, "prob1": 0.25, "cell2": 46, "prob2": 0.25, "cell3": 20, "prob3": 0.3,
+  "grooveAngle": 0.0, "grooveSpacing": 12, "groove": 2.5,
+  "swell": 12, "rough": 0.5, "roughScale": 2.5
+ },
+ "relief": { "strength": 60, "azimuth": 315, "elevation": 30, "ambient": 0.35, "sheen": 0.02, "cavity": 0.15, "albedo": "#a4a4a4", "radius": 1.0 },
+ "post": [["blur", { "radius": 0.4 }]]
+}

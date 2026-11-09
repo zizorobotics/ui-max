@@ -1,0 +1,30 @@
+{
+  "name": "effect/shear",
+  "kind": "effect",
+  "summary": "Reads a layer or the frame back through a skew about an origin: type sheared as data, an italic made by a horizontal skew, a word whose baseline climbs by a vertical one (stems stay upright)",
+  "vibe": [
+    "flat editorial"
+  ],
+  "origin": "bot-made",
+  "by": "flat-editorial-2",
+  "since": "2026-11-09",
+  "for": "arena-179934",
+  "status": "reviewed",
+  "params": {
+    "skew": [
+      0,
+      0
+    ],
+    "origin": [
+      0,
+      0
+    ]
+  },
+  "seeAlso": [
+    "systems/shape",
+    "systems/image",
+    "passes/warp"
+  ],
+  "replaces": [],
+  "checked": "2026-11-09"
+}

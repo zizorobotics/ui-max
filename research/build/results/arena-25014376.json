@@ -1,0 +1,30 @@
+{
+  "id": "arena-25014376",
+  "lane": "noir-line",
+  "bot": "noir-line-2",
+  "piece": "sketches/score-diagram/25014376-tide-arrows",
+  "label": "filled swept-back arrowheads as shape paths at measured tips (tip, barb, notch, barb); arcs, rays and shafts measured",
+  "predicted": { "verdict": "now", "expected": 90 },
+  "reached": {
+    "by_eye": 94,
+    "compare": { "overall": 0.991, "region": 0.992, "ink": 1.0, "cover": 0.96, "edges": 0.976, "strokes": 0.995, "orientation": 0.996, "fg": 0.981 }
+  },
+  "rounds": 1,
+  "minutes": 7,
+  "searches": [
+    { "q": "broken circle arcs with arrows on the rim and a starburst of rays", "found": ["templates/ring-wave", "generators/rays", "generators/circle", "generators/text", "generators/handCircle", "templates/disc-bites", "templates/half-ring-turns"] },
+    { "q": "filled arrowhead swept back notch barb", "found": ["templates/scan-clip", "templates/stamp-tube", "plugins/system/stamp", "plugins/system/ribbon"] },
+    { "q": "arrow end arrowSize arrowAngle arrowFill", "found": ["generators/text", "generators/dot", "generators/hatch", "generators/circle"] },
+    { "q": "list --vibe \"noir line\" (this shift)", "found": ["templates/bell-plate (made on arena-50121193)", "systems/strokes", "systems/shape", "generators/rays", "generators/circle"] }
+  ],
+  "reused": ["templates/bell-plate (the plate frame, the caption tools caption.py and caption.mjs, the measure / make / look pattern)", "systems/strokes (explicit paths, butt caps, gamma srgb, blend max)", "systems/shape (path fills with exact coverage, as disc-bites draws its lenses)", "systems/glyphs", "tools/boxes.py"],
+  "made": { "templates": ["tide-arrows"], "plugins": [] },
+  "source": ["reference: the circle (centre, radius, the four arcs' ends), the twenty rays (angle, reach) and the twenty arrows (each shaft's line and ends; one head measured on the left arrow and used for all) measured off the plate by measure.py; the caption's ink boxes from caption.py"],
+  "gaps": [
+    { "tag": "typeface-missing", "need": "the caption's neo-grotesk; Arial on the plate's ink boxes (grow -0.12) is the stand-in", "points": 3 },
+    { "tag": "arrowhead-notch", "need": "strokes heads are an open V or a filled triangle; the plate's heads are filled and swept back into a notch (Illustrator's default). Solved here with a shape path per head; an arrowNotch option (the back edge's depth) would make it one key", "points": 1 }
+  ],
+  "what_helped": "The bell plate's tools carried straight over: caption.py split the four lines into words and descender fragments (System and George round their y and g) and caption.mjs set them with no hand-typed box. Measuring by script again: a circle fitted to radial cuts once the near-tangent arrows by the gaps were masked out (rms 1.5 -> 0.15 px), the starburst read off one ring of samples (20 rays, angles to 0.05 degrees, each its own reach), each arrow refined from a grid-read guess by cuts across its shaft and the ink run through its middle. Measuring the pen by integrated coverage gave one pen for everything (3.18 / 3.17 / 3.20 px for circle, rays, shafts) where the 50 % crossing widths had suggested 2.9-3.0 for the rays.",
+  "what_misled": "The verdict and the trace read the pen as ~2.3-2.6 px; it is 3.18 (integrated coverage). The trace's 21 rays over 360 degrees are 20, every 15 degrees except at +-15 from the horizontal, and the horizontal pair reaches 119.2 px where the others reach 117.6. The arrows are not strokes arrows: their heads are filled and notched. Two arrows on each side hug the circle by its gaps, so an angular coverage profile reads them as extra arcs and a circle fit that keeps them is off by 1.5 px rms. A first guess for an arrow that starts after a gap must not snap its tail to the circle.",
+  "notes": "One capture: 0.991 (the drawing within 0.6 % of the plate's ink, mean |d| 0.0017; the caption 98.4 %), no round needed after it. The library searches were run after the first capture (the reference was started from bell-plate, made an hour earlier on the same plate series); they found the rays and circle generators (the piece draws both as explicit measured paths, since the rays' reach differs and the set skips 15 degrees) and nothing for a notched head. A still: captured frame 0. Circle c (600.0, 509.73) r 240.36; arcs [151.15, 209.1], [237.75, 302.25], [330.9, 388.85], [57.75, 122.25] degrees clockwise from +x. Clock: 17:39:23 to 17:45:51."
+}

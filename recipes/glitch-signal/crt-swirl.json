@@ -1,0 +1,261 @@
+{
+ "name": "crt-swirl",
+ "ref": "arena-3900170",
+ "label": "a hue cycle on a measured field: four coarse keys of the swirl (hue as a saturation-scaled vector, value), each turned to now by the measured uneven cycle and blended by hat weights, under a ridge raster twisted about the centre, in a tube with its own corner radii",
+ "note": "signal & glitch / process: a video synthesizer swirl on a filmed CRT: a hue field that barely moves but cycles through the rainbow once a loop (measured: within 0.02-0.31 turns of frame 0, up to 0.12 turns ahead mid-loop), held as four coarse keys (frames 0, 10, 21, 30: hue as a vector scaled by saturation, and value), each key turned to now by the cycle since its frame and blended by hat weights, so hues never cross-fade through grey; its form carried by a fingerprint of ridges ~7 px apart, broken into elongated pieces, twisted about the swirl centre (more near it) and washing toward white on their crests; the set filmed with rounded corners, tighter at the top. Refuses flat colour and straight lines.",
+ "source": [
+  "reference: the colour field at frames 0, 10, 21 and 30, blurred (3 px) and coarse (4 px cells: hue, saturation, value), the hue cycle per frame, the tube outline; the ridges, their twist and the cycle between the keys are procedural"
+ ],
+ "width": 500,
+ "height": 369,
+ "fps": 16.667,
+ "loop": 39,
+ "seed": 7,
+ "background": [
+  0,
+  0,
+  0
+ ],
+ "images": {
+  "field": {
+   "url": "crt-swirl/field.png",
+   "srgb": false
+  },
+  "field10": {
+   "url": "crt-swirl/field10.png",
+   "srgb": false
+  },
+  "field21": {
+   "url": "crt-swirl/field21.png",
+   "srgb": false
+  },
+  "field30": {
+   "url": "crt-swirl/field30.png",
+   "srgb": false
+  }
+ },
+ "systems": {
+  "tube": {
+   "type": "shader",
+   "fs": "file:crt-swirl/swirl.wgsl",
+   "params": {
+    "loopN": 39,
+    "cyc": {
+     "driver": "keys",
+     "keys": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.07692307692307693,
+       0.0469
+      ],
+      [
+       0.15384615384615385,
+       0.0838
+      ],
+      [
+       0.23076923076923078,
+       0.1208
+      ],
+      [
+       0.3076923076923077,
+       0.1877
+      ],
+      [
+       0.38461538461538464,
+       0.2846
+      ],
+      [
+       0.46153846153846156,
+       0.3415
+      ],
+      [
+       0.5384615384615384,
+       0.4385
+      ],
+      [
+       0.6153846153846154,
+       0.5854
+      ],
+      [
+       0.6923076923076923,
+       0.6823
+      ],
+      [
+       0.7692307692307693,
+       0.7592
+      ],
+      [
+       0.8461538461538461,
+       0.8462
+      ],
+      [
+       0.9230769230769231,
+       0.9131
+      ],
+      [
+       1.0,
+       1.0
+      ]
+     ],
+     "interp": "linear"
+    },
+    "satK": 1.35,
+    "gain": 1.6,
+    "wash": 0.35,
+    "c": [
+     245,
+     185
+    ],
+    "cycK": [
+     0.0,
+     0.1434,
+     0.4385,
+     0.7592
+    ],
+    "wK": {
+     "driver": "keys",
+     "interp": "linear",
+     "keys": [
+      [
+       0,
+       [
+        1,
+        0,
+        0,
+        0
+       ]
+      ],
+      [
+       0.2564102564102564,
+       [
+        0,
+        1,
+        0,
+        0
+       ]
+      ],
+      [
+       0.5384615384615384,
+       [
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      [
+       0.7692307692307693,
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      [
+       1,
+       [
+        1,
+        0,
+        0,
+        0
+       ]
+      ]
+     ]
+    },
+    "turn": -0.4,
+    "swirl": 1.4,
+    "swirlR": 110.0,
+    "period": 7.5,
+    "warpA": 6.0,
+    "warpF": 0.012,
+    "drift": 0.8,
+    "segL": 12.0,
+    "segA": 0.6,
+    "segJ": 2.5,
+    "segF": 0.04,
+    "sharp": 2.0,
+    "lo": 0.55,
+    "tlo": [
+     2,
+     1
+    ],
+    "thi": [
+     498,
+     367
+    ],
+    "radii": [
+     18,
+     18,
+     50,
+     40
+    ],
+    "edge": 1.5
+   },
+   "inputs": {
+    "field": "@field",
+    "field10": "@field10",
+    "field21": "@field21",
+    "field30": "@field30"
+   }
+  }
+ },
+ "post": [
+  [
+   "blur",
+   {
+    "radius": 0.15
+   }
+  ],
+  [
+   "bloom",
+   {
+    "threshold": 0.8,
+    "knee": 0.5,
+    "strength": 0.15,
+    "levels": 4
+   }
+  ]
+ ],
+ "display": {
+  "flat": true
+ },
+ "recipe": {
+  "family": "glitch-signal",
+  "vibe": [
+   "signal & glitch",
+   "colour bloom"
+  ],
+  "origin": "bot-made",
+  "by": "signal-glitch-2",
+  "reference": "arena-3900170",
+  "note": "A hue field that cycles in place, as data: coarse keys of the field (PNG loaded with srgb false: hue as a vector scaled by saturation in r, g; value in b) each turned to now by the cycle since its frame (U.cyc keys, U.cycK) and blended by hat weights (U.wK, a vec4 keys driver), so hues never cross-fade through grey; a ridge raster in a frame twisted about the centre (turn + swirl * exp(-r / swirlR)), warped by a looping noise, broken into pieces along the lines and washing to white on the crests; a tube with its own corner radii. For another cycling colour field: measure the residual hue_f - hue_0 + f/N first (one field cycling, or a moving one?), then write the keys (the piece's work/field.py, stable.py).",
+  "verified": "2026-11-09",
+  "rounds": 6,
+  "eye": 70,
+  "derivedFrom": null,
+  "capture": {
+   "frames": "0:39"
+  },
+  "metrics": {
+   "overall": 0.866,
+   "ink": 0.961,
+   "cover": 0.955,
+   "detail": 0.804,
+   "scale": 0.775,
+   "motion": 0.842,
+   "radial": 0.919,
+   "layout": 0.955,
+   "palette": 0.816,
+   "fg": 0.979,
+   "edges": 0.962,
+   "orientation": 0.879,
+   "colour": 0.944,
+   "strokes": 0.796,
+   "region": 0.771
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "name": "genos-bowed",
+ "width": 600,
+ "height": 600,
+ "fps": 1,
+ "loop": 0,
+ "seed": 1,
+ "pixelated": true,
+ "background": [0, 0, 0],
+ "systems": {
+  "genos": {
+   "type": "pixels",
+   "ink": "#ffffff",
+   "paper": "#000000",
+   "sprites": [ { "id": "portrait", "scale": 6, "origin": [0, 0], "draw": [] } ]
+  }
+ },
+ "post": [["onebit", { "level": 0.5 }]],
+ "display": { "tonemap": "none", "dither": 0 },
+ "ref": "arena-4351170",
+ "by": "pixel-craft-2",
+ "label": "nothing new: a plain transcription of 100 x 100 cells read at their centres; the JPEG's ringing left out (0 px differ at a 0.5 cut, error 0.0024)",
+ "source": ["reference: the whole portrait transcribed from the cells (100 x 100 art px on the exact 6 px grid at phase (0, 0), each read over the middle half of its cell by tools/resample.py and cut at 0.5, 0 doubtful cells)"]
+}

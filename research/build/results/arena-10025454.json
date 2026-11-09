@@ -1,0 +1,39 @@
+{
+ "id": "arena-10025454",
+ "lane": "type-as-matter",
+ "bot": "type-as-matter-2",
+ "piece": "sketches/type-ascii/10025454-dash-alphabet",
+ "label": "letters made of what they are printed with: plugins/system/mark-grid lights one slanted dash per cell of a fixed lattice, and the alphabet is elastic (A, B, C on their own stretched lattices)",
+ "predicted": { "verdict": "close", "expected": 72 },
+ "reached": {
+  "by_eye": 90,
+  "compare": { "overall": 0.917, "region": 0.828, "ink": 0.949, "cover": 0.949, "detail": 0.889, "scale": 0.998, "palette": 0.929, "fg": 0.96, "edges": 0.975, "orientation": 0.979, "colour": 1.0, "strokes": 0.858, "grain": 0.79 }
+ },
+ "rounds": 4,
+ "minutes": 15,
+ "searches": [
+  { "q": "alphabet of slanted dashes on a grid, letters lit bright, background dashes dim", "found": ["templates/thread-on-copy", "generators/text", "templates/tipped-letters", "templates/dash-fray", "templates/tower-screen", "generators/grid", "passes/halftone", "templates/kunst-tunnels"], "verdict": "dash-fray draws one upright box per cell lit by keyed bands: no slant, no per-cell data" },
+  { "q": "grid of one mark sampling a mask layer per cell", "found": ["passes/amiga", "passes/errorDiffuse", "generators/grid", "passes/stipple", "plugins/rule/perforate", "templates/line-printer-map", "templates/weave-field"], "verdict": "screens and dithers size or scatter dots by brightness; nothing switches one drawn mark per cell" },
+  { "q": "ascii pass mark atlas cell", "found": ["passes/amiga", "templates/line-printer-map", "passes/copyGeneration", "templates/font-periods", "plugins/effect/dye-grain", "systems/glyphs"], "verdict": "line-printer-map types font characters per cell; not one drawn mark" }
+ ],
+ "reused": ["templates/dash-fray (read: its lattice-as-data idea; none of its code)", "the shapes system's display-space edge (shp_gamma_alpha, copied into the plugin as its gamma srgb)"],
+ "made": {
+  "templates": ["dash-alphabet"],
+  "plugins": ["system/mark-grid"],
+  "notes": [],
+  "files": ["recipes/type-ascii/dash-alphabet/build.py", "recipes/type-ascii/dash-alphabet/measure/cells.py", "recipes/type-ascii/dash-alphabet/measure/abc.py", "recipes/type-ascii/dash-alphabet/measure/grid.py", "recipes/type-ascii/dash-alphabet/measure/dash.py"]
+ },
+ "source": [
+  "reference: the dash lattice (9.698 x 22.17 px, every 12th column a gutter; three letter rows at 47.6, 259.9, 471.0) and every dash's tone, read off the video frame (measure/cells.py): 24 letters as 11 x 9 bitmaps",
+  "reference: the stretched lattices of A (6.03 x 27.6), B (50.8 x 63.3) and C (42.85 x 54.6) and their dashes, measured off the frame (measure/abc.py)"
+ ],
+ "gaps": [
+  { "tag": "mark-grid-from-mask", "need": "a grid of one mark whose tone per cell comes from data or a layer: now plugins/system/mark-grid", "points": 0 },
+  { "tag": "typeface-missing", "need": "none: the letters are read off the frame as bitmaps (a font sampled through the grid is the plugin's sample mode)", "points": 0 },
+  { "tag": "video-ghosts", "need": "the frame's motion ghosts (half-bright overlapping dashes inside D, M, N and beside B and C) come out as dim single dashes", "points": 4 },
+  { "tag": "elastic-animation", "need": "one frame only: the letters' lattices are measured as they stand, not driven (the plugin's origin and pitch take drivers when a video is on file)", "points": 0 }
+ ],
+ "what_helped": "The column profile over all three letter rows (89 peaks, one lattice of 9.698 px with every 12th column empty); the autocorrelation for the row pitch (22.15 in all three rows); a dash folded over its 1061 bright copies for its lean (15.2 deg, 5.3 px over 19.5); a profile of the A's crossbar row, which showed its eleven dashes 6.03 px apart.",
+ "what_misled": "The verdict's 'the first cells still scattered' and 'a seeded hash': A, B and C are not scattered, they are the same letters on stretched lattices (the film's title is Elastique); read on the global lattice they were noise (region 0.678 → 0.828 once each had its own grid). compare.py's screen line ('8.95 px at -23 deg') is the lattice's Fourier peak, not the dash's slant (15 deg).",
+ "notes": "A still (one video frame), captured --frames 0. Rounds: 0.844 (dashes 4.2 px, tones x 1.08), 0.855 (5 px, x 1.15: dim too bright, #333 against #232323), 0.905 (4.5 px, tones through 1.222 t^1.235, edge 2.6), 0.917 (A, B, C on their own lattices). The content (which dash is lit, at what tone) is read off the frame, so 90 is near a facsimile; the process (one mark per cell, lattices that stretch) is the plugin's."
+}

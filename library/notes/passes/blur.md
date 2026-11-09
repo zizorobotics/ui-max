@@ -18,3 +18,11 @@ blurred: it was exported big and shrunk by the site in display values. `post.blu
 white-on-black edge brightens (arena-4351174: mean luma 0.362 against the JPEG's 0.335; error 0.036+, worse than no blur
 at 0.035). Use `plugins/effect/pixel-upscale` (`kernel: "export"`, `radius: 1`, the measured pitch as `scale: [sx, sy]`):
 error 0.0097, edges 1.6 px like the JPEG's, compare.py 0.983.
+
+## `radius` is not sigma; a wide blur is many small passes (type-as-matter-2, 2026-11-09)
+One pass is a 9-tap kernel read at 0, ±1.3846 r, ±3.2308 r (weights 0.2270, 0.3162, 0.0703): its sigma is about
+**1.69 × radius**, and passes add in quadrature, so sigma = 1.69 · radius · √passes. For a gaussian of sigma 6 use
+`{ "radius": 1.255, "passes": 8 }`, not `radius: 4.2` in one pass: at a large radius the five taps sit 5 and 13 px apart
+and the kernel rings. My first gooey cut used radius 1.5 × 8 passes thinking sigma = 1.414 r and got sigma 7.2: the
+dots shrank and the edges went soft (compare.py 0.728 → 0.865 once fixed). Blur then cut is the gooey look:
+`recipes/type-ascii/gooey-letter.json` (and the note on `passes/threshold`).

@@ -1,0 +1,54 @@
+{
+  "name": "bayer-torus",
+  "note": "The mwrc dither gif rebuilt on its own measurements (dither-ring's reference, 0.865 -> 0.936, region 0.70 -> 0.90). bayer-torus/torus.wgsl renders a torus at the gif's 77 x 77 cells, one sample at each cell's centre (a 77-pixel render), with a perspective camera (dist 6.45) and the render's centre half a cell up and left (shift), lights it with one light from the lower left, tone = gain * max(n.l, 0) ^ gamma, and screens it with the standard 8 x 8 Bayer matrix at offset 2, 2 (the engine's bayer8 sits at 0, 0), so the cells come out ink or paper. effect/pixel-upscale's export tent enlarges them on the measured grid (pitch 7.786 x 7.7925, origin 0.243, -0.0075): a big nearest export shrunk by a one-pixel tent, the gif's soft edges. 97.5 % of the gif's 77 x 77 x 54 cells agree.",
+  "width": 600,
+  "height": 600,
+  "fps": 12.5,
+  "loop": 54,
+  "seed": 1,
+  "background": [1, 1, 1],
+  "plugins": ["effect/pixel-upscale"],
+  "systems": {
+    "ring": {
+      "type": "shader",
+      "params": {
+        "major": 0.665,
+        "minor": 0.2175,
+        "view": 2.2575,
+        "dist": 6.45,
+        "turns": 1,
+        "start": 0.004,
+        "tilt": 0,
+        "light": [-0.3851, -0.8889, 0.2479],
+        "gain": 0.59,
+        "gamma": 0.515,
+        "pitch": [7.786, 7.7925],
+        "origin": [0.243, -0.0075],
+        "shift": [-0.5, -0.5],
+        "ink": [0, 0, 0],
+        "paper": [0.4564, 0.4233, 0.3419]
+      },
+      "fs": "file:bayer-torus/torus.wgsl"
+    }
+  },
+  "post": [
+    ["pixelUpscale", { "scale": [7.786, 7.7925], "origin": [0.243, -0.0075], "kernel": "export", "radius": 1, "space": "display" }]
+  ],
+  "display": {
+    "tonemap": "none",
+    "dither": 0
+  },
+  "recipe": {
+    "family": "dither-1bit",
+    "vibe": ["1-bit & stipple"],
+    "origin": "bot-made",
+    "by": "1-bit-stipple-2",
+    "reference": "arena-14871647",
+    "note": "A small render screened and enlarged, every step measured off the gif: the art grid and the export tent (measure.py, screen.py), the screen's matrix and offset (screen.py: fewest neighbour pairs where a higher threshold is lit and a lower one not), the torus, the camera, the turn and the light fitted to the gif's cells (fit.py, centre.py). For another small dithered render: measure the grid, find the screen's offset, screen one sample per cell inline, enlarge with effect/pixel-upscale; errorDiffuse's bayer cannot move its lattice.",
+    "verified": "2026-11-09",
+    "metrics": { "overall": 0.936, "region": 0.901, "ink": 0.988, "cover": 0.989, "detail": 0.822, "scale": 0.822, "motion": 0.936, "radial": 0.999, "layout": 0.998, "palette": 0.993, "fg": 0.966, "edges": 0.978, "orientation": 0.959, "colour": 0.941, "strokes": 0.821, "grain": 1.0 },
+    "rounds": 4,
+    "derivedFrom": "dither-ring",
+    "capture": { "frames": "0:54" }
+  }
+}

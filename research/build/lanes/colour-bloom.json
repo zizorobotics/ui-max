@@ -25,7 +25,7 @@
     "colour bloom"
    ],
    "verdict": "now",
-   "expected": 74.0,
+   "expected": 74,
    "confidence": "medium",
    "level": "foundation",
    "what": "Music video frames, printed and scanned: a blurred colour field under heavy speckled print grain; a navy mass at top centre, violet at left, sage green at top right, and a pink band over red below, drifting like a tide.",
@@ -58,7 +58,7 @@
     "signal & glitch"
    ],
    "verdict": "close",
-   "expected": 68.0,
+   "expected": 68,
    "confidence": "medium",
    "level": "foundation",
    "what": "A blurred motion loop: on near-black, soft hollow forms with an orange rim, a blue inner band and a dark core drift and merge, giving way to red, lilac, blue and sage masses; a few small sharp orange patches flash inside the blur; fine pixel grain over all.",
@@ -92,7 +92,7 @@
     "colour bloom"
    ],
    "verdict": "partly",
-   "expected": 50.0,
+   "expected": 50,
    "confidence": "low",
    "level": "inline",
    "what": "Screen recording of an audio visualiser: a translucent left panel of sliders (feedRate 0.0118, c1r to c4b, distance 0.9444) over a full field of pink and lilac rounded lobes with blue streaks running down beneath them, edged in thin green and yellow fringes.",
@@ -127,7 +127,7 @@
     "paper & ink"
    ],
    "verdict": "close",
-   "expected": 72.0,
+   "expected": 72,
    "confidence": "high",
    "level": "recipe",
    "what": "A photographic painting on paper: inside a white border on cream, a black disc at the top centre trails a soft blue-violet column downward that fades to pink and ends in horizontal brush marks.",
@@ -138,6 +138,7 @@
     "display: flat"
    ],
    "start_from": [
+    "scan-clip",
     "orb-bleed",
     "chemigram-run"
    ],
@@ -148,7 +149,7 @@
    "blocker": null,
    "verdict_file": "research/feasibility/items/arena-2122734.json",
    "notes": "This is the colour bloom calibration reference: measured 70 by eye with the hand shader (orb-bleed, 0.923 on today's comparer); chemigram-run does it as data at 0.846. A build bot starts from orb-bleed and works on the known misses (a neck under the orb, a too-dark navy end, no bristle texture at the bottom). Smooth gradients over 27 % of the picture; no grain.",
-   "wave": null,
+   "wave": 2,
    "order": 4
   },
   {
@@ -162,7 +163,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 70.0,
+   "expected": 70,
    "confidence": "medium",
    "level": "foundation",
    "what": "A coding lecture's video thumbnail: on light grey between black letterbox bars, about 35 straight round-capped strokes cross at many angles, each fading from one saturated hue to another (red to cyan, green to grey) and many thinning toward one end; a white title ends in Day2.",
@@ -174,6 +175,7 @@
     "display: flat, gamma srgb"
    ],
    "start_from": [
+    "scan-clip",
     "kunst-tunnels"
    ],
    "missing": [
@@ -183,7 +185,7 @@
    "blocker": "authoring time: every capsule is measured by eye; misplaced ones move the region map",
    "verdict_file": "research/feasibility/items/arena-47743789.json",
    "notes": "Embed thumbnail 480 x 360, letterboxed (black bars top and bottom ~45 px). Capsule shape exists exactly: { shape: capsule, from, to, r: [r1, r2], fill: { linear: [ends], stops: [c1, c2] } }. Hues are fully saturated sRGB primaries and secondaries; the ground #f2f2f2. The thumbnail is the artwork here; the lecture video is not.",
-   "wave": null,
+   "wave": 2,
    "order": 5
   },
   {
@@ -197,7 +199,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 70.0,
+   "expected": 70,
    "confidence": "medium",
    "level": "foundation",
    "what": "A coding lecture's video thumbnail: on pure white between black letterbox bars, about 35 straight strokes in neon magenta, yellow, green, cyan, blue and red cross at many angles, many swelling from a sharp tip to a round head as the hue shifts; a white title ending in Day3 shows only where it crosses the sticks.",
@@ -209,6 +211,7 @@
     "display: flat, gamma srgb"
    ],
    "start_from": [
+    "scan-clip",
     "kunst-tunnels"
    ],
    "missing": [
@@ -218,7 +221,7 @@
    "blocker": "authoring time: every stick is measured by eye",
    "verdict_file": "research/feasibility/items/arena-47743793.json",
    "notes": "Embed thumbnail 480 x 360, the companion of arena-47743789 (Day2): one capsule recipe built for either serves both. Ground pure white; neon hues; tips are sharp points, heads round (capsule r: [tip, head]). Build one, keep it as a recipe, derive the other.",
-   "wave": null,
+   "wave": 2,
    "order": 6
   },
   {
@@ -231,7 +234,7 @@
     "colour bloom"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "medium",
    "level": "foundation",
    "what": "A photograph of a floor: dark red-brown speckled stone crossed by one thin diagonal seam; at the top a skewed rectangle of light runs green, blue, violet to an orange-red near edge, and a larger pale cyan pool fills the bottom left.",
@@ -244,6 +247,9 @@
     "post: silver grain (film), display agx"
    ],
    "start_from": [
+    "orb-run",
+    "stick-heap",
+    "scan-clip",
     "chemigram-run"
    ],
    "missing": [
@@ -266,7 +272,7 @@
     "colour bloom"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "low",
    "level": "inline",
    "what": "Poster art with the type removed: a glossy liquid surface fills the portrait frame in folds of lilac, grey-blue, yellow, orange, pink and violet with white highlights; a blue-violet ridge curves from top centre to the bottom right.",
@@ -277,6 +283,9 @@
     "post: a faint bloom on the highlights; display agx or flat"
    ],
    "start_from": [
+    "orb-run",
+    "stick-heap",
+    "scan-clip",
     "orb-bleed"
    ],
    "missing": [
@@ -300,7 +309,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "low",
    "level": "inline",
    "what": "An animated daily poster: a light grey portrait sheet with small sans type (Baugasm., Day 227, a date); a black faceted blob drifts and turns across it, and inside a fixed centre square the same blob shows as a cyan, pink and violet holographic gradient whose edge cuts the square's corners.",
@@ -312,6 +321,9 @@
     "shape: the sheet and its soft shadow on white; display flat"
    ],
    "start_from": [
+    "orb-run",
+    "stick-heap",
+    "scan-clip",
     "kunst-tunnels"
    ],
    "missing": [
@@ -335,7 +347,7 @@
     "colour bloom"
    ],
    "verdict": "partly",
-   "expected": 48.0,
+   "expected": 48,
    "confidence": "low",
    "level": "inline",
    "what": "Screen recording of a generative tool in a macOS window: a left panel of sliders (Seed 4893, Threshold, Octaves, Color A to D, Grain amount) beside a turning cube of eroded block noise on black, shaded in four-colour gradients (magenta to white to violet, later teal to cream to coral), with black holes.",
@@ -348,6 +360,9 @@
     "post: silver grain ~0.09; display flat"
    ],
    "start_from": [
+    "orb-run",
+    "stick-heap",
+    "scan-clip",
     "glossy-lattice-cube"
    ],
    "missing": [
@@ -370,7 +385,7 @@
     "colour bloom"
    ],
    "verdict": "partly",
-   "expected": 45.0,
+   "expected": 45,
    "confidence": "low",
    "level": "inline",
    "what": "A Blender tutorial's video thumbnail: three square planes on black with the same green, magenta and orange gradient, one flat, one gently bumped, one raised into tall spiky peaks; white capitals AUDIO VISUALIZER beside the Blender logo and a channel badge.",
@@ -381,7 +396,11 @@
     "shape: stand-in logo marks (no brand copies)",
     "display: agx"
    ],
-   "start_from": [],
+   "start_from": [
+    "orb-run",
+    "stick-heap",
+    "scan-clip"
+   ],
    "missing": [
     "heightfield-mesh",
     "video-footage",
@@ -403,7 +422,7 @@
     "colour bloom"
    ],
    "verdict": "partly",
-   "expected": 42.0,
+   "expected": 42,
    "confidence": "low",
    "level": "inline",
    "what": "A photograph of a material: a crumpled glossy pale-blue sheet like vinyl fills the square edge to edge, with deep folds, darker blue in the creases and sharp white highlights along every ridge.",
@@ -413,6 +432,9 @@
     "post: a faint blur (a jpeg photo), display agx"
    ],
    "start_from": [
+    "orb-run",
+    "stick-heap",
+    "scan-clip",
     "orb-bleed"
    ],
    "missing": [
@@ -436,7 +458,7 @@
     "colour bloom"
    ],
    "verdict": "partly",
-   "expected": 38.0,
+   "expected": 38,
    "confidence": "low",
    "level": "inline",
    "what": "A video still of an installation: about sixteen open books glow in a loose grid on a dark table seen at an angle; most spreads carry swirled cyan, white and black marbling projected onto their curved pages, four are flat red, mustard, blue and salmon, the salmon one with small black text.",
@@ -446,7 +468,11 @@
     "shader material: marbling as bands of sin(k * (x + domain-warped noise)) through a cyan-white-black ramp, emissive; four books flat emissive colours",
     "post: a soft bloom on the pages, slight video grain; display agx"
    ],
-   "start_from": [],
+   "start_from": [
+    "orb-run",
+    "stick-heap",
+    "scan-clip"
+   ],
    "missing": [
     "marbling",
     "bent-plane-mesh",
@@ -468,7 +494,7 @@
     "colour bloom"
    ],
    "verdict": "not-yet",
-   "expected": 30.0,
+   "expected": 30,
    "confidence": "medium",
    "level": "foundation",
    "what": "A smoothed photo portrait: a woman's head and shoulders melted into soft fields of orange, coral, peach and pale yellow; only a blue-grey eye, coral lips and an orange curl of hair stay readable, with faint ripple rings at top right.",
@@ -480,6 +506,9 @@
     "display: flat"
    ],
    "start_from": [
+    "orb-run",
+    "stick-heap",
+    "scan-clip",
     "chemigram-run"
    ],
    "missing": [
@@ -492,5 +521,90 @@
    "wave": null,
    "order": 14
   }
+ ],
+ "shifts": [
+  {
+   "shift": 1,
+   "bot": "colour-bloom-1",
+   "report": "research/build/reports/colour-bloom-1.md",
+   "references": [
+    {
+     "id": "arena-29855773",
+     "by_eye": 50,
+     "expected": 68,
+     "compare": 0.764,
+     "label": "a heat ramp read off one hollow form (ground, dark red, orange rim, lilac, blue band, navy core) over summed soft masses bent by one slow warp; the choreography a stand-in"
+    },
+    {
+     "id": "arena-4000934",
+     "by_eye": 72,
+     "expected": 74,
+     "compare": 0.938,
+     "label": "effect/scan-grain: a print-and-scan grain in display values, strongest where an ink is half laid, a new scan per frame, over seven feathered masses fitted to the clip and keyed per frame"
+    },
+    {
+     "id": "arena-9602191",
+     "by_eye": 52,
+     "expected": 50,
+     "compare": 0.819,
+     "label": "Gray-Scott with a drip as a cellular-automaton rule (each step a cell takes a share of the cell above), grown on the CPU before frame 0, lit from above"
+    }
+   ],
+   "templates": [
+    "scan-clip"
+   ],
+   "plugins": [
+    "effect/scan-grain"
+   ],
+   "notes": [
+    "library/notes/passes/errorDiffuse.md",
+    "library/notes/passes/silver.md",
+    "library/notes/systems/shape.md (soft colour fields, fitted; the crease of a thin feathered shape)",
+    "library/notes/fields/reaction.md"
+   ],
+   "lessons": "A blurred clip as feathered masses fitted to its time-mean and keyed per frame (scan-clip with fit.py) under effect/scan-grain (display-space grain re-thrown per frame). Measure a gif's grain off its own frames (per-channel sigma, channel / neighbour / frame correlation) before choosing a grain step; silver on saturated colour throws coloured salt. A document steps reaction and automaton but cannot show their texture: drip-lobes is a code piece. Footage's choreography is a stand-in (the heat halo, 50 against 68)."
+  },
+  {
+   "shift": 2,
+   "bot": "colour-bloom-2",
+   "report": "research/build/reports/colour-bloom-2.md",
+   "references": [
+    {
+     "id": "arena-2122734",
+     "by_eye": 76,
+     "expected": 72,
+     "compare": 0.967,
+     "label": "a chemigram's dye run fitted to the print through a numpy twin of its own shader (the core narrows in a V, a fast cyan front), the emulsion brushed on in measured vertical strokes whose ends cut the pink"
+    },
+    {
+     "id": "arena-47743789",
+     "by_eye": 72,
+     "expected": 70,
+     "compare": 0.898,
+     "label": "segment-detect: the tapered two-colour sticks fitted to the thumbnail by a capsule twin (greedy analysis by synthesis, end colours in closed form, the order read off the overlaps), written as shape capsules with sRGB gradients"
+    },
+    {
+     "id": "arena-47743793",
+     "by_eye": 76,
+     "expected": 70,
+     "compare": 0.895,
+     "label": "stick-heap's fitter on the Day3 thumbnail; new: the white title's soft shadow, a blurred grey copy multiplied under it (a finish system), measured as a ring 2-3 px out and masked out of the fit so no pale stick explains it"
+    }
+   ],
+   "templates": [
+    "orb-run",
+    "stick-heap"
+   ],
+   "plugins": [],
+   "notes": [
+    "library/notes/templates/orb-bleed.md"
+   ],
+   "lessons": "Fit the renderer's own model to the reference: a numpy twin of the shader fitted by least squares in OKLab placed the chemigram's 25 numbers in four minutes (orb-run, 76), and analysis by synthesis with a capsule twin placed 51 tapered sticks in five (stick-heap's capsules.py, for any picture of straight two-colour strokes). Greedy shape fits need a size cap, a truncated loss, colours solved by reweighted least squares and a refit of each shape against the stack above and below it. Read one channel at a time (the blue channel showed the core narrowing in a V). What the fitter explains with shapes is a clue: pale sticks under a white title were its soft shadow. A p5 lerpColor gradient is sRGB (space srgb), not OKLab. compare's blur hint, grain metric (it reads the flattest 40 %, a white border) and palette count misled: trust region and scale."
+  }
+ ],
+ "wave2": [
+  "arena-2122734",
+  "arena-47743789",
+  "arena-47743793"
  ]
 }

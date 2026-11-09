@@ -1,0 +1,30 @@
+{
+ "id": "arena-195587",
+ "lane": "paper-ink",
+ "bot": "paper-ink-2",
+ "piece": "sketches/score-diagram/195587-imaginary-landscape",
+ "label": "the fan re-fitted to the photograph: each ray's angle searched for the line of most excess ink, its end where that ink stops",
+ "predicted": { "verdict": "close", "expected": 69 },
+ "reached": { "by_eye": 70, "compare": { "overall": 0.916, "region": 0.82 } },
+ "rounds": 8,
+ "minutes": 8,
+ "clock": "17:32:39 - 17:41:02",
+ "searches": [
+  { "q": "fan of ruled hairlines from one point to every note of a printed score", "found": ["templates/fan-score", "templates/fan-notes", "templates/fan-written", "generators/text", "templates/trimmed-staves"] },
+  { "q": "rays from a convergence to note heads staves percussion notation", "found": ["templates/fan-notes", "templates/fan-score", "generators/rays", "templates/trimmed-staves", "generators/notes", "generators/text", "generators/staff"] },
+  { "q": "notes music string staff transcription heads stems beams", "found": ["generators/notes", "templates/fan-notes", "generators/staff", "templates/fan-score", "generators/text", "templates/fan-written"] }
+ ],
+ "reused": ["templates/fan-written (as is: staves, picked and transcribed notation, lettering, wash, paper, blur)", "generators/rays", "generators/notes", "generators/text", "passes/paper"],
+ "made": { "templates": [], "plugins": [], "notes": ["library/notes/generators/rays.md"] },
+ "source": [
+  "reference: the fan's origin, the staves' rects and bar lines and the lettering boxes as measured by the calibration build (fan-notes, fan-written); the lower fan's 125 ray angles and ends re-fitted to the photograph here (measure/refit.py --unique) with the note-head dots moved to the new ends; the title and headings transcribed"
+ ],
+ "gaps": [
+  { "tag": "notation-transcription", "need": "the rhythms of the staves the calibration left picked (block A staves 2-3 and most of B and C): semi-legible at 4x under the rays, not attempted", "points": 8 },
+  { "tag": "tiny-writing", "need": "the cursive signature and the 3-6 px annotations stay the template's stand-ins", "points": 4 },
+  { "tag": "line-tracing", "need": "a fan tracer that finds the print's rays rather than re-fitting a given list: the dense upper bundle has more distinct hairlines than the template's 74 rays, and a re-fit there collapses them", "points": 5 }
+ ],
+ "what_helped": "fan-written is this reference's own calibration build, so the box went to measuring: the paper level at blank patches (the sheet 2-6 levels too dark: tone #f2f2f2, 0.918 / 0.814), ink per score block (measure/blocks.py), the fan's angular darkness profile at seven radii (measure/fanprofile.py), and a ray re-fit (measure/refit.py) whose sheet showed the template's long rays into block C missing the print's diagonals.",
+ "what_misled": "One ray's cross-section said the print's rays carry twice the template's ink; raising the opacities darkened the saturated core and the blocks instead (0.891, 1.26x the ink). A re-fit without uniqueness collapsed the dense bundle onto its strongest lines (0.883). The comparer's 'fewer rays / ref curvier' hints stayed through every round; they count the notation and the dense core, not the fan.",
+ "notes": "Round scores: 0.913 / 0.793 (fan-written as is), 0.891 / 0.724 (rays 1.6 / 1.8 + tone), 0.918 / 0.814 (tone #f2f2f2), 0.921 / 0.799 (rays 1.65 / 1.3), 0.915 / 0.815 (+ score 0.5), 0.883 / 0.783 (every ray re-fitted), 0.909 / 0.809 (re-fit, unique), 0.916 / 0.820 (re-fit, unique, lower set only: kept). By eye about 70: the calibration's 69 with the lower fan's rays on the print's lines (block C's diagonals now land on its notes) and the ink balanced; the picked rhythms, the printed signature and an upper bundle coarser than the print's hairlines remain. A single frame."
+}

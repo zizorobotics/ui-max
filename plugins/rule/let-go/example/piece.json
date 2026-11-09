@@ -1,0 +1,34 @@
+{
+  "name": "let-go-example",
+  "width": 480, "height": 480, "fps": 20, "loop": 60, "seed": 3,
+  "background": [0.002, 0.001, 0.001],
+  "plugins": ["rule/let-go"],
+  "camera": { "dolly": { "from": [0, 0, 3.4], "to": [0, 0, 3.4], "target": [0, 0, 0] }, "fov": 50 },
+  "systems": {
+    "sparks": {
+      "type": "particles",
+      "capacity": 400000,
+      "size": 1.2,
+      "screenSpace": true,
+      "blend": "additive",
+      "shade": "soft",
+      "kinds": ["shell", "free"],
+      "emitters": [
+        { "id": "ball", "kind": "shell", "shape": "shell", "radius": 0.7, "emit": 300000, "life": [100000, 100000], "velocity": "none",
+          "palette": [[0.06, 0.04, 0.016, 1], [0.045, 0.026, 0.009, 1]] }
+      ],
+      "rules": [
+        { "id": "patches", "rule": { "phase": "emit", "params": { "scale": 2.5 }, "wgsl": "p.misc.z = smoothstep(-0.1, 0.4, fbm3(normalize(p.pos + vec3f(1e-6, 0.0, 0.0)) * R.scale, 4));" } },
+        { "id": "sparks", "rule": "letGo", "only": "shell", "to": 1, "side": [1, -0.6, 0], "cone": [-0.2, 0.6], "gate": 0.7, "kick": 0.1, "tkick": -0.9, "grow": 1.8, "bright": 6,
+          "share": { "driver": "keys", "interp": "linear", "keys": [[0, 0], [1, 0.08]] } },
+        { "id": "spin", "only": "shell", "rule": { "phase": "update", "params": { "v": -0.3 }, "wgsl": "let $r = length(p.pos.xy); if ($r > 1e-5) { p.vel = vec3f(-p.pos.y, p.pos.x, 0.0) / $r * R.v * $r / sqrt($r * $r + 0.0036); }" } },
+        { "rule": "drag", "only": "free", "k": 0.4 },
+        { "rule": "gravity", "only": "free", "g": [0, -0.1, 0] },
+        { "id": "lit", "rule": { "phase": "update", "params": { "floor": 0.15 }, "wgsl": "p.aux.w = max(p.misc.z, R.floor);" } },
+        { "rule": "morph", "only": "shell", "shapes": [{ "sdf": "sphere", "radius": 0.7 }], "band": [-0.05, 0], "strength": 12, "damping": 4 }
+      ]
+    }
+  },
+  "post": [["bloom", { "threshold": 0.6, "strength": 0.25 }]],
+  "display": { "tonemap": "aces", "exposure": 1 }
+}

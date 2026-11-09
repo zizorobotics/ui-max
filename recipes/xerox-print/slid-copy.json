@@ -1,0 +1,204 @@
+{
+ "name": "slid-copy",
+ "ref": "arena-25926722",
+ "label": "the original slid on the glass while the bar ran: each strip of the copy sees it where it lay (effect/scan-sweep), then a steep toner curve",
+ "source": [],
+ "width": 1900,
+ "height": 1297,
+ "fps": 1,
+ "loop": 1,
+ "seed": 9,
+ "plugins": [
+  "effect/scan-sweep",
+  "effect/scan-grain"
+ ],
+ "background": [
+  1,
+  1,
+  1
+ ],
+ "systems": {
+  "photo": {
+   "type": "shader",
+   "into": "photo",
+   "fs": "file:slid-copy/city.wgsl",
+   "params": {
+    "PW": 1500,
+    "PH": 1170,
+    "vanish": 6,
+    "street": 0.92,
+    "farLight": 0.92,
+    "nearLight": 0.9,
+    "windowTone": 0.1,
+    "roofTone": 0.3,
+    "shadeSide": 0.8,
+    "winU": 0.32,
+    "winV": 0.18,
+    "carTone": 0.12,
+    "cars": 0.3,
+    "avenueEvery": 520,
+    "avenueHalf": 28,
+    "burn": 0.1,
+    "burnScale": 70,
+    "gap": 0.05
+   }
+  },
+  "glass": {
+   "type": "finish",
+   "src": "@photo",
+   "into": "expo",
+   "post": [
+    [
+     "scanSweep",
+     {
+      "steps": [
+       [
+        0,
+        -20,
+        325
+       ],
+       [
+        110,
+        80,
+        225
+       ],
+       [
+        270,
+        200,
+        145
+       ],
+       [
+        470,
+        420,
+        28
+       ],
+       [
+        1110,
+        600,
+        10
+       ],
+       [
+        1450,
+        700,
+        160
+       ]
+      ],
+      "slide": 80,
+      "bar": 60,
+      "size": [
+       1500,
+       1170
+      ],
+      "corner": 40,
+      "lid": 0.54,
+      "samples": 16
+     }
+    ]
+   ]
+  },
+  "drum": {
+   "type": "shader",
+   "inputs": {
+    "expo": "@expo"
+   },
+   "fs": "file:slid-copy/drum.wgsl",
+   "params": {
+    "cutLo": 0.3,
+    "cutHi": 0.6,
+    "gamma": 1,
+    "ink": 0.08,
+    "paper": 0.97
+   }
+  },
+  "pencil": {
+   "type": "strokes",
+   "color": "#8c8c8c",
+   "width": 1.6,
+   "opacity": 0.85,
+   "cap": "round",
+   "generate": [
+    {
+     "shape": "text",
+     "text": "MUNARI 1968",
+     "style": "hand",
+     "box": [
+      577,
+      1262,
+      733,
+      1284
+     ],
+     "seed": 3
+    },
+    {
+     "shape": "text",
+     "text": "spostamenti di foto",
+     "style": "hand",
+     "box": [
+      835,
+      1262,
+      1097,
+      1287
+     ],
+     "seed": 5
+    }
+   ]
+  }
+ },
+ "post": [
+  [
+   "blur",
+   {
+    "radius": 0.3
+   }
+  ],
+  [
+   "scanGrain",
+   {
+    "amount": 0.01,
+    "mono": 0.9,
+    "soft": 0.3,
+    "block": 0,
+    "dark": 0.4,
+    "seed": 3,
+    "animate": 0
+   }
+  ]
+ ],
+ "display": {
+  "flat": true
+ },
+ "recipe": {
+  "family": "xerox-print",
+  "vibe": [
+   "scan & relief",
+   "toner & grit"
+  ],
+  "origin": "bot-made",
+  "by": "scan-relief-2",
+  "reference": "arena-25926722",
+  "note": "A photocopy of a photograph slid on the glass while the copier scanned it (Bruno Munari, xerografia originale, 1968): the picture repeats in steps, high-key, the lid grey where the print was not, ghosts and white smears where it moved. Three steps, as on the machine. The original: city.wgsl draws a STAND-IN aerial city (towers in three layers by cell size, window grids or continuous window columns, shadow sides, setbacks, a vanishing point below, traffic in two avenues, the print's own uneven light) as a display tone in its own pixels, the print 1500 x 1170 at the layer's top-left. The glass: effect/scan-sweep slides it: six held steps [bar position, the print's top-left] measured off the copy's stepped top edges (the staircase at the top left: 325, 225, 145, 28 px), joined by 80 px slides, averaged over a 60 px bar, the lid 0.54 outside the print's rounded corners. The drum: drum.wgsl, a steep continuous curve (smoothstep 0.3 .. 0.6: windows print black, walls burn out white, the lid lands light grey): analog xerography has no screen, so not copyGeneration (its random screen printed the lid as speckle, round 1). The pencil captions in the base hand on their boxes; blur 0.3 and effect/scan-grain 0.01. Wider slides (200) and a wider bar (150) burnt the narrow left steps out white (round 7). To reuse on another moved-original copy: put that original (a stand-in, a scan) in the photo layer at 0, 0, read its steps off the copy's repeated edges, set the drum's cut. Misses: the city is a stand-in (the photograph's towers, roofs, streets and its perspective are Manhattan's), so the region map is low (0.55); the reference's heavy diagonal smears are thin here.",
+  "verified": "2026-11-09",
+  "metrics": {
+   "overall": 0.806,
+   "ink": 0.971,
+   "cover": 0.98,
+   "detail": 0.919,
+   "scale": 0.721,
+   "radial": 0.236,
+   "layout": 0.25,
+   "palette": 0.872,
+   "fg": 0.985,
+   "edges": 0.922,
+   "orientation": 0.853,
+   "colour": 0.858,
+   "grain": 0.86,
+   "region": 0.553
+  },
+  "rounds": 8,
+  "derivedFrom": null,
+  "capture": {
+   "frames": "0"
+  },
+  "comparer": "region map (day 3)"
+ }
+}

@@ -24,7 +24,7 @@
     "dust & smoke"
    ],
    "verdict": "close",
-   "expected": 65.0,
+   "expected": 65,
    "confidence": "medium",
    "level": "foundation",
    "what": "Animated title credit: a glittering stream of red, gold and teal particles sweeps in from the left and tapers to a pointed tip at the upper right among red bokeh dots; the name 'LOU LLOBELL' in small spaced white capitals decodes from scrambled glyphs beside the tip.",
@@ -59,7 +59,7 @@
     "dust & smoke"
    ],
    "verdict": "partly",
-   "expected": 55.0,
+   "expected": 55,
    "confidence": "high",
    "level": "recipe",
    "what": "Animated gif on black: a dim sphere of grey grains lit only at its rim swells into a billowing smoke mass with a dark hollow, then reshapes into a lumpy cloud pocked with round holes, lit from below right.",
@@ -96,7 +96,7 @@
     "noir line"
    ],
    "verdict": "close",
-   "expected": 72.0,
+   "expected": 72,
    "confidence": "medium",
    "level": "values",
    "what": "Wide gif on dark navy: a tilted spiral galaxy drawn in thousands of thin blue-white wisps and threads that tangle into arms and add up to a glowing white core.",
@@ -131,7 +131,7 @@
     "dust & smoke"
    ],
    "verdict": "close",
-   "expected": 68.0,
+   "expected": 68,
    "confidence": "medium",
    "level": "foundation",
    "what": "Glowing gold sparks on black: a ball of fine sparks, cream-bright at its rim with dark swirls inside, spins, wrings into a spiral with banded arms, spills a tail of bigger sparks downward and re-forms.",
@@ -153,7 +153,7 @@
    "blocker": "authoring the morph/vortex timing to match the gif's sequence by eye",
    "verdict_file": "research/feasibility/items/arena-13419164.json",
    "notes": "100 frames at 20 fps, trace motion 'pulse', duotone gold on black, rotation ~0.2 deg/frame (spin is about the view axis, read as swirl). The bright rim is free: an additive shell is densest edge-on. Frame 5 shows an edge-on streak: streak mode with blur 1 gives it. Calibration 'trio' piece.",
-   "wave": null,
+   "wave": 2,
    "order": 4
   },
   {
@@ -167,7 +167,7 @@
     "noir line"
    ],
    "verdict": "close",
-   "expected": 68.0,
+   "expected": 68,
    "confidence": "medium",
    "level": "foundation",
    "what": "TouchDesigner GLSL render, still preview: on black, a dense cloud of fine white grains forms translucent veils twisting into a rough three-lobed swirl, bright creases where the veils fold edge-on, faint blue and amber fringes at the edges.",
@@ -179,6 +179,10 @@
     "display aces"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "ring-ink"
    ],
    "missing": [
@@ -200,7 +204,7 @@
     "dust & smoke"
    ],
    "verdict": "close",
-   "expected": 68.0,
+   "expected": 68,
    "confidence": "medium",
    "level": "foundation",
    "what": "Photograph: a burst of tan sand frozen against black; a dense ribbon of grains runs from the upper left and bends down into a hook right of centre, wrapped in a fine haze of spray that thins toward the edges.",
@@ -221,7 +225,7 @@
    "blocker": null,
    "verdict_file": "research/feasibility/items/arena-5630819.json",
    "notes": "A stock photo, 564x376, but its subject is a process the engine does well. Trace: duotone (tan on black), still, grain size 2 px, foreground 0.09, linearity 0.43. Calibration 'trio' piece. The hook bends down just right of centre; the spray fans up-right.",
-   "wave": null,
+   "wave": 2,
    "order": 6
   },
   {
@@ -234,7 +238,7 @@
     "dust & smoke"
    ],
    "verdict": "close",
-   "expected": 66.0,
+   "expected": 66,
    "confidence": "medium",
    "level": "foundation",
    "what": "Instagram still, 3D render: a lumpy column of blocky masses packed from thousands of equal pale-yellow balls with faint green rims, on a pale blue-to-lilac ground, cropped by every edge.",
@@ -247,6 +251,10 @@
     "camera: low, close, fov ~35"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "glossy-lattice-cube"
    ],
    "missing": [
@@ -269,7 +277,7 @@
     "dust & smoke"
    ],
    "verdict": "close",
-   "expected": 66.0,
+   "expected": 66,
    "confidence": "medium",
    "level": "values",
    "what": "3D render: a thick plume of billowing puffs built from tiny points crosses black on a diagonal from lower left to upper right; lit tops copper-orange, shaded undersides teal-blue.",
@@ -282,6 +290,10 @@
     "display aces; post none"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "smoke-fibres"
    ],
    "missing": [
@@ -303,7 +315,7 @@
     "dust & smoke"
    ],
    "verdict": "close",
-   "expected": 66.0,
+   "expected": 66,
    "confidence": "medium",
    "level": "foundation",
    "what": "3D render, tall 9:16: a swirl of fine grains on black curls around a dark hollow in the middle; copper, rust and peach sand on the left and bottom, pale lilac smoke-like wisps on the right.",
@@ -315,6 +327,10 @@
     "display aces; width 540, height 960"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "smoke-fibres",
     "smoke-rings-lit"
    ],
@@ -339,7 +355,7 @@
     "1-bit & stipple"
    ],
    "verdict": "close",
-   "expected": 66.0,
+   "expected": 66,
    "confidence": "medium",
    "level": "foundation",
    "what": "Animated gif on black: a tall column of white grains hangs from a bright blob at the top edge, wide at both ends and pinched in the middle; it fills from sparse dust to a dense rod with a solid white line down its right side.",
@@ -351,6 +367,10 @@
     "display aces; monochrome"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "smoke-fibres"
    ],
    "missing": [
@@ -373,7 +393,7 @@
     "type as matter"
    ],
    "verdict": "close",
-   "expected": 64.0,
+   "expected": 64,
    "confidence": "medium",
    "level": "inline",
    "what": "3D render: a capital 'A' made of grey and white particles folded like smoke on black, dense and bright at the apex and feet, ragged and dark through the middle; a faint grey triangle of light, wider than the letter, spreads down from the top centre behind it.",
@@ -408,7 +428,7 @@
     "dust & smoke"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "medium",
    "level": "inline",
    "what": "Particle render: a crumpled ball of fine gold-grey grains on black with frilled coral-like ridges, lit from the top left so the folds cast grain shadows; slow turn while the folds ripple.",
@@ -431,7 +451,7 @@
    "blocker": "the frilled surface needs an inline displacement rule; morph only knows six primitives",
    "verdict_file": "research/feasibility/items/arena-12646541.json",
    "notes": "17 frames at ~16.7 fps, trace motion 'pulse' (slow change 0.033, rotation ~0), duotone, gold-grey on black, foreground share counted low (0.05) because most grains are dim. The grains are dots, not fibres: streak max 0. Warm tint by colour [0.85, 0.75, 0.6]. Calibration 'trio' piece: a good first build for the fibre material on a surface.",
-   "wave": null,
+   "wave": 2,
    "order": 12
   },
   {
@@ -444,7 +464,7 @@
     "dust & smoke"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "medium",
    "level": "inline",
    "what": "3D render, top-down: a bed of black beads fills the frame; in the middle a cleared round crater holds 'MAKE YOUR IMPACT' in small white capitals with a yellow-green ball in place of the I; the beads pushed into the rim turn cyan and blue.",
@@ -457,7 +477,12 @@
     "glyphs: 'MAKE YOUR' and 'MPACT' in Arial bold on measured boxes; shape circle with a radial yellow-green gradient for the ball and a soft shadow",
     "post: slight vignette (lens) and blur at the corners"
    ],
-   "start_from": [],
+   "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes"
+   ],
    "missing": [
     "lit-beads",
     "colour-by-form"
@@ -479,7 +504,7 @@
     "colour bloom"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "medium",
    "level": "inline",
    "what": "Animated close-up at a low angle: a bumpy surface of tiny orange and sky-blue grains swirled into curling marbled bands with pale pink-grey where they mix; the bands stretch, fold and curl into new loops.",
@@ -492,6 +517,10 @@
     "display aces; post silver light"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "physarum"
    ],
    "missing": [
@@ -516,7 +545,7 @@
     "colour bloom"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "low",
    "level": "inline",
    "what": "3D render: a tabletop carpeted with tiny beads seen at a low angle with shallow focus; the beads carry swirling marbled bands and eddies of violet, indigo, magenta, pink and gold, sharp across the middle and blurred front and back.",
@@ -553,7 +582,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "low",
    "level": "inline",
    "what": "3D render: on a pale mint ground, hundreds of rectangular blocks in orange, navy, white and teal swirl in one curling stream from a thin tail at the lower left to a dense mass at the right, motion-blurred and threaded with thin orange and yellow lines.",
@@ -566,6 +595,10 @@
     "background '#e6fbf6'; display flat-ish (aces low contrast)"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "glossy-lattice-cube",
     "flow-lattice-cube"
    ],
@@ -590,7 +623,7 @@
     "dust & smoke"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "low",
    "level": "foundation",
    "what": "Animated gif (a film's practical effect): a white flash on blue-grey cuts to black, where a thin edge-on disc of fire, white at its core with orange-red smoke and sparks, widens into a band with a blue-white upper edge until the cloud fills the frame.",
@@ -603,6 +636,10 @@
     "camera dolly toward the disc; post bloom (threshold 0.5), silver grain"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "ring-ink"
    ],
    "missing": [
@@ -626,7 +663,7 @@
     "noir line"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "low",
    "level": "inline",
    "what": "Animated gif on black: a curved floor of white dots of mixed sizes and small thin-lined triangles runs out to a far rim; in the middle a dark shaft opens, its walls drawn only by hundreds of vertical white hairlines.",
@@ -638,6 +675,10 @@
     "camera: preset 'iso'-like looking down into the shaft, fixed; display flat, post none"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "ring-wave"
    ],
    "missing": [
@@ -661,7 +702,7 @@
     "scan & relief"
    ],
    "verdict": "partly",
-   "expected": 52.0,
+   "expected": 52,
    "confidence": "low",
    "level": "inline",
    "what": "Instagram still (render with type): a pale blue-white field of fine beads heaped into soft dunes shot like a macro landscape, one band in focus, foreground and far dunes blurred; 'PARTICLE BACKGROUNDS' and '01' run down the left in thin spaced capitals, a small striped logo bottom right.",
@@ -675,6 +716,10 @@
     "display: aces, low contrast, pale blue grade"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "smoke-fibres"
    ],
    "missing": [
@@ -698,7 +743,7 @@
     "dust & smoke"
    ],
    "verdict": "partly",
-   "expected": 52.0,
+   "expected": 52,
    "confidence": "low",
    "level": "inline",
    "what": "3D render: a twisted, perforated sheet with curled lips and tunnels built from thousands of small lit balls, turquoise with orange-red patches, floating on mid-grey; its outer edges loosen into scattered balls; a small white credit line at the bottom.",
@@ -712,6 +757,10 @@
     "background #808080 to #9a9a9a; glyphs Arial small spaced capitals for the credit"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "glossy-lattice-cube",
     "smoke-rings-lit"
    ],
@@ -736,7 +785,7 @@
     "dust & smoke"
    ],
    "verdict": "partly",
-   "expected": 52.0,
+   "expected": 52,
    "confidence": "low",
    "level": "inline",
    "what": "3D render, close-up: a sloping surface of thousands of matte dark grey beads with patches of glowing orange-red beads scattered through it like embers; the left falls into shadow, the top blurs; 'FACE' in white outlined capitals top left, 'KUMA' small bottom right.",
@@ -749,6 +798,10 @@
     "glyphs: 'FACE' Century Gothic with outline on a measured box, 'KUMA' small; display aces"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "smoke-fibres"
    ],
    "missing": [
@@ -773,7 +826,7 @@
     "dust & smoke"
    ],
    "verdict": "partly",
-   "expected": 52.0,
+   "expected": 52,
    "confidence": "low",
    "level": "inline",
    "what": "3D render: thousands of matte white beads on black pile into a four-legged animal rearing up out of a heap of the same beads; its head and top scatter into loose single beads, a thin line of beads trails down from the chest.",
@@ -786,6 +839,10 @@
     "display aces"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "smoke-ball"
    ],
    "missing": [
@@ -810,7 +867,7 @@
     "noir line"
    ],
    "verdict": "partly",
-   "expected": 52.0,
+   "expected": 52,
    "confidence": "low",
    "level": "inline",
    "what": "3D render: tens of thousands of small white spheres on black form a folded, looping sheet that frays into loose spray at its edges; straight white hairlines rise from both lower corners, lean together toward the top and meet two horizontal bars, an A-shaped skeleton.",
@@ -847,7 +904,7 @@
     "colour bloom"
    ],
    "verdict": "partly",
-   "expected": 50.0,
+   "expected": 50,
    "confidence": "low",
    "level": "inline",
    "what": "3D render: twisting ribbons and tendrils of glossy beads hang in a misty blue-grey space flecked with dust, each ribbon shifting colour along its length from purple through orange and yellow to lime; one purple ribbon in the centre sharp, the rest blurred.",
@@ -861,6 +918,10 @@
     "display aces"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "ring-ink"
    ],
    "missing": [
@@ -883,7 +944,7 @@
     "dust & smoke"
    ],
    "verdict": "partly",
-   "expected": 50.0,
+   "expected": 50,
    "confidence": "low",
    "level": "inline",
    "what": "Instagram still, 3D render: a sea of breaking waves built from tiny beads, deep blue in the troughs and white on the crests, loose beads thrown up as spray, a white glare blowing out the top right, the foreground blurred.",
@@ -896,6 +957,10 @@
     "display aces, exposure high"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "smoke-fibres"
    ],
    "missing": [
@@ -920,7 +985,7 @@
     "colour bloom"
    ],
    "verdict": "partly",
-   "expected": 50.0,
+   "expected": 50,
    "confidence": "low",
    "level": "inline",
    "what": "Particle render (phone wallpaper): folded sheets of fine grains in orange, peach, coral, pink and crimson sweep in from the left on a pale blue-white ground; their right side ends on a clean circular arc, the bottom breaks into loose speckle.",
@@ -957,7 +1022,7 @@
     "colour bloom"
    ],
    "verdict": "partly",
-   "expected": 50.0,
+   "expected": 50,
    "confidence": "low",
    "level": "inline",
    "what": "3D render: folded cave-like forms covered in thousands of small rectangular tiles in magenta, hot pink and purple on near-black; the tiles lean along each fold like scales, and a white-pink light glows from behind a fold at the lower centre.",
@@ -970,6 +1035,10 @@
     "background near-black '#120610'"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "glossy-lattice-cube"
    ],
    "missing": [
@@ -993,7 +1062,7 @@
     "flat editorial"
    ],
    "verdict": "partly",
-   "expected": 50.0,
+   "expected": 50,
    "confidence": "low",
    "level": "inline",
    "what": "AI-generated image: a folded skin-like surface of thousands of tiny round beads in peach, lilac, blue and cream, with holes showing fine diagonal dark-green and red stripes beneath; a flat blue-and-black rounded card cuts in at the left edge, a yellow one at the bottom right.",
@@ -1006,6 +1075,10 @@
     "display aces"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "kunst-tunnels"
    ],
    "missing": [
@@ -1028,7 +1101,7 @@
     "dust & smoke"
    ],
    "verdict": "partly",
-   "expected": 48.0,
+   "expected": 48,
    "confidence": "low",
    "level": "inline",
    "what": "3D render, macro: folded walls of thousands of glossy beads rise against a brick-red ground tiled with a faint logo; one wall sharp, the rest blurred; beads white-pink on the rims and red, orange and olive deeper in; vertical credit text up the left edge.",
@@ -1041,6 +1114,10 @@
     "glyphs: Arial small rotated -90 for the credit"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "glossy-lattice-cube"
    ],
    "missing": [
@@ -1066,7 +1143,7 @@
     "colour bloom"
    ],
    "verdict": "partly",
-   "expected": 48.0,
+   "expected": 48,
    "confidence": "low",
    "level": "inline",
    "what": "3D render, close-up: glossy translucent beads in one-colour masses on a dark ground: an orange-red wave arching across the top, a purple mound in the middle, a green-teal band below, pink and yellow beads scattered at the left; shallow focus.",
@@ -1079,7 +1156,12 @@
     "shader system: dark ground with a soft grey glow top-right",
     "display aces"
    ],
-   "start_from": [],
+   "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes"
+   ],
    "missing": [
     "lit-beads",
     "depth-of-field",
@@ -1101,7 +1183,7 @@
     "dust & smoke"
    ],
    "verdict": "partly",
-   "expected": 48.0,
+   "expected": 48,
    "confidence": "low",
    "level": "inline",
    "what": "3D render, wide: on black, a thick pale grey ring emblem with three round holes around a dark centre sits in focus inside a burst of white smoke-like grains and gold dust that streams out to blurred edges; the ring's rim crumbles into the same white grains.",
@@ -1114,6 +1196,10 @@
     "post: bloom low, a vignette blur stand-in for depth of field (shader system blurring by distance from the centre)"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "smoke-fibres",
     "interference"
    ],
@@ -1139,7 +1225,7 @@
     "colour bloom"
    ],
    "verdict": "partly",
-   "expected": 45.0,
+   "expected": 45,
    "confidence": "low",
    "level": "inline",
    "what": "3D render, macro: a lumpy folded mass of tiny lilac-grey beads streaked with lime and cobalt blue fills the frame, wrapped in a clear glass skin that bulges at the left and bends the beads behind it; vertical credit text up the left edge, a faint logo tiled on the light grey ground.",
@@ -1152,6 +1238,10 @@
     "post: blur 0.3 at the frame's back (soft focus), silver"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "smoke-fibres"
    ],
    "missing": [
@@ -1175,7 +1265,7 @@
     "dust & smoke"
    ],
    "verdict": "partly",
-   "expected": 45.0,
+   "expected": 45,
    "confidence": "low",
    "level": "inline",
    "what": "3D animation on white: a tall grey block, its face a fine dot grid shading light to near-black, casts a soft shadow; a hole opens near the base and a studded shape like a shoe sole bursts through, crumbling the face into grains.",
@@ -1188,6 +1278,10 @@
     "background white; display aces with exposure for a light ground"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "smoke-rings-lit"
    ],
    "missing": [
@@ -1211,7 +1305,7 @@
     "dust & smoke"
    ],
    "verdict": "partly",
-   "expected": 44.0,
+   "expected": 44,
    "confidence": "low",
    "level": "foundation",
    "what": "3D render, vertical: a rearing horse built from thousands of steel nails on black; head, neck and raised forelegs dense and bristling with nail points like fur, the hindquarters bursting into loose nails that spray right and down.",
@@ -1224,6 +1318,10 @@
     "post: bloom low, silver grain; background radial gradient black to dark grey"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "glossy-lattice-cube"
    ],
    "missing": [
@@ -1248,7 +1346,7 @@
     "colour bloom"
    ],
    "verdict": "partly",
-   "expected": 42.0,
+   "expected": 42,
    "confidence": "low",
    "level": "inline",
    "what": "Fractal render gif: branching fronds like frost or fern tips, gold and cream with orange veins, packed around deep black gaps; the top left blurs out of focus like a macro photo; the camera drifts and one stretch turns teal and orange.",
@@ -1282,7 +1380,7 @@
     "scan & relief"
    ],
    "verdict": "partly",
-   "expected": 40.0,
+   "expected": 40,
    "confidence": "low",
    "level": "inline",
    "what": "TouchDesigner particle gif on pale grey: a square carved mask with angular eyes and a wide open mouth builds itself from fine grey and white grains, from a sparse outline to a solid sandy block, while the camera pushes in; curled grain blobs float nearby.",
@@ -1318,7 +1416,7 @@
     "noir line"
    ],
    "verdict": "partly",
-   "expected": 38.0,
+   "expected": 38,
    "confidence": "low",
    "level": "inline",
    "what": "Point-cloud tracking visualisation: people as white dot clouds on black, each tagged in mono type ('USER 144220', a seconds count, 'REGISTERED') and trailed by a white line of the path walked, a black-and-white camera photo hung above; the camera circles.",
@@ -1355,7 +1453,7 @@
     "dust & smoke"
    ],
    "verdict": "not-yet",
-   "expected": 34.0,
+   "expected": 34,
    "confidence": "medium",
    "level": "inline",
    "what": "Film VFX gif: a boulder on a stony desert plain under a pale overcast sky starts shedding long curling strands of sand from its top that whip up and to the right while the rock stays put.",
@@ -1368,6 +1466,10 @@
     "post: silver grain"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "smoke-fibres"
    ],
    "missing": [
@@ -1390,7 +1492,7 @@
     "dust & smoke"
    ],
    "verdict": "not-yet",
-   "expected": 33.0,
+   "expected": 33,
    "confidence": "medium",
    "level": "inline",
    "what": "Film VFX gif, letterboxed: a boulder on a stony desert plain under an overcast sky sheds sand off its top, then lifts and blows apart at the camera; a second shot ends on grains against blue sky.",
@@ -1404,6 +1506,10 @@
     "shape boxes for the letterbox bars; post silver grain"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "smoke-fibres"
    ],
    "missing": [
@@ -1426,7 +1532,7 @@
     "dust & smoke"
    ],
    "verdict": "not-yet",
-   "expected": 32.0,
+   "expected": 32,
    "confidence": "low",
    "level": "foundation",
    "what": "Photograph of a quarry blast frozen by a fast shutter: dozens of angular grey and rust-faced boulders and hundreds of chips hang against a pale grey sky, a white dust plume billows from the right, a pale ground strip at the bottom.",
@@ -1437,7 +1543,12 @@
     "particles: white dust plume, shade smoke, sort depth, shadow with grain; small dark chips as disc sprites",
     "post: ssao for contact darkening, silver grain"
    ],
-   "start_from": [],
+   "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes"
+   ],
    "missing": [
     "photo-content",
     "instance-variation"
@@ -1458,7 +1569,7 @@
     "dust & smoke"
    ],
    "verdict": "not-yet",
-   "expected": 30.0,
+   "expected": 30,
    "confidence": "medium",
    "level": "inline",
    "what": "3D animation, greyscale: a sneaker cut off by the top edge lifts off a sand dune, seen from sand level against a cloudy sky; its laced upper looks packed from the same grey sand, and streams of grains pour off its sole and heel.",
@@ -1471,6 +1582,10 @@
     "camera low at sand level; slow motion fps; display aces, monochrome grade"
    ],
    "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes",
     "smoke-fibres"
    ],
    "missing": [
@@ -1493,7 +1608,7 @@
     "dust & smoke"
    ],
    "verdict": "not-yet",
-   "expected": 30.0,
+   "expected": 30,
    "confidence": "medium",
    "level": "inline",
    "what": "Web page (pointcloud.garden), animated preview: a colour point-cloud scan of a garden on black; yellow-green leaves fill the centre, purple flowers at the left, dark red foliage top right, a pale grey band of points winding across the right side; black between the points.",
@@ -1504,7 +1619,12 @@
     "camera: slow dolly drift for the parallax",
     "stand-in content: a procedural garden (noise clusters in olive, yellow-green, purple, dark red) if no scan is available"
    ],
-   "start_from": [],
+   "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes"
+   ],
    "missing": [
     "photo-content",
     "image-emit-doc"
@@ -1525,7 +1645,7 @@
     "dust & smoke"
    ],
    "verdict": "not-yet",
-   "expected": 28.0,
+   "expected": 28,
    "confidence": "medium",
    "level": "inline",
    "what": "Point-cloud render: a stone statue of a seated guardian lion with a curly mane on a two-tier plinth, built of white and grey specks on a mid-grey ground; stray specks scatter to every edge and a horizontal smear of points crosses behind it.",
@@ -1536,7 +1656,12 @@
     "stray points: a box emitter over the whole frame at low density; a thin horizontal band emitter for the smear",
     "background mid-grey '#808080'; display flat"
    ],
-   "start_from": [],
+   "start_from": [
+    "frilled-ball",
+    "spark-orb",
+    "galaxy-threads",
+    "glitter-lanes"
+   ],
    "missing": [
     "photo-content",
     "mesh-import"
@@ -1546,6 +1671,88 @@
    "notes": "512x512 still; trace: monochrome, chroma ~0, foreground 0.59 (the specks are everywhere), speck size ~1 px. Calibration 'hard' piece. The style (specks on matching grey, strays to the edges) is trivial; the lion is the whole piece.",
    "wave": null,
    "order": 43
+  }
+ ],
+ "wave2": [
+  "arena-13419164",
+  "arena-5630819",
+  "arena-12646541"
+ ],
+ "shifts": [
+  {
+   "shift": 1,
+   "bot": "dust-smoke-1",
+   "report": "research/build/reports/dust-smoke-1.md",
+   "references": [
+    {
+     "id": "arena-13917008",
+     "by_eye": 62,
+     "expected": 72,
+     "compare": 0.747
+    },
+    {
+     "id": "arena-19237636",
+     "by_eye": 56,
+     "expected": 65,
+     "compare": 0.793
+    },
+    {
+     "id": "arena-27848686",
+     "by_eye": 57,
+     "expected": 55,
+     "compare": 0.771
+    }
+   ],
+   "templates": [
+    "galaxy-threads",
+    "glitter-lanes",
+    "smoke-holes"
+   ],
+   "plugins": [
+    "rule/perforate",
+    "rule/wound-arms"
+   ],
+   "notes": [],
+   "lessons": "The past applied in closed form at birth, since the engine has no warm-up: pre-age a stream along its drag and wind, wind a disc's arms at birth (rule/wound-arms); rule/perforate tears rows of holes; smoke-fibres' lit-smoke setup (premultiplied, sorted, smoke shade, shadow with grain and thin) carries every lit mass. 50–70 minutes per gif in shift 1."
+  },
+  {
+   "shift": 2,
+   "bot": "dust-smoke-2",
+   "report": "research/build/reports/dust-smoke-2.md",
+   "references": [
+    {
+     "id": "arena-12646541",
+     "by_eye": 55,
+     "expected": 62,
+     "compare": 0.737,
+     "label": "rule/frilled-skin: grains held in closed form to a ball pushed out by a domain-warped ridged noise, so its crests stand as thin curly leaves that ripple, lit through their own opacity"
+    },
+    {
+     "id": "arena-13419164",
+     "by_eye": 62,
+     "expected": 68,
+     "compare": 0.891,
+     "label": "rule/let-go: grains leave a held spark shell one by one by a rising share and fly off along its spin, so its bright patches turn into sprinkler nozzles that draw the arms"
+    },
+    {
+     "id": "arena-5630819",
+     "by_eye": 48,
+     "expected": 68,
+     "compare": 0.702,
+     "label": "rule/path-birth: sand born along a measured Catmull-Rom path with a half-width at each point, spread by area, veined by a noise in path coordinates, and sprayed off the outside of the bend"
+    }
+   ],
+   "templates": [
+    "frilled-ball",
+    "spark-orb"
+   ],
+   "plugins": [
+    "rule/frilled-skin",
+    "rule/let-go",
+    "rule/path-birth"
+   ],
+   "notes": [],
+   "lessons": "Closed form at birth again for all three (a shell, a path, a skin). Choreography by kinds: the held kind (spin, morph only on it) and the free kind (gravity, drag, a gathering morph), with rule/let-go switching p.kind by a rising share gated to the bright patches. rule/path-birth lays grains along a measured Catmull-Rom path with half-widths, veins, spray and haze. rule/frilled-skin holds grains to a domain-warped ridged skin. Few opaque specks read as grains; many faint grains read as smoke. Take the lamp from the reference; give a lit mass a solid core. morph's damping applies at any strength; a vec4-list param's capacity is its default's length. All three below prediction (62, 48, 55 against 68, 68, 62): photo-content and a twisted sheet section for the sand, crisper leaves for the coral."
   }
  ]
 }

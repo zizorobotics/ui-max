@@ -1,0 +1,30 @@
+{
+ "id": "arena-549724",
+ "lane": "op-warp",
+ "bot": "op-warp-2",
+ "piece": "sketches/fourth-wall/549724-striped-knot",
+ "label": "system/tube (new plugin): a tube as a sweep of spheres; seen orthographically its picture is the union of discs, so one pass finds the front surface and its stripes",
+ "predicted": { "verdict": "close", "expected": 62 },
+ "reached": {
+  "by_eye": 66,
+  "compare": { "overall": 0.851, "ink": 0.985, "cover": 0.993, "palette": 0.984, "strokes": 0.984, "orientation": 0.954, "edges": 0.92, "region": 0.907, "layout": 0.683, "motion": 0.525 }
+ },
+ "rounds": 8,
+ "minutes": 17,
+ "searches": [
+  { "q": "trefoil knot tube with white stripes along its length", "found": ["generators/knot (a torus knot as a wire, no tube)", "templates/stamp-tube (stacked 2D outlines)", "templates/crt-swirl", "plugins/system/ribbon (a flat band along a 2D path)"] },
+  { "q": "raymarch distance to a curve tube stripes by angle around it", "found": ["plugins/system/raymarch (a lit SDF scene through the camera: possible as my own map(), but shaded, camera-bound, stripes as my own material)", "rules/morph", "emitters/torus", "templates/dither-ring"] },
+  { "q": "horizontal lines field hidden behind a black shape occlusion", "found": ["systems/shape", "passes/scanlines", "fields/flowField", "fields/fillField", "templates/weave-field"] }
+ ],
+ "reused": ["systems/shader (the background lines, inline)", "the WGSL library (TAU, PI, srgb_to_linear)", "plugins/system/mark-grid's pattern (WGSL generated from the spec in node-testable code, screenPass inside the factory)"],
+ "made": { "templates": ["striped-knot"], "plugins": ["system/tube"], "notes": ["library/notes/systems/shader.md (derivatives need uniform control flow: compute everywhere, mask after)"] },
+ "source": ["reference: the knot's placement and size fitted to the gif's silhouette (measure/fit.py, IoU 0.73); the background lines' spacing and phase read off the left margin; the stripes' phase read down the top lobe's column (measure/roll.py)"],
+ "gaps": [
+  { "tag": "knot-shape", "need": "the gif's knot is more crowded in the middle than the classic trefoil or a (2, 3) torus knot at any tilt I tried (silhouette IoU 0.73); its own curve (perhaps a perspective view of a fatter torus knot) is not recovered", "points": 8 },
+  { "tag": "stripe-roll-as-pulse", "need": "compare reads the gif's motion as a pulse (motion 0.53) though the stripes roll at the gif's speed and phase down the top lobe; the silhouette's breathing (area 90.4k -> 88.1k -> 89.1k px) is not matched by a 3.4 deg wobble", "points": 4 },
+  { "tag": "tube-in-perspective", "need": "system/tube is orthographic (exact as a union of discs); a near camera would need a raymarch", "points": 2 }
+ ],
+ "what_helped": "Reading the motion before modelling it: the silhouette per frame (a vertical box blur over one line spacing makes the line field flat grey, the tube stays dark) showed the knot barely moves; tracking the stripes down one column showed one spacing a loop at 2.9 px a frame. A CPU fit of the silhouette (union of discs against the reference's mask) chose the classic trefoil over a torus knot and gave size, radius and centre in 20 s with no GPU round; a CPU port of the stripe angle down that column set the stripe count (consecutive stripes 1.08 spacings apart at five) and the phase offset without a capture.",
+ "what_misled": "The verdict's 'two or three white stripes' and 'a (2, 3) torus knot' (five stripes fit, and the classic trefoil fits the silhouette better); my own eye on the tube's thickness (I read 36 px radius off a zoom; the column profile and the fit said 46.5). A first fit with the stripes left in the mask said nothing (IoU 0): averaging the frames smears the moving stripes into the tube.",
+ "notes": "20 frames at 30 ms, a seamless loop: captured 0:20. Shell guard: one inline python -c measurement holding a 'k:' token was refused and not retried (the frame-difference number it would have printed is missing). The piece was built as an inline shader for 8 rounds (0.855 best), then moved onto system/tube with the same values (0.851; the compositing moved from display to linear light). measure/: frames.py, sheet.py, silhouette.py, fit.py (KNOT=classic for the trefoil), beta.py, roll.py (gif or renders), zoom.py, side.py, setp.mjs, addp.mjs, to_recipe.py."
+}

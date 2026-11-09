@@ -1,0 +1,47 @@
+{
+  "name": "swelling-dots",
+  "note": "1,177 fixed black dots on light grey swelling and shrinking with one radial wave (arena-250298): an even stipple floods to solid from a centre a little above the middle, then a white hole opens there and drains it. swelling-dots/dots.wgsl holds the dots' centres (the gif's 1,136, read with every dot at its smallest, plus 41 just outside the frame, read from what they ink when they swell) and CURVE, the dots' radius by the wave's phase (1.3 px small, 11 px flooded, 0.25-frame steps over the 64-frame loop); a dot's phase is frame - its distance from U.centre / U.speed (9.89 px a frame). Each pixel takes 8 samples (the standard 8x pattern), ink when inside any nearby disc, mixed in linear light: the gif's own 9 grey levels. For new dots without the gif's positions, the stipple pass with gamma 0 on the same wave as a tone gives 0.950 (wave.wgsl in the piece).",
+  "width": 500,
+  "height": 500,
+  "fps": 33.333,
+  "loop": 64,
+  "seed": 1,
+  "background": [1, 1, 1],
+  "systems": {
+    "dots": {
+      "type": "shader",
+      "blend": "opaque",
+      "params": {
+        "centre": [250.0, 244.0],
+        "speed": 9.8907,
+        "phase": 0,
+        "rmax": 10.96,
+        "ink": [0.014444, 0.014444, 0.014444],
+        "paper": [0.87137, 0.87137, 0.87137]
+      },
+      "fs": "file:swelling-dots/dots.wgsl"
+    }
+  },
+  "post": [],
+  "display": {
+    "tonemap": "none",
+    "dither": 0
+  },
+  "source": [
+    "reference: the 1,136 dot centres read off the gif and 41 off-frame centres inferred from its border ink",
+    "measured: the wave (radius by phase, speed, centre) and the 8-sample linear anti-aliasing"
+  ],
+  "recipe": {
+    "family": "dither-1bit",
+    "vibe": ["1-bit & stipple"],
+    "origin": "bot-made",
+    "by": "1-bit-stipple-2",
+    "reference": "arena-250298",
+    "note": "Dots that never move, each radius one curve of a radial wave's phase. What decided it, in order: the ink as the darker of two near-equal levels (the gif is half ink); the centres read where every dot is smallest (one frame merges the dots where the wave starts and leaves a hole there when they flood); the radius as the quantile of the pixels' nearest-centre distances at the measured ink share (exact through any overlap); the speed from the fronts, not from the curve's fit (a flat optimum gave 8.15, the fronts 9.89 within 0.13 frames); the gif's 9 greys = 8-sample coverage in linear light; dots outside the frame read from the border ink. Round by round: 0.950 (stipple pass) -> 0.939 -> 0.968 -> 0.968 -> 0.982.",
+    "verified": "2026-11-09",
+    "metrics": { "overall": 0.982, "region": 0.968, "ink": 0.992, "cover": 0.987, "detail": 0.985, "scale": 0.993, "motion": 0.998, "radial": 0.994, "layout": 0.997, "palette": 0.997, "fg": 0.984, "edges": 0.994, "orientation": 0.987, "colour": 0.912, "grain": 1.0 },
+    "rounds": 5,
+    "derivedFrom": "dither-ring",
+    "capture": { "frames": "0:64" }
+  }
+}

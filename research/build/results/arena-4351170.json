@@ -1,0 +1,41 @@
+{
+ "id": "arena-4351170",
+ "lane": "pixel-craft",
+ "bot": "pixel-craft-2",
+ "piece": "sketches/pixel-1bit/4351170-genos-bowed",
+ "label": "nothing new: a plain transcription of 100 x 100 cells read at their centres; the JPEG's ringing left out (0 px differ at a 0.5 cut, error 0.0024)",
+ "predicted": { "verdict": "now", "expected": 96 },
+ "reached": {
+  "by_eye": 98,
+  "compare": { "overall": 0.963, "region": 0.995, "edges": 0.979, "detail": 0.927, "palette": 0.905, "colour": 0.683, "pixel": 1.0 },
+  "pixels_differ": 0,
+  "art_pixels_differ": 0,
+  "frame_mae": 0.0024
+ },
+ "rounds": 1,
+ "minutes": 3,
+ "clock": { "start": "18:51", "end": "18:54" },
+ "searches": [
+  { "q": "1-bit manga portrait white hair in black pixel strokes on black", "found": ["systems/strokes", "templates/kunst-tunnels", "templates/thread-on-copy", "templates/woven-rug", "templates/four-elements"] },
+  { "q": "threshold cell centres jpeg pixel art transcription", "found": ["passes/threshold", "systems/pixels", "plugins/effect/pixel-upscale", "passes/pixelScale", "templates/woven-rug"] },
+  { "q": "jpeg compression ringing blocks artefacts", "found": ["templates/woven-rug", "passes/glitch", "passes/silver"], "note": "passes/glitch damages macroblocks; nothing encodes a JPEG" }
+ ],
+ "reused": ["templates/house-props-doc (the frame: onebit 0.5, display flat)", "systems/pixels (runs)", "passes/onebit", "passes/display", "tools/resample.py (a hand-written grid.json, pitch 6)"],
+ "made": {
+  "templates": [],
+  "plugins": [],
+  "notes": [],
+  "measure_tools": ["sketches/pixel-1bit/4351170-genos-bowed/measure/jpeg_test.py (is the reference our frame through a JPEG encoder? libjpeg at qualities 30-100 and the reference's own tables)", "measure/tones.py (the two tones' colour and the edge share)", "measure/halo.py (does the outline stand one black cell off the mass?)"]
+ },
+ "source": ["reference: the whole portrait transcribed from the cells (100 x 100 art px on the exact 6 px grid at phase (0, 0), each read over the middle half of its cell by tools/resample.py and cut at 0.5, 0 doubtful cells)"],
+ "measured": {
+  "cells": "the 100 x 100 cells redraw the reference cut at 0.5 with 0 pixels different; 1,271 white runs, no structure (hand-placed strokes)",
+  "jpeg": "the reference is grey (no chroma in its cores or edges) with 30 distinct values; our clean frame's mean error against it is 0.0024. Our frame re-encoded by libjpeg: best at quality 88, 0.0020; with the reference's own quantisation tables (luma row 3 3 3 5 7 10 12 15, 4:2:0), 0.0016, 80 % of pixels equal, max 9 / 255. Not one encode of our frame, and every remainder below sight: no JPEG step added",
+  "compare": "the 0.963 is the JPEG: colour 0.683 counts 3 flat levels in the reference (its edge greys) against our 2, palette 0.905 and detail 0.927 follow the same greys, edges 0.979 (the reference's 0.983 hardness against our 1.0)",
+  "halo": "the hair's outline stands one black cell off the mass on 50 % of the silhouette's edge (measure/halo.py; the pilot 6 %): the artist's habit, here only description, since the cells carry it"
+ },
+ "gaps": [],
+ "what_helped": "tools/resample.py at pitch 6: 0 doubtful cells, so the JPEG never decides a cell. transcribe.py --plain and raster.mjs: exact before the capture.",
+ "what_misled": "compare.py's colour score on a JPEG of 1-bit art: it counts the JPEG's edge greys as a third level (0.683), the whole of the gap to 1.0. Nothing in the library misled.",
+ "notes": "One round. By eye 98: every cell right, only the JPEG's faint grey fringe missing (max 9 / 255 even after the reference's own tables). The verdict's 'threshold the cell centres and transcribe' was exactly right."
+}

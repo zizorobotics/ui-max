@@ -1,0 +1,34 @@
+{
+ "name": "5329014-telecopier-fields",
+ "ref": "arena-5329014",
+ "by": "toner-grit-2",
+ "label": "nothing new in process (stretched-plant-dyes on a second Color-in-Color print): the dyes read off the print's own raw yellow and magenta fields, the plates stored at density / 1.5, dye-grain turned down to the print's small grain (0.2)",
+ "source": [
+  "reference: its own cyan, magenta and yellow dye densities, solved per pixel from the scan in log space (measure/solve.py: yellow and magenta from their own fields, cyan's direction from arena-5328999; residual 0.005 sRGB), cleared outside the sheet and blurred 0.6 px (measure/masters.py): the copier's three passes as content; grain, the dyes laid on the sheet and the softness are the engine's",
+  "not taken: the artist's two pencil notes at the bottom (name and date): their grey taken out of the plates"
+ ],
+ "note": "toner & grit / process: a 3M Color-in-Color print (thermal dye transfer) of a plant sent through a telecopier: raw yellow and magenta fields split by a ragged edge where all three dyes pile up, the sprigs as outlines whose passes no longer register, transmission streaks across the top. Derived from stretched-plant-dyes: measure/solve.py reads yellow and magenta off their own fields (#b89524, #ac243f on paper #ece6e5; cyan's direction from arena-5328999, #2883c3) and solves every pixel (residual 0.005); measure/masters.py takes the two pencil notes' grey out, clears the table and blurs 0.6; dye-grain 0.2 at cell 1 (the print's own grain is small), paper density 1.5 (plates hold density / 1.5), blur 0.3. Rounds: grain 1.0 0.837; 0.3 0.937; 0.4 cell 1 blur 0.3 0.924; 0.2 0.955 (kept); clump 1.8 0.952. Refuses: misregister and drag passes (the fringes and streaks are in the plates), toner.",
+ "width": 1626,
+ "height": 2100,
+ "fps": 1,
+ "loop": 1,
+ "seed": 5,
+ "plugins": ["effect/dye-grain"],
+ "images": {
+  "cyan": "master_c.png",
+  "magenta": "master_m.png",
+  "yellow": "master_y.png"
+ },
+ "background": "#030303",
+ "systems": {
+  "dyes": { "type": "shader", "blend": "opaque", "inputs": { "plateC": "@cyan", "plateM": "@magenta", "plateY": "@yellow" },
+   "fs": "file:dyes.wgsl" }
+ },
+ "post": [
+  ["dyeGrain", { "grain": 0.2, "cell": 1.0, "clump": 2.4, "solid": 0.7, "seed": 1 }],
+  ["paper", { "inks": ["#2883c3", "#ac243f", "#b89524"], "tone": "#ece6e5", "density": [1.5, 1.5, 1.5], "dry": 0,
+   "fibre": 0.1, "mottle": 0.5, "tooth": 1, "vignette": 0, "edge": 8, "bed": "#030303", "noise": 0.01, "seed": 3 }],
+  ["blur", { "radius": 0.3 }]
+ ],
+ "display": { "flat": true }
+}

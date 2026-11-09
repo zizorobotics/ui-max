@@ -1,0 +1,146 @@
+{
+ "name": "205264-grain-screen",
+ "ref": "arena-205264",
+ "label": "a line screen drawn as the level sets of x plus a drifting push (inline shader): coverage from the phase gradient keeps bends and pinches 1-bit crisp",
+ "width": 500,
+ "height": 500,
+ "fps": 10,
+ "loop": 14,
+ "seed": 1,
+ "params": {
+  "period": {
+   "value": 3.03,
+   "min": 2,
+   "max": 8,
+   "step": 0.01
+  },
+  "duty": {
+   "value": 0.58,
+   "min": 0.1,
+   "max": 0.9,
+   "step": 0.01
+  },
+  "amp1": {
+   "value": 6,
+   "min": 0,
+   "max": 40,
+   "step": 0.1
+  },
+  "fx1": {
+   "value": 0.012,
+   "min": 0,
+   "max": 0.2,
+   "step": 0.001
+  },
+  "fy1": {
+   "value": 0.006,
+   "min": 0,
+   "max": 0.2,
+   "step": 0.001
+  },
+  "amp2": {
+   "value": 1,
+   "min": 0,
+   "max": 40,
+   "step": 0.1
+  },
+  "fx2": {
+   "value": 0.05,
+   "min": 0,
+   "max": 0.3,
+   "step": 0.001
+  },
+  "fy2": {
+   "value": 0.025,
+   "min": 0,
+   "max": 0.3,
+   "step": 0.001
+  },
+  "wander": {
+   "value": 0.2,
+   "min": 0,
+   "max": 4,
+   "step": 0.01
+  },
+  "slide": {
+   "value": 5,
+   "min": -20,
+   "max": 20,
+   "step": 1
+  },
+  "snap": {
+   "value": 1,
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  "fmask": {
+   "value": 0.008,
+   "min": 0,
+   "max": 0.1,
+   "step": 0.001
+  },
+  "gate": {
+   "value": -0.4,
+   "min": -1,
+   "max": 1,
+   "step": 0.01
+  },
+  "vx": {
+   "value": 0,
+   "min": 0,
+   "max": 1,
+   "step": 0.001
+  },
+  "vy": {
+   "value": 42,
+   "min": 0,
+   "max": 168,
+   "step": 0.001
+  },
+  "sharp": {
+   "value": 4,
+   "min": 0,
+   "max": 10,
+   "step": 0.001
+  }
+ },
+ "background": "#ffffff",
+ "systems": {
+  "screen": {
+   "type": "shader",
+   "fs": "file:screen.wgsl",
+   "params": {
+    "period": "$period",
+    "duty": "$duty",
+    "amp1": "$amp1",
+    "fx1": "$fx1",
+    "fy1": "$fy1",
+    "amp2": "$amp2",
+    "fx2": "$fx2",
+    "fy2": "$fy2",
+    "wander": "$wander",
+    "slide": "$slide",
+    "snap": "$snap",
+    "fmask": "$fmask",
+    "gate": "$gate",
+    "vx": "$vx",
+    "vy": "$vy",
+    "sharp": "$sharp"
+   },
+   "blend": "opaque"
+  }
+ },
+ "display": {
+  "flat": true,
+  "dither": 0
+ },
+ "derivedFrom": {
+  "name": "half-ring-turns",
+  "edits": [
+   "the gif-palette snap kept, the rings replaced by a line screen in the same shader"
+  ]
+ },
+ "source": [],
+ "note": "op & warp + 1-bit & stipple / process: a fine vertical line screen (base period 3.03 px, ~165 lines, black 0.58 of each period, measured by demodulating the gif's 14 frames) pushed sideways by a smooth noise field; the lines are the level sets of x plus the push, so they bend, lean a few degrees in broad areas, pinch and spread (where the push changes along x) and, where it folds back faster than 1 px per px, merge and close into eyes. The push is two fbm fields: a broad one (6 px, scales ~80 px across and ~170 px down) and a gentler fine one (1 px) opened almost everywhere by a slow mask; it drifts down ~3 px a frame and changes a little in place, and the screen slides 5 periods a loop (the gif steps ~1 px a frame). One shader system: coverage from the distance to the band edge over the phase gradient (a ramp 1/4 px wide: the gif's edges are 0.8 px), snapped to the gif's palette (black, white and six greys 37 apart). Tuned on texture statistics against the frames (measure/stats.py: ink 0.57, black runs per row, lean shares, coherence), not on positions: the reference's field (its seams, the wavy band at the left, the eyes) is not copied. Refuses: shading, any tone the gif lacks."
+}

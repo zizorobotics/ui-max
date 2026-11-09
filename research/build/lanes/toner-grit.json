@@ -24,7 +24,7 @@
     "toner & grit"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "medium",
    "level": "foundation",
    "what": "Sheridan's 'Stretched Plant 2': a colour-copier print where one leafy sprig repeats along a diagonal from lower left to upper right, alternating red and cyan, its white oval leaves outlined; long red, blue and black lines run parallel and kink sideways in steps; grainy cyan and pink ground",
@@ -61,7 +61,7 @@
     "1-bit & stipple"
    ],
    "verdict": "partly",
-   "expected": 55.0,
+   "expected": 55,
    "confidence": "high",
    "level": "recipe",
    "what": "A blue riso zine spread: two small boxed photos (staring eyes, a silhouette under a beam) and the spaced words 'OF', 'THE', 'TELESCOPE' on the left page; one photo enlarged to coarse blue specks on the right",
@@ -96,7 +96,7 @@
     "op & warp"
    ],
    "verdict": "close",
-   "expected": 66.0,
+   "expected": 66,
    "confidence": "medium",
    "level": "foundation",
    "what": "Meneeley's 1966 photocopy on acid green paper: rows of knobbly bottle-cap discs with spokes and centre rings in black toner, sliced into vertical strips of uneven width, each slid up or down so discs split and rejoin wrong partners",
@@ -109,6 +109,7 @@
     "display: flat"
    ],
    "start_from": [
+    "stretched-plant-dyes",
     "telescope-copy"
    ],
    "missing": [
@@ -118,7 +119,7 @@
    "blocker": null,
    "verdict_file": "research/feasibility/items/arena-5339068.json",
    "notes": "The rhythm carries it: ~6 columns x 8 rows of discs ~180 px across at 1200 px wide, strips 60-160 px wide slid 20-150 px. Discs are black outline and speckle on green, no grey: threshold hard after the toner. Pencil marks at both bottom corners are tiny: skip or stand in.",
-   "wave": null,
+   "wave": 2,
    "order": 3
   },
   {
@@ -132,7 +133,7 @@
     "scan & relief"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "low",
    "level": "inline",
    "what": "Munari's 'Xerografia originale' (1970): a perforated metal sheet copied as soft grey oval dots in staggered rows, a curled S-strip of the same holes on top printing sharp black and stretched into dashes, inside a white halo; pencil title and signature",
@@ -167,7 +168,7 @@
     "dust & smoke"
    ],
    "verdict": "close",
-   "expected": 62.0,
+   "expected": 62,
    "confidence": "low",
    "level": "inline",
    "what": "A printed card on maroon backing: a high-contrast grey picture of a mushroom cloud at the end of a night road, its dashed centre line leading in, trees and houses as jagged white edges either side, white star dots above; 'STARS' in black rounded capitals inside the cloud's white cap",
@@ -204,7 +205,7 @@
     "flat editorial"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "low",
    "level": "inline",
    "what": "A print on white: two tall pink bands hang from the top, sprayed soft above, foaming with bubbles in the middle, then shattered into hard orange-red shards that scatter onto a broken black dashed line",
@@ -240,7 +241,7 @@
     "toner & grit"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "medium",
    "level": "mix",
    "what": "Photocopied demoscene letter paper: grainy collage bands (a face close-up, heaps of round discs, an ear) fill the sheet around a white window holding the handwritten letter 'Yo Adam,'; the hand-drawn 'Chromance' logo in a rounded white box top right; 'DESIGN BY' up the margin",
@@ -264,7 +265,7 @@
    "blocker": "the face close-ups are stand-ins; the region map stays low",
    "verdict_file": "research/feasibility/items/arena-4083612.json",
    "notes": "Hard calibration piece. toner-mailer (0.711, layout measured at the scan's own 1755 x 2418) still writes the letter in Ink Free with new words; since then the writer's hand was captured from this very picture (hands/chromance-letter.json, every line transcribed in chromance-letter.lines.json), so the letter can be written word for word: that swap is the cheapest big gain. Trace: monochrome, medium edges (blur <= 0.4), no grain in flat areas.",
-   "wave": null,
+   "wave": 2,
    "order": 7
   },
   {
@@ -278,7 +279,7 @@
     "signal & glitch"
    ],
    "verdict": "close",
-   "expected": 60.0,
+   "expected": 60,
    "confidence": "low",
    "level": "foundation",
    "what": "Sheridan's colour-copier print of a telecopied plant: a yellow field and a magenta field split by a ragged black edge run top to bottom; sprigs of looped leaf outlines with red, cyan and green fringes on lavender-white either side; a band of horizontal streaks across the top",
@@ -301,7 +302,7 @@
    "blocker": "the sprig outlines are drawing; everything else is fields, misregistration and streaks",
    "verdict_file": "research/feasibility/items/arena-5329014.json",
    "notes": "Trap: the trace hints a fan of rays converging at (1619, 2094); there is no fan, those are the fields' long edges. Ignore it. Trace: full colour (chroma 0.08, colourfulness 92), soft edges (blur ~1.1), grain small (amplitude 0.0085, 2 px). Yellow ~#b99526 (24 %), magenta ~#d0306a. Two pencil notes at the bottom are small: stand-ins. Shift 1 (toner-grit-1): a Color-in-Color print is dye transfer, not toner: start from stretched-plant-dyes (paper with inks + effect/dye-grain), not copyGeneration; the reference policy lets its own plates be solved when it shows no people.",
-   "wave": null,
+   "wave": 2,
    "order": 8
   },
   {
@@ -315,7 +316,7 @@
     "1-bit & stipple"
    ],
    "verdict": "partly",
-   "expected": 50.0,
+   "expected": 50,
    "confidence": "low",
    "level": "inline",
    "what": "Paolozzi's 1953 paper collage on black card: a printed border of square cells (white, black, hatched, stippled, crossed) frames a photo of a warped dot mesh, a smaller photo of a lettered sign inside, an octagonal mottled slab overlapping the bottom, a torn name label",
@@ -329,6 +330,8 @@
     "display: flat"
    ],
    "start_from": [
+    "sliced-caps",
+    "stretched-plant-dyes",
     "lambeaux-shreds"
    ],
    "missing": [
@@ -354,7 +357,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 45.0,
+   "expected": 45,
    "confidence": "low",
    "level": "foundation",
    "what": "Oldenburg's taped photostat of a newspaper map of Chicago: numbered districts, suburbs as numbered black circles, thick marker lines on the highways, grey crayon hatching along the city edge and lakeshore, pencil size notes",
@@ -368,6 +371,8 @@
     "display: flat"
    ],
    "start_from": [
+    "sliced-caps",
+    "stretched-plant-dyes",
     "toner-mailer",
     "four-elements-written"
    ],
@@ -392,7 +397,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 45.0,
+   "expected": 45,
    "confidence": "medium",
    "level": "foundation",
    "what": "Gary Panter's photocopied Screamers poster: a black block with a screaming face left as bare paper, one round eye, teeth, hair spikes shooting out through the top edge; 'SCREAMERS' in condensed bold capitals over a rule; 'G. PANTER' handwritten down the corner",
@@ -430,7 +435,7 @@
     "colour bloom"
    ],
    "verdict": "partly",
-   "expected": 42.0,
+   "expected": 42,
    "confidence": "low",
    "level": "foundation",
    "what": "Sheridan's colour-copier transparencies sewn into a grid: a long-haired bearded man, eyes closed, one arm raised, in false colours on cyan and green, split across rectangular film panels joined by black zigzag-stitched seams; the film wrinkles and shines",
@@ -445,6 +450,7 @@
     "display: flat"
    ],
    "start_from": [
+    "sliced-caps",
     "stretched-plant-dyes",
     "chemigram-run"
    ],
@@ -469,7 +475,7 @@
     "colour bloom"
    ],
    "verdict": "partly",
-   "expected": 40.0,
+   "expected": 40,
    "confidence": "low",
    "level": "foundation",
    "what": "Leslie Schiff's colour photocopy: a fan palm spreading long ribbon leaflets across the sheet in grey-green and violet, a pink-white glare behind at right, three spotted porcelain leopards walking along the bottom",
@@ -482,6 +488,7 @@
     "display: flat"
    ],
    "start_from": [
+    "sliced-caps",
     "stretched-plant-dyes"
    ],
    "missing": [
@@ -504,7 +511,7 @@
     "toner & grit"
    ],
    "verdict": "partly",
-   "expected": 40.0,
+   "expected": 40,
    "confidence": "low",
    "level": "foundation",
    "what": "Photocopy of a demoscene disk-sleeve paste-up: clipped space paintings (a cylinder craft with a dish, a tank-laden station over a planet) patched with visible seams under the strip 'Go where the spirit leads you...'; below, a pen-ruled flap net round a space-station scene, upside-down 'IRRESISTIBLE TRADING COMPANY', 'RX7 '89' and 'I.T.C '89' written sideways",
@@ -540,7 +547,7 @@
     "paper & ink"
    ],
    "verdict": "partly",
-   "expected": 38.0,
+   "expected": 38,
    "confidence": "low",
    "level": "inline",
    "what": "A photocopied black-metal cassette inlay: a dark spine with a sword-and-DS monogram and 'Depressive Silence' in blackletter; a front where a moon, snowy peaks and castle spires dissolve into grey speckle; a back with a dragon coiled round a sword, a knotwork border and a typed tracklist on a torn scroll",
@@ -554,6 +561,8 @@
     "display: flat"
    ],
    "start_from": [
+    "sliced-caps",
+    "stretched-plant-dyes",
     "telescope-copy"
    ],
    "missing": [
@@ -578,7 +587,7 @@
     "signal & glitch"
    ],
    "verdict": "partly",
-   "expected": 36.0,
+   "expected": 36,
    "confidence": "low",
    "level": "foundation",
    "what": "Sheridan's 'Sonia in Time' (1970): a face pressed to the copier glass, one closed eye, nose and loose hair at lower right, a blurred second eye repeating at lower left, white streaks and fingertips smeared across the top half",
@@ -591,6 +600,8 @@
     "display: flat"
    ],
    "start_from": [
+    "sliced-caps",
+    "stretched-plant-dyes",
     "noise-smear"
    ],
    "missing": [
@@ -613,7 +624,7 @@
     "toner & grit"
    ],
    "verdict": "not-yet",
-   "expected": 28.0,
+   "expected": 28,
    "confidence": "medium",
    "level": "foundation",
    "what": "Bearden's photostat of a photo collage: a street crowd cut from ~40 photographs at clashing scales, a guitarist at the centre, giant faces bottom right, all on one warm-grey print",
@@ -625,6 +636,8 @@
     "display: flat"
    ],
    "start_from": [
+    "sliced-caps",
+    "stretched-plant-dyes",
     "toner-mailer"
    ],
    "missing": [
@@ -647,7 +660,7 @@
     "toner & grit"
    ],
    "verdict": "not-yet",
-   "expected": 28.0,
+   "expected": 28,
    "confidence": "medium",
    "level": "foundation",
    "what": "Photocopy of a disk-sleeve net: a spiked armoured dragon illustration on the top flap, signed 'A 89'; the bottom panel upside down, a glowing figure with spread arms among ringed planets, boxed by 'IRRESISTIBLE TRADING COMPANY' above and below in outline capitals and 'A+P+D+C' down both flaps",
@@ -682,7 +695,7 @@
     "toner & grit"
    ],
    "verdict": "not-yet",
-   "expected": 25.0,
+   "expected": 25,
    "confidence": "medium",
    "level": "values",
    "what": "Warhol's 1969 photostat self-portrait: a face in profile turned right, eyes closed, fingers at the jaw, white where it touched the glass and sinking into black grain, a blue ballpoint dedication",
@@ -694,6 +707,8 @@
     "display: flat"
    ],
    "start_from": [
+    "sliced-caps",
+    "stretched-plant-dyes",
     "telescope-copy"
    ],
    "missing": [
@@ -706,5 +721,75 @@
    "wave": null,
    "order": 19
   }
+ ],
+ "shifts": [
+  {
+   "shift": 1,
+   "bot": "toner-grit-1",
+   "report": "research/build/reports/toner-grit-1.md",
+   "references": [
+    {
+     "id": "arena-1868947",
+     "by_eye": 57,
+     "expected": 55,
+     "compare": 0.746,
+     "label": "nothing new in process (telescope-copy's copier): the right page's stand-in chosen by measurement, the crop of 7 other references whose blurred darkness best follows the spread's (standin.py), screened finer on a flatter curve so it breaks into speck fields"
+    },
+    {
+     "id": "arena-5328999",
+     "by_eye": 90,
+     "expected": 62,
+     "compare": 0.944,
+     "label": "the red is two dyes: a colour copy solved back into cyan, magenta and yellow dye plates, each pass grained on its own (effect/dye-grain) and laid as Beer-Lambert ink, so the thin magenta stays rose pink"
+    }
+   ],
+   "templates": [
+    "stretched-plant-dyes"
+   ],
+   "plugins": [
+    "effect/dye-grain"
+   ],
+   "notes": [],
+   "lessons": "A Color-in-Color print is dye transfer, not toner: densities through paper with inks, each pass grained by effect/dye-grain (stretched-plant-dyes, 90 on the reference's own plates under the policy, the signature left out). Density and area are different numbers (a = (1 − T^d) / (1 − T)). Photographs of people stay stand-ins, picked by measurement (a crop search over the collection's other photographs, standin.py). telescope-copy's note holds the riso spread's settings."
+  },
+  {
+   "shift": 2,
+   "bot": "toner-grit-2",
+   "report": "research/build/reports/toner-grit-2.md",
+   "references": [
+    {
+     "id": "arena-4083612",
+     "by_eye": 78,
+     "expected": 60,
+     "compare": 0.9,
+     "label": "a photocopy copied again: its photographs de-toned (blurred back to continuous tone) and printed again by collage tone at speckle 0.8-0.9, level 0.32 (at 0.5 / 0.5 a re-copy loses a third of its ink), around the letter written word for word by the writer's captured hand"
+    },
+    {
+     "id": "arena-5329014",
+     "by_eye": 90,
+     "expected": 60,
+     "compare": 0.955,
+     "label": "nothing new in process (stretched-plant-dyes on a second Color-in-Color print): the dyes read off the print's own raw yellow and magenta fields, the plates stored at density / 1.5, dye-grain turned down to the print's small grain (0.2)"
+    },
+    {
+     "id": "arena-5339068",
+     "by_eye": 58,
+     "expected": 66,
+     "compare": 0.748,
+     "label": "slice and slide in one shader: the strip found from a measured cut list, the cap lattice read at y minus that strip's slide; the slides measured by profile correlation and checked on the render the same way; stand-in caps copied in toner on green paper"
+    }
+   ],
+   "templates": [
+    "sliced-caps"
+   ],
+   "plugins": [],
+   "notes": [],
+   "lessons": "Measure the geometry before the first capture and check it on the render the same way (band greys with regions.py, the dye solve with solve.py, strip slides with strips.py and check.py: nine slides corrected in one round). A re-copy needs a dithering toner: collage tone at speckle 0.8–0.9 and level about 0.32 keeps a blurred toner field's coverage; the defaults print two thirds of it. dye-grain's grain belongs to the print: read the trace's grain amplitude, under 0.01 start at 0.2 (grain 1.0 lightened the fields and tripled the grain). solve.py reads the dyes off a print's own raw fields (the shorter route, 90 in 6 minutes). What the policy lends differs per reference and the by-eye score follows it (90 plates solved, 78 photos lent and the face a stand-in, 58 products as geometry only): keep source honest. sliced-caps: slice and slide in one shader from a measured cut list. toner-mailer's layout was 300 px off (note left)."
+  }
+ ],
+ "wave2": [
+  "arena-4083612",
+  "arena-5329014",
+  "arena-5339068"
  ]
 }

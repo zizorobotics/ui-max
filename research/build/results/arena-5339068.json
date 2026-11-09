@@ -1,0 +1,36 @@
+{
+  "id": "arena-5339068",
+  "lane": "toner-grit",
+  "bot": "toner-grit-2",
+  "piece": "sketches/xerox-print/5339068-sliced-caps",
+  "label": "slice and slide in one shader: the strip found from a measured cut list, the cap lattice read at y minus that strip's slide; the slides measured by profile correlation and checked on the render the same way; stand-in caps copied in toner on green paper",
+  "predicted": { "verdict": "close", "expected": 66 },
+  "reached": {
+    "by_eye": 58,
+    "by_eye_note": "the same kind of sheet: rows of knobbly caps in black toner on acid green, cut into the measured strips and slid so caps split and rejoin wrong partners, the strip edges as broken lines. But the stand-in caps are lacier and frillier than crown caps (the rim wobble of the last round makes them read as flowers), their faces are speckled where the reference's carry bold embossing (letters, arcs, thick centre rings), and the bottom edge's black strip ends are missing.",
+    "compare": { "overall": 0.748, "region": 0.72, "ink": 0.971, "cover": 0.0, "detail": 0.64, "scale": 0.769, "radial": 0.259, "layout": 0.551, "palette": 0.958, "fg": 0.869, "edges": 0.85, "orientation": 0.925, "colour": 0.883, "strokes": 0.92, "grain": 0.43 },
+    "baseline": { "template": "none of this look; round 1 (the first stand-in caps)", "overall": 0.619, "region": 0.574 }
+  },
+  "rounds": 8,
+  "minutes": 10,
+  "searches": [
+    { "q": "list --vibe \"toner & grit\" (start of shift 2)", "found": ["passes/copyGeneration", "passes/collage", "passes/toner", "templates/telescope-copy", "systems/shader"], "verdict": "copyGeneration on a coloured paper (the integrator's pointer); no template of this look" },
+    { "q": "photocopy sheet cut into vertical strips slid up and down rows stutter (run after round 1)", "found": ["templates/toner-mailer", "passes/copyGeneration", "templates/thread-on-copy", "templates/lambeaux-shreds", "passes/glitch"], "verdict": "nothing slices a layer into strips with offsets in one step" },
+    { "q": "bottle caps discs on a lattice knobbly rim spokes toner on coloured paper (run after round 1)", "found": ["passes/toner", "passes/copyGeneration", "passes/paper", "passes/onebit", "templates/glossy-lattice-cube"], "verdict": "no motif of this kind: drawn in the shader" },
+    { "q": "collage strips offsets crop slice (run after round 1)", "found": ["passes/collage", "templates/palm-riso", "templates/band-stairs", "templates/lambeaux-scatter"], "verdict": "collage would need one layer per strip (19 here); band-stairs evaluates a procedural source per band, the same idea in time: the slicing went inline in the shader" }
+  ],
+  "reused": ["passes/copyGeneration (toner on a coloured paper)", "systems/shader (inline file:caps.wgsl)", "passes/blur"],
+  "made": { "templates": ["sliced-caps"], "plugins": [] },
+  "source": [
+    "reference: geometry only: the 18 cut positions, each strip's vertical slide, the six cap columns, the row pitch and the cap radius (measure/strips.py, measure/discs.py, corrected by measure/check.py)",
+    "not taken: the caps themselves (products with brand embossing): drawn stand-ins"
+  ],
+  "gaps": [
+    { "tag": "silhouette-trace", "need": "the caps' own embossing (letters, arcs, centre marks) cannot be borrowed (products) and the drawn stand-in lacks its boldness; a stand-in crown cap from public-domain material, or a richer drawn cap (lettering ring in a generic face, bolder ridges), is the next step", "points": 6 },
+    { "tag": "slice-and-slide", "need": "done inline (caps.wgsl: cut and slide arrays); as an engine option (an image or post `slices { cuts, slides }`) any layer could be sliced without writing WGSL", "points": 1 },
+    { "tag": "sheet-edges", "need": "the strips' black ends along the bottom and the brighter paper patches the scan shows (cover 0: the paper is one green)", "points": 2 }
+  ],
+  "what_helped": "Measuring the geometry three ways: a profile correlation per strip for the slides (strips.py), ring template matching for the lattice and the radius (discs.py: radius 92, six columns, pitch 250), and the same profile correlation run between the render and the reference (check.py), which showed nine strips off by 8-52 px and three narrow ones by about half a pitch; one correction aligned them all.",
+  "what_misled": "The verdict's 6 x 8 regular grid: the columns are irregular (x 100, 305, 495, 685, 845, 1045) and the rows drift (pitch 228-268). The comparer prefers thin lacy rims (detail, strokes) while the eye wants heavier crown-cap rims; round 6's heavier rims raised region and lost overall. The last round's wobble 0.12 scored best but frills the caps into flowers.",
+  "notes": "Rounds (overall / region): 1 simple caps: dot rim, thin spokes, centre ring (0.619 / 0.574); 2 heavy crimped rim band with folds, inner line, ridges, marks, mottle (0.696 / 0.713); 3 open rim loops, more mottle (0.709 / 0.686); 4 slides corrected by check.py (0.726 / 0.710); 5 thinner lines, more marks, wobble 0.08 (0.739 / 0.711); 6 heavier rims, bold centre ring (0.722 / 0.732); 7 round 5's rims, more ridges (0.741 / 0.715); 8 exposure 0.9, denser marks, wobble 0.12 (0.748 / 0.720, kept). The caps are products with brand embossing: none of their pixels were used; only geometry was measured. Template recipes/xerox-print/sliced-caps (the first of this look: a sliced and slid sheet), its note says how to swap the cuts, slides, columns and motif. Library searches beyond the vibe list were run after round 1; recorded as such."
+}

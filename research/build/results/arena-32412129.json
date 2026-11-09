@@ -1,0 +1,31 @@
+{
+ "id": "arena-32412129",
+ "lane": "chrome-bevel",
+ "bot": "chrome-bevel-2",
+ "piece": "sketches/chrome-logo/32412129-crumble-tag",
+ "label": "a band crumbling into the screen's own 32 px squares as 24-bit row masks; the wildstyle as two traced layers, a dark silhouette base under pillowed faces",
+ "predicted": { "verdict": "partly", "expected": 48 },
+ "reached": { "by_eye": 68, "compare": { "overall": 0.902, "region": 0.864 } },
+ "rounds": 8,
+ "minutes": 6,
+ "searches": [
+  { "q": "list --vibe \"chrome & bevel\"", "found": ["templates/tipped-letters", "templates/shard-ring", "systems/text3d", "plugins/effect/ramp-dither"] },
+  { "q": "graffiti wildstyle word extruded with arrows and jigsaw pieces", "found": ["templates/tide-arrows", "generators/text", "systems/text3d", "templates/tipped-letters", "systems/glyphs"] },
+  { "q": "band crumbling into large square blocks on a coarse grid", "found": ["shades/square", "templates/kunst-tunnels", "generators/grid", "plugins/system/mark-grid", "templates/band-stairs"] },
+  { "q": "pixel blocks grid edge erosion", "found": ["generators/grid", "passes/pixelScale", "systems/pixels", "plugins/system/mark-grid", "templates/woven-rug"] }
+ ],
+ "reused": ["systems/text3d (mask, round bevel)", "systems/shader", "systems/strokes + generators/text (architect)", "plugins/effect/ramp-dither", "templates/tipped-letters (the traced-face route)"],
+ "made": { "templates": ["crumble-tag"], "plugins": [] },
+ "source": [
+  "reference: the tag's silhouette (every entry of its aqua ramp) and its faces (#6f9e9d and lighter) thresholded from the picture (measure/tag.png, faces.png: measure/faces.py), the jigsaw pieces, arrows and dots with them",
+  "reference: the band's block occupancy read off the picture on its 32 px grid at phase (28, 30) (measure/blocks.py), the lighter strip's rows",
+  "measured: the 22-colour palette as one aqua ramp and the ground's three colours, the 2 px art grid; the 'nose' signature is pen strokes"
+ ],
+ "gaps": [
+  { "tag": "fluent-letterforms", "need": "the wildstyle's parts drawn at different depths with walls between them: traced as two layers (silhouette, faces), the seams between overlapping parts are partly lost", "points": 8 },
+  { "tag": "hand-shaded-pixels", "need": "the airbrushed tube shading along every stroke (light at the upper-left, falling off along the stroke): a round bevel gives a puffy cushion, flat in the middle", "points": 5 }
+ ],
+ "what_helped": "The band's blocks sit on the screen's own 32 px grid at one phase: measure/blocks.py found it from where black meets the band colour, and the band is 13 row masks of 24 bits in a shader (one u32 test per pixel), exact. Two text3d layers of the trace (the whole silhouette in dark teal behind, the light faces pillowed by a 0.03 round bevel in front) bring back the dark seams between the parts that one pillowed silhouette melts into a blob (round 2). The face threshold decides definition against fullness: #77aaaa fragments, #558888 merges, #6f9e9d kept (region 0.839, 0.846, 0.864).",
+ "what_misled": "The verdict's walls 'down-right' and a sweep fit (8, 10 px) suggested a turned extrusion of the faces; the faces' darker half is shading, not walls, so the turned faces alone came out fragmented (round 1, region 0.69). A glossy face (roughness 0.3) read as wet gel (round 4, region 0.64). blocks.py's grid search scored 16 px as well as 32 (16 divides every edge): read the edge list, not the best score.",
+ "notes": "Round 8 (a 0.04 bevel, full tubes) lowered the region map to 0.822, so round 7's values were restored and captured again for the app (renders/ shows the kept version). The tag and the band's layout are borrowed from the picture (recorded in source): as a process score this is lower; the process is the two-layer extrusion, the shading and the ramps."
+}

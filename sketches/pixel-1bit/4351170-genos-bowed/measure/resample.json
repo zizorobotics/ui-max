@@ -1,0 +1,23 @@
+{
+ "grid": {
+  "sx": 6.0,
+  "sy": 6.0,
+  "ox": 0.0,
+  "oy": 0.0,
+  "nx": 100,
+  "ny": 100
+ },
+ "core": 0.5,
+ "white_share": 0.4916,
+ "doubtful_cells": 0,
+ "redraw": {
+  "scale": 6.0,
+  "origin": [
+   0.0,
+   0.0
+  ],
+  "pixels_differ": 0,
+  "share_differ": 0.0,
+  "mean_abs_luma_vs_ref": 0.002391285403050108
+ }
+}

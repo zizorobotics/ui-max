@@ -1,0 +1,22 @@
+{
+  "name": "scan-sweep-example",
+  "label": "an original slid in three steps while the bar ran: three clean copies joined by ghosts, the lid round them",
+  "width": 480, "height": 320, "fps": 1, "loop": 1, "seed": 3,
+  "background": [1, 1, 1],
+  "plugins": ["effect/scan-sweep"],
+  "systems": {
+    "original": {
+      "type": "shape",
+      "shapes": [
+        { "shape": "box", "rect": [0, 0, 330, 260], "fill": "#e8e8e8" },
+        { "shape": "box", "rect": [30, 60, 40, 200], "fill": "#202020" },
+        { "shape": "box", "rect": [90, 20, 50, 240], "fill": "#303030" },
+        { "shape": "box", "rect": [160, 100, 36, 160], "fill": "#1a1a1a" },
+        { "shape": "box", "rect": [220, 40, 70, 220], "fill": "#404040" },
+        { "shape": "circle", "at": [250, 30], "r": 18, "fill": "#101010" }
+      ]
+    }
+  },
+  "post": [["scanSweep", { "steps": [[0, 0, 50], [150, 70, 20], [310, 140, 40]], "slide": 30, "bar": 24, "size": [330, 260], "corner": 14, "lid": 0.35 }]],
+  "display": { "flat": true }
+}

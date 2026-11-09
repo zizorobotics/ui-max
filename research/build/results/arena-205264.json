@@ -1,0 +1,30 @@
+{
+ "id": "arena-205264",
+ "lane": "op-warp",
+ "bot": "op-warp-2",
+ "piece": "sketches/dither-1bit/205264-grain-screen",
+ "label": "a line screen drawn as the level sets of x plus a drifting push (inline shader): coverage from the phase gradient keeps bends and pinches 1-bit crisp",
+ "predicted": { "verdict": "now", "expected": 78 },
+ "reached": {
+  "by_eye": 64,
+  "compare": { "overall": 0.892, "ink": 0.998, "edges": 0.982, "palette": 0.984, "motion": 0.944, "orientation": 0.94, "detail": 0.979, "strokes": 0.741, "region": 0.716 }
+ },
+ "rounds": 8,
+ "minutes": 13,
+ "searches": [
+  { "q": "list --vibe \"op & warp\" (at the shift's start)", "found": ["templates/half-ring-turns", "passes/warp", "generators/waves", "generators/flow", "systems/shader", "passes/threshold (via the verdict)"] },
+  { "q": "vertical line screen warped wood grain ripple", "found": ["patterns/grain", "generators/line", "passes/hatch", "plugins/effect/weave-screen", "templates/tower-screen"] },
+  { "q": "lines pushed sideways by a noise field threshold one bit", "found": ["passes/threshold", "passes/errorDiffuse", "templates/weave-field", "templates/noise-drag", "templates/noise-smear", "passes/hatch"] },
+  { "q": "warp displacement phase stripes fract period", "found": ["passes/warp", "templates/yep-okay-warp", "templates/letters-yep-okay", "generators/waves", "passes/scanlines"] }
+ ],
+ "reused": ["systems/shader (one full-screen layer)", "templates/half-ring-turns (its gif-palette snap in display values)", "the WGSL library's fbm3 / snoise3", "systems/shader note: the pixel-centre convention"],
+ "made": { "templates": ["grain-screen"], "plugins": [], "notes": ["library/notes/systems/shader.md (patch is reserved; a line screen as the level sets of a phase)"] },
+ "source": [],
+ "gaps": [
+  { "tag": "local-motion-map", "need": "the reference's own push field (its seams, the wavy band at the left, the eyes) read off the frames: a row-wise demodulation unwraps through folds and streaks; a 2D one loses the forks. Tuned on statistics instead", "points": 10 },
+  { "tag": "frame-to-frame-phase", "need": "the gif steps its lines by irregular amounts between frames (-1.5, +0.37, +1.1 px...) while the field changes in place; ours slides evenly and drifts", "points": 4 }
+ ],
+ "what_helped": "Measuring before building: the base period (3.03 px) and duty (0.57) from the analytic signal of each row; the palette from a histogram of every frame (black, white, six greys 37 apart); a texture-statistics script (ink, black runs per row, run lengths, the share leaning off vertical, structure-tensor coherence) that let each round move one number toward the gif's; a side-by-side crop at 3x, which showed that the gif's lines are long and smooth where my statistics had accepted 20 px wiggles.",
+ "what_misled": "The verdict's '~130 lines, 2-3 px wide' (the gif has ~165 lines at 3.03 px, black 1.7 px, white 1.2 px) and its field guess (amp ~6 px, freq x ~0.02): a fine field at that strength scribbles. The trace's '(-3, -3) px a frame translate' is half right: the field drifts ~3 px down a frame, but the lines themselves step irregularly. compare's thumbnails alias a 3 px screen into moire, which showed the field's 2D blobs better than any number (keep looking at them). My own slip: the three library searches ran after the build rounds, not before (the vibe list and systems/shader's entry were read first).",
+ "notes": "14 frames with no delay set (browsers play them at 100 ms): captured 0:14 at 10 fps. measure/: frames.py (extracts the gif), demod.py / drift.py / motion.py (period, phase steps, drift), stats.py (texture statistics, run on gif/ or renders/), side.py (crops), setp.mjs (sets params without a dollar sign in the shell), to_recipe.py. A node one-liner with a dollar sign in a string lost two param references (the brief's warning, met once; fixed with Edit)."
+}

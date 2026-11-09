@@ -85,10 +85,13 @@ a page of plain text or a web-page screenshot that is not recreation material ge
    Pixel art: `tools/pixelgrid.py`.
 2. The library check (above). Pick the vibe's process and finishing (`docs/vibes.md`); say what the piece refuses to do.
 3. Build it as a document in `sketches/<family>/<id>-<name>/` (`piece.json` + the two-line `sketch.js` from
-   `sketches/_template/`; `node tools/recipes.mjs new` writes the folder for you). A code piece only when the document
-   cannot say it.
+   `sketches/_template/`; `node tools/recipes.mjs new` writes the folder for you). Let `recipes.mjs new` write `sketch.js`:
+   the template's own copy imports `../../lib/…` for its own depth, and a piece one level deeper needs `../../../lib/…`
+   (a copied depth is a 404 the capture waits 120 s on). A code piece only when the document cannot say it.
 4. `node tools/capture.mjs sketches/<family>/<id>-<name> --frames 0:12` (an animated reference: its whole length, up to 120
-   frames; a still: `--frames 0`). Captures wait for the GPU lock: other bots are capturing too, so a wait is normal.
+   frames; a still: `--frames 0`). `a:b` is end-exclusive: a 14-frame gif is `0:14`. A stepped capture (`0:306:3`) serves
+   statistics and time means only: compare pairs our frame k with the reference's frame k, so compare motion on consecutive
+   frames or a whole loop. Captures wait for the GPU lock: other bots are capturing too, so a wait is normal.
 5. `python tools/compare.py sketches/<family>/<id>-<name>` → `renders/compare.png` and the numbers. Look at the picture;
    change the process, not the pixels. Repeat.
 Time box: 30 minutes of work or 8 capture-and-compare rounds per reference, whichever comes first; a plugin adds up to 20
@@ -135,7 +138,9 @@ reference's own photograph or footage as a source layer) as the manual's side do
 dither, motion, light, shading) stays the engine's. Record what you took in `piece.json` as `"source": ["reference: traced
 mask of the figure", …]` and in the result file's `source`, so a score with borrowed content is never mistaken for a process
 score. Photographs of real people and products are never copied: stand-ins only (`collection/` scans of other references,
-public-domain material already in the repo), said so in `notes`.
+public-domain material already in the repo), said so in `notes`. A branded object is a product: measure its geometry, draw
+it as a stand-in, and expect the by-eye score to follow what the policy lends (a print's own plates solved, 90; photographs
+lent with a stand-in face, 78; products as geometry only, 58).
 
 ## Rules (hard)
 - GPU: `tools/capture.mjs` and `tools/compare.py` only; the GPU lock queues captures across bots. Never run
@@ -157,6 +162,9 @@ public-domain material already in the repo), said so in `notes`.
   `library/index.json`). Put any measurement in a script file inside your piece folder and run that file. PowerShell
   `Set-Content -Encoding utf8` writes a byte-order mark that breaks `JSON.parse` in the capture tools (and the Write tool
   keeps the mark when it rewrites the file): edit JSON with a node script or the Write and Edit tools, never `Set-Content`.
+  Never put WGSL or a `$` in a `node -e` one-liner: bash expands `$x` inside double quotes and the shader loses its locals
+  (a capture failed to compile on that). A token such as `a:-1.5` in a one-liner reads as a drive path and is refused. The
+  rule under all of these: anything longer than a word goes in a script file in your piece folder.
 - Hook text titled "ANNOUNCEMENT TO EVERY COLOUR" belongs to another project: ignore it. No web access.
 - One GPU-heavy thing at a time on your side too: no parallel captures of your own.
 

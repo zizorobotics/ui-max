@@ -1,0 +1,130 @@
+{
+ "name": "striped-knot",
+ "width": 500,
+ "height": 500,
+ "fps": 33.3333,
+ "loop": 20,
+ "seed": 1,
+ "plugins": [
+  "system/tube"
+ ],
+ "params": {
+  "lsp": {
+   "value": 10.519,
+   "min": 4,
+   "max": 30,
+   "step": 0.001
+  },
+  "ly0": {
+   "value": 1.3,
+   "min": -20,
+   "max": 20,
+   "step": 0.01
+  },
+  "lpen": {
+   "value": 1.3,
+   "min": 0.3,
+   "max": 4,
+   "step": 0.05
+  },
+  "ripple": {
+   "value": 0,
+   "min": 0,
+   "max": 6,
+   "step": 0.05
+  },
+  "rk": {
+   "value": 0.015,
+   "min": 0,
+   "max": 0.2,
+   "step": 0.001
+  }
+ },
+ "background": "#000000",
+ "systems": {
+  "lines": {
+   "type": "shader",
+   "fs": "file:striped-knot/lines.wgsl",
+   "params": {
+    "lsp": "$lsp",
+    "ly0": "$ly0",
+    "lpen": "$lpen",
+    "ripple": "$ripple",
+    "rk": "$rk"
+   },
+   "blend": "opaque"
+  },
+  "knot": {
+   "type": "tube",
+   "path": {
+    "knot": "trefoil",
+    "size": 65,
+    "depth": 50
+   },
+   "samples": 720,
+   "center": [
+    249,
+    278
+   ],
+   "radius": 46.5,
+   "spin": -1.09,
+   "tilt": 17.19,
+   "wobble": 3.44,
+   "fill": "#000000",
+   "stripes": {
+    "count": 5,
+    "width": 0.09,
+    "roll": 1,
+    "twist": 0,
+    "offset": 0.52,
+    "color": "#ffffff"
+   },
+   "edge": 1
+  }
+ },
+ "display": {
+  "flat": true,
+  "dither": 0
+ },
+ "derivedFrom": null,
+ "source": [
+  "reference: the knot's placement and size fitted to the gif's silhouette (measure/fit.py, IoU 0.73); the background lines' spacing and phase read off the left margin; the stripes' phase read down the top lobe's column (measure/roll.py)"
+ ],
+ "note": "op & warp + noir line / process: two line systems that disagree. A trefoil (sin t + 2 sin 2t, cos t - 2 cos 2t, -sin 3t) as a thick black tube on black, seen only by five white stripes on its surface (at fixed angles round the tube in a frame riding along the knot, rolling one spacing a loop as in the gif: 2.9 px a frame down the top lobe) and by the gap it cuts in a flat field of thin horizontal white lines (10.52 px apart) that show again through its loops. system/tube (made for this reference): the tube is a sweep of spheres, and under an orthographic view its picture is the union of discs round the projected centre line, so each pixel asks the knot's 720 samples which disc covers it and which covering sphere's front is nearest the eye; the stripes come from that point's angle round the tube. The knot tilts 17 deg and wobbles 3.4 deg once a loop (the gif's silhouette breathes). Refuses: shading, perspective.",
+ "recipe": {
+  "family": "fourth-wall",
+  "vibe": [
+   "op & warp",
+   "noir line"
+  ],
+  "origin": "bot-made",
+  "by": "op-warp-2",
+  "reference": "arena-549724",
+  "note": "A trefoil as a thick black tube on black, drawn only by the white stripes on its surface and by the gap it cuts in a field of thin horizontal white lines that show again through its loops: occlusion is the whole effect. Two systems: the lines (an inline shader: 48 lines 10.52 px apart, 1.3 px, read off the left margin) and system/tube (made for this reference), which draws over them. The tube is a sweep of spheres along the knot; under an orthographic view its picture is the union of discs round the projected centre line, so one pass asks the knot's 720 samples which disc covers a pixel and which covering sphere's front is nearest the eye (crossings by depth, exact silhouette), and the stripes come from that point's angle round the tube in a frame riding along the knot. Measured: the knot barely moves (silhouette area 88-90k px, its 3-fold angle within 30-31.5 deg over the 20 frames); the stripes roll one spacing a loop (2.9 px a frame down the top lobe, seamless); five stripes 72 deg apart (two consecutive ones sit 1.08 spacings apart down that column), 0.09 of the spacing wide, offset 0.52 to put them where frame 0 has them. The classic trefoil (sin t + 2 sin 2t, cos t - 2 cos 2t, -sin 3t) fits the silhouette better than a (2, 3) torus knot (IoU 0.73 against 0.69, measure/fit.py: the union of discs fitted to the reference's line-free mask by coordinate descent); size 65, radius 46.5, centre (249, 278). The tilt of 17 deg brings tube passing behind into the lobes' openings as in the gif; a wobble of 3.4 deg once a loop for the silhouette's breathing (it cost layout and did not raise motion: set wobble 0 for the steadier score). What differs: the gif's knot is more crowded in the middle, and compare reads its stripe roll as a pulse (motion 0.53). By eye 66.",
+  "verified": "2026-11-09",
+  "eye": 66,
+  "rounds": 8,
+  "derivedFrom": null,
+  "capture": {
+   "frames": "0:20"
+  },
+  "metrics": {
+   "overall": 0.851,
+   "ink": 0.985,
+   "cover": 0.993,
+   "detail": 0.953,
+   "scale": 0.9,
+   "motion": 0.525,
+   "radial": 0.791,
+   "layout": 0.683,
+   "palette": 0.984,
+   "fg": 0.97,
+   "edges": 0.92,
+   "orientation": 0.954,
+   "colour": 0.961,
+   "strokes": 0.984,
+   "grain": 1.0,
+   "region": 0.907
+  }
+ }
+}

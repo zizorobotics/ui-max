@@ -1,0 +1,44 @@
+{
+ "name": "549724-striped-knot",
+ "ref": "arena-549724",
+ "label": "system/tube (new plugin): a tube as a sweep of spheres; seen orthographically its picture is the union of discs, so one pass finds the front surface and its stripes",
+ "width": 500,
+ "height": 500,
+ "fps": 33.3333,
+ "loop": 20,
+ "seed": 1,
+ "plugins": ["system/tube"],
+ "params": {
+  "lsp": { "value": 10.519, "min": 4, "max": 30, "step": 0.001 },
+  "ly0": { "value": 1.3, "min": -20, "max": 20, "step": 0.01 },
+  "lpen": { "value": 1.3, "min": 0.3, "max": 4, "step": 0.05 },
+  "ripple": { "value": 0, "min": 0, "max": 6, "step": 0.05 },
+  "rk": { "value": 0.015, "min": 0, "max": 0.2, "step": 0.001 }
+ },
+ "background": "#000000",
+ "systems": {
+  "lines": {
+   "type": "shader",
+   "fs": "file:lines.wgsl",
+   "params": { "lsp": "$lsp", "ly0": "$ly0", "lpen": "$lpen", "ripple": "$ripple", "rk": "$rk" },
+   "blend": "opaque"
+  },
+  "knot": {
+   "type": "tube",
+   "path": { "knot": "trefoil", "size": 65, "depth": 50 },
+   "samples": 720,
+   "center": [249, 278],
+   "radius": 46.5,
+   "spin": -1.09,
+   "tilt": 17.19,
+   "wobble": 3.44,
+   "fill": "#000000",
+   "stripes": { "count": 5, "width": 0.09, "roll": 1, "twist": 0, "offset": 0.52, "color": "#ffffff" },
+   "edge": 1
+  }
+ },
+ "display": { "flat": true, "dither": 0 },
+ "derivedFrom": null,
+ "source": ["reference: the knot's placement and size fitted to the gif's silhouette (measure/fit.py, IoU 0.73); the background lines' spacing and phase read off the left margin; the stripes' phase read down the top lobe's column (measure/roll.py)"],
+ "note": "op & warp + noir line / process: two line systems that disagree. A trefoil (sin t + 2 sin 2t, cos t - 2 cos 2t, -sin 3t) as a thick black tube on black, seen only by five white stripes on its surface (at fixed angles round the tube in a frame riding along the knot, rolling one spacing a loop as in the gif: 2.9 px a frame down the top lobe) and by the gap it cuts in a flat field of thin horizontal white lines (10.52 px apart) that show again through its loops. system/tube (made for this reference): the tube is a sweep of spheres, and under an orthographic view its picture is the union of discs round the projected centre line, so each pixel asks the knot's 720 samples which disc covers it and which covering sphere's front is nearest the eye; the stripes come from that point's angle round the tube. The knot tilts 17 deg and wobbles 3.4 deg once a loop (the gif's silhouette breathes). Refuses: shading, perspective."
+}

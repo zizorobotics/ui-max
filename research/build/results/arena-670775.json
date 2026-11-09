@@ -1,0 +1,29 @@
+{
+ "id": "arena-670775",
+ "lane": "paper-ink",
+ "bot": "paper-ink-2",
+ "piece": "sketches/score-diagram/670775-four-elements",
+ "label": "the labels set in Bookman Old Style, the print's own old-style face, on the measured turned boxes; the pen thinned for paper's spread",
+ "predicted": { "verdict": "now", "expected": 86 },
+ "reached": { "by_eye": 90, "compare": { "overall": 0.944, "region": 0.882 } },
+ "rounds": 7,
+ "minutes": 5,
+ "clock": "17:26:40 - 17:31:39",
+ "searches": [
+  { "q": "bold old-style serif labels turned diagonally at corners", "found": ["generators/text", "templates/four-elements-written", "templates/four-elements", "templates/palm-riso", "templates/kunst-tunnels", "templates/fan-written"] },
+  { "q": "letterpress line block ruled square inscribed diamond printed scanned", "found": ["generators/line", "templates/line-printer-map", "templates/fan-notes", "templates/four-elements", "templates/cafe-wall-figure", "templates/trimmed-staves"] },
+  { "q": "glyphs font box rotate bold serif typeface", "found": ["systems/glyphs", "generators/text", "templates/font-periods", "templates/fan-written", "templates/four-elements-written", "templates/four-elements"] },
+  { "q": "read: sketches/zine-flyer/1489014-palm-riso/fonts (flat-editorial-1's font specimen render)", "found": ["Bookman Old Style and Georgia are installed; Century Schoolbook, Goudy Old Style, Souvenir are not"] }
+ ],
+ "reused": ["templates/four-elements-written (the measured rules and the nine unturned label boxes)", "systems/strokes (miter joins, tremor weight)", "systems/glyphs (box + rotate + grow)", "passes/paper"],
+ "made": { "templates": ["four-elements-bookman"], "plugins": [], "notes": ["library/notes/templates/four-elements.md", "library/notes/passes/paper.md (paper widens a pen by about 1 px)"] },
+ "source": [
+  "reference: the rule positions and the nine label boxes measured off the scan by the calibration build (four-elements, four-elements-written); the label words transcribed"
+ ],
+ "gaps": [
+  { "tag": "typeface-missing", "need": "closed for this print: Bookman Old Style regular is the face family; its letter details (R's leg, E's serifs) and slightly heavier hairlines are the remaining difference", "points": 2 }
+ ],
+ "what_helped": "The calibration build's measured boxes (unturned, centred where each label sits) take a glyphs system with rotate 45 unchanged. flat-editorial-1's font specimen render showed at once which old-style faces are installed. A grey-value dump across one rule on the scan and on the render showed the pen printing 0.7 px too wide through paper.",
+ "what_misled": "Nothing in the library; the verdict's 'bold old-style' led to Bookman Bold first, which is far heavier than this print (0.881): the print's weight sits at Bookman regular. The comparer's 'add tremor' hint (wobble 2.12 vs 0.14) did not move with a heavier tremor weight.",
+ "notes": "Round scores: 0.915 / 0.889 (four-elements-written as is), 0.881 / 0.784 (Bookman Bold), 0.913 / 0.880 (Bookman regular), 0.937 / 0.856 (pen 1.65, grow 0.25: colour 1.0, labels too heavy), 0.943 / 0.885 (pen 1.85, grow 0.1), 0.889 (blur 0.25 after paper: too soft), 0.944 / 0.882 (no blur, tremor weight 0.35). By eye about 90: the same block in the same face family, rules measured, the labels' letter details and a touch more ink are what differ. A single frame."
+}

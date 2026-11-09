@@ -1,0 +1,31 @@
+{
+  "name": "tube-example",
+  "width": 640, "height": 360, "fps": 30, "loop": 60, "seed": 3,
+  "background": "#000000",
+  "plugins": ["system/tube"],
+  "systems": {
+    "lines": {
+      "type": "shape", "gamma": "srgb",
+      "shapes": [{ "shape": "box", "rect": [0, 5.4, 640, 1.2], "fill": "#ffffff", "repeat": { "count": 30, "step": [0, 12] } }]
+    },
+    "knot": {
+      "type": "tube",
+      "path": { "knot": "torus", "p": 2, "q": 3, "ring": 92, "lobe": 40 },
+      "samples": 600,
+      "center": [200, 180], "radius": 24,
+      "spin": -90, "tilt": 25, "wobble": 2,
+      "fill": "#000000",
+      "stripes": { "count": 4, "width": 0.1, "roll": 1, "twist": 0, "offset": 0.2, "color": "#ffffff" }
+    },
+    "loop": {
+      "type": "tube",
+      "path": { "points": [[0, -70, 0], [60, -20, 30], [40, 60, -20], [-40, 60, 20], [-60, -20, -30]] },
+      "samples": 400,
+      "center": [480, 180], "radius": 16,
+      "tilt": -20,
+      "fill": "#000000",
+      "stripes": { "count": 2, "width": 0.12, "roll": -1, "twist": 2, "color": "#ffffff" }
+    }
+  },
+  "display": { "flat": true, "dither": 0 }
+}

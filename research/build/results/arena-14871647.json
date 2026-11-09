@@ -1,0 +1,36 @@
+{
+ "id": "arena-14871647",
+ "lane": "1-bit-stipple",
+ "bot": "1-bit-stipple-2",
+ "piece": "sketches/dither-1bit/14871647-bayer-torus",
+ "label": "the gif's own screen and enlargement, measured: the 8 x 8 Bayer two cells off the engine's, a torus and light fitted to its 77 x 77 cells frame by frame, the cells enlarged by effect/pixel-upscale's export tent",
+ "predicted": { "verdict": "now", "expected": 86 },
+ "reached": {
+  "by_eye": 90,
+  "compare": { "overall": 0.936, "region": 0.901, "motion": 0.936, "palette": 0.993, "edges": 0.978, "strokes": 0.821, "detail": 0.822 },
+  "cells": "97.5 % of the gif's 77 x 77 x 54 cells (ink or paper) agree (the template as it was: 93.5 %)"
+ },
+ "rounds": 4,
+ "minutes": 18,
+ "searches": [
+  { "q": "chunky dithered torus turning black on putty grey", "found": ["sdf/torus", "emitters/torus", "templates/dither-ring", "templates/lambeaux-shreds", "templates/lambeaux-scatter", "passes/copyGeneration"] },
+  { "q": "raymarched lit torus screened by ordered bayer dither enlarged cells", "found": ["templates/dither-ring", "passes/dither", "plugins/effect/ramp-dither", "patterns/bayer", "passes/amiga", "passes/errorDiffuse"] },
+  { "q": "upscale cells soft resample pitch light direction", "found": ["plugins/effect/pixel-upscale", "templates/woven-rug", "passes/blur", "templates/dither-ring", "plugins/system/raymarch"] },
+  { "q": "list --vibe \"1-bit & stipple\"", "found": ["templates/dither-ring", "templates/bison-ridge", "templates/weave-field", "plugins/effect/pixel-upscale", "passes/errorDiffuse", "passes/onebit"] }
+ ],
+ "reused": ["templates/dither-ring (the torus, its turn, the frame)", "plugins/effect/pixel-upscale (kernel export, radius 1)", "systems/shader"],
+ "made": { "templates": ["bayer-torus"], "plugins": [], "notes": ["library/notes/templates/dither-ring.md", "library/notes/passes/errorDiffuse.md (a section)"] },
+ "source": [
+  "measured: the art grid (77 x 77 cells, pitch 7.786 x 7.7925 px, origin 0.243, -0.0075) and the enlargement (a nearest export shrunk by a one-pixel tent: the straddled pixels' greys within 0.01), from the gif's 54 frames (measure.py, screen.py)",
+  "measured: the screen (the standard 8 x 8 Bayer matrix at offset 2, 2; screen.py) and the torus, camera (perspective, dist 6.45), turn, centre (half a cell up and left) and light fitted to the gif's cells (fit.py, centre.py)"
+ ],
+ "gaps": [
+  { "tag": "upscale-softness", "need": "the gif's soft resampled cell edges: closed by effect/pixel-upscale (export tent, radius 1) on the measured grid", "points": 0 },
+  { "tag": "screen-offset", "need": "errorDiffuse's bayer lattice is anchored at cell 0, 0 with no offset or matrix param; the gif's screen sits two cells off, so the lattice opened in the wrong cells (done inline in torus.wgsl)", "points": 2 },
+  { "tag": "light-fit", "need": "a reusable fit of a lit primitive's light, camera and phase to a reference's cells (fit.py does it for this torus in numpy)", "points": 1 },
+  { "tag": "render-model", "need": "2.5 % of cells still differ, most in the near edge-on views (the gif's dark lens through the middle): not the tone curve (power, sRGB, ambient, half-Lambert all 96.8 %), not anti-aliasing (2 x 2 to 4 x 4 samples +0.1 %), not shadows (-0.5 %), not uneven frame times", "points": 2 }
+ ],
+ "what_helped": "Reading the gif as cells: measure.py found the grid (a Fourier fold of where neighbouring pixels differ), and with the 77 x 77 x 54 cells every guess became a count in numpy. The screen's offset fell out of the neighbour test (the fewest pairs where a higher threshold is lit and a lower one dark: the standard matrix at 2, 2). The straddled pixels' greys matched effect/pixel-upscale's export tent within 0.01, so the softness needed no blur. fit.py's light search lifted the template's 93.5 % to 95.4 %; a residual map of frame 9 (ours too wide on the far side) said perspective (96.8 %), and a half-cell centre shift (a render centred on a pixel) 97.5 %. Captures: 0.865 -> 0.930 -> 0.930 -> 0.936; region 0.696 -> 0.836 -> 0.860 -> 0.901.",
+ "what_misled": "The verdict's 'tune only the light vector and the start phase': the larger errors were the screen's offset (which errorDiffuse cannot express), the orthographic camera and the render's centre. 'Drop the blur for a pure two-colour gif': the gif is not two-colour; its edge greys are an export tent's, which effect/pixel-upscale reproduces exactly. compare.py's strokes delta (ours 0.66x thinner, 7.9 vs 12.0 px) stayed at 97.5 % cell agreement: on a dithered field it follows a few lit cells splitting solid ink, not stroke width; ignore it here. My first Bayer fit (a box-mean tone against every offset) could not tell offsets apart; the neighbour-pair test could.",
+ "notes": "Box 17:27-17:45 by the clock. The piece no longer uses errorDiffuse: torus.wgsl screens one sample per cell inline and outputs flat ink or paper cells, and pixelUpscale enlarges them. Per-frame angle fits scatter around a uniform turn (rms 0.009 turns; the 80/90 ms frame times explain nothing), so the turn stays uniform. fit-persp.json holds the fit; angles.json the per-frame angles."
+}

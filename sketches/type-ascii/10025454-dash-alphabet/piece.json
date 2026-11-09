@@ -1,0 +1,335 @@
+{
+ "name": "dash-alphabet",
+ "ref": "arena-10025454",
+ "label": "letters made of what they are printed with: plugins/system/mark-grid lights one slanted dash per cell of a fixed 95 x 9 lattice per letter row, each cell's tone read off the frame (dim where no letter is)",
+ "source": [
+  "reference: the dash lattice (pitch 9.698 x 22.17 px, every 12th column a gutter) and every dash's tone, read off the video frame (measure/cells.py): the alphabet A-X as 24 bitmaps of 11 x 9 dashes, the forming A, B, C as they stand"
+ ],
+ "width": 960,
+ "height": 720,
+ "fps": 25,
+ "loop": 1,
+ "seed": 10025454,
+ "background": "#000000",
+ "plugins": [
+  "system/mark-grid"
+ ],
+ "systems": {
+  "row1": {
+   "type": "markGrid",
+   "origin": [
+    24.857,
+    59.185
+   ],
+   "pitch": [
+    9.6977,
+    22.17
+   ],
+   "rows": [
+    "....................................jjjjjjjjj3g.ijjjjjjjjjj.hiij9jjjdjj.33jjjjjjjjj.hij33333jjj",
+    "....................................jjj3333jjj3.ijj33333333.hii33333333.3ijj3333333.hij33333jjj",
+    "....................................ijj33333jjj.iij33337333.jii3b333333.iij33333333.hii33333jjj",
+    "....................................jj633333jje.ijg333e4333.hii33333333.iij33333333.hij33333jjj",
+    "....................................ijj33333jjj.iiijjjjjjjj.hiijjjjjjjj.iij33333333.hiijjjjjjjj",
+    "....................................icj33333ij6.igj33333333.hhi3a433e33.iij333jjjjj.hii33333jjj",
+    "....................................ij533333jjj.iii33393333.hhi39333333.iij33333jjj.hii33333jjj",
+    "....................................ijj3333jjj3.hii33333333.hhi33333333.hij3333jjj3.hhi33333jjj",
+    "....................................ifjjjjjjh33.iifjjjjjjjj.hhi33333333.3ijjjjjjj33.hhi33333jjj"
+   ],
+   "legend": {
+    "0": 0.0,
+    "1": 0.0526,
+    "2": 0.1053,
+    "3": 0.1579,
+    "4": 0.2105,
+    "5": 0.2632,
+    "6": 0.3158,
+    "7": 0.3684,
+    "8": 0.4211,
+    "9": 0.4737,
+    "a": 0.5263,
+    "b": 0.5789,
+    "c": 0.6316,
+    "d": 0.6842,
+    "e": 0.7368,
+    "f": 0.7895,
+    "g": 0.8421,
+    "h": 0.8947,
+    "i": 0.9474,
+    "j": 1.0
+   },
+   "mark": {
+    "shape": "dash",
+    "size": [
+     4.5,
+     19.5
+    ],
+    "lean": 5.2
+   },
+   "edge": 2.6,
+   "ink": "#ffffff"
+  },
+  "row2": {
+   "type": "markGrid",
+   "origin": [
+    24.857,
+    271.485
+   ],
+   "pitch": [
+    9.6977,
+    22.17
+   ],
+   "rows": [
+    "gc3b7jjjj33.33333jjjjji.jjj33433jji.jjj33333333.jjj33333jjj.iij33333jjj.33jjjjjjj33.ijjjjjjjj33",
+    "3333jjj3333.33333333jji.jjj3433jjj3.jij33333333.iji33333jjj.iji33333jjj.3jjj333jjj3.iij3333jjj3",
+    "3333jjj3333.j3333a33jji.jjj396jjjj3.jjj33333333.jjjej3hjjjj.gijjh333jjj.jjj33333jjj.ijj33333jjj",
+    "3333jjj3333.33333333jji.jjj36jjj363.j9j33333333.jji3jjjcjjj.iij3jj338jj.jjj33333jjj.iij3333jjj3",
+    "3333jjj3333.33333333jji.jjjjjjj3333.jjj33333333.jjj33jj3jjj.iij33jj3jjj.ijj33333jjj.iijjjjjjj33",
+    "3333jjj3333.j3333d33jjj.jjj33jjj353.ji733333333.ijj333e3jjj.iij3h3jjjjj.ijj33333jjj.iij33333333",
+    "3333jjj3333.jjj33333jjj.ijj333jjj33.jjj33333333.ijj33333jjj.iij33333jjj.ijj33333jjj.hij33333333",
+    "3333jjj3333.3jjj333jjj3.ijj3373jjj3.jjj33333333.ihj33334jjj.jii37433jjj.3ijj333jjj3.hij33333333",
+    "33jjjjjjj33.g3jjjjjjj35.ejj38333j9j.jj6jjjjijj9.ijh333a7jjj.hij393339jj.33jjjjjjj33.hij33333333"
+   ],
+   "legend": {
+    "0": 0.0,
+    "1": 0.0526,
+    "2": 0.1053,
+    "3": 0.1579,
+    "4": 0.2105,
+    "5": 0.2632,
+    "6": 0.3158,
+    "7": 0.3684,
+    "8": 0.4211,
+    "9": 0.4737,
+    "a": 0.5263,
+    "b": 0.5789,
+    "c": 0.6316,
+    "d": 0.6842,
+    "e": 0.7368,
+    "f": 0.7895,
+    "g": 0.8421,
+    "h": 0.8947,
+    "i": 0.9474,
+    "j": 1.0
+   },
+   "mark": {
+    "shape": "dash",
+    "size": [
+     4.5,
+     19.5
+    ],
+    "lean": 5.2
+   },
+   "edge": 2.6,
+   "ink": "#ffffff"
+  },
+  "row3": {
+   "type": "markGrid",
+   "origin": [
+    24.857,
+    482.585
+   ],
+   "pitch": [
+    9.6977,
+    22.17
+   ],
+   "rows": [
+    "33jjjjjjj33.jjjjjjjjj33.33jjjfjjjj3.jjjjjjjjjjj.jjj83335jjj.jij33333jjj.ijj33333jjj.iij33333jjj",
+    "3jjj333jjj3.jjj3353jjj3.3jjj3333j7j.3b33jjj3338.jjj333j5jjj.3ijj333jbj3.ijj33333jjj.3ijj333jjj3",
+    "jjj33333jji.jjj33333jji.ijj33333333.3333jjj3333.ijj33333jjj.3ijj333jjj3.ijj33333jjj.3ijj333jjj3",
+    "jjj33333jji.jjj3333jjj3.ijj33333333.3333jjj3333.ijj33333jjj.2iij333jjj3.3jjj333jjj3.333jjjjj333",
+    "jjj33333jji.jjjjjjjjj33.33jjjjjj3j3.33a3jjj3333.ijj333j3jjj.23ijj3jjj33.3jjj3j3jjj3.3333jjj3333",
+    "jjj33333jji.jjj33jjj333.3333333jjjj.3333jjj3333.iij33333jjj.33ijj3jjj33.3ijj3j3jjj3.333jjjjj333",
+    "jjj333jjjji.ijj333jjj33.33333333jjj.3333jjj3333.iij33333jjj.333jjjjj333.33jjjjjjj33.3iij333jjj3",
+    "3jjj333jjj3.ijj3333jjj3.ijj3333jjj3.3333jjj3333.3ijj333jjj3.3333jjj3333.33jjj33jj33.2iij333jjj3",
+    "33jjjjjj3ji.jjj33333jjj.3ijjjjjjj33.3333jjj3333.33jjjjjjj33.3333jjj3333.333j333j333.hii33333jjj"
+   ],
+   "legend": {
+    "0": 0.0,
+    "1": 0.0526,
+    "2": 0.1053,
+    "3": 0.1579,
+    "4": 0.2105,
+    "5": 0.2632,
+    "6": 0.3158,
+    "7": 0.3684,
+    "8": 0.4211,
+    "9": 0.4737,
+    "a": 0.5263,
+    "b": 0.5789,
+    "c": 0.6316,
+    "d": 0.6842,
+    "e": 0.7368,
+    "f": 0.7895,
+    "g": 0.8421,
+    "h": 0.8947,
+    "i": 0.9474,
+    "j": 1.0
+   },
+   "mark": {
+    "shape": "dash",
+    "size": [
+     4.5,
+     19.5
+    ],
+    "lean": 5.2
+   },
+   "edge": 2.6,
+   "ink": "#ffffff"
+  },
+  "letterA": {
+   "type": "markGrid",
+   "origin": [
+    25.5,
+    57.1
+   ],
+   "pitch": [
+    6.03,
+    27.6
+   ],
+   "rows": [
+    "3333jjjj333",
+    "33jjj3jjj33",
+    "3jjj333jjj3",
+    "ijj33333jjj",
+    "iiiijjjjjjj",
+    "iii33333iji",
+    "hhh23323iii",
+    "ggg23222ghg"
+   ],
+   "legend": {
+    "0": 0.0,
+    "1": 0.0526,
+    "2": 0.1053,
+    "3": 0.1579,
+    "4": 0.2105,
+    "5": 0.2632,
+    "6": 0.3158,
+    "7": 0.3684,
+    "8": 0.4211,
+    "9": 0.4737,
+    "a": 0.5263,
+    "b": 0.5789,
+    "c": 0.6316,
+    "d": 0.6842,
+    "e": 0.7368,
+    "f": 0.7895,
+    "g": 0.8421,
+    "h": 0.8947,
+    "i": 0.9474,
+    "j": 1.0
+   },
+   "mark": {
+    "shape": "dash",
+    "size": [
+     4.5,
+     19.5
+    ],
+    "lean": 5.2
+   },
+   "edge": 2.6,
+   "ink": "#ffffff"
+  },
+  "letterB": {
+   "type": "markGrid",
+   "origin": [
+    141.6,
+    58.5
+   ],
+   "pitch": [
+    50.8,
+    63.3
+   ],
+   "rows": [
+    "jjjj",
+    "jjj.",
+    "jjj.",
+    "jjj."
+   ],
+   "legend": {
+    "0": 0.0,
+    "1": 0.0526,
+    "2": 0.1053,
+    "3": 0.1579,
+    "4": 0.2105,
+    "5": 0.2632,
+    "6": 0.3158,
+    "7": 0.3684,
+    "8": 0.4211,
+    "9": 0.4737,
+    "a": 0.5263,
+    "b": 0.5789,
+    "c": 0.6316,
+    "d": 0.6842,
+    "e": 0.7368,
+    "f": 0.7895,
+    "g": 0.8421,
+    "h": 0.8947,
+    "i": 0.9474,
+    "j": 1.0
+   },
+   "mark": {
+    "shape": "dash",
+    "size": [
+     4.5,
+     19.5
+    ],
+    "lean": 5.2
+   },
+   "edge": 2.6,
+   "ink": "#ffffff"
+  },
+  "letterC": {
+   "type": "markGrid",
+   "origin": [
+    258.1,
+    58.7
+   ],
+   "pitch": [
+    42.85,
+    54.6
+   ],
+   "rows": [
+    "..j",
+    ".jj",
+    "jjj",
+    "jjj"
+   ],
+   "legend": {
+    "0": 0.0,
+    "1": 0.0526,
+    "2": 0.1053,
+    "3": 0.1579,
+    "4": 0.2105,
+    "5": 0.2632,
+    "6": 0.3158,
+    "7": 0.3684,
+    "8": 0.4211,
+    "9": 0.4737,
+    "a": 0.5263,
+    "b": 0.5789,
+    "c": 0.6316,
+    "d": 0.6842,
+    "e": 0.7368,
+    "f": 0.7895,
+    "g": 0.8421,
+    "h": 0.8947,
+    "i": 0.9474,
+    "j": 1.0
+   },
+   "mark": {
+    "shape": "dash",
+    "size": [
+     4.5,
+     19.5
+    ],
+    "lean": 5.2
+   },
+   "edge": 2.6,
+   "ink": "#ffffff"
+  }
+ },
+ "display": {
+  "flat": true
+ }
+}
