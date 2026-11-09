@@ -1,0 +1,34 @@
+{
+ "name": "29855773-heat-halo",
+ "ref": "arena-29855773",
+ "label": "a heat ramp read off one hollow form (ground, dark red, orange rim, lilac, blue band, navy core) over summed soft masses bent by one slow warp; the choreography a stand-in",
+ "note": "vibe: colour bloom (and signal & glitch). Process: out-of-focus masses drifting and swelling through the gif's 86-frame loop (its 171 frames are two passes). In the first third the masses are summed into one intensity and read through the measured non-monotonic heat ramp, so strong masses turn hollow (orange rim, blue band, navy core) and merging masses share their bands; then pale green and lilac masses, then flat red, blue and lilac masses on dark. Every mass is seen through one slow warp of the frame, so the forms bend and pinch instead of staying round. The defocus is a blur; the gif's grain is per channel and crisp (effect/scan-grain, mono 0.3, soft 0, coverage 1 so the dark ground stays clean). Stand-ins: the masses' places and paths (the clip is footage); measured: the ramp, the phases' timing, places and colours, the masses' cover and size. Refuses: sharp edges, bloom, film grain, a uniform-palette dither.",
+ "source": ["measured: the heat ramp along a line through a hollow form in frame 0; the phases' timing, mean colours per cell and cover (measure/frames.py, mean.py, line.py); the masses' paths are stand-ins"],
+ "width": 600,
+ "height": 360,
+ "fps": 10,
+ "loop": 86,
+ "seed": 7,
+ "background": "#080e16",
+ "systems": {
+  "masses": {
+   "type": "shader",
+   "fs": "file:masses.wgsl",
+   "params": {
+    "heat": { "driver": "keys", "keys": [[0, 1], [0.31, 1], [0.4, 0.25], [0.52, 0], [0.96, 0], [1, 1]] },
+    "pale": { "driver": "keys", "keys": [[0, 0], [0.3, 0], [0.38, 1], [0.5, 1], [0.58, 0], [1, 0]] },
+    "red": { "driver": "keys", "keys": [[0, 0], [0.5, 0], [0.58, 1], [0.95, 1], [1, 0]] },
+    "drift": 1,
+    "minor": 0.75,
+    "swell": 0.18,
+    "warp": 55,
+    "warpScale": 210,
+    "warpSpeed": 0.6,
+    "seed": 3
+   }
+  }
+ },
+ "plugins": ["effect/scan-grain"],
+ "post": [["blur", { "radius": 2.4 }], ["scanGrain", { "amount": 0.021, "mono": 0.3, "soft": 0, "block": 0, "coverage": 1, "dark": 0, "seed": 2 }]],
+ "display": { "flat": true }
+}

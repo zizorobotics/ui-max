@@ -112,6 +112,7 @@
     "display flat"
    ],
    "start_from": [
+    "tipped-letters",
     "interference"
    ],
    "missing": [
@@ -121,7 +122,7 @@
    ],
    "blocker": "the board's stone textures and edges; otherwise this is the most raytrace-like logo of the slice",
    "verdict_file": "research/feasibility/items/arena-32412096.json",
-   "notes": "Trace: 2 px grid, 29 exact colours, smooth gradients over a third (nebula, letters). Unlike the other demoscene logos this one is a real 3D scene, so the process route fits it best. The letters are translucent: the board shows through them darker; 'ice' plus low opacity in the colour. A pixel copy would be near 95.",
+   "notes": "Trace: 2 px grid, 29 exact colours, smooth gradients over a third (nebula, letters). Unlike the other demoscene logos this one is a real 3D scene, so the process route fits it best. The letters are translucent: the board shows through them darker; 'ice' plus low opacity in the colour. A pixel copy would be near 95. Shift 1 (chrome-bevel-1): shade in ranges with effect/ramp-dither (one ramp per material; a global amiga snap turns a penumbra into a third colour); traced faces one text3d each, tipped about themselves (tipped-letters); text3d's rotate pivots at the middle of its depth, so move a tipped face back; small pixel type by the strokes architect pen, one text item per letter on its pitch.",
    "wave": null,
    "order": 3
   },
@@ -148,6 +149,7 @@
     "display flat"
    ],
    "start_from": [
+    "tipped-letters",
     "letters-possessed"
    ],
    "missing": [
@@ -156,7 +158,7 @@
    ],
    "blocker": "a small hand-drawn emblem: the traced silhouette carries it, the drawn walls do not quite match a real extrusion",
    "verdict_file": "research/feasibility/items/arena-32412053.json",
-   "notes": "No trace on file; the picture is clear: art pixels look 2 px, the field is one flat colour, so the comparer's numbers will flatter it (most pixels are ground). Judge by eye on the emblem. Process route assumed; pixel transcription would be near 100 as a copy.",
+   "notes": "No trace on file; the picture is clear: art pixels look 2 px, the field is one flat colour, so the comparer's numbers will flatter it (most pixels are ground). Judge by eye on the emblem. Process route assumed; pixel transcription would be near 100 as a copy. Shift 1 (chrome-bevel-1): shade in ranges with effect/ramp-dither (one ramp per material; a global amiga snap turns a penumbra into a third colour); traced faces one text3d each, tipped about themselves (tipped-letters); text3d's rotate pivots at the middle of its depth, so move a tipped face back; small pixel type by the strokes architect pen, one text item per letter on its pitch.",
    "wave": null,
    "order": 4
   },
@@ -185,6 +187,7 @@
     "display flat"
    ],
    "start_from": [
+    "tipped-letters",
     "letters-possessed",
     "interference"
    ],
@@ -194,7 +197,7 @@
    ],
    "blocker": "the wildstyle drawing itself: overlaps and depth are drawn, not modelled",
    "verdict_file": "research/feasibility/items/arena-32412129.json",
-   "notes": "No trace on file; art pixels look 2 px. The square-block band is exact as data and covers much of the frame: measure the block grid first (pixelgrid.py on a region). Process route assumed; a pixel copy would be near 95.",
+   "notes": "No trace on file; art pixels look 2 px. The square-block band is exact as data and covers much of the frame: measure the block grid first (pixelgrid.py on a region). Process route assumed; a pixel copy would be near 95. Shift 1 (chrome-bevel-1): shade in ranges with effect/ramp-dither (one ramp per material; a global amiga snap turns a penumbra into a third colour); traced faces one text3d each, tipped about themselves (tipped-letters); text3d's rotate pivots at the middle of its depth, so move a tipped face back; small pixel type by the strokes architect pen, one text item per letter on its pitch.",
    "wave": null,
    "order": 5
   },
@@ -223,6 +226,7 @@
     "display flat"
    ],
    "start_from": [
+    "tipped-letters",
     "interference",
     "toner-mailer"
    ],
@@ -233,7 +237,7 @@
    ],
    "blocker": "photo-content: the eye under the light grid",
    "verdict_file": "research/feasibility/items/arena-4083607.json",
-   "notes": "Everything over the photo (dot grid, hairlines, rings, ghost logo) is data and covers much of it, which helps: a warm blurred stand-in under a strong dot grid gets the band's read. The scan is soft and slightly saturated: no hard pixel edges.",
+   "notes": "Everything over the photo (dot grid, hairlines, rings, ghost logo) is data and covers much of it, which helps: a warm blurred stand-in under a strong dot grid gets the band's read. The scan is soft and slightly saturated: no hard pixel edges. Shift 1 (chrome-bevel-1): the chrome word as tipped-letters' traced faces or text3d from a font; shade the screen's ranges with effect/ramp-dither only where the print shows pixels (the scan is soft: a light finish instead).",
    "wave": null,
    "order": 6
   },
@@ -262,6 +266,7 @@
     "display flat"
    ],
    "start_from": [
+    "tipped-letters",
     "interference",
     "letters-possessed"
    ],
@@ -272,7 +277,7 @@
    ],
    "blocker": "a raytrace reads smoother and more regular than hand-placed tones and textures",
    "verdict_file": "research/feasibility/items/arena-32412050.json",
-   "notes": "Trace: 2 px grid at phase (0, 0), 16 exact colours, one tinted duotone ramp (gradient stops ready for gradientMap). Process route assumed (as the chrome calibration did): about 45. A transcription route exists: pixelgrid.py reads all 16 colours exactly and a pixels system would reproduce it near 100, but that copies the picture rather than recreating it; see the report.",
+   "notes": "Trace: 2 px grid at phase (0, 0), 16 exact colours, one tinted duotone ramp (gradient stops ready for gradientMap). Process route assumed (as the chrome calibration did): about 45. A transcription route exists: pixelgrid.py reads all 16 colours exactly and a pixels system would reproduce it near 100, but that copies the picture rather than recreating it; see the report. Shift 1 (chrome-bevel-1): shade in ranges with effect/ramp-dither (one ramp per material; a global amiga snap turns a penumbra into a third colour); traced faces one text3d each, tipped about themselves (tipped-letters); text3d's rotate pivots at the middle of its depth, so move a tipped face back; small pixel type by the strokes architect pen, one text item per letter on its pitch.",
    "wave": null,
    "order": 7
   },
@@ -300,6 +305,7 @@
     "display flat"
    ],
    "start_from": [
+    "tipped-letters",
     "letters-possessed",
     "interference"
    ],
@@ -309,7 +315,7 @@
    ],
    "blocker": "the drawing's swollen volume and pearly mottling are hand-shaded, not lit",
    "verdict_file": "research/feasibility/items/arena-32412054.json",
-   "notes": "Trace: 2 px grid, 31 exact colours, monochrome-ish tinted ramp (8 stops), soft edges (blur <= 1.1). The square blocks at the tips are part of the silhouette: keep them in the mask so they extrude as little cubes. Process route assumed; a pixel transcription would be a copy near 95 (pixelgrid merges 31 colours to 16).",
+   "notes": "Trace: 2 px grid, 31 exact colours, monochrome-ish tinted ramp (8 stops), soft edges (blur <= 1.1). The square blocks at the tips are part of the silhouette: keep them in the mask so they extrude as little cubes. Process route assumed; a pixel transcription would be a copy near 95 (pixelgrid merges 31 colours to 16). Shift 1 (chrome-bevel-1): shade in ranges with effect/ramp-dither (one ramp per material; a global amiga snap turns a penumbra into a third colour); traced faces one text3d each, tipped about themselves (tipped-letters); text3d's rotate pivots at the middle of its depth, so move a tipped face back; small pixel type by the strokes architect pen, one text item per letter on its pitch.",
    "wave": null,
    "order": 8
   },
@@ -337,6 +343,7 @@
     "display flat"
    ],
    "start_from": [
+    "tipped-letters",
     "letters-possessed",
     "interference"
    ],
@@ -346,7 +353,7 @@
    ],
    "blocker": "the hand-drawn knot in the middle of the word",
    "verdict_file": "research/feasibility/items/arena-32412062.json",
-   "notes": "No trace on file. The clean end letters (c, o, l) are a wide rounded face: the traced mask carries them exactly. The stains are a large share of the frame: get their density and grey right with the noise threshold, they weigh in the region map. Process route assumed; a pixel copy would be near 95.",
+   "notes": "No trace on file. The clean end letters (c, o, l) are a wide rounded face: the traced mask carries them exactly. The stains are a large share of the frame: get their density and grey right with the noise threshold, they weigh in the region map. Process route assumed; a pixel copy would be near 95. Shift 1 (chrome-bevel-1): shade in ranges with effect/ramp-dither (one ramp per material; a global amiga snap turns a penumbra into a third colour); traced faces one text3d each, tipped about themselves (tipped-letters); text3d's rotate pivots at the middle of its depth, so move a tipped face back; small pixel type by the strokes architect pen, one text item per letter on its pitch.",
    "wave": null,
    "order": 9
   },
@@ -375,6 +382,7 @@
     "display flat"
    ],
    "start_from": [
+    "tipped-letters",
     "interference"
    ],
    "missing": [
@@ -384,7 +392,7 @@
    ],
    "blocker": "painted sky and marble; the pillar itself is a plain extrusion",
    "verdict_file": "research/feasibility/items/arena-32412166.json",
-   "notes": "No trace on file. The pillar's perspective (wide near the bottom, narrow at the top) needs a wide lens close to the base, not a long lens. The word reads bottom to top. A pixel copy would be near 95.",
+   "notes": "No trace on file. The pillar's perspective (wide near the bottom, narrow at the top) needs a wide lens close to the base, not a long lens. The word reads bottom to top. A pixel copy would be near 95. Shift 1 (chrome-bevel-1): shade in ranges with effect/ramp-dither (one ramp per material; a global amiga snap turns a penumbra into a third colour); traced faces one text3d each, tipped about themselves (tipped-letters); text3d's rotate pivots at the middle of its depth, so move a tipped face back; small pixel type by the strokes architect pen, one text item per letter on its pitch.",
    "wave": null,
    "order": 10
   },
@@ -447,6 +455,7 @@
     "display flat"
    ],
    "start_from": [
+    "tipped-letters",
     "letters-possessed",
     "interference"
    ],
@@ -456,7 +465,7 @@
    ],
    "blocker": "hand-painted textures and carved facets on hand-drawn letters",
    "verdict_file": "research/feasibility/items/arena-32412070.json",
-   "notes": "No trace on file. The lower 60 % of the frame is the plum grain field: get its grain size and the black-to-plum share right, it weighs heavily in the comparer. Process route assumed; a pixel copy would be near 95.",
+   "notes": "No trace on file. The lower 60 % of the frame is the plum grain field: get its grain size and the black-to-plum share right, it weighs heavily in the comparer. Process route assumed; a pixel copy would be near 95. Shift 1 (chrome-bevel-1): shade in ranges with effect/ramp-dither (one ramp per material; a global amiga snap turns a penumbra into a third colour); traced faces one text3d each, tipped about themselves (tipped-letters); text3d's rotate pivots at the middle of its depth, so move a tipped face back; small pixel type by the strokes architect pen, one text item per letter on its pitch.",
    "wave": null,
    "order": 12
   },
@@ -484,6 +493,7 @@
     "display flat"
    ],
    "start_from": [
+    "shard-ring",
     "interference"
    ],
    "missing": [
@@ -492,7 +502,7 @@
    ],
    "blocker": "the eye is a drawing: content no process here makes",
    "verdict_file": "research/feasibility/items/arena-32412064.json",
-   "notes": "Small picture, no trace; looks drawn at 1 px. One ramp everywhere: render in grey and map once. The plaque's speckle and bevel are easy; the eye and the knot fills are illustration. Pixel transcription would copy it, recreating nothing.",
+   "notes": "Small picture, no trace; looks drawn at 1 px. One ramp everywhere: render in grey and map once. The plaque's speckle and bevel are easy; the eye and the knot fills are illustration. Pixel transcription would copy it, recreating nothing. Shift 1 (chrome-bevel-1): a lit emblem drawn as data starts from shard-ring (a shader height field, light and shadow, effect/ramp-dither ranges), not from a flat poster; kunst-tunnels carried nothing for the shard ring.",
    "wave": null,
    "order": 13
   },
@@ -520,6 +530,7 @@
     "display flat"
    ],
    "start_from": [
+    "shard-ring",
     "interference"
    ],
    "missing": [
@@ -528,7 +539,7 @@
    ],
    "blocker": "every letter is a hand-painted illustration of a different material",
    "verdict_file": "research/feasibility/items/arena-32412060.json",
-   "notes": "Mostly content: the letters are illustrations, not type with a material. The teal orbs and the black ground are easy and will carry the comparer's numbers; the eye will not accept stand-in substances. Pixel transcription would copy it near 95 but recreates nothing.",
+   "notes": "Mostly content: the letters are illustrations, not type with a material. The teal orbs and the black ground are easy and will carry the comparer's numbers; the eye will not accept stand-in substances. Pixel transcription would copy it near 95 but recreates nothing. Shift 1 (chrome-bevel-1): per-letter materials shaded in their own ranges by effect/ramp-dither; system/raymarch (scan-relief-1) now draws an SDF scene as a document system, so the specimen tray need not be a code piece.",
    "wave": null,
    "order": 14
   }

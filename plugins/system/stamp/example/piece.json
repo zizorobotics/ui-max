@@ -1,0 +1,18 @@
+{
+  "name": "stamp-example",
+  "width": 640, "height": 360, "fps": 30, "loop": 1, "seed": 3,
+  "background": "#f4f1ea",
+  "plugins": ["system/stamp"],
+  "systems": {
+    "block": { "type": "shape", "shapes": [{ "shape": "box", "rect": [330, 40, 250, 280], "fill": "#111111" }] },
+    "slinky": {
+      "type": "stamp",
+      "path": { "points": [[60, 290], [150, 110], [290, 70], [380, 200], [470, 300], [580, 150]], "smooth": "smooth" },
+      "spacing": 3.5,
+      "shape": { "shape": "ellipse", "r": [14, 46], "fill": "#ffffff", "stroke": "#111111", "strokeWidth": 1.6 },
+      "scale": [[0, 0.7], [0.5, 1.15], [1, 0.85]],
+      "gamma": "srgb"
+    }
+  },
+  "display": { "flat": true }
+}

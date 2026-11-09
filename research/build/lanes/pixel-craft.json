@@ -343,6 +343,7 @@
     "display: flat"
    ],
    "start_from": [
+    "woven-rug",
     "house-props-doc"
    ],
    "missing": [
@@ -350,7 +351,7 @@
    ],
    "blocker": "transcribing by eye: pixelgrid finds no grid in the scan",
    "verdict_file": "research/feasibility/items/arena-4084237.json",
-   "notes": "Our trace: monochrome scan (#13191d black, chroma 0.01), medium edges (blur <= 0.7), pixel_grid size 1 (no grid found: the print is ~8.6 px per art pixel and slightly tilted). Trap: the trace hints 14 five-line staves; those are the digit rows. The content is tiny: one ~32 x 40 icon and 6 distinct glyphs (slashed 0, D, 5, 2, 1, 4); transcribe from zoomed crops and place with copies.",
+   "notes": "Our trace: monochrome scan (#13191d black, chroma 0.01), medium edges (blur <= 0.7), pixel_grid size 1 (no grid found: the print is ~8.6 px per art pixel and slightly tilted). Trap: the trace hints 14 five-line staves; those are the digit rows. The content is tiny: one ~32 x 40 icon and 6 distinct glyphs (slashed 0, D, 5, 2, 1, 4); transcribe from zoomed crops and place with copies. Shift 1 (pixel-craft-1): read the pitch with tools/pitch.py (search a range that excludes its double and half) and the cells with tools/resample.py --exact; draw them with pixels at that fractional scale and finish with effect/pixel-upscale (export kernel, the pitch per axis), not post.blur, which measured worse than no blur on such a picture; prove the document against the cells in node (measure/raster.mjs in the rug's folder) before a capture. The sticker is also tilted: measure the tilt first (boxes.py line).",
    "wave": null,
    "order": 11
   },
@@ -376,6 +377,7 @@
     "display: flat"
    ],
    "start_from": [
+    "woven-rug",
     "house-props-doc"
    ],
    "missing": [
@@ -383,7 +385,7 @@
    ],
    "blocker": "pixelgrid.py cannot read a 4.8 px pitch; the bot must measure it and resample by its own script",
    "verdict_file": "research/feasibility/items/arena-4351190.json",
-   "notes": "Trace: JPEG, monochrome, medium edges (1.6 px), pixel_grid size 1 (none found), hint '3 flat grey levels: posterize 3' is JPEG noise. Measured pitch 4.8 px from 0 (480 / 100). Once resampled it is a clean 100 x 100 transcription; with a fractional pixelgrid this is a 95.",
+   "notes": "Trace: JPEG, monochrome, medium edges (1.6 px), pixel_grid size 1 (none found), hint '3 flat grey levels: posterize 3' is JPEG noise. Measured pitch 4.8 px from 0 (480 / 100). Once resampled it is a clean 100 x 100 transcription; with a fractional pixelgrid this is a 95. Shift 1 (pixel-craft-1): read the pitch with tools/pitch.py (search a range that excludes its double and half) and the cells with tools/resample.py --exact; draw them with pixels at that fractional scale and finish with effect/pixel-upscale (export kernel, the pitch per axis), not post.blur, which measured worse than no blur on such a picture; prove the document against the cells in node (measure/raster.mjs in the rug's folder) before a capture.",
    "wave": null,
    "order": 12
   },

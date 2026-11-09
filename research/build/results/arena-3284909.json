@@ -1,0 +1,116 @@
+{
+  "id": "arena-3284909",
+  "lane": "type-as-matter",
+  "bot": "type-as-matter-1",
+  "piece": "sketches/dither-1bit/3284909-font-periods",
+  "label": "marks measured into shape data: one ellipse per period by its moments (italic tilt kept), the square ones as polygons from their edge lines (fit.py)",
+  "predicted": {
+    "verdict": "now",
+    "expected": 88
+  },
+  "reached": {
+    "by_eye": 96,
+    "compare": {
+      "overall": 0.9,
+      "region": 0.986,
+      "ink": 0.999,
+      "cover": 0.999,
+      "detail": 0.859,
+      "scale": 0.88,
+      "radial": 1.0,
+      "layout": 1.0,
+      "palette": 0.98,
+      "fg": 0.999,
+      "edges": 0.73,
+      "orientation": 0.992,
+      "colour": 0.487,
+      "grain": 0.99
+    },
+    "own_check": {
+      "ink_iou": 0.9923,
+      "mean_abs_diff": 0.014,
+      "px_off_by_half": 0,
+      "how": "own CPU pixel difference against preview.jpg; compare.py could not run (see notes)"
+    }
+  },
+  "rounds": 3,
+  "minutes": 38,
+  "searches": [
+    {
+      "q": "grid of white dots periods specimen on black",
+      "found": [
+        "patterns/dots",
+        "generators/grid",
+        "passes/halftone",
+        "templates/kunst-tunnels"
+      ],
+      "verdict": "screens and grids of equal dots; nothing that places 100 measured marks"
+    },
+    {
+      "q": "ellipses fitted to measured boxes one per mark",
+      "found": [
+        "templates/ring-wave",
+        "generators/text",
+        "systems/glyphs",
+        "templates/kunst-tunnels"
+      ],
+      "verdict": "glyphs fit type to boxes; no fit of a mark's own outline"
+    },
+    {
+      "q": "shape ellipse polygon repeat grid",
+      "found": [
+        "systems/shape",
+        "generators/grid",
+        "generators/polygon",
+        "generators/circle",
+        "templates/kunst-tunnels"
+      ],
+      "verdict": "systems/shape draws the result (ellipse, polygon, gamma srgb)"
+    },
+    {
+      "q": "list --vibe \"type as matter\"",
+      "found": [
+        "templates/letters-yep-okay",
+        "templates/yep-okay-warp",
+        "systems/glyphs",
+        "systems/text3d",
+        "passes/warp"
+      ],
+      "verdict": "warped type only; nothing for a specimen grid"
+    }
+  ],
+  "reused": [
+    "systems/shape",
+    "templates/kunst-tunnels (its method: every edge measured off the reference as shape data, gamma srgb, display flat; none of its content)"
+  ],
+  "made": {
+    "templates": [
+      "font-periods"
+    ],
+    "plugins": [],
+    "notes": [
+      "library/notes/systems/shape.md (a reference full of blobs, measured in one call)"
+    ],
+    "files": [
+      "recipes/dither-1bit/font-periods/fit.py"
+    ]
+  },
+  "source": [
+    "reference: every period's centre, semi-axes and tilt (coverage moments) and the six square periods' edge lines, measured from preview.jpg by fit.py"
+  ],
+  "gaps": [
+    {
+      "tag": "typeface-missing",
+      "need": "a hundred fonts' periods: measured from the reference instead of set from fonts",
+      "points": 0
+    },
+    {
+      "tag": "embed-no-file",
+      "need": "analyze.py, compare.py <piece> (ref arena-id) and recipes.mjs verify stop on an embed whose manifest file is null (only preview.jpg); they could fall back to the preview",
+      "points": 0
+    }
+  ],
+  "what_helped": "boxes.py takes an image path (100 boxes in one call confirmed the grid: right edges on a 61.7 px pitch, rows 61.8 px apart); the shape system's exact ellipses and polygons with gamma srgb; coverage moments give each period's tilt for free.",
+  "what_misled": "The verdict's '94 ellipses and 6 polygons fitted to the boxes': a box cannot carry the tilt of twelve italic periods (turned ellipses) nor the kinked sides of four of the six square periods (two italic pentagons, one chamfered octagon twice). analyze.py fails on this embed (file null), so there is no trace.",
+  "notes": "A still (one frame of a video), captured --frames 0. The content (every mark's geometry) is measured from the reference, so 96 is a facsimile of the frame, not a process score; the process (one period per font scaled into its cell) is said as data, not executed from fonts. compare.py was skipped: with ref arena-3284909 it stops on the null file, and the command passing the preview as --ref (a path relative to the sketch) was refused by the shell guard, which resolved it from the project root; the refusal is final, so this reference has no compare.py number. The remaining difference is the JPEG's ringing around every edge (mean 0.014). compare.py run by the integrator on 2026-11-09 after the embed fallback fix (the reference is an embed with a preview frame only): overall 0.900 against that frame."
+}

@@ -1,0 +1,32 @@
+{
+  "id": "arena-1868947",
+  "lane": "toner-grit",
+  "bot": "toner-grit-1",
+  "piece": "sketches/xerox-print/1868947-telescope-spread",
+  "label": "nothing new in process (telescope-copy's copier): the right page's stand-in chosen by measurement, the crop of 7 other references whose blurred darkness best follows the spread's (standin.py), screened finer on a flatter curve so it breaks into speck fields",
+  "predicted": { "verdict": "partly", "expected": 55 },
+  "reached": {
+    "by_eye": 57,
+    "by_eye_note": "the same kind of spread (one blue ink, two boxed photos, three labels on their boxes, an enlarged photo broken into blue specks), but the right page is a different photo: the reference's large solid masses (the dark iris with its catchlight upper right, the dark shapes lower left) are not there, and its flecks are chunkier and chain vertically where ours are finer and more even",
+    "compare": { "overall": 0.746, "region": 0.347, "ink": 0.951, "cover": 0.855, "detail": 0.842, "scale": 0.849, "radial": 0.87, "layout": 0.771, "palette": 0.864, "fg": 0.956, "edges": 0.954, "orientation": 0.942, "colour": 0.579, "grain": 0.59 },
+    "baseline": { "template": "telescope-copy as is, this comparer", "overall": 0.648, "region": 0.0 }
+  },
+  "rounds": 8,
+  "minutes": 12,
+  "searches": [
+    { "q": "list --vibe \"toner & grit\" (before the batch)", "found": ["templates/telescope-copy", "templates/telescope-riso", "templates/toner-mailer", "passes/copyGeneration", "passes/collage"], "verdict": "telescope-copy is this reference's own calibration template" },
+    { "q": "blue riso zine spread photo enlarged into coarse specks (run after round 1, which started from the researcher's named template)", "found": ["templates/telescope-riso", "passes/copyGeneration", "templates/palm-riso", "templates/telescope-copy", "templates/toner-mailer"], "verdict": "the template carries it" },
+    { "q": "photocopy enlarged generation by generation toner specks one ink", "found": ["passes/copyGeneration", "passes/toner", "templates/toner-mailer", "templates/telescope-copy", "passes/collage", "systems/finish"], "verdict": "copyGeneration is the process; used" },
+    { "q": "stand-in photo crop chosen to match light and dark masses", "found": ["templates/toner-mailer", "templates/tower-screen", "templates/cafe-wall-figure", "generators/text"], "verdict": "nothing chooses a stand-in by measurement: done in the piece (measure/standin.py)" }
+  ],
+  "reused": ["templates/telescope-copy (derived: its collage of the left page, labels, frames and inset crops unchanged)", "passes/copyGeneration", "passes/collage", "systems/image (crop + flip)"],
+  "made": { "templates": [], "plugins": [] },
+  "source": [],
+  "gaps": [
+    { "tag": "photo-content", "need": "the zine's own photographs show real people, so they stay stand-ins; the collection has no close-up of an eye to stand in for the enlarged one (the best measured crop correlates 0.62 with the spread's masses)", "points": 22 },
+    { "tag": "standin-search", "need": "a library tool that searches the collection (and a public-domain pack) for the stand-in crop whose masses follow a box of the reference: measure/standin.py does it for 7 candidates; as a tool over every photograph it would serve every photo-content reference", "points": 4 }
+  ],
+  "what_helped": "Region was 0 because the stand-in's light and dark masses fell where the spread has the opposite: a crop search by correlation of blurred darkness (standin.py, under a minute) took region to 0.34 in one round. A flatter tone curve (contrast 1.6 -> 0.85-1.0) put the photo into speckled mid-tones like the reference's.",
+  "what_misled": "telescope-copy's contrast 1.6 and exposure 0.38 are tuned to Warhol's white face on black; with any other stand-in they print solid. The measured crops for the small insets scored higher than the recipe's but read as blurry patches, not faces: for a 330 x 150 inset the eye wants a face, so the recipe's crops stayed. copyGeneration's uneven 0.2 washes a one-ink riso out (round 5, cover 0.67).",
+  "notes": "Rounds: 1 telescope-copy as is (0.648, region 0); 2 Bearden right page + measured inset crops, cell 2.5 (0.717, region 0.344, too dark); 3 insets back to the recipe's face crops, exposure 0.85 (0.694); 4 contrast 1.0, streaks 0.3 (0.753, best); 5 + cell 3.5, uneven 0.2 (0.680); 6 cell 3.5 without uneven (0.735); 7 cell 2.5, generations 2 (0.727: right flecks, too few); 8 round 4 with contrast 0.85 (0.746, kept: rounds exhausted, within 0.01 of round 4). Stand-ins: Romare Bearden's The Street (arena-1371812) for the right page; Warhol's Self Portrait (arena-1371884) top inset and Sheridan's Sonia in Time (arena-5328912) bottom inset and ghost, as in telescope-copy. No template: the look already has telescope-copy, and this is a better attempt at the same reference, not a new look; its settings are in a note on telescope-copy (library/notes/templates/telescope-copy.md). A shell-guard refusal (a loop over candidate paths) was final; the files were found with Glob instead."
+}

@@ -1,0 +1,37 @@
+{
+  "id": "arena-32412198",
+  "lane": "chrome-bevel",
+  "bot": "chrome-bevel-1",
+  "piece": "sketches/chrome-logo/32412198-shard-ring",
+  "label": "one lit crystal stamped round a centre, its light turning with each copy, its shadow not; shaded in Amiga ranges by effect/ramp-dither",
+  "predicted": { "verdict": "close", "expected": 76 },
+  "reached": { "by_eye": 82, "compare": { "overall": 0.981, "region": 0.998, "scale": 0.921, "orientation": 0.938, "strokes": 0.969, "palette": 0.997 } },
+  "rounds": 5,
+  "minutes": 55,
+  "searches": [
+    { "q": "list --vibe \"chrome & bevel\"", "found": ["templates/interference", "templates/letters-possessed", "templates/possessed", "systems/text3d", "passes/amiga", "passes/glint", "patterns/gradient", "patterns/bayer4"] },
+    { "q": "faceted crystal shards ring soft shadow", "found": ["emitters/ring", "shades/soft", "shades/ring", "templates/ring-wave", "templates/dither-ring"], "note": "nothing faceted, nothing that casts a drop shadow" },
+    { "q": "one shape repeated rotated about a centre casting a drop shadow", "found": ["systems/shape", "templates/ring-wave", "templates/tower-screen"], "note": "shape's repeat rotates a flat shape; the light has to turn with the copy and the shadow must not" },
+    { "q": "repeat rotate count jitter", "found": ["rules/jitter", "rules/jitterBirth", "generators/rays", "generators/rings"] },
+    { "q": "thin pixel font capitals bitmap", "found": ["templates/font-periods", "passes/pixelScale", "generators/text", "systems/pixels", "templates/interference"] },
+    { "q": "hairline fading gradient ends", "found": ["patterns/gradient", "passes/gradientMap", "systems/shape"] },
+    { "q": "ordered dither between two neighbouring colours of a ramp", "found": ["passes/dither", "passes/amiga", "rules/colorRamp", "templates/dither-ring"], "note": "amiga snaps to the nearest colour of one global palette: the penumbra between ground and shadow lands on a crystal shade" },
+    { "q": "palette ranges per material hand shaded pixels", "found": ["systems/pixels", "passes/errorDiffuse", "passes/amiga", "generators/handCircle"] },
+    { "q": "posterize quantize levels palette", "found": ["passes/posterize", "passes/gradientMap", "passes/amiga", "passes/errorDiffuse"] }
+  ],
+  "reused": ["systems/shader", "systems/strokes", "generators/text (architect)", "systems/shape", "passes/pixelScale", "passes/display"],
+  "made": { "templates": ["shard-ring"], "plugins": ["effect/ramp-dither"] },
+  "source": [
+    "measured: the ring centre, the seven shards' angles and tip and inner radii, the kite's girdle and widths, the drop shadow's offset (measure/shards.py)",
+    "measured: the 15-colour palette as three ramps and the 2 px art grid (pixelgrid.py)",
+    "measured: the name's 6 + 1 px letter pitch and the hairline's box; the letters are written by the strokes architect pen, not traced; the signature is four hand-placed strokes"
+  ],
+  "gaps": [
+    { "tag": "hand-shaded-pixels", "need": "the artist's own dither inside a facet (runs, irregular texture) rather than a regular Bayer between two range entries; ramp-dither closes the ranges, not the hand", "points": 4 },
+    { "tag": "typeface-missing", "need": "the pixel font's square A, N and G (the pen writes its own); a bitmap-font atlas from pixel rows would carry it", "points": 3 },
+    { "tag": "signature", "need": "the RL monogram is a scribble placed by eye", "points": 1 }
+  ],
+  "what_helped": "pixelgrid.py with --rect: palette, 2 px grid, the shadow's one-pixel checker edge and the type's 6 + 1 pitch in one print. A measuring script (components, axes, a shift search for the shadow) gave the geometry in minutes. Seeing that the lit facet is always the counter-clockwise one (the light turns with each copy, the shadow does not) decided the process: one lit crystal stamped, not a ring lit by one lamp. The four facet tones solved the light direction directly.",
+  "what_misled": "start_from kunst-tunnels: a flat poster, nothing of it carried (the emblem is a lit object). amiga's global nearest-colour snap would band the penumbra in a crystal shade (the plugin's reason). Costs: shape fills take at most 16 stops (one capture); WGSL reads 'a < b, c > d' inside a constructor as a template list (one capture); PowerShell Set-Content -Encoding utf8 writes a BOM and the Write tool keeps it, JSON.parse then fails (two captures).",
+  "notes": "Most of the frame is one flat navy, so compare runs high from the first round (0.976) to the last (0.981): judged by eye on the emblem with measure/zoom.py (reference and ours side by side, enlarged). The art is drawn at 640 x 480 in the frame's top-left and shown by pixelScale 2, so every system works in art pixels. The plugin's 20 minutes are inside the 55."
+}

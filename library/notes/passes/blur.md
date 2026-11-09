@@ -11,3 +11,10 @@ To soften one layer and lay it over the rest (a resampled bitmap figure in a scr
   values, as a screenshot resampler does; `kunst-tunnels/cut.wgsl` does the same for a gif export);
 - or draw the layer as white coverage on black and finish it with `["blur"], ["paper", { "invert": … }]`, which turns
   coverage into an opaque sheet (the four-elements order), then draw what must stay crisp after it.
+
+## Not for upscaled pixel art (pixel-craft-1, 2026-11-09)
+A pixel picture posted at a fractional pitch (soft 1.6 px edges, "medium edges" and "blur ≤ 0.3" in its trace) was not
+blurred: it was exported big and shrunk by the site in display values. `post.blur` mixes in linear light, so every
+white-on-black edge brightens (arena-4351174: mean luma 0.362 against the JPEG's 0.335; error 0.036+, worse than no blur
+at 0.035). Use `plugins/effect/pixel-upscale` (`kernel: "export"`, `radius: 1`, the measured pitch as `scale: [sx, sy]`):
+error 0.0097, edges 1.6 px like the JPEG's, compare.py 0.983.

@@ -1,0 +1,553 @@
+{
+ "size": [
+  343,
+  500
+ ],
+ "frames": 1,
+ "fps_est": null,
+ "loop_est": null,
+ "onebit": false,
+ "dark_background": false,
+ "foreground_share": 0.0286,
+ "luma": {
+  "mean": 0.8786,
+  "std": 0.1591
+ },
+ "palette": [
+  {
+   "hex": "#a7aaa6",
+   "share": 0.26
+  },
+  {
+   "hex": "#f8fbfa",
+   "share": 0.215
+  },
+  {
+   "hex": "#fafafa",
+   "share": 0.198
+  },
+  {
+   "hex": "#f5faf9",
+   "share": 0.194
+  },
+  {
+   "hex": "#dadddb",
+   "share": 0.133
+  }
+ ],
+ "detail": 0.0931,
+ "spectrum": {
+  "scale": 0.2456,
+  "grain": 0.2207
+ },
+ "centroid": [
+  182.0,
+  247.1
+ ],
+ "radial": {
+  "profile": [
+   0.0585,
+   0.0559,
+   0.0638,
+   0.0426,
+   0.0519,
+   0.0562,
+   0.0574,
+   0.0339,
+   0.0221,
+   0.015,
+   0.0107,
+   0.0071,
+   0.0051,
+   0.0032,
+   0.0116,
+   0.0068
+  ],
+  "arms_by_ring": [
+   1,
+   4,
+   1,
+   4,
+   2,
+   2,
+   6,
+   9,
+   2,
+   2,
+   17,
+   2,
+   null,
+   1,
+   null
+  ]
+ },
+ "blobs": {
+  "count": 2256,
+  "size_median": 2.0,
+  "size_p90": 4.0,
+  "single_pixel_share": 0.344
+ },
+ "motion": [],
+ "edges": {
+  "hardness": 0.559,
+  "hist": [
+   0.028,
+   0.229,
+   0.312,
+   0.241,
+   0.19
+  ],
+  "width_px": 4.55,
+  "width_p90": 8.38,
+  "blur_px": 1.75,
+  "contrast": 0.511,
+  "edge_share": 0.1375,
+  "samples": 2719,
+  "soft_share": 0.257,
+  "ramp_share": 0.058
+ },
+ "orientation": {
+  "rose": [
+   0.0622,
+   0.0252,
+   0.0072,
+   0.0039,
+   0.0026,
+   0.0022,
+   0.0019,
+   0.0016,
+   0.0017,
+   0.0018,
+   0.0021,
+   0.0027,
+   0.0043,
+   0.0067,
+   0.0136,
+   0.035,
+   0.0711,
+   0.1539,
+   0.2343,
+   0.1595,
+   0.0798,
+   0.0351,
+   0.0193,
+   0.0104,
+   0.0059,
+   0.0046,
+   0.0028,
+   0.0022,
+   0.0018,
+   0.0017,
+   0.0018,
+   0.0019,
+   0.0023,
+   0.0033,
+   0.008,
+   0.0257
+  ],
+  "bin_deg": 5,
+  "dominant": [
+   {
+    "angle": 90.2,
+    "share": 0.699
+   }
+  ],
+  "angle": 90.2,
+  "coherence": 0.515,
+  "linearity": 0.586,
+  "parallel": 0.649,
+  "radial": 0.03,
+  "tangential": 0.0,
+  "spiral": -0.024,
+  "centre": [
+   182.0,
+   247.1
+  ],
+  "centre_from": "foreground"
+ },
+ "palette_stats": {
+  "count": 4,
+  "label": "monochrome",
+  "colours": [
+   {
+    "hex": "#f7f9f9",
+    "share": 0.668,
+    "L": 0.981,
+    "C": 0.003
+   },
+   {
+    "hex": "#c1c4c1",
+    "share": 0.199,
+    "L": 0.818,
+    "C": 0.006
+   },
+   {
+    "hex": "#9da09c",
+    "share": 0.095,
+    "L": 0.701,
+    "C": 0.008
+   },
+   {
+    "hex": "#797c78",
+    "share": 0.022,
+    "L": 0.583,
+    "C": 0.008
+   }
+  ],
+  "ends": null,
+  "two_tone": 0.867,
+  "exact_colours": null,
+  "chroma_mean": 0.0045,
+  "chroma_median": 0.0044,
+  "chroma_p95": 0.0103,
+  "colourfulness": 3.6,
+  "flatness": 0.828,
+  "lightness": {
+   "mean": 0.904,
+   "p5": 0.658,
+   "p95": 0.991
+  }
+ },
+ "strokes": {
+  "line_likeness": 0.0,
+  "ink_share": 0.2923,
+  "polarity": "dark on light",
+  "dots": 52,
+  "shading": 0.297,
+  "levels": [
+   0.98,
+   0.503
+  ],
+  "length": 14375.0,
+  "density": 83.818,
+  "endpoints": 658,
+  "junctions": 1076,
+  "strokes": 926,
+  "width": {
+   "median": 6.65,
+   "p10": 2.25,
+   "p90": 9.57
+  },
+  "width_var": 1.1,
+  "curvature": {
+   "turn_deg_per_px": 1.58,
+   "turn_p90": 4.27,
+   "straight_share": 0.287,
+   "wobble": 0.27
+  },
+  "elongation": 2.76,
+  "aspect": 6.6,
+  "samples": 3886
+ },
+ "grain": {
+  "amplitude": 0.0011,
+  "size_px": 1.27,
+  "flat_share": 0.4
+ },
+ "pixel_grid": {
+  "size": 1,
+  "phase": null,
+  "share": 0.109,
+  "score": 0.01,
+  "regions": []
+ },
+ "screen": null,
+ "gradient_stops": [
+  [
+   0.281,
+   "#4a4e4a"
+  ],
+  [
+   0.462,
+   "#737773"
+  ],
+  [
+   0.546,
+   "#898d88"
+  ],
+  [
+   0.628,
+   "#9ea19d"
+  ],
+  [
+   0.71,
+   "#b3b6b2"
+  ],
+  [
+   0.788,
+   "#c7cac6"
+  ],
+  [
+   0.867,
+   "#dbdedb"
+  ],
+  [
+   0.978,
+   "#f7faf9"
+  ]
+ ],
+ "convergence": null,
+ "staves": {
+  "count": 12,
+  "spacing": 2.78,
+  "drift": 0.0,
+  "systems": [
+   {
+    "rect": [
+     94.5,
+     121.5,
+     52.0,
+     21.11
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 5.28,
+    "bars": [],
+    "tops": [
+     121.5
+    ],
+    "pitch_err": 0.0,
+    "drift": 0.0,
+    "ink": 0.353
+   },
+   {
+    "rect": [
+     167.5,
+     137.0,
+     44.0,
+     11.13
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.78,
+    "bars": [],
+    "tops": [
+     137.0
+    ],
+    "pitch_err": 0.0,
+    "drift": 0.0,
+    "ink": 0.341
+   },
+   {
+    "rect": [
+     53.5,
+     172.64,
+     94.0,
+     21.11
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 5.28,
+    "bars": [],
+    "tops": [
+     172.64
+    ],
+    "pitch_err": 0.0,
+    "drift": 0.03,
+    "ink": 0.219
+   },
+   {
+    "rect": [
+     292.5,
+     183.0,
+     35.0,
+     11.13
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.78,
+    "bars": [],
+    "tops": [
+     183.0
+    ],
+    "pitch_err": 0.0,
+    "drift": 0.0,
+    "ink": 0.111
+   },
+   {
+    "rect": [
+     162.5,
+     185.08,
+     55.0,
+     11.13
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.78,
+    "bars": [],
+    "tops": [
+     185.08
+    ],
+    "pitch_err": 0.0,
+    "drift": -1.06,
+    "ink": 0.111
+   },
+   {
+    "rect": [
+     197.5,
+     221.48,
+     82.0,
+     10.7
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.68,
+    "bars": [
+     204.5,
+     278.5
+    ],
+    "tops": [
+     221.48
+    ],
+    "pitch_err": 0.0,
+    "drift": -0.73,
+    "ink": 0.235
+   },
+   {
+    "rect": [
+     52.5,
+     239.83,
+     47.0,
+     21.11
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 5.28,
+    "bars": [
+     96.5
+    ],
+    "tops": [
+     239.83
+    ],
+    "pitch_err": 0.0,
+    "drift": 0.87,
+    "ink": 0.322
+   },
+   {
+    "rect": [
+     141.5,
+     270.0,
+     104.0,
+     10.27
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.57,
+    "bars": [],
+    "tops": [
+     270.0
+    ],
+    "pitch_err": 0.0,
+    "drift": 0.0,
+    "ink": 0.29
+   },
+   {
+    "rect": [
+     141.5,
+     284.71,
+     63.0,
+     11.13
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.78,
+    "bars": [],
+    "tops": [
+     284.71
+    ],
+    "pitch_err": 0.0,
+    "drift": -1.19,
+    "ink": 0.267
+   },
+   {
+    "rect": [
+     264.5,
+     288.0,
+     55.0,
+     21.11
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 5.28,
+    "bars": [],
+    "tops": [
+     288.0
+    ],
+    "pitch_err": 0.0,
+    "drift": -0.0,
+    "ink": 0.237
+   },
+   {
+    "rect": [
+     213.5,
+     317.5,
+     26.0,
+     10.27
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.57,
+    "bars": [],
+    "tops": [
+     317.5
+    ],
+    "pitch_err": 0.0,
+    "drift": 0.0,
+    "ink": 0.234
+   },
+   {
+    "rect": [
+     157.5,
+     319.0,
+     46.0,
+     10.27
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.57,
+    "bars": [
+     189.5
+    ],
+    "tops": [
+     319.0
+    ],
+    "pitch_err": 0.0,
+    "drift": 0.0,
+    "ink": 0.234
+   }
+  ]
+ },
+ "motion_type": "still",
+ "hints": [
+  "medium edges (0.56, 4.5 px): anti-aliased or slightly soft; blur radius \u2264 1.1, no threshold",
+  "12 five-line staves in 12 systems, 2.78 px between lines: one strokes generator per system, {\"shape\": \"staff\", \"rect\", \"staves\", \"spacing\", \"bars\"} from staves.systems (\"notes\" takes the same keys, \"staff\": true draws the staff too); the first: rect [94.5, 121.5, 52.0, 21.11], staves 1, bars []",
+  "monochrome: grade saturation 0"
+ ],
+ "vibe_guess": {
+  "top": [
+   [
+    "1-bit & stipple",
+    0.76
+   ],
+   [
+    "scan & relief",
+    0.43
+   ],
+   [
+    "type as matter",
+    0.41
+   ]
+  ],
+  "confidence": "high",
+  "basis": [
+   "two_tone 0.867",
+   "print_screen 0",
+   "specks 132",
+   "pixel 1"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ },
+ "id": "arena-2226792",
+ "family": "score-diagram",
+ "role": false
+}

@@ -1,0 +1,44 @@
+{
+  "name": "stretched-plant-dyes",
+  "ref": "arena-5328999",
+  "label": "the red is two dyes: a colour copy solved back into cyan, magenta and yellow dye plates, each pass grained on its own (effect/dye-grain) and laid as Beer-Lambert ink, so the thin magenta stays rose pink",
+  "source": [
+    "reference: its own cyan, magenta and yellow dye densities, solved per pixel from the scan (sketches/xerox-print/5328999-stretched-plant/measure/separate_cmy.py, masters.py dye): the copier's three passes as content; grain, ink colours on the sheet and softness are the engine's",
+    "not taken: the artist's pencil signature (its grey removed from the plates)"
+  ],
+  "width": 1637,
+  "height": 2100,
+  "fps": 1,
+  "loop": 1,
+  "seed": 5,
+  "plugins": ["effect/dye-grain"],
+  "images": {
+    "cyan": "stretched-plant-dyes/master_c.png",
+    "magenta": "stretched-plant-dyes/master_m.png",
+    "yellow": "stretched-plant-dyes/master_y.png"
+  },
+  "background": "#080706",
+  "systems": {
+    "dyes": { "type": "shader", "blend": "opaque", "inputs": { "plateC": "@cyan", "plateM": "@magenta", "plateY": "@yellow" },
+      "fs": "file:stretched-plant-dyes/dyes.wgsl" }
+  },
+  "post": [["dyeGrain", { "grain": 1.0, "cell": 1.2, "clump": 2.4, "solid": 0.7, "seed": 1 }],
+    ["paper", { "inks": ["#3794cb", "#d82c51", "#f0c343"], "tone": "#f0eee9", "density": [1, 1, 1], "dry": 0,
+      "fibre": 0.1, "mottle": 0.5, "tooth": 1, "vignette": 0, "edge": 10, "bed": "#080706", "noise": 0.01, "seed": 3 }],
+    ["blur", { "radius": 0.5 }]],
+  "display": { "flat": true },
+  "recipe": {
+    "family": "xerox-print",
+    "vibe": ["toner & grit", "colour bloom"],
+    "origin": "bot-made",
+    "by": "toner-grit-1",
+    "reference": "arena-5328999",
+    "note": "A colour copier's print re-laid pass by pass. Sheridan's 3M Color-in-Color is a thermal dye-transfer copier: cyan, magenta and yellow passes, each laying dye where things lay on the glass during its pass; the solid red is magenta over yellow (it absorbs more blue than green), the light ground is magenta alone (a rose pink whose blue is above its green), the near-black threads are all three. The scan is solved back into the three dye densities in log space (Beer-Lambert, three channels, three dyes: cyan from its solids, magenta from the median direction of the rose-pink tints, yellow as what the solid red needs beyond magenta; residual 0.004 sRGB), the plates are softened 0.6 px and routed into r, g, b (dyes.wgsl), effect/dye-grain gives each pass its own clumped take-up with the mean kept (thin tints break into specks, solids stay even), and paper lays them as dyes on #f0eee9 with the black table round the sheet (edge 10); blur 0.5 is the photograph. To use on another colour copy (arena-5329014, 5328957, 25919660): run the piece's measure/separate.py for paper and solids, then separate_cmy.py and masters.py dye on that scan (paths at their tops), and swap the masters and the ink hexes. What does not work, measured: red/cyan/black toner plates through copyGeneration (0.912 with area coverage, but the tints print orange-red), CMY toner specks (0.889: an area model turns the rose tint salmon), dyes without grain (0.840: detail 0.59). Content is borrowed: this scores the re-laying process on the reference's own plates; the artist's pencil signature is taken out of the plates (its grey, equal in all three dyes, removed in its box).",
+    "verified": "2026-11-09",
+    "metrics": { "overall": 0.944, "ink": 0.988, "cover": 0.971, "detail": 0.882, "scale": 0.956, "radial": 0.998, "layout": 0.999, "palette": 0.964, "fg": 0.923, "edges": 0.939, "orientation": 0.989, "colour": 0.925, "grain": 0.93, "region": 0.903 },
+    "rounds": 9,
+    "derivedFrom": null,
+    "capture": { "frames": "0" },
+    "comparer": "region map (day 3)"
+  }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "arena-999878",
+ "lane": "signal-glitch",
+ "bot": "signal-glitch-1",
+ "piece": "sketches/glitch-signal/999878-band-stairs",
+ "label": "time slices as data: one grey clip of rising soft bands read per strip at quantised delays (plateaus and staircase ramps that snap back), re-cut at five epochs",
+ "predicted": { "verdict": "close", "expected": 64 },
+ "reached": { "by_eye": 55, "compare": { "overall": 0.693, "region": 0.0, "edges": 0.848, "motion": 0.976, "colour": 0.895, "palette": 0.863, "grain": 0.649 } },
+ "rounds": 3,
+ "minutes": 65,
+ "searches": [
+  { "q": "soft blurred horizontal bands cut into vertical strips staircase", "found": ["shades/soft", "passes/copyGeneration", "templates/lambeaux-shreds", "systems/scatter", "passes/blur (none carries strips at their own delay)"] },
+  { "q": "strips play the same clip at their own delay time displacement", "found": ["generators/text", "templates/house-props", "templates/ring-wave (per-path lag, strokes only)", "nothing for time per strip"] },
+  { "q": "slices per column offset delay layer-slices", "found": ["passes/ssao", "passes/collage", "plugins/rule/perforate", "passes/paper", "nothing"] },
+  { "q": "slit-scan time per column", "found": ["templates/fan-score", "passes/scanlines", "systems/image (places and crops a layer as one piece, no per-strip offset or time)", "nothing"] },
+  { "q": "show passes/glitch", "found": ["passes/glitch: hashed row segments displaced per frame pair, not vertical strips with delays; not used"] }
+ ],
+ "reused": ["systems/shader", "passes/gradientMap", "passes/silver", "display flat"],
+ "made": { "templates": ["band-stairs"], "plugins": [], "notes": ["library/notes/passes/gradientMap.md"] },
+ "source": [],
+ "gaps": [
+  { "tag": "layer-slices", "need": "a layer (or footage with a history) cut into strips that each play at their own delay, as data; here the source is procedural so the delay lives inside the clip shader (strip() in band-stairs/bands.wgsl is the layout to lift into a plugin when footage or a second reference needs it)", "points": 4 },
+  { "tag": "event-transcription", "need": "the seams and the frames where each column cuts, read by a tool: the five epochs (frames 2, 16, 32, 37, 56) came from a hand-made per-column shift table", "points": 3 },
+  { "tag": "composition", "need": "the reference keeps a dark block left of centre for most of the loop; a hashed layout cannot place it (region 0.0)", "points": 6 }
+ ],
+ "what_helped": "Extracting the gif's 60 frames and a per-column vertical-shift table (frame to frame): it showed the clip rises 1-3 px a frame (faster after f40), that the gif loops seamlessly, and where the columns cut (clusters at f2-3, f15-17, f32-33, f37-38, f55-58). The trace's gradient_stops and a column profile gave the band shape (soft graded top, hard white bottom) and the olive in the dark bands. gradientMap with gamma 2.2 painted a grey clip exactly.",
+ "what_misled": "The verdict says the bands sink; they rise (trace dy -1, measured -1 to -3 px a frame). Its post line 'blur 1.2 vertical feel' cost round 1 its edges (hardness 0.41 vs 0.86): the reference's edges are hard, the softness is in the bands' graded tops. The trace's 15 'staves' are band edges, ignore. The reference's frames/ folder holds 2 frames only.",
+ "notes": "Round 1 0.613 (blur, too much white, small offsets), round 2 0.681 (no blur, periwinkle plateau, olive tail), round 3 0.693 (rise 160 px a loop, fewer steps per ramp, bands moved down so the top stays dark). By eye: the same process and palette with visible differences: our ramps are coarser and more regular, hairlines fewer, the blocks lack the reference's soft left sides, and the composition differs (region 0). Box overrun: most of the 65 minutes went to measuring the motion and the cuts before the first capture. One shell-guard refusal (a printf that wrote sketch.js: its text held a relative import path): skipped, the file was written with the Write tool."
+}

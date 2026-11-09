@@ -1,0 +1,29 @@
+{
+ "id": "arena-1965622",
+ "lane": "scan-relief",
+ "bot": "scan-relief-1",
+ "piece": "sketches/particle-matter/1965622-folded-walls",
+ "label": "a tiling's walls each as tall as the taller of its two cells, tops folded: crumpled paper tubes raymarched as data (system/raymarch)",
+ "predicted": { "verdict": "partly", "expected": 52 },
+ "reached": { "by_eye": 47, "compare": { "overall": 0.686, "region": 0.181 } },
+ "rounds": 8,
+ "minutes": 55,
+ "searches": [
+  { "q": "thin folded walls on a triangular lattice rising into mounds under a low sun", "found": ["templates/flow-lattice-cube", "templates/glossy-lattice-cube", "templates/bison-ridge", "templates/banded-wash"], "note": "nothing that extrudes a tiling" },
+  { "q": "raymarched distance field scene soft shadows ambient occlusion", "found": ["shades/soft", "passes/relief", "passes/ssao", "sdf/box", "templates/dither-ring"], "note": "sdfPass is in the foundation but no document system reaches it" },
+  { "q": "cell extrusion tiling edges height field walls", "found": ["fields/trailField", "fields/flowField", "templates/weave-field", "templates/lace-relief"], "note": "nothing" }
+ ],
+ "reused": ["lib/engine/sdf.js sdfPass (soft shadows, AO, the frame camera)", "passes/fxaa", "passes/display (aces)", "camera keys"],
+ "made": { "templates": ["folded-walls"], "plugins": ["system/raymarch"] },
+ "source": [
+  "reference: the eight mound clusters' places and sizes, read by eye off the picture (walls.wgsl, layout_at, in its pixels), projected from each ground point through the camera; the walls, heights, folds and light are the process"
+ ],
+ "gaps": [
+  { "tag": "cell-extrusion", "need": "now an inline scene (walls.wgsl: a tiling's walls by cell heights, 27 walls a flat loop); as a generator it would want other tilings (square, hex, Voronoi) and a height field from a layer", "points": 4 },
+  { "tag": "path-traced-light", "need": "the reference is a path-traced render: bright inter-reflected floors and deep contact shadows; sdfPass has one bounce of direct light, soft shadows and 5-tap AO", "points": 3 },
+  { "tag": "measured-layout", "need": "a mound field read off the picture (a depth or height estimate from shading) instead of eight blobs by eye", "points": 3 }
+ ],
+ "what_helped": "sdfPass (sdf-eye was the worked example) and the frame camera in WGSL (F.viewProj: the mound field placed in the picture's pixels). Two bounds made thin walls cheap and safe: the distance never exceeds the 3 x 3 block's edge, and above the tallest wall the march drops straight to it (15 ms at 500 x 640, 200 steps). Walls as tall as the taller of their two cells turned spiky cones into the reference's tubes.",
+ "what_misled": "The verdict's 'walls zigzag by a per-cell hash' and per-vertex heights: the look is cell extrusion (a height per cell, the wall takes the taller), with folded tops. My first light was too weak (inverse-square: a far sun needs intensity x distance squared, which the plugin now does for you), and taller base walls (0.45) put every floor in shadow (0.618). A mound mask from the picture's texture energy (measure/mounds.py) followed the perspective's scale, not the mounds: dropped for blobs by eye. 'layout' is a WGSL reserved word (a param named layout failed the capture).",
+ "notes": "Still image, captured at --frames 0. Round 8 (lattice turned 17 degrees, taller base) scored 0.618; the round-7 values were restored (turn 0 gives the identical render) and confirmed by one verification capture past the 8-round box, then the piece became a document drawn by system/raymarch and was captured once more (0.686: the same scene through the plugin); the plugin gate captured its example twice (the first example had no mounds). One shell-guard refusal: a grid image written through a relative path out of my folder; not retried. By eye: the right process and the clusters roughly where the reference has them; the ground between them is a clean lattice where the reference is busy with medium tubes, and the light is flatter than its path-traced render."
+}

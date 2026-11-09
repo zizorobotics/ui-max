@@ -811,9 +811,9 @@ def pixel_grid(frames, kmax=16, tiles=4):
                 regions.append({"rect": [x0, y0, x1, y1], "size": ft[0], "phase": ft[1], "share": _r(ft[2])})
     if fit and fit[3] >= 0.6:
         k, phase, share, score = fit
-    elif regions:                                         # no one grid fits the whole: the tiles' common size
-        sizes = np.bincount([r["size"] for r in regions])
-        k, phase, share, score = int(sizes.argmax()), None, None, None
+    elif len(regions) >= 3:                               # no one grid fits the whole: the tiles' common size, when at least
+        sizes = np.bincount([r["size"] for r in regions])   # three tiles show a grid (one or two is chance: a grainy blurred
+        k, phase, share, score = int(sizes.argmax()), None, None, None   # field read as a 2-px grid, arena-4000934)
     else:
         return {"size": 1, "phase": None, "share": _r(fit[2]) if fit else None, "score": _r(fit[3]) if fit else None, "regions": []}
     mixed = len({(r["size"], tuple(r["phase"])) for r in regions}) > 1

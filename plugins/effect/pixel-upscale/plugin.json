@@ -1,0 +1,37 @@
+{
+  "name": "effect/pixel-upscale",
+  "kind": "effect",
+  "summary": "Pixel art at a fractional scale shown the way it was posted: exported big and shrunk by the site's tent filter (or upscaled straight by a bicubic or bilinear resizer), each document pixel re-sampled from the art cells in display values at the art's own pitch per axis",
+  "vibe": [
+    "pixel craft",
+    "1-bit & stipple"
+  ],
+  "origin": "bot-made",
+  "by": "pixel-craft-1",
+  "since": "2026-11-09",
+  "for": "arena-4351174",
+  "status": "reviewed",
+  "params": {
+    "scale": [
+      2.734177,
+      2.733485
+    ],
+    "origin": [
+      0,
+      0
+    ],
+    "kernel": "export",
+    "radius": 1,
+    "a": -0.5,
+    "space": "display",
+    "mix": 1
+  },
+  "seeAlso": [
+    "systems/pixels",
+    "passes/pixelScale",
+    "passes/blit",
+    "passes/blur"
+  ],
+  "replaces": [],
+  "checked": "2026-11-09"
+}

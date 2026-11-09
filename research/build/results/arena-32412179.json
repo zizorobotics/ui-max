@@ -1,0 +1,32 @@
+{
+ "id": "arena-32412179",
+ "lane": "1-bit-stipple",
+ "bot": "1-bit-stipple-1",
+ "piece": "sketches/chrome-logo/32412179-snork",
+ "label": "the melting logo as a mass and its carve: silhouette runs in ink, then the 1 px fold slits cut back in paper",
+ "predicted": { "verdict": "now", "expected": 90 },
+ "reached": {
+  "by_eye": 100,
+  "compare": { "overall": 1.0, "region": 1.0, "pixel": 1.0, "edges": 1.0, "palette": 1.0 },
+  "pixels_differ": 0
+ },
+ "rounds": 2,
+ "minutes": 12,
+ "searches": [
+  { "q": "melting pixel logo letters one colour on black", "found": ["templates/letters-possessed", "templates/interference", "passes/onebit", "passes/amiga", "templates/kunst-tunnels"] },
+  { "q": "transcribed pixel art rows runs exact", "found": ["passes/pixelScale", "systems/pixels", "templates/house-props-doc", "templates/house-props"] },
+  { "q": "pixels sprite runs legend scale 2", "found": ["systems/pixels", "passes/pixelScale", "templates/house-props", "templates/house-props-doc"] },
+  { "q": "demoscene logo amiga", "found": ["passes/amiga", "templates/letters-possessed", "templates/possessed", "patterns/gradient", "templates/interference"] },
+  { "q": "list --vibe \"1-bit & stipple\"", "found": ["passes/onebit", "passes/pixelScale", "systems/scatter", "templates/dither-ring", "templates/lambeaux-scatter"] }
+ ],
+ "reused": ["templates/house-props-doc", "systems/pixels", "passes/onebit"],
+ "made": { "templates": ["snork-carve"], "plugins": [], "notes": [] },
+ "source": ["reference: the logo's art pixels transcribed with pixelgrid.py (2 px grid, phase 0,0; exactly two colours #000000 / #eeeeee), split by the piece's transcribe.py into silhouette and carve"],
+ "gaps": [
+  { "tag": "pixelgrid-to-doc", "need": "pixelgrid.py writing a ready pixels sprite (runs per row, merged rows) for a large irregular region; transcribe.py in the piece does it for a 1-bit grid, with the mass/carve split, and could move into the tool", "points": 0 },
+  { "tag": "fluent-letterforms", "need": "new words in this melting hand (remixes only): letters drawn as strokes into a layer and thresholded, then carved", "points": 0 }
+ ],
+ "what_helped": "pixelgrid.py read the grid at once (2 px, phase 0,0, two exact colours), so the transcription was exact on the first capture; its --json grid is all a converter needs. The house-props-doc template gave the whole frame (pixels system, onebit, tonemap none, dither 0).",
+ "what_misled": "Nothing misled. Two traps of my own, both caught before the template: hole filling as the 'silhouette' took the O's and R's counters as carve (8239 px, 42 % of the ink), so the silhouette is the ink closed by one art pixel only (carve 890 px); and onebit's ink is linear (an array), so #eeeeee is [0.855, 0.855, 0.855], which comes out at exactly 238.",
+ "notes": "A transcription, not a process score: the 100 is borrowed content (the source line says so). What is the engine's is the structure it is said in: the letters as solid masses and the slits as a carve in paper, which is how a Deluxe Paint artist cuts folds (a 1 px brush in the background colour through a filled shape) and what a remix would change. transcribe.py writes the piece's systems and, with --template, recipes/chrome-logo/snork-carve.json; the runs are written one art row per line (385 lines instead of 9,500)."
+}

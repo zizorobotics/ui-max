@@ -1,0 +1,27 @@
+{
+  "name": "474341-hundred-patterns",
+  "ref": "arena-474341",
+  "by": "flat-editorial-1",
+  "label": "a centre-line tracer with corner snapping: 37 tiles of line drawing redrawn by one pen from their own traced centre lines",
+  "source": ["reference: the centre lines of all 37 tiles, traced off the cover by trace.py (thinning and graph from tools/hand.py, chains pulled to the coverage centroid across each line, corners snapped to where the sides' lines meet) into tiles.path", "reference: the coverage of 264 thick knots (fan tips, acute junctions over 6 px wide) as blobs.png"],
+  "note": "flat editorial / process: one pen of one weight (3.0 px, miter joins) draws every tile's lines (37 square frames and their pattern rules) as exact-coverage strokes from traced centre lines, white; where lines merge into solid ink the drawing's own coverage fills the knot; the title and the name are glyphs on measured boxes (Arial stands in for the geometric grotesque); the ink is printed on an ultramarine pebble-grain board and scanned (stock.wgsl: the grain lit from one side and added in display values, ridges lifted more than hollows darken, the ink mixed over it by the pen's coverage). Refuses: blur, bloom, any tone in the ink but white.",
+  "width": 1487,
+  "height": 2048,
+  "fps": 1,
+  "loop": 1,
+  "seed": 7,
+  "images": { "blobs": "blobs.png" },
+  "background": "#000000",
+  "systems": {
+    "lines": { "type": "strokes", "svg": ["file:tiles.path"], "width": 3.0, "color": "#ffffff", "blend": "max", "cap": "round", "join": "miter", "into": "ink" },
+    "knots": { "type": "image", "src": "@blobs", "rect": [0, 0, 1487, 2048], "into": "ink", "note": "where lines merge into solid ink (fan tips, acute knots) the drawing's own coverage" },
+    "w1": { "type": "glyphs", "into": "ink", "text": "One", "font": "400 40px Arial", "box": [157.65, 894.59, 230.27, 924.28], "color": "#ffffff" },
+    "w2": { "type": "glyphs", "into": "ink", "text": "Hundred", "font": "400 40px Arial", "box": [242.8, 892.66, 391.25, 924.36], "color": "#ffffff" },
+    "w3": { "type": "glyphs", "into": "ink", "text": "Patterns", "font": "400 40px Arial", "box": [404.72, 894.78, 543.39, 925.31], "color": "#ffffff" },
+    "w4": { "type": "glyphs", "into": "ink", "text": "Ben", "font": "400 40px Arial", "box": [1175.74, 1121.75, 1239.26, 1151.31], "grow": 0.3, "color": "#ffffff" },
+    "w5": { "type": "glyphs", "into": "ink", "text": "Barry", "font": "400 40px Arial", "box": [1252.74, 1121.73, 1342.3, 1158.4], "grow": 0.3, "color": "#ffffff" },
+    "print": { "type": "shader", "fs": "file:stock.wgsl", "inputs": { "ink": "@ink" }, "blend": "opaque",
+      "params": { "stock": [0.071, 0.157, 0.667], "inkc": [0.965, 0.98, 0.972], "amp": 0.135, "hollow": 0.5, "scale": 3.4, "light": 135, "inkGrain": 0.2, "speck": 0.2, "seed": 3 } }
+  },
+  "display": { "flat": true }
+}

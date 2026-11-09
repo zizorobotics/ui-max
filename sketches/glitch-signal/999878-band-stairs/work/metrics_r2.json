@@ -1,0 +1,785 @@
+{
+  "overall": 0.6805561387976461,
+  "ink": {
+    "ref": 0.4396072030067444,
+    "ours": 0.41890183091163635,
+    "sim": 0.9529002892730346
+  },
+  "cover": {
+    "ref": 0.44385860000000005,
+    "ours": 0.46624059999999995,
+    "sim": 0.9519947426285915
+  },
+  "detail": {
+    "ref": 0.07579156756401062,
+    "ours": 0.11819203943014145,
+    "sim": 0.6412578032280081
+  },
+  "scale": {
+    "ref": 0.049489404627367735,
+    "ours": 0.05878537489176853,
+    "sim": 0.8418659355066481
+  },
+  "motion": {
+    "ref": 0.07471194118261337,
+    "ours": 0.09591910243034363,
+    "sim": 0.7789057579731745
+  },
+  "radial": {
+    "sim": 0.7404513915108396,
+    "centred": 0.072
+  },
+  "layout": {
+    "sim": 0.612904970659114,
+    "figure": 0.808
+  },
+  "palette": {
+    "dist": 0.07204879075288773,
+    "sim": 0.8559024184942245
+  },
+  "fg": {
+    "ref": 0.4520289333333333,
+    "ours": 0.47492740000000006,
+    "sim": 0.9517853325231042
+  },
+  "edges": {
+    "ref": 0.858,
+    "ours": 0.68,
+    "sim": 0.7694337349397591
+  },
+  "orientation": {
+    "ref": 0.711,
+    "ours": 0.673,
+    "sim": 0.8576375
+  },
+  "colour": {
+    "ref": 14,
+    "ours": 12,
+    "sim": 0.8834507042253521
+  },
+  "grain": {
+    "ref": 0.0208,
+    "ours": 0.0186,
+    "sim": 0.8942307692307692
+  },
+  "region": {
+    "grid": 8,
+    "de_mean": 0.1535,
+    "de_p90": 0.2762,
+    "sim": 0.0,
+    "worst": [
+      {
+        "cell": [
+          3,
+          7
+        ],
+        "rows": [
+          3,
+          4
+        ],
+        "cols": [
+          7,
+          7
+        ],
+        "where": "middle-right",
+        "de": 0.492,
+        "cells": 2,
+        "dL": -0.427,
+        "dC": -0.05,
+        "what": "ours darker"
+      },
+      {
+        "cell": [
+          3,
+          3
+        ],
+        "rows": [
+          3,
+          3
+        ],
+        "cols": [
+          3,
+          3
+        ],
+        "where": "middle-centre",
+        "de": 0.412,
+        "cells": 1,
+        "dL": -0.405,
+        "dC": -0.033,
+        "what": "ours darker"
+      },
+      {
+        "cell": [
+          2,
+          0
+        ],
+        "rows": [
+          2,
+          2
+        ],
+        "cols": [
+          0,
+          0
+        ],
+        "where": "top-left",
+        "de": 0.352,
+        "cells": 1,
+        "dL": 0.272,
+        "dC": -0.005,
+        "what": "ours lighter"
+      }
+    ],
+    "de": [
+      [
+        0.068,
+        0.153,
+        0.186,
+        0.217,
+        0.209,
+        0.162,
+        0.149,
+        0.202
+      ],
+      [
+        0.102,
+        0.115,
+        0.111,
+        0.161,
+        0.136,
+        0.114,
+        0.111,
+        0.252
+      ],
+      [
+        0.352,
+        0.107,
+        0.097,
+        0.122,
+        0.079,
+        0.071,
+        0.124,
+        0.179
+      ],
+      [
+        0.221,
+        0.08,
+        0.098,
+        0.412,
+        0.287,
+        0.155,
+        0.212,
+        0.492
+      ],
+      [
+        0.349,
+        0.081,
+        0.053,
+        0.184,
+        0.151,
+        0.051,
+        0.185,
+        0.377
+      ],
+      [
+        0.289,
+        0.129,
+        0.129,
+        0.077,
+        0.045,
+        0.069,
+        0.073,
+        0.092
+      ],
+      [
+        0.092,
+        0.158,
+        0.175,
+        0.17,
+        0.036,
+        0.045,
+        0.051,
+        0.184
+      ],
+      [
+        0.214,
+        0.148,
+        0.118,
+        0.122,
+        0.132,
+        0.077,
+        0.088,
+        0.149
+      ]
+    ]
+  },
+  "weights": {
+    "ink": 0.75,
+    "cover": 0.75,
+    "detail": 1,
+    "scale": 1,
+    "motion": 1,
+    "radial": 0.24,
+    "layout": 1.0,
+    "palette": 1,
+    "fg": 0.5,
+    "edges": 1.5,
+    "orientation": 1.5,
+    "colour": 1,
+    "grain": 1,
+    "region": 2.5
+  },
+  "measures": {
+    "ref": {
+      "edges": {
+        "hardness": 0.858,
+        "hist": [
+          0.021,
+          0.03,
+          0.145,
+          0.216,
+          0.588
+        ],
+        "width_px": 1.19,
+        "width_p90": 4.5,
+        "blur_px": 0.35,
+        "contrast": 0.892,
+        "edge_share": 0.0331,
+        "samples": 2634,
+        "soft_share": 0.051,
+        "ramp_share": 0.458
+      },
+      "orientation": {
+        "rose": [
+          0.2535,
+          0.0601,
+          0.0115,
+          0.0039,
+          0.0026,
+          0.0015,
+          0.0008,
+          0.0006,
+          0.0006,
+          0.0006,
+          0.0005,
+          0.0006,
+          0.0007,
+          0.0008,
+          0.0012,
+          0.0021,
+          0.0053,
+          0.0213,
+          0.3929,
+          0.0448,
+          0.0225,
+          0.0158,
+          0.0138,
+          0.0138,
+          0.009,
+          0.0088,
+          0.0072,
+          0.0075,
+          0.0106,
+          0.011,
+          0.0075,
+          0.0064,
+          0.0099,
+          0.0095,
+          0.013,
+          0.0279
+        ],
+        "bin_deg": 5,
+        "dominant": [
+          {
+            "angle": 90.6,
+            "share": 0.487
+          },
+          {
+            "angle": 0.4,
+            "share": 0.366
+          }
+        ],
+        "angle": 90.6,
+        "coherence": 0.831,
+        "linearity": 0.711,
+        "parallel": 0.161,
+        "radial": 0.0,
+        "tangential": 0.072,
+        "spiral": -0.021,
+        "centre": [
+          256.7,
+          256.2
+        ],
+        "centre_from": "foreground"
+      },
+      "palette_stats": {
+        "count": 14,
+        "label": "full",
+        "colours": [
+          {
+            "hex": "#f7eafc",
+            "share": 0.172,
+            "L": 0.953,
+            "C": 0.028
+          },
+          {
+            "hex": "#0e0002",
+            "share": 0.142,
+            "L": 0.107,
+            "C": 0.038
+          },
+          {
+            "hex": "#131104",
+            "share": 0.125,
+            "L": 0.18,
+            "C": 0.028
+          },
+          {
+            "hex": "#bcb2fc",
+            "share": 0.108,
+            "L": 0.798,
+            "C": 0.104
+          },
+          {
+            "hex": "#ddcefa",
+            "share": 0.091,
+            "L": 0.877,
+            "C": 0.062
+          },
+          {
+            "hex": "#150826",
+            "share": 0.063,
+            "L": 0.175,
+            "C": 0.058
+          },
+          {
+            "hex": "#9590fd",
+            "share": 0.06,
+            "L": 0.699,
+            "C": 0.159
+          },
+          {
+            "hex": "#28301b",
+            "share": 0.06,
+            "L": 0.297,
+            "C": 0.037
+          },
+          {
+            "hex": "#6568e8",
+            "share": 0.043,
+            "L": 0.574,
+            "C": 0.189
+          },
+          {
+            "hex": "#1e136e",
+            "share": 0.032,
+            "L": 0.282,
+            "C": 0.144
+          },
+          {
+            "hex": "#3b424f",
+            "share": 0.031,
+            "L": 0.382,
+            "C": 0.031
+          },
+          {
+            "hex": "#4d52a6",
+            "share": 0.026,
+            "L": 0.476,
+            "C": 0.125
+          }
+        ],
+        "ends": null,
+        "two_tone": 0.313,
+        "exact_colours": null,
+        "chroma_mean": 0.071,
+        "chroma_median": 0.0487,
+        "chroma_p95": 0.1818,
+        "colourfulness": 57.5,
+        "flatness": 0.629,
+        "lightness": {
+          "mean": 0.512,
+          "p5": 0.109,
+          "p95": 0.969
+        }
+      },
+      "strokes": {
+        "line_likeness": 0.0,
+        "ink_share": 0.4458,
+        "polarity": "light on dark",
+        "dots": 385,
+        "shading": 0.14,
+        "levels": [
+          0.059,
+          0.955
+        ],
+        "length": 9585.0,
+        "density": 38.342,
+        "endpoints": 276,
+        "junctions": 244,
+        "strokes": 353,
+        "width": {
+          "median": 24.19,
+          "p10": 7.74,
+          "p90": 32.74
+        },
+        "width_var": 1.03,
+        "curvature": {
+          "turn_deg_per_px": 0.05,
+          "turn_p90": 0.99,
+          "straight_share": 0.821,
+          "wobble": 0.68
+        },
+        "elongation": 2.47,
+        "aspect": 2.9,
+        "samples": 3977
+      },
+      "grain": {
+        "amplitude": 0.0208,
+        "size_px": 1.0,
+        "flat_share": 0.4
+      },
+      "pixel_grid": {
+        "size": 1,
+        "phase": null,
+        "share": 0.072,
+        "score": 0.01,
+        "regions": []
+      },
+      "screen": null,
+      "gradient_stops": [
+        [
+          0.045,
+          "#120a16"
+        ],
+        [
+          0.191,
+          "#292e58"
+        ],
+        [
+          0.315,
+          "#434997"
+        ],
+        [
+          0.439,
+          "#5d62dd"
+        ],
+        [
+          0.567,
+          "#8583fb"
+        ],
+        [
+          0.698,
+          "#b1a9fc"
+        ],
+        [
+          0.821,
+          "#d9cafa"
+        ],
+        [
+          0.935,
+          "#f7ebfc"
+        ]
+      ],
+      "convergence": null,
+      "fg": 0.4520289333333333,
+      "motion_type": {
+        "label": "translate",
+        "change": 0.0821,
+        "rot_deg_per_frame": -0.06,
+        "rot_consistency": 0.0,
+        "shift_px_per_frame": [
+          0.0,
+          -1.0
+        ],
+        "shift_consistency": 0.65,
+        "lag2_ratio": 1.37,
+        "pulse_amp": 0.071,
+        "pulse_smooth": 0.2,
+        "pulse_reversals": 11,
+        "breathe": 0.37,
+        "flow_px": 3.16,
+        "frame_step": 1.0,
+        "frame_gap": 1
+      }
+    },
+    "ours": {
+      "edges": {
+        "hardness": 0.68,
+        "hist": [
+          0.015,
+          0.212,
+          0.214,
+          0.193,
+          0.366
+        ],
+        "width_px": 1.66,
+        "width_p90": 9.77,
+        "blur_px": 0.57,
+        "contrast": 0.901,
+        "edge_share": 0.0249,
+        "samples": 2903,
+        "soft_share": 0.227,
+        "ramp_share": 0.391
+      },
+      "orientation": {
+        "rose": [
+          0.4612,
+          0.0421,
+          0.0134,
+          0.0065,
+          0.0043,
+          0.0034,
+          0.0029,
+          0.0026,
+          0.0025,
+          0.0024,
+          0.0023,
+          0.0023,
+          0.0026,
+          0.0031,
+          0.004,
+          0.0058,
+          0.0101,
+          0.0318,
+          0.1652,
+          0.0495,
+          0.0295,
+          0.0227,
+          0.0182,
+          0.0125,
+          0.009,
+          0.0054,
+          0.004,
+          0.0033,
+          0.0031,
+          0.0032,
+          0.0034,
+          0.0038,
+          0.0047,
+          0.0066,
+          0.0127,
+          0.04
+        ],
+        "bin_deg": 5,
+        "dominant": [
+          {
+            "angle": 0.0,
+            "share": 0.569
+          },
+          {
+            "angle": 91.0,
+            "share": 0.286
+          }
+        ],
+        "angle": 0.0,
+        "coherence": 0.653,
+        "linearity": 0.673,
+        "parallel": 0.256,
+        "radial": 0.0,
+        "tangential": 0.065,
+        "spiral": -0.003,
+        "centre": [
+          249.5,
+          249.5
+        ],
+        "centre_from": "image"
+      },
+      "palette_stats": {
+        "count": 12,
+        "label": "full",
+        "colours": [
+          {
+            "hex": "#070101",
+            "share": 0.328,
+            "L": 0.085,
+            "C": 0.027
+          },
+          {
+            "hex": "#f8eafe",
+            "share": 0.173,
+            "L": 0.954,
+            "C": 0.031
+          },
+          {
+            "hex": "#151a0f",
+            "share": 0.117,
+            "L": 0.209,
+            "C": 0.022
+          },
+          {
+            "hex": "#bcb3fd",
+            "share": 0.099,
+            "L": 0.801,
+            "C": 0.103
+          },
+          {
+            "hex": "#9e97fb",
+            "share": 0.093,
+            "L": 0.724,
+            "C": 0.143
+          },
+          {
+            "hex": "#dacefe",
+            "share": 0.076,
+            "L": 0.877,
+            "C": 0.067
+          },
+          {
+            "hex": "#7671f1",
+            "share": 0.023,
+            "L": 0.615,
+            "C": 0.189
+          },
+          {
+            "hex": "#303495",
+            "share": 0.016,
+            "L": 0.387,
+            "C": 0.154
+          },
+          {
+            "hex": "#5e5f63",
+            "share": 0.015,
+            "L": 0.487,
+            "C": 0.005
+          },
+          {
+            "hex": "#252b4c",
+            "share": 0.012,
+            "L": 0.302,
+            "C": 0.059
+          },
+          {
+            "hex": "#4647df",
+            "share": 0.011,
+            "L": 0.492,
+            "C": 0.223
+          },
+          {
+            "hex": "#3e5d0d",
+            "share": 0.011,
+            "L": 0.444,
+            "C": 0.106
+          }
+        ],
+        "ends": null,
+        "two_tone": 0.5,
+        "exact_colours": null,
+        "chroma_mean": 0.0605,
+        "chroma_median": 0.0314,
+        "chroma_p95": 0.1654,
+        "colourfulness": 53.0,
+        "flatness": 0.77,
+        "lightness": {
+          "mean": 0.485,
+          "p5": 0.078,
+          "p95": 0.977
+        }
+      },
+      "strokes": {
+        "line_likeness": 0.0,
+        "ink_share": 0.4785,
+        "polarity": "light on dark",
+        "dots": 1967,
+        "shading": 0.158,
+        "levels": [
+          0.059,
+          0.955
+        ],
+        "length": 9721.0,
+        "density": 38.885,
+        "endpoints": 403,
+        "junctions": 442,
+        "strokes": 496,
+        "width": {
+          "median": 24.7,
+          "p10": 11.19,
+          "p90": 32.61
+        },
+        "width_var": 0.87,
+        "curvature": {
+          "turn_deg_per_px": 0.05,
+          "turn_p90": 1.1,
+          "straight_share": 0.8,
+          "wobble": 0.66
+        },
+        "elongation": 2.46,
+        "aspect": 2.0,
+        "samples": 3945
+      },
+      "grain": {
+        "amplitude": 0.0186,
+        "size_px": 1.0,
+        "flat_share": 0.4
+      },
+      "pixel_grid": {
+        "size": 1,
+        "phase": null,
+        "share": 0.09,
+        "score": 0.007,
+        "regions": []
+      },
+      "screen": null,
+      "gradient_stops": [
+        [
+          0.029,
+          "#0b0905"
+        ],
+        [
+          0.175,
+          "#36254e"
+        ],
+        [
+          0.326,
+          "#455088"
+        ],
+        [
+          0.422,
+          "#6064b9"
+        ],
+        [
+          0.56,
+          "#8782f2"
+        ],
+        [
+          0.674,
+          "#aaa2fc"
+        ],
+        [
+          0.782,
+          "#cac1fe"
+        ],
+        [
+          0.926,
+          "#f6e7ff"
+        ]
+      ],
+      "convergence": null,
+      "fg": 0.47492740000000006,
+      "motion_type": {
+        "label": "translate",
+        "change": 0.0918,
+        "rot_deg_per_frame": -0.1,
+        "rot_consistency": 0.0,
+        "shift_px_per_frame": [
+          0.0,
+          -2.0
+        ],
+        "shift_consistency": 1.0,
+        "lag2_ratio": 1.44,
+        "pulse_amp": 0.07,
+        "pulse_smooth": 0.55,
+        "pulse_reversals": 5,
+        "breathe": 0.1,
+        "flow_px": 5.61,
+        "frame_step": 1.0,
+        "frame_gap": 1
+      }
+    }
+  },
+  "deltas": [
+    "middle-right (rows 3\u20134, col 7 of 8\u00d78) \u0394E up to 0.49, ours darker: shape or placement differs here; compare the frames there",
+    "middle-centre (row 3, col 3 of 8\u00d78) \u0394E up to 0.41, ours darker: shape or placement differs here; compare the frames there",
+    "top-left (row 2, col 0 of 8\u00d78) \u0394E up to 0.35, ours lighter: shape or placement differs here; compare the frames there",
+    "ours softer (0.68 vs 0.86, edges 1.7 vs 1.2 px) \u2192 less blur/bloom, threshold or onebit"
+  ]
+}

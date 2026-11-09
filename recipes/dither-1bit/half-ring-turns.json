@@ -1,0 +1,84 @@
+{
+ "name": "half-ring-turns",
+ "width": 500,
+ "height": 500,
+ "fps": 14.2857,
+ "loop": 150,
+ "seed": 1,
+ "label": "ring i turns i + 1 times a loop under one sine ease (one rotate formula), and a gif-palette snap: the export's 16 greys crush the antialiasing",
+ "params": {
+  "weight": { "value": 13.96, "min": 1, "max": 15, "step": 0.01 },
+  "turns": { "value": 1, "min": 0, "max": 3, "step": 0.01 },
+  "snap": { "value": 1, "min": 0, "max": 1, "step": 0.01 },
+  "seam": { "value": 0.531, "min": 0, "max": 3, "step": 0.01 }
+ },
+ "background": "#ffffff",
+ "systems": {
+  "rings": {
+   "type": "strokes",
+   "generate": [
+    {
+     "shape": "rings",
+     "tolerance": 0.01,
+     "center": [250.5, 250.5],
+     "radii": [7.637, 22.75, 37.957, 53.049, 68.277, 83.379, 98.502, 113.637, 128.782, 143.95, 159.147, 174.28, 189.405, 204.557, 219.764, 234.872]
+    }
+   ],
+   "per": {
+    "r": [7.637, 22.75, 37.957, 53.049, 68.277, 83.379, 98.502, 113.637, 128.782, 143.95, 159.147, 174.28, 189.405, 204.557, 219.764, 234.872]
+   },
+   "each": {
+    "trim": ["=0.5 + seam / (TAU * r)", "=1 - seam / (TAU * r)"],
+    "rotate": "=-360 * turns * (i + 1) * (1 - cos(PI * phase)) / 2"
+   },
+   "width": "$weight",
+   "cap": "butt",
+   "color": "#000000",
+   "blend": "alpha",
+   "gamma": "srgb",
+   "into": "ink"
+  },
+  "gif": {
+   "type": "shader",
+   "fs": "file:half-ring-turns/gif.wgsl",
+   "inputs": { "ink": "@ink" },
+   "params": { "snap": "$snap" },
+   "blend": "opaque"
+  }
+ },
+ "display": { "flat": true, "dither": 0 },
+ "derivedFrom": { "name": "ring-wave", "edits": [] },
+ "note": "op & warp / process: sixteen half rings on one centre, the black half of ring i (innermost 0) turning i + 1 whole turns counter-clockwise per loop under one sine ease (1 - cos(pi phase)) / 2, so every half lies on the top at the loop's start and end, odd and even rings stand opposite at mid-loop, and between they fan into a broken target. One strokes system into a layer, then the gif's export as one shader system that snaps display values to the gif's 16 greys. Refuses: grain, blur, tremor, any tone the gif's palette lacks.",
+ "recipe": {
+  "family": "dither-1bit",
+  "vibe": ["op & warp", "flat editorial"],
+  "origin": "bot-made",
+  "by": "op-warp-1",
+  "reference": "arena-1160619",
+  "note": "Concentric half rings that fan into a broken target and close again, as ONE strokes system and one formula (ring-wave's pattern with a rotate instead of a sway). Ring i (innermost 0) turns i + 1 whole turns counter-clockwise per loop under one shared sine ease: \"rotate\": \"=-360 * turns * (i + 1) * (1 - cos(PI * phase)) / 2\", measured on the gif's own 150 frames within 0.1 deg for every ring (the motion is not linear: a linear fit is 1.216x off, which is 12 / pi^2, the sine ease's signature). Half rings: a rings generator with trim [0.5, 1] (the top half; a closed circle starts at 3 o'clock and runs clockwise), butt caps, and \"tolerance\": 0.01 on the generator: at the default 0.25 px sagitta the polygon's chords tilt the butt ends by up to 2.6 deg and pull the edges in. The 1 px white seam along the diameter is each half trimmed by seam / (2 pi r) at both ends (a per table of radii; a radial trim fits the reference as well as a chord cut). Centre (250.5, 250.5), radii, pen 13.96 px and seam 0.53 px were fitted pixel by pixel with a CPU model of the drawing (sketches/dither-1bit/1160619-half-rings/measure/model.py: coverage by 4x4 samples, display-space alpha, the gif's palette; coordinate descent on the share of pixels off by more than 64 levels): 0.3 % of pixels differ. Finishing: the gif's export is the second half of the look. Its palette is 16 greys, all dark but white (0..86 and 255), so an antialiased edge pixel lighter than 170 turns white and one between 86 and 170 turns 86: the edges harden and the gaps between bands stay white. The strokes go into a layer with gamma srgb and gif.wgsl snaps each display value to that list (edges 0.89 -> 0.95, strokes 0.84 -> 0.96, colour 0.91 -> 1.0). For any gif with a few exact colours: read them off every frame (a histogram of all frames, not a k-means palette) and snap to them in display values. Capture limit: the gif is 150 frames, a capture at most 120, so compare.py sees frames 0-119 against the whole loop: its region (0.81), palette and strokes numbers compare different moments (palette and strokes read the middle frame of each sequence, 60 against 75); against the same 120 frames the mean images differ by 0.003 per pixel. By eye a facsimile (97).",
+  "verified": "2026-11-08",
+  "eye": 97,
+  "rounds": 4,
+  "derivedFrom": "ring-wave",
+  "capture": { "frames": "0:120" },
+  "metrics": {
+   "overall": 0.942,
+   "ink": 0.999,
+   "cover": 1.0,
+   "detail": 0.988,
+   "scale": 0.983,
+   "motion": 0.878,
+   "radial": 1.0,
+   "layout": 0.988,
+   "palette": 0.908,
+   "fg": 1.0,
+   "edges": 0.968,
+   "orientation": 0.973,
+   "colour": 1.0,
+   "strokes": 0.855,
+   "grain": 1.0,
+   "region": 0.814
+  },
+  "metricsNote": "frames 0-119 of 150 (the 120-frame cap): region, palette and strokes compare different moments; same-window mean images differ by 0.003 per pixel, 0.3 % of pixels off by > 64 levels per frame"
+ }
+}

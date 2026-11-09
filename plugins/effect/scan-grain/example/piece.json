@@ -1,0 +1,15 @@
+{
+  "name": "scan-grain-example",
+  "note": "effect/scan-grain over a soft colour field: three feathered masses on red, scanned with a fresh grain every frame (the look of arena-4000934).",
+  "width": 480, "height": 270, "fps": 12.5, "loop": 30, "seed": 3,
+  "background": "#d93e40",
+  "plugins": ["effect/scan-grain"],
+  "systems": {
+    "field": { "type": "shape", "shapes": [
+      { "shape": "ellipse", "at": [140, 70], "r": [220, 80], "rotate": -10, "feather": 100, "fill": "#843483" },
+      { "shape": "ellipse", "at": [300, 0], "r": [220, 90], "feather": 100, "fill": "#072689" },
+      { "shape": "ellipse", "at": { "driver": "lfo", "base": [500, 20], "amp": [0, 20] }, "r": [190, 80], "rotate": -26, "feather": 80, "fill": "#5f8c65" } ] }
+  },
+  "post": [["scanGrain", { "amount": 0.03, "mono": 0.84, "soft": 0.15, "block": 0.3, "dark": 0.45 }]],
+  "display": { "flat": true }
+}

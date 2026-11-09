@@ -72,3 +72,7 @@ Every channel vetted is logged with its verdict in `collection/arena/_discovery.
    `python tools/analyze.py arena-<id>` → trace.json · `node tools/capture.mjs sketches/<family>/<piece>` →
    renders · `python tools/compare.py <piece>` → compare.png · `node tools/compress.mjs <piece>` → dist/.
    Tests: `npm test` (CPU) and `npm run test:gpu` (on the GPU).
+7. See the collection as an app: `app.cmd` (or `node tools/app.mjs`) opens a window of its own with the
+   Calibration Set (the authentic pieces: the 13 family rows, the bonus pack, then everything else) and,
+   one click over, the Digitised Set: the same slots showing each piece's best code version so far, its score
+   and the key of its code. `node tools/app.mjs build` refreshes it after new pieces land.

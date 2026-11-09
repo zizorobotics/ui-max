@@ -1,5 +1,5 @@
 {
- "built": "2026-11-08T08:49:19.194Z",
+ "built": "2026-11-09T13:01:12.198Z",
  "vibes": [
   "noir line",
   "paper & ink",
@@ -34,9 +34,9 @@
  ],
  "counts": {
   "atoms": 170,
-  "templates": 41,
-  "plugins": 4,
-  "bot-made": 9
+  "templates": 62,
+  "plugins": 12,
+  "bot-made": 38
  },
  "entries": [
   {
@@ -2214,16 +2214,27 @@
     "dust & smoke",
     "chrome & bevel",
     "flat editorial",
-    "noir line",
+    "op & warp",
+    "paper & ink",
     "colour bloom",
-    "paper & ink"
+    "scan & relief",
+    "pixel craft",
+    "signal & glitch",
+    "noir line",
+    "type as matter",
+    "toner & grit"
    ],
    "vibesFrom": "curated + usage",
    "importance": "common",
    "importanceFrom": "curated",
    "when": "A box with full edge sizes and optional round for morph: the smoke recipes blend sphere to box.",
-   "uses": 11,
+   "uses": 31,
    "usedBy": [
+    {
+     "name": "scan-clip",
+     "kind": "template",
+     "file": "recipes/chroma-field/scan-clip.json"
+    },
     {
      "name": "letters-possessed",
      "kind": "template",
@@ -2235,9 +2246,24 @@
      "file": "recipes/chrome-logo/possessed.json"
     },
     {
+     "name": "shard-ring",
+     "kind": "template",
+     "file": "recipes/chrome-logo/shard-ring.json"
+    },
+    {
      "name": "kunst-tunnels",
      "kind": "template",
      "file": "recipes/editorial-poster/kunst-tunnels.json"
+    },
+    {
+     "name": "stamp-tube",
+     "kind": "template",
+     "file": "recipes/fourth-wall/stamp-tube.json"
+    },
+    {
+     "name": "tower-screen",
+     "kind": "template",
+     "file": "recipes/glitch-signal/tower-screen.json"
     },
     {
      "name": "strand-ring",
@@ -2245,9 +2271,34 @@
      "file": "recipes/particle-matter/strand-ring.json"
     },
     {
+     "name": "cafe-wall-figure",
+     "kind": "template",
+     "file": "recipes/score-diagram/cafe-wall-figure.json"
+    },
+    {
      "name": "figure-screenshot",
      "kind": "template",
      "file": "recipes/score-diagram/figure-screenshot.json"
+    },
+    {
+     "name": "line-printer-map",
+     "kind": "template",
+     "file": "recipes/type-ascii/line-printer-map.json"
+    },
+    {
+     "name": "banded-wash",
+     "kind": "template",
+     "file": "recipes/xerox-print/banded-wash.json"
+    },
+    {
+     "name": "thread-on-copy",
+     "kind": "template",
+     "file": "recipes/xerox-print/thread-on-copy.json"
+    },
+    {
+     "name": "palm-riso",
+     "kind": "template",
+     "file": "recipes/zine-flyer/palm-riso.json"
     },
     {
      "name": "chrome-bevel-32412052",
@@ -2260,6 +2311,16 @@
      "file": "sketches/calibration/flat-editorial-174106/piece.json"
     },
     {
+     "name": "4000934-rhum-scan",
+     "kind": "piece",
+     "file": "sketches/chroma-field/4000934-rhum-scan/piece.json"
+    },
+    {
+     "name": "32412198-shard-ring",
+     "kind": "piece",
+     "file": "sketches/chrome-logo/32412198-shard-ring/piece.json"
+    },
+    {
      "name": "letters-possessed",
      "kind": "piece",
      "file": "sketches/demo/letters-possessed/piece.json"
@@ -2270,6 +2331,16 @@
      "file": "sketches/demo/systems-shapes/piece.json"
     },
     {
+     "name": "35125526-stamp-tube",
+     "kind": "piece",
+     "file": "sketches/fourth-wall/35125526-stamp-tube/piece.json"
+    },
+    {
+     "name": "6319988-tower-screen",
+     "kind": "piece",
+     "file": "sketches/glitch-signal/6319988-tower-screen/piece.json"
+    },
+    {
      "name": "14255254-strand-ring",
      "kind": "piece",
      "file": "sketches/particle-matter/14255254-strand-ring/piece.json"
@@ -2278,14 +2349,55 @@
      "name": "1205181-nested-scales",
      "kind": "piece",
      "file": "sketches/score-diagram/1205181-nested-scales/piece.json"
+    },
+    {
+     "name": "1205215-cafe-wall-figure",
+     "kind": "piece",
+     "file": "sketches/score-diagram/1205215-cafe-wall-figure/piece.json"
+    },
+    {
+     "name": "1092219-line-printer-map",
+     "kind": "piece",
+     "file": "sketches/type-ascii/1092219-line-printer-map/piece.json"
+    },
+    {
+     "name": "9600294-ribbon-text",
+     "kind": "piece",
+     "file": "sketches/type-ascii/9600294-ribbon-text/piece.json"
+    },
+    {
+     "name": "1240484-gratitude",
+     "kind": "piece",
+     "file": "sketches/xerox-print/1240484-gratitude/piece.json"
+    },
+    {
+     "name": "3923764-via-crucis",
+     "kind": "piece",
+     "file": "sketches/xerox-print/3923764-via-crucis/piece.json"
+    },
+    {
+     "name": "1489014-palm-riso",
+     "kind": "piece",
+     "file": "sketches/zine-flyer/1489014-palm-riso/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/system/stamp/example/piece.json"
     }
    ],
    "usageVibes": {
-    "chrome & bevel": 3,
-    "flat editorial": 1,
+    "colour bloom": 2,
+    "chrome & bevel": 4,
+    "pixel craft": 1,
+    "flat editorial": 4,
+    "op & warp": 3,
+    "signal & glitch": 1,
     "noir line": 1,
-    "colour bloom": 1,
-    "paper & ink": 1
+    "paper & ink": 3,
+    "type as matter": 1,
+    "scan & relief": 2,
+    "toner & grit": 1
    },
    "notes": null
   },
@@ -2328,21 +2440,36 @@
    "line": 83,
    "vibes": [
     "dust & smoke",
-    "op & warp"
+    "op & warp",
+    "scan & relief",
+    "toner & grit"
    ],
-   "vibesFrom": "curated",
+   "vibesFrom": "curated + usage",
    "importance": "niche",
    "importanceFrom": "curated",
    "when": "A capsule (radius, height) for morph: pills and rods of dust.",
-   "uses": 1,
+   "uses": 3,
    "usedBy": [
+    {
+     "name": "thread-on-copy",
+     "kind": "template",
+     "file": "recipes/xerox-print/thread-on-copy.json"
+    },
     {
      "name": "systems-shapes",
      "kind": "piece",
      "file": "sketches/demo/systems-shapes/piece.json"
+    },
+    {
+     "name": "3923764-via-crucis",
+     "kind": "piece",
+     "file": "sketches/xerox-print/3923764-via-crucis/piece.json"
     }
    ],
-   "usageVibes": {},
+   "usageVibes": {
+    "scan & relief": 1,
+    "toner & grit": 1
+   },
    "notes": null
   },
   {
@@ -3956,14 +4083,20 @@
    "line": 339,
    "vibes": [
     "noir line",
-    "op & warp"
+    "op & warp",
+    "flat editorial"
    ],
    "vibesFrom": "curated + usage",
    "importance": "core",
    "importanceFrom": "curated",
    "when": "Concentric circles by count or by measured radii: the ring-wave recipe is one rings item and a formula.",
-   "uses": 3,
+   "uses": 5,
    "usedBy": [
+    {
+     "name": "half-ring-turns",
+     "kind": "template",
+     "file": "recipes/dither-1bit/half-ring-turns.json"
+    },
     {
      "name": "ring-wave",
      "kind": "template",
@@ -3975,15 +4108,22 @@
      "file": "sketches/demo/strokes-ring-wave/piece.json"
     },
     {
+     "name": "1160619-half-rings",
+     "kind": "piece",
+     "file": "sketches/dither-1bit/1160619-half-rings/piece.json"
+    },
+    {
      "name": "841677-ring-wave",
      "kind": "piece",
      "file": "sketches/line-geometry/841677-ring-wave/piece.json"
     }
    ],
    "usageVibes": {
+    "op & warp": 1,
+    "flat editorial": 1,
     "noir line": 3
    },
-   "notes": null
+   "notes": "# rings: half rings, butt ends and the flattening tolerance (op-warp-1, 2026-11-08)\n\nHalf rings (or any arc of a ring) from the `rings` generator: each circle is a closed path that starts at 3 o'clock and\nruns clockwise on screen, so `\"each\": { \"trim\": [0.5, 1] }` is the top half and `[0, 0.5]` the bottom; `rotate` turns\nevery path about the generator's `center` (deg, clockwise). `recipes/dither-1bit/half-ring-turns.json` is the worked case:\nsixteen half rings, ring i turning i + 1 times a loop under one ease, one formula.\n\nTwo things that cost rounds:\n1. **Set `\"tolerance\": 0.01` on the generator item when the ends show.** Circles are flattened to a polygon whose chords\n   stray up to `tolerance` px (default 0.25) from the circle. A butt cap is cut square to the last chord, not to the\n   radius, so at r ~ 220 px the end leans by up to 2.6 deg (half a pixel across a 14 px band), and the edges between\n   vertices sit up to 0.25 px inside the radius. At 0.01 px a 235 px circle has ~340 chords and draws in 0.02 ms.\n2. **A seam along the diameter is a trim, not a gap in the drawing.** When the halves of a reference stop short of the\n   diameter (a white seam), trim each end by the seam's arc length: `\"trim\": [\"=0.5 + seam / (TAU * r)\", \"=1 - seam /\n   (TAU * r)\"]` with the radii in a `per` table as `r`. A radial trim matched the reference as well as a chord cut did.\n\nMeasuring the geometry: 0.5 crossings of a palette-quantised gif are biased by up to half a pixel. Fitting a CPU model of\nthe drawing to the frames pixel by pixel (coverage by sub-samples, display-space alpha, the gif's palette; coordinate\ndescent on the share of pixels off by more than 64) found centre, radii, pen and seam to 0.06 px in a minute\n(`sketches/dither-1bit/1160619-half-rings/measure/model.py`).\n"
   },
   {
    "id": "generators/rays",
@@ -4260,18 +4400,32 @@
     "paper & ink",
     "type as matter",
     "chrome & bevel",
-    "dust & smoke"
+    "pixel craft",
+    "dust & smoke",
+    "op & warp",
+    "scan & relief",
+    "toner & grit"
    ],
    "vibesFrom": "curated + usage",
    "importance": "core",
    "importanceFrom": "curated",
    "when": "Lettering written with a pen, never a font: titles, labels, dynamics, or a captured hand; ink can feed text3d.",
-   "uses": 14,
+   "uses": 20,
    "usedBy": [
+    {
+     "name": "shard-ring",
+     "kind": "template",
+     "file": "recipes/chrome-logo/shard-ring.json"
+    },
     {
      "name": "glitter-lanes",
      "kind": "template",
      "file": "recipes/particle-matter/glitter-lanes.json"
+    },
+    {
+     "name": "cafe-wall-figure",
+     "kind": "template",
+     "file": "recipes/score-diagram/cafe-wall-figure.json"
     },
     {
      "name": "fan-written",
@@ -4287,6 +4441,16 @@
      "name": "taste-rings-hands",
      "kind": "template",
      "file": "recipes/score-diagram/taste-rings-hands.json"
+    },
+    {
+     "name": "thread-on-copy",
+     "kind": "template",
+     "file": "recipes/xerox-print/thread-on-copy.json"
+    },
+    {
+     "name": "32412198-shard-ring",
+     "kind": "piece",
+     "file": "sketches/chrome-logo/32412198-shard-ring/piece.json"
     },
     {
      "name": "strokes-hand-taste",
@@ -4329,6 +4493,11 @@
      "file": "sketches/particle-matter/19237636-glitter-stream/piece.json"
     },
     {
+     "name": "1205215-cafe-wall-figure",
+     "kind": "piece",
+     "file": "sketches/score-diagram/1205215-cafe-wall-figure/piece.json"
+    },
+    {
      "name": "1417254-hull-diagram",
      "kind": "code",
      "file": "sketches/score-diagram/1417254-hull-diagram/sketch.js"
@@ -4337,13 +4506,23 @@
      "name": "6854185-disney-chart",
      "kind": "piece",
      "file": "sketches/score-diagram/6854185-disney-chart/piece.json"
+    },
+    {
+     "name": "3923764-via-crucis",
+     "kind": "piece",
+     "file": "sketches/xerox-print/3923764-via-crucis/piece.json"
     }
    ],
    "usageVibes": {
+    "chrome & bevel": 1,
+    "pixel craft": 1,
     "dust & smoke": 1,
-    "paper & ink": 3
+    "op & warp": 1,
+    "paper & ink": 4,
+    "scan & relief": 1,
+    "toner & grit": 1
    },
-   "notes": "# text: many turned labels, and a captured hand's broken letters (paper-ink-1, 2026-11-08)\n\nTwo tricks from arena-6854185 (the 1957 Disney chart: 47 phrases lettered along arrows at every angle).\n\n1. **Measuring turned phrases fast.** `sketches/score-diagram/6854185-disney-chart/measure.py` reads `phrases.json`\n   (`{ \"text\", \"from\": [x, y], \"to\": [x, y] }`, the run's first and last letter read off a gridded crop by eye, a few px is\n   enough) and snaps each phrase to the lettering marks (ink components under 15 px) in a corridor along from → to: their\n   principal axis gives the `angle`, their corners projected on it give the **unturned** box centred where the phrase sits,\n   exactly what a `text` item takes with `box` + `angle`. 47 phrases took ~5 minutes; a numbered sheet shows every box.\n   Keep the box height fixed at the hand's cap + pen (12.4 px here) and the measured length: marks from crossing arrows\n   inflate the measured height. Set `from` → `to` in reading order (a label read bottom to top runs from the bottom).\n2. **A captured hand with broken letters.** `hands/tests/disney-chart.json` writes F as L, V as C, I and J as specks, K and\n   L as fragments, N as H under a heavy pen, and '.' / '-' as raised dashes. Copy the hand into the piece and delete those\n   entries from `letters`: the base style, set to the hand's own lines, writes them, and the rest stays the writer's\n   (`build.py` there does it). Title lettering at 18-27 px cap wants pen 2.6-3.3 (4.2 for the bold TV); heavier closes the\n   counters of A and R.\n\nArrowheads on traced lines: the ink that survives a 3 × 3 erosion of a 2 px pen is mostly heads, but thick letter parts\nsurvive too; drop blobs inside any phrase box before laying heads (round 8 of that piece laid false heads along\nFEEDS RECORD… and PUBLICIZES…).\n"
+   "notes": "# text: many turned labels, and a captured hand's broken letters (paper-ink-1, 2026-11-08)\n\nTwo tricks from arena-6854185 (the 1957 Disney chart: 47 phrases lettered along arrows at every angle).\n\n1. **Measuring turned phrases fast.** `sketches/score-diagram/6854185-disney-chart/measure.py` reads `phrases.json`\n   (`{ \"text\", \"from\": [x, y], \"to\": [x, y] }`, the run's first and last letter read off a gridded crop by eye, a few px is\n   enough) and snaps each phrase to the lettering marks (ink components under 15 px) in a corridor along from → to: their\n   principal axis gives the `angle`, their corners projected on it give the **unturned** box centred where the phrase sits,\n   exactly what a `text` item takes with `box` + `angle`. 47 phrases took ~5 minutes; a numbered sheet shows every box.\n   Keep the box height fixed at the hand's cap + pen (12.4 px here) and the measured length: marks from crossing arrows\n   inflate the measured height. Set `from` → `to` in reading order (a label read bottom to top runs from the bottom).\n2. **A captured hand with broken letters.** `hands/tests/disney-chart.json` writes F as L, V as C, I and J as specks, K and\n   L as fragments, N as H under a heavy pen, and '.' / '-' as raised dashes. Copy the hand into the piece and delete those\n   entries from `letters`: the base style, set to the hand's own lines, writes them, and the rest stays the writer's\n   (`build.py` there does it). Title lettering at 18-27 px cap wants pen 2.6-3.3 (4.2 for the bold TV); heavier closes the\n   counters of A and R.\n\nArrowheads on traced lines: the ink that survives a 3 × 3 erosion of a 2 px pen is mostly heads, but thick letter parts\nsurvive too; drop blobs inside any phrase box before laying heads (round 8 of that piece laid false heads along\nFEEDS RECORD… and PUBLICIZES…).\n\n# text: a pixel font on its monospace pitch (chrome-bevel-1, 2026-11-09)\n\nA demoscene screen's thin pixel font (arena-32412198: 6 × 13 px capitals, 1 px stems, a 7 px pitch) is written closest by\nthe `architect` pen with **one `text` item per letter**, each on its own measured box `[x0 + 7i, y0, x0 + 7i + 6, y1]`\n(`sketches/chrome-logo/32412198-shard-ring/measure/letters.mjs` writes them). One box for the whole word lets the pen's own\nproportions decide the letter widths: the gaps wander and `stretch` 1.28-1.35 makes neighbours touch. Draw the words at\nthe art's size (pixelScale shows them at 2×), `width` 1, into a layer; a `shader` system then cuts the coverage to one bit\n(≥ 0.45 the font's white) and takes the half-covered pixels (0.3-0.45) as the palette's lilac, which is what the original's\ncorner pixels are. The pen's A (pointed), N and G still differ from a square pixel font's.\n"
   },
   {
    "id": "generators/hatch",
@@ -4679,7 +4858,7 @@
    "importance": "core",
    "importanceFrom": "curated",
    "when": "Every piece ends here: tone map (agx, aces, none), sRGB, dither; flat: true for flat, pixel, 1-bit and paper pieces.",
-   "uses": 26,
+   "uses": 27,
    "usedBy": [
     {
      "name": "op-warp-2886122",
@@ -4690,6 +4869,11 @@
      "name": "pixel-craft-4351144",
      "kind": "code",
      "file": "sketches/calibration/pixel-craft-4351144/sketch.js"
+    },
+    {
+     "name": "9602191-drip-lobes",
+     "kind": "code",
+     "file": "sketches/chroma-field/9602191-drip-lobes/sketch.js"
     },
     {
      "name": "chrome-interference",
@@ -4910,14 +5094,20 @@
    "line": 85,
    "vibes": [
     "1-bit & stipple",
-    "pixel craft"
+    "pixel craft",
+    "type as matter"
    ],
    "vibesFrom": "curated + usage",
    "importance": "core",
    "importanceFrom": "curated",
    "when": "A hard two-colour cut on luma, ink and paper colours: what a 1-bit gif or a stencil does (house-props).",
-   "uses": 4,
+   "uses": 7,
    "usedBy": [
+    {
+     "name": "snork-carve",
+     "kind": "template",
+     "file": "recipes/chrome-logo/snork-carve.json"
+    },
     {
      "name": "house-props-doc",
      "kind": "template",
@@ -4934,13 +5124,25 @@
      "file": "sketches/calibration/pixel-craft-4351144/sketch.js"
     },
     {
+     "name": "32412179-snork",
+     "kind": "piece",
+     "file": "sketches/chrome-logo/32412179-snork/piece.json"
+    },
+    {
      "name": "406-dot-swirl",
      "kind": "code",
      "file": "sketches/line-geometry/406-dot-swirl/sketch.js"
+    },
+    {
+     "name": "4351144-house-props",
+     "kind": "piece",
+     "file": "sketches/pixel-1bit/4351144-house-props/piece.json"
     }
    ],
    "usageVibes": {
-    "pixel craft": 2
+    "1-bit & stipple": 1,
+    "type as matter": 1,
+    "pixel craft": 3
    },
    "notes": null
   },
@@ -4966,13 +5168,14 @@
     "colour bloom",
     "dust & smoke",
     "signal & glitch",
-    "scan & relief"
+    "scan & relief",
+    "op & warp"
    ],
    "vibesFrom": "curated + usage",
    "importance": "common",
    "importanceFrom": "curated",
    "when": "Film grain as developing crystals, noisiest in the midtones; mono with few crystals over a smear reads as JPEG speckle.",
-   "uses": 13,
+   "uses": 17,
    "usedBy": [
     {
      "name": "physarum",
@@ -4980,9 +5183,19 @@
      "file": "recipes/fields/physarum.json"
     },
     {
+     "name": "band-stairs",
+     "kind": "template",
+     "file": "recipes/glitch-signal/band-stairs.json"
+    },
+    {
      "name": "noise-smear",
      "kind": "template",
      "file": "recipes/glitch-signal/noise-smear.json"
+    },
+    {
+     "name": "tower-screen",
+     "kind": "template",
+     "file": "recipes/glitch-signal/tower-screen.json"
     },
     {
      "name": "glitter-lanes",
@@ -5030,6 +5243,16 @@
      "file": "sketches/demo/sdf-eye/sketch.js"
     },
     {
+     "name": "6319988-tower-screen",
+     "kind": "piece",
+     "file": "sketches/glitch-signal/6319988-tower-screen/piece.json"
+    },
+    {
+     "name": "999878-band-stairs",
+     "kind": "piece",
+     "file": "sketches/glitch-signal/999878-band-stairs/piece.json"
+    },
+    {
      "name": "19237636-glitter-stream",
      "kind": "piece",
      "file": "sketches/particle-matter/19237636-glitter-stream/piece.json"
@@ -5042,10 +5265,11 @@
    ],
    "usageVibes": {
     "dust & smoke": 3,
-    "signal & glitch": 2,
+    "signal & glitch": 4,
+    "op & warp": 2,
     "scan & relief": 1
    },
-   "notes": null
+   "notes": "# silver: over a saturated colour field it throws coloured salt, not a scan's grain (colour-bloom-1, 2026-11-09)\n\n`silver` develops its crystals in LINEAR light, per channel against shared thresholds (`mono: 1`). On a grey that is\nfilm grain. On a saturated colour the dark channels are near 0 linear (navy's red 0.002, red's green 0.046), where one\ncrystal is a whole step of 1 / crystals (1/6 linear = 113 / 255 on screen): the dark channels jump in sparse big\nsteps while the bright channel barely moves, so the picture gets scattered pale or coloured specks, strongest where the\ncolour is purest. With `amount` low enough to hide them, the grain is gone from the bright channel.\n\nA print or scan reads noise in DISPLAY values, about equal on every channel, mostly shared (grey speckle on any hue):\narena-4000934 measured 8 / 255 per channel, channel correlation 0.7. silver at amount 0.3 scored 0.849 (detail 0.64);\n`effect/scan-grain` (display values, a mono share, a weight by luma or by how half-laid each channel is) scored 0.916\non the same field. Keep silver for film over light and grey; for a printed, scanned or filmed-off-screen colour field,\nreach for `effect/scan-grain`.\n"
   },
   {
    "id": "passes/blur",
@@ -5071,14 +5295,21 @@
     "type as matter",
     "op & warp",
     "1-bit & stipple",
-    "noir line"
+    "noir line",
+    "scan & relief",
+    "flat editorial"
    ],
    "vibesFrom": "curated + usage",
    "importance": "core",
    "importanceFrom": "curated",
    "when": "A gaussian in linear light: a capture's softness (0.2-0.35), blurred colour fields, or blur then threshold for toner edges.",
-   "uses": 38,
+   "uses": 54,
    "usedBy": [
+    {
+     "name": "scan-clip",
+     "kind": "template",
+     "file": "recipes/chroma-field/scan-clip.json"
+    },
     {
      "name": "dither-ring",
      "kind": "template",
@@ -5098,6 +5329,11 @@
      "name": "noise-smear",
      "kind": "template",
      "file": "recipes/glitch-signal/noise-smear.json"
+    },
+    {
+     "name": "tower-screen",
+     "kind": "template",
+     "file": "recipes/glitch-signal/tower-screen.json"
     },
     {
      "name": "galaxy-threads",
@@ -5145,9 +5381,19 @@
      "file": "recipes/type-ascii/letters-yep-okay.json"
     },
     {
+     "name": "line-printer-map",
+     "kind": "template",
+     "file": "recipes/type-ascii/line-printer-map.json"
+    },
+    {
      "name": "yep-okay-warp",
      "kind": "template",
      "file": "recipes/type-ascii/yep-okay-warp.json"
+    },
+    {
+     "name": "stretched-plant-dyes",
+     "kind": "template",
+     "file": "recipes/xerox-print/stretched-plant-dyes.json"
     },
     {
      "name": "telescope-copy",
@@ -5158,6 +5404,16 @@
      "name": "telescope-riso",
      "kind": "template",
      "file": "recipes/xerox-print/telescope-riso.json"
+    },
+    {
+     "name": "thread-on-copy",
+     "kind": "template",
+     "file": "recipes/xerox-print/thread-on-copy.json"
+    },
+    {
+     "name": "palm-riso",
+     "kind": "template",
+     "file": "recipes/zine-flyer/palm-riso.json"
     },
     {
      "name": "toner-mailer",
@@ -5200,6 +5456,21 @@
      "file": "sketches/chroma-field/2030934-max-vision-sheet-loop/piece.json"
     },
     {
+     "name": "29855773-heat-halo",
+     "kind": "piece",
+     "file": "sketches/chroma-field/29855773-heat-halo/piece.json"
+    },
+    {
+     "name": "4000934-rhum-scan",
+     "kind": "piece",
+     "file": "sketches/chroma-field/4000934-rhum-scan/piece.json"
+    },
+    {
+     "name": "9602191-drip-lobes",
+     "kind": "code",
+     "file": "sketches/chroma-field/9602191-drip-lobes/sketch.js"
+    },
+    {
      "name": "finish-drag-recalib",
      "kind": "piece",
      "file": "sketches/demo/finish-drag-recalib/piece.json"
@@ -5233,55 +5504,22 @@
      "name": "smoke-shadow",
      "kind": "code",
      "file": "sketches/demo/smoke-shadow/sketch.js"
-    },
-    {
-     "name": "strokes-score",
-     "kind": "piece",
-     "file": "sketches/demo/strokes-score/piece.json"
-    },
-    {
-     "name": "strokes-text-score",
-     "kind": "piece",
-     "file": "sketches/demo/strokes-text-score/piece.json"
-    },
-    {
-     "name": "systems-instances-2886122",
-     "kind": "piece",
-     "file": "sketches/demo/systems-instances-2886122/piece.json"
-    },
-    {
-     "name": "13917008-galaxy-threads",
-     "kind": "piece",
-     "file": "sketches/particle-matter/13917008-galaxy-threads/piece.json"
-    },
-    {
-     "name": "14255254-strand-ring",
-     "kind": "piece",
-     "file": "sketches/particle-matter/14255254-strand-ring/piece.json"
-    },
-    {
-     "name": "2226792-allotropie",
-     "kind": "piece",
-     "file": "sketches/score-diagram/2226792-allotropie/piece.json"
-    },
-    {
-     "name": "6854185-disney-chart",
-     "kind": "piece",
-     "file": "sketches/score-diagram/6854185-disney-chart/piece.json"
     }
    ],
    "usageVibes": {
+    "colour bloom": 3,
     "1-bit & stipple": 1,
-    "op & warp": 2,
-    "signal & glitch": 3,
+    "op & warp": 3,
+    "signal & glitch": 4,
     "dust & smoke": 3,
     "noir line": 1,
-    "colour bloom": 1,
-    "paper & ink": 5,
-    "type as matter": 3,
-    "toner & grit": 3
+    "paper & ink": 6,
+    "type as matter": 4,
+    "toner & grit": 5,
+    "scan & relief": 1,
+    "flat editorial": 1
    },
-   "notes": "# blur: it drops a layer's alpha (paper-ink-1, 2026-11-08)\n\n`post.blur` (lib/engine/post.js) blurs `.rgb` and writes `alpha = 1.0`. On the image that is harmless; on a **layer**\n(`{ \"type\": \"finish\", \"src\": \"@fig\", \"post\": [[\"blur\", …]] }`) it is not: a layer holds premultiplied ink with alpha 0\nwhere nothing was drawn, and after the blur every pixel is opaque, so black ink on a transparent layer comes back as a\nframe of solid black (arena-1205181, round 2: compare.py \"your render is one colour (#000000)\").\n\nTo soften one layer and lay it over the rest (a resampled bitmap figure in a screenshot, a softer scan pasted on a page):\n- read the layer in a `shader` system and filter its alpha yourself: `recipes/score-diagram/figure-screenshot/soften.wgsl`\n  (black ink: each tap's display value over white is `srgb(1 − a)`, mixed by a separable 3-tap `[a, 1 − 2a, a]` in display\n  values, as a screenshot resampler does; `kunst-tunnels/cut.wgsl` does the same for a gif export);\n- or draw the layer as white coverage on black and finish it with `[\"blur\"], [\"paper\", { \"invert\": … }]`, which turns\n  coverage into an opaque sheet (the four-elements order), then draw what must stay crisp after it.\n"
+   "notes": "# blur: it drops a layer's alpha (paper-ink-1, 2026-11-08)\n\n`post.blur` (lib/engine/post.js) blurs `.rgb` and writes `alpha = 1.0`. On the image that is harmless; on a **layer**\n(`{ \"type\": \"finish\", \"src\": \"@fig\", \"post\": [[\"blur\", …]] }`) it is not: a layer holds premultiplied ink with alpha 0\nwhere nothing was drawn, and after the blur every pixel is opaque, so black ink on a transparent layer comes back as a\nframe of solid black (arena-1205181, round 2: compare.py \"your render is one colour (#000000)\").\n\nTo soften one layer and lay it over the rest (a resampled bitmap figure in a screenshot, a softer scan pasted on a page):\n- read the layer in a `shader` system and filter its alpha yourself: `recipes/score-diagram/figure-screenshot/soften.wgsl`\n  (black ink: each tap's display value over white is `srgb(1 − a)`, mixed by a separable 3-tap `[a, 1 − 2a, a]` in display\n  values, as a screenshot resampler does; `kunst-tunnels/cut.wgsl` does the same for a gif export);\n- or draw the layer as white coverage on black and finish it with `[\"blur\"], [\"paper\", { \"invert\": … }]`, which turns\n  coverage into an opaque sheet (the four-elements order), then draw what must stay crisp after it.\n\n## Not for upscaled pixel art (pixel-craft-1, 2026-11-09)\nA pixel picture posted at a fractional pitch (soft 1.6 px edges, \"medium edges\" and \"blur ≤ 0.3\" in its trace) was not\nblurred: it was exported big and shrunk by the site in display values. `post.blur` mixes in linear light, so every\nwhite-on-black edge brightens (arena-4351174: mean luma 0.362 against the JPEG's 0.335; error 0.036+, worse than no blur\nat 0.035). Use `plugins/effect/pixel-upscale` (`kernel: \"export\"`, `radius: 1`, the measured pitch as `scale: [sx, sy]`):\nerror 0.0097, edges 1.6 px like the JPEG's, compare.py 0.983.\n"
   },
   {
    "id": "passes/bloom",
@@ -5548,21 +5786,36 @@
    "vibes": [
     "chrome & bevel",
     "colour bloom",
-    "dust & smoke"
+    "dust & smoke",
+    "signal & glitch",
+    "op & warp"
    ],
-   "vibesFrom": "curated",
+   "vibesFrom": "curated + usage",
    "importance": "common",
    "importanceFrom": "curated",
    "when": "Chromatic aberration and cos4 vignette: a photographed or rendered-through-glass feel.",
-   "uses": 1,
+   "uses": 3,
    "usedBy": [
+    {
+     "name": "tower-screen",
+     "kind": "template",
+     "file": "recipes/glitch-signal/tower-screen.json"
+    },
     {
      "name": "sdf-eye",
      "kind": "code",
      "file": "sketches/demo/sdf-eye/sketch.js"
+    },
+    {
+     "name": "6319988-tower-screen",
+     "kind": "piece",
+     "file": "sketches/glitch-signal/6319988-tower-screen/piece.json"
     }
    ],
-   "usageVibes": {},
+   "usageVibes": {
+    "signal & glitch": 1,
+    "op & warp": 1
+   },
    "notes": null
   },
   {
@@ -5586,13 +5839,14 @@
    "vibes": [
     "op & warp",
     "chrome & bevel",
-    "noir line"
+    "noir line",
+    "scan & relief"
    ],
    "vibesFrom": "curated + usage",
    "importance": "common",
    "importanceFrom": "curated",
    "when": "Anti-aliasing for 3D passes (meshes, text3d, sdf); run before bloom and grain (the lattice cubes).",
-   "uses": 4,
+   "uses": 7,
    "usedBy": [
     {
      "name": "flow-lattice-cube",
@@ -5605,6 +5859,11 @@
      "file": "recipes/fourth-wall/glossy-lattice-cube.json"
     },
     {
+     "name": "folded-walls",
+     "kind": "template",
+     "file": "recipes/particle-matter/folded-walls.json"
+    },
+    {
      "name": "finish-ssao-doc",
      "kind": "piece",
      "file": "sketches/demo/finish-ssao-doc/piece.json"
@@ -5613,10 +5872,21 @@
      "name": "systems-instances-2886122",
      "kind": "piece",
      "file": "sketches/demo/systems-instances-2886122/piece.json"
+    },
+    {
+     "name": "1965622-folded-walls",
+     "kind": "piece",
+     "file": "sketches/particle-matter/1965622-folded-walls/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/system/raymarch/example/piece.json"
     }
    ],
    "usageVibes": {
-    "op & warp": 3
+    "op & warp": 3,
+    "scan & relief": 1
    },
    "notes": null
   },
@@ -5650,7 +5920,7 @@
    "importance": "common",
    "importanceFrom": "curated",
    "when": "Colour grading in linear light: lift, gamma, gain, saturation, hue, temperature, contrast (noise-smear, physarum).",
-   "uses": 9,
+   "uses": 11,
    "usedBy": [
     {
      "name": "physarum",
@@ -5678,6 +5948,11 @@
      "file": "recipes/glitch-signal/noise-smear.json"
     },
     {
+     "name": "tower-screen",
+     "kind": "template",
+     "file": "recipes/glitch-signal/tower-screen.json"
+    },
+    {
      "name": "signal-glitch-263741",
      "kind": "piece",
      "file": "sketches/calibration/signal-glitch-263741/piece.json"
@@ -5696,12 +5971,17 @@
      "name": "systems-instances-2886122",
      "kind": "piece",
      "file": "sketches/demo/systems-instances-2886122/piece.json"
+    },
+    {
+     "name": "6319988-tower-screen",
+     "kind": "piece",
+     "file": "sketches/glitch-signal/6319988-tower-screen/piece.json"
     }
    ],
    "usageVibes": {
     "dust & smoke": 1,
-    "op & warp": 3,
-    "signal & glitch": 3
+    "op & warp": 4,
+    "signal & glitch": 4
    },
    "notes": null
   },
@@ -5722,15 +6002,29 @@
    "line": 410,
    "vibes": [
     "toner & grit",
-    "signal & glitch"
+    "signal & glitch",
+    "flat editorial"
    ],
-   "vibesFrom": "curated",
+   "vibesFrom": "curated + usage",
    "importance": "common",
    "importanceFrom": "curated",
    "when": "An unsharp mask: re-cut edges a blur or a warp softened.",
-   "uses": 0,
-   "usedBy": [],
-   "usageVibes": {},
+   "uses": 2,
+   "usedBy": [
+    {
+     "name": "palm-riso",
+     "kind": "template",
+     "file": "recipes/zine-flyer/palm-riso.json"
+    },
+    {
+     "name": "1489014-palm-riso",
+     "kind": "piece",
+     "file": "sketches/zine-flyer/1489014-palm-riso/piece.json"
+    }
+   ],
+   "usageVibes": {
+    "flat editorial": 1
+   },
    "notes": null
   },
   {
@@ -6047,7 +6341,7 @@
     "chrome & bevel": 4,
     "pixel craft": 1
    },
-   "notes": null
+   "notes": "# amiga: a global palette breaks a logo's colour ranges (chrome-bevel-1, 2026-11-09)\n\n`amiga` adds a Bayer offset to each colour and snaps it to the nearest entry of ONE listed palette. On a demoscene logo\nwhose palette is several short ranges of close colours (arena-32412198: a ground and its shadow, eleven crystal violets,\na white; arena-32412051: six creams, ten teals) that crosses ranges:\n- a soft shadow's penumbra halfway between ground #1f1f2f and shadow #131727 snaps to the crystal's #1b1b27 (nearer the\n  midpoint than either end) and comes out as a band of a third colour, where the original has a one-pixel checker of the two;\n- a dim cream face near a pale teal can dither into teal, and a gradient between non-neighbouring entries mixes colours an\n  artist never put side by side.\nUse `effect/ramp-dither` (a plugin) when the reference is hand-shaded in ranges: `ramps` lists each material's range dark\nto light, a lone colour is a ramp of one, and every cell takes one of the two neighbouring entries of the ramp its colour\nlies on (OKLab), by `bayer2` (checkers) to `bayer8`. `hold` keeps entries flat, `reach` passes colours far from every ramp.\n`amiga` stays the right step for a raytraced logo quantised to the screen's palette (interference, letters-possessed).\n"
   },
   {
    "id": "passes/relief",
@@ -6131,14 +6425,20 @@
    "vibes": [
     "signal & glitch",
     "scan & relief",
-    "toner & grit"
+    "toner & grit",
+    "op & warp"
    ],
    "vibesFrom": "curated + usage",
    "importance": "common",
    "importanceFrom": "curated",
    "when": "Luma through a palette (thermal, ironbow, nightvision, riso, blueprint or stops); quantize bands it.",
-   "uses": 2,
+   "uses": 4,
    "usedBy": [
+    {
+     "name": "band-stairs",
+     "kind": "template",
+     "file": "recipes/glitch-signal/band-stairs.json"
+    },
     {
      "name": "lace-relief",
      "kind": "template",
@@ -6148,12 +6448,19 @@
      "name": "scan-relief-34106289",
      "kind": "piece",
      "file": "sketches/calibration/scan-relief-34106289/piece.json"
+    },
+    {
+     "name": "999878-band-stairs",
+     "kind": "piece",
+     "file": "sketches/glitch-signal/999878-band-stairs/piece.json"
     }
    ],
    "usageVibes": {
+    "signal & glitch": 1,
+    "op & warp": 1,
     "scan & relief": 1
    },
-   "notes": null
+   "notes": "# gradientMap: put the stops where your shader's grey is (signal-glitch-1, 2026-11-08)\n\nThe pass reads the source's luma **after the sRGB curve** (`linear_to_srgb(luma)`), then `pow(…, gamma)`. A `shader`\nsystem that writes a designed grey `g` (0..1) as linear light therefore lands at stop position `srgb(g)`, not `g`:\na grey of 0.1 sits at 0.35 on the ramp, so a dark olive stop at 0.08 is never reached and the shadows go blue.\n\n- Give the pass `\"gamma\": 2.2` and write the grey straight out (`vec4f(vec3f(g), 1.0)`): `srgb(g)^2.2 ≈ g` (0.1 → 0.099,\n  0.5 → 0.508), so every stop position is the grey your shader wrote. `recipes/glitch-signal/band-stairs.json` does this\n  (a grey clip painted warm black → olive → grey-green → navy → blue → periwinkle → lavender-white).\n- At most 8 stops: more are resampled evenly over the range and the exact positions are lost.\n- A blur before the map makes every hard edge pass through the middle stops (blue fringes on a black-to-white edge);\n  if the reference's edges are hard (trace `edges.hardness` ≥ 0.8), skip the blur: the anti-aliased pixel already gives a\n  one-pixel fringe. The blur cost band-stairs' first round its edges (0.49 → 0.85 without it).\n"
   },
   {
    "id": "passes/drag",
@@ -6185,13 +6492,15 @@
    "file": "lib/engine/looks.js",
    "line": 207,
    "vibes": [
-    "signal & glitch"
+    "signal & glitch",
+    "scan & relief",
+    "flat editorial"
    ],
    "vibesFrom": "curated + usage",
    "importance": "core",
    "importanceFrom": "curated",
    "when": "Feedback smears: random speckle streaks, mean comet tails or strands, with flow, mask and tears (noise-smear).",
-   "uses": 2,
+   "uses": 4,
    "usedBy": [
     {
      "name": "noise-smear",
@@ -6199,13 +6508,25 @@
      "file": "recipes/glitch-signal/noise-smear.json"
     },
     {
+     "name": "banded-wash",
+     "kind": "template",
+     "file": "recipes/xerox-print/banded-wash.json"
+    },
+    {
      "name": "finish-drag-recalib",
      "kind": "piece",
      "file": "sketches/demo/finish-drag-recalib/piece.json"
+    },
+    {
+     "name": "1240484-gratitude",
+     "kind": "piece",
+     "file": "sketches/xerox-print/1240484-gratitude/piece.json"
     }
    ],
    "usageVibes": {
-    "signal & glitch": 2
+    "signal & glitch": 2,
+    "scan & relief": 1,
+    "flat editorial": 1
    },
    "notes": null
   },
@@ -6279,15 +6600,30 @@
    "line": 670,
    "vibes": [
     "pixel craft",
-    "1-bit & stipple"
+    "1-bit & stipple",
+    "chrome & bevel"
    ],
-   "vibesFrom": "curated",
+   "vibesFrom": "curated + usage",
    "importance": "common",
    "importanceFrom": "curated",
    "when": "Exact k x k upscaling of small art with no drift; end with display flat.",
-   "uses": 0,
-   "usedBy": [],
-   "usageVibes": {},
+   "uses": 2,
+   "usedBy": [
+    {
+     "name": "shard-ring",
+     "kind": "template",
+     "file": "recipes/chrome-logo/shard-ring.json"
+    },
+    {
+     "name": "32412198-shard-ring",
+     "kind": "piece",
+     "file": "sketches/chrome-logo/32412198-shard-ring/piece.json"
+    }
+   ],
+   "usageVibes": {
+    "chrome & bevel": 1,
+    "pixel craft": 1
+   },
    "notes": null
   },
   {
@@ -6347,13 +6683,17 @@
    "line": 237,
    "vibes": [
     "paper & ink",
-    "colour bloom"
+    "colour bloom",
+    "scan & relief",
+    "flat editorial",
+    "toner & grit",
+    "type as matter"
    ],
    "vibesFrom": "curated + usage",
    "importance": "core",
    "importanceFrom": "curated",
    "when": "Ink coverage onto a sheet: tone, fibre, bleed, dry pen, skew, age, raking light; per-ink run and spread for wet dye.",
-   "uses": 18,
+   "uses": 29,
    "usedBy": [
     {
      "name": "chemigram-run",
@@ -6389,6 +6729,31 @@
      "name": "taste-rings-hands",
      "kind": "template",
      "file": "recipes/score-diagram/taste-rings-hands.json"
+    },
+    {
+     "name": "line-printer-map",
+     "kind": "template",
+     "file": "recipes/type-ascii/line-printer-map.json"
+    },
+    {
+     "name": "banded-wash",
+     "kind": "template",
+     "file": "recipes/xerox-print/banded-wash.json"
+    },
+    {
+     "name": "stretched-plant-dyes",
+     "kind": "template",
+     "file": "recipes/xerox-print/stretched-plant-dyes.json"
+    },
+    {
+     "name": "thread-on-copy",
+     "kind": "template",
+     "file": "recipes/xerox-print/thread-on-copy.json"
+    },
+    {
+     "name": "palm-riso",
+     "kind": "template",
+     "file": "recipes/zine-flyer/palm-riso.json"
     },
     {
      "name": "paper-ink-195587",
@@ -6444,13 +6809,47 @@
      "name": "6854185-disney-chart",
      "kind": "piece",
      "file": "sketches/score-diagram/6854185-disney-chart/piece.json"
+    },
+    {
+     "name": "1092219-line-printer-map",
+     "kind": "piece",
+     "file": "sketches/type-ascii/1092219-line-printer-map/piece.json"
+    },
+    {
+     "name": "1240484-gratitude",
+     "kind": "piece",
+     "file": "sketches/xerox-print/1240484-gratitude/piece.json"
+    },
+    {
+     "name": "3923764-via-crucis",
+     "kind": "piece",
+     "file": "sketches/xerox-print/3923764-via-crucis/piece.json"
+    },
+    {
+     "name": "5328999-stretched-plant",
+     "kind": "piece",
+     "file": "sketches/xerox-print/5328999-stretched-plant/piece.json"
+    },
+    {
+     "name": "1489014-palm-riso",
+     "kind": "piece",
+     "file": "sketches/zine-flyer/1489014-palm-riso/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/effect/dye-grain/example/piece.json"
     }
    ],
    "usageVibes": {
-    "colour bloom": 1,
-    "paper & ink": 7
+    "colour bloom": 2,
+    "paper & ink": 8,
+    "type as matter": 1,
+    "scan & relief": 2,
+    "flat editorial": 2,
+    "toner & grit": 2
    },
-   "notes": null
+   "notes": "# paper: keep the document seed small (flat-editorial-1, 2026-11-08)\n\n`paper` offsets its hashes by the frame's seed: `seed = U.seed + F.seed * 1.37`, then `hash12(px + vec2f(seed * 41.0,\nseed * 7.0))` for the scanner noise and `fbm2(sp / … + vec2f(seed * 1.7, seed * 0.3))` for the mottle (lib/engine/paper.js,\nPAPER_FS and sheet_texture). `F.seed` is the document's `seed`. With a piece seeded by its arena id (seed 1489014) the\nnoise offset is ~8.4e7, where an f32 holds only every 8th integer: the noise is constant along 8 px runs of a row and\nshows as **fine horizontal streaks through every inked area** (and the mottle goes blocky). It looks like fibre; turning\n`fibre` down does not remove it. Seeds below ~10 000 are safe (`\"seed\": 14` cleared it). The pass's own `seed` param is\nadded unscaled, so vary the throw with that one.\n\n# paper as a riso ink (flat-editorial-1, 2026-11-08)\n\nOne-ink riso on a photographed sheet, in one step: draw the whole master dark on white into a layer, then\n`{ \"type\": \"finish\", \"src\": \"@ink\", \"blend\": \"multiply\", \"post\": [[\"paper\", { \"invert\": true, \"tone\": [1.1, 1.1, 1.1],\n\"ink\": \"#4853de\", \"fibre\": 0.05, \"mottle\": 12, \"noise\": 0.045, \"vignette\": 0 }]] }` over the ground and the white cards.\nA tone above white (linear 1.1) lets an overexposed photograph clip the paper to 255 while the ink keeps its grain;\nthe ink colour stays exact at full coverage (the dye is ink / tone). A photo on the same plate is screened finer than the\ncamera sees: screen it at twice its size (copyGeneration, 1 px cells) and lay it back at half size with an image system,\nso each pixel averages four dots. `recipes/zine-flyer/palm-riso.json` does all of it.\n\n# paper as a painting's washes, and a photographed painting's light (scan-relief-1, 2026-11-09)\n\nThin washes on gesso are dyes: draw each wash as a coverage mask in pure r, g or b (shape boxes on the measured edges,\n`blend: \"add\"`, a feather for the soft ruled edge) and lay them with `inks` (`opaque: 0`). Where two soft edges overlap the\ndyes multiply, so a band's faint dark seam comes for free. An ink can never be lighter than the tone in any channel\n(the transmittance is clamped at 1): when a band is redder than the \"white\" around it, the white is not the ground: make\nthe tone brighter and paint the white as the blue wash at a quarter strength (`#890000` coverage = 0.25 linear).\n`light: { angle, amount }` falls off **linearly** and in grey. A painting photographed under a lamp falls off on a curve\nand warmer on its dark side (arena-1240484: 33 % at the top in linear light, quadratic from the bottom; 22 / 13 / 9 % in\nr / g / b at the left, cubic): leave `light` out, fit the falloff on the reference's row and column means, multiply it as\na `shader` system (`blend: \"multiply\"`) after paper, and solve the inks under full light by dividing the measured colours\nby it. A brush's uneven load: multiply a stroke field into the masks before paper and `drag` it (mean, along the strokes)\nin a `finish` from the masks into a second layer. `recipes/xerox-print/banded-wash.json` does all of it.\n"
   },
   {
    "id": "passes/errorDiffuse",
@@ -6504,7 +6903,7 @@
     "1-bit & stipple": 1,
     "toner & grit": 1
    },
-   "notes": null
+   "notes": "# errorDiffuse: a colour dither (mono 0, levels > 2) is not a gif's palette (colour-bloom-1, 2026-11-09)\n\n- With `mono: 0` and `levels` above 2, the default `space: \"srgb\"` quantises DISPLAY tones per channel, but the ink pass\n  writes each level as a linear mix of `ink` and `paper` (black and white by default). A level of 0.5 is then 0.5\n  linear, shown as 0.735: every colour lifts toward pastel, a dark ground turns blue-grey. On arena-29855773 (a dark,\n  saturated clip) that read as a washed-out picture (overall 0.38). 1-bit work (levels 2) is unaffected.\n- A gif encoder is not a uniform grid of levels: its palette is adaptive (median cut, a few hundred colours where the\n  picture's colours are), so a flat ground that sits on a palette colour stays clean, and the dither shows only in the\n  gradients between entries. A uniform grid of 11 levels dithers that ground heavily (flat-area grain 0.071 against\n  the reference's 0.010). Measure first: the reference's grain per channel, its channel correlation and its neighbour\n  correlation (error diffusion gives a negative one, -0.16 there).\n- What stood in: `effect/scan-grain` with `mono: 0.3, soft: 0, block: 0, coverage: 1, dark: 0` (crisp per-channel noise,\n  none on the dark ground): flat-area grain 0.010-0.011 against 0.0097. An adaptive-palette dither is still missing.\n"
   },
   {
    "id": "passes/hatch",
@@ -6605,13 +7004,15 @@
    "file": "lib/engine/print.js",
    "line": 744,
    "vibes": [
-    "toner & grit"
+    "toner & grit",
+    "scan & relief",
+    "flat editorial"
    ],
    "vibesFrom": "curated + usage",
    "importance": "common",
    "importanceFrom": "curated",
    "when": "The enlarged photocopy of a copy in one step: a dot screen softened, cut at the drum, streaked (telescope-copy).",
-   "uses": 2,
+   "uses": 7,
    "usedBy": [
     {
      "name": "telescope-copy",
@@ -6619,15 +7020,42 @@
      "file": "recipes/xerox-print/telescope-copy.json"
     },
     {
+     "name": "thread-on-copy",
+     "kind": "template",
+     "file": "recipes/xerox-print/thread-on-copy.json"
+    },
+    {
+     "name": "palm-riso",
+     "kind": "template",
+     "file": "recipes/zine-flyer/palm-riso.json"
+    },
+    {
      "name": "print-telescope",
      "kind": "piece",
      "file": "sketches/demo/print-telescope/piece.json"
+    },
+    {
+     "name": "1868947-telescope-spread",
+     "kind": "piece",
+     "file": "sketches/xerox-print/1868947-telescope-spread/piece.json"
+    },
+    {
+     "name": "3923764-via-crucis",
+     "kind": "piece",
+     "file": "sketches/xerox-print/3923764-via-crucis/piece.json"
+    },
+    {
+     "name": "1489014-palm-riso",
+     "kind": "piece",
+     "file": "sketches/zine-flyer/1489014-palm-riso/piece.json"
     }
    ],
    "usageVibes": {
-    "toner & grit": 1
+    "toner & grit": 2,
+    "scan & relief": 1,
+    "flat editorial": 1
    },
-   "notes": null
+   "notes": "# copyGeneration: a toner, not a dye (toner-grit-1, 2026-11-09)\n\ncopyGeneration prints solid specks: a 30 % tint comes out as 30 % of the area in full-strength ink with paper between.\nMixed back by the photograph's blur that is an area mix (Murray-Davies), and it has its own colour: a magenta tint\nmade of solid magenta specks is a dull salmon-pink, while the same amount of dye laid thin (Beer-Lambert, `paper`\nwith `inks`) is a clear rose pink. So:\n- **A black-and-white photocopy, a riso, a laser print**: copyGeneration (toner or ink in solid specks) is right.\n- **A colour copier of the 1970s (3M Color-in-Color: thermal dye transfer), a dye-sublimation print, a chemigram**:\n  the tints are dye at partial density. Lay the plates as densities through `paper` (`inks: [c, m, y]`) and give each\n  pass its grain with `effect/dye-grain` (mean kept, solids even). Test it on the tints: if the light ground's blue\n  is above its green while the solid red absorbs more blue than green, the red is magenta over yellow and the print is\n  dye (arena-5328999: copyGeneration plates 0.912, dye plates 0.944 and the right pinks).\n- **Feeding a plate measured from a scan**: a solve in log space gives density d; copyGeneration wants area\n  a = (1 - T^d) / (1 - T) on the ink's most absorbing channel (T = ink / paper there). Fed d directly it prints a\n  third of the ink (arena-5328999 round 1: 0.687, the ground almost white).\nThe piece's measure scripts (sketches/xerox-print/5328999-stretched-plant/measure/) solve the plates, and\nrecipes/xerox-print/stretched-plant-dyes is the template.\n\n# copyGeneration: a velvety dark copy on a high-resolution scan (scan-relief-1, 2026-11-09)\n\ntelescope-copy's settings (cell 4.5, soften [0.8, 2.2], edge 0.35) are for a copy seen small. On a scan at ~1700 px\n(arena-3923764, Maria Lai's dark copy under thread) they print coarse blobs of solid toner and paper: the field came\nout mid-grey and blotchy (region 0.24). A dark copy that reads as grey velvet: `cell` 1.4, `soften` [0.7, 1.0],\n`edge` 1, `grain` 0.04, `speckle` 0.08, then a `blur` 0.6 in the same `finish` chain (the scan). With a fine cell and\ngrain on, the copy prints **0.15-0.2 coverage lighter than its master**: set the master darker than the tone you\nmeasured (a field scanned at 55 wanted `#0a0a0a`; a band at 146 wanted `#7a7a7a`) and the `ink` darker than the\ndarkest field (`#1d1d1d`). Lighter washes in the copy are feathered shapes in the master, not `uneven`.\n`recipes/xerox-print/thread-on-copy.json`.\n"
   },
   {
    "id": "passes/collage",
@@ -6648,7 +7076,7 @@
    "importance": "core",
    "importanceFrom": "curated",
    "when": "The paste-up board: cut, torn, keyed, pattern-filled and text layers with shadows, inks and misregistration.",
-   "uses": 6,
+   "uses": 7,
    "usedBy": [
     {
      "name": "telescope-copy",
@@ -6679,6 +7107,11 @@
      "name": "print-telescope",
      "kind": "piece",
      "file": "sketches/demo/print-telescope/piece.json"
+    },
+    {
+     "name": "1868947-telescope-spread",
+     "kind": "piece",
+     "file": "sketches/xerox-print/1868947-telescope-spread/piece.json"
     }
    ],
    "usageVibes": {
@@ -7103,7 +7536,7 @@
    "uses": 0,
    "usedBy": [],
    "usageVibes": {},
-   "notes": null
+   "notes": "# reaction: a pattern that drips, and how to show one at all (colour-bloom-1, 2026-11-09)\n\n- A document steps `reaction` and `automaton` systems, but nothing shows their texture: a field reaches particles as a\n  resource, never a `shader` system as \"@name\" (document.js `ref` knows layers, hdr, z and images only). To SEE a\n  reaction-diffusion pattern, write a code piece (`sketches/chroma-field/9602191-drip-lobes/sketch.js` is one).\n- Gray-Scott with a flow (the researcher's gap `rd-advect`: a pattern that drips or streams) needs no new engine code:\n  write it as an `automaton` custom rule. The rule gets the cell and its 8 neighbours (n[0] is the cell ABOVE on\n  screen), so `mix(next, n[0], drip)` after the Gray-Scott update pulls the pattern down `drip` cells a step; module\n  constants carry feed, rate, dA, dB, and `U.gen` (the generation) is readable inside the rule for a feed that breathes\n  over time. The state is rgba16float; r = A, g = B.\n- Seed sparse: A 0.5 and B 0.25 in small blocks over ~8-10 % of the grid. A dense seed (B = 1 over half the cells) uses A\n  up everywhere at once and the whole field dies in a few steps.\n- Captures start at frame 0 with no warm-up, and a pattern needs thousands of steps: grow it in `setup` on the CPU with\n  the same rule (same 3 x 3 Laplacian: edges 0.2, corners 0.05, wrap) and hand it over with `seed: { data }` (4 floats a\n  texel). 3000 steps at 120 x 120 take about a second.\n- Regimes with a drip of 0.06-0.08 (120 x 120, shown x6): (0.039, 0.058) a pink majority with blue holes pulled into\n  vertical drips (kept); (0.029, 0.057) rounded worms, half and half; (0.034-0.035, 0.059-0.0618) lobes with long drip\n  tails, or vertical stripes; (0.0545, 0.062), (0.078, 0.061) and (0.037, 0.0585) died with the drip. A feed varied\n  slowly over the field (+/- 0.0025) breaks the lattice the holes settle into; +/- 0.004-0.005 empties whole regions.\n- The drip moves the whole pattern down; a reference that re-forms in place (no vertical shift between frames) wants\n  the drip in the grown past and only a weak one (0.03) during the clip.\n"
   },
   {
    "id": "fields/automaton",
@@ -7127,8 +7560,14 @@
    "importance": "niche",
    "importanceFrom": "curated",
    "when": "Cellular automata: Life-likes, cyclic spirals, Wolfram 1D rules growing row by row.",
-   "uses": 0,
-   "usedBy": [],
+   "uses": 1,
+   "usedBy": [
+    {
+     "name": "9602191-drip-lobes",
+     "kind": "code",
+     "file": "sketches/chroma-field/9602191-drip-lobes/sketch.js"
+    }
+   ],
    "usageVibes": {},
    "notes": null
   },
@@ -7306,17 +7745,19 @@
     "toner & grit",
     "paper & ink",
     "chrome & bevel",
-    "signal & glitch",
-    "type as matter",
     "flat editorial",
+    "signal & glitch",
+    "op & warp",
+    "type as matter",
     "pixel craft",
+    "noir line",
     "dust & smoke"
    ],
    "vibesFrom": "curated + usage",
    "importance": "core",
    "importanceFrom": "curated",
    "when": "A full-screen WGSL layer: the escape hatch for a look no system says (orb-bleed, dither-ring, lace-relief).",
-   "uses": 41,
+   "uses": 65,
    "usedBy": [
     {
      "name": "chemigram-run",
@@ -7344,14 +7785,34 @@
      "file": "recipes/chrome-logo/possessed.json"
     },
     {
+     "name": "shard-ring",
+     "kind": "template",
+     "file": "recipes/chrome-logo/shard-ring.json"
+    },
+    {
+     "name": "bison-ridge",
+     "kind": "template",
+     "file": "recipes/dither-1bit/bison-ridge.json"
+    },
+    {
      "name": "dither-ring",
      "kind": "template",
      "file": "recipes/dither-1bit/dither-ring.json"
     },
     {
+     "name": "half-ring-turns",
+     "kind": "template",
+     "file": "recipes/dither-1bit/half-ring-turns.json"
+    },
+    {
      "name": "lambeaux-shreds",
      "kind": "template",
      "file": "recipes/dither-1bit/lambeaux-shreds.json"
+    },
+    {
+     "name": "weave-field",
+     "kind": "template",
+     "file": "recipes/dither-1bit/weave-field.json"
     },
     {
      "name": "kunst-tunnels",
@@ -7364,6 +7825,11 @@
      "file": "recipes/editorial-poster/talk-normal.json"
     },
     {
+     "name": "band-stairs",
+     "kind": "template",
+     "file": "recipes/glitch-signal/band-stairs.json"
+    },
+    {
      "name": "noise-drag",
      "kind": "template",
      "file": "recipes/glitch-signal/noise-drag.json"
@@ -7374,9 +7840,19 @@
      "file": "recipes/glitch-signal/noise-smear.json"
     },
     {
+     "name": "hundred-patterns",
+     "kind": "template",
+     "file": "recipes/line-geometry/hundred-patterns.json"
+    },
+    {
      "name": "glitter-lanes",
      "kind": "template",
      "file": "recipes/particle-matter/glitter-lanes.json"
+    },
+    {
+     "name": "cafe-wall-figure",
+     "kind": "template",
+     "file": "recipes/score-diagram/cafe-wall-figure.json"
     },
     {
      "name": "fan-notes",
@@ -7409,9 +7885,24 @@
      "file": "recipes/type-ascii/yep-okay-warp.json"
     },
     {
+     "name": "banded-wash",
+     "kind": "template",
+     "file": "recipes/xerox-print/banded-wash.json"
+    },
+    {
      "name": "lace-relief",
      "kind": "template",
      "file": "recipes/xerox-print/lace-relief.json"
+    },
+    {
+     "name": "stretched-plant-dyes",
+     "kind": "template",
+     "file": "recipes/xerox-print/stretched-plant-dyes.json"
+    },
+    {
+     "name": "thread-on-copy",
+     "kind": "template",
+     "file": "recipes/xerox-print/thread-on-copy.json"
     },
     {
      "name": "toner-mailer",
@@ -7467,70 +7958,22 @@
      "name": "2030934-max-vision-sheet-loop",
      "kind": "piece",
      "file": "sketches/chroma-field/2030934-max-vision-sheet-loop/piece.json"
-    },
-    {
-     "name": "2122734-chemigram-paper",
-     "kind": "piece",
-     "file": "sketches/chroma-field/2122734-chemigram-paper/piece.json"
-    },
-    {
-     "name": "finish-drag-recalib",
-     "kind": "piece",
-     "file": "sketches/demo/finish-drag-recalib/piece.json"
-    },
-    {
-     "name": "letters-possessed",
-     "kind": "piece",
-     "file": "sketches/demo/letters-possessed/piece.json"
-    },
-    {
-     "name": "letters-twist",
-     "kind": "piece",
-     "file": "sketches/demo/letters-twist/piece.json"
-    },
-    {
-     "name": "letters-yep-okay",
-     "kind": "piece",
-     "file": "sketches/demo/letters-yep-okay/piece.json"
-    },
-    {
-     "name": "print-patterns",
-     "kind": "piece",
-     "file": "sketches/demo/print-patterns/piece.json"
-    },
-    {
-     "name": "strokes-score",
-     "kind": "piece",
-     "file": "sketches/demo/strokes-score/piece.json"
-    },
-    {
-     "name": "strokes-text-score",
-     "kind": "piece",
-     "file": "sketches/demo/strokes-text-score/piece.json"
-    },
-    {
-     "name": "systems-shapes",
-     "kind": "piece",
-     "file": "sketches/demo/systems-shapes/piece.json"
-    },
-    {
-     "name": "19237636-glitter-stream",
-     "kind": "piece",
-     "file": "sketches/particle-matter/19237636-glitter-stream/piece.json"
     }
    ],
    "usageVibes": {
-    "colour bloom": 2,
-    "chrome & bevel": 4,
-    "pixel craft": 1,
-    "1-bit & stipple": 2,
-    "flat editorial": 2,
-    "signal & glitch": 3,
+    "colour bloom": 4,
+    "chrome & bevel": 5,
+    "pixel craft": 2,
+    "1-bit & stipple": 4,
+    "paper & ink": 7,
+    "op & warp": 3,
+    "flat editorial": 5,
+    "signal & glitch": 4,
+    "noir line": 1,
     "dust & smoke": 1,
-    "paper & ink": 5,
     "type as matter": 3,
-    "scan & relief": 1,
-    "toner & grit": 1
+    "scan & relief": 3,
+    "toner & grit": 3
    },
    "notes": null
   },
@@ -7551,19 +7994,48 @@
     "paper & ink",
     "op & warp",
     "chrome & bevel",
+    "flat editorial",
+    "pixel craft",
     "dust & smoke",
-    "colour bloom"
+    "colour bloom",
+    "scan & relief",
+    "toner & grit"
    ],
    "vibesFrom": "curated + usage",
    "importance": "core",
    "importanceFrom": "curated",
    "when": "Drawn lines with exact coverage: paths, SVG, generators, the hand, draw-on, per-path motion (ring-wave, every score).",
-   "uses": 33,
+   "uses": 47,
    "usedBy": [
     {
      "name": "letters-possessed",
      "kind": "template",
      "file": "recipes/chrome-logo/letters-possessed.json"
+    },
+    {
+     "name": "shard-ring",
+     "kind": "template",
+     "file": "recipes/chrome-logo/shard-ring.json"
+    },
+    {
+     "name": "tipped-letters",
+     "kind": "template",
+     "file": "recipes/chrome-logo/tipped-letters.json"
+    },
+    {
+     "name": "half-ring-turns",
+     "kind": "template",
+     "file": "recipes/dither-1bit/half-ring-turns.json"
+    },
+    {
+     "name": "stamp-tube",
+     "kind": "template",
+     "file": "recipes/fourth-wall/stamp-tube.json"
+    },
+    {
+     "name": "hundred-patterns",
+     "kind": "template",
+     "file": "recipes/line-geometry/hundred-patterns.json"
     },
     {
      "name": "ring-sway",
@@ -7584,6 +8056,11 @@
      "name": "strand-ring",
      "kind": "template",
      "file": "recipes/particle-matter/strand-ring.json"
+    },
+    {
+     "name": "cafe-wall-figure",
+     "kind": "template",
+     "file": "recipes/score-diagram/cafe-wall-figure.json"
     },
     {
      "name": "fan-notes",
@@ -7626,6 +8103,11 @@
      "file": "recipes/score-diagram/trimmed-staves.json"
     },
     {
+     "name": "thread-on-copy",
+     "kind": "template",
+     "file": "recipes/xerox-print/thread-on-copy.json"
+    },
+    {
      "name": "noir-line-841677",
      "kind": "piece",
      "file": "sketches/calibration/noir-line-841677/piece.json"
@@ -7634,6 +8116,16 @@
      "name": "paper-ink-195587",
      "kind": "piece",
      "file": "sketches/calibration/paper-ink-195587/piece.json"
+    },
+    {
+     "name": "32412051-scoopex",
+     "kind": "piece",
+     "file": "sketches/chrome-logo/32412051-scoopex/piece.json"
+    },
+    {
+     "name": "32412198-shard-ring",
+     "kind": "piece",
+     "file": "sketches/chrome-logo/32412198-shard-ring/piece.json"
     },
     {
      "name": "letters-doc",
@@ -7676,6 +8168,16 @@
      "file": "sketches/demo/strokes-text-score/piece.json"
     },
     {
+     "name": "1160619-half-rings",
+     "kind": "piece",
+     "file": "sketches/dither-1bit/1160619-half-rings/piece.json"
+    },
+    {
+     "name": "35125526-stamp-tube",
+     "kind": "piece",
+     "file": "sketches/fourth-wall/35125526-stamp-tube/piece.json"
+    },
+    {
      "name": "cage-column",
      "kind": "piece",
      "file": "sketches/hands-test/cage-column/piece.json"
@@ -7691,6 +8193,11 @@
      "file": "sketches/hands-test/hope-labels/piece.json"
     },
     {
+     "name": "474341-hundred-patterns",
+     "kind": "piece",
+     "file": "sketches/line-geometry/474341-hundred-patterns/piece.json"
+    },
+    {
      "name": "841677-ring-wave",
      "kind": "piece",
      "file": "sketches/line-geometry/841677-ring-wave/piece.json"
@@ -7699,41 +8206,21 @@
      "name": "14255254-strand-ring",
      "kind": "piece",
      "file": "sketches/particle-matter/14255254-strand-ring/piece.json"
-    },
-    {
-     "name": "19237636-glitter-stream",
-     "kind": "piece",
-     "file": "sketches/particle-matter/19237636-glitter-stream/piece.json"
-    },
-    {
-     "name": "1205181-nested-scales",
-     "kind": "piece",
-     "file": "sketches/score-diagram/1205181-nested-scales/piece.json"
-    },
-    {
-     "name": "2226792-allotropie",
-     "kind": "piece",
-     "file": "sketches/score-diagram/2226792-allotropie/piece.json"
-    },
-    {
-     "name": "6854185-disney-chart",
-     "kind": "piece",
-     "file": "sketches/score-diagram/6854185-disney-chart/piece.json"
-    },
-    {
-     "name": "example",
-     "kind": "piece",
-     "file": "plugins/generator/hull/example/piece.json"
     }
    ],
    "usageVibes": {
-    "chrome & bevel": 2,
-    "noir line": 5,
+    "chrome & bevel": 4,
+    "pixel craft": 2,
+    "op & warp": 3,
+    "flat editorial": 3,
+    "noir line": 6,
     "dust & smoke": 1,
     "colour bloom": 1,
-    "paper & ink": 9
+    "paper & ink": 10,
+    "scan & relief": 1,
+    "toner & grit": 1
    },
-   "notes": "# strokes: a colour per point (noir-line-1, 2026-11-08)\n\nAn explicit path item takes one colour per point, multiplied into the system's colour and interpolated along the line:\n```json\n\"paths\": [{ \"points\": [[214.2, 160.1], [215.0, 163.0], …], \"colors\": [\"#1e2cff\", \"#2131ff\", …] }]\n```\n(`'#hex'` sRGB or `[r, g, b(, a)]` linear; the alpha scales the pen's opacity there.) That is how a strand coloured by its\nage, a streak that cools along its length or a gradient wire is drawn today: compute the points and their colours in a\nscript and write them into the document (`recipes/particle-matter/strand-ring` does it for 30 strands, 8631 points).\n\nWhat does not work: **generated** paths (`generate: [{ shape: … }]`, plugin generators too) lose per-point colours, because\n`collectPaths` builds them without `colors` (lib/engine/strokes.js, the `generate` loop). A generator that returns\n`{ points, colors }` is drawn in one colour. Until the engine passes them through, colour along a generated path means\nwriting the generator's points out as explicit `paths`.\n"
+   "notes": "# strokes: a colour per point (noir-line-1, 2026-11-08)\n\nAn explicit path item takes one colour per point, multiplied into the system's colour and interpolated along the line:\n```json\n\"paths\": [{ \"points\": [[214.2, 160.1], [215.0, 163.0], …], \"colors\": [\"#1e2cff\", \"#2131ff\", …] }]\n```\n(`'#hex'` sRGB or `[r, g, b(, a)]` linear; the alpha scales the pen's opacity there.) That is how a strand coloured by its\nage, a streak that cools along its length or a gradient wire is drawn today: compute the points and their colours in a\nscript and write them into the document (`recipes/particle-matter/strand-ring` does it for 30 strands, 8631 points).\n\nWhat does not work: **generated** paths (`generate: [{ shape: … }]`, plugin generators too) lose per-point colours, because\n`collectPaths` builds them without `colors` (lib/engine/strokes.js, the `generate` loop). A generator that returns\n`{ points, colors }` is drawn in one colour. Until the engine passes them through, colour along a generated path means\nwriting the generator's points out as explicit `paths`.\n\n# strokes: a printed line drawing, traced and redrawn by one pen (flat-editorial-1, 2026-11-08)\n\nWhen a reference is many small line drawings (pattern tiles, a diagram, an engraving's outlines) and authoring them one by\none would take hours, trace the drawing's centre lines and let one pen redraw them: `python\nrecipes/line-geometry/hundred-patterns/trace.py <image> <piece>/lines.path --exclude <type boxes> --blobs <piece>/knots.png`\n(`--dark` for dark lines on light paper). It thins the ink (tools/hand.py's thinning and skeleton graph), pulls every chain\nto the line's sub-pixel centre, snaps sharp corners to where the two sides' lines meet, and prints the pen width (ink area\nover length). Then one system draws all of it, with the file's text as SVG path data:\n```json\n\"lines\": { \"type\": \"strokes\", \"svg\": [\"file:lines.path\"], \"width\": 3.0, \"join\": \"miter\", \"cap\": \"round\", \"blend\": \"max\", \"color\": \"#fff\" }\n```\n`\"join\": \"miter\"` keeps traced squares square (a round join re-rounds every snapped corner). Knots wider than ~6 px (fan\ntips, acute junctions) leave holes between centre lines: `--blobs` writes their own coverage as an RGBA mask for an image\nsystem in the same layer. 2420 chains, 75 700 px of line draw in 0.02 ms. The geometry is the reference's: record it as\n`source`. `recipes/line-geometry/hundred-patterns.json` is the worked example (0.967).\n"
   },
   {
    "id": "systems/image",
@@ -7759,12 +8246,17 @@
    "importance": "common",
    "importanceFrom": "curated",
    "when": "A scan or layer placed, cropped, mirrored or turned as a group (telescope-copy, a traced silhouette).",
-   "uses": 10,
+   "uses": 17,
    "usedBy": [
     {
      "name": "letters-possessed",
      "kind": "template",
      "file": "recipes/chrome-logo/letters-possessed.json"
+    },
+    {
+     "name": "hundred-patterns",
+     "kind": "template",
+     "file": "recipes/line-geometry/hundred-patterns.json"
     },
     {
      "name": "strand-ring",
@@ -7780,6 +8272,16 @@
      "name": "telescope-riso",
      "kind": "template",
      "file": "recipes/xerox-print/telescope-riso.json"
+    },
+    {
+     "name": "thread-on-copy",
+     "kind": "template",
+     "file": "recipes/xerox-print/thread-on-copy.json"
+    },
+    {
+     "name": "palm-riso",
+     "kind": "template",
+     "file": "recipes/zine-flyer/palm-riso.json"
     },
     {
      "name": "toner-grit-1868947",
@@ -7807,16 +8309,38 @@
      "file": "sketches/demo/print-telescope/piece.json"
     },
     {
+     "name": "474341-hundred-patterns",
+     "kind": "piece",
+     "file": "sketches/line-geometry/474341-hundred-patterns/piece.json"
+    },
+    {
      "name": "14255254-strand-ring",
      "kind": "piece",
      "file": "sketches/particle-matter/14255254-strand-ring/piece.json"
+    },
+    {
+     "name": "1868947-telescope-spread",
+     "kind": "piece",
+     "file": "sketches/xerox-print/1868947-telescope-spread/piece.json"
+    },
+    {
+     "name": "3923764-via-crucis",
+     "kind": "piece",
+     "file": "sketches/xerox-print/3923764-via-crucis/piece.json"
+    },
+    {
+     "name": "1489014-palm-riso",
+     "kind": "piece",
+     "file": "sketches/zine-flyer/1489014-palm-riso/piece.json"
     }
    ],
    "usageVibes": {
     "chrome & bevel": 2,
-    "noir line": 1,
+    "flat editorial": 2,
+    "noir line": 2,
     "colour bloom": 1,
-    "toner & grit": 2
+    "toner & grit": 3,
+    "scan & relief": 1
    },
    "notes": null
   },
@@ -7835,13 +8359,15 @@
    "vibes": [
     "flat editorial",
     "type as matter",
-    "paper & ink"
+    "paper & ink",
+    "noir line",
+    "op & warp"
    ],
    "vibesFrom": "curated + usage",
    "importance": "core",
    "importanceFrom": "curated",
    "when": "Type per glyph fitted to measured boxes with grow, motions and distance output (kunst-tunnels, talk-normal, labels).",
-   "uses": 19,
+   "uses": 32,
    "usedBy": [
     {
      "name": "kunst-tunnels",
@@ -7852,6 +8378,21 @@
      "name": "talk-normal",
      "kind": "template",
      "file": "recipes/editorial-poster/talk-normal.json"
+    },
+    {
+     "name": "hundred-patterns",
+     "kind": "template",
+     "file": "recipes/line-geometry/hundred-patterns.json"
+    },
+    {
+     "name": "cafe-wall-figure",
+     "kind": "template",
+     "file": "recipes/score-diagram/cafe-wall-figure.json"
+    },
+    {
+     "name": "disc-bites",
+     "kind": "template",
+     "file": "recipes/score-diagram/disc-bites.json"
     },
     {
      "name": "fan-notes",
@@ -7884,9 +8425,19 @@
      "file": "recipes/type-ascii/letters-yep-okay.json"
     },
     {
+     "name": "line-printer-map",
+     "kind": "template",
+     "file": "recipes/type-ascii/line-printer-map.json"
+    },
+    {
      "name": "yep-okay-warp",
      "kind": "template",
      "file": "recipes/type-ascii/yep-okay-warp.json"
+    },
+    {
+     "name": "palm-riso",
+     "kind": "template",
+     "file": "recipes/zine-flyer/palm-riso.json"
     },
     {
      "name": "flat-editorial-174106",
@@ -7924,9 +8475,19 @@
      "file": "sketches/demo/strokes-score/piece.json"
     },
     {
+     "name": "474341-hundred-patterns",
+     "kind": "piece",
+     "file": "sketches/line-geometry/474341-hundred-patterns/piece.json"
+    },
+    {
      "name": "1205181-nested-scales",
      "kind": "piece",
      "file": "sketches/score-diagram/1205181-nested-scales/piece.json"
+    },
+    {
+     "name": "1205215-cafe-wall-figure",
+     "kind": "piece",
+     "file": "sketches/score-diagram/1205215-cafe-wall-figure/piece.json"
     },
     {
      "name": "2226792-allotropie",
@@ -7934,17 +8495,49 @@
      "file": "sketches/score-diagram/2226792-allotropie/piece.json"
     },
     {
+     "name": "25070182-disc-bites",
+     "kind": "piece",
+     "file": "sketches/score-diagram/25070182-disc-bites/piece.json"
+    },
+    {
      "name": "6854185-disney-chart",
      "kind": "piece",
      "file": "sketches/score-diagram/6854185-disney-chart/piece.json"
+    },
+    {
+     "name": "1092219-line-printer-map",
+     "kind": "piece",
+     "file": "sketches/type-ascii/1092219-line-printer-map/piece.json"
+    },
+    {
+     "name": "9600294-ribbon-text",
+     "kind": "piece",
+     "file": "sketches/type-ascii/9600294-ribbon-text/piece.json"
+    },
+    {
+     "name": "fonts",
+     "kind": "piece",
+     "file": "sketches/zine-flyer/1489014-palm-riso/fonts/piece.json"
+    },
+    {
+     "name": "1489014-palm-riso",
+     "kind": "piece",
+     "file": "sketches/zine-flyer/1489014-palm-riso/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/system/ribbon/example/piece.json"
     }
    ],
    "usageVibes": {
-    "flat editorial": 2,
-    "paper & ink": 6,
-    "type as matter": 3
+    "flat editorial": 5,
+    "noir line": 1,
+    "op & warp": 1,
+    "paper & ink": 8,
+    "type as matter": 4
    },
-   "notes": null
+   "notes": "# glyphs: a whole character grid as one system (type-as-matter-1, 2026-11-08)\n\nA typed or printed character grid (a line-printer map, typewriter art, ASCII art) is one `glyphs` system, not one per row:\n`text` is the rows joined by `\\n`, `kerning: false`, and a `box` around the grid's ink (first column's mark to the last\ncolumn's, first row's to the last row's). Then:\n- **The box keeps the pitch; `letterSpacing` sets the glyph width.** Extra spacing widens the layout, the box squeezes it\n  back, so every glyph narrows while the columns stay where they were measured (`letterSpacing: 6` at a 48 px font\n  narrowed MS Gothic by a fifth). `lineHeight` does the same for the glyphs' height against the rows' span.\n- **Per-glyph overrides carry what a machine does unevenly**: `glyphs: [{ offset: [dx, dy] }, …]`, one per ink glyph in\n  order (spaces and line breaks skipped). A line printer's paper feed (rows 9.0-11.1 px apart) is each row's distance from\n  a straight line through the baselines; a slight skew is a dx per row; each strike's jitter is the cell's ink centroid\n  against its character's mean. Thousands of overrides cost nothing at draw time.\n- **`opacity: 0` keeps a glyph's place**: a mark the face draws wrong (the printer's square full stop, its oblique #) is\n  drawn by a `shape` system at the cell's ink centroid, and its glyph stays in the text invisible, so the monospace\n  frame and the box fit do not move.\n- A grow of −0.3 px breaks a thin face's strokes at 10 px (MS Gothic's 0 fell apart); −0.12 thins without breaking.\n- Faces with a plain zero here: MS Gothic (thin monospace gothic), Lucida Console (heavy), Courier New (serif). Consolas\n  slashes its zero.\n`recipes/type-ascii/line-printer-map.json` and its `transcribe.py` (reads the grid off a scan by k-means over the cells)\nand `build.py` (writes the document) are the worked example.\n"
   },
   {
    "id": "systems/text3d",
@@ -7967,7 +8560,7 @@
    "importance": "core",
    "importanceFrom": "curated",
    "when": "Extruded bevelled letters from a font, mask or stroke layer in chrome with env stops, deform and sliced sides.",
-   "uses": 8,
+   "uses": 10,
    "usedBy": [
     {
      "name": "interference",
@@ -7985,9 +8578,19 @@
      "file": "recipes/chrome-logo/possessed.json"
     },
     {
+     "name": "tipped-letters",
+     "kind": "template",
+     "file": "recipes/chrome-logo/tipped-letters.json"
+    },
+    {
      "name": "chrome-bevel-32412052",
      "kind": "piece",
      "file": "sketches/calibration/chrome-bevel-32412052/piece.json"
+    },
+    {
+     "name": "32412051-scoopex",
+     "kind": "piece",
+     "file": "sketches/chrome-logo/32412051-scoopex/piece.json"
     },
     {
      "name": "finish-ssao-doc",
@@ -8011,10 +8614,10 @@
     }
    ],
    "usageVibes": {
-    "chrome & bevel": 4,
-    "pixel craft": 1
+    "chrome & bevel": 5,
+    "pixel craft": 2
    },
-   "notes": null
+   "notes": "# text3d: letters tipped one by one, from a traced mask (chrome-bevel-1, 2026-11-09)\n\nAn Amiga logo whose letters each lean their own way (SCOOPEX, arena-32412051) is one text3d per letter; text3d has no\nper-glyph overrides. `recipes/chrome-logo/tipped-letters.json` is the worked example, its scripts in\n`sketches/chrome-logo/32412051-scoopex/measure/` (`faces.py` thresholds the faces, `split.py` cuts the masks,\n`letters.mjs` writes the systems, `boxes.py` checks each face's box against the reference).\n- **Crop each letter's mask round its own centre.** A mask is placed whole (its centre at `position`, `size` = the crop's\n  world height), and `rotate` turns it about that centre: a full-frame mask per letter would swing every letter round the\n  frame's middle. `split.py` writes a square crop per connected face (specks merged into the nearest letter) and prints\n  `size` and `position` for the frame's 2-unit height.\n- **The pivot is the middle of the depth, not the face.** The solid runs from the face (z = +depth/2) back, so tipping it\n  back by a degrees drops the face by (depth/2) sin a, and turning it by b moves it sideways by (depth/2) sin b: 8 px at\n  depth 0.14 and 24 degrees. Move `position` back by that (y + (depth/2) sin a, x − (depth/2) sin b) or every tipped letter\n  sits low. The comparer only says \"ours lighter, shape or placement differs\" there; measure the face boxes.\n- A traced face is already foreshortened as the picture shows it: `scale` [1 / cos b, 1 / cos a, 1] takes back what the tip\n  adds. Which walls show is the lean: tip back (x) for top walls, turn + (y) for left walls, − for right walls.\n- A round `bevel` eats into the face by its own width (0.03 world = 8 px on a 2-unit frame of 566 px); keep it near one art\n  pixel and grow the mask by half the difference if the face must keep its traced width. A traced mask's 2 px stair steps\n  ridge the walls as vertical streaks: `smooth` 5 cures it.\n- Faces and walls in two palettes: run `effect/ramp-dither` with one ramp per material (six creams, ten teals) so a face\n  pixel never dithers into a wall colour; `amiga`'s global snap does (library/notes/passes/amiga.md).\n"
   },
   {
    "id": "systems/finish",
@@ -8031,6 +8634,8 @@
    "vibes": [
     "1-bit & stipple",
     "toner & grit",
+    "scan & relief",
+    "flat editorial",
     "noir line",
     "colour bloom"
    ],
@@ -8038,12 +8643,27 @@
    "importance": "common",
    "importanceFrom": "curated",
    "when": "Run a finishing chain on one layer into another: dither a layer alone, copy-generation one photo.",
-   "uses": 3,
+   "uses": 9,
    "usedBy": [
     {
      "name": "strand-ring",
      "kind": "template",
      "file": "recipes/particle-matter/strand-ring.json"
+    },
+    {
+     "name": "banded-wash",
+     "kind": "template",
+     "file": "recipes/xerox-print/banded-wash.json"
+    },
+    {
+     "name": "thread-on-copy",
+     "kind": "template",
+     "file": "recipes/xerox-print/thread-on-copy.json"
+    },
+    {
+     "name": "palm-riso",
+     "kind": "template",
+     "file": "recipes/zine-flyer/palm-riso.json"
     },
     {
      "name": "print-shreds",
@@ -8054,11 +8674,29 @@
      "name": "14255254-strand-ring",
      "kind": "piece",
      "file": "sketches/particle-matter/14255254-strand-ring/piece.json"
+    },
+    {
+     "name": "1240484-gratitude",
+     "kind": "piece",
+     "file": "sketches/xerox-print/1240484-gratitude/piece.json"
+    },
+    {
+     "name": "3923764-via-crucis",
+     "kind": "piece",
+     "file": "sketches/xerox-print/3923764-via-crucis/piece.json"
+    },
+    {
+     "name": "1489014-palm-riso",
+     "kind": "piece",
+     "file": "sketches/zine-flyer/1489014-palm-riso/piece.json"
     }
    ],
    "usageVibes": {
     "noir line": 1,
-    "colour bloom": 1
+    "colour bloom": 1,
+    "scan & relief": 2,
+    "flat editorial": 2,
+    "toner & grit": 1
    },
    "notes": null
   },
@@ -8077,19 +8715,52 @@
    "vibes": [
     "flat editorial",
     "colour bloom",
+    "op & warp",
+    "paper & ink",
+    "type as matter",
+    "scan & relief",
+    "chrome & bevel",
+    "pixel craft",
+    "1-bit & stipple",
+    "signal & glitch",
     "noir line",
-    "paper & ink"
+    "toner & grit"
    ],
    "vibesFrom": "curated + usage",
    "importance": "core",
    "importanceFrom": "curated",
    "when": "2D shapes as data with exact edges, gradients, feather and edge work (kunst-tunnels; soft orbs for bloom).",
-   "uses": 7,
+   "uses": 32,
    "usedBy": [
+    {
+     "name": "scan-clip",
+     "kind": "template",
+     "file": "recipes/chroma-field/scan-clip.json"
+    },
+    {
+     "name": "shard-ring",
+     "kind": "template",
+     "file": "recipes/chrome-logo/shard-ring.json"
+    },
+    {
+     "name": "font-periods",
+     "kind": "template",
+     "file": "recipes/dither-1bit/font-periods.json"
+    },
     {
      "name": "kunst-tunnels",
      "kind": "template",
      "file": "recipes/editorial-poster/kunst-tunnels.json"
+    },
+    {
+     "name": "stamp-tube",
+     "kind": "template",
+     "file": "recipes/fourth-wall/stamp-tube.json"
+    },
+    {
+     "name": "tower-screen",
+     "kind": "template",
+     "file": "recipes/glitch-signal/tower-screen.json"
     },
     {
      "name": "strand-ring",
@@ -8097,9 +8768,39 @@
      "file": "recipes/particle-matter/strand-ring.json"
     },
     {
+     "name": "cafe-wall-figure",
+     "kind": "template",
+     "file": "recipes/score-diagram/cafe-wall-figure.json"
+    },
+    {
+     "name": "disc-bites",
+     "kind": "template",
+     "file": "recipes/score-diagram/disc-bites.json"
+    },
+    {
      "name": "figure-screenshot",
      "kind": "template",
      "file": "recipes/score-diagram/figure-screenshot.json"
+    },
+    {
+     "name": "line-printer-map",
+     "kind": "template",
+     "file": "recipes/type-ascii/line-printer-map.json"
+    },
+    {
+     "name": "banded-wash",
+     "kind": "template",
+     "file": "recipes/xerox-print/banded-wash.json"
+    },
+    {
+     "name": "thread-on-copy",
+     "kind": "template",
+     "file": "recipes/xerox-print/thread-on-copy.json"
+    },
+    {
+     "name": "palm-riso",
+     "kind": "template",
+     "file": "recipes/zine-flyer/palm-riso.json"
     },
     {
      "name": "flat-editorial-174106",
@@ -8107,9 +8808,34 @@
      "file": "sketches/calibration/flat-editorial-174106/piece.json"
     },
     {
+     "name": "4000934-rhum-scan",
+     "kind": "piece",
+     "file": "sketches/chroma-field/4000934-rhum-scan/piece.json"
+    },
+    {
+     "name": "32412198-shard-ring",
+     "kind": "piece",
+     "file": "sketches/chrome-logo/32412198-shard-ring/piece.json"
+    },
+    {
      "name": "systems-shapes",
      "kind": "piece",
      "file": "sketches/demo/systems-shapes/piece.json"
+    },
+    {
+     "name": "3284909-font-periods",
+     "kind": "piece",
+     "file": "sketches/dither-1bit/3284909-font-periods/piece.json"
+    },
+    {
+     "name": "35125526-stamp-tube",
+     "kind": "piece",
+     "file": "sketches/fourth-wall/35125526-stamp-tube/piece.json"
+    },
+    {
+     "name": "6319988-tower-screen",
+     "kind": "piece",
+     "file": "sketches/glitch-signal/6319988-tower-screen/piece.json"
     },
     {
      "name": "14255254-strand-ring",
@@ -8120,15 +8846,68 @@
      "name": "1205181-nested-scales",
      "kind": "piece",
      "file": "sketches/score-diagram/1205181-nested-scales/piece.json"
+    },
+    {
+     "name": "1205215-cafe-wall-figure",
+     "kind": "piece",
+     "file": "sketches/score-diagram/1205215-cafe-wall-figure/piece.json"
+    },
+    {
+     "name": "25070182-disc-bites",
+     "kind": "piece",
+     "file": "sketches/score-diagram/25070182-disc-bites/piece.json"
+    },
+    {
+     "name": "1092219-line-printer-map",
+     "kind": "piece",
+     "file": "sketches/type-ascii/1092219-line-printer-map/piece.json"
+    },
+    {
+     "name": "9600294-ribbon-text",
+     "kind": "piece",
+     "file": "sketches/type-ascii/9600294-ribbon-text/piece.json"
+    },
+    {
+     "name": "1240484-gratitude",
+     "kind": "piece",
+     "file": "sketches/xerox-print/1240484-gratitude/piece.json"
+    },
+    {
+     "name": "3923764-via-crucis",
+     "kind": "piece",
+     "file": "sketches/xerox-print/3923764-via-crucis/piece.json"
+    },
+    {
+     "name": "1489014-palm-riso",
+     "kind": "piece",
+     "file": "sketches/zine-flyer/1489014-palm-riso/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/effect/scan-grain/example/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/system/stamp/example/piece.json"
     }
    ],
    "usageVibes": {
-    "flat editorial": 1,
+    "colour bloom": 2,
+    "chrome & bevel": 1,
+    "pixel craft": 1,
+    "type as matter": 2,
+    "1-bit & stipple": 1,
+    "flat editorial": 5,
+    "op & warp": 3,
+    "signal & glitch": 1,
     "noir line": 1,
-    "colour bloom": 1,
-    "paper & ink": 1
+    "paper & ink": 3,
+    "scan & relief": 2,
+    "toner & grit": 1
    },
-   "notes": null
+   "notes": "# shape: one shape clipped by another (flat-editorial-1, 2026-11-08)\n\nThe shape system has no clip or mask key. When a shape must vanish outside another (a black disc slid over a pale one,\na moon's phase, the overlap of a Venn diagram, a bite out of a circle), draw the **intersection itself** as a `path`\nwhose `d` is two SVG arcs. `path` flattens arcs within `tolerance` (0.02 is invisible) and the edges get exact coverage:\n```json\n{ \"shape\": \"path\", \"d\": \"M 333.834 609.398 A 78.105 78.105 0 0 0 418.506 511.439 A 77.13 77.13 0 0 0 333.834 609.398 Z\",\n  \"fill\": \"#000000\", \"tolerance\": 0.02 }\n```\nFor circles A (centre c, radius Ra) and B (centre b, radius Rb), d = |b − c|, u the unit vector c → b, n = (−u.y, u.x):\n- a = (d² + Ra² − Rb²) / 2d, h = √(Ra² − a²); the crossings are P1,2 = c + a·u ± h·n (none when d ≥ Ra + Rb).\n- The lens is: M P1, the arc of A to P2 (large-arc 1 only when a < 0), the arc of B back to P1 (large-arc 1 only when\n  d − a < 0: a small offset with Ra > Rb), Z.\n- The sweep flag: 1 when the arc, going by increasing angle in y-down coordinates, meets the arc's middle point (for A:\n  c + Ra·u; for B: b − Rb·u) before its end point; else 0. Compute it, do not guess it.\n- The part of A outside B (a crescent) is the same two arcs with A's other side (flip A's large-arc flag and sweep).\n\nWhy not order or blend: a slid disc reaches past its own circle into a neighbour's (12 discs 171 px apart, offsets up to\n130 px), so drawing order cannot hide it, `multiply` darkens the neighbour too, and even-odd contours fill B − A as well.\n`recipes/score-diagram/disc-bites.json` holds twelve such lenses; `recipes/score-diagram/disc-bites/lens.mjs` turns a\nlist of `{ c, b }` centres into the path items (`node lens.mjs cells.json 78.105 77.13`).\n\n# shape: a reference full of blobs, measured in one call (type-as-matter-1, 2026-11-08)\n\nA specimen of many similar marks (periods from a hundred fonts, dots, pebbles, punctuation, confetti) is faster and more\nexact measured than placed: `python recipes/dither-1bit/font-periods/fit.py <image> <piece.json> --report` prints every\nmark's fit, and without `--report` writes them into the document's shape system (`--system <name>`, `--count n` to\nassert the number found, `--light | --dark` for the ink tone).\n- Round marks become `ellipse` items from their coverage moments (centre, semi-axes, `rotate`): an italic face's\n  period is a turned ellipse (-42.5 deg in the font-periods reference), which a box from `boxes.py` cannot say.\n- A mark the ellipse misses (residual above 0.06) becomes a `polygon` from its straight edges: each edge is a peak of\n  the outward-normal angle histogram, fitted by total least squares; corners where neighbours meet. Kinked sides and\n  chamfers come out as extra corners (pentagons, octagons) on their own.\n- A residual of 0.02-0.03 is a JPEG's own edge noise: the fit is done. A mark whose moments equal another's is the same\n  glyph: a weak fit borrows the twin's outline, moved.\n- On an embed whose manifest `file` is null (only `preview.jpg`), `analyze.py`, `compare.py <piece>` and `recipes.mjs\n  verify` stop on the missing file; `boxes.py` and `fit.py` take the image path.\n\n# shape: soft colour fields, fitted; and the crease of a thin feathered shape (colour-bloom-1, 2026-11-09)\n\n- `feather` is a Gaussian of the SIGNED DISTANCE with sigma = feather / 4 (wgsl/shapes.js `shp_cov`; the quad reaches\n  one feather past the outline, so the tail is there), not a blur of the shape. On a shape thinner than about two\n  sigmas (an ellipse with ry 19 and feather 88) the coverage keeps the distance's kink on the medial axis: a thin bright\n  crease runs down the middle of a soft band. Widen the shape, or blur the field after it (`[\"blur\", { \"radius\": 6 }]`\n  in post, or a `finish` system on its layer): a true blur has no crease.\n- A blurred colour field (a defocused video, a gradient poster) is faster and more exact fitted than placed:\n  `python recipes/chroma-field/scan-clip/fit.py --frames <png frames> --layers <layers.json> --write <piece.json>`\n  fits feathered ellipses with the renderer's own model (exact ellipse distance, sigma = feather / 4, over in linear\n  light) to the frames' time-mean, then refits place, radii and feather per frame with a spring and writes keys.\n  Seven ellipses held arena-4000934's mean to rms 5.6 / 255 (region 0.861). An ellipse cannot say a slab with a\n  straight edge and a corner: that stays soft (use a polygon there).\n"
   },
   {
    "id": "systems/pixels",
@@ -8143,24 +8922,58 @@
    "file": "lib/engine/document.js",
    "line": 68,
    "vibes": [
-    "pixel craft"
+    "pixel craft",
+    "1-bit & stipple",
+    "type as matter"
    ],
    "vibesFrom": "curated + usage",
    "importance": "core",
    "importanceFrom": "curated",
    "when": "Pixel art as data: rows, runs, rects, rules, mirrors and copies at integer scale (house-props-doc, 0 pixels off).",
-   "uses": 1,
+   "uses": 7,
    "usedBy": [
+    {
+     "name": "snork-carve",
+     "kind": "template",
+     "file": "recipes/chrome-logo/snork-carve.json"
+    },
     {
      "name": "house-props-doc",
      "kind": "template",
      "file": "recipes/pixel-1bit/house-props-doc.json"
+    },
+    {
+     "name": "woven-rug",
+     "kind": "template",
+     "file": "recipes/pixel-1bit/woven-rug.json"
+    },
+    {
+     "name": "32412179-snork",
+     "kind": "piece",
+     "file": "sketches/chrome-logo/32412179-snork/piece.json"
+    },
+    {
+     "name": "4351144-house-props",
+     "kind": "piece",
+     "file": "sketches/pixel-1bit/4351144-house-props/piece.json"
+    },
+    {
+     "name": "4351174-woven-rug",
+     "kind": "piece",
+     "file": "sketches/pixel-1bit/4351174-woven-rug/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/effect/pixel-upscale/example/piece.json"
     }
    ],
    "usageVibes": {
-    "pixel craft": 1
+    "1-bit & stipple": 2,
+    "type as matter": 1,
+    "pixel craft": 3
    },
-   "notes": null
+   "notes": "# pixels: fractional scales, checking a document in node, a fold and a repeat (pixel-craft-1, 2026-11-09)\n\n**A fractional scale works.** `scale: 2.733831` and a fractional `origin` are accepted: the fragment shader maps every\ndocument pixel to the art pixel holding its centre (`floor((doc + 0.5 - origin) / scale)`), so cells come out 2 or 3 px\nwide exactly where an upscale put them. A picture posted at 1080 wide (Instagram) is usually a whole-art upscale: read the\npitch per axis off the picture (`sketches/pixel-1bit/4351174-woven-rug/measure/pitch.py --ref arena-<id> --out\n<piece>/measure`: a periodogram of the sub-pixel 0.5 crossings; R near 1 is a clean grid) and the cells\n(`resample.py --dir <piece>/measure --exact`: each cell read over the middle half of its span, cut at 0.5, doubtful cells\ncounted). The rug's pitch was 1080 / 395 across and 1200 / 439 down.\n\n**One scale for both axes.** A sprite has one `scale`; when the axes differ (2.73418 and 2.73349), use the mean and accept\nthe drift (here under 0.15 px at the far edges). `effect/pixel-upscale` takes `[sx, sy]` and reads the cells per axis, so\nafter it the drift is gone from the picture.\n\n**Check a document against the cells in node, before any capture.** `pixels.js`'s rasterizer is pure JS: stub the\nWebGPU enums first (as `tests/unit/systems.test.mjs` does: `GPUBufferUsage`, `GPUTextureUsage`, `GPUShaderStage`,\n`GPUMapMode`), then `await import('lib/engine/pixels.js')` and `buildPixels(doc.systems.<name>)`; each sprite comes back\nas `{ w, h, x0, y0, frames: [Uint8Array] }` of colour slots (1 ink, 2 paper, 0 nothing). The rug's\n`measure/raster.mjs` counts art pixels that differ from the transcription: every structured version of the document was\nproved exact (0) this way, at no GPU cost.\n\n**Say a woven or tiled piece as a fold, a repeat and breaks.** An element's `mirrorY` paints the element and its image\n(the sprite's own `mirrorY` copies everything past the axis afterwards and would wipe corrections: use the element's).\n`copies: [[0, 90], [0, 180], [0, 270]]` repeats a block. Then two run lists, one ink and one `\"color\": \"paper\"`, fix what\nthe hand changed: compute them as the difference between the cells and what the fold and the repeat paint. Test the\nstructure band by band before choosing (the rug's `measure/motifs.py`: best mirror axis, best move, periods per column\nband): the rug folds on the left and repeats every 90 rows on the right; a fold over the whole width put the right\npart's checker one row off.\n"
   },
   {
    "id": "systems/instances",
@@ -8749,6 +9562,44 @@
    "notes": null
   },
   {
+   "id": "templates/scan-clip",
+   "kind": "templates",
+   "group": "templates",
+   "name": "scan-clip",
+   "title": "scan-clip",
+   "doc": "A blurred music clip printed and scanned back frame by frame (arena-4000934). The clip is seven feathered ellipses over a red ground, fitted to the gif's time-mean and keyed per frame by scan-clip/fit.py (place, radii and feather drift with the clip; colours and tilt held), then a blur for the video's own softness (it also takes the crease off a feathered shape thinner than its feather). The print and scan is effect/scan-grain with coverage 1: a fresh grain every frame in display values, mostly grey, strongest where an ink is half laid (the solid red and navy quiet, the green and violet grainy, as measured per region). To reuse on another blurred field: extract the gif's frames, write a layers.json first guess (scan-clip/layers.json is this one), run fit.py --frames <dir> --layers <json> --write <piece.json>, then set scanGrain's amount against the reference's grain per region. Misses: the pink slab's crisp top edge and the green notch at the right in the middle frames stay soft (an ellipse is too round for a slab with a corner; a polygon would say it); the comparer reads a 2 px grid the gif barely has (pixel 0.25).",
+   "vibes": [
+    "colour bloom"
+   ],
+   "family": "chroma-field",
+   "reference": "arena-4000934",
+   "score": 0.916,
+   "region": 0.861,
+   "verified": "2026-11-09",
+   "rounds": 7,
+   "derivedFrom": null,
+   "code": null,
+   "origin": "bot-made",
+   "by": "colour-bloom-1",
+   "since": "2026-11-09",
+   "file": "recipes/chroma-field/scan-clip.json",
+   "image": "previews/scan-clip.png",
+   "madeOf": [
+    "passes/blur",
+    "plugins/effect/scan-grain",
+    "sdf/box",
+    "systems/shape"
+   ],
+   "vibesFrom": "own",
+   "importance": "core",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
    "id": "templates/interference",
    "kind": "templates",
    "group": "templates",
@@ -8865,6 +9716,159 @@
    "notes": null
   },
   {
+   "id": "templates/shard-ring",
+   "kind": "templates",
+   "group": "templates",
+   "name": "shard-ring",
+   "title": "shard-ring",
+   "doc": "A demoscene emblem (UNDERGROUND LABEL, a 640 x 480 Amiga screen on 2 px art pixels): one crystal made once and stamped seven times round a centre, the way the artist drew one shard and rotated copies, so its light turns with it (every copy lit on its counter-clockwise side) while the drop shadow falls one way for all (the silhouette moved (11, 17) art px, its edge softened by the lamp's size). The crystal is a height field over its kite (tip, girdle 11.5 px in, a fine inner point near the centre): a ridge on the axis, convex facets that turn away at the rim, a distant light in its own frame (0.52, 0.58, 0.60) solved from the four facet tones, the crowding near the centre taking light away (ao 0.55). The tone picks a place on the crystal's violet range and effect/ramp-dither lays the ranges down in pixels: a checker between two neighbouring violets, the penumbra a one-pixel checker of shadow and ground (amiga's global snap turns that penumbra into a band of a crystal shade). The name is written by the strokes architect pen, one letter per 6 px box on the 7 px pitch, its coverage cut to 1 bit with half-covered corners taken as the palette's lilac; the hairline is two boxes with OKLab gradients the ramps dither. Everything is drawn at art size in the frame's top-left and shown at 2x by pixelScale. By eye 82: the hand-dithered texture inside the facets, the A, N and G and the signature are stand-ins. For another faceted emblem swap the angles, radii, kite, light and ramps.",
+   "vibes": [
+    "chrome & bevel",
+    "pixel craft"
+   ],
+   "family": "chrome-logo",
+   "reference": "arena-32412198",
+   "score": 0.981,
+   "region": 0.998,
+   "verified": "2026-11-09",
+   "rounds": 5,
+   "derivedFrom": null,
+   "code": null,
+   "origin": "bot-made",
+   "by": "chrome-bevel-1",
+   "since": "2026-11-09",
+   "file": "recipes/chrome-logo/shard-ring.json",
+   "image": "previews/shard-ring.png",
+   "madeOf": [
+    "generators/text",
+    "passes/pixelScale",
+    "plugins/effect/ramp-dither",
+    "sdf/box",
+    "systems/shader",
+    "systems/shape",
+    "systems/strokes"
+   ],
+   "vibesFrom": "own",
+   "importance": "core",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
+   "id": "templates/snork-carve",
+   "kind": "templates",
+   "group": "templates",
+   "name": "snork-carve",
+   "title": "snork-carve",
+   "doc": "A one-colour demoscene pixel logo (SNORK, a 640 x 512 Amiga screen on 2 px art pixels, #eeeeee on black) said as it was made: the melting letters drawn as solid masses, then every fold and drip carved back through them as one-pixel slits of the black screen. One pixels sprite, two elements in order: the silhouette (the ink closed by one art pixel, as runs in ink) and the carve (silhouette minus ink, 890 art px, as runs in paper). Pixel-identical (compare.py 1.000, 0 px differ). To reuse on another 1-bit logo: pixelgrid.py <ref> --json pixelgrid.json into the piece, then the piece's transcribe.py (sketches/chrome-logo/32412179-snork/) writes both run lists; recolour ink/paper, give the carve its own colour (a chrome groove), thicken or drop it, or animate the masses with frames and copies. Refuses anti-aliasing, blur, grain and grey: onebit with the ink at linear 0.855 (sRGB 238), tonemap none, dither 0.",
+   "vibes": [
+    "1-bit & stipple",
+    "type as matter"
+   ],
+   "family": "chrome-logo",
+   "reference": "arena-32412179",
+   "score": 1,
+   "region": null,
+   "verified": "2026-11-08",
+   "rounds": 2,
+   "derivedFrom": "house-props-doc",
+   "code": null,
+   "origin": "bot-made",
+   "by": "1-bit-stipple-1",
+   "since": "2026-11-08",
+   "file": "recipes/chrome-logo/snork-carve.json",
+   "image": "previews/snork-carve.png",
+   "madeOf": [
+    "passes/onebit",
+    "systems/pixels"
+   ],
+   "vibesFrom": "own",
+   "importance": "core",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
+   "id": "templates/tipped-letters",
+   "kind": "templates",
+   "group": "templates",
+   "name": "tipped-letters",
+   "title": "tipped-letters",
+   "doc": "An Amiga logo of extruded letters each tipped its own way (SCOOPEX: cream faces in a fine checker, teal walls, 16 colours on 2 px cells). The faces are traced from the picture (its six cream, pink and white entries) and split into one mask per letter, each cropped round its own centre so it turns about itself: one text3d per letter, tipped back 16-26 degrees so its top walls show and turned -12..14 degrees so the left or right walls show as the reference's do, scale taking back the foreshortening the tip adds (the traced face is already as the picture shows it). text3d turns about the middle of its depth, so a face tipped back by a drops by (depth/2) sin a: every position is moved back by that (8 px here). Faces: a rough cream, lit by a lamp in front of the middle of the word over a pink ambient, so the middle letters go white and the ends pink; walls: a teal metal reflecting an airbrushed studio (env stops from black teal to lilac at 14 degrees). effect/ramp-dither lays a face ramp (six creams) and a wall ramp (ten teals) on 2 px cells, so faces never dither into teal. By eye 66 with borrowed letterforms; the walls are straight extrusion bands, the original's hand-drawn tubes with highlights are not made. Next step: grow 0.5 (round 8's faces are 7-19 % thin).",
+   "vibes": [
+    "chrome & bevel",
+    "pixel craft"
+   ],
+   "family": "chrome-logo",
+   "reference": "arena-32412051",
+   "score": 0.861,
+   "region": 0.782,
+   "verified": "2026-11-09",
+   "rounds": 8,
+   "derivedFrom": "letters-possessed",
+   "code": null,
+   "origin": "bot-made",
+   "by": "chrome-bevel-1",
+   "since": "2026-11-09",
+   "file": "recipes/chrome-logo/tipped-letters.json",
+   "image": "previews/tipped-letters.png",
+   "madeOf": [
+    "plugins/effect/ramp-dither",
+    "systems/strokes",
+    "systems/text3d"
+   ],
+   "vibesFrom": "own",
+   "importance": "common",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
+   "id": "templates/bison-ridge",
+   "kind": "templates",
+   "group": "templates",
+   "name": "bison-ridge",
+   "title": "bison-ridge",
+   "doc": "Nothing is stretched: the gif is its first frame's pixels moved (every column keeps its ink count). In each column of the engraving the part above a gap (under the belly, between the legs) falls one pixel a frame into it and stops when it lands, after STOP[x] pixels; legs and hooves below SPLIT[x] stay put and white comes in at the top. Columns with no gap (the legs run up into the body) never move and stand as the peaks; the hatching shears between columns that fell different depths into steep rock-face streaks; the gaps close, so the animal ends as a ridge with its hooves along the bottom. The grey shimmer is the gif encoder re-dithering what changed: ink in a falling column prints grey on a fresh 8.5 % of its pixels each frame and keeps its last throw once landed. Frame 0 is the gif's own (borrowed content); STOP and SPLIT are measured from the gif's last frame (sketches/dither-1bit/2034792-bison-ridge: roll.py, split.py, make.py writes the tables into slide.wgsl), explaining 99.3 % of its pixels. To reuse on another picture: give it a 1-bit image and new STOP / SPLIT tables (make.py's two arrays; a gravity rule that finds each column's gap and its landing would make them from the picture itself); depth scales every fall, speed the pixels per frame, wrap 1 rolls whole columns instead. Misses: a few thin tail columns where the measured fall is ambiguous.",
+   "vibes": [
+    "1-bit & stipple",
+    "paper & ink"
+   ],
+   "family": "dither-1bit",
+   "reference": "arena-2034792",
+   "score": 0.981,
+   "region": 0.942,
+   "verified": "2026-11-08",
+   "rounds": 3,
+   "derivedFrom": null,
+   "code": null,
+   "origin": "bot-made",
+   "by": "1-bit-stipple-1",
+   "since": "2026-11-08",
+   "file": "recipes/dither-1bit/bison-ridge.json",
+   "image": "previews/bison-ridge.png",
+   "madeOf": [
+    "systems/shader"
+   ],
+   "vibesFrom": "own",
+   "importance": "core",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
    "id": "templates/dither-ring",
    "kind": "templates",
    "group": "templates",
@@ -8894,6 +9898,80 @@
    ],
    "vibesFrom": "own",
    "importance": "common",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
+   "id": "templates/font-periods",
+   "kind": "templates",
+   "group": "templates",
+   "name": "font-periods",
+   "title": "font-periods",
+   "doc": "A specimen of one glyph from every font (periods from every font on a hard drive, an openFrameworks frame): a 10 by 10 grid of white periods on black, each scaled into its cell, right edges on a 61.7 px column pitch, rows 61.8 px apart. Not set from fonts (a hundred faces are not installed here) but measured: font-periods/fit.py fits each mark by its coverage moments as an ellipse (centre, semi-axes, and the tilt of an italic face's period) and a mark the ellipse misses (residual above 0.06) as a convex polygon from its straight edges (sub-pixel edge points with outward normals, each edge a peak of the normal-angle histogram fitted by total least squares, corners where neighbours meet); a mark whose moments equal another's is the same font and borrows its twin's outline. Result: 94 ellipses (nine of one italic family at 25.8 x 23.1 px turned -42.5 deg, three of another at -32 deg) and 6 polygons (two rectangles, two italic periods with a kinked left side, one chamfered octagon twice) in one shape system, gamma srgb, display flat. For any specimen of blobs, dots, pebbles or punctuation: python recipes/dither-1bit/font-periods/fit.py <image> <piece.json> --report, then without --report to write the shapes. compare.py and recipes.mjs verify cannot reach this reference (an embed: its manifest file is null, only preview.jpg): an own pixel check gave ink IoU 0.992 and no pixel off by more than half a level; the rest is the JPEG's ringing. By eye: a facsimile of the frame.",
+   "vibes": [
+    "type as matter",
+    "1-bit & stipple"
+   ],
+   "family": "dither-1bit",
+   "reference": "arena-3284909",
+   "score": null,
+   "region": null,
+   "verified": "2026-11-08",
+   "rounds": 3,
+   "derivedFrom": null,
+   "code": null,
+   "origin": "bot-made",
+   "by": "type-as-matter-1",
+   "since": "2026-11-08",
+   "file": "recipes/dither-1bit/font-periods.json",
+   "image": "previews/font-periods.png",
+   "madeOf": [
+    "systems/shape"
+   ],
+   "vibesFrom": "own",
+   "importance": "niche",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
+   "id": "templates/half-ring-turns",
+   "kind": "templates",
+   "group": "templates",
+   "name": "half-ring-turns",
+   "title": "half-ring-turns",
+   "doc": "Concentric half rings that fan into a broken target and close again, as ONE strokes system and one formula (ring-wave's pattern with a rotate instead of a sway). Ring i (innermost 0) turns i + 1 whole turns counter-clockwise per loop under one shared sine ease: \"rotate\": \"=-360 * turns * (i + 1) * (1 - cos(PI * phase)) / 2\", measured on the gif's own 150 frames within 0.1 deg for every ring (the motion is not linear: a linear fit is 1.216x off, which is 12 / pi^2, the sine ease's signature). Half rings: a rings generator with trim [0.5, 1] (the top half; a closed circle starts at 3 o'clock and runs clockwise), butt caps, and \"tolerance\": 0.01 on the generator: at the default 0.25 px sagitta the polygon's chords tilt the butt ends by up to 2.6 deg and pull the edges in. The 1 px white seam along the diameter is each half trimmed by seam / (2 pi r) at both ends (a per table of radii; a radial trim fits the reference as well as a chord cut). Centre (250.5, 250.5), radii, pen 13.96 px and seam 0.53 px were fitted pixel by pixel with a CPU model of the drawing (sketches/dither-1bit/1160619-half-rings/measure/model.py: coverage by 4x4 samples, display-space alpha, the gif's palette; coordinate descent on the share of pixels off by more than 64 levels): 0.3 % of pixels differ. Finishing: the gif's export is the second half of the look. Its palette is 16 greys, all dark but white (0..86 and 255), so an antialiased edge pixel lighter than 170 turns white and one between 86 and 170 turns 86: the edges harden and the gaps between bands stay white. The strokes go into a layer with gamma srgb and gif.wgsl snaps each display value to that list (edges 0.89 -> 0.95, strokes 0.84 -> 0.96, colour 0.91 -> 1.0). For any gif with a few exact colours: read them off every frame (a histogram of all frames, not a k-means palette) and snap to them in display values. Capture limit: the gif is 150 frames, a capture at most 120, so compare.py sees frames 0-119 against the whole loop: its region (0.81), palette and strokes numbers compare different moments (palette and strokes read the middle frame of each sequence, 60 against 75); against the same 120 frames the mean images differ by 0.003 per pixel. By eye a facsimile (97).",
+   "vibes": [
+    "op & warp",
+    "flat editorial"
+   ],
+   "family": "dither-1bit",
+   "reference": "arena-1160619",
+   "score": 0.942,
+   "region": 0.814,
+   "verified": "2026-11-08",
+   "rounds": 4,
+   "derivedFrom": "ring-wave",
+   "code": null,
+   "origin": "bot-made",
+   "by": "op-warp-1",
+   "since": "2026-11-08",
+   "file": "recipes/dither-1bit/half-ring-turns.json",
+   "image": "previews/half-ring-turns.png",
+   "madeOf": [
+    "generators/rings",
+    "systems/shader",
+    "systems/strokes"
+   ],
+   "vibesFrom": "own",
+   "importance": "core",
    "importanceFrom": "score",
    "when": null,
    "uses": 0,
@@ -8965,6 +10043,43 @@
    ],
    "vibesFrom": "own",
    "importance": "common",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
+   "id": "templates/weave-field",
+   "kind": "templates",
+   "group": "templates",
+   "name": "weave-field",
+   "title": "weave-field",
+   "doc": "A colour field churned by noise, seen only through a locked woven screen (Boillot, 2012): the motion is hue moving through a grid that never moves. Two parts. The field (a shader system, weave-field/weave.wgsl) on the 640 x 480 grid the gif was cut down from by nearest neighbour: per pixel and frame one of eight inks (the strongest colour of each hue family in the gif's palette) thrown by the inks' local fbm weights, the warm ones gathering in a swell in the middle, with the tone (a swell plus folded fbm mottling, read through a warp of itself, a step further each frame) in alpha; per-frame gains are keys from the gif's mean colour (the swing to warm at frames 13-19). The screen is the finishing step weaveScreen (plugins/effect/weave-screen): the gif's own 8 x 8 cell of thresholds, measured, so dark areas show only the threads as small crosses and bright ones light everything but two slots per cell, a quincunx on the 45-degree lattice (5.25 px in the gif). Each pixel re-throws its ink and its strength on 80 % of frames, at its own moments. To reuse: another field is a new weave.wgsl writing (ink, tone); the sibling arena-5152578 is a warm oval in a dark ring through the same screen. Misses: the gif's weave reads stronger at viewing size and its field has more distinct hue patches and curving veins; blotch placement is free.",
+   "vibes": [
+    "1-bit & stipple",
+    "colour bloom"
+   ],
+   "family": "dither-1bit",
+   "reference": "arena-5152579",
+   "score": 0.907,
+   "region": 0.817,
+   "verified": "2026-11-08",
+   "rounds": 8,
+   "derivedFrom": "dither-ring",
+   "code": null,
+   "origin": "bot-made",
+   "by": "1-bit-stipple-1",
+   "since": "2026-11-08",
+   "file": "recipes/dither-1bit/weave-field.json",
+   "image": "previews/weave-field.png",
+   "madeOf": [
+    "plugins/effect/weave-screen",
+    "systems/shader"
+   ],
+   "vibesFrom": "own",
+   "importance": "core",
    "importanceFrom": "score",
    "when": null,
    "uses": 0,
@@ -9165,6 +10280,83 @@
    "notes": null
   },
   {
+   "id": "templates/stamp-tube",
+   "kind": "templates",
+   "group": "templates",
+   "name": "stamp-tube",
+   "title": "stamp-tube",
+   "doc": "A cursive tube of stacked outlines (an Illustrator blend) in front of a black square and a flat black silhouette with ears. The tube is the system/stamp plugin: one outline (an ellipse 44 x 92 with the small chin notch of the head it repeats, white with a 3.4 px black edge) pressed every 8 px along a spine of 32 points read off a gridded copy of the reference, turned with the spine, tail first so the head end lies on top; the visible slivers are each copy's tail-side edge. Depth is faked by scale keys along the spine (0.28 on the thin strip that runs away from the eye, 0.6 on the narrow back pass, 1 on the near passes); a second stamp spine is the exit tube in front of the strip. Behind: the square (edges measured to 0.25 px) and the silhouette as three fat round-capped strokes where it shows (left lobe, bump over the square, bulb at the right) plus two ear dots. Stand-ins: a cartoon face of ellipses and pen lines (not the reference's character) and the logo. The piece's build.py writes the document (spines, scale keys). Limits: the reference's copies are the head's outline seen in perspective, so on the far passes they show as thick black crescents; one flat stamp gives even stripes there. By eye 63.",
+   "vibes": [
+    "op & warp",
+    "flat editorial"
+   ],
+   "family": "fourth-wall",
+   "reference": "arena-35125526",
+   "score": 0.786,
+   "region": 0.139,
+   "verified": "2026-11-08",
+   "rounds": 4,
+   "derivedFrom": null,
+   "code": null,
+   "origin": "bot-made",
+   "by": "op-warp-1",
+   "since": "2026-11-08",
+   "file": "recipes/fourth-wall/stamp-tube.json",
+   "image": "previews/stamp-tube.png",
+   "madeOf": [
+    "plugins/system/stamp",
+    "sdf/box",
+    "systems/shape",
+    "systems/strokes"
+   ],
+   "vibesFrom": "own",
+   "importance": "niche",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
+   "id": "templates/band-stairs",
+   "kind": "templates",
+   "group": "templates",
+   "name": "band-stairs",
+   "title": "band-stairs",
+   "doc": "Time slices without frame history: the source is procedural, so each pixel evaluates the clip at its own strip's time. The clip is a grey band pattern along u = y + rise(tau), rise an eased sawtooth (R px per loop: the wrap is each strip's own cut). The strip layout is a bounded walk over hashed segments: plateaus (one delay level, wide strips) and ramps (m levels in steps: staircase edges that climb left to right); levels wrap mod Q (the snap back). Five epochs (E, E4, measured where the gif's columns cut) re-roll the layout, the cut sweeping across in `sweep` frames. Hairlines on some seams brighten the light content. The grey goes through gradientMap (gamma 2.2 so its positions are the shader's grey) with stops measured off the gif: warm black, olive, grey-green, navy, blue, periwinkle, lavender-white. To reuse: replace clip() (any grey pattern of u, or a function of (y, tau)), keep strip(); change Q, R, the epochs and the band list b1..b6 ([tail start, ramp start, plateau start, hard bottom] in px). Misses: the reference's composition (a persistent dark block left of centre: region 0), the blocks' soft left sides, finer hairline clusters.",
+   "vibes": [
+    "signal & glitch",
+    "op & warp"
+   ],
+   "family": "glitch-signal",
+   "reference": "arena-999878",
+   "score": 0.693,
+   "region": 0,
+   "verified": "2026-11-08",
+   "rounds": 3,
+   "derivedFrom": null,
+   "code": null,
+   "origin": "bot-made",
+   "by": "signal-glitch-1",
+   "since": "2026-11-08",
+   "file": "recipes/glitch-signal/band-stairs.json",
+   "image": "previews/band-stairs.png",
+   "madeOf": [
+    "passes/gradientMap",
+    "passes/silver",
+    "systems/shader"
+   ],
+   "vibesFrom": "own",
+   "importance": "niche",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
    "id": "templates/noise-drag",
    "kind": "templates",
    "group": "templates",
@@ -9249,6 +10441,86 @@
    "notes": null
   },
   {
+   "id": "templates/tower-screen",
+   "kind": "templates",
+   "group": "templates",
+   "name": "tower-screen",
+   "title": "tower-screen",
+   "doc": "A dense estate flattened by a long lens into one wall of cells, as shape data only: 35 tower columns measured off the photo (x ranges, the height where each wall turns from pink to sea-green, floor pitch, wall and glass colours by region quantiles). Per tower: the wall as two boxes (pink to the split, green below), the window frames as one pale box on a repeat grid [cols, rows] at the floor pitch, the glass as one grid per pane position (two panes on near towers: one grid each keeps every mullion centred, a half-pitch grid cannot), glass colours by a random palette (dark, teal, a few pale), and a sill shadow grid per floor. Slots are dark boxes with ledge grids (red balconies, the grey shaft). Post: blur 0.25 (the photo softness), grade saturation 1.2, a little mono silver, a light lens vignette; display flat. The generator that writes this document from the tower table is sketches/glitch-signal/6319988-tower-screen/work/build.py (edit the table, rerun). Misses: depth (haze between near and far towers), the bright white window frames of the near towers, the corners lit lighter, the balconies and AC units: by eye a synthetic cousin of the photograph.",
+   "vibes": [
+    "signal & glitch",
+    "op & warp"
+   ],
+   "family": "glitch-signal",
+   "reference": "arena-6319988",
+   "score": 0.729,
+   "region": 0.455,
+   "verified": "2026-11-08",
+   "rounds": 3,
+   "derivedFrom": null,
+   "code": null,
+   "origin": "bot-made",
+   "by": "signal-glitch-1",
+   "since": "2026-11-08",
+   "file": "recipes/glitch-signal/tower-screen.json",
+   "image": "previews/tower-screen.png",
+   "madeOf": [
+    "passes/blur",
+    "passes/grade",
+    "passes/lens",
+    "passes/silver",
+    "sdf/box",
+    "systems/shape"
+   ],
+   "vibesFrom": "own",
+   "importance": "niche",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
+   "id": "templates/hundred-patterns",
+   "kind": "templates",
+   "group": "templates",
+   "name": "hundred-patterns",
+   "title": "hundred-patterns",
+   "doc": "A book cover (One Hundred Patterns, Ben Barry): 37 square tiles of white line patterns on a pebble-grain ultramarine board. The line work is the drawing's own, re-drawn: hundred-patterns/trace.py traces any printed line drawing into one SVG path file for a strokes system (coverage from a channel, Zhang-Suen thinning and the skeleton graph from tools/hand.py, whiskers pruned, each chain pulled to the coverage centroid across the line, sharp corners snapped to where the two sides' fitted lines meet so a square stays square with miter joins, smoothed and simplified to 0.3 px), and writes the thick knots (fan tips, acute junctions wider than 6 px, where centre lines leave holes) as a coverage mask laid in the same layer. One pen, 3.0 px, draws 2420 chains (75 700 px of line) in 0.02 ms. Type: Arial on measured word boxes (the name grown 0.3 px). The print: stock.wgsl composes the board in display values, because the scan's grain is additive there (sigma ~17 equally in R, G and B): a noise height lit from 135 deg, ridges lifted more than hollows darken (hollow 0.5), the white ink mixed over it by the pen's coverage with a fifth of the grain. To use it on another line drawing: run trace.py on the reference (--exclude the type boxes, --dark for dark lines on light paper, --blobs for knots), set the pen to the printed width (compare's strokes width), recolour the stock. By eye: a near facsimile in its line work (borrowed geometry, recorded as source); the type is Arial; the board's grain is a little more regular than the real pebble.",
+   "vibes": [
+    "flat editorial",
+    "noir line"
+   ],
+   "family": "line-geometry",
+   "reference": "arena-474341",
+   "score": 0.967,
+   "region": 0.935,
+   "verified": "2026-11-08",
+   "rounds": 6,
+   "derivedFrom": null,
+   "code": null,
+   "origin": "bot-made",
+   "by": "flat-editorial-1",
+   "since": "2026-11-08",
+   "file": "recipes/line-geometry/hundred-patterns.json",
+   "image": "previews/hundred-patterns.png",
+   "madeOf": [
+    "systems/glyphs",
+    "systems/image",
+    "systems/shader",
+    "systems/strokes"
+   ],
+   "vibesFrom": "own",
+   "importance": "core",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
    "id": "templates/ring-sway",
    "kind": "templates",
    "group": "templates",
@@ -9321,6 +10593,42 @@
    "usedBy": [],
    "usageVibes": {},
    "notes": "# ring-wave: what the reference's rings really do (noir-line-1, 2026-11-08)\n\nReused as is on arena-841677 it scores 0.983 again. Two things a next bot should know before tuning it:\n\n1. **The rings are not moved rigidly in the reference.** Measured with `sketches/line-geometry/841677-ring-wave/measure_rings.py <row>`\n   (midpoint of each ring's left and right crossings on one row, fitted to `dx + A cos(TAU (phase - lag))` over the 30\n   frames), the sway shrinks with the distance from the centre row, the same for every ring:\n   `A(h) / A(0)` = 0.97 at 30 px, 0.89 at 60 px, 0.76 at 90 px, 0.59 at 120 px above or below the centre, which is\n   `cos(h / 128.5)` within 0.01 (the lag grows a little too: +0.01 cycles at 90 px for the middle rings). The pixels of a\n   ring move like `dx(r) + cos(y / 128.5) * A(r) cos(TAU (phase - lag(r)))`. A strokes path can only move whole, so the\n   template's `sway: 0.85` is the best rigid compromise (15 % short on the centre row, too far near the top and bottom):\n   leave it. Matching the centre row exactly (`sway: 1`) costs motion (0.985 → 0.902) and the overall (0.978).\n   A per-point displacement (rings split into arcs, or a shader drawing the rings through that field) is the only way past ~94.\n2. **The outer rings can be measured, not extrapolated.** On the centre row, rings 0–16 resolve on both sides in most\n   frames, and the outermost run's two outer edges give the last ring's centre. Measured values (ring 0 → 19; 17 and 18\n   interpolated between 16 and the rim, which merge):\n   ```\n   \"dx\":  [0.56, 0.53, 0.49, 0.43, 0.36, 0.27, 0.17, 0.06, -0.05, -0.23, -0.39, -0.52, -0.66, -0.79, -0.95, -1.1, -1.25, -1.55, -1.85, -2.15]\n   \"amp\": [6.27, 6.26, 6.26, 6.33, 6.43, 6.63, 6.93, 7.25, 7.53, 7.94, 8.13, 8.27, 8.31, 8.2, 7.96, 7.59, 7.12, 6.42, 5.42, 4.04]\n   \"lag\": [0.2533, 0.2629, 0.2805, 0.302, 0.3282, 0.3576, 0.3881, 0.4204, 0.4516, 0.4847, 0.5143, 0.5455, 0.5763, 0.6062, 0.637, 0.6658, 0.693, 0.7235, 0.754, 0.7845]\n   ```\n   The template's `dx` table puts every ring ~0.55 px left of the reference (its inner rings have dx 0 at centre x 257.9;\n   the reference's ring 0 sits at 258.46) and its rim sways 4.5 / lag 0.7917 where the reference's is 4.04 / 0.7845.\n   With these tables and `sway: 0.85` the piece scores 0.984 and the region map flags no cell (the template flags the\n   right rim). `sketches/line-geometry/841677-ring-wave` holds that version.\n"
+  },
+  {
+   "id": "templates/folded-walls",
+   "kind": "templates",
+   "group": "templates",
+   "name": "folded-walls",
+   "title": "folded-walls",
+   "doc": "Thousands of thin folded walls on a triangular lattice, rising into clustered mounds under a low sun (a greyscale render). The process is a cell extrusion: a triangular tiling's edges are walls, every triangle cell has a height (a mound field, crumpled by a per-cell random share) and every wall rises to the taller of the two cells it parts, its top folded one way or the other, so the cells read as paper tubes. Per-vertex heights (walls whose tops run from one end's height to the other's) were tried first and made spiky cones, not tubes. The scene (walls.wgsl) is drawn by system/raymarch: the distance is the walls of the 3 x 3 parallelogram cells round the point (a flat loop of 27), capped by the block's edge (walls outside it are at least that far), and above the tallest wall the march drops straight to it, so 200 steps reach every wall from 36 units up in ~15 ms at 500 x 640. The mound field is eight clusters read by eye off the reference (layout_at, in its pixels: each ground point is projected through the frame camera with F.viewProj) plus a noise field; placed 0 and a noise threshold give mounds anywhere (the plugin's example). A low sun at the back right (azimuth 40, elevation 26), soft shadows, blue-grey ambient, fxaa, ACES. The light must reach the floor: walls in the flats at ~0.15 of a cell (0.45 shadowed every floor and lost 0.07). Misses: the reference's in-between ground is busy with medium tubes where ours is a clean lattice, its lighting is brighter with deeper shadows (a path-traced render), and its tubes are larger in frame (strokes 1.8 vs 2.4 px).",
+   "vibes": [
+    "scan & relief"
+   ],
+   "family": "particle-matter",
+   "reference": "arena-1965622",
+   "score": 0.686,
+   "region": 0.181,
+   "verified": "2026-11-09",
+   "rounds": 8,
+   "derivedFrom": null,
+   "code": null,
+   "origin": "bot-made",
+   "by": "scan-relief-1",
+   "since": "2026-11-09",
+   "file": "recipes/particle-matter/folded-walls.json",
+   "image": "previews/folded-walls.png",
+   "madeOf": [
+    "passes/fxaa",
+    "plugins/system/raymarch"
+   ],
+   "vibesFrom": "own",
+   "importance": "niche",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
   },
   {
    "id": "templates/galaxy-threads",
@@ -9742,6 +11050,120 @@
    "notes": null
   },
   {
+   "id": "templates/woven-rug",
+   "kind": "templates",
+   "group": "templates",
+   "name": "woven-rug",
+   "title": "woven-rug",
+   "doc": "1-bit pixel art as it reaches the collection from Instagram: the art (here 395 x 439 cells, a rug by hermippe_pixelart) exported big and shrunk by the site to 1080 x 1200, so each art pixel is 1080 / 395 by 1200 / 439 = 2.734 px and every edge a 1.6 px ramp. The pixels system draws the cells nearest at the one mean scale it takes (2.733831; under 0.15 px of drift at the far edges) and effect/pixel-upscale (kernel export, radius 1) redoes the site's shrink per axis in display values: each cell's exact area under a one-pixel tent (MAE 0.0097 against the JPEG, no pixel off by 0.25, edges 1.6 px like the JPEG's; post.blur would brighten every white-on-black edge). The rug is said as structure: a black ground; the left part (border chain, zigzags, the left figures) and the right part's top frieze drawn once and folded by mirrorY about art row 219; the right part (checker pyramids, fishbone arrows, arches, the right figures) one 90-row block and three copies; what the hand changed between the halves and the copies as two run lists of breaks (93.4 % of the white is the fold and the repeat). The cells are the reference's own, read at the measured pitch (borrowed content, see source). To reuse on another upscaled pixel picture: python sketches/pixel-1bit/4351174-woven-rug/measure/pitch.py --ref arena-<id> --out <piece>/measure (the fractional pitch and phase per axis), resample.py --dir <piece>/measure --exact (the art cells), then replace the sprite's draw list (transcribe.py writes runs) and set the sprite's scale and the step's scale to the new pitch. Refuses JPEG blocks and ringing, grain and grey cells.",
+   "vibes": [
+    "pixel craft",
+    "1-bit & stipple"
+   ],
+   "family": "pixel-1bit",
+   "reference": "arena-4351174",
+   "score": 0.983,
+   "region": 0.965,
+   "verified": "2026-11-09",
+   "rounds": 4,
+   "derivedFrom": "house-props-doc",
+   "code": null,
+   "origin": "bot-made",
+   "by": "pixel-craft-1",
+   "since": "2026-11-09",
+   "file": "recipes/pixel-1bit/woven-rug.json",
+   "image": "previews/woven-rug.png",
+   "madeOf": [
+    "plugins/effect/pixel-upscale",
+    "systems/pixels"
+   ],
+   "vibesFrom": "own",
+   "importance": "core",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
+   "id": "templates/cafe-wall-figure",
+   "kind": "templates",
+   "group": "templates",
+   "name": "cafe-wall-figure",
+   "title": "cafe-wall-figure",
+   "doc": "A printed journal figure scanned small (296 x 648): two photographs and line art. The cafe-wall illusion is the op content and is exact as shape data: five rows of grey tiles on a black ground, every tile edge measured per row (the profile across each row crossing between the black and grey tones; alternate rows shifted half a 23.8 px tile), 1.8 px dark mortar lines, a skirting and a lit band below, a black frame. The second photograph (a dark room with five columns of staggered white bricks and a hand-lettered sign) is shapes too: brick columns and rows from the bright-pixel profiles, the sign a white box with stand-in words (too small to read). Both photographs go into a layer and one shader (print.wgsl) lays them on the page: a 3-tap soften in display values (0.16) and grain that scales with the tone (0.12), so the blacks stay solid as printed and the tiles carry the grain; the line art stays crisp outside it (no global blur: it softened the pen lines to 0.41 hardness against 0.66). Mueller-Lyer pair: 1.6 px pen lines on measured end points; the blocks: 1.25 px outlines, a seeded stipple of 0.7-1.1 px dots at 0.42 per px2 (the blocks average 209 against 208), a 3.1 px baseline; italic panel letters in Times on measured boxes (they render heavier than the scan). Tone-match the photos by sampling a tile and a black (fills #777777 and #010101 gave 118 / 1 against 119 / 0.6). By eye 66: the second photograph is a stand-in beyond its tile pattern.",
+   "vibes": [
+    "op & warp",
+    "paper & ink"
+   ],
+   "family": "score-diagram",
+   "reference": "arena-1205215",
+   "score": 0.938,
+   "region": 0.793,
+   "verified": "2026-11-08",
+   "rounds": 4,
+   "derivedFrom": null,
+   "code": null,
+   "origin": "bot-made",
+   "by": "op-warp-1",
+   "since": "2026-11-08",
+   "file": "recipes/score-diagram/cafe-wall-figure.json",
+   "image": "previews/cafe-wall-figure.png",
+   "madeOf": [
+    "generators/text",
+    "sdf/box",
+    "systems/glyphs",
+    "systems/shader",
+    "systems/shape",
+    "systems/strokes"
+   ],
+   "vibesFrom": "own",
+   "importance": "core",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
+   "id": "templates/disc-bites",
+   "kind": "templates",
+   "group": "templates",
+   "name": "disc-bites",
+   "title": "disc-bites",
+   "doc": "Twelve circles after Cassell's Popular Science (1906): one pale disc and one equal black disc slid over it at twelve offsets on black, the black disc vanishing outside its circle, and a hairline in the same grey redrawing each outline. The shape system has no clip, and a slid disc reaches into its neighbours (offsets up to 130 px on a 171 px pitch), so each bite is drawn as the lens where the two discs overlap: an SVG path of two arcs with exact coverage (library/notes/systems/shape.md; disc-bites/lens.mjs turns measured centres into the paths). Measures: pale discs r 78.1 on a 171.255 x 208.271 grid, black discs r 77.13 (each bite edge fitted as a circle, rms 0.05 px), the hairline r 77, 2.2 px, all #dcdcdc, gamma srgb as the vector export laid its edges. Caption in Arial for the neo-grotesque, per word on measured ink boxes, Popular split round its descender and 1906 set digit by digit. By eye: a near facsimile; only the caption's face differs.",
+   "vibes": [
+    "flat editorial"
+   ],
+   "family": "score-diagram",
+   "reference": "arena-25070182",
+   "score": 0.996,
+   "region": 0.992,
+   "verified": "2026-11-08",
+   "rounds": 2,
+   "derivedFrom": null,
+   "code": null,
+   "origin": "bot-made",
+   "by": "flat-editorial-1",
+   "since": "2026-11-08",
+   "file": "recipes/score-diagram/disc-bites.json",
+   "image": "previews/disc-bites.png",
+   "madeOf": [
+    "systems/glyphs",
+    "systems/shape"
+   ],
+   "vibesFrom": "own",
+   "importance": "core",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
    "id": "templates/fan-notes",
    "kind": "templates",
    "group": "templates",
@@ -10091,6 +11513,46 @@
    "notes": null
   },
   {
+   "id": "templates/line-printer-map",
+   "kind": "templates",
+   "group": "templates",
+   "name": "line-printer-map",
+   "title": "line-printer-map",
+   "doc": "A line printer's map (New Hampshire shaded in '.', '0', 'X', '#' under a three-line legend), scanned from a book. The character grid is content, so it is read off the scan, not guessed: line-printer-map/transcribe.py finds each row's baseline from its first-column full stop (the paper feed is uneven, 9.0-11.1 px), the column phase from the full stops (45 columns at 6.682 px, a hair of skew), samples every cell's ink above the print's texture on a half-pixel lattice and clusters the 2250 cells by k-means (the clusters printed as small pictures and named by eye once: three of them are the 0 at three strike offsets). line-printer-map/build.py types it back as ONE glyphs system: the 50 rows as lines of MS Gothic (a thin monospace gothic with a plain zero), box-fitted to the grid's full stops, letterSpacing 6 narrowing the glyphs while the box keeps the pitch and lineHeight setting their height, and per-glyph overrides carrying each row's paper-feed error, the skew and every strike's own jitter (the cell's ink centroid against its character's); the printer's full stop (a 2.2 px square strike) and its heavy oblique # are shape strikes at each cell's ink centroid, their glyphs left in the text at opacity 0 so the frame and the fit stand. The legend is four glyphs lines on their measured boxes. Ink is coverage laid on the sheet by paper (cream #f0eadf, ribbon dry 0.3, scan noise), a 0.2 blur. Reuse: any typed or printed character grid (ASCII art, typewriter art, a line-printer picture): transcribe with the clustering, name the clusters, rebuild with build.py's pattern. By eye: the same sheet; the face differs in details (the legend's 1 and L, the X's crossing).",
+   "vibes": [
+    "type as matter",
+    "paper & ink"
+   ],
+   "family": "type-ascii",
+   "reference": "arena-1092219",
+   "score": 0.857,
+   "region": 0.863,
+   "verified": "2026-11-08",
+   "rounds": 6,
+   "derivedFrom": null,
+   "code": null,
+   "origin": "bot-made",
+   "by": "type-as-matter-1",
+   "since": "2026-11-08",
+   "file": "recipes/type-ascii/line-printer-map.json",
+   "image": "previews/line-printer-map.png",
+   "madeOf": [
+    "passes/blur",
+    "passes/paper",
+    "sdf/box",
+    "systems/glyphs",
+    "systems/shape"
+   ],
+   "vibesFrom": "own",
+   "importance": "common",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
    "id": "templates/yep-okay-warp",
    "kind": "templates",
    "group": "templates",
@@ -10120,6 +11582,48 @@
    ],
    "vibesFrom": "own",
    "importance": "common",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
+   "id": "templates/banded-wash",
+   "kind": "templates",
+   "group": "templates",
+   "name": "banded-wash",
+   "title": "banded-wash",
+   "doc": "A banded painting photographed in its frame (Agnes Martin, Gratitude, 2001). The painting is a process: a gesso ground (paper's tone) under thin washes drawn as coverage masks on the measured, pencil-ruled edges (r = the pale blue field, and the same blue at a quarter strength for the white band, which reads lavender because it is a thinned blue; g = the orange-red band; b = the cream strips), laid as Beer-Lambert dyes by paper with three inks; where the orange's soft edge overlaps the blue the product is the faint dark seam the photograph shows, with nothing drawn for it. The brush: a load field (load.wgsl: horizontal strokes 34 x 9 px over pools 45 px, multiplied into the masks) dragged sideways by drag mean 12 px before paper lays it (the reference's texture, contrast-stretched, is horizontal brushwork, not vertical streaks). The photograph: the lamp sat low at the bottom right, and its falloff, fitted on the row and column means, is (1 - ay (1 - y/H)^ey)(1 - ax (1 - x/W)^ex) per channel (warmer and darker toward the top left), multiplied over the canvas before the frame; the inks were solved under full light by dividing the measured colours by that falloff. The frame (moulding, a one-pixel lip, a two-pixel dark gap) is three even-odd polygons on edges measured off the profiles, keystoned 1.5 px on the left. Everything draws into one layer and soften.wgsl resamples it in display values ([a, 1 - 2a, a], a 0.12): a linear blur lifts the dark gap to grey. effect/scan-grain at 0.01 is the camera. To reuse on another photographed colour-field painting (arena-1240485, the other Martin): measure the row and column means, fit the falloff, divide, solve the inks, move the boxes. Misses: the reference's JPEG 8 x 8 blocks (no JPEG step exists; compare's scale 0.64 is mostly that), the top cream strip is ~2 % less yellow than the photo, and the brush strokes are placed by noise, not where Martin's are.",
+   "vibes": [
+    "scan & relief",
+    "flat editorial"
+   ],
+   "family": "xerox-print",
+   "reference": "arena-1240484",
+   "score": 0.924,
+   "region": 0.938,
+   "verified": "2026-11-09",
+   "rounds": 5,
+   "derivedFrom": "kunst-tunnels",
+   "code": null,
+   "origin": "bot-made",
+   "by": "scan-relief-1",
+   "since": "2026-11-09",
+   "file": "recipes/xerox-print/banded-wash.json",
+   "image": "previews/banded-wash.png",
+   "madeOf": [
+    "passes/drag",
+    "passes/paper",
+    "plugins/effect/scan-grain",
+    "sdf/box",
+    "systems/finish",
+    "systems/shader",
+    "systems/shape"
+   ],
+   "vibesFrom": "own",
+   "importance": "core",
    "importanceFrom": "score",
    "when": null,
    "uses": 0,
@@ -10166,6 +11670,45 @@
    "notes": null
   },
   {
+   "id": "templates/stretched-plant-dyes",
+   "kind": "templates",
+   "group": "templates",
+   "name": "stretched-plant-dyes",
+   "title": "stretched-plant-dyes",
+   "doc": "A colour copier's print re-laid pass by pass. Sheridan's 3M Color-in-Color is a thermal dye-transfer copier: cyan, magenta and yellow passes, each laying dye where things lay on the glass during its pass; the solid red is magenta over yellow (it absorbs more blue than green), the light ground is magenta alone (a rose pink whose blue is above its green), the near-black threads are all three. The scan is solved back into the three dye densities in log space (Beer-Lambert, three channels, three dyes: cyan from its solids, magenta from the median direction of the rose-pink tints, yellow as what the solid red needs beyond magenta; residual 0.004 sRGB), the plates are softened 0.6 px and routed into r, g, b (dyes.wgsl), effect/dye-grain gives each pass its own clumped take-up with the mean kept (thin tints break into specks, solids stay even), and paper lays them as dyes on #f0eee9 with the black table round the sheet (edge 10); blur 0.5 is the photograph. To use on another colour copy (arena-5329014, 5328957, 25919660): run the piece's measure/separate.py for paper and solids, then separate_cmy.py and masters.py dye on that scan (paths at their tops), and swap the masters and the ink hexes. What does not work, measured: red/cyan/black toner plates through copyGeneration (0.912 with area coverage, but the tints print orange-red), CMY toner specks (0.889: an area model turns the rose tint salmon), dyes without grain (0.840: detail 0.59). Content is borrowed: this scores the re-laying process on the reference's own plates; the artist's pencil signature is taken out of the plates (its grey, equal in all three dyes, removed in its box).",
+   "vibes": [
+    "toner & grit",
+    "colour bloom"
+   ],
+   "family": "xerox-print",
+   "reference": "arena-5328999",
+   "score": 0.944,
+   "region": 0.903,
+   "verified": "2026-11-09",
+   "rounds": 9,
+   "derivedFrom": null,
+   "code": null,
+   "origin": "bot-made",
+   "by": "toner-grit-1",
+   "since": "2026-11-09",
+   "file": "recipes/xerox-print/stretched-plant-dyes.json",
+   "image": "previews/stretched-plant-dyes.png",
+   "madeOf": [
+    "passes/blur",
+    "passes/paper",
+    "plugins/effect/dye-grain",
+    "systems/shader"
+   ],
+   "vibesFrom": "own",
+   "importance": "core",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
    "id": "templates/telescope-copy",
    "kind": "templates",
    "group": "templates",
@@ -10201,7 +11744,7 @@
    "uses": 0,
    "usedBy": [],
    "usageVibes": {},
-   "notes": null
+   "notes": "# telescope-copy: swap the stand-in, then retune the curve (toner-grit-1, 2026-11-09)\n\n- **Its copier settings belong to its stand-in.** `exposure 0.38, contrast 1.6` turn Warhol's white face on black into\n  a readable copy; with any other photo they print almost solid. After a swap start at `exposure 1, contrast 0.85-1.0`\n  and look: the reference's right page is mostly speckled mid-tones, not solids.\n- **Choose the stand-in by its masses, not by its subject.** Region was 0 because the stand-in's dark and light masses\n  sit where the spread has the opposite. `sketches/xerox-print/1868947-telescope-spread/measure/standin.py` searches\n  crops (scale, position, mirror) of other references for the highest correlation of blurred darkness with a box of the\n  reference; the right page from Bearden's The Street (arena-1371812, crop [0.273, 0, 0.454, 0.4], flip x) took region\n  0 -> 0.34 and overall 0.648 -> 0.75 in one round. For the small insets a measured crop scored higher but read as a\n  blurry patch: there the eye wants a face, keep the recipe's crops.\n- **The texture of arena-1868947's right page**: `cell 2.5, soften [0.7, 1.8], streaks 0.3, grain 0.08` (finer than\n  the recipe's 4.5 blocks, which read as squares at 1:1). `generations 2` gives the right rounded, vertically chained\n  flecks but merges too many mid-tones into solids (detail 0.62); `uneven 0.2` washes the single ink out.\n- The zine's own photographs show real people: never use them, not even blurred into masses.\n"
   },
   {
    "id": "templates/telescope-riso",
@@ -10235,6 +11778,96 @@
    ],
    "vibesFrom": "own",
    "importance": "niche",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
+   "id": "templates/thread-on-copy",
+   "kind": "templates",
+   "group": "templates",
+   "name": "thread-on-copy",
+   "title": "thread-on-copy",
+   "doc": "Thread on a photocopy on card (Maria Lai, Via Crucis di Ulassai, 1981). Two materials share one sheet and the piece keeps them apart by process: what the copier printed and what was sewn on afterwards. The white line work of the copy's dark field is traced to centre lines (tools/trace.py on the field with everything else set to its median: the piece's measure/prep.py) and split by measure/split.py: long, smooth, bright chains (and short very bright or very smooth pieces between crossings) are the loose thread; short and zigzagging chains are the printed stitches. The printed part goes into a master layer with the drawing's tones (a light margin band, a near-black field, broad feathered lighter washes and the vertical light streak, printed zigzags along both borders) and through ONE copyGeneration (random screen, cell 1.4, soften [0.7, 1.0], edge 1, grain 0.04) and a 0.6 blur (the scan): a velvety dark copy. The copy comes out 0.15-0.2 coverage lighter than its master, so the master is darker than the measured tones (field #0a0a0a for a scan reading 55) and the ink darker than the darkest field (#1d1d1d). The card is paper (tone #f4d29e, fibre 2.6 at scale 4, tooth 3: a cork-like grain, light falling off 27 % toward the top) with the scanner's white bed laid as an opaque white ink on its left and top edges. The sewn part lies on top: two beige satin rows (a 12 px band and a zigzag thread over it) and an outer grey zigzag as shape outlines with zigzag edges, the threads as 2.2 px strokes over a 3.6 px shadow offset (1.6, 2.2). The pencil date is written with the hand style on its measured boxes. soften.wgsl resamples the whole photo in display values; effect/scan-grain 0.045 is the scanner. Misses: the trace's split is rough (part of the bottom-right tangle prints as toner, a few printed dashes lie on top as thread), the satin rows are flat (no sparkle, no needle holes), the thread wisps on the card outside the copy are missing, and the signature is the base hand, not hers. To reuse on another copy with thread or lace: trace that reference's light line work, split it, and set the master's tones from its region means.",
+   "vibes": [
+    "scan & relief",
+    "toner & grit"
+   ],
+   "family": "xerox-print",
+   "reference": "arena-3923764",
+   "score": 0.89,
+   "region": 0.696,
+   "verified": "2026-11-09",
+   "rounds": 6,
+   "derivedFrom": "telescope-copy",
+   "code": null,
+   "origin": "bot-made",
+   "by": "scan-relief-1",
+   "since": "2026-11-09",
+   "file": "recipes/xerox-print/thread-on-copy.json",
+   "image": "previews/thread-on-copy.png",
+   "madeOf": [
+    "generators/text",
+    "passes/blur",
+    "passes/copyGeneration",
+    "passes/paper",
+    "plugins/effect/scan-grain",
+    "sdf/box",
+    "sdf/capsule",
+    "systems/finish",
+    "systems/image",
+    "systems/shader",
+    "systems/shape",
+    "systems/strokes"
+   ],
+   "vibesFrom": "own",
+   "importance": "common",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 0,
+   "usedBy": [],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
+   "id": "templates/palm-riso",
+   "kind": "templates",
+   "group": "templates",
+   "name": "palm-riso",
+   "title": "palm-riso",
+   "doc": "Both sides of a one-ink riso flyer (PALM, Shadow Expert tour) photographed on black. The process: both sides' ink is one master layer drawn dark on white (layers 'back' then 'ink'); the back is laid out in its own frame and turned 0.46 deg, because it was printed 0.36 deg off-square on a sheet that lies 0.82 deg askew (measure the type's drift against the sheet's edges); the back's photograph is screened at twice its size (copyGeneration, 1 px random cells, a curve that takes the scan's blue to full ink) and averaged back by an image system at half size, so every pixel holds four dots: a riso master is finer than the camera. One paper step inks the master as dye in #4853de (tone [1.1, 1.1, 1.1]: the overexposed photograph clips the paper white while the ink keeps its grain; noise 0.045; fibre near 0 so no fibre streaks) and is multiplied onto the black ground and the two white cards; the back's lower right corner lifts past a fold line (a multiply gradient, 0 to -99 levels over 58 px). The camera: blur 0.25 then sharpen 0.8 at 1.2 px (the dark rim at every ink edge). Every word on its measured ink box: PALM in Arial Black letter by letter, the rest in Arial Bold (the 69 table lines one by one with grow 0.25: a column fitted as one block takes the widest line's scale and leaves the others 5 % short), Palberta and the vertical URL in Bookman Old Style Bold letter by letter (the URL's letters cut at the minima of the along-text ink profile). The flyer misspells PHONEIX: keep it. The photo is the reference's own (an architectural collage), recorded as source. Keep the document seed small: paper offsets its noise hash by seed x 1.37 x 41, and seed 1489014 put that past f32 precision (8 px horizontal streaks). By eye: the same flyer with visible differences in the faces (PALM's wide grotesque, Palberta's soft serif); layout, ink, sheets and photo match.",
+   "vibes": [
+    "flat editorial"
+   ],
+   "family": "zine-flyer",
+   "reference": "arena-1489014",
+   "score": 0.947,
+   "region": 0.876,
+   "verified": "2026-11-08",
+   "rounds": 9,
+   "derivedFrom": null,
+   "code": null,
+   "origin": "bot-made",
+   "by": "flat-editorial-1",
+   "since": "2026-11-08",
+   "file": "recipes/zine-flyer/palm-riso.json",
+   "image": "previews/palm-riso.png",
+   "madeOf": [
+    "passes/blur",
+    "passes/copyGeneration",
+    "passes/paper",
+    "passes/sharpen",
+    "sdf/box",
+    "systems/finish",
+    "systems/glyphs",
+    "systems/image",
+    "systems/shape"
+   ],
+   "vibesFrom": "own",
+   "importance": "core",
    "importanceFrom": "score",
    "when": null,
    "uses": 0,
@@ -10278,6 +11911,369 @@
    "usedBy": [],
    "usageVibes": {},
    "notes": null
+  },
+  {
+   "id": "plugins/effect/dye-grain",
+   "kind": "plugins",
+   "group": "plugins",
+   "name": "effect/dye-grain",
+   "title": "effect/dye-grain",
+   "doc": "Each ink's density times its own clumpy grain with mean 1, lighter in the solids: a dye-transfer or riso pass's uneven take-up, before paper's Beer-Lambert inks",
+   "vibes": [
+    "toner & grit",
+    "colour bloom"
+   ],
+   "pluginKind": "effect",
+   "origin": "bot-made",
+   "by": "toner-grit-1",
+   "since": "2026-11-09",
+   "status": "reviewed",
+   "for": "arena-5328999",
+   "params": {
+    "grain": 1,
+    "cell": 1.2,
+    "clump": 2.4,
+    "solid": 0.7,
+    "weights": [
+     1.4,
+     0.45
+    ],
+    "mono": 0,
+    "seed": 1,
+    "animate": 0
+   },
+   "seeAlso": [
+    "passes/paper",
+    "passes/copyGeneration",
+    "templates/chemigram-run"
+   ],
+   "defines": {
+    "effects": []
+   },
+   "file": "plugins/effect/dye-grain/plugin.json",
+   "dir": "plugins/effect/dye-grain",
+   "image": "previews/plugins/effect-dye-grain.png",
+   "design": "# effect/dye-grain\n\n## What it makes\nThe grain of a print laid in dye, one pass per ink: thin dye breaks into fine clumps with paper showing between them,\neach ink with its own clumps, while the solids stay even and the colour of every tint stays the dye's own (a pale\nmagenta is a rose pink, not a salmon). Built for Sonia Landy Sheridan's \"Stretched Plant #2\" (arena-5328999), a 3M\nColor-in-Color print: a thermal dye-transfer colour copier whose cyan, magenta and yellow passes each take up their dye\nin their own uneven specks.\n\n## The process\nA dye-transfer copier (or a riso drum, a sublimation printer) lays each ink in its own pass. The dye does not land as\nan even film: it transfers in clumps, so at a pixel the density is the pass's intended density times how much that\nspot took up, a field that averages 1 over the sheet (the dye is all there, only uneven) and is clumped at two scales\n(single specks of `cell` px over softer clumps of `clump` px). A thin tint breaks visibly into specks; a full layer\nfills every valley and is nearly even (`solid` damps the grain as the density approaches 1). Each pass is a separate\nrun through the machine, so each ink has its own field (`seed` + the channel), and where two inks' clumps meet the\noverlap shows as darker specks of the mixed colour.\n\nThe step works on densities, before the inks are laid: rgb in = the three inks' densities (what `paper` reads with\n`inks: [...]`, or luma for one ink with `mono: 1`), rgb out = the same densities with",
+   "error": null,
+   "vibesFrom": "own",
+   "importance": "niche",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 3,
+   "usedBy": [
+    {
+     "name": "stretched-plant-dyes",
+     "kind": "template",
+     "file": "recipes/xerox-print/stretched-plant-dyes.json"
+    },
+    {
+     "name": "5328999-stretched-plant",
+     "kind": "piece",
+     "file": "sketches/xerox-print/5328999-stretched-plant/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/effect/dye-grain/example/piece.json"
+    }
+   ],
+   "usageVibes": {
+    "toner & grit": 1,
+    "colour bloom": 1
+   },
+   "notes": null
+  },
+  {
+   "id": "plugins/effect/pixel-upscale",
+   "kind": "plugins",
+   "group": "plugins",
+   "name": "effect/pixel-upscale",
+   "title": "effect/pixel-upscale",
+   "doc": "Pixel art at a fractional scale shown the way it was posted: exported big and shrunk by the site's tent filter (or upscaled straight by a bicubic or bilinear resizer), each document pixel re-sampled from the art cells in display values at the art's own pitch per axis",
+   "vibes": [
+    "pixel craft",
+    "1-bit & stipple"
+   ],
+   "pluginKind": "effect",
+   "origin": "bot-made",
+   "by": "pixel-craft-1",
+   "since": "2026-11-09",
+   "status": "reviewed",
+   "for": "arena-4351174",
+   "params": {
+    "scale": [
+     2.734177,
+     2.733485
+    ],
+    "origin": [
+     0,
+     0
+    ],
+    "kernel": "export",
+    "radius": 1,
+    "a": -0.5,
+    "space": "display",
+    "mix": 1
+   },
+   "seeAlso": [
+    "systems/pixels",
+    "passes/pixelScale",
+    "passes/blit",
+    "passes/blur"
+   ],
+   "defines": {
+    "effects": []
+   },
+   "file": "plugins/effect/pixel-upscale/plugin.json",
+   "dir": "plugins/effect/pixel-upscale",
+   "image": "previews/plugins/effect-pixel-upscale.png",
+   "design": "# effect/pixel-upscale\n\n## What it makes\nPixel art as it reaches us through Instagram, a blog or an export dialog: the art drawn at a fractional size (2.734 px\nper art pixel for arena-4351174, the woven rug by hermippe_pixelart; 4.8 px for arena-4351190; ~8.6 px for the sticker\narena-4084237), its cells softened at the edges by the resampler and never turned into a blur. Every edge is a short\nramp, one-pixel lines stay one pixel and keep their darkness, and a cell's middle keeps its exact colour.\n\n## The process\nHow pixel art usually reaches the collection: the artist exports the small drawing big, nearest, at a whole scale (4x,\n8x: hard cells), and the site shrinks the export to its own width (1080 for Instagram) with an antialiasing filter, a\ntent one output pixel wide (Pillow's bilinear shrink), in display values, because the files hold sRGB numbers and the\nresizer never linearises them. Every cell edge then collects a share of the tent: a ramp about 1.6 px wide wherever the\nedge falls between pixels, and a cell's middle keeps its colour. That is `kernel: \"export\"` (the default): each art\ncell's exact area under a tent of `radius` document px (1 = Pillow's bilinear), the limit of a large export. The two\nother kernels are the other pipeline, the small art upscaled straight to the big size by the resizer: `\"cubic\"` (Keys,\na = -0.5: Pillow's and browsers' bicubic; -0.75: Photoshop's older one) and `\"linear\"` (a tent per cell, the softest).\nThe pixels system draws the art near",
+   "error": null,
+   "vibesFrom": "own",
+   "importance": "niche",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 3,
+   "usedBy": [
+    {
+     "name": "woven-rug",
+     "kind": "template",
+     "file": "recipes/pixel-1bit/woven-rug.json"
+    },
+    {
+     "name": "4351174-woven-rug",
+     "kind": "piece",
+     "file": "sketches/pixel-1bit/4351174-woven-rug/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/effect/pixel-upscale/example/piece.json"
+    }
+   ],
+   "usageVibes": {
+    "pixel craft": 1,
+    "1-bit & stipple": 1
+   },
+   "notes": null
+  },
+  {
+   "id": "plugins/effect/ramp-dither",
+   "kind": "plugins",
+   "group": "plugins",
+   "name": "effect/ramp-dither",
+   "title": "effect/ramp-dither",
+   "doc": "Hand-shaded pixel ramps: each pixel finds the colour ramp it lies on (a material's range of the palette) and is dithered by an ordered screen between that ramp's two neighbouring entries only, on chunky cells",
+   "vibes": [
+    "chrome & bevel",
+    "pixel craft"
+   ],
+   "pluginKind": "effect",
+   "origin": "bot-made",
+   "by": "chrome-bevel-1",
+   "since": "2026-11-09",
+   "status": "reviewed",
+   "for": "arena-32412198",
+   "params": {},
+   "seeAlso": [],
+   "defines": {
+    "effects": []
+   },
+   "file": "plugins/effect/ramp-dither/plugin.json",
+   "dir": "plugins/effect/ramp-dither",
+   "image": "previews/plugins/effect-ramp-dither.png",
+   "design": "# effect/ramp-dither\n\n## What it makes\nHand-shaded pixel art in colour ranges: every material of a 90s Amiga picture has its own short ramp of the palette\n(a crystal's eleven violets, a ground and its shadow, a cream face, a teal wall), and a pixel is only ever one of the two\nneighbouring entries of its own ramp, mixed by an ordered screen (a 2 x 2 checker halfway between them, 1-in-4 and\n3-in-4 near either end) on chunky cells. Built for the demoscene logos of the chrome & bevel lane: arena-32412198 (the\nUNDERGROUND LABEL shard ring: violet facets, a checker-dithered dark facet, soft shadows whose edge is a one-pixel\nchecker of shadow and ground) and arena-32412051 (SCOOPEX: cream faces in a fine checker of two creams, teal-grey walls).\n\n## The process\nA Deluxe Paint artist shading with ranges: they pick the range that belongs to the surface (the crystal's violets, the\nfloor's two navies), find where the light puts the surface on that range, and where it falls between two entries they\nlay the two colours down in a regular dither, never a third colour, never a colour from another range. Here the lit\npicture (a raytrace, a shader, a text3d) comes in as the step's source; per cell (`cell` px, one art pixel) its colour is\nplaced on the nearest ramp segment in OKLab (the segment between two neighbouring entries, the closest of all ramps), the\nposition t along that segment (0 at one entry, 1 at the next) is compared with the cell's place in an ordered Bayer\nmatrix (`dither` bayer2",
+   "error": null,
+   "vibesFrom": "own",
+   "importance": "niche",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 5,
+   "usedBy": [
+    {
+     "name": "shard-ring",
+     "kind": "template",
+     "file": "recipes/chrome-logo/shard-ring.json"
+    },
+    {
+     "name": "tipped-letters",
+     "kind": "template",
+     "file": "recipes/chrome-logo/tipped-letters.json"
+    },
+    {
+     "name": "32412051-scoopex",
+     "kind": "piece",
+     "file": "sketches/chrome-logo/32412051-scoopex/piece.json"
+    },
+    {
+     "name": "32412198-shard-ring",
+     "kind": "piece",
+     "file": "sketches/chrome-logo/32412198-shard-ring/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/effect/ramp-dither/example/piece.json"
+    }
+   ],
+   "usageVibes": {
+    "chrome & bevel": 2,
+    "pixel craft": 2
+   },
+   "notes": null
+  },
+  {
+   "id": "plugins/effect/scan-grain",
+   "kind": "plugins",
+   "group": "plugins",
+   "name": "effect/scan-grain",
+   "title": "effect/scan-grain",
+   "doc": "A scan or sensor grain in display values over colour: mostly one value for all channels with a colour share, strongest in the midtones, softened by the scanner and partly laid on 2 x 2 blocks, re-rolled every frame",
+   "vibes": [
+    "colour bloom",
+    "signal & glitch",
+    "scan & relief",
+    "flat editorial",
+    "toner & grit"
+   ],
+   "pluginKind": "effect",
+   "origin": "bot-made",
+   "by": "colour-bloom-1",
+   "since": "2026-11-09",
+   "status": "reviewed",
+   "for": "arena-4000934",
+   "params": {
+    "amount": 0.03,
+    "mono": 0.84,
+    "soft": 0.15,
+    "block": 0.3,
+    "coverage": 0,
+    "dark": 0.45,
+    "seed": 1,
+    "animate": 1
+   },
+   "seeAlso": [
+    "passes/silver",
+    "plugins/effect/dye-grain",
+    "passes/blur"
+   ],
+   "defines": {
+    "effects": []
+   },
+   "file": "plugins/effect/scan-grain/plugin.json",
+   "dir": "plugins/effect/scan-grain",
+   "image": "previews/plugins/effect-scan-grain.png",
+   "design": "# effect/scan-grain\n\n## What it makes\nThe grain a colour picture picks up when it is printed and scanned back, or filmed off a screen by a sensor: a dense,\nfine speckle of light and dark over smooth colour, mostly the same for all three channels (it reads as grey speckle on\nany hue, never as coloured salt), strongest in the midtones, a fresh throw on every frame. Built for arena-4000934\n(Matías Elichabehere, \"Rhum\": a blurred music clip printed frame by frame and scanned back), measured off its 29 frames:\ngrain sigma about 8/255 per channel, channel correlation 0.7, sigma 4.4 in the darks, 7.7 in the midtones, 6.2 in the\nlights, neighbours correlated 0.4 (lag 2: 0), uncorrelated from frame to frame, and slightly stronger within 2 x 2\nblocks than across them.\n\n## The process\nA scanner (or a camera's sensor) reads every pixel with noise: photon and read noise that is one value for the\npixel's brightness plus a smaller share per colour channel, largest where the signal is mid-grey and the sensor least\ncertain, and recorded in the encoded (display) values the file stores, so a deep blue channel speckles as much as a\nbright red one. The optics and the sensor's own filter spread each reading a little into its neighbours (a 3 x 3\nresponse, `soft`), and a scan made at twice the size and halved keeps part of its noise on 2 x 2 blocks (`block`). Each\nframe is a new scan, so the noise is re-thrown every frame (`animate`).\n\nA print adds its own unevenness before the scan: ink laid in par",
+   "error": null,
+   "vibesFrom": "own",
+   "importance": "niche",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 8,
+   "usedBy": [
+    {
+     "name": "scan-clip",
+     "kind": "template",
+     "file": "recipes/chroma-field/scan-clip.json"
+    },
+    {
+     "name": "banded-wash",
+     "kind": "template",
+     "file": "recipes/xerox-print/banded-wash.json"
+    },
+    {
+     "name": "thread-on-copy",
+     "kind": "template",
+     "file": "recipes/xerox-print/thread-on-copy.json"
+    },
+    {
+     "name": "29855773-heat-halo",
+     "kind": "piece",
+     "file": "sketches/chroma-field/29855773-heat-halo/piece.json"
+    },
+    {
+     "name": "4000934-rhum-scan",
+     "kind": "piece",
+     "file": "sketches/chroma-field/4000934-rhum-scan/piece.json"
+    },
+    {
+     "name": "1240484-gratitude",
+     "kind": "piece",
+     "file": "sketches/xerox-print/1240484-gratitude/piece.json"
+    },
+    {
+     "name": "3923764-via-crucis",
+     "kind": "piece",
+     "file": "sketches/xerox-print/3923764-via-crucis/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/effect/scan-grain/example/piece.json"
+    }
+   ],
+   "usageVibes": {
+    "colour bloom": 1,
+    "scan & relief": 2,
+    "flat editorial": 1,
+    "toner & grit": 1
+   },
+   "notes": null
+  },
+  {
+   "id": "plugins/effect/weave-screen",
+   "kind": "plugins",
+   "group": "plugins",
+   "name": "effect/weave-screen",
+   "title": "effect/weave-screen",
+   "doc": "A colour field seen only through a locked woven screen: each pixel of the cut-down source grid lights where the field's tone beats its place in the measured 8 x 8 weave, else the black ground",
+   "vibes": [
+    "1-bit & stipple",
+    "colour bloom"
+   ],
+   "pluginKind": "effect",
+   "origin": "bot-made",
+   "by": "1-bit-stipple-1",
+   "since": "2026-11-08",
+   "status": "reviewed",
+   "for": "arena-5152579",
+   "params": {},
+   "seeAlso": [],
+   "defines": {
+    "effects": []
+   },
+   "file": "plugins/effect/weave-screen/plugin.json",
+   "dir": "plugins/effect/weave-screen",
+   "image": "previews/plugins/effect-weave-screen.png",
+   "design": "# effect/weave-screen\n\n## What it makes\nA colour field seen only through a locked woven screen: a regular lattice of tiny pixel crosses with two short black\nslots per 8 x 8 cell (a quincunx on the 45-degree lattice, 5.25 px apart in the gif), through which churning colour\nshows; the field moves, the weave never does. Built for Nicolas Boillot's 2012 \"Lambeaux\" gifs, arena-5152579 (the\nchurning blotches) and its sibling arena-5152578 (a warm oval in a dark ring), which share the same screen.\n\n## The process\nA woven screen laid over a lit picture, or an ordered dither with a clustered cell: each place of the 8 x 8 cell has its\nown threshold, the tone at which light first comes through there. The places that light first are the threads (they\nprint strongest); the two slots never light (the holes of the weave). Where the field is dark only the threads come\nthrough, as small crosses; where it is bright everything lights but the slots. The cell is measured, not designed: in\nthe gif, per place of the cell, the local tone (the lit share in a 15 px box) at which a pixel there turns from dark to\nlit (sketches/dither-1bit/5152579-weave-field/measure.py). Boillot's gifs are 640 x 480 pictures cut down to 593 x 445\nby nearest neighbour, so the screen works on that source grid (`grid`) and the cut-down drops the same rows and\ncolumns the gif's did; `grid` [0, 0] keeps the frame's own pixels.\n\nThe field comes in as the step's source: rgb is the colour each pixel would print at full strength",
+   "error": null,
+   "vibesFrom": "own",
+   "importance": "niche",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 3,
+   "usedBy": [
+    {
+     "name": "weave-field",
+     "kind": "template",
+     "file": "recipes/dither-1bit/weave-field.json"
+    },
+    {
+     "name": "5152579-weave-field",
+     "kind": "piece",
+     "file": "sketches/dither-1bit/5152579-weave-field/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/effect/weave-screen/example/piece.json"
+    }
+   ],
+   "usageVibes": {
+    "1-bit & stipple": 1,
+    "colour bloom": 1
+   },
+   "notes": "# effect/weave-screen: how an effect plugin passes the gate (the stub does not) (1-bit-stipple-1, 2026-11-08)\n\nThe first effect plugin in the library. Two tricks that make it load and test in plain Node, for whoever writes the next.\n\n`node tools/plugins.mjs new effect/<name>` writes an `index.js` that imports `screenPass` from `lib/engine/post.js` at\nthe top. `post.js` brings the GPU resource classes (`resources.js`), which read `GPUBufferUsage` and friends as they\nload, so in plain Node the module does not import: `plugins check` stops with \"index.js does not load in Node:\nGPUBufferUsage is not defined (… keep GPU work inside functions)\", and the stub's own `test.mjs` fails the same way.\n\nWhat works (`plugins/effect/weave-screen/`, checked):\n- in `index.js`, import post.js only where WebGPU exists, with a top-level await, and refuse inside the step without it:\n  ```js\n  let screenPass = null;\n  if (typeof GPUBufferUsage !== 'undefined') ({ screenPass } = await import('../../../lib/engine/post.js'));\n  // … weaveScreen(graph, src, p) { if (!screenPass) throw new Error('needs WebGPU'); … }\n  ```\n  In the page the enums exist, so the step registers and runs as usual (`loadPlugins` awaits the module).\n- in `test.mjs`, set the enums before a dynamic import, as `tests/unit/print.test.mjs` does:\n  `globalThis.GPUBufferUsage ??= { … }; globalThis.GPUTextureUsage ??= { … }; globalThis.GPUShaderStage ??= { … };`\n  then `const { default: plugin } = await import('./index.js');`.\n- A colour param given as `'#rrggbb'` reaches `screenPass` as a string, which the uniform packer cannot take: convert it\n  to linear `[r, g, b]` in the step (weave-screen's `linearColour`).\n"
   },
   {
    "id": "plugins/generator/hull",
@@ -10488,6 +12484,160 @@
    ],
    "usageVibes": {
     "dust & smoke": 1
+   },
+   "notes": null
+  },
+  {
+   "id": "plugins/system/raymarch",
+   "kind": "plugins",
+   "group": "plugins",
+   "name": "system/raymarch",
+   "title": "system/raymarch",
+   "doc": "A raymarched distance-field scene as a document system: your map() and material() in WGSL, a low sun or point lights, soft shadows and occlusion, drawn through the document's camera",
+   "vibes": [
+    "scan & relief"
+   ],
+   "pluginKind": "system",
+   "origin": "bot-made",
+   "by": "scan-relief-1",
+   "since": "2026-11-09",
+   "status": "reviewed",
+   "for": "arena-1965622",
+   "params": {},
+   "seeAlso": [],
+   "defines": {
+    "systems": []
+   },
+   "file": "plugins/system/raymarch/plugin.json",
+   "dir": "plugins/system/raymarch",
+   "image": "previews/plugins/system-raymarch.png",
+   "design": "# system/raymarch\n\n## What it makes\nA raymarched distance-field scene as a document system: the piece writes its scene as WGSL (`fn map(p: vec3f) -> vec2f`,\noptionally `fn material(id, p, n) -> Material`, both usually `\"file:…\"`), and the system draws it through the\ndocument's camera into the image or a layer, lit by a sun given as azimuth and elevation (soft shadows) and up to three\npoint lights, with ambient occlusion, writing the shared depth so `ssao` and later 3D systems composite with it. Built\nfor arena-1965622 (thousands of thin folded walls on a triangular lattice rising into mounds under a low sun), where\nthe scene is `sketches/particle-matter/1965622-folded-walls/walls.wgsl`; it closes the research's `sdf-system` gap.\n\n## The process\nA camera looks at a world that exists only as a distance: from every pixel a ray steps forward by the distance to the\nnearest surface until it touches one (sphere tracing), the surface's normal is the distance's slope there, and the\nlight is found the way a photographer's sun finds it: a second ray toward the sun stops at anything in the way (a soft\npenumbra from how near it passed), and the open sky the surface can see sets how much ambient reaches it. A sun is a\nlamp so far away that its rays are parallel: the system places one at `distance` along the azimuth and elevation and\ngives it the brightness that lights a surface facing it with `intensity`. The scene is the piece's own process (a\ntiling's walls extruded by a mound field, a l",
+   "error": null,
+   "vibesFrom": "own",
+   "importance": "niche",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 3,
+   "usedBy": [
+    {
+     "name": "folded-walls",
+     "kind": "template",
+     "file": "recipes/particle-matter/folded-walls.json"
+    },
+    {
+     "name": "1965622-folded-walls",
+     "kind": "piece",
+     "file": "sketches/particle-matter/1965622-folded-walls/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/system/raymarch/example/piece.json"
+    }
+   ],
+   "usageVibes": {
+    "scan & relief": 1
+   },
+   "notes": "# Raymarching thin things (scan-relief-1, 2026-11-09)\n\n`sdfPass` marches whatever `map()` returns, so thin walls, wires and studs are cheap only if the distance is bounded\nwell. On arena-1965622 (thousands of 0.09-unit walls on a lattice, seen from 36 units up) two bounds did it, in\n`recipes/particle-matter/folded-walls/walls.wgsl`:\n- **a neighbourhood with an edge**: evaluate only the walls of the 3 x 3 cells round the point (a flat `for k < 9` loop with\n  `k % 3`, `k / 3`, not nested loops: this GPU's pipeline compiler), and cap the distance by how far the point is from\n  that block's edge in the ground plane: walls outside the block are at least that far, so the cap is safe and costs\n  nothing.\n- **a slab skip**: above the tallest wall return `p.y - top`, so rays from the camera drop straight to the walls instead of\n  crawling at the block-edge cap.\nThe scene can read the frame camera: `F.viewProj * vec4f(x, 0, z, 1)` puts a ground point in the picture's pixels, so a\nfield can be laid out where the reference has it (the walls' mound clusters). A far sun is a point light whose\nbrightness falls with the square of the distance: the `sun` option does that sum for you. `layout` is a WGSL reserved\nword: a param named `layout` fails the shader.\n"
+  },
+  {
+   "id": "plugins/system/ribbon",
+   "kind": "plugins",
+   "group": "plugins",
+   "name": "system/ribbon",
+   "title": "system/ribbon",
+   "doc": "Bands dragged along drawn paths and filled by arc length: a text strip that keeps its side of the band (type as a brush), racetrack stripes, a colour ramp; each band drawn on by a share of its length",
+   "vibes": [
+    "type as matter"
+   ],
+   "pluginKind": "system",
+   "origin": "bot-made",
+   "by": "type-as-matter-1",
+   "since": "2026-11-08",
+   "status": "reviewed",
+   "for": "arena-9600294",
+   "params": {},
+   "seeAlso": [],
+   "defines": {
+    "systems": []
+   },
+   "file": "plugins/system/ribbon/plugin.json",
+   "dir": "plugins/system/ribbon",
+   "image": "previews/plugins/system-ribbon.png",
+   "design": "# system/ribbon\n\n## What it makes\nBands dragged along drawn paths and filled by their arc length: a line of type that rides the band like a brush (it keeps\nits side of the band, so it reads upside down where the path turns back), racetrack stripes running along the band, a\ncolour tape whose ramp repeats along it, or a plain colour; each band drawn on by a share of its length, with square ends\nwhere the mouse went down and where it is now. Built for arena-9600294 (THIS & THEN: a drawing tool whose brush is a word,\na haiku, a racetrack or a gradient tape); the lane's other ribbon and type-on-a-curve references need the same move.\n\n## The process\nA mouse drags a brush. The path it leaves (points, smoothed through them by the engine's curves) is the band's spine; the\nbrush is a strip set once (glyphs drawn into a layer, the strip's ink box and its period named), and every pixel of the\nband asks two questions of the spine: how far along it is (arc length) and how far across it, signed (+ on the left of\ntravel, where the letters' tops are). The strip is read at (arc length, distance across), scaled so its cap height fills\n`height` of the band, and repeated every `period`; stripes are the distance across folded into lines; a tape is a ramp of\ncolours over the arc length. Drawing on is the share of the spine the mouse has reached: nothing past it, a square cut at\nit. The spine is fixed data (the gesture), so the WGSL is generated per document with the spine as a table and one block\np",
+   "error": null,
+   "vibesFrom": "own",
+   "importance": "niche",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 2,
+   "usedBy": [
+    {
+     "name": "9600294-ribbon-text",
+     "kind": "piece",
+     "file": "sketches/type-ascii/9600294-ribbon-text/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/system/ribbon/example/piece.json"
+    }
+   ],
+   "usageVibes": {},
+   "notes": null
+  },
+  {
+   "id": "plugins/system/stamp",
+   "kind": "plugins",
+   "group": "plugins",
+   "name": "system/stamp",
+   "title": "system/stamp",
+   "doc": "Copies of one shape stamped along a drawn spine at even arc length, turned with it and drawn back to front, so the path becomes a body: an Illustrator blend, a slinky, a tube of stacked outlines.",
+   "vibes": [
+    "op & warp",
+    "flat editorial"
+   ],
+   "pluginKind": "system",
+   "origin": "bot-made",
+   "by": "op-warp-1",
+   "since": "2026-11-08",
+   "status": "reviewed",
+   "for": "arena-35125526",
+   "params": {},
+   "seeAlso": [],
+   "defines": {
+    "systems": []
+   },
+   "file": "plugins/system/stamp/plugin.json",
+   "dir": "plugins/system/stamp",
+   "image": "previews/plugins/system-stamp.png",
+   "design": "# system/stamp\n\n## What it makes\nA body made of copies: one shape (any `shape` system shape: an ellipse, a polygon, an SVG path, with its fill and its\nstroke) stamped hundreds of times along a drawn spine, each copy turned with the spine and laid over the one before, so\nthe stack of outlines reads as a tube, a slinky, a ribbon of coins. Built for arena-35125526 (a cursive tube of ~300 white\noutlines with black edges ending in a cartoon head, Justin Lincoln); the same move is the researcher's gap\n`repeat-along-path` on arena-35125532 (squares stamped along looping paths into ribbons).\n\n## The process\nAn Illustrator blend, or a rubber stamp walked along a pencil line: the spine is drawn first (points smoothed by\n`curves.js` `pathCurve`, or SVG path data), then the stamp is pressed at equal steps of arc length, its axis turned to\nthe line's heading at that point (or kept to the page), its size following the line's progress. Every press covers what\nis under it, so the drawing order is the depth: the last press is on top, and where the spine crosses itself the later\npart lies over the earlier one. The copies go to the shape system as data (one 6-number transform each), so their edges\nare the shape system's exact coverage and everything that system does (gradients, feather, gamma srgb, layers) works.\n\n## Library search (what exists, why it is not enough)\n- `search \"stacked white outlines slinky tube looping knot\"` → generators/knot (a wire, not copies), templates/kunst-tunnels\n  (n",
+   "error": null,
+   "vibesFrom": "own",
+   "importance": "niche",
+   "importanceFrom": "score",
+   "when": null,
+   "uses": 3,
+   "usedBy": [
+    {
+     "name": "stamp-tube",
+     "kind": "template",
+     "file": "recipes/fourth-wall/stamp-tube.json"
+    },
+    {
+     "name": "35125526-stamp-tube",
+     "kind": "piece",
+     "file": "sketches/fourth-wall/35125526-stamp-tube/piece.json"
+    },
+    {
+     "name": "example",
+     "kind": "piece",
+     "file": "plugins/system/stamp/example/piece.json"
+    }
+   ],
+   "usageVibes": {
+    "op & warp": 1,
+    "flat editorial": 1
    },
    "notes": null
   }

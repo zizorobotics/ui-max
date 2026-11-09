@@ -74,7 +74,10 @@ function scaffold(name, { summary, vibe, by, forRef = null, replaces = [], root 
   const index = `// ${name}: ${summary}
 // The contract is lib/engine/plugins.js; rules.js, particles.js (SHADES), post.js (screenPass), strokes.js (generators) and
 // document.js (system types) say what each kind may do. Keep the process in here; values a piece may change go in params.
-${needsPost ? `import { screenPass } from '${depth}/post.js';\n` : ''}
+${needsPost ? `// post.js reads GPU enums when it loads and Node has none, so the gate's node test could not import this file with a
+// plain import (bots 1-bit-stipple-1 and op-warp-1 hit that): load it only where a GPU exists, else leave the name empty.
+const { screenPass } = globalThis.GPUBufferUsage ? await import('${depth}/post.js') : { screenPass: null };
+` : ''}
 export default {
   name: '${name}',
   ${GROUP[kind]}: {

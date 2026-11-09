@@ -1,0 +1,29 @@
+{
+ "id": "arena-9600294",
+ "lane": "type-as-matter",
+ "bot": "type-as-matter-1",
+ "piece": "sketches/type-ascii/9600294-ribbon-text",
+ "label": "type as a brush: plugins/system/ribbon reads a text strip at (arc length, signed distance across) a drawn path, so the words keep their side and turn over on the way back",
+ "predicted": { "verdict": "partly", "expected": 58 },
+ "reached": { "by_eye": 48, "compare": { "overall": 0.687, "region": 0.266 } },
+ "rounds": 3,
+ "minutes": 85,
+ "searches": [
+  { "q": "list --vibe \"type as matter\" (at the batch start)", "found": ["templates/letters-yep-okay", "templates/yep-okay-warp", "systems/glyphs", "systems/text3d", "passes/warp"], "verdict": "warped and extruded type; nothing sets type along a free path" },
+  { "q": "text along a path ribbon band", "found": ["generators/text", "templates/band-stairs", "templates/letters-yep-okay", "rules/morph", "systems/strokes", "plugins/system/stamp"], "verdict": "stamp places copies of one shape at even arc length (not a continuous strip); strokes have widths, dashes and trims but no fill along the path" },
+  { "q": "type following a curve brush", "found": ["systems/glyphs", "passes/warp", "templates/letters-yep-okay"], "verdict": "glyphs' arc motion is a circle only; warp pushes through noise" },
+  { "q": "arc length band fill along a stroke", "found": ["templates/band-stairs", "fields/fillField", "plugins/system/stamp", "systems/strokes", "generators/text", "systems/shape"], "verdict": "shape's field output has arc length but its distance is unsigned across an open path, so a strip read from it mirrors about the spine" }
+ ],
+ "reused": ["systems/glyphs (the two strips set into a layer)", "systems/shape (the swatches)", "lib/engine/curves.js pathCurve (the spines)", "the stamp plugin's pattern for a system plugin"],
+ "made": { "templates": [], "plugins": ["system/ribbon"], "files": ["sketches/type-ascii/9600294-ribbon-text/frames.py (the gif's own frames and a contact sheet)"] },
+ "source": ["reference: the eight ribbons' centre lines traced by eye on the gif's frames 18, 90 and 114, their widths, fills, draw-on timing and the two sessions' splice points; the words THIS & THEN and Basho's haiku"],
+ "gaps": [
+  { "tag": "text-on-path", "need": "type along a free path keeping its side, stripes and ramps along a band, draw-on by arc length: now plugins/system/ribbon", "points": 0 },
+  { "tag": "path-from-picture", "need": "the ribbons' centre lines traced by eye (about 10 px off; my racetrack loop is the furthest out): a tool that skeletonizes a band of one fill into a smooth polyline and dates its points by the frame they appear", "points": 8 },
+  { "tag": "motion-choreography-guess", "need": "the ribbons drawn in frames 18-60 (a second haiku band, more racetrack, more tapes) and session B's first middle band (frames 66-84) are not traced, so the page stands still where the reference keeps drawing (motion 0.09)", "points": 12 },
+  { "tag": "typeface-missing", "need": "the tool's heavy geometric sans: Arial Black box-fitted stands in", "points": 3 }
+ ],
+ "what_helped": "Extracting the gif's own frames into the piece folder and a contact sheet every 6 frames showed the splice (two sessions, a clear at frame 63); boxes.py line crossings at a level between the grey page and the white band gave the band widths (55 px); the stamp plugin was a clean model for a system plugin (an async factory importing GPU code inside, pure exports for node tests).",
+ "what_misled": "The four samples in frames/ are not in time order and frames 90 and 114 hold different outer bands: without the gif's own frames the sessions look like one drawing. The shape system's field output looked like the way to a band's coordinates, but its distance is not signed across an open path. Two of my shell commands were refused (a variable in a path; a -Confirm switch read as one): my slips, both skipped.",
+ "notes": "Built inline first (a shader system with the spines baked into generated WGSL), then as plugins/system/ribbon because the researcher's gap tag text-on-path names it for the lane; the plugin reproduced the inline numbers (0.686 inline, 0.687 plugin) at a third of the GPU time (0.10 ms for eight bands, 456 spine points). Over the box: about 35 minutes inline, 35 for the plugin, 15 to port and measure. No template: at 48 by eye the piece is not a recreation to start from; the plugin's example carries the look. The superseded inline files ribbons.wgsl and ribbons.fs.wgsl stay in the piece folder (their deletion was refused by the shell guard); piece.json does not use them. compare's sheet samples 120 captured frames against 149, so its panels show different moments; the metrics pair frames by index."
+}

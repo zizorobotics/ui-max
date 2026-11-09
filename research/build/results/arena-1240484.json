@@ -1,0 +1,29 @@
+{
+ "id": "arena-1240484",
+ "lane": "scan-relief",
+ "bot": "scan-relief-1",
+ "piece": "sketches/xerox-print/1240484-gratitude",
+ "label": "a painting photographed: Beer-Lambert washes whose brush load is dragged sideways, under a lamp falloff fitted per channel",
+ "predicted": { "verdict": "now", "expected": 84 },
+ "reached": { "by_eye": 85, "compare": { "overall": 0.924, "region": 0.938 } },
+ "rounds": 5,
+ "minutes": 40,
+ "searches": [
+  { "q": "list --vibe \"scan & relief\"", "found": ["passes/silver", "passes/relief", "passes/gradientMap", "fields/gradient", "systems/shader", "systems/image", "templates/lace-relief"] },
+  { "q": "pale painted wash with faint vertical brush streaks and ruled bands", "found": ["passes/copyGeneration", "templates/trimmed-staves", "templates/telescope-copy", "systems/shape", "passes/silver"], "note": "no wash fill" },
+  { "q": "thin acrylic wash dragged with a wide brush over gesso", "found": ["templates/stretched-plant-dyes", "templates/palm-riso", "passes/silver"], "note": "nothing for a painted wash; stretched-plant-dyes pointed at paper's Beer-Lambert inks" },
+  { "q": "wash streak fill brush", "found": ["fields/fillField", "passes/collage", "systems/scatter", "templates/kunst-tunnels"] },
+  { "q": "canvas weave linen texture under thin paint", "found": ["plugins/effect/weave-screen", "templates/weave-field", "passes/relief"], "note": "a 1-bit woven screen, not a canvas; relief tried in round 2 and dropped" },
+  { "q": "jpeg compression blocks 8x8 artefacts quantised", "found": ["passes/glitch", "passes/posterize", "plugins/effect/scan-grain"], "note": "no JPEG step; scan-grain used for the camera's noise" }
+ ],
+ "reused": ["templates/kunst-tunnels", "systems/shape", "systems/shader", "systems/finish", "passes/paper", "passes/drag", "plugins/effect/scan-grain"],
+ "made": { "templates": ["banded-wash"], "plugins": [] },
+ "source": [],
+ "gaps": [
+  { "tag": "jpeg-blocks", "need": "a JPEG step (8 x 8 DCT blocks, chroma subsampling) for references that are small JPEGs of photographed work: the reference's fine texture is its compression, and compare's scale (0.64) and detail read it", "points": 3 },
+  { "tag": "lamp-falloff", "need": "paper's light is linear and grey; a photographed painting falls off on a curve and warms toward the dark side: an exponent and a per-channel amount on light, or a light step of its own (here an inline multiply shader)", "points": 2 }
+ ],
+ "what_helped": "Row and column means of the reference: the light falloff is the main tone structure (the field is 33 % darker at the top in linear light, 12-22 % at the left by channel); fitting it and dividing it out left one wash colour per band, solved as paper inks. Beer-Lambert inks made the dark seam under the orange band for free (the soft edges overlap). The display-space soften of kunst-tunnels' cut.wgsl and library/notes/passes/blur.md: a linear blur lifted the frame's two-pixel dark gap from 60 to 104.",
+ "what_misled": "The verdict's 'faint vertical brush streaks (fbm stretched x 1 : y 20)': the reference's wash, contrast-stretched, is horizontal brushwork in patches plus JPEG 8 x 8 blocks. boxes.py line v 200 found no band edges at all (light-on-light bands under its threshold): a numpy row profile did it. relief over fine fbm read as watercolour paper (grain 0.64), not paint. compare's deltas ('more strokes x1.54, add tremor') read the JPEG blocks and the frame as line work: ignore them on a photographed painting.",
+ "notes": "Still image, captured at --frames 0. No content taken from the reference beyond measured edges and colours. The white band is the blue wash at a quarter strength (the photograph's white band is lavender; with the gesso as the tone the orange's red could not be reached under Beer-Lambert). The top cream strip stays ~2 % less yellow than the photo (one cream ink serves both strips). By eye: the same picture at viewing size; up close the brush patches are placed by noise and the JPEG blocks are missing."
+}

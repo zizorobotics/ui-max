@@ -1,0 +1,1161 @@
+{
+  "name": "4351144-house-props",
+  "width": 506,
+  "height": 506,
+  "fps": 1,
+  "loop": 0,
+  "seed": 1,
+  "pixelated": true,
+  "background": [
+    1,
+    1,
+    1
+  ],
+  "systems": {
+    "sheet": {
+      "type": "pixels",
+      "ink": "#000000",
+      "paper": "#ffffff",
+      "sprites": [
+        {
+          "id": "house",
+          "scale": 3,
+          "origin": [
+            0,
+            0
+          ],
+          "note": "169 × 118 art pixels on a 3 px grid, mirror-symmetric about art column 83.5 except the door and the balustrade",
+          "draw": [
+            {
+              "note": "left roof plane, light: brick courses along u = x + 2y (mortar where u mod 8 is 6 or 7), joints every 10 px staggered course to course: a running bond in a 2:1 shear",
+              "rect": [
+                33,
+                2,
+                80,
+                67
+              ],
+              "vars": {
+                "u": "x + 2*y"
+              },
+              "where": "u >= 86 && (u % 8 >= 6 || x == 33 || x % 10 == (floor(u / 8) % 2 ? 3 : 9))"
+            },
+            {
+              "note": "right roof plane, dark: the same bond along v = x - 2y, inverted (white mortar on black brick)",
+              "rect": [
+                87,
+                2,
+                134,
+                67
+              ],
+              "vars": {
+                "v": "x - 2*y",
+                "m": "v % 8",
+                "k": "floor((v - 4) / 8)"
+              },
+              "where": "v <= 81 && (!(m == 2 || m == 3 || x % 10 == (k % 2 ? 4 : 8)) || x == 134)"
+            },
+            {
+              "note": "the hip ridge seen end-on: a white strip outlined in black",
+              "rects": [
+                [
+                  81,
+                  2,
+                  86,
+                  2
+                ],
+                [
+                  81,
+                  3,
+                  81,
+                  43
+                ],
+                [
+                  86,
+                  3,
+                  86,
+                  43
+                ]
+              ]
+            },
+            {
+              "rect": [
+                82,
+                3,
+                85,
+                43
+              ],
+              "color": "paper"
+            },
+            {
+              "note": "a dormer on the dark plane: white face, black window, a sill bar, its dark front cut by the course line below it",
+              "rect": [
+                106,
+                22,
+                119,
+                34
+              ],
+              "color": "paper"
+            },
+            {
+              "rects": [
+                [
+                  109,
+                  24,
+                  116,
+                  28
+                ],
+                [
+                  107,
+                  31,
+                  118,
+                  33
+                ]
+              ]
+            },
+            {
+              "rect": [
+                109,
+                35,
+                116,
+                40
+              ],
+              "where": "x - 2*y >= 36"
+            },
+            {
+              "rect": [
+                117,
+                35,
+                117,
+                40
+              ],
+              "color": "paper"
+            },
+            {
+              "note": "the front gable: a 12 px black band down both slopes from the apex, white inside",
+              "rect": [
+                33,
+                44,
+                134,
+                67
+              ],
+              "where": "y <= 48 ? (x >= 166 - 2*y && x <= 1 + 2*y) : ((x >= 166 - 2*y && x <= 177 - 2*y) || (x >= 2*y - 10 && x <= 1 + 2*y))"
+            },
+            {
+              "rect": [
+                33,
+                49,
+                134,
+                67
+              ],
+              "where": "x >= 178 - 2*y && x <= 2*y - 11",
+              "color": "paper"
+            },
+            {
+              "rect": [
+                40,
+                67,
+                41,
+                67
+              ],
+              "color": "paper"
+            },
+            {
+              "note": "the arched gable window: four panes, the top two rounded; its left half and the mirror",
+              "mirror": 83.5,
+              "rects": [
+                [
+                  80,
+                  51,
+                  83,
+                  51
+                ],
+                [
+                  79,
+                  52,
+                  79,
+                  52
+                ],
+                [
+                  78,
+                  53,
+                  78,
+                  53
+                ],
+                [
+                  77,
+                  54,
+                  77,
+                  64
+                ],
+                [
+                  77,
+                  65,
+                  83,
+                  65
+                ],
+                [
+                  78,
+                  66,
+                  83,
+                  66
+                ],
+                [
+                  81,
+                  54,
+                  83,
+                  54
+                ],
+                [
+                  80,
+                  55,
+                  82,
+                  55
+                ],
+                [
+                  79,
+                  56,
+                  82,
+                  58
+                ],
+                [
+                  79,
+                  60,
+                  82,
+                  63
+                ]
+              ]
+            },
+            {
+              "note": "walls and the beam under the eaves",
+              "rects": [
+                [
+                  28,
+                  48,
+                  33,
+                  48
+                ],
+                [
+                  134,
+                  48,
+                  139,
+                  48
+                ],
+                [
+                  28,
+                  48,
+                  28,
+                  117
+                ],
+                [
+                  139,
+                  48,
+                  139,
+                  117
+                ],
+                [
+                  31,
+                  68,
+                  136,
+                  68
+                ]
+              ]
+            },
+            {
+              "rect": [
+                38,
+                68,
+                41,
+                68
+              ],
+              "color": "paper"
+            },
+            {
+              "rects": [
+                [
+                  31,
+                  69,
+                  31,
+                  73
+                ],
+                [
+                  136,
+                  69,
+                  136,
+                  73
+                ],
+                [
+                  31,
+                  74,
+                  136,
+                  74
+                ]
+              ]
+            },
+            {
+              "note": "the porch, left half and its mirror: corner posts, windows, the post beside the door, the rail",
+              "mirror": 83.5,
+              "runs": {
+                "75": [
+                  [
+                    33,
+                    37
+                  ],
+                  [
+                    49,
+                    59
+                  ],
+                  [
+                    62,
+                    66
+                  ]
+                ],
+                "78": [
+                  [
+                    33,
+                    37
+                  ],
+                  49,
+                  59,
+                  [
+                    62,
+                    66
+                  ]
+                ],
+                "81": [
+                  33,
+                  37,
+                  49,
+                  59,
+                  62,
+                  66
+                ],
+                "82": [
+                  33,
+                  [
+                    37,
+                    39
+                  ],
+                  49,
+                  59,
+                  62,
+                  66
+                ],
+                "83": [
+                  33,
+                  [
+                    37,
+                    39
+                  ],
+                  [
+                    49,
+                    59
+                  ],
+                  62,
+                  66
+                ],
+                "84": [
+                  33,
+                  37,
+                  62,
+                  66
+                ],
+                "92": [
+                  [
+                    31,
+                    33
+                  ],
+                  [
+                    37,
+                    39
+                  ],
+                  [
+                    60,
+                    62
+                  ],
+                  [
+                    66,
+                    68
+                  ]
+                ],
+                "93": [
+                  31,
+                  33,
+                  37,
+                  39,
+                  60,
+                  62,
+                  66,
+                  68
+                ],
+                "94": [
+                  31,
+                  33,
+                  37,
+                  [
+                    39,
+                    60
+                  ],
+                  62,
+                  66,
+                  68
+                ],
+                "95": [
+                  31,
+                  [
+                    33,
+                    37
+                  ],
+                  39,
+                  60,
+                  [
+                    62,
+                    66
+                  ],
+                  68
+                ],
+                "96": [
+                  31,
+                  39,
+                  60,
+                  68
+                ],
+                "97": [
+                  31,
+                  [
+                    39,
+                    60
+                  ],
+                  68
+                ],
+                "76-77": [
+                  [
+                    33,
+                    39
+                  ],
+                  49,
+                  [
+                    51,
+                    57
+                  ],
+                  59,
+                  [
+                    62,
+                    66
+                  ]
+                ],
+                "79-80": [
+                  33,
+                  [
+                    37,
+                    40
+                  ],
+                  49,
+                  [
+                    51,
+                    57
+                  ],
+                  59,
+                  62,
+                  66
+                ],
+                "85-86": [
+                  33,
+                  [
+                    37,
+                    40
+                  ],
+                  62,
+                  66
+                ],
+                "87-88": [
+                  33,
+                  [
+                    37,
+                    62
+                  ],
+                  [
+                    66,
+                    74
+                  ]
+                ],
+                "89-91": [
+                  33,
+                  37,
+                  62,
+                  66
+                ]
+              }
+            },
+            {
+              "note": "the balustrade: the right one is the left one moved 68 art pixels, not mirrored",
+              "shift": [
+                68,
+                0
+              ],
+              "runs": {
+                "100": [
+                  [
+                    31,
+                    33
+                  ],
+                  39,
+                  42,
+                  45,
+                  48,
+                  51,
+                  54,
+                  57,
+                  [
+                    60,
+                    62
+                  ],
+                  68
+                ],
+                "101": [
+                  [
+                    31,
+                    33
+                  ],
+                  [
+                    36,
+                    39
+                  ],
+                  42,
+                  45,
+                  48,
+                  51,
+                  54,
+                  57,
+                  [
+                    60,
+                    62
+                  ],
+                  [
+                    65,
+                    68
+                  ]
+                ],
+                "102": [
+                  31,
+                  [
+                    36,
+                    39
+                  ],
+                  42,
+                  45,
+                  48,
+                  51,
+                  54,
+                  57,
+                  60,
+                  [
+                    65,
+                    68
+                  ]
+                ],
+                "103": [
+                  [
+                    31,
+                    68
+                  ]
+                ],
+                "98-99": [
+                  31,
+                  [
+                    37,
+                    39
+                  ],
+                  [
+                    42,
+                    45
+                  ],
+                  [
+                    48,
+                    51
+                  ],
+                  [
+                    54,
+                    57
+                  ],
+                  60,
+                  [
+                    66,
+                    68
+                  ]
+                ]
+              }
+            },
+            {
+              "note": "the door: notched posts either side",
+              "runs": {
+                "75": [
+                  [
+                    74,
+                    76
+                  ],
+                  [
+                    90,
+                    93
+                  ]
+                ],
+                "78": [
+                  [
+                    74,
+                    76
+                  ],
+                  [
+                    90,
+                    93
+                  ]
+                ],
+                "81": [
+                  [
+                    74,
+                    76
+                  ],
+                  [
+                    90,
+                    93
+                  ]
+                ],
+                "84": [
+                  [
+                    74,
+                    76
+                  ],
+                  [
+                    90,
+                    93
+                  ]
+                ],
+                "85": [
+                  [
+                    71,
+                    76
+                  ],
+                  [
+                    90,
+                    96
+                  ]
+                ],
+                "76-77": [
+                  [
+                    72,
+                    76
+                  ],
+                  [
+                    90,
+                    95
+                  ]
+                ],
+                "79-80": [
+                  [
+                    71,
+                    76
+                  ],
+                  90,
+                  [
+                    93,
+                    96
+                  ]
+                ],
+                "82-83": [
+                  [
+                    72,
+                    76
+                  ],
+                  [
+                    90,
+                    95
+                  ]
+                ]
+              }
+            },
+            {
+              "note": "the door's bars on a 3-pixel period",
+              "rect": [
+                78,
+                75,
+                79,
+                85
+              ],
+              "copies": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  6,
+                  0
+                ],
+                [
+                  9,
+                  0
+                ]
+              ]
+            },
+            {
+              "note": "the sill, the letterbox window below the door",
+              "rects": [
+                [
+                  71,
+                  86,
+                  96,
+                  86
+                ],
+                [
+                  76,
+                  89,
+                  91,
+                  89
+                ],
+                [
+                  76,
+                  90,
+                  76,
+                  96
+                ],
+                [
+                  91,
+                  90,
+                  91,
+                  96
+                ],
+                [
+                  78,
+                  91,
+                  89,
+                  95
+                ],
+                [
+                  76,
+                  97,
+                  91,
+                  97
+                ]
+              ]
+            },
+            {
+              "note": "steps and the brick foundation",
+              "runs": {
+                "110": [
+                  [
+                    28,
+                    139
+                  ]
+                ],
+                "111": [
+                  28,
+                  [
+                    32,
+                    45
+                  ],
+                  [
+                    49,
+                    68
+                  ],
+                  [
+                    71,
+                    96
+                  ],
+                  [
+                    100,
+                    115
+                  ],
+                  [
+                    119,
+                    135
+                  ],
+                  139
+                ],
+                "112": [
+                  28,
+                  [
+                    32,
+                    45
+                  ],
+                  [
+                    49,
+                    68
+                  ],
+                  71,
+                  96,
+                  [
+                    100,
+                    115
+                  ],
+                  [
+                    119,
+                    135
+                  ],
+                  139
+                ],
+                "113": [
+                  [
+                    28,
+                    71
+                  ],
+                  [
+                    96,
+                    139
+                  ]
+                ],
+                "106-107": [
+                  [
+                    71,
+                    96
+                  ]
+                ],
+                "108-109": [
+                  [
+                    28,
+                    71
+                  ],
+                  [
+                    96,
+                    139
+                  ]
+                ],
+                "114-115": [
+                  28,
+                  31,
+                  [
+                    35,
+                    43
+                  ],
+                  47,
+                  [
+                    51,
+                    66
+                  ],
+                  [
+                    71,
+                    96
+                  ],
+                  99,
+                  [
+                    103,
+                    117
+                  ],
+                  [
+                    121,
+                    132
+                  ],
+                  136,
+                  139
+                ],
+                "116-117": [
+                  [
+                    28,
+                    71
+                  ],
+                  [
+                    96,
+                    139
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ridge cap",
+          "scale": 1,
+          "origin": [
+            243,
+            6
+          ],
+          "rect": [
+            0,
+            0,
+            17,
+            0
+          ],
+          "color": "paper",
+          "note": "the ridge cap's top row is 2 px tall in the sheet, off the 3 px grid: one paper row in document pixels"
+        },
+        {
+          "id": "person",
+          "scale": 4,
+          "origin": [
+            55,
+            363
+          ],
+          "rows": [
+            "",
+            "",
+            ".......####",
+            ".....########",
+            "....##########",
+            "...############",
+            "...############",
+            "..#############",
+            "..###..#...#.##",
+            "..#.#..#...#.#",
+            "..#.#........#",
+            "..###########",
+            "..####.....#",
+            "..#..##....##",
+            "..#..##....##",
+            "...#####..##",
+            "....########",
+            ".....##..##"
+          ]
+        },
+        {
+          "id": "person in a cap",
+          "scale": 4,
+          "origin": [
+            123,
+            363
+          ],
+          "rows": [
+            "",
+            "",
+            "......########",
+            ".....#........#",
+            "....##.........#",
+            "...###.........#",
+            "...###############",
+            "..################",
+            "..#####..#...#.##",
+            "..###.#..#...#.#",
+            "..###.#........#",
+            "...############",
+            ".....###....##",
+            "....#..##...#.#",
+            "....#..######.#",
+            ".....##..#..##",
+            ".....########",
+            ".....###..###"
+          ]
+        },
+        {
+          "id": "bush",
+          "scale": 4,
+          "origin": [
+            211,
+            379
+          ],
+          "rows": [
+            "",
+            "",
+            ".......####",
+            ".....##....##",
+            "....#........#",
+            "...#.........##",
+            "...#..........#",
+            "..#..#..##..#..#",
+            "..#...##..##...#",
+            "..##..........##",
+            "..#..#..##..#..#",
+            "...#..##..##..#",
+            "...###..##..###",
+            "....##########"
+          ]
+        },
+        {
+          "id": "stump",
+          "scale": 4,
+          "origin": [
+            291,
+            365
+          ],
+          "rows": [
+            "",
+            "",
+            "......######",
+            "....##......##",
+            "...#..######..#",
+            "..#..#......#..#",
+            "..#.#..####..#.#",
+            "..#..#......#..#",
+            "..##..######..##",
+            "..#.##......##.#",
+            "..#.#.######.#.#",
+            "..##..#..#.#.#.#",
+            "..##..##...#.#.#",
+            "..##..##...#.#.#",
+            "..##..##...#.#.#",
+            "..#..#.#..#.#.##",
+            "...###...##.###",
+            ".....########"
+          ]
+        },
+        {
+          "id": "tree",
+          "scale": 4,
+          "origin": [
+            369,
+            375
+          ],
+          "rows": [
+            "",
+            "",
+            ".......#####",
+            "......##...##",
+            ".....#.......#",
+            "....#.#...#..##",
+            "....#......##.#",
+            "...#.#..#.....##",
+            "...#..##.....#.#",
+            "..####.........##",
+            "..#.........#...#",
+            "..##.........##.#",
+            "..###..#......###",
+            "..#####...#..####",
+            "..##.....######.#",
+            "..####..#####..##",
+            "...#############",
+            "...######..#####",
+            "....###########",
+            ".....#########",
+            ".......#####",
+            ".......#####",
+            ".....#.######.#",
+            ".....#########",
+            "....##########",
+            "....###########",
+            ".....#######.##",
+            ".......####.##"
+          ]
+        },
+        {
+          "id": "sprout",
+          "scale": 4,
+          "origin": [
+            60,
+            453
+          ],
+          "rows": [
+            "",
+            "",
+            ".....#",
+            ".....##",
+            "....###..#",
+            ".....##.##",
+            "..##..#.#",
+            "...##"
+          ]
+        },
+        {
+          "id": "grass",
+          "scale": 4,
+          "origin": [
+            120,
+            465
+          ],
+          "rows": [
+            "",
+            "",
+            ".....#",
+            "..##.##..##",
+            "...##.#.##"
+          ]
+        },
+        {
+          "id": "pebble",
+          "scale": 4,
+          "origin": [
+            178,
+            463
+          ],
+          "rows": [
+            "",
+            "",
+            "....##",
+            "..##..##",
+            "..##..##",
+            "....##"
+          ]
+        },
+        {
+          "id": "rock",
+          "scale": 4,
+          "origin": [
+            230,
+            457
+          ],
+          "rows": [
+            "",
+            "",
+            "......####",
+            ".....#....#",
+            "",
+            "...##",
+            "..#..#...###",
+            "........#...#"
+          ]
+        },
+        {
+          "id": "tuft",
+          "scale": 4,
+          "origin": [
+            302,
+            453
+          ],
+          "rows": [
+            "",
+            "",
+            "..#.#",
+            "..#.#"
+          ]
+        },
+        {
+          "id": "tuft 2",
+          "scale": 4,
+          "origin": [
+            330,
+            473
+          ],
+          "rows": [
+            "",
+            "",
+            "..#.#",
+            "..#.#"
+          ]
+        }
+      ]
+    }
+  },
+  "post": [
+    [
+      "onebit",
+      {
+        "level": 0.5
+      }
+    ]
+  ],
+  "display": {
+    "tonemap": "none",
+    "dither": 0
+  },
+  "recipe": {
+    "family": "pixel-1bit",
+    "vibe": [
+      "pixel craft"
+    ],
+    "origin": "bot-made",
+    "by": null,
+    "reference": "arena-4351144",
+    "note": "The Kronbits house-and-props sheet as pure data: one pixels system, each element on its own integer grid (the house on 3 px art pixels at the origin, the props as 4 px sprites at their own origins, one off-grid paper row in document pixels). The house is drawn as a process where it has one: both roof planes are a running bond in a 2:1 shear written as rules over art pixels (rect + where + vars), the window and the porch are a left half and its mirror about column 83.5, the balustrade is a copy moved 68 pixels, the door bars a copy every 3; the rest is transcribed as runs and inclusive rects. Pixel-identical to the reference (compare.py 1.000, 0 px differ). Swap a sprite, recolour ink/paper, move or flip a prop: each is one value. Refuses anti-aliasing, blur, grain and grey: onebit, tonemap none, dither 0.",
+    "verified": null,
+    "metrics": null,
+    "demo": "sketches/demo/systems-pixels-doc",
+    "derivedFrom": "house-props-doc",
+    "comparer": "region map (day 3)",
+    "capture": {
+      "frames": "0"
+    }
+  },
+  "derivedFrom": {
+    "name": "house-props-doc",
+    "edits": []
+  },
+  "ref": "arena-4351144",
+  "by": "pixel-craft-1",
+  "label": "nothing new: house-props-doc as is, 0 px different (roof bonds as where rules, porch and window mirrored, balustrade a copy; props transcribed)",
+  "source": [
+    "reference (through the template house-props-doc): the props' sprites and the house's irregular parts (posts, door, steps, foundation) transcribed as rows, runs and rects; the roof bonds, mirrors and copies are rules"
+  ]
+}

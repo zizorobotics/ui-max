@@ -4,6 +4,7 @@
 import { createServer } from 'node:http';
 import { watch, existsSync, readFileSync, statSync, readdirSync } from 'node:fs';
 import { join, extname, resolve } from 'node:path';
+import { execFile } from 'node:child_process';
 import { ROOT } from './browser.mjs';
 
 const port = +(process.argv[process.argv.indexOf('--port') + 1] || 8417);
@@ -22,6 +23,17 @@ const srv = createServer((req, res) => {
   if (url.pathname === '/__list') {   // pieces on disk, for the preview tool's picker
     res.writeHead(200, { 'Content-Type': 'application/json' });
     return res.end(JSON.stringify(listPieces()));
+  }
+  if (url.pathname === '/__app-stamp') {   // the app asks how many captures are newer than its build (?since=<ms>)
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    return res.end(JSON.stringify(appStamp(+url.searchParams.get('since') || 0)));
+  }
+  if (url.pathname === '/__build-app' && req.method === 'POST') {   // the app's "rebuild" button: node tools/app.mjs build
+    execFile(process.execPath, [join(ROOT, 'tools/app.mjs'), 'build'], { cwd: ROOT, timeout: 600000 }, (err, stdout, stderr) => {
+      res.writeHead(err ? 500 : 200, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end(`${stdout || ''}${stderr || ''}${err ? `\n${err.message}` : ''}`);
+    });
+    return;
   }
   let p = join(ROOT, decodeURIComponent(url.pathname));
   if (!p.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
@@ -46,6 +58,26 @@ function listPieces() {
   };
   walk(join(ROOT, 'sketches'), 0);
   return out;
+}
+
+function appStamp(since = 0) {   // captured pieces on disk: how many, the newest capture's time, how many are newer than `since`
+  let versions = 0, newest = 0, newer = 0;
+  const sk = join(ROOT, 'sketches');
+  if (!existsSync(sk)) return { versions, newest, newer };
+  for (const fam of readdirSync(sk, { withFileTypes: true })) {
+    if (!fam.isDirectory() || fam.name.startsWith('_')) continue;
+    for (const piece of readdirSync(join(sk, fam.name), { withFileTypes: true })) {
+      if (!piece.isDirectory()) continue;
+      for (const f of ['render.gif', 'render.png', 'render.mp4', 'compare.png']) {
+        const fp = join(sk, fam.name, piece.name, 'renders', f);
+        if (!existsSync(fp)) continue;
+        const t = statSync(fp).mtimeMs;
+        versions++; newest = Math.max(newest, t); if (t > since) newer++;
+        break;
+      }
+    }
+  }
+  return { versions, newest, newer };
 }
 
 let timer = null;

@@ -1,0 +1,36 @@
+{
+ "id": "arena-2034792",
+ "lane": "1-bit-stipple",
+ "bot": "1-bit-stipple-1",
+ "piece": "sketches/dither-1bit/2034792-bison-ridge",
+ "label": "nothing is stretched: in every column the engraving above a gap falls a pixel a frame until it lands; the columns with no gap stand as the peaks",
+ "predicted": { "verdict": "partly", "expected": 58 },
+ "reached": {
+  "by_eye": 92,
+  "compare": { "overall": 0.981, "region": 0.942, "motion": 0.932, "orientation": 0.984, "edges": 0.993, "palette": 0.981 },
+  "pixel_agreement": { "ink_mean": 0.9942, "ink_min": 0.9933, "exact_colour_mean": 0.936, "frame_0": 1.0 }
+ },
+ "rounds": 3,
+ "minutes": 14,
+ "searches": [
+  { "q": "engraving pulled into jagged ridge of hatched peaks", "found": ["fields/curlOf", "systems/particles", "generators/text", "passes/blur", "templates/kunst-tunnels"] },
+  { "q": "columns slide down a pixel a frame wrapping each stops at its own depth", "found": ["templates/band-stairs", "passes/errorDiffuse", "passes/copyGeneration", "templates/font-periods", "passes/pixelate"] },
+  { "q": "per column vertical shift roll of an image displacement profile", "found": ["systems/image", "rules/imageForce2D", "templates/band-stairs", "templates/fan-score"] },
+  { "q": "pixel sort stretch strands angle 90", "found": ["passes/pixelScale", "systems/pixels", "passes/drag", "rules/morph", "generators/hatch"] }
+ ],
+ "reused": ["systems/shader", "document images (a declared image read as a shader input)", "display flat (tonemap none, dither 0)"],
+ "made": { "templates": ["bison-ridge"], "plugins": [], "notes": [] },
+ "source": [
+  "reference: frame 0 of the gif (the bare engraving) as the source layer, bison.png (also in recipes/dither-1bit/bison-ridge/)",
+  "measured: each column's fall (roll.py, rolls.json) and the row where its gap begins (split.py, split.json), fitted to the gif's last frame; make.py writes both as tables into slide.wgsl",
+  "measured: the grey shimmer, 8.5 % of the ink re-thrown each frame where the picture moves (grey.py)"
+ ],
+ "gaps": [
+  { "tag": "photo-content", "need": "the engraving: taken from the gif's own frame 0 under the reference policy (borrowed content, said in source)", "points": 0 },
+  { "tag": "column-fall", "need": "the reusable process: a layer whose columns fall into their gaps at a speed until they land, the gaps and landings found in the picture by a gravity rule (here they are a measured table, so another picture needs a new fit); the researcher's image-stretch-profile was the wrong diagnosis", "points": 4 },
+  { "tag": "encoder-shimmer", "need": "a gif encoder's re-dither of changed pixels as a finishing step (grey re-thrown where the frame changed, held where it did not); inline in slide.wgsl here", "points": 1 }
+ ],
+ "what_helped": "One number reframed it: every column keeps its ink count in all 306 frames (measure.py), so the animation moves pixels and makes none. A per-column roll fit then explained 97.7 % of the last frame and showed each column moving exactly one pixel a frame until it stops (roll.py); the column with the hooves left in place pointed at a split, and a fall above a split explains 99.3 % (split.py). The extracted frames, small single-purpose scripts (column.py, shift.py, agree.py) and reading the engraving texel by texel (frame 0 pixel-identical) did the rest.",
+ "what_misled": "The verdict: 'copies of the print stretched upward under a peak profile', 'drag strands masked by a growing peaks layer'. Nothing is stretched or copied: the peaks are the columns that never move (the legs run up into the body there), the valleys are columns that fell, and what looked like mirrored copies is the legs closing up under the falling body. A first build that rolled whole columns (0.939, region 0.753) wrapped the legs round to the top; the split fixed it (0.982). The trace's staves hint (22 'staves' = the hatching) and its pixel grid (none) were noise here. refit.py (falls and splits refit on frames 30, 90, 150, 305) changed 4 columns for a 0.00002 gain, so the last-frame fit stands.",
+ "notes": "The searches ran after the measurement scripts and a first draft of the slide shader, before the piece was assembled and captured (the order is in the report). Captured every third frame (0:306:3, 102 frames, under the 120 cap) so the time means cover the whole gif; compare asks for consecutive frames for its motion number. The grey shimmer is right in kind (measured: re-thrown, not carried, in falling columns) but random in place, so exact-colour agreement stays at 0.936 while ink agreement is 0.994. A borrowed-content score: the engraving and the falls are the gif's own; the process (a fall into the gap, landing, the encoder's shimmer) is the engine's."
+}

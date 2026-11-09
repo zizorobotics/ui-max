@@ -1,0 +1,18 @@
+{
+  "name": "dye-grain-example",
+  "note": "Three dye passes (cyan, magenta, yellow), each a disc of density ramping from a thin tint at its rim to a solid at its centre, grained by dyeGrain (each pass its own clumps) and laid by paper as Beer-Lambert inks: the tints break into specks, the solids stay even, the overlaps print red, blue, green and near-black.",
+  "width": 640, "height": 360, "fps": 1, "loop": 1, "seed": 3,
+  "background": "#000000",
+  "plugins": ["effect/dye-grain"],
+  "systems": {
+    "plates": { "type": "shader", "blend": "opaque",
+      "params": { "c": [250, 150], "m": [390, 150], "y": [320, 245], "r": 125 },
+      "fs": "@fragment fn fs(i: VSOut) -> @location(0) vec4f {\n  let p = i.uv * F.res;\n  let dc = saturate(1.15 - length(p - U.c) / U.r);\n  let dm = saturate(1.15 - length(p - U.m) / U.r);\n  let dy = saturate(1.15 - length(p - U.y) / U.r);\n  return vec4f(dc, dm, dy, 1.0);\n}" }
+  },
+  "post": [
+    ["dyeGrain", { "grain": 1, "cell": 1.2, "clump": 2.4, "solid": 0.7 }],
+    ["paper", { "inks": ["#3794cb", "#d82c51", "#f0c343"], "tone": "#f0eee9", "fibre": 0.1, "mottle": 0.5, "vignette": 0, "seed": 2 }],
+    ["blur", { "radius": 0.4 }]
+  ],
+  "display": { "flat": true }
+}

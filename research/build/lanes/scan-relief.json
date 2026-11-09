@@ -143,6 +143,7 @@
     "display: flat"
    ],
    "start_from": [
+    "banded-wash",
     "kunst-tunnels"
    ],
    "missing": [
@@ -150,7 +151,7 @@
    ],
    "blocker": null,
    "verdict_file": "research/feasibility/items/arena-1240485.json",
-   "notes": "400 x 403. Squares are equal (~66 px) and their edges slightly soft; measure with boxes.py boxes. The wash is more mottled than 1240484's (visible vertical drags): raise the streak amount. Refuses a third block, curves and text.",
+   "notes": "400 x 403. Squares are equal (~66 px) and their edges slightly soft; measure with boxes.py boxes. The wash is more mottled than 1240484's (visible vertical drags): raise the streak amount. Refuses a third block, curves and text. Shift 1 (scan-relief-1): banded-wash (paper with inks on measured edges, the brush load dragged, a lamp falloff fitted per channel, a display-space soften, scan-grain) reached 85 on Gratitude; measure the row and column means first, and check the brushwork's direction on the stretched picture (Gratitude's read horizontal, not vertical as the verdict said); compare's stroke deltas fire on JPEG blocks: ignore.",
    "wave": null,
    "order": 4
   },
@@ -216,6 +217,7 @@
     "post: paper (tone #f4f3ef, light ink), display flat"
    ],
    "start_from": [
+    "thread-on-copy",
     "telescope-copy"
    ],
    "missing": [
@@ -224,7 +226,7 @@
    ],
    "blocker": "the city is a photograph; stand-in towers carry the stepped repeats and the high-key toner",
    "verdict_file": "research/feasibility/items/arena-25926722.json",
-   "notes": "1900 x 1297. Copies step mostly sideways by ~180-250 px with a small vertical drift; the leftmost copies are the faintest. The pencil lines are ~20-25 px tall soft pencil: hand.py capture reads pencil (grain over 0.23 smooths). Refuses grey midtones and colour.",
+   "notes": "1900 x 1297. Copies step mostly sideways by ~180-250 px with a small vertical drift; the leftmost copies are the faintest. The pencil lines are ~20-25 px tall soft pencil: hand.py capture reads pencil (grain over 0.23 smooths). Refuses grey midtones and colour. Shift 1 (scan-relief-1): telescope-copy's coarse copyGeneration (cell 4.5) makes blobs at 1700 px; a fine cell (1.4) with a 0.6 blur gave the velvety dark copy; measure the sheet's tone off the scan, not the verdict.",
    "wave": null,
    "order": 6
   },
@@ -252,6 +254,7 @@
     "display: flat"
    ],
    "start_from": [
+    "thread-on-copy",
     "telescope-copy",
     "toner-mailer"
    ],
@@ -261,7 +264,7 @@
    ],
    "blocker": "half the spread is a photograph of a person",
    "verdict_file": "research/feasibility/items/arena-34106348.json",
-   "notes": "1200 x 898. The right page alone could reach ~60: arches ~30-40 px wide in rows ~25 px apart, nested 3-5 lines deep. The left page's ground is a coarse dot screen (visible cells ~4 px): copyGeneration screen bayer or a dots fill. Refuses colour and deep black.",
+   "notes": "1200 x 898. The right page alone could reach ~60: arches ~30-40 px wide in rows ~25 px apart, nested 3-5 lines deep. The left page's ground is a coarse dot screen (visible cells ~4 px): copyGeneration screen bayer or a dots fill. Refuses colour and deep black. Shift 1 (scan-relief-1): copyGeneration at a fine cell (1.4) plus a little blur for the copy; the card and page tones measured off the scan; thread-on-copy's soften.wgsl for the display-space resample.",
    "wave": null,
    "order": 7
   },
@@ -321,14 +324,16 @@
     "post: ssao, blur on the background layer only, grade warm",
     "display: aces"
    ],
-   "start_from": [],
+   "start_from": [
+    "folded-walls"
+   ],
    "missing": [
     "photo-content",
     "mesh-import"
    ],
    "blocker": "a press photograph: only the studded shell is a process",
    "verdict_file": "research/feasibility/items/arena-22564883.json",
-   "notes": "1170 x 879. Not recreation material as a whole: the idea (domes repeated over one shell) is the stealable part; a piece on that idea alone would be a good SDF exercise. Refuses glitch, graphics and bright colour.",
+   "notes": "1170 x 879. Not recreation material as a whole: the idea (domes repeated over one shell) is the stealable part; a piece on that idea alone would be a good SDF exercise. Refuses glitch, graphics and bright colour. Shift 1 (scan-relief-1): system/raymarch draws a raymarched scene as a document system (scene and material WGSL, a sun by azimuth and elevation, soft shadows, AO, the shared depth): start there, not a code piece with ctx.sdf; a far sun needs intensity x distance squared, which the plugin does.",
    "wave": null,
    "order": 9
   }

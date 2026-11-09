@@ -1,0 +1,44 @@
+{
+  "name": "1868947-telescope-spread",
+  "ref": "arena-1868947",
+  "by": "toner-grit-1",
+  "label": "nothing new in process (telescope-copy's copier): the right page's stand-in chosen by measurement, the crop of 7 other references whose blurred darkness best follows the spread's (standin.py), screened finer on a flatter curve so it breaks into speck fields",
+  "source": [],
+  "note": "toner & grit / process: a zine spread printed in one blue riso ink and photographed on a grey table. The right page is a photo enlarged until it breaks into toner: a random screen of 2.5 px cells, each dot spread [0.7, 1.8] px (drawn out down the page), cut at the drum with streaks 0.3, contrast 0.85 so most of the photo lands in speckled mid-tones, a little grain in the solids. The left page is a card pasted over it: two small toner photos in 2 px blue frames, three labels on measured boxes, a faint show-through (telescope-copy's, unchanged). The zine's own photographs show real people and are never used, not even blurred: every photo is a stand-in from another reference. The right page's is Romare Bearden's The Street (arena-1371812, crop [0.273, 0, 0.454, 0.4] mirrored), chosen by measure/standin.py as the crop whose blurred darkness correlates best with the spread's right page (0.59; the best, 0.62, was a palm frond, a worse read by eye); the insets keep telescope-copy's Warhol (arena-1371884) and Sheridan (arena-5328912) crops, which read as faces (the measured inset crops did not). Refuses: bloom, a second ink, paper fibre.",
+  "width": 1080,
+  "height": 1080,
+  "fps": 1,
+  "loop": 1,
+  "seed": 3,
+  "images": {
+    "face": "/collection/arena/xerographies-photostat-photocopy-xerox/1371884-andy-warhol-self-portrait-1969/original.png",
+    "sonia": "/collection/arena/xerographies-photostat-photocopy-xerox/5328912-sonia-landy-sheridan-sonia-in-time-1970/original.jpg",
+    "bearden": "/collection/arena/xerographies-photostat-photocopy-xerox/1371812-romare-bearden-the-street-1964/original.jpg",
+    "sheridan": "/collection/arena/xerographies-photostat-photocopy-xerox/5328957-sonia-landy-sheridan-ric-transparency-bl/original.jpg"
+  },
+  "background": [1, 1, 1],
+  "systems": {
+    "rightPage": { "type": "image", "src": "@bearden", "fit": "cover", "rect": [440, 0, 640, 1080], "crop": [0.273, 0.0, 0.454, 0.4], "flip": "x" }
+  },
+  "post": [
+    ["copyGeneration", { "cell": 2.5, "screen": "random", "soften": [0.7, 1.8], "streaks": 0.3, "speckle": 0.05, "rough": 0.25,
+      "exposure": 1.0, "contrast": 0.85, "ink": "#0a7fdc", "paper": "#f7f9fb", "seed": 3, "generations": 1, "edge": 0.35, "grain": 0.08 }],
+    ["collage", { "canvas": [1080, 1080], "layers": [
+      { "src": { "text": "", "background": "#b6b5b6", "width": 8, "height": 8 }, "rect": [-20, -20, 62, 1120], "mask": "none" },
+      { "src": { "text": "", "background": "#f7f9fb", "width": 8, "height": 8 }, "rect": [39, -30, 405, 1140], "rotate": 0.3, "mask": "none",
+        "shadow": { "offset": [3, 0], "blur": 4, "opacity": 0.3 } },
+      { "src": "@sonia", "rect": [60, 240, 380, 520], "ink": "#0a7fdc", "opacity": 0.025, "blend": "multiply", "mask": "none" },
+      { "src": { "text": "", "background": "#0a7fdc", "width": 8, "height": 8 }, "rect": [78, 33, 333, 153], "mask": "none" },
+      { "src": "@face", "rect": [80, 35, 329, 149], "crop": [0.2, 0.22, 0.9, 0.46], "mask": "none",
+        "tone": { "level": 0.45, "soft": 0.05, "contrast": 1.4, "speckle": 0.45, "grain": 1.2, "ink": "#0a7fdc", "paper": "#f7f9fb", "exposure": 0.6 } },
+      { "src": { "text": "", "background": "#0a7fdc", "width": 8, "height": 8 }, "rect": [71, 827, 336, 124], "mask": "none" },
+      { "src": "@sonia", "rect": [73, 829, 332, 120], "crop": [0.25, 0.0, 0.95, 0.26], "mask": "none",
+        "tone": { "level": 0.45, "soft": 0.05, "contrast": 1.4, "speckle": 0.45, "grain": 1.2, "ink": "#0a7fdc", "paper": "#f7f9fb" } },
+      { "src": { "text": "OF", "font": "900 20px \"Arial Black\", sans-serif", "color": "#0a7fdc", "align": "left" }, "box": [79, 208, 103, 223] },
+      { "src": { "text": "THE", "font": "900 20px \"Arial Black\", sans-serif", "color": "#0a7fdc", "align": "left" }, "box": [71, 977, 104, 991] },
+      { "src": { "text": "TELESCOPE", "font": "900 20px \"Arial Black\", sans-serif", "color": "#0a7fdc", "align": "right" }, "box": [306, 978, 404, 992] }
+    ] }],
+    ["blur", { "radius": 0.15 }]
+  ],
+  "display": { "tonemap": "none", "dither": 0 }
+}

@@ -1,0 +1,7 @@
+{
+ "name": "9602191-drip-lobes",
+ "ref": "arena-9602191",
+ "label": "Gray-Scott with a drip as a cellular-automaton rule (each step a cell takes a share of the cell above), grown on the CPU before frame 0, lit from above",
+ "note": "vibe: colour bloom. Process: a reaction-diffusion field pulled downward as it grows (sketch.js): Gray-Scott written as an automaton rule with a drip, the past grown in setup with the same rule, B read through the reference's colours and lit from above; the tool's slider panel drawn on a canvas over the pattern darkened beneath it. A code piece: a document steps reaction and automaton systems but cannot show their texture. Refuses: sharp edges, bloom, film grain.",
+ "source": ["measured: the panel's bars, fills, label rows and the darkening beneath it (measure/panel.py); the colours along a column through a lobe and its drip (measure/line.py); the labels' text read off the gif"]
+}

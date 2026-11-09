@@ -1,0 +1,78 @@
+{
+ "name": "1240484-gratitude",
+ "label": "a painting photographed: Beer-Lambert washes whose brush load is dragged sideways, under a lamp falloff fitted per channel",
+ "width": 400,
+ "height": 400,
+ "fps": 1,
+ "loop": 1,
+ "seed": 12,
+ "plugins": ["effect/scan-grain"],
+ "background": [0, 0, 0],
+ "source": [],
+ "notes": "Agnes Martin, Gratitude (2001), photographed in its frame. The painting: a gesso ground (paper tone) under three thin washes drawn as coverage masks on measured, pencil-ruled edges (r = the pale blue field, and the same blue at a quarter strength for the white band; g = the orange-red band; b = the cream strips), laid Beer-Lambert by paper; the dark seam under the orange band is where its edge overlaps the blue. The brush: each wash's load varies in horizontal strokes over broad pools (load.wgsl, multiplied into the masks) and a drag (mean, 12 px) pulls the strokes out sideways before paper lays them. The photograph: a lamp low at the bottom right, its falloff fitted per channel as (1 - ay (1 - y/H)^ey)(1 - ax (1 - x/W)^ex) and multiplied over the canvas; the frame's moulding, lip and dark gap as polygons on the measured (slightly keystoned) edges; a JPEG-like soften in display values (soften.wgsl).",
+ "systems": {
+  "washes": {
+   "type": "shape",
+   "into": "cov",
+   "shapes": [
+    { "shape": "box", "rect": [-10, -10, 420, 26.4], "fill": "#0000ff", "blend": "add", "feather": 2 },
+    { "shape": "box", "rect": [-10, 16.4, 420, 168.1], "fill": "#ff0000", "blend": "add", "feather": 2 },
+    { "shape": "box", "rect": [-10, 184.5, 420, 12.8], "fill": "#890000", "blend": "add", "feather": 2 },
+    { "shape": "box", "rect": [-10, 197.3, 420, 12.3], "fill": "#00ff00", "blend": "add", "feather": 3 },
+    { "shape": "box", "rect": [-10, 209.6, 420, 170.1], "fill": "#ff0000", "blend": "add", "feather": 2 },
+    { "shape": "box", "rect": [-10, 379.7, 420, 40], "fill": "#0000ff", "blend": "add", "feather": 3 }
+   ]
+  },
+  "load": {
+   "type": "shader",
+   "into": "cov",
+   "blend": "multiply",
+   "fs": "file:load.wgsl",
+   "params": { "seed": 2, "along": 34, "across": 9, "pool": 45, "load": 0.3, "blot": 0.22, "band": 0.6, "cream": 0.5 }
+  },
+  "brushed": {
+   "type": "finish",
+   "src": "@cov",
+   "into": "cov2",
+   "post": [["drag", { "mode": "mean", "angle": 0, "length": 12, "seed": 4 }]]
+  },
+  "canvas": {
+   "type": "finish",
+   "src": "@cov2",
+   "into": "photo",
+   "post": [["paper", {
+    "tone": [1.10, 1.015, 1.211],
+    "inks": [[0.818, 0.926, 0.950], [1.096, 0.317, 0.2094], [1.015, 1.005, 0.908]],
+    "opaque": 0,
+    "fibre": 0.15, "fibreAngle": 0, "fibreScale": 14, "mottle": 1, "tooth": 0.3,
+    "vignette": 0, "noise": 0.012, "seed": 3
+   }]]
+  },
+  "light": {
+   "type": "shader",
+   "into": "photo",
+   "blend": "multiply",
+   "params": { "ay": [0.374, 0.37, 0.419], "ey": [2, 2, 2], "ax": [0.227, 0.13, 0.0935], "ex": [3, 3, 1.5] },
+   "fs": "@fragment fn fs(i: VSOut) -> @location(0) vec4f { let p = i.pos.xy * F.invRes; let ly = vec3f(1.0) - U.ay * pow(vec3f(1.0 - p.y), U.ey); let lx = vec3f(1.0) - U.ax * pow(vec3f(1.0 - p.x), U.ex); return vec4f(ly * lx, 1.0); }"
+  },
+  "frame": {
+   "type": "shape",
+   "into": "photo",
+   "shapes": [
+    { "shape": "polygon", "points": [[[0, 0], [400, 0], [400, 400], [0, 400]], [[3.99, 1.0], [398, 1.0], [398, 396], [0.04, 396]]], "fill": "#8b8a86" },
+    { "shape": "polygon", "points": [[[3.99, 1.0], [398, 1.0], [398, 396], [0.04, 396]], [[4.98, 2.0], [397, 2.0], [397, 395], [1.05, 395]]], "fill": "#b9b9b7" },
+    { "shape": "polygon", "points": [[[4.98, 2.0], [397, 2.0], [397, 395], [1.05, 395]], [[6.52, 4.23], [395.0, 4.23], [395.0, 393.66], [3.6, 393.66]]], "fill": "#3c3d3d" }
+   ]
+  },
+  "soften": {
+   "type": "shader",
+   "inputs": { "photo": "@photo" },
+   "fs": "file:soften.wgsl",
+   "params": { "soften": 0.12 }
+  }
+ },
+ "post": [["scanGrain", { "amount": 0.01, "mono": 0.85, "soft": 0.2, "block": 0.3, "dark": 0.45, "seed": 3, "animate": 0 }]],
+ "display": { "flat": true },
+ "derivedFrom": { "name": "kunst-tunnels", "edits": [] },
+ "ref": "arena-1240484"
+}

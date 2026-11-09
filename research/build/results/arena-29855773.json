@@ -1,0 +1,38 @@
+{
+ "id": "arena-29855773",
+ "lane": "colour-bloom",
+ "bot": "colour-bloom-1",
+ "piece": "sketches/chroma-field/29855773-heat-halo",
+ "label": "a heat ramp read off one hollow form (ground, dark red, orange rim, lilac, blue band, navy core) over summed soft masses bent by one slow warp; the choreography a stand-in",
+ "predicted": { "verdict": "close", "expected": 68 },
+ "reached": {
+  "by_eye": 50,
+  "compare": { "overall": 0.764, "region": 0.417, "ink": 0.89, "cover": 0.984, "detail": 0.805, "scale": 0.939, "motion": 0.849, "palette": 0.679, "colour": 0.91, "grain": 0.882, "layout": 0.569 }
+ },
+ "rounds": 8,
+ "minutes": 14,
+ "searches": [
+  { "q": "soft hollow forms heat map halo bands blurred masses on dark", "found": ["passes/gradientMap", "shades/soft", "passes/toner", "passes/copyGeneration", "systems/shape", "templates/scan-clip"] },
+  { "q": "intensity field through a non-monotonic colour ramp metaballs gradient map", "found": ["passes/gradientMap", "fields/gradient", "patterns/gradient", "templates/weave-field", "rules/colorRamp", "fields/fillField"] },
+  { "q": "gif palette dither error diffusion per channel colour", "found": ["passes/errorDiffuse", "passes/dither", "templates/dither-ring", "passes/amiga", "passes/posterize"] }
+ ],
+ "reused": ["systems/shader (inline masses.wgsl: summed masses, the ramp, three phases)", "plugins/effect/scan-grain (as the gif's per-channel noise)", "passes/blur", "drivers/keys (the phases)", "wgsl noise (snoise2) and hashes", "passes/errorDiffuse (round 1 only, replaced)"],
+ "made": {
+  "templates": [],
+  "plugins": [],
+  "notes": ["library/notes/passes/errorDiffuse.md"],
+  "plugin_updates": ["effect/scan-grain: second use, vibes now colour bloom + signal & glitch"]
+ },
+ "source": [
+  "measured: the heat ramp along a line through a hollow form in frame 0 (measure/line.py); the loop (86 frames: the gif's 171 are two passes); the phases' timing (heat 0-28, pale 29-45, red 46-85), mean colours per cell and cover (mean.py, cells.py); the grain per channel (frames.py)",
+  "stand-in: the masses' places, paths and shapes (the clip is blurred footage of real objects; nothing of its pixels is drawn)"
+ ],
+ "gaps": [
+  { "tag": "local-motion-map", "need": "where each mass sits and how it moves, frame by frame, for footage whose colour phases change: the heat frames could be read back to an intensity by inverting the ramp (nearest point on the ramp curve) and fitted with soft masses per frame as in scan-clip/fit.py; not done in the box", "points": 10 },
+  { "tag": "adaptive-palette-dither", "need": "a gif encoder's adaptive palette with error diffusion (flat areas on a palette colour stay clean, gradients dither); errorDiffuse's uniform levels dither the ground and double-encode colour (note left)", "points": 2 },
+  { "tag": "thin-rims", "need": "the reference's hollow forms have thin orange rims around wide dark ground; summed Gaussians give broad orange plateaus where masses overlap (a sharper falloff, or the intensity shaped before the ramp, would thin them)", "points": 4 }
+ ],
+ "what_helped": "Extracting the 171 frames: the loop is 86 (frame 0 matches 86, 10 matches 96), which let one capture of every second frame (0:171:2) cover both passes inside the cap. Reading the ramp along one line through a hollow form gave the whole heat palette in one go, and the time-means per phase (and the dark share, 0.26) set the masses' size and cover. The grain's own statistics (per-channel sigma 8 / 5.5 / 8, channel correlation near 0, neighbour correlation -0.16) said 'gif dither', not sensor grain.",
+ "what_misled": "The verdict's 'post: gradientMap with the trace's gradient_stops': those stops are the clip's mean colours sorted by luma (dark to coral), not the heat ramp; the ramp had to be read off a hollow form. errorDiffuse per channel at 11 levels lifted every colour (display levels written as linear mixes) and dithered the dark ground (round 1: 0.382, grain 0.071 against 0.010). Small round masses (round 2) left the frame mostly ground where the clip has a quarter: the forms are several times larger and taller than wide.",
+ "notes": "Rounds: 1 masses + errorDiffuse 0.382; 2 scanGrain, smaller masses 0.647 (region 0.21); 3 large anisotropic masses that swell 0.707; 4 smaller, grain 0.021 0.719; 5 a three-octave warp (ragged) 0.742; 6 a one-octave warp, smaller heat masses 0.743 (region 0.36); 7 minor heat masses x0.75 0.753; 8 top less warm, centre darker, more blue 0.764 (region 0.417), kept. By eye 50: the heat phase is the reference's process (summed masses through one non-monotonic ramp: hollow forms, shared bands) and the colours are right, but its orange plateaus are wider than the clip's thin rims, the pale phase lacks its orange edge, and where every mass is in any frame is a stand-in. The small sharp orange flashes are left out. Captured 0:171:2 (86 frames, both passes of the loop)."
+}

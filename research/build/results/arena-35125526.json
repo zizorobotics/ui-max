@@ -1,0 +1,34 @@
+{
+ "id": "arena-35125526",
+ "lane": "op-warp",
+ "bot": "op-warp-1",
+ "piece": "sketches/fourth-wall/35125526-stamp-tube",
+ "label": "system/stamp (new plugin): one outline pressed every 8 px along a drawn spine, each copy over the last, so the line becomes a tube",
+ "predicted": { "verdict": "close", "expected": 62 },
+ "reached": {
+  "by_eye": 63,
+  "compare": { "overall": 0.786, "region": 0.139, "ink": 0.998, "edges": 0.981, "scale": 0.953, "layout": 0.927, "strokes": 0.746, "detail": 0.774 }
+ },
+ "rounds": 4,
+ "minutes": 50,
+ "searches": [
+  { "q": "stacked white outlines slinky tube looping knot", "found": ["generators/knot", "templates/kunst-tunnels", "templates/chemigram-run", "templates/galaxy-threads"] },
+  { "q": "one shape stamped many times along a curved path blend", "found": ["systems/shape (repeat: straight steps or a grid only)", "rules/morph", "emitters/line", "systems/strokes (lines cannot be filled, so no occlusion)"] },
+  { "q": "repeat along path count align tangent scale", "found": ["rules/align", "passes/pixelScale", "emitters/line"] },
+  { "q": "shape repeat ellipse fill stroke polygon", "found": ["systems/shape", "generators/polygon", "generators/circle", "systems/scatter"] }
+ ],
+ "reused": ["systems/shape (the copies, the square, the face)", "systems/strokes (the silhouette as fat round-capped strokes, ear dots, the face's pen lines, the logo)", "curves.js pathCurve (the spine)"],
+ "made": { "templates": ["stamp-tube"], "plugins": ["system/stamp"], "notes": [] },
+ "source": [
+  "reference: the tube's two spines (37 points) and the silhouette's visible pieces, read by eye off a gridded copy",
+  "reference: the square's edges, measured from pixel coverage"
+ ],
+ "gaps": [
+  { "tag": "figure-drawing", "need": "the character's head: a stand-in cartoon face of ellipses and pen lines (the reference's character is not copied)", "points": 8 },
+  { "tag": "stamp-in-perspective", "need": "copies seen in perspective (the stamp is the head's outline turning in 3D, so far passes show thick black crescents); system/stamp places flat copies in the picture plane, depth only by scale keys", "points": 6 },
+  { "tag": "centreline-trace", "need": "the spine read by eye (32 points); a tool that traces a tube's centreline from the picture would place it within a few px", "points": 4 }
+ ],
+ "what_helped": "The shape system took 600 transformed copies as data with exact edges (0.77 ms on the GPU); the plugin gate and the weave-screen note on Node-safe imports (shapeSystem imported inside the factory); a gridded copy of the reference for reading the spine.",
+ "what_misled": "The verdict says 'ellipses about 110 x 60': the stamped outline is the head's own silhouette (a chin notch shows on every copy), and the researcher's 3-4 px spacing is ~8-11 px on the picture (3.6 px turned the tube grey: round 1). The silhouette is not the same spine offset (round 3 drew it so; the bump landed 80 px left): it is its own shape.",
+ "notes": "Still image, captured at frame 0. The face and the logo are stand-ins (the reference's character is not copied). build.py writes piece.json (spines, scale keys, stamp shape); measure/to_recipe.py writes the template. One shell command was refused by the guard (an inline python edit with backslash escapes); the same edit was made with the Edit tool."
+}

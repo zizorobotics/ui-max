@@ -1,0 +1,27 @@
+{
+  "id": "arena-25070182",
+  "lane": "flat-editorial",
+  "bot": "flat-editorial-1",
+  "piece": "sketches/score-diagram/25070182-disc-bites",
+  "label": "a disc clipped by a disc: each black bite is the exact two-arc lens of an equal disc slid over its circle",
+  "predicted": { "verdict": "now", "expected": 93 },
+  "reached": { "by_eye": 95, "compare": { "overall": 0.996, "region": 0.992, "edges": 0.995, "palette": 0.992, "cover": 0.99 } },
+  "rounds": 2,
+  "minutes": 14,
+  "searches": [
+    { "q": "grey discs crescents white hairline circles on black", "found": ["templates/lambeaux-scatter", "templates/lambeaux-shreds", "templates/ring-sway", "templates/kunst-tunnels", "templates/figure-screenshot", "templates/trimmed-staves", "templates/fan-score"] },
+    { "q": "disc slid over another disc clipped bite lens intersection", "found": ["shades/disc", "emitters/disc", "passes/lens", "emitters/ring", "generators/dot"] },
+    { "q": "circle stroke ring repeat grid caption glyphs", "found": ["generators/circle", "emitters/ring", "systems/glyphs", "shades/ring", "generators/grid", "templates/ring-wave", "generators/rings"] },
+    { "q": "list --vibe \"flat editorial\"", "found": ["systems/shape", "systems/glyphs", "templates/kunst-tunnels", "templates/talk-normal", "generators/polygon", "generators/grid", "plugins/generator/hull"] }
+  ],
+  "reused": ["systems/shape (circle with repeat grid, ring, path with SVG arcs)", "systems/glyphs (box fit, gamma srgb)", "passes/display (flat)"],
+  "made": { "templates": ["disc-bites"], "plugins": [], "notes": ["library/notes/systems/shape.md"] },
+  "source": [],
+  "gaps": [
+    { "tag": "typeface-missing", "need": "the caption's neo-grotesque; Arial on measured word and digit boxes is the visible difference", "points": 3 },
+    { "tag": "shape-clip", "need": "a clip or mask key in the shape system (a shape drawn only inside another): today the intersection is computed into a path by a script (closed-form for circles only)", "points": 1 }
+  ],
+  "what_helped": "boxes.py gave the circles' boxes and the hairline's edges at once; fitting each bite edge as a circle (row and column crossings of the half level, least squares) gave every black disc's centre and radius to 0.05 px, and showed the hairline is the disc's own grey, not white. The shape system's path takes SVG arcs, so the clipped disc is exact data. kunst-tunnels' habits (gamma srgb, display flat, glyphs on measured boxes) carried straight over.",
+  "what_misled": "The verdict calls the hairline white; it is #dcdcdc, the discs' own grey (boxes.py colours shows no white). Nothing else: the start_from template (kunst-tunnels) is a style match only, so the piece was assembled from the foundation rather than derived.",
+  "notes": "Round 1 (words on their boxes) 0.996; round 2 split Popular round its descender and set 1906 digit by digit (Arial's descender and digit widths squeezed the word fits): mean pixel difference 0.41 -> 0.35, compare unchanged. The circles differ from the reference only in sub-pixel residue; the caption is Arial. Clipping matters here: six of the twelve black discs (rows/cols 0,1 / 1,0 / 1,1 / 1,2 / 2,0 / 2,3) reach into a neighbouring circle and would bite it too if drawn whole."
+}

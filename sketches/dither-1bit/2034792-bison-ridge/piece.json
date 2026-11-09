@@ -1,0 +1,28 @@
+{
+  "name": "2034792-bison-ridge",
+  "label": "nothing is stretched: in every column the engraving above a gap falls a pixel a frame until it lands; the columns with no gap stand as the peaks",
+  "note": "The bison gif (306 frames at 25 fps) is the first frame's pixels moved, never made: every column keeps its ink count (measure.py). A whole-column roll explains 97.7 % of the last frame (roll.py); a fall explains 99.3 % (split.py): in each column the part above a gap (under the belly, between the legs) falls one pixel a frame into it and stops when it lands, legs and hooves below the gap stay put, white comes in at the top. 61 columns have no gap (the legs run up into the body), never move and stand as the peaks; the hatching shears between columns that fell different depths into steep rock-face streaks; the gaps between the legs close, so the animal ends as a ridge with its hooves along the bottom. The gif's encoder re-dithers what changed, so ink in a falling column prints grey (#333333) on a fresh 8.5 % of its pixels each frame and keeps its last throw once landed (grey.py). slide.wgsl reads the engraving texel by texel, so frame 0 is the gif's frame 0 exactly and every frame keeps its three colours.",
+  "source": [
+    "reference: frame 0 of the gif (the bare engraving), bison.png, read as the source layer",
+    "measured: each column's fall (roll.py, rolls.json) and the row where its gap begins (split.py, split.json), from the gif's last frame; make.py writes both into slide.wgsl",
+    "measured: the grey shimmer's share of ink (8.5 %) and that it is re-thrown only where the picture moves (grey.py)"
+  ],
+  "width": 720,
+  "height": 576,
+  "fps": 25,
+  "loop": 306,
+  "seed": 1,
+  "background": [1, 1, 1],
+  "images": { "bison": "bison.png" },
+  "systems": {
+    "ridge": {
+      "type": "shader",
+      "blend": "opaque",
+      "fs": "file:slide.wgsl",
+      "inputs": { "src": "@bison" },
+      "params": { "speed": 1, "depth": 1, "wrap": 0, "paper": [1, 1, 1], "grey": 0.085, "greyInk": [0.0331, 0.0331, 0.0331] }
+    }
+  },
+  "display": { "tonemap": "none", "dither": 0 },
+  "ref": "arena-2034792"
+}

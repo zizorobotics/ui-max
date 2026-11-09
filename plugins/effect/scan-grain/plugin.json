@@ -1,0 +1,31 @@
+{
+  "name": "effect/scan-grain",
+  "kind": "effect",
+  "summary": "A scan or sensor grain in display values over colour: mostly one value for all channels with a colour share, strongest in the midtones, softened by the scanner and partly laid on 2 x 2 blocks, re-rolled every frame",
+  "vibe": [
+    "colour bloom",
+    "signal & glitch"
+  ],
+  "origin": "bot-made",
+  "by": "colour-bloom-1",
+  "since": "2026-11-09",
+  "for": "arena-4000934",
+  "status": "reviewed",
+  "params": {
+    "amount": 0.03,
+    "mono": 0.84,
+    "soft": 0.15,
+    "block": 0.3,
+    "coverage": 0,
+    "dark": 0.45,
+    "seed": 1,
+    "animate": 1
+  },
+  "seeAlso": [
+    "passes/silver",
+    "plugins/effect/dye-grain",
+    "passes/blur"
+  ],
+  "replaces": [],
+  "checked": "2026-11-09"
+}

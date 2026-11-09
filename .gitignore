@@ -8,6 +8,9 @@ renders/
 tools/.gpu.lock
 # recipes.mjs verify derives every recipe here to capture and compare it
 sketches/_verify/
+# a bot's measurement outputs beside its piece (regenerable from the scripts next to them): gif frames, plates, crops, sides
+sketches/*/*/measure/gif/
+sketches/*/*/measure/**/*.png
 
 # the collection's bulk lives in the backup folder (Documents\Backups), not in git:
 # originals, extracted frames, previews and contact sheets. The JSON (meta, trace, channel, manifest) is tracked.
@@ -15,6 +18,9 @@ collection/**/original.*
 collection/**/frames/
 collection/**/preview.*
 collection/_sheets/
+# the app (tools/app.mjs): its thumbnails come from those originals, its browser profile is this PC's
+app/thumbs/
+app/.profile/
 
 # the shell guard's local approvals and personal settings; the project settings themselves are tracked
 .claude/shell-guard-allow.txt
@@ -28,3 +34,8 @@ __pycache__/
 # os noise
 .DS_Store
 Thumbs.db
+sketches/*/*/measure/**/*.npy
+# extracted reference frames and work images beside a piece (regenerable; no piece loads them)
+sketches/*/*/ref/
+sketches/*/*/gif/
+sketches/*/*/work/*.png

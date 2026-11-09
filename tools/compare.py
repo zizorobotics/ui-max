@@ -564,7 +564,10 @@ def run(sketch, ref=None, draw=True):
         sys.exit('piece.json has no "ref" (a manifest id or an image path); pass --ref')
     if ref.startswith("arena-"):
         e = ref_entry(ref)
-        ref_path, title = ROOT / e["dir"] / e["file"], e["title"]
+        media = e.get("file") or e.get("preview")   # an embed (one frame of a video) has no file, only its preview
+        if not media:
+            sys.exit(f"{ref} has no file or preview on disk to compare against")
+        ref_path, title = ROOT / e["dir"] / media, e["title"]
     else:
         ref_path = Path(ref) if Path(ref).is_absolute() else sketch / ref
         if not ref_path.exists():

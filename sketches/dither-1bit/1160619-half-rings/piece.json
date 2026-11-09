@@ -1,0 +1,53 @@
+{
+ "name": "1160619-half-rings",
+ "ref": "arena-1160619",
+ "label": "ring i turns i + 1 times a loop under one sine ease (one rotate formula), and a gif-palette snap: the export's 16 greys crush the antialiasing",
+ "width": 500,
+ "height": 500,
+ "fps": 14.2857,
+ "loop": 150,
+ "seed": 1,
+ "params": {
+  "weight": { "value": 13.96, "min": 1, "max": 15, "step": 0.01 },
+  "turns": { "value": 1, "min": 0, "max": 3, "step": 0.01 },
+  "snap": { "value": 1, "min": 0, "max": 1, "step": 0.01 },
+  "seam": { "value": 0.531, "min": 0, "max": 3, "step": 0.01 }
+ },
+ "background": "#ffffff",
+ "systems": {
+  "rings": {
+   "type": "strokes",
+   "generate": [
+    {
+     "shape": "rings",
+     "tolerance": 0.01,
+     "center": [250.5, 250.5],
+     "radii": [7.637, 22.75, 37.957, 53.049, 68.277, 83.379, 98.502, 113.637, 128.782, 143.95, 159.147, 174.28, 189.405, 204.557, 219.764, 234.872]
+    }
+   ],
+   "per": {
+    "r": [7.637, 22.75, 37.957, 53.049, 68.277, 83.379, 98.502, 113.637, 128.782, 143.95, 159.147, 174.28, 189.405, 204.557, 219.764, 234.872]
+   },
+   "each": {
+    "trim": ["=0.5 + seam / (TAU * r)", "=1 - seam / (TAU * r)"],
+    "rotate": "=-360 * turns * (i + 1) * (1 - cos(PI * phase)) / 2"
+   },
+   "width": "$weight",
+   "cap": "butt",
+   "color": "#000000",
+   "blend": "alpha",
+   "gamma": "srgb",
+   "into": "ink"
+  },
+  "gif": {
+   "type": "shader",
+   "fs": "file:gif.wgsl",
+   "inputs": { "ink": "@ink" },
+   "params": { "snap": "$snap" },
+   "blend": "opaque"
+  }
+ },
+ "display": { "flat": true, "dither": 0 },
+ "derivedFrom": { "name": "ring-wave", "edits": [] },
+ "note": "op & warp / process: sixteen half rings on one centre, the black half of ring i (innermost 0) turning i + 1 whole turns counter-clockwise per loop under one sine ease (1 - cos(pi phase)) / 2, so every half lies on the top at the loop's start and end, odd and even rings stand opposite at mid-loop, and between they fan into a broken target. One strokes system into a layer: a rings generator on the centre (250.5, 250.5) with the fitted radii (~15.15 px apart, flattened to 0.01 px so the butt ends stay radial), each half trimmed by seam / (2 pi r) at both ends (the 1 px white seam along the diameter), a 13.96 px black pen with gamma srgb (the white between bands is the 1.2 px the pen leaves), and one rotate formula over i through each. Then the gif's export: one shader system lays the layer on white and snaps every display value to the gif's 16 greys (0..86 and 255), which is what makes the edges hard and keeps the gaps white. Measured from the gif's own 150 frames (measure/: rings.py and ease.py for the turns, the sine ease within 0.1 deg; model.py fits centre, radii, pen and seam with a CPU model of this drawing pixel by pixel): 0.3 % of pixels differ by more than 64 levels. Refuses: grain, blur, tremor, any tone the gif's palette lacks."
+}

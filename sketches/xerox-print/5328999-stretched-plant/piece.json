@@ -1,0 +1,32 @@
+{
+  "name": "5328999-stretched-plant",
+  "ref": "arena-5328999",
+  "by": "toner-grit-1",
+  "label": "the red is two dyes: a colour copy solved back into cyan, magenta and yellow dye plates, each pass grained on its own (effect/dye-grain) and laid as Beer-Lambert ink, so the thin magenta stays rose pink",
+  "source": [
+    "reference: its own cyan, magenta and yellow dye densities, solved per pixel from the scan in log space (measure/separate_cmy.py: magenta from the rose-pink tints, yellow as what the solid red needs beyond it, residual 0.004), cleared outside the sheet and blurred 0.6 px (measure/masters.py dye): the copier's three passes as content. The grain, the ink colours on the sheet and the softness are the engine's (dyeGrain, paper, blur)",
+    "not taken: the artist's pencil signature in the bottom strip (cleared from the plates; the strip is bare sheet)"
+  ],
+  "note": "toner & grit / process: Sheridan's 3M Color-in-Color is a thermal dye-transfer copier: three passes, cyan, magenta and yellow, each laying its dye where the plant, the threads and the backing were when its pass ran; red is magenta over yellow, the near-black threads all three. The scan is solved back into the three dye densities (Beer-Lambert, three channels, three dyes), the plates are routed into r, g, b, effect/dye-grain gives each pass its own clumped take-up (mean kept, solids even), and paper lays them as dyes on #f0eee9 with the black table round the sheet (edge 10). Built over 8 rounds: red/cyan/black toner plates through copyGeneration (0.687 as density, 0.912 as area coverage), CMY toner specks (0.889: the rose tints print as red specks), CMY dyes without grain (0.840, too smooth), with the grain 0.923 then 0.942. Refuses: bloom, a grade, toner thresholds, misregistration beyond what the plates hold.",
+  "width": 1637,
+  "height": 2100,
+  "fps": 1,
+  "loop": 1,
+  "seed": 5,
+  "plugins": ["effect/dye-grain"],
+  "images": {
+    "cyan": "master_c.png",
+    "magenta": "master_m.png",
+    "yellow": "master_y.png"
+  },
+  "background": "#080706",
+  "systems": {
+    "dyes": { "type": "shader", "blend": "opaque", "inputs": { "plateC": "@cyan", "plateM": "@magenta", "plateY": "@yellow" },
+      "fs": "file:dyes.wgsl" }
+  },
+  "post": [["dyeGrain", { "grain": 1.0, "cell": 1.2, "clump": 2.4, "solid": 0.7, "seed": 1 }],
+    ["paper", { "inks": ["#3794cb", "#d82c51", "#f0c343"], "tone": "#f0eee9", "density": [1, 1, 1], "dry": 0,
+      "fibre": 0.1, "mottle": 0.5, "tooth": 1, "vignette": 0, "edge": 10, "bed": "#080706", "noise": 0.01, "seed": 3 }],
+    ["blur", { "radius": 0.5 }]],
+  "display": { "flat": true }
+}

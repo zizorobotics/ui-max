@@ -1,0 +1,63 @@
+{
+  "name": "weave-field",
+  "note": "Boillot's 2012.07.01.00h36: a colour field churned by noise, seen only through a locked woven screen. weave-field/weave.wgsl is the field on the 640 x 480 source grid the gif was cut down from: per pixel one of eight inks thrown by the inks' churning fbm weights (rgb) and the tone, a warm swell with folded mottling (alpha). The screen is the finishing step weaveScreen (plugins/effect/weave-screen), the gif's own 8 x 8 cell of thresholds. The per-frame gains are keys from the gif's mean colour.",
+  "width": 593,
+  "height": 445,
+  "fps": 12.5,
+  "loop": 25,
+  "seed": 1,
+  "background": [0, 0, 0],
+  "plugins": ["effect/weave-screen"],
+  "systems": {
+    "field": {
+      "type": "shader",
+      "blend": "opaque",
+      "fs": "file:weave-field/weave.wgsl",
+      "params": {
+        "src": [640, 480],
+        "scale": 150,
+        "churn": 0.35,
+        "centre": [300, 230],
+        "radius": [190, 130],
+        "base": 0.62,
+        "swell": 0.15,
+        "mottle": 0.32,
+        "warmth": 0.5,
+        "warp": 0.6,
+        "sat": 0.95,
+        "tint": [1.02, 1.01, 0.89],
+        "rethrow": 0.8,
+        "seed": 1,
+        "hueScale": 1.0,
+        "hueChurn": 1.0,
+        "hueContrast": 0.65,
+        "hueSharp": 1.2,
+        "gainR": { "driver": "keys", "over": "frame", "interp": "linear", "keys": [[0, 0.945], [1, 0.879], [2, 0.988], [3, 0.912], [4, 0.926], [5, 0.955], [6, 0.91], [7, 0.947], [8, 0.972], [9, 0.949], [10, 0.974], [11, 0.994], [12, 1.0], [13, 1.03], [14, 1.11], [15, 1.114], [16, 1.178], [17, 1.123], [18, 1.127], [19, 1.124], [20, 1.046], [21, 0.97], [22, 0.984], [23, 0.976], [24, 0.868]] },
+        "gainG": { "driver": "keys", "over": "frame", "interp": "linear", "keys": [[0, 0.966], [1, 0.908], [2, 1.017], [3, 0.908], [4, 0.946], [5, 0.995], [6, 0.968], [7, 1.006], [8, 1.026], [9, 1.039], [10, 1.037], [11, 1.033], [12, 1.038], [13, 1.002], [14, 0.989], [15, 0.908], [16, 1.065], [17, 1.142], [18, 1.14], [19, 1.036], [20, 0.96], [21, 0.981], [22, 1.002], [23, 1.002], [24, 0.885]] },
+        "gainB": { "driver": "keys", "over": "frame", "interp": "linear", "keys": [[0, 1.008], [1, 0.956], [2, 1.056], [3, 0.954], [4, 0.983], [5, 1.043], [6, 1.085], [7, 1.087], [8, 1.112], [9, 1.163], [10, 1.078], [11, 1.044], [12, 0.972], [13, 0.966], [14, 0.908], [15, 0.782], [16, 0.912], [17, 0.998], [18, 1.019], [19, 1.028], [20, 0.952], [21, 1.0], [22, 0.989], [23, 1.018], [24, 0.887]] }
+      }
+    }
+  },
+  "post": [
+    ["weaveScreen", { "grid": [640, 480], "tone": "alpha", "jitter": 0.3, "dark": "#000000", "faint": "#131511", "faintShare": 0.37,
+                      "levels": [0.38, 1.25], "levelTone": 0.8, "levelSpread": 0.9, "weave": 0.5, "weaveMid": 0.4, "rethrow": 0.8, "seed": 1 }]
+  ],
+  "display": {
+    "tonemap": "none",
+    "dither": 0
+  },
+  "recipe": {
+    "family": "dither-1bit",
+    "vibe": ["1-bit & stipple", "colour bloom"],
+    "origin": "bot-made",
+    "by": "1-bit-stipple-1",
+    "reference": "arena-5152579",
+    "note": "A colour field churned by noise, seen only through a locked woven screen (Boillot, 2012): the motion is hue moving through a grid that never moves. Two parts. The field (a shader system, weave-field/weave.wgsl) on the 640 x 480 grid the gif was cut down from by nearest neighbour: per pixel and frame one of eight inks (the strongest colour of each hue family in the gif's palette) thrown by the inks' local fbm weights, the warm ones gathering in a swell in the middle, with the tone (a swell plus folded fbm mottling, read through a warp of itself, a step further each frame) in alpha; per-frame gains are keys from the gif's mean colour (the swing to warm at frames 13-19). The screen is the finishing step weaveScreen (plugins/effect/weave-screen): the gif's own 8 x 8 cell of thresholds, measured, so dark areas show only the threads as small crosses and bright ones light everything but two slots per cell, a quincunx on the 45-degree lattice (5.25 px in the gif). Each pixel re-throws its ink and its strength on 80 % of frames, at its own moments. To reuse: another field is a new weave.wgsl writing (ink, tone); the sibling arena-5152578 is a warm oval in a dark ring through the same screen. Misses: the gif's weave reads stronger at viewing size and its field has more distinct hue patches and curving veins; blotch placement is free.",
+    "verified": "2026-11-08",
+    "metrics": { "overall": 0.907, "ink": 0.976, "cover": 0.874, "detail": 0.983, "scale": 0.93, "motion": 0.929, "radial": 0.967, "layout": 0.641, "palette": 0.951, "fg": 0.954, "edges": 0.93, "orientation": 0.854, "colour": 0.868, "strokes": 0.947, "grain": 0.951, "region": 0.817 },
+    "rounds": 8,
+    "eye": 63,
+    "derivedFrom": "dither-ring",
+    "capture": { "frames": "0:25" }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "bison-ridge",
+  "note": "An engraving sinking column by column into a ridge (the bison gif). bison-ridge/slide.wgsl reads the engraving (bison-ridge/bison.png, the gif's own first frame) texel by texel: in each column the part above a gap falls one pixel a frame into it and stops when it lands; columns with no gap stand as peaks. STOP and SPLIT in the shader are the gif's own, measured.",
+  "width": 720,
+  "height": 576,
+  "fps": 25,
+  "loop": 306,
+  "seed": 1,
+  "background": [1, 1, 1],
+  "images": { "bison": "bison-ridge/bison.png" },
+  "systems": {
+    "ridge": {
+      "type": "shader",
+      "blend": "opaque",
+      "fs": "file:bison-ridge/slide.wgsl",
+      "inputs": { "src": "@bison" },
+      "params": { "speed": 1, "depth": 1, "wrap": 0, "paper": [1, 1, 1], "grey": 0.085, "greyInk": [0.0331, 0.0331, 0.0331] }
+    }
+  },
+  "display": { "tonemap": "none", "dither": 0 },
+  "recipe": {
+    "family": "dither-1bit",
+    "vibe": ["1-bit & stipple", "paper & ink"],
+    "origin": "bot-made",
+    "by": "1-bit-stipple-1",
+    "reference": "arena-2034792",
+    "note": "Nothing is stretched: the gif is its first frame's pixels moved (every column keeps its ink count). In each column of the engraving the part above a gap (under the belly, between the legs) falls one pixel a frame into it and stops when it lands, after STOP[x] pixels; legs and hooves below SPLIT[x] stay put and white comes in at the top. Columns with no gap (the legs run up into the body) never move and stand as the peaks; the hatching shears between columns that fell different depths into steep rock-face streaks; the gaps close, so the animal ends as a ridge with its hooves along the bottom. The grey shimmer is the gif encoder re-dithering what changed: ink in a falling column prints grey on a fresh 8.5 % of its pixels each frame and keeps its last throw once landed. Frame 0 is the gif's own (borrowed content); STOP and SPLIT are measured from the gif's last frame (sketches/dither-1bit/2034792-bison-ridge: roll.py, split.py, make.py writes the tables into slide.wgsl), explaining 99.3 % of its pixels. To reuse on another picture: give it a 1-bit image and new STOP / SPLIT tables (make.py's two arrays; a gravity rule that finds each column's gap and its landing would make them from the picture itself); depth scales every fall, speed the pixels per frame, wrap 1 rolls whole columns instead. Misses: a few thin tail columns where the measured fall is ambiguous.",
+    "verified": "2026-11-08",
+    "metrics": { "overall": 0.981, "ink": 0.995, "cover": 0.995, "detail": 0.996, "scale": 0.999, "motion": 0.932, "radial": 1.0, "layout": 0.999, "palette": 0.981, "fg": 0.993, "edges": 0.993, "orientation": 0.984, "colour": 1.0, "grain": 1.0, "region": 0.942 },
+    "rounds": 3,
+    "eye": 92,
+    "derivedFrom": null,
+    "capture": { "frames": "0:306:3" }
+  }
+}

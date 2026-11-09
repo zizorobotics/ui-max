@@ -1,0 +1,311 @@
+{
+ "size": [
+  1280,
+  960
+ ],
+ "frames": 1,
+ "fps_est": null,
+ "loop_est": null,
+ "onebit": false,
+ "dark_background": true,
+ "foreground_share": 0.0019,
+ "luma": {
+  "mean": 0.1284,
+  "std": 0.0386
+ },
+ "palette": [
+  {
+   "hex": "#1f1f2f",
+   "share": 0.959
+  },
+  {
+   "hex": "#3b3c53",
+   "share": 0.014
+  },
+  {
+   "hex": "#191b2b",
+   "share": 0.013
+  },
+  {
+   "hex": "#201f2f",
+   "share": 0.008
+  },
+  {
+   "hex": "#1d1f2f",
+   "share": 0.006
+  }
+ ],
+ "detail": 0.002,
+ "spectrum": {
+  "scale": 0.2641,
+  "grain": 0.1654
+ },
+ "centroid": [
+  637.4,
+  653.1
+ ],
+ "radial": {
+  "profile": [
+   0.1747,
+   0.0166,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "arms_by_ring": [
+   2,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "blobs": {
+  "count": 24,
+  "size_median": 110.0,
+  "size_p90": 138.8,
+  "single_pixel_share": 0.0
+ },
+ "motion": [],
+ "edges": {
+  "hardness": 0.994,
+  "hist": [
+   0.0,
+   0.028,
+   0.138,
+   0.117,
+   0.718
+  ],
+  "width_px": 0.81,
+  "width_p90": 3.23,
+  "blur_px": 0.04,
+  "contrast": 0.83,
+  "edge_share": 0.0025,
+  "samples": 2463,
+  "soft_share": 0.028,
+  "ramp_share": 0.026
+ },
+ "orientation": {
+  "rose": [
+   0.188,
+   0.0621,
+   0.0326,
+   0.0193,
+   0.0151,
+   0.0183,
+   0.0115,
+   0.0118,
+   0.0147,
+   0.0152,
+   0.0149,
+   0.0175,
+   0.0199,
+   0.0156,
+   0.0176,
+   0.024,
+   0.0268,
+   0.0493,
+   0.0581,
+   0.0346,
+   0.025,
+   0.0199,
+   0.0157,
+   0.0158,
+   0.0137,
+   0.0133,
+   0.0174,
+   0.0197,
+   0.0145,
+   0.012,
+   0.0191,
+   0.0184,
+   0.0151,
+   0.0173,
+   0.0253,
+   0.0708
+  ],
+  "bin_deg": 5,
+  "dominant": [
+   {
+    "angle": 0.1,
+    "share": 0.379
+   }
+  ],
+  "angle": 0.1,
+  "coherence": 0.569,
+  "linearity": 0.448,
+  "parallel": 0.174,
+  "radial": 0.124,
+  "tangential": 0.0,
+  "spiral": -0.09,
+  "centre": [
+   639.5,
+   479.5
+  ],
+  "centre_from": "image"
+ },
+ "palette_stats": {
+  "count": 1,
+  "label": "monochrome",
+  "colours": [
+   {
+    "hex": "#1f1f2f",
+    "share": 0.991,
+    "L": 0.247,
+    "C": 0.03
+   }
+  ],
+  "ends": null,
+  "two_tone": 0.991,
+  "exact_colours": 15,
+  "chroma_mean": 0.0304,
+  "chroma_median": 0.0302,
+  "chroma_p95": 0.0302,
+  "colourfulness": 7.2,
+  "flatness": 0.981,
+  "lightness": {
+   "mean": 0.249,
+   "p5": 0.247,
+   "p95": 0.247
+  }
+ },
+ "strokes": {
+  "line_likeness": 1.0,
+  "ink_share": 0.0019,
+  "polarity": "light on dark",
+  "dots": 2,
+  "shading": null,
+  "levels": [
+   0.126,
+   0.956
+  ],
+  "length": 1173.0,
+  "density": 0.955,
+  "endpoints": 30,
+  "junctions": 12,
+  "strokes": 34,
+  "width": {
+   "median": 2.05,
+   "p10": 2.0,
+   "p90": 3.91
+  },
+  "width_var": 0.93,
+  "curvature": {
+   "turn_deg_per_px": 3.54,
+   "turn_p90": 5.41,
+   "straight_share": 0.29,
+   "wobble": 0.24
+  },
+  "elongation": 0.99,
+  "aspect": 38.2,
+  "samples": 991
+ },
+ "grain": {
+  "amplitude": 0.0,
+  "size_px": 1.0,
+  "flat_share": 0.4
+ },
+ "pixel_grid": {
+  "size": 2,
+  "phase": [
+   0,
+   0
+  ],
+  "share": 1.0,
+  "score": 1.0,
+  "regions": []
+ },
+ "screen": null,
+ "gradient_stops": [
+  [
+   0.095,
+   "#141827"
+  ],
+  [
+   0.127,
+   "#1f1f2f"
+  ],
+  [
+   0.381,
+   "#7b7c92"
+  ]
+ ],
+ "convergence": {
+  "points": [
+   {
+    "x": 639.4,
+    "y": 485.3,
+    "share": 0.235,
+    "rays": 9,
+    "span": [
+     0.0,
+     360.0
+    ],
+    "reach": {
+     "p50": 70.5,
+     "p90": 80.8,
+     "max": 109.4
+    }
+   }
+  ]
+ },
+ "staves": null,
+ "motion_type": "still",
+ "hints": [
+  "hard edges (0.99, 10\u201390 % over 0.8 px): threshold or onebit, no bloom or blur",
+  "lines converge at (639, 485): a full starburst, at least 9 separate rays (bundles merge), reaching 70 px (p90 81): draw them from that point (strokes rays: origin, count, span, reach)",
+  "monochrome: grade saturation 0",
+  "indexed palette: 15 exact colours: quantize to them (no gradients between)",
+  "lines ~1.0 art px wide on the 2-px grid: draw them pixel by pixel, not as strokes",
+  "drawn on a 2-px grid starting at (0, 0): draw at 1/2 size and scale up nearest (post.pixelate size 2); python tools/pixelgrid.py prints the art pixels",
+  "tinted tone ramp: [\"gradientMap\", {\"stops\": gradient_stops}] (3 stops #141827 \u2192 #7b7c92) on a grey render"
+ ],
+ "vibe_guess": {
+  "top": [
+   [
+    "noir line",
+    0.98
+   ],
+   [
+    "pixel craft",
+    0.9
+   ],
+   [
+    "type as matter",
+    0.72
+   ]
+  ],
+  "confidence": "low",
+  "basis": [
+   "stroke_w 2.05",
+   "dark 1",
+   "line 1",
+   "fg 0.0019"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ },
+ "id": "arena-32412198",
+ "family": "chrome-logo",
+ "role": false
+}

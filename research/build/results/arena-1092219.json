@@ -1,0 +1,28 @@
+{
+ "id": "arena-1092219",
+ "lane": "type-as-matter",
+ "bot": "type-as-matter-1",
+ "piece": "sketches/type-ascii/1092219-line-printer-map",
+ "label": "a character grid read off the scan (k-means over 2250 cells) and typed back as one box-fitted glyphs system, each strike offset by its row's paper feed and its own jitter",
+ "predicted": { "verdict": "close", "expected": 62 },
+ "reached": { "by_eye": 75, "compare": { "overall": 0.857, "region": 0.863 } },
+ "rounds": 6,
+ "minutes": 62,
+ "searches": [
+  { "q": "line printer map typed characters on cream paper", "found": ["generators/line", "passes/paper", "emitters/line", "generators/text", "templates/four-elements-written"], "verdict": "paper for the sheet; nothing types a character grid" },
+  { "q": "one character per cell chosen by value band ascii shading", "found": ["templates/ring-wave", "plugins/rule/perforate", "templates/interference", "templates/dither-ring", "passes/amiga"], "verdict": "no character-per-cell step in the library" },
+  { "q": "asciiPass monospace grid letterSpacing lineHeight", "found": ["generators/text", "generators/grid", "generators/line", "generators/notes"], "verdict": "none; asciiPass exists only in code (lib/engine/text.js: a luma ramp, not a document step); systems/glyphs takes multi-line text with letterSpacing, lineHeight and per-glyph overrides, which is enough" },
+  { "q": "list --vibe \"type as matter\"", "found": ["systems/glyphs", "templates/letters-yep-okay"], "verdict": "glyphs carries the typing" }
+ ],
+ "reused": ["systems/glyphs", "systems/shape", "passes/paper", "passes/blur"],
+ "made": { "templates": ["line-printer-map"], "plugins": [], "notes": ["library/notes/systems/glyphs.md (a whole character grid as one system)"], "files": ["recipes/type-ascii/line-printer-map/transcribe.py", "recipes/type-ascii/line-printer-map/build.py", "recipes/type-ascii/line-printer-map/grid.json"] },
+ "source": ["reference: the character in each of the 45 x 50 cells (transcribe.py: k-means over the cells' ink, clusters named by eye), each row's baseline, each strike's offset and each full stop's and #'s ink centroid; the legend's words and their ink boxes"],
+ "gaps": [
+  { "tag": "char-grid-transcription", "need": "reading a printed character grid: done by a script in the recipe (rows from the first-column marks, column phase from the dots, k-means over cells, clusters named once by eye); a tool in tools/ would make it one call", "points": 0 },
+  { "tag": "typeface-missing", "need": "the printer's gothic: MS Gothic stands in (thin, plain zero); the X's crossing, the legend's 1 and L and the oblique # differ (the # and the full stop are drawn as shape strikes)", "points": 6 },
+  { "tag": "mark-grid-from-mask", "need": "not needed here: the transcription carries every cell", "points": 0 }
+ ],
+ "what_helped": "boxes.py on a dot row and a dot column gave the pitch and the uneven feed; the glyphs system's box fit plus letterSpacing and lineHeight (pitch fixed, glyph size free) and its per-glyph overrides (offset, opacity) let one system carry 2250 strikes with their own positions; compare.py's region map found the heavy face at once (0.12 -> 0.86).",
+ "what_misled": "My own count: the first row has 45 full stops, not 44, and a 6.837 px pitch slid a whole column across the row and wrecked the first clustering; measure the count, not the span. Lucida Console (the obvious plain-zero mono) is far too heavy and wide for a line printer's face at 10 px. The verdict's 'Consolas' would slash every zero.",
+ "notes": "A still: --frames 0. Over the 30-minute box (62 minutes): the transcriber took three passes (row finder fooled by the margin, the print's texture under the ink, the pitch). The map's content is transcribed from the reference (the grid of characters is the content); the typing, the ribbon's ink on paper and the scan are the engine's. The printer's full stop and its # at this size are single strikes, drawn as shapes; their glyphs stay invisible in the text so the monospace frame holds."
+}

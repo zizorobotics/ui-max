@@ -1,0 +1,3168 @@
+{
+ "name": "6319988-tower-screen",
+ "ref": "arena-6319988",
+ "label": "windows as data: a frame grid plus one grid per pane position (symmetric mullions) and a sill grid per tower, on 35 measured tower columns split pink over sea-green",
+ "note": "signal & glitch / process: a long lens flattens a dense estate into one wall of repeated cells: each tower is a column with its own colour split (pink above, sea-green below), its own window pitch and depth (far towers greyer, smaller windows), split by dark recessed slots and red balcony slots; the photograph's haze and softness come after (blur, grade, grain). Refuses sky, ground, perspective and saturated colour.",
+ "source": [
+  "reference: measured tower x ranges, colour split heights, floor pitches and wall/glass colours (column profiles, region quantiles)"
+ ],
+ "width": 1000,
+ "height": 667,
+ "fps": 30,
+ "loop": 1,
+ "seed": 7,
+ "background": "#3a3438",
+ "systems": {
+  "facade": {
+   "type": "shape",
+   "gamma": "srgb",
+   "shapes": [
+    {
+     "shape": "box",
+     "rect": [
+      0,
+      0,
+      40,
+      667
+     ],
+     "fill": "#73737e"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      4.75,
+      -12,
+      6.5,
+      6.5
+     ],
+     "fill": "#9b9ca8",
+     "repeat": {
+      "grid": [
+       4,
+       46
+      ],
+      "gap": [
+       8,
+       15
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 4
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      5.75,
+      -10.8,
+      4.5,
+      4.3
+     ],
+     "fill": "#45414a",
+     "palette": [
+      "#45414a",
+      "#3c3940",
+      "#504c55"
+     ],
+     "paletteBy": "random",
+     "seed": 54,
+     "repeat": {
+      "grid": [
+       4,
+       46
+      ],
+      "gap": [
+       8,
+       15
+      ],
+      "seed": 54
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      0,
+      -5.0,
+      40,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       46
+      ],
+      "gap": [
+       0,
+       15
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      40,
+      0,
+      12,
+      667
+     ],
+     "fill": "#2a1c1e"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      52,
+      0,
+      64,
+      667
+     ],
+     "fill": "#646168"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      56.75,
+      -6,
+      6.5,
+      6.5
+     ],
+     "fill": "#8d8b93",
+     "repeat": {
+      "grid": [
+       7,
+       46
+      ],
+      "gap": [
+       8,
+       15
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 6
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      57.75,
+      -4.8,
+      4.5,
+      4.3
+     ],
+     "fill": "#2c2b2d",
+     "palette": [
+      "#2c2b2d",
+      "#353033",
+      "#3e3b40"
+     ],
+     "paletteBy": "random",
+     "seed": 56,
+     "repeat": {
+      "grid": [
+       7,
+       46
+      ],
+      "gap": [
+       8,
+       15
+      ],
+      "seed": 56
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      52,
+      1.0,
+      64,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       46
+      ],
+      "gap": [
+       0,
+       15
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      116,
+      0,
+      40,
+      330
+     ],
+     "fill": "#b46a6f"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      116,
+      330,
+      40,
+      337
+     ],
+     "fill": "#8a828c"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      119.0,
+      -18,
+      7,
+      9
+     ],
+     "fill": "#d7c2c4",
+     "repeat": {
+      "grid": [
+       4,
+       31
+      ],
+      "gap": [
+       9,
+       23
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 7
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      120.0,
+      -16.8,
+      5.0,
+      6.8
+     ],
+     "fill": "#37222a",
+     "palette": [
+      "#37222a",
+      "#40303a"
+     ],
+     "paletteBy": "random",
+     "seed": 57,
+     "repeat": {
+      "grid": [
+       4,
+       31
+      ],
+      "gap": [
+       9,
+       23
+      ],
+      "seed": 57
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      116,
+      -8.5,
+      40,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       31
+      ],
+      "gap": [
+       0,
+       23
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      156,
+      0,
+      60,
+      667
+     ],
+     "fill": "#535357"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      158.75,
+      -12.5,
+      6.5,
+      6.5
+     ],
+     "fill": "#77787f",
+     "repeat": {
+      "grid": [
+       7,
+       48
+      ],
+      "gap": [
+       8,
+       14.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 8
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      159.75,
+      -11.3,
+      4.5,
+      4.3
+     ],
+     "fill": "#2c2b2d",
+     "palette": [
+      "#2c2b2d",
+      "#323133",
+      "#29282a"
+     ],
+     "paletteBy": "random",
+     "seed": 58,
+     "repeat": {
+      "grid": [
+       7,
+       48
+      ],
+      "gap": [
+       8,
+       14.5
+      ],
+      "seed": 58
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      156,
+      -5.5,
+      60,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       48
+      ],
+      "gap": [
+       0,
+       14.5
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      216,
+      0,
+      30,
+      615
+     ],
+     "fill": "#b98390"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      216,
+      615,
+      30,
+      52
+     ],
+     "fill": "#8d9d9c"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      223.5,
+      -16.5,
+      5,
+      11
+     ],
+     "fill": "#d8b5bf",
+     "repeat": {
+      "grid": [
+       2,
+       42
+      ],
+      "gap": [
+       10,
+       16.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 9
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      224.5,
+      -15.3,
+      3.0,
+      8.8
+     ],
+     "fill": "#4f272c",
+     "palette": [
+      "#4f272c",
+      "#43242a"
+     ],
+     "paletteBy": "random",
+     "seed": 59,
+     "repeat": {
+      "grid": [
+       2,
+       42
+      ],
+      "gap": [
+       10,
+       16.5
+      ],
+      "seed": 59
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      216,
+      -5.0,
+      30,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       0,
+       16.5
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      246,
+      0,
+      74,
+      136
+     ],
+     "fill": "#a47f92"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      246,
+      136,
+      74,
+      531
+     ],
+     "fill": "#7f8c88"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      247.5,
+      -10.5,
+      11,
+      9.5
+     ],
+     "fill": "#d9dfdc",
+     "repeat": {
+      "grid": [
+       6,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 10
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      248.5,
+      -9.3,
+      3.9,
+      7.3
+     ],
+     "fill": "#1f2523",
+     "palette": [
+      "#1f2523",
+      "#262d2b",
+      "#2a3836",
+      "#1b1f1e",
+      "#30403d",
+      "#6c9894"
+     ],
+     "paletteBy": "random",
+     "seed": 60,
+     "repeat": {
+      "grid": [
+       6,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "seed": 60
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      253.6,
+      -9.3,
+      3.9,
+      7.3
+     ],
+     "fill": "#1f2523",
+     "palette": [
+      "#1f2523",
+      "#262d2b",
+      "#2a3836",
+      "#1b1f1e",
+      "#30403d",
+      "#6c9894"
+     ],
+     "paletteBy": "random",
+     "seed": 61,
+     "repeat": {
+      "grid": [
+       6,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "seed": 61
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      246,
+      -0.5,
+      74,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       0,
+       16.5
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      320,
+      0,
+      30,
+      295
+     ],
+     "fill": "#c98ca0"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      320,
+      295,
+      30,
+      372
+     ],
+     "fill": "#8d9d9c"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      324.0,
+      -10.5,
+      6,
+      8.5
+     ],
+     "fill": "#e3e6e4",
+     "repeat": {
+      "grid": [
+       3,
+       42
+      ],
+      "gap": [
+       8,
+       16.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 11
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      325.0,
+      -9.3,
+      4.0,
+      6.3
+     ],
+     "fill": "#3a2a31",
+     "palette": [
+      "#3a2a31",
+      "#2e3b38",
+      "#41504c"
+     ],
+     "paletteBy": "random",
+     "seed": 61,
+     "repeat": {
+      "grid": [
+       3,
+       42
+      ],
+      "gap": [
+       8,
+       16.5
+      ],
+      "seed": 61
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      320,
+      -1.5,
+      30,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       0,
+       16.5
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      350,
+      0,
+      6,
+      667
+     ],
+     "fill": "#2a1c1e"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      356,
+      0,
+      16,
+      458
+     ],
+     "fill": "#c98ca0"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      356,
+      458,
+      16,
+      209
+     ],
+     "fill": "#8d9d9c"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      361.0,
+      -13.5,
+      6,
+      8.5
+     ],
+     "fill": "#e3e6e4",
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       8,
+       16.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 13
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      362.0,
+      -12.3,
+      4.0,
+      6.3
+     ],
+     "fill": "#3a2a31",
+     "palette": [
+      "#3a2a31",
+      "#2e3b38",
+      "#41504c"
+     ],
+     "paletteBy": "random",
+     "seed": 63,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       8,
+       16.5
+      ],
+      "seed": 63
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      356,
+      -4.5,
+      16,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       0,
+       16.5
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      372,
+      0,
+      18,
+      300
+     ],
+     "fill": "#c98ca0"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      372,
+      300,
+      18,
+      367
+     ],
+     "fill": "#8d9d9c"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      374.0,
+      -13.5,
+      6,
+      8.5
+     ],
+     "fill": "#e3e6e4",
+     "repeat": {
+      "grid": [
+       2,
+       42
+      ],
+      "gap": [
+       8,
+       16.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 14
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      375.0,
+      -12.3,
+      4.0,
+      6.3
+     ],
+     "fill": "#3a2a31",
+     "palette": [
+      "#3a2a31",
+      "#2e3b38",
+      "#41504c"
+     ],
+     "paletteBy": "random",
+     "seed": 64,
+     "repeat": {
+      "grid": [
+       2,
+       42
+      ],
+      "gap": [
+       8,
+       16.5
+      ],
+      "seed": 64
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      372,
+      -4.5,
+      18,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       0,
+       16.5
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      390,
+      0,
+      16,
+      150
+     ],
+     "fill": "#a47f92"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      390,
+      150,
+      16,
+      517
+     ],
+     "fill": "#7f8c88"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      392.5,
+      -15.5,
+      11,
+      9.5
+     ],
+     "fill": "#d9dfdc",
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 15
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      393.5,
+      -14.3,
+      3.9,
+      7.3
+     ],
+     "fill": "#1f2523",
+     "palette": [
+      "#1f2523",
+      "#262d2b",
+      "#2a3836",
+      "#1b1f1e",
+      "#30403d",
+      "#6c9894"
+     ],
+     "paletteBy": "random",
+     "seed": 65,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "seed": 65
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      398.6,
+      -14.3,
+      3.9,
+      7.3
+     ],
+     "fill": "#1f2523",
+     "palette": [
+      "#1f2523",
+      "#262d2b",
+      "#2a3836",
+      "#1b1f1e",
+      "#30403d",
+      "#6c9894"
+     ],
+     "paletteBy": "random",
+     "seed": 66,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "seed": 66
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      390,
+      -5.5,
+      16,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       0,
+       16.5
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      406,
+      0,
+      20,
+      272
+     ],
+     "fill": "#a47f92"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      406,
+      272,
+      20,
+      395
+     ],
+     "fill": "#7f8c88"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      410.5,
+      -15.5,
+      11,
+      9.5
+     ],
+     "fill": "#d9dfdc",
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 16
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      411.5,
+      -14.3,
+      3.9,
+      7.3
+     ],
+     "fill": "#1f2523",
+     "palette": [
+      "#1f2523",
+      "#262d2b",
+      "#2a3836",
+      "#1b1f1e",
+      "#30403d",
+      "#6c9894"
+     ],
+     "paletteBy": "random",
+     "seed": 66,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "seed": 66
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      416.6,
+      -14.3,
+      3.9,
+      7.3
+     ],
+     "fill": "#1f2523",
+     "palette": [
+      "#1f2523",
+      "#262d2b",
+      "#2a3836",
+      "#1b1f1e",
+      "#30403d",
+      "#6c9894"
+     ],
+     "paletteBy": "random",
+     "seed": 67,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "seed": 67
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      406,
+      -5.5,
+      20,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       0,
+       16.5
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      426,
+      0,
+      6,
+      667
+     ],
+     "fill": "#2a1c1e"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      432,
+      0,
+      38,
+      320
+     ],
+     "fill": "#a47f92"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      432,
+      320,
+      38,
+      347
+     ],
+     "fill": "#7f8c88"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      433.5,
+      -5.5,
+      11,
+      9.5
+     ],
+     "fill": "#d9dfdc",
+     "repeat": {
+      "grid": [
+       3,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 18
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      434.5,
+      -4.3,
+      3.9,
+      7.3
+     ],
+     "fill": "#1f2523",
+     "palette": [
+      "#1f2523",
+      "#262d2b",
+      "#2a3836",
+      "#1b1f1e",
+      "#30403d",
+      "#6c9894"
+     ],
+     "paletteBy": "random",
+     "seed": 68,
+     "repeat": {
+      "grid": [
+       3,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "seed": 68
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      439.6,
+      -4.3,
+      3.9,
+      7.3
+     ],
+     "fill": "#1f2523",
+     "palette": [
+      "#1f2523",
+      "#262d2b",
+      "#2a3836",
+      "#1b1f1e",
+      "#30403d",
+      "#6c9894"
+     ],
+     "paletteBy": "random",
+     "seed": 69,
+     "repeat": {
+      "grid": [
+       3,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "seed": 69
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      432,
+      4.5,
+      38,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       0,
+       16.5
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      470,
+      0,
+      34,
+      176
+     ],
+     "fill": "#a47f92"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      470,
+      176,
+      34,
+      491
+     ],
+     "fill": "#7f8c88"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      475.5,
+      -12.5,
+      11,
+      9.5
+     ],
+     "fill": "#d9dfdc",
+     "repeat": {
+      "grid": [
+       2,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 19
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      476.5,
+      -11.3,
+      3.9,
+      7.3
+     ],
+     "fill": "#1f2523",
+     "palette": [
+      "#1f2523",
+      "#262d2b",
+      "#2a3836",
+      "#1b1f1e",
+      "#30403d",
+      "#6c9894"
+     ],
+     "paletteBy": "random",
+     "seed": 69,
+     "repeat": {
+      "grid": [
+       2,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "seed": 69
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      481.6,
+      -11.3,
+      3.9,
+      7.3
+     ],
+     "fill": "#1f2523",
+     "palette": [
+      "#1f2523",
+      "#262d2b",
+      "#2a3836",
+      "#1b1f1e",
+      "#30403d",
+      "#6c9894"
+     ],
+     "paletteBy": "random",
+     "seed": 70,
+     "repeat": {
+      "grid": [
+       2,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "seed": 70
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      470,
+      -2.5,
+      34,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       0,
+       16.5
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      504,
+      0,
+      24,
+      667
+     ],
+     "fill": "#535357"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      508.75,
+      -7.5,
+      6.5,
+      6.5
+     ],
+     "fill": "#77787f",
+     "repeat": {
+      "grid": [
+       2,
+       48
+      ],
+      "gap": [
+       8,
+       14.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 20
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      509.75,
+      -6.3,
+      4.5,
+      4.3
+     ],
+     "fill": "#2c2b2d",
+     "palette": [
+      "#2c2b2d",
+      "#323133",
+      "#29282a"
+     ],
+     "paletteBy": "random",
+     "seed": 70,
+     "repeat": {
+      "grid": [
+       2,
+       48
+      ],
+      "gap": [
+       8,
+       14.5
+      ],
+      "seed": 70
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      504,
+      -0.5,
+      24,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       48
+      ],
+      "gap": [
+       0,
+       14.5
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      528,
+      0,
+      34,
+      667
+     ],
+     "fill": "#3d4143"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      528,
+      6,
+      34,
+      3
+     ],
+     "fill": "#59605f",
+     "repeat": {
+      "grid": [
+       1,
+       15
+      ],
+      "gap": [
+       0,
+       45
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      562,
+      0,
+      14,
+      667
+     ],
+     "fill": "#535357"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      565.75,
+      -7.5,
+      6.5,
+      6.5
+     ],
+     "fill": "#77787f",
+     "repeat": {
+      "grid": [
+       1,
+       48
+      ],
+      "gap": [
+       8,
+       14.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 22
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      566.75,
+      -6.3,
+      4.5,
+      4.3
+     ],
+     "fill": "#2c2b2d",
+     "palette": [
+      "#2c2b2d",
+      "#323133",
+      "#29282a"
+     ],
+     "paletteBy": "random",
+     "seed": 72,
+     "repeat": {
+      "grid": [
+       1,
+       48
+      ],
+      "gap": [
+       8,
+       14.5
+      ],
+      "seed": 72
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      562,
+      -0.5,
+      14,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       48
+      ],
+      "gap": [
+       0,
+       14.5
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      576,
+      0,
+      14,
+      285
+     ],
+     "fill": "#c98ca0"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      576,
+      285,
+      14,
+      382
+     ],
+     "fill": "#8d9d9c"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      580.0,
+      -7.5,
+      6,
+      8.5
+     ],
+     "fill": "#e3e6e4",
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       8,
+       16.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 23
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      581.0,
+      -6.3,
+      4.0,
+      6.3
+     ],
+     "fill": "#3a2a31",
+     "palette": [
+      "#3a2a31",
+      "#2e3b38",
+      "#41504c"
+     ],
+     "paletteBy": "random",
+     "seed": 73,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       8,
+       16.5
+      ],
+      "seed": 73
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      576,
+      1.5,
+      14,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       0,
+       16.5
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      590,
+      0,
+      10,
+      667
+     ],
+     "fill": "#b98390"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      592.5,
+      -16.5,
+      5,
+      11
+     ],
+     "fill": "#d8b5bf",
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       10,
+       16.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 24
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      593.5,
+      -15.3,
+      3.0,
+      8.8
+     ],
+     "fill": "#4f272c",
+     "palette": [
+      "#4f272c",
+      "#43242a"
+     ],
+     "paletteBy": "random",
+     "seed": 74,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       10,
+       16.5
+      ],
+      "seed": 74
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      590,
+      -5.0,
+      10,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       0,
+       16.5
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      600,
+      0,
+      8,
+      285
+     ],
+     "fill": "#c98ca0"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      600,
+      285,
+      8,
+      382
+     ],
+     "fill": "#8d9d9c"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      601.0,
+      -7.5,
+      6,
+      8.5
+     ],
+     "fill": "#e3e6e4",
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       8,
+       16.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 25
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      602.0,
+      -6.3,
+      4.0,
+      6.3
+     ],
+     "fill": "#3a2a31",
+     "palette": [
+      "#3a2a31",
+      "#2e3b38",
+      "#41504c"
+     ],
+     "paletteBy": "random",
+     "seed": 75,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       8,
+       16.5
+      ],
+      "seed": 75
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      600,
+      1.5,
+      8,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       0,
+       16.5
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      608,
+      0,
+      62,
+      112
+     ],
+     "fill": "#a47f92"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      608,
+      112,
+      62,
+      555
+     ],
+     "fill": "#7f8c88"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      609.5,
+      -3.5,
+      11,
+      9.5
+     ],
+     "fill": "#d9dfdc",
+     "repeat": {
+      "grid": [
+       5,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 26
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      610.5,
+      -2.3,
+      3.9,
+      7.3
+     ],
+     "fill": "#1f2523",
+     "palette": [
+      "#1f2523",
+      "#262d2b",
+      "#2a3836",
+      "#1b1f1e",
+      "#30403d",
+      "#6c9894"
+     ],
+     "paletteBy": "random",
+     "seed": 76,
+     "repeat": {
+      "grid": [
+       5,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "seed": 76
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      615.6,
+      -2.3,
+      3.9,
+      7.3
+     ],
+     "fill": "#1f2523",
+     "palette": [
+      "#1f2523",
+      "#262d2b",
+      "#2a3836",
+      "#1b1f1e",
+      "#30403d",
+      "#6c9894"
+     ],
+     "paletteBy": "random",
+     "seed": 77,
+     "repeat": {
+      "grid": [
+       5,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "seed": 77
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      608,
+      6.5,
+      62,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       0,
+       16.5
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      670,
+      0,
+      18,
+      667
+     ],
+     "fill": "#3c2224"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      670,
+      6,
+      18,
+      2.5
+     ],
+     "fill": "#8a5560",
+     "repeat": {
+      "grid": [
+       1,
+       40
+      ],
+      "gap": [
+       0,
+       17
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      673,
+      9.5,
+      12,
+      11
+     ],
+     "fill": "#1f1112",
+     "opacity": 0.8,
+     "repeat": {
+      "grid": [
+       1,
+       40
+      ],
+      "gap": [
+       0,
+       17
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      688,
+      0,
+      57,
+      105
+     ],
+     "fill": "#a47f92"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      688,
+      105,
+      57,
+      562
+     ],
+     "fill": "#7f8c88"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      693.0,
+      -14.5,
+      11,
+      9.5
+     ],
+     "fill": "#d9dfdc",
+     "repeat": {
+      "grid": [
+       4,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 28
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      694.0,
+      -13.3,
+      3.9,
+      7.3
+     ],
+     "fill": "#1f2523",
+     "palette": [
+      "#1f2523",
+      "#262d2b",
+      "#2a3836",
+      "#1b1f1e",
+      "#30403d",
+      "#6c9894"
+     ],
+     "paletteBy": "random",
+     "seed": 78,
+     "repeat": {
+      "grid": [
+       4,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "seed": 78
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      699.1,
+      -13.3,
+      3.9,
+      7.3
+     ],
+     "fill": "#1f2523",
+     "palette": [
+      "#1f2523",
+      "#262d2b",
+      "#2a3836",
+      "#1b1f1e",
+      "#30403d",
+      "#6c9894"
+     ],
+     "paletteBy": "random",
+     "seed": 79,
+     "repeat": {
+      "grid": [
+       4,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "seed": 79
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      688,
+      -4.5,
+      57,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       0,
+       16.5
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      745,
+      0,
+      15,
+      275
+     ],
+     "fill": "#c98ca0"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      745,
+      275,
+      15,
+      392
+     ],
+     "fill": "#8d9d9c"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      749.5,
+      -8.5,
+      6,
+      8.5
+     ],
+     "fill": "#e3e6e4",
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       8,
+       16.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 29
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      750.5,
+      -7.3,
+      4.0,
+      6.3
+     ],
+     "fill": "#3a2a31",
+     "palette": [
+      "#3a2a31",
+      "#2e3b38",
+      "#41504c"
+     ],
+     "paletteBy": "random",
+     "seed": 79,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       8,
+       16.5
+      ],
+      "seed": 79
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      745,
+      0.5,
+      15,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       0,
+       16.5
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      760,
+      0,
+      18,
+      667
+     ],
+     "fill": "#b98390"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      766.5,
+      -16.5,
+      5,
+      11
+     ],
+     "fill": "#d8b5bf",
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       10,
+       16.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 30
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      767.5,
+      -15.3,
+      3.0,
+      8.8
+     ],
+     "fill": "#4f272c",
+     "palette": [
+      "#4f272c",
+      "#43242a"
+     ],
+     "paletteBy": "random",
+     "seed": 80,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       10,
+       16.5
+      ],
+      "seed": 80
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      760,
+      -5.0,
+      18,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       0,
+       16.5
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      778,
+      0,
+      14,
+      275
+     ],
+     "fill": "#c98ca0"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      778,
+      275,
+      14,
+      392
+     ],
+     "fill": "#8d9d9c"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      782.0,
+      -8.5,
+      6,
+      8.5
+     ],
+     "fill": "#e3e6e4",
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       8,
+       16.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 31
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      783.0,
+      -7.3,
+      4.0,
+      6.3
+     ],
+     "fill": "#3a2a31",
+     "palette": [
+      "#3a2a31",
+      "#2e3b38",
+      "#41504c"
+     ],
+     "paletteBy": "random",
+     "seed": 81,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       8,
+       16.5
+      ],
+      "seed": 81
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      778,
+      0.5,
+      14,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       0,
+       16.5
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      792,
+      0,
+      26,
+      300
+     ],
+     "fill": "#a47f92"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      792,
+      300,
+      26,
+      367
+     ],
+     "fill": "#7f8c88"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      793.5,
+      -11.5,
+      11,
+      9.5
+     ],
+     "fill": "#d9dfdc",
+     "repeat": {
+      "grid": [
+       2,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 32
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      794.5,
+      -10.3,
+      3.9,
+      7.3
+     ],
+     "fill": "#1f2523",
+     "palette": [
+      "#1f2523",
+      "#262d2b",
+      "#2a3836",
+      "#1b1f1e",
+      "#30403d",
+      "#6c9894"
+     ],
+     "paletteBy": "random",
+     "seed": 82,
+     "repeat": {
+      "grid": [
+       2,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "seed": 82
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      799.6,
+      -10.3,
+      3.9,
+      7.3
+     ],
+     "fill": "#1f2523",
+     "palette": [
+      "#1f2523",
+      "#262d2b",
+      "#2a3836",
+      "#1b1f1e",
+      "#30403d",
+      "#6c9894"
+     ],
+     "paletteBy": "random",
+     "seed": 83,
+     "repeat": {
+      "grid": [
+       2,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "seed": 83
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      792,
+      -1.5,
+      26,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       0,
+       16.5
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      818,
+      0,
+      22,
+      667
+     ],
+     "fill": "#3c2224"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      818,
+      6,
+      22,
+      2.5
+     ],
+     "fill": "#8a5560",
+     "repeat": {
+      "grid": [
+       1,
+       40
+      ],
+      "gap": [
+       0,
+       17
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      821,
+      9.5,
+      16,
+      11
+     ],
+     "fill": "#1f1112",
+     "opacity": 0.8,
+     "repeat": {
+      "grid": [
+       1,
+       40
+      ],
+      "gap": [
+       0,
+       17
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      840,
+      0,
+      8,
+      300
+     ],
+     "fill": "#a47f92"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      840,
+      300,
+      8,
+      367
+     ],
+     "fill": "#7f8c88"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      838.5,
+      -11.5,
+      11,
+      9.5
+     ],
+     "fill": "#d9dfdc",
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 34
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      839.5,
+      -10.3,
+      3.9,
+      7.3
+     ],
+     "fill": "#1f2523",
+     "palette": [
+      "#1f2523",
+      "#262d2b",
+      "#2a3836",
+      "#1b1f1e",
+      "#30403d",
+      "#6c9894"
+     ],
+     "paletteBy": "random",
+     "seed": 84,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "seed": 84
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      844.6,
+      -10.3,
+      3.9,
+      7.3
+     ],
+     "fill": "#1f2523",
+     "palette": [
+      "#1f2523",
+      "#262d2b",
+      "#2a3836",
+      "#1b1f1e",
+      "#30403d",
+      "#6c9894"
+     ],
+     "paletteBy": "random",
+     "seed": 85,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       12,
+       16.5
+      ],
+      "seed": 85
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      840,
+      -1.5,
+      8,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       0,
+       16.5
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      848,
+      0,
+      80,
+      145
+     ],
+     "fill": "#86697a"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      848,
+      145,
+      80,
+      522
+     ],
+     "fill": "#5f6b66"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      850.0,
+      -6,
+      10,
+      8.5
+     ],
+     "fill": "#a9b2ae",
+     "repeat": {
+      "grid": [
+       7,
+       43
+      ],
+      "gap": [
+       11,
+       16
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 35
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      851.0,
+      -4.8,
+      3.4,
+      6.3
+     ],
+     "fill": "#1a221f",
+     "palette": [
+      "#1a221f",
+      "#212a27",
+      "#263432",
+      "#171c1a"
+     ],
+     "paletteBy": "random",
+     "seed": 85,
+     "repeat": {
+      "grid": [
+       7,
+       43
+      ],
+      "gap": [
+       11,
+       16
+      ],
+      "seed": 85
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      855.6,
+      -4.8,
+      3.4,
+      6.3
+     ],
+     "fill": "#1a221f",
+     "palette": [
+      "#1a221f",
+      "#212a27",
+      "#263432",
+      "#171c1a"
+     ],
+     "paletteBy": "random",
+     "seed": 86,
+     "repeat": {
+      "grid": [
+       7,
+       43
+      ],
+      "gap": [
+       11,
+       16
+      ],
+      "seed": 86
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      848,
+      3.0,
+      80,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       43
+      ],
+      "gap": [
+       0,
+       16
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      928,
+      0,
+      16,
+      300
+     ],
+     "fill": "#c98ca0"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      928,
+      300,
+      16,
+      367
+     ],
+     "fill": "#8d9d9c"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      933.0,
+      -12.5,
+      6,
+      8.5
+     ],
+     "fill": "#e3e6e4",
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       8,
+       16.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 36
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      934.0,
+      -11.3,
+      4.0,
+      6.3
+     ],
+     "fill": "#3a2a31",
+     "palette": [
+      "#3a2a31",
+      "#2e3b38",
+      "#41504c"
+     ],
+     "paletteBy": "random",
+     "seed": 86,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       8,
+       16.5
+      ],
+      "seed": 86
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      928,
+      -3.5,
+      16,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       0,
+       16.5
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      944,
+      0,
+      36,
+      667
+     ],
+     "fill": "#b98390"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      949.5,
+      -16.5,
+      5,
+      11
+     ],
+     "fill": "#d8b5bf",
+     "repeat": {
+      "grid": [
+       3,
+       42
+      ],
+      "gap": [
+       10,
+       16.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 37
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      950.5,
+      -15.3,
+      3.0,
+      8.8
+     ],
+     "fill": "#4f272c",
+     "palette": [
+      "#4f272c",
+      "#43242a"
+     ],
+     "paletteBy": "random",
+     "seed": 87,
+     "repeat": {
+      "grid": [
+       3,
+       42
+      ],
+      "gap": [
+       10,
+       16.5
+      ],
+      "seed": 87
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      944,
+      -5.0,
+      36,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       0,
+       16.5
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      980,
+      0,
+      20,
+      306
+     ],
+     "fill": "#c98ca0"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      980,
+      306,
+      20,
+      361
+     ],
+     "fill": "#8d9d9c"
+    },
+    {
+     "shape": "box",
+     "rect": [
+      983.0,
+      -12.5,
+      6,
+      8.5
+     ],
+     "fill": "#e3e6e4",
+     "repeat": {
+      "grid": [
+       2,
+       42
+      ],
+      "gap": [
+       8,
+       16.5
+      ],
+      "jitter": {
+       "opacity": 0.15
+      },
+      "seed": 38
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      984.0,
+      -11.3,
+      4.0,
+      6.3
+     ],
+     "fill": "#3a2a31",
+     "palette": [
+      "#3a2a31",
+      "#2e3b38",
+      "#41504c"
+     ],
+     "paletteBy": "random",
+     "seed": 88,
+     "repeat": {
+      "grid": [
+       2,
+       42
+      ],
+      "gap": [
+       8,
+       16.5
+      ],
+      "seed": 88
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      980,
+      -3.5,
+      20,
+      1.8
+     ],
+     "fill": "#000000",
+     "opacity": 0.45,
+     "repeat": {
+      "grid": [
+       1,
+       42
+      ],
+      "gap": [
+       0,
+       16.5
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "post": [
+  [
+   "blur",
+   {
+    "radius": 0.25
+   }
+  ],
+  [
+   "grade",
+   {
+    "contrast": 1.0,
+    "saturation": 1.2,
+    "lift": 0.01
+   }
+  ],
+  [
+   "silver",
+   {
+    "amount": 0.06,
+    "size": 1.0,
+    "crystals": 8,
+    "mono": 1
+   }
+  ],
+  [
+   "lens",
+   {
+    "vignette": 0.25,
+    "chroma": 0.0008
+   }
+  ]
+ ],
+ "display": {
+  "flat": true
+ }
+}

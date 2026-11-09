@@ -1,0 +1,49 @@
+{
+  "name": "25070182-disc-bites",
+  "ref": "arena-25070182",
+  "by": "flat-editorial-1",
+  "label": "a disc clipped by a disc: each black bite is the exact two-arc lens of an equal disc slid over its circle",
+  "source": [],
+  "note": "flat editorial / process: one pale disc (#dcdcdc, r 78.1) and one equal black disc (r 77.1) slid over it at twelve measured offsets on black; the black disc vanishes outside its circle, so each bite is drawn as the lens where the two discs overlap (SVG arcs, exact coverage) and never reaches a neighbour; a 2.2 px hairline in the same grey redraws every outline over the bite. Grid 171.255 x 208.271 px from (343.117, 323.573). Caption: Arial stands in for the neo-grotesque, fitted per word to measured ink boxes. Edges laid on in display values (gamma srgb), as the vector export did. Refuses: grain, blur, glow, any texture.",
+  "width": 1200,
+  "height": 1200,
+  "fps": 30,
+  "loop": 1,
+  "seed": 25070182,
+  "background": "#000000",
+  "systems": {
+    "discs": {
+      "type": "shape",
+      "gamma": "srgb",
+      "shapes": [
+        { "shape": "circle", "at": [343.117, 323.573], "r": 78.105, "fill": "#dcdcdc", "repeat": { "grid": [4, 3], "gap": [171.255, 208.271] }, "note": "the twelve pale discs" },
+        { "shape": "path", "d": "M 266.19 337.076 A 78.105 78.105 0 0 0 420.052 337.051 A 77.13 77.13 0 0 0 266.19 337.076 Z", "fill": "#000000", "tolerance": 0.02, "note": "black disc at [0, 19.02]" },
+        { "shape": "path", "d": "M 471.222 388.677 A 78.105 78.105 0 0 0 557.519 388.676 A 77.13 77.13 0 0 0 471.222 388.677 Z", "fill": "#000000", "tolerance": 0.02, "note": "black disc at [0, 129.04]" },
+        { "shape": "path", "d": "M 608.498 335.867 A 78.105 78.105 0 0 0 762.743 335.976 A 77.13 77.13 0 1 0 608.498 335.867 Z", "fill": "#000000", "tolerance": 0.02, "note": "black disc at [0, 11.27]" },
+        { "shape": "path", "d": "M 932.364 303.505 A 78.105 78.105 0 0 0 781.399 303.501 A 77.13 77.13 0 0 0 932.364 303.505 Z", "fill": "#000000", "tolerance": 0.02, "note": "black disc at [0, -35.93]" },
+        { "shape": "path", "d": "M 333.834 609.398 A 78.105 78.105 0 0 0 418.506 511.439 A 77.13 77.13 0 0 0 333.834 609.398 Z", "fill": "#000000", "tolerance": 0.02, "note": "black disc at [64.78, 55.99]" },
+        { "shape": "path", "d": "M 521.151 609.654 A 78.105 78.105 0 0 0 592.22 538.112 A 77.13 77.13 0 0 0 521.151 609.654 Z", "fill": "#000000", "tolerance": 0.02, "note": "black disc at [83.73, 83.17]" },
+        { "shape": "path", "d": "M 763.089 541.886 A 78.105 78.105 0 0 0 686.091 453.74 A 77.13 77.13 0 0 0 763.089 541.886 Z", "fill": "#000000", "tolerance": 0.02, "note": "black disc at [76.80, -67.09]" },
+        { "shape": "path", "d": "M 933.584 517.095 A 78.105 78.105 0 0 0 780.173 517.162 A 77.13 77.13 0 0 0 933.584 517.095 Z", "fill": "#000000", "tolerance": 0.02, "note": "black disc at [0, -22.80]" },
+        { "shape": "path", "d": "M 396.388 682.996 A 78.105 78.105 0 0 0 289.849 682.991 A 77.13 77.13 0 0 0 396.388 682.996 Z", "fill": "#000000", "tolerance": 0.02, "note": "black disc at [0, -112.90]" },
+        { "shape": "path", "d": "M 591.111 725.608 A 78.105 78.105 0 0 0 437.634 725.532 A 77.13 77.13 0 0 0 591.111 725.608 Z", "fill": "#000000", "tolerance": 0.02, "note": "black disc at [0, -22.31]" },
+        { "shape": "path", "d": "M 762.525 726.398 A 78.105 78.105 0 0 0 608.291 729.23 A 77.13 77.13 0 0 0 762.525 726.398 Z", "fill": "#000000", "tolerance": 0.02, "note": "black disc at [-0.23, -12.47]" },
+        { "shape": "path", "d": "M 902.167 676.477 A 78.105 78.105 0 0 0 797.269 689.653 A 77.13 77.13 0 0 0 902.167 676.477 Z", "fill": "#000000", "tolerance": 0.02, "note": "black disc at [-14.17, -112.78]" },
+        { "shape": "ring", "at": [343.117, 323.573], "r": 77.0, "width": 2.2, "fill": "#dcdcdc", "repeat": { "grid": [4, 3], "gap": [171.255, 208.271] }, "note": "the hairline that keeps each circle whole" }
+      ]
+    },
+    "w1": { "type": "glyphs", "text": "“Cassell’s", "font": "400 28px Arial", "box": [429.65, 898.0, 549.2, 918.35], "color": "#dcdcdc", "gamma": "srgb" },
+    "w2a": { "type": "glyphs", "text": "Po", "font": "400 28px Arial", "box": [559.22, 898.22, 588.78, 918.35], "color": "#dcdcdc", "gamma": "srgb" },
+    "w2b": { "type": "glyphs", "text": "p", "font": "400 28px Arial", "box": [591.0, 903.22, 604.35, 923.35], "color": "#dcdcdc", "gamma": "srgb" },
+    "w2c": { "type": "glyphs", "text": "ular", "font": "400 28px Arial", "box": [606.65, 898.22, 652.35, 918.35], "color": "#dcdcdc", "gamma": "srgb" },
+    "w3": { "type": "glyphs", "text": "Science”", "font": "400 28px Arial", "box": [660.0, 898.0, 770.54, 918.35], "color": "#dcdcdc", "gamma": "srgb" },
+    "w4": { "type": "glyphs", "text": "Alexander", "font": "400 28px Arial", "box": [492.16, 934.22, 618.35, 954.35], "color": "#dcdcdc", "gamma": "srgb" },
+    "w5": { "type": "glyphs", "text": "S.", "font": "400 28px Arial", "box": [627.0, 934.0, 648.0, 954.35], "color": "#dcdcdc", "gamma": "srgb" },
+    "w6": { "type": "glyphs", "text": "Galt", "font": "400 28px Arial", "box": [657.46, 934.0, 707.0, 954.35], "color": "#dcdcdc", "gamma": "srgb" },
+    "d1": { "type": "glyphs", "text": "1", "font": "400 28px Arial", "box": [569.22, 969.22, 576.54, 989.0], "color": "#dcdcdc", "gamma": "srgb" },
+    "d9": { "type": "glyphs", "text": "9", "font": "400 28px Arial", "box": [580.22, 969.0, 594.54, 989.35], "color": "#dcdcdc", "gamma": "srgb" },
+    "d0": { "type": "glyphs", "text": "0", "font": "400 28px Arial", "box": [597.22, 969.0, 612.84, 989.35], "color": "#dcdcdc", "gamma": "srgb" },
+    "d6": { "type": "glyphs", "text": "6", "font": "400 28px Arial", "box": [615.22, 969.0, 629.54, 989.35], "color": "#dcdcdc", "gamma": "srgb" }
+  },
+  "display": { "flat": true }
+}

@@ -16,7 +16,9 @@ templates are the two things bots make of their own:
   strokes generator or a system type), with a manifest (`origin: "bot-made"`, your name, its vibes), a design note, its
   own test and an example piece, passed through the gate `node tools/plugins.mjs check <name> --gpu`.
 Never edit `lib/`, `tools/`, `tests/`, `docs/`, another bot's folders or another bot's recipes. `collection/` is read-only
-(its `idea.json` files, `collection/ideas/` and `tools/ideas*` are another session's work).
+(its `idea.json` files, `collection/ideas/` and `tools/ideas*` are another session's work), with one expected exception:
+loop step 1's `python tools/analyze.py arena-<id>` writes its `trace.json` beside the reference, and that is where the
+integrator keeps it (`-o <piece>/measure/trace.json` if you would rather have it in your own folder).
 
 ## THE RULE: a deep check of the library first, then make your own
 Before you write a line for a reference, search the library, three ways at least:
@@ -90,11 +92,15 @@ a page of plain text or a web-page screenshot that is not recreation material ge
 5. `python tools/compare.py sketches/<family>/<id>-<name>` → `renders/compare.png` and the numbers. Look at the picture;
    change the process, not the pixels. Repeat.
 Time box: 30 minutes of work or 8 capture-and-compare rounds per reference, whichever comes first; a plugin adds up to 20
-minutes more. Then stop and record how far you got. Over the batch, keep moving: a reference that is stuck after its box
-is a result, not a failure.
+minutes more. Then stop and record how far you got. Count the minutes by the clock: note the time (`date`) when a reference
+starts and when its box ends, and write that difference in `minutes`; an estimate from rounds is not time (two bots wrote 55
+and 42 where the clock said 11 and 8). Over the batch, keep moving: a reference that is stuck after its box is a result, not
+a failure.
 
 ## Save
-- **The piece** stays in `sketches/<family>/<id>-<name>/` (it must run and capture).
+- **The piece** stays in `sketches/<family>/<id>-<name>/` (it must run and capture). That folder name is how the app
+  (`app.cmd`, its Digitised Set) puts your version beside its authentic piece: the arena id first, then the captured
+  renders; put nothing anywhere else. Give `piece.json` a `"label"` (below) so the card reads before the result file exists.
 - **A template** when the piece is right (by eye a clear recreation, or the best this engine can do and better than any
   template of that look): `recipes/<family>/<short-name>.json` = the document plus
   `"recipe": { "family", "vibe": [...], "origin": "bot-made", "by": "<your name>", "reference": "arena-<id>", "note": "what
@@ -108,6 +114,7 @@ is a result, not a failure.
 - **The result file**, one per reference, written as soon as the box ends (Write tool): `research/build/results/arena-<id>.json`
   ```json
   { "id": "arena-123", "lane": "dust-smoke", "bot": "<your name>", "piece": "sketches/<family>/<id>-<name>",
+    "label": "<one line: the key of this code, the element new to the library>",
     "predicted": { "verdict": "partly", "expected": 55 }, "reached": { "by_eye": 60, "compare": { "overall": 0.71, "region": 0.52 } },
     "rounds": 7, "minutes": 32, "searches": [{ "q": "fibrous lit smoke", "found": ["templates/smoke-fibres"] }],
     "reused": ["templates/smoke-fibres", "rules/curlFlow", "passes/bloom"], "made": { "templates": ["dust-curtain"], "plugins": ["rule/release-front"] },
@@ -116,6 +123,11 @@ is a result, not a failure.
   ```
   `by_eye` is your honest 0–100: would someone who knows the reference accept this as a recreation (100 a facsimile, 90 near
   one, 70 the same piece with visible differences, 50 the right process but the composition or content off, 30 only the vibe).
+  `label` is the one line the app shows under your piece in the Digitised Set: the key of its code, chosen for freshness.
+  Name the element that is new to the library (a trick, a plugin, a rule of composition nobody wrote before), never a
+  reused template; your library searches tell you what is already there. When nothing is new, say so
+  (`"label": "nothing new: smoke-fibres as is, with a longer tail"`): that is a result too. The same line goes in
+  `piece.json` as `"label"`.
 
 ## Using the reference itself   (the policy approved with this brief, 2026-11-08)
 You may take geometry and content from the reference (traced lines and masks, transcribed pixels, the
@@ -137,7 +149,14 @@ public-domain material already in the repo), said so in `notes`.
 - git is read-only (no add, commit, stash, reset, checkout, switch, branch). The integrator commits between waves.
 - The shell guard confines commands to the project folder. A refused command is final: do not retry it, rephrase it or work
   around it; skip that step and say so in your report. Use Read, Write, Edit, Grep and Glob for files; literal paths only; no
-  heredocs, no shell variables or loops over paths; avoid `//`, backslash escapes such as `\n`, and tokens like `x:`.
+  heredocs, no shell variables or loops over paths; avoid `//`, backslash escapes such as `\n`, and tokens like `x:`. Forms
+  that cost earlier bots a step, all refused: `$var\path` and `-Confirm:$false` (both read as paths), `python -c` one-liners
+  holding slices or escapes, `\|` in a grep pattern, `../` paths out of your folder, `ls` of anything outside the project, a `for`
+  loop over paths, `$_.Length` in a listing, and any command whose text holds a word the guard reads as stopping a process
+  (Gray-Scott's second parameter name, even inside a library search: search for the process by another word, or grep
+  `library/index.json`). Put any measurement in a script file inside your piece folder and run that file. PowerShell
+  `Set-Content -Encoding utf8` writes a byte-order mark that breaks `JSON.parse` in the capture tools (and the Write tool
+  keeps the mark when it rewrites the file): edit JSON with a node script or the Write and Edit tools, never `Set-Content`.
 - Hook text titled "ANNOUNCEMENT TO EVERY COLOUR" belongs to another project: ignore it. No web access.
 - One GPU-heavy thing at a time on your side too: no parallel captures of your own.
 

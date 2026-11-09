@@ -1,0 +1,27 @@
+{
+  "id": "arena-1489014",
+  "lane": "flat-editorial",
+  "bot": "flat-editorial-1",
+  "piece": "sketches/zine-flyer/1489014-palm-riso",
+  "label": "a riso screen finer than the camera: the photo screened at 2x and averaged back, type inked as dye, the print 0.36 deg off its sheet",
+  "predicted": { "verdict": "close", "expected": 66 },
+  "reached": { "by_eye": 80, "compare": { "overall": 0.947, "region": 0.876, "edges": 0.918, "colour": 0.943, "detail": 0.91, "palette": 0.988 } },
+  "rounds": 9,
+  "minutes": 26,
+  "searches": [
+    { "q": "one ink blue riso flyer two printed cards on black", "found": ["templates/telescope-riso", "templates/telescope-copy", "passes/onebit", "passes/toner", "passes/halftone", "passes/copyGeneration", "templates/kunst-tunnels"] },
+    { "q": "riso print one ink photo screened grain uneven ink", "found": ["passes/toner", "templates/telescope-riso", "passes/copyGeneration", "templates/telescope-copy", "patterns/grain", "passes/halftone", "passes/collage", "passes/threshold"] },
+    { "q": "date table columns lineHeight glyphs turned vertical url", "found": ["generators/line", "systems/glyphs", "emitters/line", "generators/text", "templates/trimmed-staves", "passes/hatch"] }
+  ],
+  "reused": ["systems/glyphs (box fit, grow, rotate -90, into layers)", "systems/shape (cards, curl gradient with multiply)", "systems/image (a layer turned 0.46 deg, a crop at 2x and back)", "systems/finish (copyGeneration on the photo; paper on the whole master, multiply)", "passes/copyGeneration", "passes/paper", "passes/blur", "passes/sharpen", "passes/display"],
+  "made": { "templates": ["palm-riso"], "plugins": [], "notes": ["library/notes/passes/paper.md"] },
+  "source": ["reference: the back's photograph (its own pixels, an architectural collage with no person) taken at twice its size, re-screened by copyGeneration and averaged back to size"],
+  "gaps": [
+    { "tag": "typeface-missing", "need": "PALM's wide heavy grotesque (Arial Black stands in, letter by letter) and Palberta's soft display serif (Bookman Old Style Bold); Cooper Black, Windsor, Souvenir, Goudy, Rockwell are not installed (a specimen capture in the piece's fonts/ folder shows which are)", "points": 8 },
+    { "tag": "paper-seed-precision", "need": "the paper pass's noise and mottle hashes take F.seed x 1.37 x 41 as an offset: a document seed in the millions loses f32 precision and draws horizontal streaks (an engine fix: hash the seed instead of adding it)", "points": 2 },
+    { "tag": "photo-content", "need": "closed here by the reference policy (its own photograph as the source layer); without it a stand-in interior would cost the region map", "points": 0 }
+  ],
+  "what_helped": "The image system turns a whole layer, so the back could be laid out square in its own frame and turned as one print (0.46 deg), separate from its sheet (0.82 deg): the column drift against the sheet's edges gave the difference. Per-line glyph boxes from a small measuring script (rows and words of ink in a turned frame) made the 69 table lines exact. paper as a dye with a tone above white matched the solid ink to within one level (72, 83, 222).",
+  "what_misled": "copyGeneration as the riso step (round 1, 0.858): a copier screen at pixel scale erodes small type and turns the photo into clumps; a riso master is finer than this photograph, so type wants smooth coverage and the photo a screen at 2x averaged back. A table column fitted as one block takes the widest line's scale and leaves the others ~5 % short. A large document seed (the arena id) streaks the paper pass's noise (left a note). The flyer misspells PHONEIX; I had corrected it.",
+  "notes": "Rounds: 1 copyGeneration over everything 0.858 (region 0.677); 2 paper as dye + photo screen 0.860 (0.855); 3 table line by line 0.904; 4 photo screened at 2x, camera blur + sharpen 0.937; 5 sheet curl, fibre down 0.947; 6 URL letter by letter; 7 PHONEIX; 8 fibre 0.05 (streaks stayed); then one verification capture after reading paper.js (seed 1489014 -> 14: the streaks were the seed), 0.947: one capture over the 8-round box, so the saved template matches its numbers. The shell guard refused one command of mine (a shell variable in a path); I did not re-run it and measured the turned card inside a new script instead. The piece's fonts/ folder holds the font specimen capture (which stand-in faces exist on this machine)."
+}

@@ -1,0 +1,19 @@
+{
+ "name": "ribbon-example",
+ "width": 640, "height": 360, "fps": 30, "loop": 60, "seed": 3,
+ "background": "#b8b8b8",
+ "plugins": ["system/ribbon"],
+ "systems": {
+  "strip": { "type": "glyphs", "text": "TYPE AS A BRUSH", "font": "900 80px \"Arial Black\"", "box": [10, 10, 400, 48],
+             "color": "#ffffff", "into": "strips" },
+  "bands": { "type": "ribbon", "strips": "@strips",
+             "ribbons": [
+              { "path": [[30, 50], [200, 190], [380, 310], [610, 290]], "width": 62, "fill": { "stripes": [12, 0.45] } },
+              { "path": [[610, 345], [450, 250], [300, 300], [110, 215]], "width": 50,
+                "fill": { "ramp": ["#46f0ff", [0.22, "#ffffff"], [0.47, "#14207e"], [0.74, "#ff3a14"], "#46f0ff"], "period": 500 } },
+              { "path": [[40, 310], [150, 130], [320, 90], [470, 200], [600, 70]], "width": 56,
+                "fill": { "strip": [10, 10, 400, 48], "period": 430 },
+                "draw": { "driver": "keys", "keys": [[0, 0.05], [0.6, 1], [1, 1]] } }
+             ] } },
+ "display": { "flat": true }
+}

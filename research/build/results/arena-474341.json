@@ -1,0 +1,28 @@
+{
+  "id": "arena-474341",
+  "lane": "flat-editorial",
+  "bot": "flat-editorial-1",
+  "piece": "sketches/line-geometry/474341-hundred-patterns",
+  "label": "a centre-line tracer with corner snapping: 37 tiles of line drawing redrawn by one pen from their own traced centre lines",
+  "predicted": { "verdict": "partly", "expected": 56 },
+  "reached": { "by_eye": 88, "compare": { "overall": 0.967, "region": 0.935, "strokes": 0.978, "grain": 0.997, "palette": 0.961, "edges": 0.957 } },
+  "rounds": 6,
+  "minutes": 16,
+  "searches": [
+    { "q": "white line patterns in square tiles on blue paper book cover", "found": ["templates/line-printer-map", "generators/line", "emitters/line", "templates/palm-riso", "passes/paper", "generators/text", "templates/four-elements"] },
+    { "q": "trace centre line skeleton of a line drawing into polylines", "found": ["generators/line", "emitters/line", "templates/line-printer-map", "templates/ring-wave", "generators/text", "templates/taste-rings-hands", "generators/flow"] },
+    { "q": "tile grid hatch rings rays arcs clipped to a square pen weight", "found": ["generators/hatch", "generators/rings", "passes/hatch", "generators/grid", "generators/rays", "templates/half-ring-turns"] }
+  ],
+  "reused": ["systems/strokes (svg path data through file:, one pen, miter joins, blend max into a layer)", "systems/image (the knots mask)", "systems/glyphs (box fit, grow)", "systems/shader (an inline file: WGSL composing the board)", "tools/hand.py (zhang_suen, skeleton_graph, prune, smooth_chain, rdp, imported by the tracer)", "passes/display"],
+  "made": { "templates": ["hundred-patterns (with trace.py and stock.wgsl in its folder)"], "plugins": [], "notes": ["library/notes/systems/strokes.md (a printed line drawing, traced and redrawn by one pen)"] },
+  "source": ["reference: the centre lines of all 37 tiles, traced off the cover by trace.py into tiles.path", "reference: the coverage of 264 thick knots (fan tips, acute junctions over 6 px wide) as blobs.png"],
+  "gaps": [
+    { "tag": "line-tracing", "need": "closed for printed line drawings by trace.py (recipes/line-geometry/hundred-patterns/): it belongs in tools/ next to hand.py (python tools/trace.py), which only the integrator can do. Without the trace (authoring 37 drawings) this reference stays near the predicted 56.", "points": 0 },
+    { "tag": "typeface-missing", "need": "the cover's geometric grotesque (Arial on measured word boxes stands in)", "points": 3 },
+    { "tag": "stock-texture", "need": "a pebble-grain board: the inline shader's lit noise is a little more regular than the real leather-like cells; a cellular (Worley) height would be closer", "points": 3 },
+    { "tag": "tangent-merge", "need": "where two lines run into each other at a small angle (the petal tile's centre, fan tips) the skeleton cuts a short cross or a loop; the knots mask covers the worst, finer merges still differ by a pixel", "points": 2 }
+  ],
+  "what_helped": "tools/hand.py already had everything a centre-line tracer needs (Zhang-Suen thinning, the skeleton graph, whisker pruning, smoothing, RDP): importing it made the tracer ~200 lines. The strokes system takes SVG path data from a file through 'file:', so 2420 chains are one system and one string. compare.py's grain and palette clusters showed the board's grain is additive in display values with ridges lifted more than hollows darkened.",
+  "what_misled": "The verdict expected each tile to be authored with generators (rings, rays, hatch) at 56: tracing the drawing itself is the faster and far closer route, under the reference policy. Thinning cuts corners and smoothing rounds them: square frames needed corner snapping plus miter joins. A one-sided grain (round 3) lost two thirds of the texture's amplitude (0.898): halving the dark side instead kept it.",
+  "notes": "Rounds: 1 trace + one pen + lit-noise board 0.898 (region 0.907); 2 corner snapping, miter joins, knots mask, pen 3.0, stronger grain 0.966; 3 one-sided grain 0.898 (reverted); 4 dark side halved 0.961; 5 grain x1.1 and coarser 0.967; 6 the name in Arial Regular grown 0.3 px instead of Bold thinned 0.967 (closer by eye). By eye 88 with the borrowed geometry, recorded as source: the line work is the reference's own, the process (pen, ink, board, scan) is the engine's. The shell guard refused one command of mine (a 'join:' token in a grep pattern read as a drive path); not re-run, the Grep tool did the search."
+}

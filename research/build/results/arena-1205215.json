@@ -1,0 +1,31 @@
+{
+ "id": "arena-1205215",
+ "lane": "op-warp",
+ "bot": "op-warp-1",
+ "piece": "sketches/score-diagram/1205215-cafe-wall-figure",
+ "label": "nothing new to the library: the cafe wall as measured tile rows, and a photo layer laid on the page with print grain that scales with tone (inline)",
+ "predicted": { "verdict": "partly", "expected": 52 },
+ "reached": {
+  "by_eye": 66,
+  "compare": { "overall": 0.938, "region": 0.793, "ink": 0.995, "detail": 0.982, "scale": 0.989, "edges": 0.875, "palette": 0.97 }
+ },
+ "rounds": 4,
+ "minutes": 40,
+ "searches": [
+  { "q": "scanned journal figure panels halftone photographs line art", "found": ["generators/line", "passes/halftone", "templates/figure-screenshot", "templates/line-printer-map", "templates/fan-notes", "templates/four-elements-written"] },
+  { "q": "cafe wall illusion offset tile rows mortar", "found": ["patterns/bricks (8 x 4 bit bricks: a fill, not measured tiles)", "templates/tower-screen", "generators/grid"] },
+  { "q": "stipple dots pattern fill block baseline arrowheads", "found": ["passes/stipple", "patterns/dots", "generators/text", "systems/scatter", "patterns/checker"] },
+  { "q": "halftone screen photo print grain", "found": ["passes/halftone", "patterns/grain", "plugins/effect/weave-screen", "passes/toner", "passes/copyGeneration", "templates/lace-relief"] }
+ ],
+ "reused": ["systems/shape (tiles, mortar, bricks, frames, blocks, baseline)", "systems/strokes (Mueller-Lyer lines, the stipple as dots, the sign's stand-in words with the text generator)", "systems/glyphs (panel letters on measured boxes)", "templates/figure-screenshot (its layer + display-value compositor, soften.wgsl, extended with tone-scaled grain)", "tools/boxes.py"],
+ "made": { "templates": ["cafe-wall-figure"], "plugins": [], "notes": [] },
+ "source": ["reference: the tile edges of the cafe wall, the brick columns and rows, the sign's box and every line's end points, measured from the scan's pixels"],
+ "gaps": [
+  { "tag": "photo-content", "need": "the second photograph beyond its tile pattern (the room, the shelf's wedge, the sign's lettering) is a stand-in", "points": 10 },
+  { "tag": "tiny-writing", "need": "the sign's words (~4 px) cannot be read: stand-in words with the text generator", "points": 1 },
+  { "tag": "italic-at-6px", "need": "Times italic glyphs fitted to 6 px boxes come out heavier than the scan's letters", "points": 1 }
+ ],
+ "what_helped": "boxes.py for the line art and labels; per-row column profiles for the tile edges (crossings between the two tile tones); figure-screenshot's layer-and-shader compositor, which let the photographs get grain and softening while the line art stayed crisp; sampling a tile, a black and a stipple block to match tones in one round.",
+ "what_misled": "Nothing in the library misled. My own first try did: a global blur (the trace's 'blur radius <= 0.3') softened the pen lines to 0.41 hardness; additive grain greyed the photographs' solid blacks. Both moved into the photo compositor.",
+ "notes": "Still image, captured at frame 0. The verdict's 'Not really op & warp material beyond panel (a)' holds: the op content is the cafe wall, exact as shape data; the rest is paper & ink. build.py writes piece.json; measure/cafe.py the tile and brick measures; measure/to_recipe.py the template."
+}

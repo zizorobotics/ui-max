@@ -1,0 +1,18 @@
+{
+  "name": "ramp-dither-example",
+  "note": "effect/ramp-dither over a lit violet ball and its soft shadow on a navy ground (a shader: Lambert from the upper left, a penumbra on the ground). Three ramps: ground and shadow, the crystal violets of arena-32412198, and white. On 2 px cells with a 2 x 2 Bayer: the penumbra becomes a one-pixel checker of shadow and ground, the ball's terminator a dither of two neighbouring violets only.",
+  "width": 640, "height": 360, "fps": 1, "loop": 0, "seed": 3,
+  "background": "#1f1f2f",
+  "plugins": ["effect/ramp-dither"],
+  "systems": {
+    "ball": {
+      "type": "shader",
+      "blend": "opaque",
+      "params": { "centre": [300, 170], "radius": 90, "shadow": [36, 30], "soft": 26, "light": 0.95 },
+      "extra": "fn lab_mix(a: vec3f, b: vec3f, t: f32) -> vec3f { return oklab_to_rgb(mix(rgb_to_oklab(a), rgb_to_oklab(b), t)); }\nfn ramp(t_in: f32) -> vec3f {\n  var R = array<vec3f, 11>(srgb_to_linear(vec3f(19.0, 23.0, 39.0) / 255.0), srgb_to_linear(vec3f(27.0, 27.0, 39.0) / 255.0), srgb_to_linear(vec3f(31.0, 35.0, 55.0) / 255.0), srgb_to_linear(vec3f(39.0, 39.0, 55.0) / 255.0), srgb_to_linear(vec3f(43.0, 47.0, 63.0) / 255.0), srgb_to_linear(vec3f(47.0, 51.0, 79.0) / 255.0), srgb_to_linear(vec3f(55.0, 59.0, 87.0) / 255.0), srgb_to_linear(vec3f(63.0, 67.0, 103.0) / 255.0), srgb_to_linear(vec3f(75.0, 79.0, 123.0) / 255.0), srgb_to_linear(vec3f(95.0, 95.0, 155.0) / 255.0), srgb_to_linear(vec3f(107.0, 107.0, 167.0) / 255.0));\n  let s = clamp(t_in, 0.0, 1.0) * 10.0; let k = min(u32(floor(s)), 9u);\n  return lab_mix(R[k], R[k + 1u], s - f32(k));\n}",
+      "fs": "@fragment fn fs(i: VSOut) -> @location(0) vec4f {\n  let p = i.pos.xy;\n  let ground = srgb_to_linear(vec3f(31.0, 31.0, 47.0) / 255.0);\n  let shade = srgb_to_linear(vec3f(19.0, 23.0, 39.0) / 255.0);\n  let ds = length(p - U.centre - U.shadow) - U.radius;\n  var c = lab_mix(shade, ground, smoothstep(-U.soft * 0.5, U.soft * 0.5, ds));\n  let q = (p - U.centre) / U.radius;\n  let r2 = dot(q, q);\n  if (r2 < 1.0) {\n    let n = vec3f(q.x, q.y, sqrt(1.0 - r2));\n    let l = normalize(vec3f(-0.6, -0.7, 0.5));\n    c = ramp(max(dot(n, l), 0.0) * U.light + 0.05);\n  }\n  if (p.x > 470.0 && p.x < 590.0 && abs(p.y - 300.0) < 3.0) { c = mix(ground, vec3f(0.9, 0.9, 0.98), 1.0 - abs(p.x - 530.0) / 60.0); }\n  return vec4f(c, 1.0);\n}"
+    }
+  },
+  "post": [["rampDither", { "ramps": [["#131727", "#1f1f2f"], ["#131727", "#1b1b27", "#1f2337", "#272737", "#2b2f3f", "#2f334f", "#373b57", "#3f4367", "#4b4f7b", "#5f5f9b", "#6b6ba7"], ["#f3f3ff"]], "dither": "bayer2", "cell": 2 }]],
+  "display": { "flat": true }
+}

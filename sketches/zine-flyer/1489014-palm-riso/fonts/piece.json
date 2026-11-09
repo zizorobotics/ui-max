@@ -1,0 +1,32 @@
+{
+  "name": "palm-fonts",
+  "by": "flat-editorial-1",
+  "note": "a specimen: each line is set in the face it names, falling back to Consolas when the face is missing",
+  "width": 900, "height": 1000, "fps": 1, "loop": 1, "seed": 1,
+  "background": "#ffffff",
+  "systems": {
+    "f01": { "type": "glyphs", "text": "Cooper Black Palberta", "font": "400 34px \"Cooper Black\", monospace", "position": [20, 30], "anchor": [0, 0.5], "color": "#2f3fd6" },
+    "f02": { "type": "glyphs", "text": "Bookman Old Style Palberta", "font": "700 34px \"Bookman Old Style\", monospace", "position": [20, 75], "anchor": [0, 0.5], "color": "#2f3fd6" },
+    "f03": { "type": "glyphs", "text": "Goudy Old Style Palberta", "font": "700 34px \"Goudy Old Style\", monospace", "position": [20, 120], "anchor": [0, 0.5], "color": "#2f3fd6" },
+    "f04": { "type": "glyphs", "text": "Rockwell Palberta", "font": "700 34px \"Rockwell\", monospace", "position": [20, 165], "anchor": [0, 0.5], "color": "#2f3fd6" },
+    "f05": { "type": "glyphs", "text": "Souvenir Palberta", "font": "700 34px \"Souvenir\", monospace", "position": [20, 210], "anchor": [0, 0.5], "color": "#2f3fd6" },
+    "f06": { "type": "glyphs", "text": "Century Schoolbook Palberta", "font": "700 34px \"Century Schoolbook\", monospace", "position": [20, 255], "anchor": [0, 0.5], "color": "#2f3fd6" },
+    "f07": { "type": "glyphs", "text": "Georgia Palberta", "font": "700 34px \"Georgia\", monospace", "position": [20, 300], "anchor": [0, 0.5], "color": "#2f3fd6" },
+    "f08": { "type": "glyphs", "text": "Footlight MT Light Palberta", "font": "400 34px \"Footlight MT Light\", monospace", "position": [20, 345], "anchor": [0, 0.5], "color": "#2f3fd6" },
+    "f09": { "type": "glyphs", "text": "Berlin Sans FB Demi Palberta", "font": "700 34px \"Berlin Sans FB Demi\", monospace", "position": [20, 390], "anchor": [0, 0.5], "color": "#2f3fd6" },
+    "f10": { "type": "glyphs", "text": "Windsor Palberta", "font": "400 34px \"Windsor\", monospace", "position": [20, 435], "anchor": [0, 0.5], "color": "#2f3fd6" },
+    "f11": { "type": "glyphs", "text": "Segoe UI Black PALM", "font": "900 34px \"Segoe UI Black\", monospace", "position": [20, 480], "anchor": [0, 0.5], "color": "#2f3fd6" },
+    "f12": { "type": "glyphs", "text": "Franklin Gothic Heavy PALM", "font": "400 34px \"Franklin Gothic Heavy\", monospace", "position": [20, 525], "anchor": [0, 0.5], "color": "#2f3fd6" },
+    "f13": { "type": "glyphs", "text": "Franklin Gothic Demi SHADOW EXPERT", "font": "400 34px \"Franklin Gothic Demi\", monospace", "position": [20, 570], "anchor": [0, 0.5], "color": "#2f3fd6" },
+    "f14": { "type": "glyphs", "text": "Franklin Gothic Demi Cond BROOKLYN, NY", "font": "400 34px \"Franklin Gothic Demi Cond\", monospace", "position": [20, 615], "anchor": [0, 0.5], "color": "#2f3fd6" },
+    "f15": { "type": "glyphs", "text": "Arial Narrow bold BROOKLYN, NY", "font": "700 34px \"Arial Narrow\", monospace", "position": [20, 660], "anchor": [0, 0.5], "color": "#2f3fd6" },
+    "f16": { "type": "glyphs", "text": "Bahnschrift SemiBold SemiCondensed BROOKLYN", "font": "semi-condensed 600 34px \"Bahnschrift\", monospace", "position": [20, 705], "anchor": [0, 0.5], "color": "#2f3fd6" },
+    "f17": { "type": "glyphs", "text": "Gill Sans Ultra Bold PALM", "font": "400 34px \"Gill Sans Ultra Bold\", monospace", "position": [20, 750], "anchor": [0, 0.5], "color": "#2f3fd6" },
+    "f18": { "type": "glyphs", "text": "Arial Black PALM", "font": "900 34px \"Arial Black\", monospace", "position": [20, 795], "anchor": [0, 0.5], "color": "#2f3fd6" },
+    "f19": { "type": "glyphs", "text": "Cooper Black light? Palberta", "font": "400 34px \"Cooper\", monospace", "position": [20, 840], "anchor": [0, 0.5], "color": "#2f3fd6" },
+    "f20": { "type": "glyphs", "text": "Britannic Bold Palberta", "font": "400 34px \"Britannic Bold\", monospace", "position": [20, 885], "anchor": [0, 0.5], "color": "#2f3fd6" },
+    "f21": { "type": "glyphs", "text": "Tw Cen MT Condensed Extra Bold BROOKLYN", "font": "400 34px \"Tw Cen MT Condensed Extra Bold\", monospace", "position": [20, 930], "anchor": [0, 0.5], "color": "#2f3fd6" },
+    "f22": { "type": "glyphs", "text": "Consolas = missing", "font": "400 34px monospace", "position": [20, 975], "anchor": [0, 0.5], "color": "#c02020" }
+  },
+  "display": { "flat": true }
+}

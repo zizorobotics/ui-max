@@ -1,0 +1,33 @@
+{
+ "id": "arena-1160619",
+ "lane": "op-warp",
+ "bot": "op-warp-1",
+ "piece": "sketches/dither-1bit/1160619-half-rings",
+ "label": "ring i turns i + 1 times a loop under one sine ease (one rotate formula), and a gif-palette snap: the export's 16 greys crush the antialiasing",
+ "predicted": { "verdict": "now", "expected": 85 },
+ "reached": {
+  "by_eye": 97,
+  "compare": { "overall": 0.942, "region": 0.814, "motion": 0.878, "edges": 0.968, "strokes": 0.855, "palette": 0.908, "colour": 1.0 },
+  "pixels": "0.3 % of pixels differ from the gif's own frame by more than 64 levels (frames 0, 37, 75, 113); mean |diff| 0.003"
+ },
+ "rounds": 4,
+ "minutes": 40,
+ "searches": [
+  { "q": "concentric black half rings scatter into broken target", "found": ["generators/rings", "systems/scatter", "templates/ring-wave", "templates/ring-sway", "templates/kunst-tunnels", "templates/lambeaux-scatter"] },
+  { "q": "rings each turning at its own rate rotate per path", "found": ["templates/ring-wave", "generators/rings", "generators/text", "templates/taste-rings-hands", "templates/kunst-tunnels"] },
+  { "q": "arc trim rotate each per table cap butt", "found": ["templates/ring-wave", "templates/trimmed-staves", "templates/figure-screenshot", "generators/text"] },
+  { "q": "quantize to a listed palette gif indexed colours", "found": ["passes/gradientMap", "passes/amiga", "passes/posterize (via show)", "templates/ring-wave"] },
+  { "q": "show generators/rings, passes/posterize, passes/threshold", "found": ["rings: radii list, no arcs (trim does it)", "posterize: even levels only", "threshold: two tones with a soft edge; none snaps to a listed palette"] }
+ ],
+ "reused": ["templates/ring-wave", "generators/rings", "systems/strokes (each, per, trim, rotate, gamma srgb, into)", "systems/shader (inline)", "templates/figure-screenshot (its layer + display-value compositor pattern, soften.wgsl)"],
+ "made": { "templates": ["half-ring-turns"], "plugins": [], "notes": ["library/notes/generators/rings.md"] },
+ "source": [],
+ "gaps": [
+  { "tag": "local-motion-map", "need": "per-ring rotation over time about the concentric centre (done here by hand: measure/rings.py, ease.py); analyze.py still lacks it", "points": 3 },
+  { "tag": "capture-cap", "need": "a 150-frame gif against the 120-frame capture cap: compare.py's region, palette and strokes compare different moments (middle frames 60 vs 75, means over 0-119 vs 0-149)", "points": 2 },
+  { "tag": "palette-snap", "need": "a finishing step that snaps display values to a listed palette (inline here as gif.wgsl); posterize only does even levels", "points": 1 }
+ ],
+ "what_helped": "ring-wave's pattern (one strokes system, one formula over i, per tables) carried the whole motion; figure-screenshot's layer + display-value shader was the model for the gif export; extracting the gif's own 150 frames and fitting the turns per ring (the sine ease fits within 0.1 deg; a linear fit is 12 / pi^2 = 1.216x off, which named the ease).",
+ "what_misled": "The trace's k-means palette (#484848 8.6 %, #d4d4d4 8 %) hid that the gif has no light grey at all (a histogram of all frames: 0..86 and 255); a 0.5-crossing circle fit on that palette-quantised gif was biased ~0.5 px (a CPU model of the drawing fitted pixel by pixel fixed centre, radii, pen and the 1 px seam); the strokes' default 0.25 px flattening tilted the butt ends (tolerance 0.01 fixed it; note left); compare.py with a capped capture reads the middle frame of each sequence for palette and strokes.",
+ "notes": "Measured on the gif's own frames (extracted with measure/frames.py into measure/gif/, deleted afterwards: frames.py writes them again). Captured 0:120 (the cap) of the 150-frame loop; the app shows those. Content is pure process: no stand-ins, nothing traced."
+}

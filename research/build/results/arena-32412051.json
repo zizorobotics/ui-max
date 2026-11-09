@@ -1,0 +1,33 @@
+{
+  "id": "arena-32412051",
+  "lane": "chrome-bevel",
+  "bot": "chrome-bevel-1",
+  "piece": "sketches/chrome-logo/32412051-scoopex",
+  "label": "every traced face its own text3d tipped about itself (the depth-centred pivot taken back), cream and teal ranges laid down by effect/ramp-dither",
+  "predicted": { "verdict": "partly", "expected": 52 },
+  "reached": { "by_eye": 66, "compare": { "overall": 0.861, "region": 0.782, "scale": 0.723, "cover": 0.794, "palette": 0.842, "edges": 0.727 } },
+  "rounds": 8,
+  "minutes": 35,
+  "searches": [
+    { "q": "list --vibe \"chrome & bevel\"", "found": ["templates/interference", "templates/letters-possessed", "templates/possessed", "systems/text3d", "passes/amiga", "plugins/effect/ramp-dither (mine, from arena-32412198)"] },
+    { "q": "extruded letters each tipped its own angle overlapping the next", "found": ["generators/text", "templates/letters-possessed", "passes/ssao", "templates/kunst-tunnels"], "note": "no per-letter tipping anywhere" },
+    { "q": "traced face silhouettes extruded with walls in a second colour", "found": ["passes/ssao", "templates/possessed", "templates/letters-possessed", "plugins/effect/scan-grain"], "note": "letters-possessed: a traced mask in a layer extruded by text3d with a side material" },
+    { "q": "per glyph rotate text3d side material", "found": ["systems/text3d", "systems/glyphs", "generators/text"], "note": "glyphs has per-glyph overrides, text3d has none: one text3d per letter" },
+    { "q": "checker dither of two creams on letter faces", "found": ["generators/text", "plugins/effect/ramp-dither", "patterns/checker", "passes/dither"], "note": "ramp-dither is the face's checker between two neighbouring creams" }
+  ],
+  "reused": ["systems/text3d (mask, side, env stops, lights)", "plugins/effect/ramp-dither", "systems/strokes", "templates/letters-possessed (the traced-mask route)"],
+  "made": { "templates": ["tipped-letters"], "plugins": [] },
+  "source": [
+    "reference: the letters' face silhouettes thresholded from the picture's six cream, pink and white entries (faces.png, split into six masks: S, C+o, O, P, E, X)",
+    "measured: the walls' height above the faces, which walls each letter shows (its lean), the 16-colour palette as a face ramp and a wall ramp, the 2 px art grid; the M. signature is pen strokes"
+  ],
+  "gaps": [
+    { "tag": "fake-3d-extrusion", "need": "the walls drawn as rounded tubes with highlights along the letter (the original's are hand-drawn fake 3D); an extrusion gives straight, boxy bands", "points": 6 },
+    { "tag": "per-glyph-3d-transform", "need": "one text3d per letter works (six systems, 0.3 ms) but each needs its own cropped mask and a position correction; text3d glyph overrides would say it in one system", "points": 3 },
+    { "tag": "typeface-missing", "need": "the flared display face: carried here by the traced faces (borrowed content), so the letterforms are not a process score", "points": 4 },
+    { "tag": "hand-shaded-pixels", "need": "the faces' soft checker ramp is there (ramp-dither); the walls' hand-placed highlights are not", "points": 3 }
+  ],
+  "what_helped": "letters-possessed's route (a traced mask into text3d) and its env stops; effect/ramp-dither from the first reference kept the faces in their creams and the walls in their teals with no cross-over; split.py (components to cropped masks) and letters.mjs (one system per letter) took the per-letter tipping to a script; boxes.py (each letter's face box in both images) found the pivot shift at once.",
+  "what_misled": "text3d turns a mask about the middle of its depth, not its face: a letter tipped back 24 degrees drops its face by (depth/2) sin(24) (8 px here); compare's region map called it 'ours lighter, shape or placement differs' (round 7, region 0.671 → 0.782 once corrected). A round bevel of 0.03 eats 8 px into a traced face (round 3). The traced mask's 2 px stair steps ridge the walls unless the field is smoothed (smooth 5). The 'soften' and 'more ink' hints are about the original's anti-aliased fake-3D edges and its fatter faces, not blur.",
+  "notes": "Still image, most of it black: compare is moderate (0.861) and the region map is the useful number. Round 8 (kept, as captured) has grow 0: its faces are 7-19 % thinner than the original's (round 7's grow 1 was 5-9 % fatter); grow 0.5 is the next step, not taken because the box (8 rounds) was spent. The by-eye 66 includes borrowed letterforms (the traced faces); the extrusion, the leans, the light and the ranges are the engine's."
+}

@@ -1,0 +1,17 @@
+{
+  "name": "weave-screen-example",
+  "note": "effect/weave-screen over a plain field: rgb = a hue that turns with the angle and drifts over the loop (the colour each pixel would print), alpha = the tone (bright in the middle, mottled, dark at the rim). Through the woven cell the rim shows only the threads as small crosses and the middle lights everywhere but the two slots per cell. On a 320 x 180 source grid shown at 640 x 360, so each woven pixel is 2 x 2.",
+  "width": 640, "height": 360, "fps": 12.5, "loop": 25, "seed": 3,
+  "background": [0, 0, 0],
+  "plugins": ["effect/weave-screen"],
+  "systems": {
+    "field": {
+      "type": "shader",
+      "blend": "opaque",
+      "params": { "drift": 0.04 },
+      "fs": "@fragment fn fs(i: VSOut) -> @location(0) vec4f {\n  let p = (i.uv - 0.5) * vec2f(F.res.x / F.res.y, 1.0);\n  let a = atan2(p.y, p.x) / TAU + F.frame * U.drift;\n  let hue = clamp(abs(fract(a + vec3f(0.0, 0.667, 0.333)) * 6.0 - 3.0) - 1.0, vec3f(0.0), vec3f(1.0));\n  let tone = saturate(1.0 - length(p) * 1.6 + 0.25 * fbm3(vec3f(p * 4.0, F.frame * 0.2), 3));\n  return vec4f(srgb_to_linear(mix(vec3f(0.55), hue, 0.7)), tone);\n}"
+    }
+  },
+  "post": [["weaveScreen", { "grid": [320, 180], "jitter": 0.2, "faintShare": 0.3 }]],
+  "display": { "tonemap": "none", "dither": 0 }
+}

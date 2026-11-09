@@ -292,6 +292,7 @@
     "display: flat"
    ],
    "start_from": [
+    "stretched-plant-dyes",
     "chemigram-run"
    ],
    "missing": [
@@ -299,7 +300,7 @@
    ],
    "blocker": "the sprig outlines are drawing; everything else is fields, misregistration and streaks",
    "verdict_file": "research/feasibility/items/arena-5329014.json",
-   "notes": "Trap: the trace hints a fan of rays converging at (1619, 2094); there is no fan, those are the fields' long edges. Ignore it. Trace: full colour (chroma 0.08, colourfulness 92), soft edges (blur ~1.1), grain small (amplitude 0.0085, 2 px). Yellow ~#b99526 (24 %), magenta ~#d0306a. Two pencil notes at the bottom are small: stand-ins.",
+   "notes": "Trap: the trace hints a fan of rays converging at (1619, 2094); there is no fan, those are the fields' long edges. Ignore it. Trace: full colour (chroma 0.08, colourfulness 92), soft edges (blur ~1.1), grain small (amplitude 0.0085, 2 px). Yellow ~#b99526 (24 %), magenta ~#d0306a. Two pencil notes at the bottom are small: stand-ins. Shift 1 (toner-grit-1): a Color-in-Color print is dye transfer, not toner: start from stretched-plant-dyes (paper with inks + effect/dye-grain), not copyGeneration; the reference policy lets its own plates be solved when it shows no people.",
    "wave": null,
    "order": 8
   },
@@ -444,6 +445,7 @@
     "display: flat"
    ],
    "start_from": [
+    "stretched-plant-dyes",
     "chemigram-run"
    ],
    "missing": [
@@ -452,7 +454,7 @@
    ],
    "blocker": "the subject is a photographed figure; the grid, seams and film sheen are easy",
    "verdict_file": "research/feasibility/items/arena-5328957.json",
-   "notes": "Trace: smooth gradients over 55%, medium edges (blur <= 1.1), full colour (chroma 0.05, colourfulness 70), gradient_stops ready for gradientMap. Seams: 3 columns x 5 rows, ~8 px black bands with zigzag edge; panels misfit by a few px across each seam. Wrinkle sheen sits mostly in the centre column.",
+   "notes": "Trace: smooth gradients over 55%, medium edges (blur <= 1.1), full colour (chroma 0.05, colourfulness 70), gradient_stops ready for gradientMap. Seams: 3 columns x 5 rows, ~8 px black bands with zigzag edge; panels misfit by a few px across each seam. Wrinkle sheen sits mostly in the centre column. Shift 1 (toner-grit-1): a Color-in-Color print is dye transfer, not toner: start from stretched-plant-dyes (paper with inks + effect/dye-grain), not copyGeneration; the reference policy lets its own plates be solved when it shows no people.",
    "wave": null,
    "order": 12
   },
@@ -479,14 +481,16 @@
     "post: grade (false colour), misregister 1-2 px, silver grain, blur 0.4",
     "display: flat"
    ],
-   "start_from": [],
+   "start_from": [
+    "stretched-plant-dyes"
+   ],
    "missing": [
     "lit-ribbons",
     "silhouette-trace"
    ],
    "blocker": "the leaves' folded, twisting ribbon shading and the figurines are drawing, not a process the engine has",
    "verdict_file": "research/feasibility/items/arena-25919660.json",
-   "notes": "The fan is the strong structure: strokes rays from the stem point bottom left (~60, 680) with 30-40 blades, reach 300-700 px, taper both ends. Colour copier look: no toner threshold here, it is continuous colour with grain; palette violet shadow, grey-green leaves, pink-white glare. Without the ribbon shading the fronds read as flat green strokes.",
+   "notes": "The fan is the strong structure: strokes rays from the stem point bottom left (~60, 680) with 30-40 blades, reach 300-700 px, taper both ends. Colour copier look: no toner threshold here, it is continuous colour with grain; palette violet shadow, grey-green leaves, pink-white glare. Without the ribbon shading the fronds read as flat green strokes. Shift 1 (toner-grit-1): a Color-in-Color print is dye transfer, not toner: start from stretched-plant-dyes (paper with inks + effect/dye-grain), not copyGeneration; the reference policy lets its own plates be solved when it shows no people.",
    "wave": null,
    "order": 13
   },

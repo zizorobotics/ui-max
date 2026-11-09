@@ -1,0 +1,31 @@
+{
+ "name": "1965622-folded-walls",
+ "ref": "arena-1965622",
+ "label": "a tiling's walls each as tall as the taller of its two cells, tops folded: crumpled paper tubes raymarched as data (system/raymarch)",
+ "note": "vibe: scan & relief. Process: a triangular tiling's edges extruded into thin walls; every triangle cell has a height from a clustered mound field (crumpled by a per-cell random share) and every wall rises to the taller of the two cells it parts, its top folded one way or the other, so the cells read as paper tubes that rise into mounds and lie flat between them (walls.wgsl). Drawn by system/raymarch (this bot's plugin): the distance is the walls of the 3 x 3 parallelogram cells round the point (27 walls, a flat loop), never more than the block's edge, and above the tallest wall the march falls straight to it; a low sun at the back right with soft shadows and occlusion, blue-grey ambient; fxaa, ACES. Refuses colour and a horizon.",
+ "source": ["reference: the eight mound clusters' places and sizes, read by eye off the picture (walls.wgsl, layout_at), projected from each ground point through the camera; the walls, heights, folds and light are the process"],
+ "width": 500,
+ "height": 640,
+ "fps": 1,
+ "loop": 1,
+ "seed": 3,
+ "plugins": ["system/raymarch"],
+ "background": [0.6, 0.62, 0.66],
+ "camera": { "fov": 35, "keys": [{ "t": 0, "position": [0, 36, 30.2073], "target": [0, 0, 0], "fov": 35 }, { "t": 1, "position": [0, 36, 30.2073], "target": [0, 0, 0], "fov": 35 }] },
+ "systems": {
+  "walls": {
+   "type": "raymarch",
+   "scene": "file:walls.wgsl",
+   "material": "file:walls-material.wgsl",
+   "params": { "cell": 1, "thick": 0.045, "base": 0.15, "turn": 0, "tall": 6, "crumple": 0.6, "fold": 0.5, "moundScale": 0.07,
+               "moundLo": 0.12, "moundHi": 0.85, "moundPow": 1.2, "placed": 1, "noiseAmt": 0.6, "seed": 3,
+               "wallAlbedo": 0.8, "floorAlbedo": 0.8, "picture": [500, 640] },
+   "sun": { "azimuth": 40, "elevation": 26, "intensity": 12, "color": [1.0, 0.98, 0.95], "softness": 14, "distance": 600 },
+   "ambient": [0.2, 0.21, 0.24],
+   "steps": 200, "maxDist": 400, "epsilon": 0.002, "ao": true, "aoDistance": 0.8, "shadows": "soft", "shadowBias": 0.03,
+   "stepScale": 0.9
+  }
+ },
+ "post": [["fxaa", {}]],
+ "display": { "tonemap": "aces", "exposure": 1 }
+}

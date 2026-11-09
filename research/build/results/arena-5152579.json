@@ -1,0 +1,37 @@
+{
+ "id": "arena-5152579",
+ "lane": "1-bit-stipple",
+ "bot": "1-bit-stipple-1",
+ "piece": "sketches/dither-1bit/5152579-weave-field",
+ "label": "the woven screen measured off the gif: its own 8 x 8 cell of thresholds on the 640 x 480 grid it was cut down from (effect/weave-screen)",
+ "predicted": { "verdict": "close", "expected": 64 },
+ "reached": {
+  "by_eye": 63,
+  "compare": { "overall": 0.907, "region": 0.817, "motion": 0.929, "palette": 0.951, "edges": 0.93, "orientation": 0.854 }
+ },
+ "rounds": 8,
+ "minutes": 17,
+ "searches": [
+  { "q": "lattice of tiny pixel crosses over churning colour blotches", "found": ["patterns/crosses", "templates/glossy-lattice-cube", "passes/amiga", "passes/blur", "rules/colorOverLife"] },
+  { "q": "colour field seen through a fixed woven screen per channel dither", "found": ["passes/dither", "templates/dither-ring", "passes/amiga", "passes/errorDiffuse", "passes/copyGeneration"] },
+  { "q": "weave crosses pattern 45 degree lattice screen", "found": ["patterns/crosses", "patterns/rules-45", "passes/halftone", "templates/lambeaux-scatter", "passes/errorDiffuse", "systems/shader"] },
+  { "q": "fbm noise colour field evolving loop hue shift", "found": ["passes/grade", "templates/noise-smear", "fields/fillField", "templates/noise-drag"] },
+  { "q": "list --vibe \"1-bit & stipple\"", "found": ["passes/errorDiffuse", "passes/dither", "patterns/crosses", "systems/finish", "templates/dither-ring"] }
+ ],
+ "reused": ["templates/dither-ring", "systems/shader", "drivers/keys", "wgsl noise (fbm3, rand3, hash12)"],
+ "made": { "templates": ["weave-field"], "plugins": ["effect/weave-screen"], "notes": ["library/notes/plugins/effect/weave-screen.md"] },
+ "source": [
+  "measured: the woven cell (per place of the 8 x 8 source cell, the local tone at which a pixel there lights), from the gif's 25 frames (measure.py); now the default cell of effect/weave-screen",
+  "measured: the gif's per-frame mean colour, as gain keys (the warm swing at frames 13-19)",
+  "measured: the eight inks (the strongest colour of each hue family in the gif's 128-colour palette) and the faint print #131511"
+ ],
+ "gaps": [
+  { "tag": "weave-screen", "need": "a screen with the gif's own woven cell that keeps each pixel's colour: made as effect/weave-screen (checked)", "points": 0 },
+  { "tag": "palette-keys", "need": "the analyzer's mean colour per frame as keys a grade or a gain can follow (done by hand in measure.py)", "points": 3 },
+  { "tag": "nearest-cutdown", "need": "the analyzer finding that a gif is a nearest-neighbour cut-down of a larger grid (here 640 x 480 to 593 x 445: the 3.71 px period and its 3-4-4 column steps); measure.py found it by folding the black share on candidate grids", "points": 2 },
+  { "tag": "field-recovery", "need": "the field's own hue patches and curving veins (blotch placement is free noise here; the gif's patches are larger and more distinct)", "points": 6 }
+ ],
+ "what_helped": "The trace's screen (5.25 px at -45 degrees, period 3.71 at 0 and 90) pointed at a lattice on a resampled grid. Extracting the gif's 25 frames and folding the exact-black share into 8 x 8 cells on candidate source grids found the cut-down (640 x 480, floor mapping) in one pass; measuring P(lit | local tone) per place of the cell turned the screen into an ordered-dither matrix with two never-lit slots on the 45-degree lattice. A small stats.py (mean colour, lit share, black share, centre against rim) steered the colours faster than compare.py's numbers alone: rounds 2-6 went 0.67 → 0.909.",
+ "what_misled": "The verdict's colour screen (errorDiffuse mono 0 bayer, or amiga with a palette) quantises the field's colour, while the gif keeps each pixel's own thrown ink: confetti, not a coarse colour dither. The trace's staves hint (the weave rows read as staves; the lane notes say ignore it). compare.py's strokes deltas on a confetti field moved with the clumping of inks, not with any stroke. My round 7 (strength by the clearance over the threshold, offset 0.5) brightened everything: region fell 0.81 → 0.73; offset 0.4 and weight 0.5 in round 8. The effect plugin stub fails the gate as scaffolded (post.js does not import in Node): note in library/notes/plugins/effect/weave-screen.md.",
+ "notes": "Round 8 kept (0.908, region 0.817 best); then the screen moved out of the piece into effect/weave-screen and the piece was recaptured with it: 0.907, region 0.817 (the same, by construction: the field shader now writes ink and tone, the step does the screen). By eye 63: the same piece with visible differences; the gif's weave reads stronger at viewing size (its crosses are a texture you see; ours is finer noise with the same lattice), and its field has larger distinct hue patches (blue at the top left, green low left) and curving veins. The two shell-guard refusals of this reference (a Python slice '[:, d:]' read as a drive path, a grep with '\\|include' read as a path) are in the report."
+}

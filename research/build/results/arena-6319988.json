@@ -1,0 +1,27 @@
+{
+ "id": "arena-6319988",
+ "lane": "signal-glitch",
+ "bot": "signal-glitch-1",
+ "piece": "sketches/glitch-signal/6319988-tower-screen",
+ "label": "windows as data: a frame grid plus one grid per pane position (symmetric mullions) and a sill grid per tower, on 35 measured tower columns split pink over sea-green",
+ "predicted": { "verdict": "partly", "expected": 57 },
+ "reached": { "by_eye": 52, "compare": { "overall": 0.729, "region": 0.455, "edges": 0.873, "palette": 0.845, "detail": 0.627, "scale": 0.686, "grain": 0.722 } },
+ "rounds": 3,
+ "minutes": 35,
+ "searches": [
+  { "q": "facade of tower blocks thousands of small windows in grids pink green", "found": ["fields/curlOf", "rules/fadeInOut", "templates/ring-wave", "generators/text", "templates/kunst-tunnels", "nothing for facades or window grids"] },
+  { "q": "repeated cells in a grid with jittered palette and opacity per cell", "found": ["passes/stipple", "passes/errorDiffuse", "generators/grid (straight rules only)", "passes/amiga", "plugins/rule/perforate", "no template"] },
+  { "q": "shape repeat grid gap jitter palette paletteBy", "found": ["systems/shape (repeat grid, gap = pitch, jitter, palette + paletteBy random on flat fills): used"] },
+  { "q": "window grid building architecture", "found": ["generators/grid", "templates/house-props-doc (pixel art, not a photo facade)", "patterns/dots", "nothing for windows"] }
+ ],
+ "reused": ["systems/shape (box, repeat grid, palette paletteBy random, jitter opacity)", "passes/blur", "passes/grade", "passes/silver", "passes/lens", "display flat"],
+ "made": { "templates": ["tower-screen"], "plugins": [] },
+ "source": ["reference: measured tower x ranges, colour split heights, floor pitches and wall/glass colours (column profiles, region quantiles); no pixels of the photograph are used"],
+ "gaps": [
+  { "tag": "photo-content", "need": "depth (haze and contrast falling off with distance per tower), the bright white window frames of the near towers, balconies, AC units, corners lit lighter: the photograph's irregularity", "points": 10 },
+  { "tag": "measure-many", "need": "a columns mode for boxes.py: the vertical bands of a picture with their x ranges and per-band colour change heights (the 35 columns came from a hand-made column profile script)", "points": 4 }
+ ],
+ "what_helped": "systems/shape's repeat grid (its gap is the pitch) with paletteBy random: a whole tower's windows in three entries. A column profile (pinkness R-G per 8 px band, smoothed over 12 rows) gave each tower's split height in one pass; region quantiles (the darkest and lightest fifth) separated glass from wall colours; a row autocorrelation gave the floor pitch (15-17 px near and far).",
+ "what_misled": "The trace's grain (0.073 at 1.5 px) is the window texture, not film grain: silver at 0.35 in round 1 buried the windows. compare's 'grain' and 'ink' deltas keep asking for more silver and less ink on this picture; they measure the window cells. A half-pitch pane grid looked natural but puts the mullion off centre (round 2); one grid per pane position fixes it.",
+ "notes": "Round 1 0.641 (walls too light, heavy grain, windows as faint dots), round 2 0.655 (frames, panes, sills; region 0.09 -> 0.32), round 3 0.729 (one grid per pane position, darker taller panes, blur 0.25; region 0.455). By eye: the composition is the photograph's (towers, splits, slots and the shaft where they are) but the facades read drawn: flat, no depth haze, white frames too weak. The photograph shows buildings, not people or products, so measured geometry is used and recorded in source; no pixels of it are copied. The generator sketches/glitch-signal/6319988-tower-screen/work/build.py writes piece.json from the tower table."
+}

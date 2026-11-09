@@ -1,0 +1,17 @@
+{
+  "name": "pixel-upscale-example",
+  "note": "effect/pixel-upscale over a small 1-bit sprite drawn at 2.734 px per art pixel (the woven rug's pitch, arena-4351174): a stepped checker pyramid, zigzag bands and one-pixel diagonals, exported big and shrunk by a site's tent filter (kernel export, radius 1): every edge a 1.6 px ramp in display values, the one-pixel lines kept white.",
+  "width": 320, "height": 200, "fps": 1, "loop": 0, "seed": 1, "pixelated": true,
+  "background": [1, 1, 1],
+  "plugins": ["effect/pixel-upscale"],
+  "systems": {
+    "art": { "type": "pixels", "ink": "#ffffff", "paper": "#000000", "sprites": [
+      { "id": "weave", "scale": 2.734, "origin": [0, 0], "draw": [
+        { "rect": [6, 6, 110, 66], "color": "paper" },
+        { "note": "a stepped checker pyramid", "rect": [10, 10, 49, 61], "where": "(floor(y / 4) + floor(x / 6)) % 2 == 0 && abs(y - 35.5) <= 8 + 6 * floor((x - 10) / 6)" },
+        { "note": "zigzag bands, two and three pixels wide", "rect": [56, 10, 106, 40], "where": "(y + abs((x % 12) - 6)) % 5 < 2" },
+        { "note": "one-pixel diagonals", "rect": [56, 44, 106, 62], "where": "(x + y) % 6 == 0 || (x - y + 60) % 9 == 0" } ] } ] }
+  },
+  "post": [["pixelUpscale", { "scale": 2.734, "origin": [0, 0], "kernel": "export", "radius": 1, "space": "display" }]],
+  "display": { "tonemap": "none", "dither": 0 }
+}

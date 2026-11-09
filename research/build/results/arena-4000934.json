@@ -1,0 +1,163 @@
+{
+  "id": "arena-4000934",
+  "lane": "colour-bloom",
+  "bot": "colour-bloom-1",
+  "piece": "sketches/chroma-field/4000934-rhum-scan",
+  "label": "effect/scan-grain: a print-and-scan grain in display values, strongest where an ink is half laid, a new scan per frame, over seven feathered masses fitted to the clip and keyed per frame",
+  "predicted": {
+    "verdict": "now",
+    "expected": 74
+  },
+  "reached": {
+    "by_eye": 72,
+    "compare": {
+      "overall": 0.938,
+      "region": 0.861,
+      "detail": 1.0,
+      "scale": 0.925,
+      "motion": 0.895,
+      "palette": 0.954,
+      "edges": 0.988,
+      "grain": 0.916
+    }
+  },
+  "rounds": 7,
+  "minutes": 30,
+  "searches": [
+    {
+      "q": "list --vibe \"colour bloom\"",
+      "found": [
+        "templates/chemigram-run",
+        "templates/orb-bleed",
+        "templates/weave-field",
+        "templates/strand-ring",
+        "plugins/effect/weave-screen",
+        "passes/silver",
+        "passes/blur",
+        "systems/shape",
+        "systems/shader"
+      ]
+    },
+    {
+      "q": "blurred colour field drifting masses print grain speckle",
+      "found": [
+        "patterns/grain",
+        "passes/toner",
+        "templates/weave-field",
+        "fields/fillField",
+        "passes/copyGeneration",
+        "passes/blur",
+        "passes/silver"
+      ]
+    },
+    {
+      "q": "video printed and scanned toner speckle re-rolled every frame",
+      "found": [
+        "passes/toner",
+        "templates/toner-mailer",
+        "passes/copyGeneration",
+        "templates/cafe-wall-figure",
+        "templates/telescope-riso"
+      ]
+    },
+    {
+      "q": "feathered blobs gradient oklab drift",
+      "found": [
+        "passes/gradientMap",
+        "fields/gradient",
+        "patterns/gradient",
+        "systems/shape",
+        "passes/grade"
+      ]
+    },
+    {
+      "q": "sensor noise per pixel display space grain amount",
+      "found": [
+        "passes/display",
+        "patterns/grain",
+        "passes/pixelScale",
+        "passes/copyGeneration",
+        "passes/toner",
+        "passes/paper"
+      ]
+    },
+    {
+      "q": "scan grain display values mono midtone re-rolled every frame",
+      "found": [
+        "passes/display",
+        "patterns/grain",
+        "plugins/effect/dye-grain",
+        "passes/errorDiffuse",
+        "passes/relief"
+      ]
+    },
+    {
+      "q": "sensor noise gaussian per pixel chroma share scanner softness",
+      "found": [
+        "passes/pixelScale",
+        "passes/paper",
+        "passes/copyGeneration",
+        "passes/stipple",
+        "passes/pixelate",
+        "passes/blur"
+      ]
+    },
+    {
+      "q": "printed and scanned colour field grain over colour",
+      "found": [
+        "templates/weave-field",
+        "patterns/grain",
+        "plugins/effect/dye-grain",
+        "plugins/effect/weave-screen",
+        "passes/blur",
+        "templates/orb-bleed"
+      ]
+    }
+  ],
+  "reused": [
+    "systems/shape (feathered ellipses)",
+    "drivers/keys",
+    "passes/blur",
+    "display flat",
+    "passes/silver (round 1 only, replaced)"
+  ],
+  "made": {
+    "templates": [
+      "scan-clip"
+    ],
+    "plugins": [
+      "effect/scan-grain"
+    ],
+    "notes": [
+      "library/notes/passes/silver.md",
+      "library/notes/systems/shape.md (soft colour fields, fitted; the crease of a thin feathered shape)"
+    ],
+    "tools": [
+      "recipes/chroma-field/scan-clip/fit.py (feathered ellipses fitted to a gif's time-mean with the renderer's own model, then keyed per frame)"
+    ]
+  },
+  "source": [
+    "measured: the seven masses (place, radii, tilt, feather, colour) fitted to the gif's time-mean and their drift per frame (fit.py); no pixels of the reference are drawn",
+    "measured: the grain per region (sigma per channel, channel correlation 0.7, neighbour correlation 0.4, none from frame to frame) from the gif's 29 frames (measure/frames.py, regions.py)"
+  ],
+  "gaps": [
+    {
+      "tag": "soft-slab",
+      "need": "a soft mass with a straight edge and a corner (the pink slab and the green notch in the middle frames): ellipses round it off; a feathered polygon fitted per frame would say it",
+      "points": 4
+    },
+    {
+      "tag": "local-motion-map",
+      "need": "the masses' drift per frame: done here by fitting the renderer's own ellipses per frame (scan-clip/fit.py); an analyze.py step for any colour field would serve the lane",
+      "points": 2
+    },
+    {
+      "tag": "comparer-pixel-grid",
+      "need": "compare.py reads a 2 px grid in the gif (pixel 0.25 at weight 0.5), yet its grain is only slightly stronger within 2 x 2 blocks (neighbour correlation 0.47 within, 0.42 across): pixelScale 2 would be wrong",
+      "points": 1
+    }
+  ],
+  "what_helped": "Extracting the 29 frames and measuring the grain itself (the residual after a blur: sigma per channel, channel correlation, lag-1 and lag-2 correlation, frame-to-frame correlation, sigma by luma and by colour region) named the grain's process: display-space, mostly grey, re-thrown every frame, strongest where an ink is half laid. Fitting the shape system's own model (exact ellipse distance, sigma = feather / 4, over in linear light) to the time-mean gave the composition in one pass (rms 22 to 5.6 / 255); per-frame refits with a spring gave the drift as keys.",
+  "what_misled": "The verdict's 'post: silver' and 'pixelScale 2 (the gif's 2 px grid)': silver throws coloured salt on saturated colour (round 1: 0.849, detail 0.64; note left in library/notes/passes/silver.md) and the gif has no clean 2 px grid. compare.py's palette metric flips between 11 and 12 k-means clusters with the grain's spread (0.96, 0.82, 0.95 for the same field), and its grain number is a luma measure that disagreed with motion and scale on the amount (0.029: grain 0.99 but motion 0.84). A per-frame fit with a weak spring trades place for size (moves of 200 px); a spring of 0.08-0.15 per px holds it.",
+  "notes": "Rounds: 1 silver 0.849; 2 an inline display-space grain 0.912; 3 a defocus blur after the shapes (the thin pale band's crease gone) 0.914; 4 per-frame feathers 0.917; 5 the grain moved into effect/scan-grain at amount 0.029: 0.912; 6 coverage weight at 0.036: 0.908 (palette flip); 7 coverage 0.034: 0.916, kept. By eye 72: the colours, layout, drift and grain are the clip's; in the middle frames the reference's pink slab has a crisp top edge and the dark green comes down at the right in a notch, both softer here. All 29 frames captured (0:29), compared frame by frame. Integrator 2026-11-09: compare re-run after tools/metrics.py stopped reading one or two chance tiles as a pixel grid (the trace's 2-px grid was that): overall 0.916 -> 0.938, no pixel penalty; by_eye unchanged."
+}

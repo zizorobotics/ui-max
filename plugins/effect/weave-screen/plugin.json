@@ -1,0 +1,17 @@
+{
+  "name": "effect/weave-screen",
+  "kind": "effect",
+  "summary": "A colour field seen only through a locked woven screen: each pixel of the cut-down source grid lights where the field's tone beats its place in the measured 8 x 8 weave, else the black ground",
+  "vibe": [
+    "1-bit & stipple"
+  ],
+  "origin": "bot-made",
+  "by": "1-bit-stipple-1",
+  "since": "2026-11-08",
+  "for": "arena-5152579",
+  "status": "reviewed",
+  "params": {},
+  "seeAlso": [],
+  "replaces": [],
+  "checked": "2026-11-08"
+}

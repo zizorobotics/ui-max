@@ -1,0 +1,57 @@
+{
+ "id": "arena-4351174",
+ "lane": "pixel-craft",
+ "bot": "pixel-craft-1",
+ "piece": "sketches/pixel-1bit/4351174-woven-rug",
+ "label": "the site's shrink as a process (effect/pixel-upscale, export kernel) over cells read at a measured 2.734 px pitch; the rug a fold about row 219 and a 90-row repeat",
+ "predicted": { "verdict": "close", "expected": 74 },
+ "reached": {
+  "by_eye": 97,
+  "compare": { "overall": 0.983, "region": 0.965, "edges": 0.989, "scale": 0.976, "strokes": 0.988, "colour": 1.0, "detail": 0.916, "palette": 0.989 },
+  "art_pixels_differ": 0,
+  "frame_mae": 0.0097,
+  "pixels_off_by_0.25": 0
+ },
+ "rounds": 4,
+ "minutes": 20,
+ "searches": [
+  { "q": "woven rug mirrored figures checkerboard pyramids zigzag bands", "found": ["systems/image", "patterns/checker", "templates/figure-screenshot", "passes/copyGeneration", "plugins/effect/weave-screen", "generators/waves"] },
+  { "q": "pixel grid as a loom weaving stepped diagonals mirror fold", "found": ["generators/grid", "systems/pixels", "templates/house-props-doc", "templates/house-props", "passes/pixelScale", "templates/weave-field"] },
+  { "q": "fractional scale resample pitch mirrorY copies", "found": ["passes/pixelScale", "systems/pixels", "passes/copyGeneration", "passes/blit", "passes/misregister"] },
+  { "q": "upscale resample bilinear soft pixel edges jpeg", "found": ["shades/soft", "passes/pixelScale", "systems/shape", "systems/pixels", "templates/dither-ring"] },
+  { "q": "show passes/blur, show passes/blit, show systems/pixels", "found": ["passes/blur (gaussian in linear light; its note points to recipe-inline display-space softeners)", "passes/blit (one hardware bilinear sample, no cell grid)", "systems/pixels (fractional scale and origin accepted, one scale for both axes)"] }
+ ],
+ "reused": ["templates/house-props-doc (the frame: a pixels system, ink and paper, tonemap none, dither 0)", "systems/pixels", "passes/display"],
+ "made": {
+  "templates": ["woven-rug"],
+  "plugins": ["effect/pixel-upscale"],
+  "notes": ["library/notes/systems/pixels.md", "library/notes/passes/blur.md (a section)"],
+  "tools_for_the_integrator": ["sketches/pixel-1bit/4351174-woven-rug/measure/pitch.py (fractional pitch and phase per axis)", "sketches/pixel-1bit/4351174-woven-rug/measure/resample.py (the art cells at that pitch)", "sketches/pixel-1bit/4351174-woven-rug/measure/raster.mjs (a document's sprite rasterized in node by pixels.js, against the cells)"]
+ },
+ "source": [
+  "reference: the art pixels transcribed from the JPEG by measure/resample.py (395 x 439 art px on a measured fractional pitch, 1080 / 395 by 1200 / 439 px, each cell read over the middle half of its cell and cut at 0.5; 0 doubtful cells); the fold, the repeat and the breaks are structure found in those pixels"
+ ],
+ "measured": {
+  "pitch": { "x": 2.73424, "y": 2.73346, "phase": [-0.012, 0.010], "periodogram_R": [0.939, 0.956], "exact": [2.734177, 2.733485], "exact_is": "1080 / 395 and 1200 / 439" },
+  "art": [395, 439],
+  "rug_box": [19, 18, 394, 420],
+  "structure": {
+   "fold": "mirrorY about art row 219: the left part (columns 19-132) agrees 95 %; the right part does not fold (its checker lands one row off)",
+   "repeat": "the right part (columns 133-394: checker pyramids, fishbone arrows, arches, the right figures) repeats every 90 rows: one block from row 61 and three copies",
+   "border": "the left border chain repeats every 32 rows (not used as copies: the fold already carries it)",
+   "breaks": "2,357 white and 4,359 black art pixels where the hand changed a copy or a mirror image (the figures above all); 93.4 % of the rug's white is the fold and the repeat",
+   "runs": "fold 2,414 + repeat 1,261 + breaks 3,832 = 7,507 runs, against 9,102 for the plain row-by-row transcription"
+  },
+  "softening": {
+   "nearest": 0.035, "post.blur (linear light)": "0.036 and up, mean luma 0.362 vs 0.335", "display gaussian sigma 0.5": 0.027,
+   "cubic a -0.5": "0.022, edges 2.1 px", "export radius 1": "0.0100, edges 1.59 px (the JPEG's 1.61)", "Pillow 8x nearest export + bilinear shrink": 0.0097
+  }
+ },
+ "gaps": [
+  { "tag": "pixelgrid-scan", "need": "pixelgrid.py reading a fractional pitch: pitch.py's periodogram of sub-pixel 0.5 crossings (per axis) and resample.py's centre reads are the method, ready to lift into the tool", "points": 0 },
+  { "tag": "pixels-scale-xy", "need": "the pixels system takes one scale for both axes; the rug's are 2.73418 and 2.73349, so the drawing drifts up to 0.15 px at the far edges (invisible after the shrink step, which reads the cells per axis). A [sx, sy] scale would make it exact", "points": 1 }
+ ],
+ "what_helped": "The verdict's measured pitch and its warning about the staves and grey levels. The pixels system already takes a fractional scale and origin (nearest per document pixel), so the transcription was a document from the first round. lib/engine/pixels.js runs in node (with the GPU enums stubbed as tests/unit/systems.test.mjs does), so every version of the document was checked against the cells (0 art pixels differ) before any capture. compare.py's edge and stroke numbers named the softening at once, and fitting the softening as a process (which resizer?) took it from 0.884 to 0.983.",
+ "what_misled": "post.blur is the wrong finish for upscaled pixel art (linear light: white-on-black edges brighten; it measured worse than no blur). The verdict's 'post: blur 0.3' would have cost a round. The fold looked like the rug's structure and is only half of it: the right part is a 90-row repeat, which is why a pure mirror put the checker pyramids one row off. compare.py's region fell from 0.985 (cubic) to 0.965 (export) while every block's ΔE stayed under 0.01: the region score's scale, not a miss (the JPEG's mean is 0.003 brighter than any clean model).",
+ "notes": "A transcription in content (borrowed cells, the source line says so); what is the engine's: the site's shrink as a process (effect/pixel-upscale) and the rug said as a fold, a repeat and breaks. One shell-guard refusal (a sed edit whose pattern held a slash read as a path): not retried, the edit made with the Edit tool. The rug's box: 15:18 to 15:38 (4 rounds) and the plugin inside it; the template, notes and report after."
+}

@@ -1,0 +1,90 @@
+{
+ "name": "banded-wash",
+ "ref": "arena-1240484",
+ "label": "a painting photographed: Beer-Lambert washes whose brush load is dragged sideways, under a lamp falloff fitted per channel",
+ "source": [],
+ "width": 400,
+ "height": 400,
+ "fps": 1,
+ "loop": 1,
+ "seed": 12,
+ "plugins": ["effect/scan-grain"],
+ "background": [0, 0, 0],
+ "systems": {
+  "washes": {
+   "type": "shape",
+   "into": "cov",
+   "shapes": [
+    { "shape": "box", "rect": [-10, -10, 420, 26.4], "fill": "#0000ff", "blend": "add", "feather": 2 },
+    { "shape": "box", "rect": [-10, 16.4, 420, 168.1], "fill": "#ff0000", "blend": "add", "feather": 2 },
+    { "shape": "box", "rect": [-10, 184.5, 420, 12.8], "fill": "#890000", "blend": "add", "feather": 2 },
+    { "shape": "box", "rect": [-10, 197.3, 420, 12.3], "fill": "#00ff00", "blend": "add", "feather": 3 },
+    { "shape": "box", "rect": [-10, 209.6, 420, 170.1], "fill": "#ff0000", "blend": "add", "feather": 2 },
+    { "shape": "box", "rect": [-10, 379.7, 420, 40], "fill": "#0000ff", "blend": "add", "feather": 3 }
+   ]
+  },
+  "load": {
+   "type": "shader",
+   "into": "cov",
+   "blend": "multiply",
+   "fs": "file:banded-wash/load.wgsl",
+   "params": { "seed": 2, "along": 34, "across": 9, "pool": 45, "load": 0.3, "blot": 0.22, "band": 0.6, "cream": 0.5 }
+  },
+  "brushed": {
+   "type": "finish",
+   "src": "@cov",
+   "into": "cov2",
+   "post": [["drag", { "mode": "mean", "angle": 0, "length": 12, "seed": 4 }]]
+  },
+  "canvas": {
+   "type": "finish",
+   "src": "@cov2",
+   "into": "photo",
+   "post": [["paper", {
+    "tone": [1.10, 1.015, 1.211],
+    "inks": [[0.818, 0.926, 0.950], [1.096, 0.317, 0.2094], [1.015, 1.005, 0.908]],
+    "opaque": 0,
+    "fibre": 0.15, "fibreAngle": 0, "fibreScale": 14, "mottle": 1, "tooth": 0.3,
+    "vignette": 0, "noise": 0.012, "seed": 3
+   }]]
+  },
+  "light": {
+   "type": "shader",
+   "into": "photo",
+   "blend": "multiply",
+   "params": { "ay": [0.374, 0.37, 0.419], "ey": [2, 2, 2], "ax": [0.227, 0.13, 0.0935], "ex": [3, 3, 1.5] },
+   "fs": "@fragment fn fs(i: VSOut) -> @location(0) vec4f { let p = i.pos.xy * F.invRes; let ly = vec3f(1.0) - U.ay * pow(vec3f(1.0 - p.y), U.ey); let lx = vec3f(1.0) - U.ax * pow(vec3f(1.0 - p.x), U.ex); return vec4f(ly * lx, 1.0); }"
+  },
+  "frame": {
+   "type": "shape",
+   "into": "photo",
+   "shapes": [
+    { "shape": "polygon", "points": [[[0, 0], [400, 0], [400, 400], [0, 400]], [[3.99, 1.0], [398, 1.0], [398, 396], [0.04, 396]]], "fill": "#8b8a86" },
+    { "shape": "polygon", "points": [[[3.99, 1.0], [398, 1.0], [398, 396], [0.04, 396]], [[4.98, 2.0], [397, 2.0], [397, 395], [1.05, 395]]], "fill": "#b9b9b7" },
+    { "shape": "polygon", "points": [[[4.98, 2.0], [397, 2.0], [397, 395], [1.05, 395]], [[6.52, 4.23], [395.0, 4.23], [395.0, 393.66], [3.6, 393.66]]], "fill": "#3c3d3d" }
+   ]
+  },
+  "soften": {
+   "type": "shader",
+   "inputs": { "photo": "@photo" },
+   "fs": "file:banded-wash/soften.wgsl",
+   "params": { "soften": 0.12 }
+  }
+ },
+ "post": [["scanGrain", { "amount": 0.01, "mono": 0.85, "soft": 0.2, "block": 0.3, "dark": 0.45, "seed": 3, "animate": 0 }]],
+ "display": { "flat": true },
+ "recipe": {
+  "family": "xerox-print",
+  "vibe": ["scan & relief", "flat editorial"],
+  "origin": "bot-made",
+  "by": "scan-relief-1",
+  "reference": "arena-1240484",
+  "note": "A banded painting photographed in its frame (Agnes Martin, Gratitude, 2001). The painting is a process: a gesso ground (paper's tone) under thin washes drawn as coverage masks on the measured, pencil-ruled edges (r = the pale blue field, and the same blue at a quarter strength for the white band, which reads lavender because it is a thinned blue; g = the orange-red band; b = the cream strips), laid as Beer-Lambert dyes by paper with three inks; where the orange's soft edge overlaps the blue the product is the faint dark seam the photograph shows, with nothing drawn for it. The brush: a load field (load.wgsl: horizontal strokes 34 x 9 px over pools 45 px, multiplied into the masks) dragged sideways by drag mean 12 px before paper lays it (the reference's texture, contrast-stretched, is horizontal brushwork, not vertical streaks). The photograph: the lamp sat low at the bottom right, and its falloff, fitted on the row and column means, is (1 - ay (1 - y/H)^ey)(1 - ax (1 - x/W)^ex) per channel (warmer and darker toward the top left), multiplied over the canvas before the frame; the inks were solved under full light by dividing the measured colours by that falloff. The frame (moulding, a one-pixel lip, a two-pixel dark gap) is three even-odd polygons on edges measured off the profiles, keystoned 1.5 px on the left. Everything draws into one layer and soften.wgsl resamples it in display values ([a, 1 - 2a, a], a 0.12): a linear blur lifts the dark gap to grey. effect/scan-grain at 0.01 is the camera. To reuse on another photographed colour-field painting (arena-1240485, the other Martin): measure the row and column means, fit the falloff, divide, solve the inks, move the boxes. Misses: the reference's JPEG 8 x 8 blocks (no JPEG step exists; compare's scale 0.64 is mostly that), the top cream strip is ~2 % less yellow than the photo, and the brush strokes are placed by noise, not where Martin's are.",
+  "verified": "2026-11-09",
+  "metrics": { "overall": 0.924, "ink": 0.998, "cover": 0.997, "detail": 0.859, "scale": 0.637, "radial": 0.996, "layout": 0.99, "palette": 0.982, "fg": 0.89, "edges": 0.975, "orientation": 0.964, "colour": 0.94, "strokes": 0.862, "grain": 0.87, "region": 0.938 },
+  "rounds": 5,
+  "derivedFrom": "kunst-tunnels",
+  "capture": { "frames": "0" },
+  "comparer": "region map (day 3)"
+ }
+}

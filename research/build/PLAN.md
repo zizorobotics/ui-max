@@ -75,6 +75,13 @@ partly or not-yet verdict is the usual sign), you may go down to the atoms and w
 emit-phase rule) or shade, inline first and as a plugin when it will be needed again, as the brief says. The rules in
 the brief are hard: the GPU tools only, your own folders only, git read-only, a refused command is final.
 
+Where your work lands is part of the work. The app (app.cmd, "Digitised Set") shows every reference of the collection
+in its own slot and flips a slot to your version by the arena id in your folder name: sketches/<family>/<id>-<name>/,
+where <family> is the reference's "family" in collection/manifest.json (the lane file repeats it) and <id> the bare
+number of arena-<id>; a capture in that folder's renders/ is what the app shows. Give piece.json and your result file a
+one-line "label": the key of your code, the element new to the library (never a reused template; "nothing new" is an
+honest label). Nothing of yours goes anywhere else: not into collection/, not into another piece's folder.
+
 Finish with research/build/reports/<lane>-<shift>.md and a final message of at most 12 lines: per reference the by-eye
 score against its prediction, what you added to the library, the report's path.
 ```
@@ -95,6 +102,74 @@ checkout (no worktrees: the GPU lock, the library and the result files are share
 three, one of each character: `Bot 1: Paper & Ink` (the biggest lane), `Bot 2: Dust & Smoke` (the atom-level path: its
 references need rules and emitters of their own), `Bot 3: Noir Line` (the reuse path: templates carry it). The 13-bot
 check wave and the shifts follow what the test shows.
+
+## Bots 4–8 (2026-11-08, evening): the next five lanes on their picks
+After wave 1 was integrated (commit 0cced98) and the app built, the user started the next five lanes in the table's order,
+each on its lane's wave-1 picks, as `Bot 4: 1-bit & Stipple`, `Bot 5: Flat Editorial`, `Bot 6: Signal & Glitch`,
+`Bot 7: Type as Matter`, `Bot 8: Op & Warp` (shift 1 of each lane, signed `<lane>-1`), on Opus 5.5 at max effort,
+nested under the operator session with its 6-minute watch. The remaining five lanes (toner & grit, colour bloom, chrome &
+bevel, pixel craft, scan & relief) follow as bots 9–13.
+
+Outcome (integrated 2026-11-09): 14 references in about 50 minutes of wall time, mean 76 by eye against 68 predicted; above
+prediction 9, below 4 (both signal & glitch pieces, the ribbon text, the woven field by one point), even 1. Three plugins
+(`effect/weave-screen`, `system/stamp`, `system/ribbon`), 13 templates, 6 notes; every result file carries a `label`. The
+GPU idled at 2–3 % between captures, the lock was never held long, nothing was written outside the bots' folders (the
+analyzer's trace.json beside four references, as the brief now says). What the bots flagged went into the manual, the brief
+and the tools (the plugin scaffold's Node import, the embed fallback in analyze and compare, `tools/trace.py`, the shape
+`at` default). The 30-minute box still does not fit a gif whose motion must be decoded first (65 and 85 minutes here, 50–70
+in wave 1): the same change as before is proposed, 45 minutes for an animated reference.
+
+## Bots 9–10 (2026-11-09, evening): toner & grit and colour bloom on their picks
+After bots 4–8 were integrated (uncommitted, with the app), the user started the next two lanes in the table's order, each on
+its lane's wave-1 picks: `Bot 9: Toner & Grit` (arena-5328999, arena-1868947; signed `toner-grit-1`) and `Bot 10: Colour
+Bloom` (arena-4000934, arena-29855773, arena-9602191, all three animated; signed `colour-bloom-1`), on Opus 5.5 at max
+effort, nested under the operator session with its 6-minute watch. The brief is unchanged: the 30-minute box stands, the
+45-minute box for an animated reference is proposed and not yet approved. Bots 11–13 (chrome & bevel, pixel craft, scan &
+relief) follow.
+
+Outcome (integrated 2026-11-09, afternoon): five references in 51 minutes of wall time, mean 64 by eye against 62 predicted
+(toner & grit 90 and 57 against 62 and 55; colour bloom 72, 50 and 52 against 74, 68 and 50): above prediction 3, below 2 (the
+rhum scan by two points; the heat halo by 18, footage whose choreography is a stand-in), every piece inside its box (the
+Sheridan print 32 minutes with its plugin). Two plugins (`effect/dye-grain`, `effect/scan-grain`, both reviewed), two templates
+(`stretched-plant-dyes`, `scan-clip` with its fitter), six notes. GPU 1–17 % between captures, the lock never held long,
+nothing written outside the bots' folders. Lessons applied: the manual (dye prints as densities through `paper` with `inks`
+and `dye-grain`, density against area, the toner & grit and colour bloom rows, `feather` as σ = feather / 4 on the signed
+distance, a document cannot show a reaction or an automaton, `finish` at the source's resolution, `gradient_stops` on a
+multi-hue clip, the palette metric's jitter), the brief (three more refused shell forms), the tools (`metrics.pixel_grid` no
+longer reads one or two chance tiles as a 2-px grid, which cost arena-4000934 its pixel score and misled its verdict), the
+toner & grit lane re-cut (its other colour copies start from `stretched-plant-dyes`), and `.gitignore` for the bots'
+measurement images (gif frames, plates, crops: regenerable, and the raw plates carry a signature).
+
+## Bots 11–13 (2026-11-09, afternoon): chrome & bevel, pixel craft and scan & relief on their picks
+After bots 9–10 were integrated (uncommitted, with the app), the user started the last three lanes in the table's order, each
+on its lane's wave-1 picks: `Bot 11: Chrome & Bevel` (arena-32412198, arena-32412051, both demoscene logos; signed
+`chrome-bevel-1`), `Bot 12: Pixel Craft` (arena-4351144, the calibration sheet its template already renders exactly, and
+arena-4351174, the rug at a fractional pitch; signed `pixel-craft-1`) and `Bot 13: Scan & Relief` (arena-1240484,
+arena-3923764, arena-1965622; signed `scan-relief-1`), on Opus 5.5 at max effort, nested under the operator session with its
+6-minute watch. All seven references are still images, so the 30-minute box applies as it stands (the 45-minute box for an
+animated reference is still only proposed). With this wave every lane has run its shift 1 and the check wave is complete:
+the run of the collection is re-cut from what it shows.
+
+Outcome (integrated 2026-11-09, late afternoon): seven references in 40 minutes of wall time (15:15–15:55), mean 77 by eye
+against 71 predicted (chrome & bevel 82 and 66 against 76 and 52; pixel craft 100 and 97 against 100 and 74; scan & relief
+85, 63 and 47 against 84, 60 and 52): above prediction 5, even 1 (the house sheet, its template as is), below 1 (the folded
+walls by 5, a path-traced render whose light and busy floor an SDF march with one bounce does not reach). By the clock every
+piece sat inside the 30-minute box (5–17 minutes by file times), but two bots wrote 35–55 in `minutes`, estimates from
+rounds rather than time: the brief now says to count by `date`. Three plugins (`effect/ramp-dither`, `effect/pixel-upscale`,
+`system/raymarch`, all reviewed), six templates (`shard-ring`, `tipped-letters`, `woven-rug`, `banded-wash`,
+`thread-on-copy`, `folded-walls`), eight notes (three new, five sections appended to existing notes, which the watch flagged
+and the brief allows). GPU 0–7 % and 45–53 °C between captures, the lock never held long, nothing written outside the bots'
+folders. Borrowed content, recorded in `source`: SCOOPEX's six letter faces, Maria Lai's stitch lines and the rug's cells are
+the references' own (no people in them); the house sheet's 100 is the template's. The library stands at 170 atoms, 62
+templates, 12 plugins (38 bot-made); 35 references built of 389; the app at 50 with a code version (26 of the 78 calibration
+pieces). Lessons applied: the manual (the pixel craft, chrome & bevel and scan & relief rows; a fractional pitch read by
+`tools/pitch.py` and `tools/resample.py`, lifted from pixel-craft-1's measure scripts, the research's `pixelgrid-scan` gap;
+`effect/pixel-upscale` instead of `blur` for a resampled picture; `ramp-dither` ranges against a global `amiga` snap; which
+facet is lit; `text3d`'s depth-centred pivot; a fill's 16 stops; WGSL's template-list trap; `system/raymarch` as the
+document route for a raymarched scene and the sun's distance²; compare's stroke deltas on photographs and logos), the brief
+(minutes by the clock; `Set-Content`'s byte-order mark), and the three lanes re-cut (chrome & bevel's extruded logos start
+from `tipped-letters`; pixel craft's fractional pieces from `woven-rug`; scan & relief's other Martin from `banded-wash`, the
+Munari and Smith copies from `thread-on-copy`, the helmet from `system/raymarch`).
 
 ## Where things land
 - pieces `sketches/<family>/<id>-<name>/`, templates `recipes/`, plugins `plugins/`, notes `library/notes/`

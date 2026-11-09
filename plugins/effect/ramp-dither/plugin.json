@@ -1,0 +1,17 @@
+{
+  "name": "effect/ramp-dither",
+  "kind": "effect",
+  "summary": "Hand-shaded pixel ramps: each pixel finds the colour ramp it lies on (a material's range of the palette) and is dithered by an ordered screen between that ramp's two neighbouring entries only, on chunky cells",
+  "vibe": [
+    "chrome & bevel"
+  ],
+  "origin": "bot-made",
+  "by": "chrome-bevel-1",
+  "since": "2026-11-09",
+  "for": "arena-32412198",
+  "status": "reviewed",
+  "params": {},
+  "seeAlso": [],
+  "replaces": [],
+  "checked": "2026-11-09"
+}

@@ -1,0 +1,29 @@
+{
+ "id": "arena-3923764",
+ "lane": "scan-relief",
+ "bot": "scan-relief-1",
+ "piece": "sketches/xerox-print/3923764-via-crucis",
+ "label": "a copy and its thread in one sheet: the traced stitch lines go through copyGeneration, the loose threads lie on top with their shadow",
+ "predicted": { "verdict": "close", "expected": 60 },
+ "reached": { "by_eye": 63, "compare": { "overall": 0.89, "region": 0.696 } },
+ "rounds": 6,
+ "minutes": 42,
+ "searches": [
+  { "q": "white thread sewn over a dark photocopy on card", "found": ["passes/copyGeneration", "templates/lace-relief", "templates/telescope-copy", "templates/hundred-patterns"] },
+  { "q": "loose thread strand lying on a surface with a cast shadow", "found": ["templates/strand-ring", "systems/strokes", "passes/copyGeneration", "passes/ssao"], "note": "nothing for a physical strand: an offset shadow stroke inline" },
+  { "q": "zigzag machine stitch edge trace centre lines", "found": ["templates/hundred-patterns", "systems/strokes", "systems/shape"], "note": "shape edge zigzag and tools/trace.py (hundred-patterns' tracer) carried it" }
+ ],
+ "reused": ["templates/telescope-copy", "passes/copyGeneration", "passes/paper", "passes/blur", "systems/shape", "systems/strokes", "systems/image", "systems/finish", "generators/text", "plugins/effect/scan-grain", "tools/trace.py (hundred-patterns)", "templates/banded-wash (soften.wgsl)"],
+ "made": { "templates": ["thread-on-copy"], "plugins": [] },
+ "source": [
+  "reference: the white line work of the copy's dark field, traced to centre lines by tools/trace.py (sketches/xerox-print/3923764-via-crucis/measure/prep.py, split.py) and split into printed stitches (stitches.path, drawn into the copy's master and printed by copyGeneration) and loose threads (threads.path, drawn on top as strokes with a shadow); the processes (toner, card, thread, satin rows, pencil) are the engine's"
+ ],
+ "gaps": [
+  { "tag": "thread-strand", "need": "thread as a physical strand: a twist highlight along it, a soft cast shadow that follows the light, loops lying on loops; here a flat stroke over an offset dark stroke", "points": 4 },
+  { "tag": "drawing-transcription", "need": "the trace splits printed stitches from real thread only by length, brightness and smoothness: part of the bottom-right tangle prints as toner; a classifier on the trace's chains (texture across the line, crossing order) would do it", "points": 4 },
+  { "tag": "satin-stitch", "need": "a machine satin stitch as a stroke style: dense zigzag thread with sparkle and needle holes along its edge; here a flat band with a zigzag line over it", "points": 2 }
+ ],
+ "what_helped": "trace.py (flat-editorial-1's tracer) on the field alone (everything else set to the field's median) gave the reference's line work in one run, 1615 chains. copyGeneration with a fine cell (1.4), edge 1 and a 0.6 blur gives the velvety dark copy; region means against the reference set the master's tones in two rounds. paper with an opaque white ink laid the scanner bed round the card.",
+ "what_misled": "The verdict's card colour (#d6ad78) is darker than the scan's card (#eecb96 at the bottom, darker toward the top under the scan's light). telescope-copy's settings (cell 4.5, soften [0.8, 2.2], edge 0.35) gave coarse blobs at this scan's resolution: the first round read the field at 96-150 against 55-87 and region 0.24. copyGeneration prints ~0.15-0.2 coverage lighter than its master when the cell is fine and grain and speckle are on: set the master darker than the measured tone. I ran the three library searches after the first round, not before it (a slip; they found nothing that changed the build).",
+ "notes": "Still image, captured at --frames 0. No people: the reference policy allowed the traced lines (recorded in source); the signature is written by the base hand on its measured boxes, not captured (a two-word pencil signature at ~30 px is below what hand.py captures well). By eye: the sheet reads as the same object (card, grey margin, dark velvety copy, beige satin rows, loose threads, the light streak), the line work is the reference's own; up close the satin rows are flat, the tangles are part toner, and the thread wisps on the card outside the copy are missing."
+}

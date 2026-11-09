@@ -488,7 +488,7 @@ def main():
     manifest = json.loads((ROOT / "collection" / "manifest.json").read_text(encoding="utf-8"))["items"]
     targets = []
     if a.calibration:
-        targets = [e for e in manifest if e.get("calibration") and e.get("file")]
+        targets = [e for e in manifest if e.get("calibration") and (e.get("file") or e.get("preview"))]
     elif a.target and a.target.startswith("arena-"):
         targets = [e for e in manifest if e["id"] == a.target]
     elif a.target:
@@ -497,7 +497,10 @@ def main():
     for e in targets:
         d = ROOT / e["dir"]
         try:
-            t = analyze(d / e["file"]); t["id"] = e["id"]; t["family"] = e.get("family"); t["role"] = e.get("calibration")
+            media = e.get("file") or e.get("preview")   # an embed (one frame of a video) has no file, only its preview
+            if not media:
+                raise FileNotFoundError("no file or preview on disk")
+            t = analyze(d / media); t["id"] = e["id"]; t["family"] = e.get("family"); t["role"] = e.get("calibration")
             out = Path(a.out) if a.out and not a.calibration else d / "trace.json"  # -o also for an arena id
             out.write_text(json.dumps(t, indent=1, default=_js), encoding="utf-8")
             print(f"{e['id']:<14} {e.get('family', ''):<17} {t['size']}  frames {t['frames']}  loop {t['loop_est']}  {'; '.join(t['hints'])[:110]}")

@@ -1,0 +1,163 @@
+{
+ "x3_bilinear": {
+  "mae": 0.01189,
+  "mae_edges": 0.0522,
+  "mean": 0.3322,
+  "edge_width": 1.52,
+  "hardness": 0.745
+ },
+ "x3_bicubic": {
+  "mae": 0.01422,
+  "mae_edges": 0.0666,
+  "mean": 0.3324,
+  "edge_width": 1.42,
+  "hardness": 0.796
+ },
+ "x3_lanczos": {
+  "mae": 0.01416,
+  "mae_edges": 0.0649,
+  "mean": 0.3327,
+  "edge_width": 1.44,
+  "hardness": 0.789
+ },
+ "x4_bilinear": {
+  "mae": 0.01029,
+  "mae_edges": 0.0425,
+  "mean": 0.3323,
+  "edge_width": 1.55,
+  "hardness": 0.726
+ },
+ "x4_bicubic": {
+  "mae": 0.0124,
+  "mae_edges": 0.0554,
+  "mean": 0.3324,
+  "edge_width": 1.48,
+  "hardness": 0.763
+ },
+ "x4_lanczos": {
+  "mae": 0.01253,
+  "mae_edges": 0.0559,
+  "mean": 0.3326,
+  "edge_width": 1.49,
+  "hardness": 0.763
+ },
+ "x5_bilinear": {
+  "mae": 0.01005,
+  "mae_edges": 0.041,
+  "mean": 0.3323,
+  "edge_width": 1.57,
+  "hardness": 0.719
+ },
+ "x5_bicubic": {
+  "mae": 0.01169,
+  "mae_edges": 0.0511,
+  "mean": 0.3324,
+  "edge_width": 1.51,
+  "hardness": 0.753
+ },
+ "x5_lanczos": {
+  "mae": 0.01191,
+  "mae_edges": 0.0524,
+  "mean": 0.3326,
+  "edge_width": 1.5,
+  "hardness": 0.761
+ },
+ "x6_bilinear": {
+  "mae": 0.00982,
+  "mae_edges": 0.0398,
+  "mean": 0.3323,
+  "edge_width": 1.57,
+  "hardness": 0.713
+ },
+ "x6_bicubic": {
+  "mae": 0.01139,
+  "mae_edges": 0.0492,
+  "mean": 0.3324,
+  "edge_width": 1.51,
+  "hardness": 0.753
+ },
+ "x6_lanczos": {
+  "mae": 0.01161,
+  "mae_edges": 0.0506,
+  "mean": 0.3326,
+  "edge_width": 1.5,
+  "hardness": 0.754
+ },
+ "x8_bilinear": {
+  "mae": 0.00969,
+  "mae_edges": 0.0391,
+  "mean": 0.3323,
+  "edge_width": 1.57,
+  "hardness": 0.694
+ },
+ "x8_bicubic": {
+  "mae": 0.01111,
+  "mae_edges": 0.0475,
+  "mean": 0.3324,
+  "edge_width": 1.5,
+  "hardness": 0.749
+ },
+ "x8_lanczos": {
+  "mae": 0.01133,
+  "mae_edges": 0.0491,
+  "mean": 0.3326,
+  "edge_width": 1.51,
+  "hardness": 0.751
+ },
+ "x10_bilinear": {
+  "mae": 0.00971,
+  "mae_edges": 0.0393,
+  "mean": 0.3323,
+  "edge_width": 1.59,
+  "hardness": 0.682
+ },
+ "x10_bicubic": {
+  "mae": 0.01097,
+  "mae_edges": 0.0467,
+  "mean": 0.3324,
+  "edge_width": 1.52,
+  "hardness": 0.746
+ },
+ "x10_lanczos": {
+  "mae": 0.01122,
+  "mae_edges": 0.0484,
+  "mean": 0.3326,
+  "edge_width": 1.52,
+  "hardness": 0.745
+ },
+ "export_r0.8": {
+  "mae": 0.01164,
+  "mae_edges": 0.0494,
+  "mean": 0.3321,
+  "edge_width": 1.5,
+  "hardness": 0.753
+ },
+ "export_r0.9": {
+  "mae": 0.01034,
+  "mae_edges": 0.0413,
+  "mean": 0.332,
+  "edge_width": 1.54,
+  "hardness": 0.721
+ },
+ "export_r1.0": {
+  "mae": 0.01005,
+  "mae_edges": 0.0392,
+  "mean": 0.3319,
+  "edge_width": 1.59,
+  "hardness": 0.685
+ },
+ "export_r1.1": {
+  "mae": 0.01083,
+  "mae_edges": 0.0437,
+  "mean": 0.3319,
+  "edge_width": 1.63,
+  "hardness": 0.65
+ },
+ "export_r1.2": {
+  "mae": 0.01243,
+  "mae_edges": 0.053,
+  "mean": 0.3318,
+  "edge_width": 1.72,
+  "hardness": 0.621
+ }
+}

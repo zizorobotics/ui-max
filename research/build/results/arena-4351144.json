@@ -1,0 +1,41 @@
+{
+ "id": "arena-4351144",
+ "lane": "pixel-craft",
+ "bot": "pixel-craft-1",
+ "piece": "sketches/pixel-1bit/4351144-house-props",
+ "label": "nothing new: house-props-doc as is, 0 px different (roof bonds as where rules, porch and window mirrored, balustrade a copy; props transcribed)",
+ "predicted": { "verdict": "now", "expected": 100 },
+ "reached": {
+  "by_eye": 100,
+  "compare": { "overall": 1.0, "region": 1.0, "pixel": 1.0, "edges": 1.0, "palette": 1.0 },
+  "pixels_differ": 0
+ },
+ "rounds": 1,
+ "minutes": 4,
+ "searches": [
+  { "q": "1-bit house sprite sheet game assets", "found": ["templates/house-props-doc", "templates/house-props", "passes/onebit", "systems/pixels", "templates/snork-carve"] },
+  { "q": "running bond roof bricks sheared mirror porch", "found": ["patterns/bricks", "templates/house-props-doc", "templates/house-props", "systems/pixels"] },
+  { "q": "pixels sprites rows runs where mirror copies", "found": ["systems/pixels", "templates/house-props-doc", "templates/house-props", "templates/snork-carve"] },
+  { "q": "list --vibe \"pixel craft\"", "found": ["systems/pixels", "passes/onebit", "passes/pixelScale", "patterns/checker", "patterns/bricks", "templates/house-props-doc", "templates/house-props", "templates/interference"] }
+ ],
+ "reused": ["templates/house-props-doc", "systems/pixels", "passes/onebit", "passes/display"],
+ "made": { "templates": [], "plugins": [], "notes": [] },
+ "source": [
+  "reference (through the template house-props-doc, unchanged): the props' sprites and the house's irregular parts (door, posts, steps, walls, brick foundation) transcribed as rows, runs and inclusive rects; the roof bonds, the gable band, the mirrors and the copies are rules"
+ ],
+ "structure": {
+  "house": "one sprite, 169 x 118 art pixels on a 3 px grid at the origin",
+  "rules": [
+   "left roof plane: a running bond on a 2:1 shear as one where rule over art pixels, courses along u = x + 2y (mortar where u mod 8 >= 6), joints every 10 px staggered by course parity",
+   "right roof plane: the same bond along v = x - 2y, inverted (white mortar on black brick), one where rule",
+   "front gable: a 12 px black band down both slopes from the apex as one where rule, the white inside as a second"
+  ],
+  "mirrors": ["the arched gable window and the whole porch (corner posts, windows, the post beside the door, the rail): a left half mirrored about art column 83.5"],
+  "copies": ["the right balustrade = the left one shifted 68 art px (moved, not mirrored)", "the door's bars: one rect copied every 3 art px (4 bars)"],
+  "transcribed": ["door posts, sill, letterbox window, steps and brick foundation as runs and rects", "11 props as 4 px sprite rows at their own origins (two people, bush, stump, tree, sprout, grass, pebble, rock, two tufts)", "the ridge cap's top row: one paper row in document pixels, off the 3 px grid"]
+ },
+ "gaps": [],
+ "what_helped": "The template is the reference: recipes.mjs new with no edits, one capture, compare.py 1.000 on every metric, and the piece's own measure/diff.py counts 0 differing pixels (ink share 0.2245 both). The pixels system's per-sprite grid and origin are what make a sheet of mixed 3 px and 4 px art exact.",
+ "what_misled": "Nothing. The capture is written as renders/frame_000.png (three digits), not frame_0000.png: my diff script guessed the name wrong once.",
+ "notes": "A calibration piece placed in its slot: the 100 is the template's (borrowed content for the props and the irregular parts, said in source), not new work. The time saved went to arena-4351174."
+}

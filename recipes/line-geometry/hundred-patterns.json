@@ -1,0 +1,38 @@
+{
+  "name": "hundred-patterns",
+  "width": 1487,
+  "height": 2048,
+  "fps": 1,
+  "loop": 1,
+  "seed": 7,
+  "images": { "blobs": "hundred-patterns/blobs.png" },
+  "background": "#000000",
+  "systems": {
+    "lines": { "type": "strokes", "svg": ["file:hundred-patterns/tiles.path"], "width": 3.0, "color": "#ffffff", "blend": "max", "cap": "round", "join": "miter", "into": "ink",
+      "note": "every tile's lines from their traced centre lines (hundred-patterns/trace.py), one pen" },
+    "knots": { "type": "image", "src": "@blobs", "rect": [0, 0, 1487, 2048], "into": "ink", "note": "where lines merge into solid ink (fan tips, acute knots) the drawing's own coverage" },
+    "w1": { "type": "glyphs", "into": "ink", "text": "One", "font": "400 40px Arial", "box": [157.65, 894.59, 230.27, 924.28], "color": "#ffffff" },
+    "w2": { "type": "glyphs", "into": "ink", "text": "Hundred", "font": "400 40px Arial", "box": [242.8, 892.66, 391.25, 924.36], "color": "#ffffff" },
+    "w3": { "type": "glyphs", "into": "ink", "text": "Patterns", "font": "400 40px Arial", "box": [404.72, 894.78, 543.39, 925.31], "color": "#ffffff" },
+    "w4": { "type": "glyphs", "into": "ink", "text": "Ben", "font": "400 40px Arial", "box": [1175.74, 1121.75, 1239.26, 1151.31], "grow": 0.3, "color": "#ffffff" },
+    "w5": { "type": "glyphs", "into": "ink", "text": "Barry", "font": "400 40px Arial", "box": [1252.74, 1121.73, 1342.3, 1158.4], "grow": 0.3, "color": "#ffffff" },
+    "print": { "type": "shader", "fs": "file:hundred-patterns/stock.wgsl", "inputs": { "ink": "@ink" }, "blend": "opaque",
+      "params": { "stock": [0.071, 0.157, 0.667], "inkc": [0.965, 0.98, 0.972], "amp": 0.135, "hollow": 0.5, "scale": 3.4, "light": 135, "inkGrain": 0.2, "speck": 0.2, "seed": 3 } }
+  },
+  "display": { "flat": true },
+  "recipe": {
+    "family": "line-geometry",
+    "vibe": ["flat editorial", "noir line"],
+    "origin": "bot-made",
+    "by": "flat-editorial-1",
+    "reference": "arena-474341",
+    "note": "A book cover (One Hundred Patterns, Ben Barry): 37 square tiles of white line patterns on a pebble-grain ultramarine board. The line work is the drawing's own, re-drawn: hundred-patterns/trace.py traces any printed line drawing into one SVG path file for a strokes system (coverage from a channel, Zhang-Suen thinning and the skeleton graph from tools/hand.py, whiskers pruned, each chain pulled to the coverage centroid across the line, sharp corners snapped to where the two sides' fitted lines meet so a square stays square with miter joins, smoothed and simplified to 0.3 px), and writes the thick knots (fan tips, acute junctions wider than 6 px, where centre lines leave holes) as a coverage mask laid in the same layer. One pen, 3.0 px, draws 2420 chains (75 700 px of line) in 0.02 ms. Type: Arial on measured word boxes (the name grown 0.3 px). The print: stock.wgsl composes the board in display values, because the scan's grain is additive there (sigma ~17 equally in R, G and B): a noise height lit from 135 deg, ridges lifted more than hollows darken (hollow 0.5), the white ink mixed over it by the pen's coverage with a fifth of the grain. To use it on another line drawing: run trace.py on the reference (--exclude the type boxes, --dark for dark lines on light paper, --blobs for knots), set the pen to the printed width (compare's strokes width), recolour the stock. By eye: a near facsimile in its line work (borrowed geometry, recorded as source); the type is Arial; the board's grain is a little more regular than the real pebble.",
+    "verified": "2026-11-08",
+    "rounds": 6,
+    "eye": 88,
+    "derivedFrom": null,
+    "source": ["reference: the centre lines of all 37 tiles, traced by trace.py into tiles.path", "reference: the coverage of 264 thick knots as blobs.png"],
+    "capture": { "frames": "0" },
+    "metrics": { "overall": 0.967, "ink": 0.987, "cover": 0.98, "detail": 0.983, "scale": 0.993, "radial": 0.997, "layout": 0.991, "palette": 0.961, "fg": 0.983, "edges": 0.957, "orientation": 0.985, "colour": 0.925, "strokes": 0.978, "grain": 0.997, "region": 0.935 }
+  }
+}

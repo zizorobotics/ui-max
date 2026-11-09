@@ -1,0 +1,23 @@
+{
+  "name": "raymarch-example",
+  "note": "system/raymarch's example: thin folded walls on a triangular lattice rising into mounds from a noise field alone (walls.wgsl with placed 0), under a low sun from the back right. The same scene as sketches/particle-matter/1965622-folded-walls, without the clusters read off its reference.",
+  "width": 480, "height": 360, "fps": 1, "loop": 1, "seed": 3,
+  "background": [0.6, 0.62, 0.66],
+  "plugins": ["system/raymarch"],
+  "camera": { "fov": 35, "keys": [{ "t": 0, "position": [0, 30, 25], "target": [0, 0, 0], "fov": 35 }, { "t": 1, "position": [0, 30, 25], "target": [0, 0, 0], "fov": 35 }] },
+  "systems": {
+    "walls": {
+      "type": "raymarch",
+      "scene": "file:walls.wgsl",
+      "material": "file:walls-material.wgsl",
+      "params": { "cell": 1, "thick": 0.045, "base": 0.15, "turn": 0, "tall": 6, "crumple": 0.6, "fold": 0.5, "moundScale": 0.07,
+                  "moundLo": 0.08, "moundHi": 0.5, "moundPow": 1.2, "placed": 0, "noiseAmt": 1.4, "seed": 5,
+                  "wallAlbedo": 0.8, "floorAlbedo": 0.8, "picture": [480, 360] },
+      "sun": { "azimuth": 40, "elevation": 26, "intensity": 12, "softness": 14, "distance": 600 },
+      "ambient": [0.2, 0.21, 0.24],
+      "steps": 200, "maxDist": 400, "epsilon": 0.002, "aoDistance": 0.8, "shadowBias": 0.03, "stepScale": 0.9
+    }
+  },
+  "post": [["fxaa", {}]],
+  "display": { "tonemap": "aces", "exposure": 1 }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "arena-5328999",
+  "lane": "toner-grit",
+  "bot": "toner-grit-1",
+  "piece": "sketches/xerox-print/5328999-stretched-plant",
+  "label": "the red is two dyes: a colour copy solved back into cyan, magenta and yellow dye plates, each pass grained on its own (effect/dye-grain) and laid as Beer-Lambert ink, so the thin magenta stays rose pink",
+  "predicted": { "verdict": "close", "expected": 62 },
+  "reached": {
+    "by_eye": 90,
+    "by_eye_note": "a near facsimile at full size, on borrowed content: the plates are the reference's own (see source); what the score proves is the re-laying process (three dye passes, per-pass grain, Beer-Lambert inks). Visible misses: the dense reds a shade cooler than the reference's orange-red, the grain a little more even, the signature left out on purpose",
+    "compare": { "overall": 0.944, "region": 0.903, "ink": 0.988, "cover": 0.971, "detail": 0.882, "scale": 0.956, "radial": 0.998, "layout": 0.999, "palette": 0.964, "fg": 0.923, "edges": 0.939, "orientation": 0.989, "colour": 0.925, "grain": 0.93 }
+  },
+  "rounds": 9,
+  "minutes": 32,
+  "searches": [
+    { "q": "list --vibe \"toner & grit\"", "found": ["passes/collage", "passes/copyGeneration", "passes/toner", "passes/misregister", "passes/xerox", "systems/finish", "templates/telescope-copy", "templates/telescope-riso", "templates/toner-mailer"], "verdict": "the copier atoms; templates are one-ink zines" },
+    { "q": "colour copier print red cyan inks plant repeated along a diagonal", "found": ["passes/collage", "templates/chemigram-run", "passes/copyGeneration", "templates/telescope-copy", "templates/strand-ring"], "verdict": "chemigram-run's three dye layers through paper was the right colour model; no colour-copier template" },
+    { "q": "object slid between colour passes misregistered plates multiply overlap black", "found": ["passes/misregister", "passes/blur", "passes/grade", "systems/shape", "templates/chemigram-run", "templates/disc-bites"], "verdict": "misregister shifts whole plates; nothing lays plates of different content" },
+    { "q": "collage layer ink misregister per layer", "found": ["passes/collage", "passes/misregister", "passes/paper", "passes/toner"], "verdict": "collage layers take ink and tone each; used in rounds 1-3 as finish systems instead" },
+    { "q": "traced silhouette leaves line art trace", "found": ["generators/line", "systems/image", "templates/possessed", "templates/hundred-patterns"], "verdict": "no region tracer; the reference policy's plates replaced the trace" },
+    { "q": "grain per ink dye density mottle each plate", "found": ["passes/paper", "patterns/grain", "passes/copyGeneration", "passes/toner", "templates/chemigram-run"], "verdict": "paper's dry thins tints and shares one tooth; the rest are area models: the plugin effect/dye-grain" },
+    { "q": "dye transfer uneven take-up speckle thin dye", "found": ["passes/paper", "fields/advect", "templates/palm-riso", "passes/copyGeneration"], "verdict": "nothing grains a dye density per pass" },
+    { "q": "paper inks density dry tooth", "found": ["passes/paper", "passes/stipple", "passes/xerox", "passes/toner"], "verdict": "paper lays the inks (used); its tooth is not per pass" }
+  ],
+  "reused": ["passes/paper (inks as Beer-Lambert dyes, edge + bed for the table)", "systems/shader (routing the plates)", "systems/image + systems/finish + passes/copyGeneration (rounds 1-4)", "templates/chemigram-run (its idea: a colour print is three dye layers solved from sampled points)", "passes/blur"],
+  "made": { "templates": ["stretched-plant-dyes"], "plugins": ["effect/dye-grain"] },
+  "source": [
+    "reference: its own cyan, magenta and yellow dye densities, solved per pixel from the scan in log space (measure/separate_cmy.py), cleared outside the sheet, softened 0.6 px (measure/masters.py dye)",
+    "not taken: the artist's pencil signature (its grey, equal in all three dyes, removed in its box)"
+  ],
+  "gaps": [
+    { "tag": "line-art-trace", "need": "the sprig drawn once and repeated by the passes as process (what the researcher planned); here the plates carry it as content", "points": 0 },
+    { "tag": "colour-plate-solve", "need": "a tool that solves a colour print into its ink densities (separate_cmy.py in the piece is that, hardcoded to this scan): would make every colour-copier, riso and chemigram reference a re-laying job", "points": 4 }
+  ],
+  "what_helped": "Splitting the scan into ink plates first (a 3x3 log-space solve) told the story at once: each pass printed the same sprig and threads somewhere else. Then compare's colour and detail numbers drove the model: area vs density (0.687 -> 0.912), then the hue of the tints said the inks were magenta + yellow, not red, and a dye print (0.84 -> 0.94 with grain).",
+  "what_misled": "The lane file's inks (red ~#e8262a, cyan ~#2a9ad6) and the trace's 'no grain' hint: the red is two dyes and the ground is grainy. copyGeneration (a toner) is the vibe's first tool but the wrong physics for a dye-transfer copier: its solid specks mixed with white cannot make a rose tint. The researcher's toner & grit framing hid that this print belongs with chemigram-run (colour bloom).",
+  "notes": "Rounds: 1 red/cyan/black plates as Beer-Lambert density through copyGeneration (0.687: ground far too light); 2 the same as area coverage, half size (0.845); 3 full size, finer screen (0.912); 4 CMY plates through copyGeneration (0.889); 5 CMY dyes through paper, dry 0.5 (0.840); 6 + inline per-pass grain (0.923); 7 lighter master blur (0.942); 8 the grain as effect/dye-grain (0.942); 9 the signature's grey taken out (0.944). The time box ran 17 minutes of loop plus 15 for the plugin. The research's 'close, 62' assumed a stand-in sprig; with the plates the composition is the reference's."
+}

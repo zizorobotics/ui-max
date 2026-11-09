@@ -1,0 +1,961 @@
+{
+ "size": [
+  720,
+  576
+ ],
+ "frames": 306,
+ "fps_est": 25.0,
+ "loop_est": null,
+ "onebit": false,
+ "dark_background": false,
+ "foreground_share": 0.4269,
+ "luma": {
+  "mean": 0.5804,
+  "std": 0.4322
+ },
+ "palette": [
+  {
+   "hex": "#ffffff",
+   "share": 0.415
+  },
+  {
+   "hex": "#1d1d1d",
+   "share": 0.218
+  },
+  {
+   "hex": "#474747",
+   "share": 0.158
+  },
+  {
+   "hex": "#676767",
+   "share": 0.15
+  },
+  {
+   "hex": "#aaaaaa",
+   "share": 0.06
+  }
+ ],
+ "detail": 0.4037,
+ "spectrum": {
+  "scale": 0.397,
+  "grain": 0.4188
+ },
+ "centroid": [
+  374.7,
+  286.2
+ ],
+ "radial": {
+  "profile": [
+   0.8178,
+   0.6759,
+   0.7376,
+   0.782,
+   0.7435,
+   0.6757,
+   0.589,
+   0.5777,
+   0.563,
+   0.4261,
+   0.1958,
+   0.084,
+   0.0077,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "arms_by_ring": [
+   1,
+   1,
+   1,
+   1,
+   3,
+   2,
+   1,
+   2,
+   2,
+   2,
+   1,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "blobs": {
+  "count": 6269,
+  "size_median": 1.0,
+  "size_p90": 5.0,
+  "single_pixel_share": 0.677
+ },
+ "motion": [
+  {
+   "dx": 0,
+   "dy": 3,
+   "rot_deg": 0.02,
+   "change": 0.1723
+  },
+  {
+   "dx": 0,
+   "dy": 2,
+   "rot_deg": 0.01,
+   "change": 0.1615
+  },
+  {
+   "dx": 0,
+   "dy": 3,
+   "rot_deg": 0.0,
+   "change": 0.1708
+  },
+  {
+   "dx": 0,
+   "dy": 2,
+   "rot_deg": 0.01,
+   "change": 0.1584
+  },
+  {
+   "dx": 0,
+   "dy": 3,
+   "rot_deg": 0.02,
+   "change": 0.1649
+  },
+  {
+   "dx": 0,
+   "dy": 2,
+   "rot_deg": -0.0,
+   "change": 0.1436
+  },
+  {
+   "dx": 0,
+   "dy": 3,
+   "rot_deg": 0.0,
+   "change": 0.1479
+  },
+  {
+   "dx": 0,
+   "dy": 3,
+   "rot_deg": -0.0,
+   "change": 0.1406
+  },
+  {
+   "dx": 0,
+   "dy": 2,
+   "rot_deg": -0.01,
+   "change": 0.1278
+  },
+  {
+   "dx": 0,
+   "dy": 3,
+   "rot_deg": -0.0,
+   "change": 0.1353
+  },
+  {
+   "dx": 0,
+   "dy": 2,
+   "rot_deg": -0.01,
+   "change": 0.1209
+  },
+  {
+   "dx": 0,
+   "dy": 3,
+   "rot_deg": -0.0,
+   "change": 0.1287
+  },
+  {
+   "dx": 0,
+   "dy": 2,
+   "rot_deg": -0.01,
+   "change": 0.1176
+  },
+  {
+   "dx": 0,
+   "dy": 3,
+   "rot_deg": -0.01,
+   "change": 0.125
+  },
+  {
+   "dx": 0,
+   "dy": 2,
+   "rot_deg": -0.01,
+   "change": 0.1113
+  },
+  {
+   "dx": 0,
+   "dy": 3,
+   "rot_deg": -0.01,
+   "change": 0.1181
+  },
+  {
+   "dx": 0,
+   "dy": 3,
+   "rot_deg": -0.02,
+   "change": 0.1074
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.02,
+   "change": 0.0964
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.02,
+   "change": 0.102
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.03,
+   "change": 0.0907
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.02,
+   "change": 0.0967
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.02,
+   "change": 0.0874
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.02,
+   "change": 0.0919
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.01,
+   "change": 0.0887
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.02,
+   "change": 0.0784
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.02,
+   "change": 0.0785
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.02,
+   "change": 0.0696
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.02,
+   "change": 0.0725
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.03,
+   "change": 0.0628
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.02,
+   "change": 0.0633
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.02,
+   "change": 0.057
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.02,
+   "change": 0.0567
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.01,
+   "change": 0.0501
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.02,
+   "change": 0.0444
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.02,
+   "change": 0.0442
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.02,
+   "change": 0.0405
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.02,
+   "change": 0.0425
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.02,
+   "change": 0.0399
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.02,
+   "change": 0.0406
+  }
+ ],
+ "motion_summary": {
+  "rot_deg_median": -0.02,
+  "dx_median": 0.0,
+  "dy_median": 0.0,
+  "change_mean": 0.0986,
+  "change": 0.0986,
+  "rot_deg_per_frame": -0.01,
+  "rot_consistency": 0.0,
+  "shift_px_per_frame": [
+   0.0,
+   0.0
+  ],
+  "shift_consistency": 0.0,
+  "lag2_ratio": 1.07,
+  "pulse_amp": 0.0,
+  "pulse_smooth": 0.14,
+  "pulse_reversals": 0,
+  "breathe": 0.19,
+  "flow_px": 0.78,
+  "frame_step": 2.56
+ },
+ "edges": {
+  "hardness": 0.97,
+  "hist": [
+   0.008,
+   0.036,
+   0.073,
+   0.121,
+   0.763
+  ],
+  "width_px": 0.88,
+  "width_p90": 3.51,
+  "blur_px": 0.14,
+  "contrast": 0.992,
+  "edge_share": 0.177,
+  "samples": 2457,
+  "soft_share": 0.044,
+  "ramp_share": 0.017
+ },
+ "orientation": {
+  "rose": [
+   0.0212,
+   0.0199,
+   0.0166,
+   0.0163,
+   0.0142,
+   0.0137,
+   0.0144,
+   0.0161,
+   0.0156,
+   0.0183,
+   0.021,
+   0.025,
+   0.0308,
+   0.043,
+   0.0515,
+   0.0601,
+   0.0667,
+   0.0739,
+   0.0634,
+   0.0607,
+   0.0547,
+   0.0484,
+   0.0387,
+   0.03,
+   0.0224,
+   0.0176,
+   0.0146,
+   0.0132,
+   0.0119,
+   0.0118,
+   0.0124,
+   0.0113,
+   0.0114,
+   0.0115,
+   0.0128,
+   0.015
+  ],
+  "bin_deg": 5,
+  "dominant": [
+   {
+    "angle": 85.0,
+    "share": 0.325
+   }
+  ],
+  "angle": 85.0,
+  "coherence": 0.399,
+  "linearity": 0.403,
+  "parallel": 0.404,
+  "radial": 0.0,
+  "tangential": 0.091,
+  "spiral": 0.005,
+  "centre": [
+   374.7,
+   286.2
+  ],
+  "centre_from": "foreground"
+ },
+ "palette_stats": {
+  "count": 3,
+  "label": "monochrome",
+  "colours": [
+   {
+    "hex": "#ffffff",
+    "share": 0.573,
+    "L": 1.0,
+    "C": 0.0
+   },
+   {
+    "hex": "#000000",
+    "share": 0.392,
+    "L": 0.0,
+    "C": 0.0
+   },
+   {
+    "hex": "#333333",
+    "share": 0.036,
+    "L": 0.321,
+    "C": 0.0
+   }
+  ],
+  "ends": null,
+  "two_tone": 0.964,
+  "exact_colours": 3,
+  "chroma_mean": 0.0,
+  "chroma_median": 0.0,
+  "chroma_p95": 0.0,
+  "colourfulness": 0.0,
+  "flatness": 1.0,
+  "lightness": {
+   "mean": 0.584,
+   "p5": 0.0,
+   "p95": 1.0
+  }
+ },
+ "strokes": {
+  "line_likeness": 0.0,
+  "ink_share": 0.4269,
+  "polarity": "dark on light",
+  "dots": 1194,
+  "shading": 0.363,
+  "levels": [
+   1.0,
+   0.0
+  ],
+  "length": 55112.0,
+  "density": 132.89,
+  "endpoints": 1836,
+  "junctions": 4716,
+  "strokes": 2835,
+  "width": {
+   "median": 9.36,
+   "p10": 1.89,
+   "p90": 15.44
+  },
+  "width_var": 1.45,
+  "curvature": {
+   "turn_deg_per_px": 0.66,
+   "turn_p90": 2.74,
+   "straight_share": 0.47,
+   "wobble": 1.24
+  },
+  "elongation": 2.98,
+  "aspect": 6.4,
+  "samples": 3402
+ },
+ "grain": {
+  "amplitude": 0.0,
+  "size_px": 1.0,
+  "flat_share": 0.4
+ },
+ "pixel_grid": {
+  "size": 1,
+  "phase": null,
+  "share": 0.252,
+  "score": 0.003,
+  "regions": []
+ },
+ "screen": null,
+ "gradient_stops": [
+  [
+   0.0,
+   "#000000"
+  ],
+  [
+   0.2,
+   "#333333"
+  ],
+  [
+   1.0,
+   "#ffffff"
+  ]
+ ],
+ "convergence": null,
+ "staves": {
+  "count": 22,
+  "spacing": 2.03,
+  "drift": 0.0,
+  "systems": [
+   {
+    "rect": [
+     458.5,
+     18.77,
+     31.0,
+     8.1
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.03,
+    "bars": [],
+    "tops": [
+     18.77
+    ],
+    "pitch_err": 0.0,
+    "drift": -0.62,
+    "ink": 1.0
+   },
+   {
+    "rect": [
+     358.5,
+     35.82,
+     115.0,
+     8.1
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.03,
+    "bars": [],
+    "tops": [
+     35.82
+    ],
+    "pitch_err": 0.0,
+    "drift": -2.05,
+    "ink": 1.0
+   },
+   {
+    "rect": [
+     308.5,
+     56.33,
+     156.0,
+     7.78
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 1.94,
+    "bars": [],
+    "tops": [
+     56.33
+    ],
+    "pitch_err": 0.0,
+    "drift": 1.35,
+    "ink": 1.0
+   },
+   {
+    "rect": [
+     269.5,
+     70.98,
+     184.0,
+     8.1
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.03,
+    "bars": [],
+    "tops": [
+     70.98
+    ],
+    "pitch_err": 0.0,
+    "drift": 1.14,
+    "ink": 1.0
+   },
+   {
+    "rect": [
+     494.5,
+     88.5,
+     75.0,
+     11.9
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.98,
+    "bars": [],
+    "tops": [
+     88.5
+    ],
+    "pitch_err": 0.0,
+    "drift": 0.0,
+    "ink": 1.0
+   },
+   {
+    "rect": [
+     396.5,
+     91.24,
+     60.0,
+     11.9
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.98,
+    "bars": [],
+    "tops": [
+     91.24
+    ],
+    "pitch_err": 0.0,
+    "drift": 0.54,
+    "ink": 1.0
+   },
+   {
+    "rect": [
+     90.5,
+     112.23,
+     230.0,
+     8.1
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.03,
+    "bars": [],
+    "tops": [
+     112.23
+    ],
+    "pitch_err": 0.0,
+    "drift": -0.56,
+    "ink": 1.0
+   },
+   {
+    "rect": [
+     305.5,
+     113.38,
+     169.0,
+     10.3
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.57,
+    "bars": [],
+    "tops": [
+     113.38
+    ],
+    "pitch_err": 0.0,
+    "drift": 1.59,
+    "ink": 1.0
+   },
+   {
+    "rect": [
+     495.5,
+     115.5,
+     79.0,
+     8.1
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.03,
+    "bars": [],
+    "tops": [
+     115.5
+    ],
+    "pitch_err": 0.0,
+    "drift": -0.0,
+    "ink": 1.0
+   },
+   {
+    "rect": [
+     267.5,
+     135.62,
+     74.0,
+     7.78
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 1.94,
+    "bars": [],
+    "tops": [
+     135.62
+    ],
+    "pitch_err": 0.0,
+    "drift": -0.72,
+    "ink": 1.0
+   },
+   {
+    "rect": [
+     409.5,
+     138.62,
+     93.0,
+     8.1
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.03,
+    "bars": [],
+    "tops": [
+     138.62
+    ],
+    "pitch_err": 0.0,
+    "drift": -1.1,
+    "ink": 1.0
+   },
+   {
+    "rect": [
+     369.5,
+     153.12,
+     105.0,
+     8.1
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.03,
+    "bars": [],
+    "tops": [
+     153.12
+    ],
+    "pitch_err": 0.0,
+    "drift": 2.07,
+    "ink": 1.0
+   },
+   {
+    "rect": [
+     415.5,
+     165.83,
+     166.0,
+     8.1
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.03,
+    "bars": [],
+    "tops": [
+     165.83
+    ],
+    "pitch_err": 0.0,
+    "drift": -0.06,
+    "ink": 1.0
+   },
+   {
+    "rect": [
+     317.5,
+     180.76,
+     156.0,
+     8.26
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.07,
+    "bars": [],
+    "tops": [
+     180.76
+    ],
+    "pitch_err": 0.0,
+    "drift": -0.59,
+    "ink": 1.0
+   },
+   {
+    "rect": [
+     49.5,
+     197.24,
+     202.0,
+     9.9
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.48,
+    "bars": [],
+    "tops": [
+     197.24
+    ],
+    "pitch_err": 0.0,
+    "drift": -0.58,
+    "ink": 1.0
+   },
+   {
+    "rect": [
+     189.5,
+     226.5,
+     61.0,
+     8.1
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.03,
+    "bars": [],
+    "tops": [
+     226.5
+    ],
+    "pitch_err": 0.0,
+    "drift": -0.0,
+    "ink": 0.9
+   },
+   {
+    "rect": [
+     321.5,
+     240.24,
+     231.0,
+     8.1
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.03,
+    "bars": [
+     336.5
+    ],
+    "tops": [
+     240.24
+    ],
+    "pitch_err": 0.0,
+    "drift": 0.36,
+    "ink": 1.0
+   },
+   {
+    "rect": [
+     157.5,
+     267.89,
+     155.0,
+     7.94
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 1.98,
+    "bars": [],
+    "tops": [
+     267.89
+    ],
+    "pitch_err": 0.0,
+    "drift": 0.89,
+    "ink": 1.0
+   },
+   {
+    "rect": [
+     305.5,
+     279.81,
+     189.0,
+     8.26
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.07,
+    "bars": [],
+    "tops": [
+     279.81
+    ],
+    "pitch_err": 0.0,
+    "drift": -1.64,
+    "ink": 0.4
+   },
+   {
+    "rect": [
+     321.5,
+     299.0,
+     158.0,
+     8.1
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.03,
+    "bars": [],
+    "tops": [
+     299.0
+    ],
+    "pitch_err": 0.0,
+    "drift": 1.04,
+    "ink": 0.5
+   },
+   {
+    "rect": [
+     503.5,
+     347.5,
+     23.0,
+     8.1
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 2.03,
+    "bars": [],
+    "tops": [
+     347.5
+    ],
+    "pitch_err": 0.0,
+    "drift": -0.0,
+    "ink": 1.0
+   },
+   {
+    "rect": [
+     97.5,
+     458.0,
+     23.0,
+     7.78
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 1.94,
+    "bars": [],
+    "tops": [
+     458.0
+    ],
+    "pitch_err": 0.0,
+    "drift": 0.0,
+    "ink": 0.4
+   }
+  ]
+ },
+ "motion_type": "flicker",
+ "hints": [
+  "strong high-frequency energy: grain / dither / stipple (post.silver, post.dither)",
+  "hard edges (0.97, 10\u201390 % over 0.9 px): threshold or onebit, no bloom or blur",
+  "22 five-line staves in 22 systems, 2.03 px between lines: one strokes generator per system, {\"shape\": \"staff\", \"rect\", \"staves\", \"spacing\", \"bars\"} from staves.systems (\"notes\" takes the same keys, \"staff\": true draws the staff too); the first: rect [458.5, 18.77, 31.0, 8.1], staves 1, bars []",
+  "two tones (#ffffff / #000000, 96%) plus edge blends: draw two-tone and keep the anti-aliasing (threshold with soft > 0, not onebit)",
+  "indexed palette: 3 exact colours: quantize to them (no gradients between)",
+  "motion: flicker (frames do not follow on): re-seed per frame, glitch, frame noise"
+ ],
+ "vibe_guess": {
+  "top": [
+   [
+    "1-bit & stipple",
+    1.0
+   ],
+   [
+    "toner & grit",
+    0.56
+   ],
+   [
+    "flat editorial",
+    0.4
+   ]
+  ],
+  "confidence": "high",
+  "basis": [
+   "two_tone 0.964",
+   "print_screen 0",
+   "specks 151",
+   "grain 0.419"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ },
+ "id": "arena-2034792",
+ "family": "dither-1bit",
+ "role": false
+}

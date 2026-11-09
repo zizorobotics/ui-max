@@ -1,0 +1,867 @@
+{
+ "name": "tipped-letters",
+ "label": "every traced face its own text3d tipped about itself (the depth-centred pivot taken back), cream and teal ranges laid down by effect/ramp-dither",
+ "source": [
+  "reference: the letters' face silhouettes thresholded from the picture's six cream, pink and white entries (faces.png, split into six masks by measure/split.py)",
+  "measured: the walls' height above the faces, which walls each letter shows (its lean), the 16-colour palette as a face ramp and a wall ramp, the 2 px art grid; the M. signature is pen strokes"
+ ],
+ "width": 724,
+ "height": 566,
+ "fps": 1,
+ "loop": 0,
+ "seed": 32412051,
+ "background": "#000000",
+ "plugins": [
+  "effect/ramp-dither"
+ ],
+ "images": {
+  "l0": "tipped-letters/letter0.png",
+  "l1": "tipped-letters/letter1.png",
+  "l2": "tipped-letters/letter2.png",
+  "l3": "tipped-letters/letter3.png",
+  "l4": "tipped-letters/letter4.png",
+  "l5": "tipped-letters/letter5.png"
+ },
+ "camera": {
+  "fov": 10,
+  "keys": [
+   {
+    "t": 0,
+    "position": [
+     0,
+     0,
+     11.43
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "systems": {
+  "letter-S": {
+   "type": "text3d",
+   "mask": "@l0",
+   "channel": "luma",
+   "smooth": 5,
+   "size": 0.54417,
+   "position": [
+    -1.07799,
+    -0.04927,
+    0
+   ],
+   "rotate": [
+    24,
+    6,
+    0
+   ],
+   "scale": [
+    1.0055,
+    1.0946,
+    1
+   ],
+   "depth": 0.14,
+   "bevel": 0.009,
+   "grow": 0,
+   "bevelShape": "round",
+   "material": {
+    "albedo": [
+     1,
+     0.93,
+     0.84
+    ],
+    "metallic": 0,
+    "roughness": 0.6
+   },
+   "side": {
+    "albedo": "#3f6b62",
+    "metallic": 0.6,
+    "roughness": 0.3
+   },
+   "env": {
+    "preset": "black",
+    "stops": [
+     [
+      -90,
+      "#0c2926"
+     ],
+     [
+      -20,
+      "#1d4b46"
+     ],
+     [
+      -4,
+      "#21574d"
+     ],
+     [
+      0,
+      "#43635e"
+     ],
+     [
+      6,
+      "#8f9e9b"
+     ],
+     [
+      14,
+      "#c7b9c5"
+     ],
+     [
+      28,
+      "#8f9e9b"
+     ],
+     [
+      90,
+      "#69746d"
+     ]
+    ]
+   },
+   "lights": [
+    {
+     "pos": [
+      0,
+      0.15,
+      1.1
+     ],
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "intensity": 2.6,
+     "radius": 0.3
+    },
+    {
+     "pos": [
+      -1.5,
+      3,
+      1.5
+     ],
+     "color": [
+      0.85,
+      1,
+      0.95
+     ],
+     "intensity": 20,
+     "radius": 0.4
+    }
+   ],
+   "ambient": [
+    0.34,
+    0.12,
+    0.12
+   ],
+   "reflections": 1,
+   "shadows": "none",
+   "ao": false,
+   "background": "transparent"
+  },
+  "letter-Co": {
+   "type": "text3d",
+   "mask": "@l1",
+   "channel": "luma",
+   "smooth": 5,
+   "size": 0.9258,
+   "position": [
+    -0.58523,
+    -0.01393,
+    0
+   ],
+   "rotate": [
+    24,
+    -4,
+    0
+   ],
+   "scale": [
+    1.0024,
+    1.0946,
+    1
+   ],
+   "depth": 0.14,
+   "bevel": 0.009,
+   "grow": 0,
+   "bevelShape": "round",
+   "material": {
+    "albedo": [
+     1,
+     0.93,
+     0.84
+    ],
+    "metallic": 0,
+    "roughness": 0.6
+   },
+   "side": {
+    "albedo": "#3f6b62",
+    "metallic": 0.6,
+    "roughness": 0.3
+   },
+   "env": {
+    "preset": "black",
+    "stops": [
+     [
+      -90,
+      "#0c2926"
+     ],
+     [
+      -20,
+      "#1d4b46"
+     ],
+     [
+      -4,
+      "#21574d"
+     ],
+     [
+      0,
+      "#43635e"
+     ],
+     [
+      6,
+      "#8f9e9b"
+     ],
+     [
+      14,
+      "#c7b9c5"
+     ],
+     [
+      28,
+      "#8f9e9b"
+     ],
+     [
+      90,
+      "#69746d"
+     ]
+    ]
+   },
+   "lights": [
+    {
+     "pos": [
+      0,
+      0.15,
+      1.1
+     ],
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "intensity": 2.6,
+     "radius": 0.3
+    },
+    {
+     "pos": [
+      -1.5,
+      3,
+      1.5
+     ],
+     "color": [
+      0.85,
+      1,
+      0.95
+     ],
+     "intensity": 20,
+     "radius": 0.4
+    }
+   ],
+   "ambient": [
+    0.34,
+    0.12,
+    0.12
+   ],
+   "reflections": 1,
+   "shadows": "none",
+   "ao": false,
+   "background": "transparent"
+  },
+  "letter-O": {
+   "type": "text3d",
+   "mask": "@l2",
+   "channel": "luma",
+   "smooth": 5,
+   "size": 0.56537,
+   "position": [
+    0.00427,
+    -0.09025,
+    0
+   ],
+   "rotate": [
+    16,
+    14,
+    0
+   ],
+   "scale": [
+    1.0306,
+    1.0403,
+    1
+   ],
+   "depth": 0.14,
+   "bevel": 0.009,
+   "grow": 0,
+   "bevelShape": "round",
+   "material": {
+    "albedo": [
+     1,
+     0.93,
+     0.84
+    ],
+    "metallic": 0,
+    "roughness": 0.6
+   },
+   "side": {
+    "albedo": "#3f6b62",
+    "metallic": 0.6,
+    "roughness": 0.3
+   },
+   "env": {
+    "preset": "black",
+    "stops": [
+     [
+      -90,
+      "#0c2926"
+     ],
+     [
+      -20,
+      "#1d4b46"
+     ],
+     [
+      -4,
+      "#21574d"
+     ],
+     [
+      0,
+      "#43635e"
+     ],
+     [
+      6,
+      "#8f9e9b"
+     ],
+     [
+      14,
+      "#c7b9c5"
+     ],
+     [
+      28,
+      "#8f9e9b"
+     ],
+     [
+      90,
+      "#69746d"
+     ]
+    ]
+   },
+   "lights": [
+    {
+     "pos": [
+      0,
+      0.15,
+      1.1
+     ],
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "intensity": 2.6,
+     "radius": 0.3
+    },
+    {
+     "pos": [
+      -1.5,
+      3,
+      1.5
+     ],
+     "color": [
+      0.85,
+      1,
+      0.95
+     ],
+     "intensity": 20,
+     "radius": 0.4
+    }
+   ],
+   "ambient": [
+    0.34,
+    0.12,
+    0.12
+   ],
+   "reflections": 1,
+   "shadows": "none",
+   "ao": false,
+   "background": "transparent"
+  },
+  "letter-P": {
+   "type": "text3d",
+   "mask": "@l3",
+   "channel": "luma",
+   "smooth": 5,
+   "size": 0.50177,
+   "position": [
+    0.4373,
+    -0.0856,
+    0
+   ],
+   "rotate": [
+    20,
+    -8,
+    0
+   ],
+   "scale": [
+    1.0098,
+    1.0642,
+    1
+   ],
+   "depth": 0.14,
+   "bevel": 0.009,
+   "grow": 0,
+   "bevelShape": "round",
+   "material": {
+    "albedo": [
+     1,
+     0.93,
+     0.84
+    ],
+    "metallic": 0,
+    "roughness": 0.6
+   },
+   "side": {
+    "albedo": "#3f6b62",
+    "metallic": 0.6,
+    "roughness": 0.3
+   },
+   "env": {
+    "preset": "black",
+    "stops": [
+     [
+      -90,
+      "#0c2926"
+     ],
+     [
+      -20,
+      "#1d4b46"
+     ],
+     [
+      -4,
+      "#21574d"
+     ],
+     [
+      0,
+      "#43635e"
+     ],
+     [
+      6,
+      "#8f9e9b"
+     ],
+     [
+      14,
+      "#c7b9c5"
+     ],
+     [
+      28,
+      "#8f9e9b"
+     ],
+     [
+      90,
+      "#69746d"
+     ]
+    ]
+   },
+   "lights": [
+    {
+     "pos": [
+      0,
+      0.15,
+      1.1
+     ],
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "intensity": 2.6,
+     "radius": 0.3
+    },
+    {
+     "pos": [
+      -1.5,
+      3,
+      1.5
+     ],
+     "color": [
+      0.85,
+      1,
+      0.95
+     ],
+     "intensity": 20,
+     "radius": 0.4
+    }
+   ],
+   "ambient": [
+    0.34,
+    0.12,
+    0.12
+   ],
+   "reflections": 1,
+   "shadows": "none",
+   "ao": false,
+   "background": "transparent"
+  },
+  "letter-E": {
+   "type": "text3d",
+   "mask": "@l4",
+   "channel": "luma",
+   "smooth": 5,
+   "size": 0.50883,
+   "position": [
+    0.71159,
+    -0.08107,
+    0
+   ],
+   "rotate": [
+    24,
+    -4,
+    0
+   ],
+   "scale": [
+    1.0024,
+    1.0946,
+    1
+   ],
+   "depth": 0.14,
+   "bevel": 0.009,
+   "grow": 0,
+   "bevelShape": "round",
+   "material": {
+    "albedo": [
+     1,
+     0.93,
+     0.84
+    ],
+    "metallic": 0,
+    "roughness": 0.6
+   },
+   "side": {
+    "albedo": "#3f6b62",
+    "metallic": 0.6,
+    "roughness": 0.3
+   },
+   "env": {
+    "preset": "black",
+    "stops": [
+     [
+      -90,
+      "#0c2926"
+     ],
+     [
+      -20,
+      "#1d4b46"
+     ],
+     [
+      -4,
+      "#21574d"
+     ],
+     [
+      0,
+      "#43635e"
+     ],
+     [
+      6,
+      "#8f9e9b"
+     ],
+     [
+      14,
+      "#c7b9c5"
+     ],
+     [
+      28,
+      "#8f9e9b"
+     ],
+     [
+      90,
+      "#69746d"
+     ]
+    ]
+   },
+   "lights": [
+    {
+     "pos": [
+      0,
+      0.15,
+      1.1
+     ],
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "intensity": 2.6,
+     "radius": 0.3
+    },
+    {
+     "pos": [
+      -1.5,
+      3,
+      1.5
+     ],
+     "color": [
+      0.85,
+      1,
+      0.95
+     ],
+     "intensity": 20,
+     "radius": 0.4
+    }
+   ],
+   "ambient": [
+    0.34,
+    0.12,
+    0.12
+   ],
+   "reflections": 1,
+   "shadows": "none",
+   "ao": false,
+   "background": "transparent"
+  },
+  "letter-X": {
+   "type": "text3d",
+   "mask": "@l5",
+   "channel": "luma",
+   "smooth": 5,
+   "size": 0.5159,
+   "position": [
+    1.07815,
+    -0.09652,
+    0
+   ],
+   "rotate": [
+    26,
+    -12,
+    0
+   ],
+   "scale": [
+    1.0223,
+    1.1126,
+    1
+   ],
+   "depth": 0.14,
+   "bevel": 0.009,
+   "grow": 0,
+   "bevelShape": "round",
+   "material": {
+    "albedo": [
+     1,
+     0.93,
+     0.84
+    ],
+    "metallic": 0,
+    "roughness": 0.6
+   },
+   "side": {
+    "albedo": "#3f6b62",
+    "metallic": 0.6,
+    "roughness": 0.3
+   },
+   "env": {
+    "preset": "black",
+    "stops": [
+     [
+      -90,
+      "#0c2926"
+     ],
+     [
+      -20,
+      "#1d4b46"
+     ],
+     [
+      -4,
+      "#21574d"
+     ],
+     [
+      0,
+      "#43635e"
+     ],
+     [
+      6,
+      "#8f9e9b"
+     ],
+     [
+      14,
+      "#c7b9c5"
+     ],
+     [
+      28,
+      "#8f9e9b"
+     ],
+     [
+      90,
+      "#69746d"
+     ]
+    ]
+   },
+   "lights": [
+    {
+     "pos": [
+      0,
+      0.15,
+      1.1
+     ],
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "intensity": 2.6,
+     "radius": 0.3
+    },
+    {
+     "pos": [
+      -1.5,
+      3,
+      1.5
+     ],
+     "color": [
+      0.85,
+      1,
+      0.95
+     ],
+     "intensity": 20,
+     "radius": 0.4
+    }
+   ],
+   "ambient": [
+    0.34,
+    0.12,
+    0.12
+   ],
+   "reflections": 1,
+   "shadows": "none",
+   "ao": false,
+   "background": "transparent"
+  },
+  "signature": {
+   "type": "strokes",
+   "color": "#f0f0f0",
+   "blend": "max",
+   "join": "round",
+   "cap": "round",
+   "width": 1.3,
+   "paths": [
+    [
+     [
+      692.5,
+      370
+     ],
+     [
+      695.5,
+      363
+     ],
+     [
+      697.5,
+      358.5
+     ],
+     [
+      699.5,
+      366
+     ],
+     [
+      701,
+      369
+     ],
+     [
+      703,
+      362
+     ],
+     [
+      705,
+      358.5
+     ],
+     [
+      706,
+      365
+     ],
+     [
+      707.5,
+      370.5
+     ]
+    ],
+    [
+     [
+      711,
+      369.5
+     ],
+     [
+      711.6,
+      370.2
+     ]
+    ]
+   ]
+  }
+ },
+ "post": [
+  [
+   "rampDither",
+   {
+    "ramps": [
+     [
+      "#d5acac",
+      "#dcb7af",
+      "#e7c8b7",
+      "#f0d4b7",
+      "#e8e2cb",
+      "#f0f0f0"
+     ],
+     [
+      "#000000",
+      "#0c2926",
+      "#223a36",
+      "#1d4b46",
+      "#21574d",
+      "#43635e",
+      "#69746d",
+      "#7d8a82",
+      "#8f9e9b",
+      "#c7b9c5"
+     ]
+    ],
+    "dither": "bayer2",
+    "cell": 2
+   }
+  ]
+ ],
+ "display": {
+  "flat": true
+ },
+ "recipe": {
+  "family": "chrome-logo",
+  "vibe": [
+   "chrome & bevel",
+   "pixel craft"
+  ],
+  "origin": "bot-made",
+  "by": "chrome-bevel-1",
+  "reference": "arena-32412051",
+  "note": "An Amiga logo of extruded letters each tipped its own way (SCOOPEX: cream faces in a fine checker, teal walls, 16 colours on 2 px cells). The faces are traced from the picture (its six cream, pink and white entries) and split into one mask per letter, each cropped round its own centre so it turns about itself: one text3d per letter, tipped back 16-26 degrees so its top walls show and turned -12..14 degrees so the left or right walls show as the reference's do, scale taking back the foreshortening the tip adds (the traced face is already as the picture shows it). text3d turns about the middle of its depth, so a face tipped back by a drops by (depth/2) sin a: every position is moved back by that (8 px here). Faces: a rough cream, lit by a lamp in front of the middle of the word over a pink ambient, so the middle letters go white and the ends pink; walls: a teal metal reflecting an airbrushed studio (env stops from black teal to lilac at 14 degrees). effect/ramp-dither lays a face ramp (six creams) and a wall ramp (ten teals) on 2 px cells, so faces never dither into teal. By eye 66 with borrowed letterforms; the walls are straight extrusion bands, the original's hand-drawn tubes with highlights are not made. Next step: grow 0.5 (round 8's faces are 7-19 % thin).",
+  "verified": "2026-11-09",
+  "metrics": {
+   "overall": 0.861,
+   "ink": 0.886,
+   "cover": 0.794,
+   "detail": 0.959,
+   "scale": 0.723,
+   "radial": 0.998,
+   "layout": 0.986,
+   "palette": 0.842,
+   "fg": 0.768,
+   "edges": 0.727,
+   "orientation": 0.942,
+   "colour": 0.87,
+   "grain": 1,
+   "pixel": 1,
+   "region": 0.782
+  },
+  "rounds": 8,
+  "derivedFrom": "letters-possessed",
+  "capture": {
+   "frames": "0"
+  }
+ }
+}

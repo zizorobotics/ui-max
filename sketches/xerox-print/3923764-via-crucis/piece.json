@@ -1,0 +1,124 @@
+{
+ "name": "3923764-via-crucis",
+ "label": "a copy and its thread in one sheet: the traced stitch lines go through copyGeneration, the loose threads lie on top with their shadow",
+ "width": 1686,
+ "height": 2070,
+ "fps": 1,
+ "loop": 1,
+ "seed": 7,
+ "plugins": ["effect/scan-grain"],
+ "background": [1, 1, 1],
+ "source": [
+  "reference: the white line work of the copy's dark field, traced to centre lines by tools/trace.py (measure/prep.py, measure/split.py): short and dotted chains as the printed stitches (stitches.path), long smooth bright chains as the loose threads (threads.path)"
+ ],
+ "notes": "Maria Lai, Via Crucis di Ulassai (1981): thread on a photocopy on card. The copy is a process: a master (the drawing's tones: a light margin band, a dark field with the lighter washes the copier saw, the printed zigzags and the traced stitch lines in white) run through one copyGeneration, pasted on the card. The card is paper (tone measured, coarse fibre) with the scanner's white bed as an opaque ink at its left and top edges. The real thread lies on top: two beige satin rows and a grey zigzag as shape outlines with zigzag edges, the traced loose threads as strokes with an offset shadow, the pencil date as a pen.",
+ "systems": {
+  "bedmask": {
+   "type": "shape",
+   "into": "bed",
+   "shapes": [
+    { "shape": "box", "rect": [-20, -20, 57, 2110], "fill": "#ffffff", "edge": { "wave": [37, 1.2] } },
+    { "shape": "box", "rect": [-20, -20, 1726, 60], "fill": "#ffffff", "edge": { "wave": [29, 1.6] } }
+   ]
+  },
+  "card": {
+   "type": "finish",
+   "src": "@bed",
+   "into": "photo",
+   "post": [["paper", { "tone": "#f4d29e", "ink": "#ffffff", "opaque": 1, "fibre": 2.6, "fibreScale": 4, "mottle": 0.8, "tooth": 3, "vignette": 0, "light": { "angle": 270, "amount": 0.27 }, "noise": 0.03, "seed": 5 }]]
+  },
+  "master": {
+   "type": "shape",
+   "into": "master",
+   "shapes": [
+    { "shape": "box", "rect": [158, 148, 1372, 1764], "fill": "#7a7a7a" },
+    { "shape": "box", "rect": [245, 212, 1215, 1603], "radius": 26, "fill": "#0a0a0a" },
+    { "shape": "capsule", "from": [300, 260], "to": [640, 590], "r": 120, "feather": 170, "fill": "#3e3e3e", "opacity": 0.85 },
+    { "shape": "ellipse", "at": [330, 560], "r": [90, 180], "feather": 120, "fill": "#383838", "opacity": 0.8 },
+    { "shape": "ellipse", "at": [1250, 420], "r": [180, 160], "feather": 140, "fill": "#383838", "opacity": 0.8 },
+    { "shape": "ellipse", "at": [1360, 1150], "r": [100, 220], "feather": 120, "fill": "#323232", "opacity": 0.8 },
+    { "shape": "capsule", "from": [765, 860], "to": [760, 1810], "r": 24, "feather": 26, "fill": "#363636", "opacity": 0.9 },
+    { "shape": "box", "rect": [252, 219, 1200, 1588], "stroke": "#f0f0f0", "strokeWidth": 2.6, "edge": { "zigzag": [22, 9] } },
+    { "shape": "box", "rect": [168, 157, 1352, 1746], "stroke": "#e2e2e2", "strokeWidth": 2.2, "edge": { "zigzag": [22, 9] } }
+   ]
+  },
+  "printed": {
+   "type": "strokes",
+   "into": "master",
+   "svg": ["file:stitches.path"],
+   "width": 2.8,
+   "color": "#c4c4c4",
+   "join": "round",
+   "cap": "round",
+   "blend": "max"
+  },
+  "copy": {
+   "type": "finish",
+   "src": "@master",
+   "into": "copied",
+   "post": [["copyGeneration", { "cell": 1.4, "screen": "random", "soften": [0.7, 1.0], "streaks": 0.15, "speckle": 0.08, "rough": 0.1, "uneven": 0.1, "grain": 0.04, "edge": 1, "exposure": 1, "contrast": 1, "ink": "#1d1d1d", "paper": "#d2cec8", "seed": 3 }], ["blur", { "radius": 0.6 }]]
+  },
+  "paste": {
+   "type": "image",
+   "src": "@copied",
+   "rect": [158, 148, 1372, 1764],
+   "crop": [158, 148, 1530, 1912],
+   "into": "photo"
+  },
+  "rows": {
+   "type": "shape",
+   "into": "photo",
+   "shapes": [
+    { "shape": "box", "rect": [146, 134, 1394, 1786], "stroke": "#97928b", "strokeWidth": 2, "edge": { "zigzag": [14, 7] } },
+    { "shape": "box", "rect": [152, 141, 1382, 1773], "stroke": "#d4c6a6", "strokeWidth": 12, "opacity": 0.9 },
+    { "shape": "box", "rect": [152, 141, 1382, 1773], "stroke": "#f1e8d2", "strokeWidth": 2.4, "edge": { "zigzag": [12, 8] } },
+    { "shape": "box", "rect": [239, 204, 1225, 1614], "stroke": "#d4c6a6", "strokeWidth": 12, "opacity": 0.9 },
+    { "shape": "box", "rect": [239, 204, 1225, 1614], "stroke": "#f1e8d2", "strokeWidth": 2.4, "edge": { "zigzag": [12, 8] } }
+   ]
+  },
+  "shadow": {
+   "type": "strokes",
+   "into": "photo",
+   "svg": ["file:threads.path"],
+   "each": { "offset": [1.6, 2.2] },
+   "width": 3.6,
+   "color": "#000000",
+   "opacity": 0.32,
+   "join": "round",
+   "cap": "round",
+   "blend": "alpha"
+  },
+  "threads": {
+   "type": "strokes",
+   "into": "photo",
+   "svg": ["file:threads.path"],
+   "width": 2.2,
+   "color": "#e2e0dc",
+   "join": "round",
+   "cap": "round",
+   "blend": "alpha"
+  },
+  "signature": {
+   "type": "strokes",
+   "into": "photo",
+   "color": "#7c7062",
+   "width": 1.6,
+   "opacity": 0.85,
+   "blend": "alpha",
+   "generate": [
+    { "shape": "text", "text": "Maria", "style": "hand", "box": [1433, 1960, 1530, 1992], "seed": 3 },
+    { "shape": "text", "text": "81", "style": "hand", "box": [1568, 1958, 1605, 1992], "seed": 5 }
+   ]
+  },
+  "soften": {
+   "type": "shader",
+   "inputs": { "photo": "@photo" },
+   "fs": "file:soften.wgsl",
+   "params": { "soften": 0.26 }
+  }
+ },
+ "post": [["scanGrain", { "amount": 0.045, "mono": 0.85, "soft": 0.25, "block": 0.3, "dark": 0.45, "seed": 2, "animate": 0 }]],
+ "display": { "flat": true },
+ "derivedFrom": { "name": "telescope-copy", "edits": [] },
+ "ref": "arena-3923764"
+}

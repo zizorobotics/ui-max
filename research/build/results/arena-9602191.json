@@ -1,0 +1,35 @@
+{
+ "id": "arena-9602191",
+ "lane": "colour-bloom",
+ "bot": "colour-bloom-1",
+ "piece": "sketches/chroma-field/9602191-drip-lobes",
+ "label": "Gray-Scott with a drip as a cellular-automaton rule (each step a cell takes a share of the cell above), grown on the CPU before frame 0, lit from above",
+ "predicted": { "verdict": "partly", "expected": 50 },
+ "reached": {
+  "by_eye": 52,
+  "compare": { "overall": 0.819, "region": 0.471, "ink": 0.982, "cover": 0.939, "detail": 0.845, "scale": 0.671, "motion": 0.947, "palette": 0.843, "edges": 0.92, "orientation": 0.894, "colour": 0.894, "grain": 0.948, "layout": 0.838 }
+ },
+ "rounds": 8,
+ "minutes": 15,
+ "searches": [
+  { "q": "(refused by the shell guard, not re-run) three searches in one command: the look, the process, a part; the process search named Gray-Scott's second parameter, a word the guard reads as stopping processes", "found": [] },
+  { "q": "list --vibe \"colour bloom\" (run at the start of the shift)", "found": ["fields/reaction", "fields/advect", "fields/fluid", "fields/fillField", "passes/gradientMap", "systems/shader", "systems/shape"] },
+  { "q": "intensity field through a non-monotonic colour ramp metaballs gradient map (this shift, reference 2)", "found": ["passes/gradientMap", "fields/gradient", "patterns/gradient", "rules/colorRamp", "fields/fillField"] },
+  { "q": "Grep of library/index.json for fields/reaction, fields/advect, systems/glyphs, templates/physarum (a file read, not a shell search)", "found": ["fields/reaction (Gray-Scott, no flow between steps)", "fields/advect", "systems/glyphs", "templates/physarum"] }
+ ],
+ "reused": ["fields automaton (a custom WGSL rule)", "the Gray-Scott numbers and Laplacian of fields/reaction", "passes/blur", "plugins/effect/scan-grain (the gif's per-channel noise; third use)", "post.display flat", "ctx.source2d (the panel)"],
+ "made": { "templates": [], "plugins": [], "notes": ["library/notes/fields/reaction.md"] },
+ "source": [
+  "measured: the slider panel (its edge at x 199.5, 14 bars every ~50.6 px, 9 px tall, their fills, the label rows, the darkening beneath it) over all 52 frames (measure/panel.py); the labels' text read off the gif",
+  "measured: the colours down a column through a lobe and its drip (measure/line.py); the pattern's lack of vertical shift between frames (measure/frames.py)",
+  "stand-in: the pattern's own lobes (the tool's seed and the music; only the family can match) and the panel's font (Consolas)"
+ ],
+ "gaps": [
+  { "tag": "rd-advect", "need": "a reaction-diffusion field with a flow, shown in a document: done here as an automaton rule in a code piece; a document still cannot show a reaction or automaton texture (a 'show' or an @name for fields would let this be data)", "points": 4 },
+  { "tag": "rd-busy-lobes", "need": "the reference's dense, re-forming lobes with outlines everywhere (its tool steps the pattern hard every frame with the music): ours is calmer, with capsule drips in a smoother pink field", "points": 6 },
+  { "tag": "ui-chrome", "need": "the panel as data (bars and labels on measured rows): drawn here on a canvas in the code piece", "points": 2 }
+ ],
+ "what_helped": "Extracting the 52 frames (the collection has no frames folder for this one) and testing for a vertical shift: none, so the drips do not stream; the pattern re-forms in place. Reading the panel's bars and label rows off the mean of all frames made the panel exact in one pass. Previewing the rule with numpy before any capture found the seeding bug (a dense seed dies) and sorted six regimes in two minutes, with no GPU rounds spent on them.",
+ "what_misled": "The verdict's 'ctx.reaction ... plus an advect of its state (fields op)': the reaction class has no flow step and a document cannot show its texture, so it is a code piece, and the advect is simplest as a share of the cell above inside an automaton rule. The tool's own slider value (feedRate 0.0118) is in the tool's units, not Gray-Scott's: at 0.0118 nothing in the classic map makes lobes. My first seed (B = 1 over half the cells) killed the pattern; round 2's stronger drip with a breathing feed killed it on the GPU (all blue). The comparer's 'regular screen 51 px' delta was the holes' own lattice, true and useful.",
+ "notes": "Rounds: 1 mazes regime, crisp, half blue 0.621 (region 0.10); 2 holes regime died (all blue) 0.725; 3 holes alive, softened, grain x1.9 0.763 (region 0.385); 4 feed varied over the field +/- 0.005 (blank regions) 0.782; 5 +/- 0.0025, longer drip 0.808 (region 0.474); 6 thin bands high in the ramp, less blur 0.819; 7 lower feed with more variation: vertical stripes 0.811; 8 round 6 again 0.819, kept. By eye 52: the process (a Gray-Scott pattern pulled down into drips, banded colour, lit from above) and the colours are right and the panel is the tool's; the reference's lobes are denser and busier, its drips longer and varied, and it re-forms every frame where ours evolves slowly. One shell-guard refusal (the search command), not retried."
+}

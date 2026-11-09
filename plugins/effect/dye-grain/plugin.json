@@ -1,0 +1,34 @@
+{
+  "name": "effect/dye-grain",
+  "kind": "effect",
+  "summary": "Each ink's density times its own clumpy grain with mean 1, lighter in the solids: a dye-transfer or riso pass's uneven take-up, before paper's Beer-Lambert inks",
+  "vibe": [
+    "toner & grit",
+    "colour bloom"
+  ],
+  "origin": "bot-made",
+  "by": "toner-grit-1",
+  "since": "2026-11-09",
+  "for": "arena-5328999",
+  "status": "reviewed",
+  "params": {
+    "grain": 1,
+    "cell": 1.2,
+    "clump": 2.4,
+    "solid": 0.7,
+    "weights": [
+      1.4,
+      0.45
+    ],
+    "mono": 0,
+    "seed": 1,
+    "animate": 0
+  },
+  "seeAlso": [
+    "passes/paper",
+    "passes/copyGeneration",
+    "templates/chemigram-run"
+  ],
+  "replaces": [],
+  "checked": "2026-11-09"
+}

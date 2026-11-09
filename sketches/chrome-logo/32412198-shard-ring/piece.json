@@ -1,0 +1,597 @@
+{
+ "name": "32412198-shard-ring",
+ "ref": "arena-32412198",
+ "label": "one lit crystal stamped round a centre, its light turning with each copy, its shadow not; shaded in Amiga ranges by effect/ramp-dither",
+ "source": [
+  "measured: the ring centre, the seven shards' angles and tip and inner radii, the kite's girdle and widths, the drop shadow's offset (measure/shards.py)",
+  "measured: the 15-colour palette as three ramps (crystal violets up to the type's white, ground and shadow, the hairline's foot) and the 2 px art grid",
+  "measured: the name's and hairline's boxes (pixelgrid.py); the letters are written by the strokes architect pen, not traced"
+ ],
+ "width": 1280,
+ "height": 960,
+ "fps": 1,
+ "loop": 0,
+ "seed": 32412198,
+ "background": "#1f1f2f",
+ "plugins": [
+  "effect/ramp-dither"
+ ],
+ "systems": {
+  "emblem": {
+   "type": "shader",
+   "blend": "opaque",
+   "fs": "file:shards.wgsl",
+   "params": {
+    "centre": [
+     319.97,
+     243.33
+    ],
+    "angA": [
+     91.4,
+     45.2,
+     -12.4,
+     -61.2
+    ],
+    "angB": [
+     -121.5,
+     -165.7,
+     136.8,
+     0
+    ],
+    "rtA": [
+     59.3,
+     59.4,
+     57.3,
+     57.7
+    ],
+    "rtB": [
+     57,
+     57.8,
+     60.1,
+     0
+    ],
+    "riA": [
+     11.3,
+     12.5,
+     11.2,
+     11.1
+    ],
+    "riB": [
+     11.1,
+     12.2,
+     13.2,
+     0
+    ],
+    "girdle": 11.5,
+    "wg": 9.75,
+    "wi": 0.5,
+    "thick": 1,
+    "prof": 0.8,
+    "light": [
+     0.52,
+     0.58,
+     0.6
+    ],
+    "ao": 0.55,
+    "amb": 0.05,
+    "kd": 0.9,
+    "gamma": 1,
+    "shadowOff": [
+     11,
+     17
+    ],
+    "soft": 0.8
+   }
+  },
+  "pen": {
+   "type": "strokes",
+   "into": "letters",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "blend": "max",
+   "join": "round",
+   "cap": "round",
+   "width": 1,
+   "generate": [
+    {
+     "shape": "text",
+     "text": "U",
+     "box": [
+      281,
+      314,
+      287,
+      327
+     ],
+     "style": "architect",
+     "pressure": 0,
+     "jitter": 0,
+     "seed": 1
+    },
+    {
+     "shape": "text",
+     "text": "N",
+     "box": [
+      288,
+      314,
+      294,
+      327
+     ],
+     "style": "architect",
+     "pressure": 0,
+     "jitter": 0,
+     "seed": 2
+    },
+    {
+     "shape": "text",
+     "text": "D",
+     "box": [
+      295,
+      314,
+      301,
+      327
+     ],
+     "style": "architect",
+     "pressure": 0,
+     "jitter": 0,
+     "seed": 3
+    },
+    {
+     "shape": "text",
+     "text": "E",
+     "box": [
+      302,
+      314,
+      308,
+      327
+     ],
+     "style": "architect",
+     "pressure": 0,
+     "jitter": 0,
+     "seed": 4
+    },
+    {
+     "shape": "text",
+     "text": "R",
+     "box": [
+      309,
+      314,
+      315,
+      327
+     ],
+     "style": "architect",
+     "pressure": 0,
+     "jitter": 0,
+     "seed": 5
+    },
+    {
+     "shape": "text",
+     "text": "G",
+     "box": [
+      316,
+      314,
+      322,
+      327
+     ],
+     "style": "architect",
+     "pressure": 0,
+     "jitter": 0,
+     "seed": 6
+    },
+    {
+     "shape": "text",
+     "text": "R",
+     "box": [
+      323,
+      314,
+      329,
+      327
+     ],
+     "style": "architect",
+     "pressure": 0,
+     "jitter": 0,
+     "seed": 7
+    },
+    {
+     "shape": "text",
+     "text": "O",
+     "box": [
+      330,
+      314,
+      336,
+      327
+     ],
+     "style": "architect",
+     "pressure": 0,
+     "jitter": 0,
+     "seed": 8
+    },
+    {
+     "shape": "text",
+     "text": "U",
+     "box": [
+      337,
+      314,
+      343,
+      327
+     ],
+     "style": "architect",
+     "pressure": 0,
+     "jitter": 0,
+     "seed": 9
+    },
+    {
+     "shape": "text",
+     "text": "N",
+     "box": [
+      344,
+      314,
+      350,
+      327
+     ],
+     "style": "architect",
+     "pressure": 0,
+     "jitter": 0,
+     "seed": 10
+    },
+    {
+     "shape": "text",
+     "text": "D",
+     "box": [
+      351,
+      314,
+      357,
+      327
+     ],
+     "style": "architect",
+     "pressure": 0,
+     "jitter": 0,
+     "seed": 11
+    },
+    {
+     "shape": "text",
+     "text": "L",
+     "box": [
+      302,
+      334,
+      308,
+      347
+     ],
+     "style": "architect",
+     "pressure": 0,
+     "jitter": 0,
+     "seed": 12
+    },
+    {
+     "shape": "text",
+     "text": "A",
+     "box": [
+      309,
+      334,
+      315,
+      347
+     ],
+     "style": "architect",
+     "pressure": 0,
+     "jitter": 0,
+     "seed": 13
+    },
+    {
+     "shape": "text",
+     "text": "B",
+     "box": [
+      316,
+      334,
+      322,
+      347
+     ],
+     "style": "architect",
+     "pressure": 0,
+     "jitter": 0,
+     "seed": 14
+    },
+    {
+     "shape": "text",
+     "text": "E",
+     "box": [
+      323,
+      334,
+      329,
+      347
+     ],
+     "style": "architect",
+     "pressure": 0,
+     "jitter": 0,
+     "seed": 15
+    },
+    {
+     "shape": "text",
+     "text": "L",
+     "box": [
+      330,
+      334,
+      336,
+      347
+     ],
+     "style": "architect",
+     "pressure": 0,
+     "jitter": 0,
+     "seed": 16
+    }
+   ]
+  },
+  "signature": {
+   "type": "strokes",
+   "color": "#3f4367",
+   "blend": "max",
+   "join": "round",
+   "cap": "round",
+   "width": 0.9,
+   "paths": [
+    [
+     [
+      377.5,
+      331.5
+     ],
+     [
+      377.6,
+      337
+     ],
+     [
+      377.4,
+      342.5
+     ]
+    ],
+    [
+     [
+      378,
+      331.2
+     ],
+     [
+      381.5,
+      331
+     ],
+     [
+      382.6,
+      333
+     ],
+     [
+      382.2,
+      336
+     ],
+     [
+      378.6,
+      337.2
+     ]
+    ],
+    [
+     [
+      380.2,
+      337.4
+     ],
+     [
+      381.2,
+      340
+     ],
+     [
+      381.8,
+      342.4
+     ]
+    ],
+    [
+     [
+      379.2,
+      342.6
+     ],
+     [
+      383,
+      342.5
+     ],
+     [
+      386.6,
+      342.2
+     ]
+    ]
+   ]
+  },
+  "ink": {
+   "type": "shader",
+   "blend": "alpha",
+   "inputs": {
+    "letters": "@letters"
+   },
+   "params": {
+    "cut": 0.45,
+    "corner": 0.3
+   },
+   "fs": "@fragment fn fs(i: VSOut) -> @location(0) vec4f {\n  let a = textureSample(letters, nearest, i.uv).a;\n  let white = srgb_to_linear(vec3f(243.0, 243.0, 255.0) / 255.0);\n  let lilac = srgb_to_linear(vec3f(107.0, 107.0, 167.0) / 255.0);\n  return vec4f(select(lilac, white, a >= U.cut), step(U.corner, a));\n}"
+  },
+  "hairline": {
+   "type": "shape",
+   "shapes": [
+    {
+     "shape": "box",
+     "rect": [
+      261,
+      330,
+      59.5,
+      1
+     ],
+     "fill": {
+      "linear": [
+       261,
+       330.5,
+       320.5,
+       330.5
+      ],
+      "space": "oklab",
+      "stops": [
+       "#1f1f2f",
+       [
+        0.02,
+        "#2b2f3f"
+       ],
+       [
+        0.06,
+        "#2f334f"
+       ],
+       [
+        0.1,
+        "#373b57"
+       ],
+       [
+        0.13,
+        "#3f4367"
+       ],
+       [
+        0.17,
+        "#4b4f7b"
+       ],
+       [
+        0.2,
+        "#5f5f9b"
+       ],
+       [
+        0.24,
+        "#6b6ba7"
+       ],
+       [
+        0.3,
+        "#8b8b8b"
+       ],
+       [
+        0.38,
+        "#bfbfbf"
+       ],
+       [
+        0.45,
+        "#f3f3ff"
+       ],
+       [
+        1,
+        "#f3f3ff"
+       ]
+      ]
+     }
+    },
+    {
+     "shape": "box",
+     "rect": [
+      320.5,
+      330,
+      59.5,
+      1
+     ],
+     "fill": {
+      "linear": [
+       320.5,
+       330.5,
+       380,
+       330.5
+      ],
+      "space": "oklab",
+      "stops": [
+       "#f3f3ff",
+       [
+        0.55,
+        "#f3f3ff"
+       ],
+       [
+        0.62,
+        "#bfbfbf"
+       ],
+       [
+        0.7,
+        "#8b8b8b"
+       ],
+       [
+        0.76,
+        "#6b6ba7"
+       ],
+       [
+        0.8,
+        "#5f5f9b"
+       ],
+       [
+        0.83,
+        "#4b4f7b"
+       ],
+       [
+        0.87,
+        "#3f4367"
+       ],
+       [
+        0.9,
+        "#373b57"
+       ],
+       [
+        0.94,
+        "#2f334f"
+       ],
+       [
+        0.98,
+        "#2b2f3f"
+       ],
+       [
+        1,
+        "#1f1f2f"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "post": [
+  [
+   "rampDither",
+   {
+    "ramps": [
+     [
+      "#131727",
+      "#1f1f2f"
+     ],
+     [
+      "#131727",
+      "#1b1b27",
+      "#1f2337",
+      "#272737",
+      "#2b2f3f",
+      "#2f334f",
+      "#373b57",
+      "#3f4367",
+      "#4b4f7b",
+      "#5f5f9b",
+      "#6b6ba7",
+      "#8b8b8b",
+      "#bfbfbf",
+      "#f3f3ff"
+     ],
+     [
+      "#1f1f2f",
+      "#2b2f3f"
+     ]
+    ],
+    "dither": "bayer2",
+    "cell": 1
+   }
+  ],
+  [
+   "pixelScale",
+   {
+    "scale": 2,
+    "crop": [
+     0,
+     0,
+     640,
+     480
+    ]
+   }
+  ]
+ ],
+ "display": {
+  "flat": true
+ }
+}
