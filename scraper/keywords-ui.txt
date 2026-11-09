@@ -1,0 +1,23 @@
+# Search terms for `arena.py discover --keywords scraper/keywords-ui.txt`: the UI reference set (see research/ui-refs/sources.md).
+# Use with `--collection collection-ui` so these never mix with the art collection.
+#
+#   search term | a channel's title must contain one of these (default: the term itself)
+#
+# Each term names a scene or a kind of screen. The broad words (ui, interface, design, menu) are kept out of the title
+# filter on purpose: "interface design" alone finds 71 pages of moodboards.
+
+fui                    | fui, fictional interface, fictional user interface
+hud                    | hud
+game ui                | game ui, in-game ui, video game ui, game interface
+control panel          | control panel, cockpit, machine interface
+cassette futurism      | cassette futurism
+terminal               | terminal, dos, command line, text mode
+cctv                   | cctv, security cam, surveillance cam, insecam
+gui                    | gui
+winamp                 | winamp, skin
+designers republic     | designers republic, vectorheart, wipeout
+cyberpunk ui           | cyberpunk ui, cyberpunk interface, futuristic ui
+anime interfaces       | anime interface, evangelion
+cyber interfaces       | cyber interface
+retro interface        | retro interface, retrofuturist interface, retro futurist interface
+generative tools       | generative tool, generators, creative code tools, tools for generative

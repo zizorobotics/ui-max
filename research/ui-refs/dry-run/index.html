@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Are.na dry run · UI references</title>
+<style>
+  :root { --bg: #0e0e0f; --ink: #d9d9d4; --dim: #7c7c76; --line: #26262a; --hot: #e2c044; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+  main { padding: 28px 24px 60px; max-width: 1400px; }
+  h1 { font-size: 13px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); margin: 0 0 4px; }
+  .lede { margin: 0 0 28px; color: var(--ink); max-width: 90ch; }
+  .lede b { color: var(--hot); font-weight: 400; }
+  section.ch { border-top: 1px solid var(--line); padding: 14px 0 18px; display: grid; grid-template-columns: 34ch 1fr; gap: 0 24px; }
+  section.ch .meta a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--dim); }
+  section.ch .meta a:hover { color: var(--hot); border-color: var(--hot); }
+  section.ch .meta .n { color: var(--dim); display: block; margin-top: 2px; }
+  section.ch .meta .why { display: block; margin-top: 8px; max-width: 32ch; }
+  section.ch .meta .lim { display: block; margin-top: 8px; color: var(--hot); }
+  .strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .strip img { height: 132px; width: auto; max-width: 240px; object-fit: cover; background: #1a1a1d; display: block; image-rendering: auto; }
+  .strip .none { color: var(--dim); align-self: center; }
+  h2 { font-size: 13px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); margin: 40px 0 10px; }
+  table { border-collapse: collapse; width: 100%; max-width: 110ch; }
+  td, th { text-align: left; padding: 3px 14px 3px 0; border-top: 1px solid var(--line); font-weight: 400; vertical-align: top; }
+  th { color: var(--dim); border-top: 0; }
+  td.num { text-align: right; color: var(--dim); }
+  pre { background: #121214; border: 1px solid var(--line); padding: 12px 14px; overflow-x: auto; color: var(--ink); margin: 0; }
+  @media (max-width: 760px) { main { padding: 20px 16px 40px; } section.ch { grid-template-columns: 1fr; gap: 10px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Are.na dry run · UI references · 2026-11-09</h1>
+  <p class="lede" id="lede">loading…</p>
+  <div id="short"></div>
+  <h2>Passed the filters, left out</h2>
+  <table id="others"><thead><tr><th>channel</th><th>slug</th><th class="num">blocks</th><th class="num">followers</th><th>found by</th></tr></thead><tbody></tbody></table>
+  <h2>The scrape, when it runs</h2>
+<pre>python scraper/arena.py --collection collection-ui channel digital-interfaces-dos-hud terminal-mqtka2okzma fui-4juwyutzzfq favorites-from-unsecured-cctv-cameras --limit 60
+python scraper/arena.py --collection collection-ui channel anime-interfaces-qnbnimspwp4 cyber-interfaces-and-lines generators-h1p7uuqd1gu winamp-gtmojzsjtde --limit 40
+python scraper/arena.py --collection collection-ui channel sci-fi-hud vectorheart-eqxlv27j7xo game-ui-c0prhfi4imq tools-for-generative-design --limit 30</pre>
+</main>
+<script>
+(async () => {
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let d;
+  try { d = await (await fetch('channels.json', { cache: 'no-store' })).json(); }
+  catch (e) { document.getElementById('lede').textContent = 'channels.json is missing: run the preview script first.'; return; }
+  const total = d.shortlist.reduce((a, r) => a + Math.min(r.limit, r.blocks || r.limit), 0);
+  document.getElementById('lede').innerHTML =
+    esc(d.judged) + ' channels judged by the scraper’s filters, <b>' + esc(d.passed) + ' pass</b>, <b>' + d.shortlist.length +
+    ' shortlisted</b> (one per theme, the broad ones capped): about ' + total + ' blocks before the duplicate and size filters. ' +
+    'The strips below are each channel’s current blocks, straight from Are.na. <b>Nothing has been downloaded yet.</b>';
+  const short = document.getElementById('short');
+  for (const r of d.shortlist) {
+    const s = document.createElement('section'); s.className = 'ch';
+    const strip = r.thumbs.length
+      ? r.thumbs.map((t) => '<img loading="lazy" src="' + esc(t.url) + '" alt="' + esc(t.title) + '" title="' + esc(t.title) + '">').join('')
+      : '<span class="none">' + (r.error ? 'Are.na answered ' + esc(r.error) : 'no image blocks in the first page') + '</span>';
+    s.innerHTML =
+      '<div class="meta"><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.title) + '</a>' +
+      '<span class="n">' + esc(r.slug) + '</span>' +
+      '<span class="n">' + esc(r.blocks) + ' blocks · ' + esc(r.followers) + ' followers</span>' +
+      '<span class="why">' + esc(r.why) + '</span>' +
+      '<span class="lim">take ' + esc(r.limit) + '</span></div>' +
+      '<div class="strip">' + strip + '</div>';
+    short.appendChild(s);
+  }
+  const tb = document.querySelector('#others tbody');
+  for (const o of d.others) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + esc(o.title) + '</td><td>' + esc(o.slug) + '</td><td class="num">' + esc(o.blocks) + '</td><td class="num">' + esc(o.followers) + '</td><td>' + esc(o.term) + '</td>';
+    tb.appendChild(tr);
+  }
+})();
+</script>
+</body>
+</html>

@@ -39,3 +39,7 @@ sketches/*/*/measure/**/*.npy
 sketches/*/*/ref/
 sketches/*/*/gif/
 sketches/*/*/work/*.png
+# the UI reference set (scraper/keywords-ui.txt): its originals, frames and previews stay out of git like the art set's
+collection-ui/**/original.*
+collection-ui/**/frames/
+collection-ui/**/preview.*
