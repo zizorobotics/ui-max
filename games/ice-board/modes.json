@@ -1,0 +1,11 @@
+{
+ "normal": { "label": "NORMAL", "set": {} },
+ "slowmo": { "label": "SLOW-MO", "set": { "timeScale": 0.4 } },
+ "fast": {
+  "label": "FAST",
+  "set": {
+   "gravity": 34, "fallGravity": 2.6, "maxFall": 26, "runSpeed": 4.4, "accel": 40, "decel": 44,
+   "blockGravity": 1.6, "blockMaxFall": 20, "dropEvery": 2
+  }
+ }
+}

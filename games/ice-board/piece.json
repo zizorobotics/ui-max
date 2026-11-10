@@ -1,0 +1,114 @@
+{
+ "name": "ice-board-game",
+ "label": "Ice Board, the game's picture: the board, the ice blocks and the blocky character as one distance field, space drawn by view direction. game.js moves everything through the $ params and the camera.",
+ "source": [
+  "look, palette ramps, stones and see-through ice from sketches/chrome-logo/32412096-ice-board (arena-32412096)",
+  "the board is in its own frame here (y up, one tile = 1) because the camera moves; the sky is by direction, not by pixel"
+ ],
+ "width": 320,
+ "height": 240,
+ "fps": 20,
+ "loop": 0,
+ "seed": 1,
+ "pixelated": true,
+ "background": [0, 0, 0],
+ "plugins": ["system/raymarch", "effect/ramp-dither"],
+ "params": {
+  "P": [0.5, 0, 0.5, 0],
+  "Pr": [0.7071, 0.7071, 1, 0],
+  "pose": [1, 0, 1, 0],
+  "pose2": [-1, -1, 0, 0],
+  "flash": 0,
+  "b0": [2.4, 0.2, 1.6, 0.2],
+  "b1": [1.5, 0.14, 3.1, 0.14],
+  "b2": [3.6, 0.26, 3.2, 0.26],
+  "b3": [4.6, 0.17, 5.4, 0.17],
+  "b4": [2.6, 0.12, 4.9, 0.12],
+  "b5": [5.8, 0.22, 3.9, 0.22],
+  "b6": [0, -100, 0, 0],
+  "b7": [0, -100, 0, 0],
+  "b8": [0, -100, 0, 0],
+  "b9": [0, -100, 0, 0],
+  "b10": [0, -100, 0, 0],
+  "b11": [0, -100, 0, 0],
+  "r0": [0.819, 0.574, 0.94, 0.342],
+  "r1": [0.966, 0.259, 0.707, 0.707],
+  "r2": [0.866, 0.5, 1, 0],
+  "r3": [1, 0, 1, 0],
+  "r4": [1, 0, 1, 0],
+  "r5": [1, 0, 1, 0]
+ },
+ "camera": { "fov": 80, "keys": [{ "t": 0, "position": [-0.702, 1.15, -0.702], "target": [0.854, 0.35, 0.854], "fov": 80 }] },
+ "systems": {
+  "sky": {
+   "type": "shader",
+   "blend": "opaque",
+   "fs": "file:sky.wgsl",
+   "params": {
+    "nebula": 2.4,
+    "levels": [0.5, 0.56, 0.62, 0.67],
+    "seedSky": 3,
+    "stars": [64, 0.8],
+    "glint": [45, 17, 4],
+    "p1": [22, 13, 3.3],
+    "p2": [66, 9, 2.4],
+    "p3": [72, 13.5, 5],
+    "flash": "$flash"
+   }
+  },
+  "board": {
+   "type": "raymarch",
+   "scene": "file:scene.wgsl",
+   "material": "file:material.wgsl",
+   "params": {
+    "board": 8,
+    "thick": 0.1,
+    "cham": 0.03,
+    "iceRound": 0.018,
+    "charRound": 0.012,
+    "graniteScale": [10, 40],
+    "marbleScale": 2.2,
+    "eta": 0.77,
+    "trans": 0.5,
+    "iceAlbedo": [0.55, 0.92, 1.4],
+    "iceTint": [0.7, 0.85, 1.1],
+    "charTrans": 0.22,
+    "charAlbedo": [0.78, 1.02, 1.36],
+    "seeLight": 0.75,
+    "spaceSeen": [0, 0, 0.02],
+    "streak": [22, 0.9],
+    "flash": "$flash",
+    "P": "$P",
+    "Pr": "$Pr",
+    "pose": "$pose",
+    "pose2": "$pose2",
+    "b0": "$b0", "b1": "$b1", "b2": "$b2", "b3": "$b3", "b4": "$b4", "b5": "$b5",
+    "b6": "$b6", "b7": "$b7", "b8": "$b8", "b9": "$b9", "b10": "$b10", "b11": "$b11",
+    "r0": "$r0", "r1": "$r1", "r2": "$r2", "r3": "$r3", "r4": "$r4", "r5": "$r5"
+   },
+   "sun": { "azimuth": 5, "elevation": 37, "intensity": 3.0, "softness": 20, "distance": 400 },
+   "ambient": [0.18, 0.2, 0.28],
+   "steps": 200,
+   "maxDist": 40,
+   "epsilon": 0.0015,
+   "stepScale": 0.9,
+   "aoDistance": 0.15,
+   "shadowBias": 0.004,
+   "background": "transparent"
+  }
+ },
+ "post": [
+  ["rampDither", {
+   "ramps": [
+    ["#000000", "#000030", "#000040", "#202050", "#203060"],
+    ["#405060", "#406080", "#507090", "#6080a0", "#7090b0", "#80a0c0", "#90b0d0", "#a0c0e0", "#b0d0f0", "#c0e0f0", "#d0e0f0"],
+    ["#302010", "#503010", "#704020", "#906040", "#a07050", "#b09070", "#c0a090"],
+    ["#000000", "#303030", "#404040"],
+    ["#b0b0b0", "#f0f0f0"]
+   ],
+   "dither": "bayer2",
+   "cell": 1
+  }]
+ ],
+ "display": { "flat": true }
+}

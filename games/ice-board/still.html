@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ice Board: the picture on its own</title>
+</head>
+<body>
+<!-- the game's document without the game: piece.json as the engine runs any piece (for tuning the look) -->
+<script type="module">
+import { runDocumentAt } from '../../lib/engine/document.js';
+runDocumentAt(new URL('piece.json', import.meta.url));
+</script>
+</body>
+</html>
