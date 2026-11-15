@@ -1,0 +1,33 @@
+{
+  "id": "arena-10771704",
+  "section": "B",
+  "bot": 4,
+  "channel": "game-ui-c0prhfi4imq",
+  "family": "game-menu",
+  "family_new": null,
+  "vibe": ["menu grid"],
+  "vibe_new": null,
+  "a_vibe": null,
+  "kind": "image",
+  "what": "A GDC talk slide titled 'Loadout': a 2 x 2 grid with the title on light grey and three loadout screens (Battlefield 1's Customize Medic with a soldier in fog, Metal Gear Online's support-weapon list beside a soldier, Crysis 3's assault loadout around an armoured soldier).",
+  "layout": "Four 960 x 540 quadrants with no gutter; the title in a ~75 px condensed bold grey sans centred in the top-left quadrant; each loadout screen puts a rendered soldier at the centre with a column of category tiles and a long weapon list on the left and a stats card on the right (top right), a five-row item list with one outlined row and a slot column left of the soldier (bottom left), weapon slot cards left and module rows right of the soldier under a tab row of icons (bottom right); 7-24 px type; GDC watermark; a still frame of a talk video.",
+  "elements": ["menu", "list", "card", "bar", "icon", "label", "readout", "thumbnail", "portrait", "footage"],
+  "screen": ["film-composite", "jpeg", "blur"],
+  "people": true,
+  "process": "A slide collage of three loadout captures: a rendered soldier framed by lists, slot cards and stat bars, tiled with a title card.",
+  "systems": ["images (stand-in soldiers and backdrops)", "shapes (tiles, rows, stat bars)", "glyphs (small sans stand-ins)"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "not-yet",
+  "expected_score": 18,
+  "confidence": "medium",
+  "missing": [
+    { "need": "three rendered soldiers and their backdrops", "tag": "footage-under-ui", "kind": "content", "smallest_addition": "stand-in plates", "points": 40 },
+    { "need": "lists and slot cards at quarter size, 7-12 px text", "tag": "tiny-writing", "kind": "content", "smallest_addition": "glyphs at small size; much is unreadable", "points": 5 }
+  ],
+  "blocker": "three rendered soldiers carry three quadrants",
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": false,
+  "notes": "people true: a rendered soldier is the centre of each of the three screens."
+}

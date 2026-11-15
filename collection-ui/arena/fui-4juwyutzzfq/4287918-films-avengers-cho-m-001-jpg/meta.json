@@ -1,0 +1,75 @@
+{
+  "id": "arena-4287918",
+  "source": "arena",
+  "kind": "image",
+  "title": "films_avengers_cho_m_001.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287918",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287918-films-avengers-cho-m-001-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1200,
+  "height": 675,
+  "orientation": "landscape",
+  "palette": [
+    "#03042f",
+    "#3d337b",
+    "#291e55",
+    "#735cbd"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "5169460303262d25",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "people"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287918,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:44:38.123Z",
+    "created_at": "2019-05-16T19:44:38.110Z"
+  },
+  "section": "B",
+  "vibe": [
+    "hologram glow"
+  ],
+  "elements": [
+    "hologram",
+    "particles",
+    "reticle",
+    "label",
+    "readout",
+    "box",
+    "icon",
+    "rule"
+  ],
+  "screen": [
+    "clean-render",
+    "glow"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "partly",
+    "expected": 38,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "The body runs horizontally across the middle (from x 170 to 1060, about 300 px tall), the head a bright magenta tuft at the right; rings of 280 and 180 px overlap over the chest; panels hug the four corners (three left, two top right, two bottom right) with 9-12 px titles and 5 px rows; long hairlines cross at shallow angles; static frame.",
+    "what": "Dr Cho's cradle screen from Avengers: Age of Ultron: a whole human body lying head-right, made of streaming blue, violet and magenta particles, with two ring reticles over its chest and a TISSUE_RESAMPLING tag, framed by the same translucent navy label panels (SKIN_MESH_SAMPLING, TS_029.23, SKIN_TISSUE_RESAMPLING)",
+    "proposal": null
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "arena-193905",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_n045p46KOU1t8kwbko3_400.gif",
+  "description": "",
+  "author": "James Chae",
+  "url": "https://www.are.na/block/193905",
+  "source_url": "https://24.media.tumblr.com/20aaa80eb71bf3da2ea6356ca2d1e051/tumblr_n045p46KOU1t8kwbko3_400.gif",
+  "provider": "https://24.media.tumblr.com",
+  "channels": [
+    "sci-fi-hud"
+  ],
+  "dir": "collection-ui/arena/sci-fi-hud/193905-tumblr-n045p46kou1t8kwbko3-400-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 400,
+  "height": 200,
+  "orientation": "landscape",
+  "palette": [
+    "#000100",
+    "#484749",
+    "#1f2021",
+    "#6d6e6e",
+    "#a0a1a1"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "c886170f0e29398b",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 193905,
+    "class": "Image",
+    "connected_at": "2018-01-18T18:17:48.718Z",
+    "created_at": "2014-01-28T18:56:14.176Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room"
+  ],
+  "elements": [
+    "reticle",
+    "waveform",
+    "label",
+    "box",
+    "rule",
+    "gauge",
+    "bar",
+    "readout"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "partly",
+    "expected": 45,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Radial about a central ring (about 50 px across at x 200, y 100 of a 400 x 200 frame): six to eight small panels (waveforms, a level bar, a pie dial, label blocks) float left, right and below, joined to the ring by straight leaders and long slack curves; 3 px labels in a small sans sit above each panel, a header label and corner brackets frame the screen, symmetric only loosely; everything draws on over 57 frames of 100 ms, the waveforms run and the ring's core flickers.",
+    "what": "A white-on-black FUI build-on: an 'initializing' box gives way to a central ringed target with a dense core, satellite panels of waveforms, small labels, a pie dial and leader curves, corner brackets at the frame's corners",
+    "proposal": "hairline build: one-hue hairlines on black (rings with ticks, small panels of waveforms and labels, leader lines and curves joining them) that build on piece by piece round a central target; no footage, no glow"
+  }
+}

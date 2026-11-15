@@ -1,0 +1,74 @@
+{
+  "id": "arena-2544885",
+  "source": "arena",
+  "kind": "image",
+  "title": "171216-ufo2-630x635.jpg",
+  "description": "",
+  "author": "Sam Yates",
+  "url": "https://www.are.na/block/2544885",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/2544885-171216-ufo2-630x635-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 630,
+  "height": 635,
+  "orientation": "square",
+  "palette": [
+    "#716c72",
+    "#4e4a4f",
+    "#2f2a30"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "60800c0e88682461",
+  "tags": [
+    "image",
+    "square",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "hud-cockpit",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 2544885,
+    "class": "Image",
+    "connected_at": "2019-07-10T19:13:59.496Z",
+    "created_at": "2018-08-12T10:36:32.077Z"
+  },
+  "section": "B",
+  "vibe": [
+    "surveillance frame",
+    "cockpit readout"
+  ],
+  "elements": [
+    "reticle",
+    "readout",
+    "label",
+    "footage",
+    "box",
+    "timestamp"
+  ],
+  "screen": [
+    "film-composite",
+    "grain",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "partly",
+    "expected": 45,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 630 x 635 square video frame: two top rows of readouts across the top (~14 px thin stroke capitals with an O-slashed zero), vertical letter stacks down the left top and the whole right edge, the crosshair (a 20 px circle with ticks) at the centre with two ~100 px bracket lines tilted about -25 deg either side of it (the horizon), the blob in two short vertical gates just below, readout blocks in the bottom left and right corners and one at the bottom centre; clouds fill the lower left half; a still",
+    "what": "A frame of the Navy FLIR 'Gimbal' video: grey infrared clouds with a dark blob in a pair of track gates at the centre, and the targeting pod's thin white symbology: a crosshair circle, two tilted bracket lines, corner readouts (NAR Z 2.0, IR 26° L, boxed RTCL, -2°, LST 1688, ADV-M4 OK, M 0.59, 5303A, 25010 B, DCLTR) and vertically stacked letters down both edges (TACT, SLAVE, BST, UFC, SETUP)",
+    "proposal": null
+  }
+}

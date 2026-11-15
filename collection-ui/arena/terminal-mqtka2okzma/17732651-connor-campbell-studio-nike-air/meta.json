@@ -1,0 +1,78 @@
+{
+  "id": "arena-17732651",
+  "source": "arena",
+  "kind": "gif",
+  "title": "connor-campbell-studio-nike-air",
+  "description": "",
+  "author": "CC Studio",
+  "url": "https://www.are.na/block/17732651",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/17732651-connor-campbell-studio-nike-air",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 800,
+  "height": 450,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#2f2e2f",
+    "#4c4b4c"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "4351c4c6c6680111",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 17732651,
+    "class": "Image",
+    "connected_at": "2025-01-14T20:46:28.304Z",
+    "created_at": "2022-08-24T13:07:50.383Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cockpit readout",
+    "plot & schematic"
+  ],
+  "elements": [
+    "wireframe",
+    "tape",
+    "ladder",
+    "waveform",
+    "scope",
+    "gauge",
+    "bar",
+    "readout",
+    "label",
+    "particles",
+    "box"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "partly",
+    "expected": 56,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "An 800 × 450 frame: first a ~270 × 260 chamfered viewport centred with a tick ruler (−10 … −02) along its bottom; later a wide panel (~630 × 245 px) with a header line top-left and a mark top-right, a left column of vertical text and two gauge columns, the mesh centred, a right column of a sine plot and a rounded capsule with crosshair corners; a block histogram bottom-left, a full-width ruler of signed numbers (−16 … +11) with fine ticks along the bottom; particles drift in depth throughout; the mesh turns.",
+    "what": "A product FUI for Nike Air Max 2021 in white on black: a turning wireframe of the sole's air unit inside a chamfered frame with a ruler, floating square particles, then a full panel with an AIR :: MAX :: 2021 header, vertical text, two stepped bar gauges, a sine scope with a +86510 readout, a dithered patch, a capsule of dotted waves, a block histogram, a long signed ruler and lines of code.",
+    "proposal": null
+  }
+}

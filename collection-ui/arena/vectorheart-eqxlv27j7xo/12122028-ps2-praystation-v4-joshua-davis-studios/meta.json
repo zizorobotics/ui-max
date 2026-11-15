@@ -1,0 +1,70 @@
+{
+  "id": "arena-12122028",
+  "source": "arena",
+  "kind": "link",
+  "title": "ps2.praystation.v4 — Joshua Davis Studios",
+  "description": "ps2.praystation.v4praystation / ps2.v4&nbsp;(requires flash) back to top",
+  "author": "Evan Collins",
+  "url": "https://www.are.na/block/12122028",
+  "source_url": "https://joshuadavis.com/ps2-praystation-v4",
+  "provider": "joshuadavis.com",
+  "channels": [
+    "vectorheart-eqxlv27j7xo"
+  ],
+  "dir": "collection-ui/arena/vectorheart-eqxlv27j7xo/12122028-ps2-praystation-v4-joshua-davis-studios",
+  "file": null,
+  "preview": "preview.png",
+  "frames": null,
+  "width": 1800,
+  "height": 1800,
+  "orientation": "square",
+  "palette": [
+    "#0a0a0a",
+    "#323232",
+    "#666666"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "cac6000000000000",
+  "tags": [
+    "link",
+    "square",
+    "muted-chroma",
+    "dark",
+    "off-target"
+  ],
+  "family": "off-target",
+  "notes": "",
+  "status": "preview-only",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 12122028,
+    "class": "Link",
+    "connected_at": "2021-05-30T19:47:38.463Z",
+    "created_at": "2021-05-30T19:47:38.435Z"
+  },
+  "section": "B",
+  "vibe": [
+    "vector flash"
+  ],
+  "elements": [
+    "label",
+    "list",
+    "logo",
+    "rule"
+  ],
+  "screen": [
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "close",
+    "expected": 72,
+    "confidence": "medium",
+    "level": "values",
+    "layout": "1800 x 1800: a dark grey header band (y 0-200) with the studio name in bold italic sans and a four-line address at the left, two columns of grey social links at x 825 and 1225, and a round owl badge at the right; below, a near-black page with 'ps2.praystation.v4' at the left and an underlined grey link 'praystation / ps2.v4 (requires flash)' at the centre on one baseline (y ~260); the remaining 85 % of the frame is empty",
+    "what": "a link preview of Joshua Davis Studios' page for ps2.praystation.v4: a modern dark web page with an address header, social links and an owl badge; the flash piece itself is not shown ('requires flash')",
+    "proposal": null
+  }
+}

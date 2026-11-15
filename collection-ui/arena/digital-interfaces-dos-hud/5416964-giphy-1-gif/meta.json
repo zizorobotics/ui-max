@@ -1,0 +1,74 @@
+{
+  "id": "arena-5416964",
+  "source": "arena",
+  "kind": "gif",
+  "title": "giphy-1.gif",
+  "description": "",
+  "author": "James Gall",
+  "url": "https://www.are.na/block/5416964",
+  "source_url": "http://www.graphicine.com/wp-content/uploads/2016/04/giphy-1.gif",
+  "provider": "http://www.graphicine.com",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/5416964-giphy-1-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 352,
+  "height": 252,
+  "orientation": "landscape",
+  "palette": [
+    "#d1651c",
+    "#0f0c07",
+    "#44301d",
+    "#9b4b17",
+    "#96854e"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "73e7e6cc9c383170",
+  "tags": [
+    "gif",
+    "landscape",
+    "high-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 5416964,
+    "class": "Image",
+    "connected_at": "2019-11-04T22:00:02.554Z",
+    "created_at": "2019-11-04T18:13:50.853Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board"
+  ],
+  "elements": [
+    "list",
+    "label",
+    "readout",
+    "rule",
+    "box",
+    "alert",
+    "diagonal"
+  ],
+  "screen": [
+    "drawn"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "close",
+    "expected": 72,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 352 x 252 frame filled orange: one column of ~12 bars tilted 45 deg down the left half (bars ~70 x 12 px at ~19 px pitch), a second column of ~12 horizontal tags (~70 x 12 px) stepping down and left across the right half at ~18 px pitch, each tag carrying a 9 px green number, thin lines leaving each bar and bending at 45 deg toward the frame edges; the subtitle (two centred lines, 11 px white with a black edge) over the bottom; 37 frames at 60 ms: bars blink out in sequence",
+    "what": "An Evangelion nerve-connection board: two staggered diagonal columns of black bars on a flat orange ground, each with a green five-digit label (00128 to 00238) in a black tag, joined by thin black lines with elbows, the bars vanishing one by one under the subtitle 'The nerves for control are snapping one after another.'",
+    "proposal": null
+  }
+}

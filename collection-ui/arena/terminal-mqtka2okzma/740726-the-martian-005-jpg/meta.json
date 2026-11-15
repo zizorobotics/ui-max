@@ -1,0 +1,78 @@
+{
+  "id": "arena-740726",
+  "source": "arena",
+  "kind": "image",
+  "title": "THE_MARTIAN_005.jpg",
+  "description": "",
+  "author": "Figs Lab",
+  "url": "https://www.are.na/block/740726",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/740726-the-martian-005-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1140,
+  "height": 641,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#1c1b21",
+    "#463a39",
+    "#6b625d"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "4f5353595919050d",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 740726,
+    "class": "Image",
+    "connected_at": "2024-12-04T16:50:17.423Z",
+    "created_at": "2016-10-18T15:17:04.689Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room",
+    "cockpit readout"
+  ],
+  "elements": [
+    "gauge",
+    "readout",
+    "table",
+    "wireframe",
+    "ladder",
+    "label",
+    "box",
+    "rule",
+    "icon",
+    "map"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "partly",
+    "expected": 40,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1140 × 641 frame in three columns on dark navy ruled by yellow-green hairlines: left column a 2 × 2 grid of gauges (~95 px dials with three-digit readouts beneath) over a nav readout block and four square switch icons; the centre viewport (~400 × 400) with a top header of readouts, a ±40 arc scale and side columns of small values flanking the lander; the right column a power schematic (four battery boxes, rails, diamonds) above a table of Pitch/Yaw/Roll/Switch rows in red tabs with 0 values; a bottom strip of six boxed Dis readouts; ~150 small numbers in all; static.",
+    "what": "A Martian ascent-vehicle console (EPS Sum / GNC Switch): four round analog gauges with needles and boxed values, a white wireframe lander under a pitch arc with a red-yellow trajectory band, a battery power schematic of boxed readouts and diamond switches, controller tables with red tabs, and a row of power readouts.",
+    "proposal": null
+  }
+}

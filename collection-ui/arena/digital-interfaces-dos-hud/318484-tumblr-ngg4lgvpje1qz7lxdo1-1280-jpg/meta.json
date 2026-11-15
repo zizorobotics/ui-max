@@ -1,0 +1,74 @@
+{
+  "id": "arena-318484",
+  "source": "arena",
+  "kind": "image",
+  "title": "tumblr_ngg4lgVPJE1qz7lxdo1_1280.jpg",
+  "description": "",
+  "author": "A Yearlong Practice",
+  "url": "https://www.are.na/block/318484",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/318484-tumblr-ngg4lgvpje1qz7lxdo1-1280-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1024,
+  "height": 768,
+  "orientation": "landscape",
+  "palette": [
+    "#020202",
+    "#313123",
+    "#6b6c3f",
+    "#3a0d0a"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "00008e0f6d678400",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "instrument-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 318484,
+    "class": "Image",
+    "connected_at": "2019-02-11T16:11:57.344Z",
+    "created_at": "2014-12-20T14:47:45.494Z"
+  },
+  "section": "B",
+  "vibe": [
+    "segment glow"
+  ],
+  "elements": [
+    "gauge",
+    "tape",
+    "readout",
+    "label",
+    "icon",
+    "alert",
+    "menu"
+  ],
+  "screen": [
+    "lcd",
+    "glow"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "close",
+    "expected": 66,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Symmetric about the centre of a 1024 x 768 frame: two dials (~280 px radius arcs, ticks every 5 or 0.25 units with 18 px numbers inside the arc) left and right of the gear column (six 22 px boxed letters, 30 px pitch) with an arrow either side of P; fuel and temperature as ~60 px arcs outboard; the telltales (~20 px icons and two-line 9 px labels) in one row along y~520 under everything; needles are straight red lines from each dial's centre; a still",
+    "what": "A 90s car instrument cluster lit on black: speedometer (20-180 km/h) and tachometer (1-8 x1000 r/min) arcs of pale yellow ticks and numbers with red needle lines, small fuel and temperature arcs, a boxed P R N D 2 L column with R lit orange, green turn arrows and a row of coloured warning telltales",
+    "proposal": null
+  }
+}

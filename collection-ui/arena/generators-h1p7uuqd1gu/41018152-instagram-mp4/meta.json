@@ -1,0 +1,72 @@
+{
+  "id": "arena-41018152",
+  "source": "arena",
+  "kind": "video",
+  "title": "instagram.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/41018152",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/41018152-instagram-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "palette": [
+    "#004afd",
+    "#000000",
+    "#5c607b",
+    "#977d63",
+    "#0f1b46"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "1e16560e2e0f5747",
+  "tags": [
+    "video",
+    "landscape",
+    "high-chroma",
+    "dark",
+    "a-like"
+  ],
+  "family": "a-like",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 41018152,
+    "class": "Attachment",
+    "connected_at": "2025-11-11T08:27:16.041Z",
+    "created_at": "2025-11-11T08:27:16.032Z"
+  },
+  "section": "B",
+  "vibe": [
+    "type as matter"
+  ],
+  "canvas": "type tool",
+  "a_vibe": "type as matter",
+  "elements": [
+    "canvas",
+    "label"
+  ],
+  "screen": [
+    "clean-render",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "close",
+    "expected": 60,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "a 1280 x 720 black slide: a 52 px white sans title at top left (x 40, baseline 72), the output as a 896 x 584 rectangle at x 40–936, y 101–685, the word set on one baseline across it with letters from ~20 to ~170 px tall, a six-line 26 px caption block bottom right (x 951) with one italic line; nothing else",
+    "what": "a presentation slide 'Output: Textgenerator': a student type generator's output in which each letter of 'Javathustra' (Bricolage Grotesque) swells and shrinks in size, weight and width to music, two flat colours swapping per beat (green on purple, yellow on blue, orange on blue), with a caption list of the inputs at right; the generator's menu is hidden",
+    "proposal": "type tool"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "arena-24442690",
+  "source": "arena",
+  "kind": "video",
+  "title": "freedomgrams_08_labelgenerator.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/24442690",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/24442690-freedomgrams-08-labelgenerator-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 2160,
+  "height": 1440,
+  "orientation": "landscape",
+  "palette": [
+    "#fe3600",
+    "#f8ebe3",
+    "#000000",
+    "#b4a8a3",
+    "#c52003"
+  ],
+  "chroma": "high-chroma",
+  "tone": "light",
+  "hash": "889b919595999393",
+  "tags": [
+    "video",
+    "landscape",
+    "high-chroma",
+    "light"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 24442690,
+    "class": "Attachment",
+    "connected_at": "2023-10-30T22:09:38.613Z",
+    "created_at": "2023-10-30T22:09:38.600Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "label",
+    "readout",
+    "menu",
+    "slider",
+    "swatch",
+    "button",
+    "cursor",
+    "canvas",
+    "grid"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 48,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "A 1568 x 1074 Safari window (traffic lights, back and forward, centred URL bar, share icon) at (216, 133) with a soft shadow; a 372 px black panel: two large-value rows (label ~11 px over a ~22 px value, hairline under), then label-over-slider rows every 41 px with values right of the track, a 2-column colour list with 12 px dots, four switch rows, an Export button between rules, all in one monospace; the cream canvas holds the cage centred (930 x 540: 22 vertical bars, 5 rails, 3D shaded), the red numeral (~370 px tall) inside it, and a mono 'Grams' plate on the bottom rail; the numeral morphs from loose balls to tubes as Transition moves, the cursor drags sliders.",
+    "what": "The Freedomgrams label generator in a Safari window on orange-red: a black mono-type panel (number input, unit dropdown, sliders with values, colour dots, line-and-circle switches, Export) beside a cream canvas where a number ('4.2') is built from red 3D tubes and balls inside a grey cylinder cage with a 'Grams' label plate.",
+    "proposal": null
+  }
+}

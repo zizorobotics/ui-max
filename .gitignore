@@ -43,3 +43,8 @@ sketches/*/*/work/*.png
 collection-ui/**/original.*
 collection-ui/**/frames/
 collection-ui/**/preview.*
+# the Section B app: generated like app/ (its thumbnails and browser profile stay out)
+app-b/thumbs/
+app-b/.profile/
+collection-ui/_sheets/*.png
+collection-ui/_sheets/**/*.png

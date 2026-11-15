@@ -1,0 +1,76 @@
+{
+  "id": "arena-24442718",
+  "source": "arena",
+  "kind": "video",
+  "title": "cohere_animated_container.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/24442718",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/24442718-cohere-animated-container-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1918,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#202020",
+    "#345045",
+    "#fe7658",
+    "#daa5e1",
+    "#707674"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "cc333333732323d8",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 24442718,
+    "class": "Attachment",
+    "connected_at": "2023-10-30T22:11:21.065Z",
+    "created_at": "2023-10-30T22:11:21.020Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "label",
+    "menu",
+    "logo",
+    "canvas",
+    "card",
+    "box"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 55,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1918 x 1080 page on #212121: a letterspaced mono caption (~17 px caps) top left, the logo mark top right, a 400 x 288 rounded panel at (1468, 133) with a title row over a rule and four label/value/caret rows every 45 px; the card (730 x 656 at 1:1, 1296 x 656 at 16:9) centred with a 24 px white margin and ~14 px gutters between cells, each cell a rounded quadrilateral (radius ~60 px) whose shared edges are slanted cuts; the headline (three lines, ~44 px x-height grotesk with broken strokes) top left of the largest cell with 36 px insets, the URL bottom left, the logo bottom right of whichever cell holds it; cells and their content slide to new arrangements when a value changes.",
+    "what": "Cohere's 'Cells as containers tool': a white card divided into rounded, diagonally cut cells (dark green, coral, lilac) holding a three-line headline, the URL and the cohere logo, re-laid as Format, Cells and Arrange change in a small dark dropdown panel; a mono caption on a dark page.",
+    "proposal": null
+  }
+}

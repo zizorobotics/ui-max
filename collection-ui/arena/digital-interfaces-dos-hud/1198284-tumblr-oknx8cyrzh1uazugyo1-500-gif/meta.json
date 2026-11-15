@@ -1,0 +1,76 @@
+{
+  "id": "arena-1198284",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_oknx8cYrZh1uazugyo1_500.gif",
+  "description": "",
+  "author": "James Chae",
+  "url": "https://www.are.na/block/1198284",
+  "source_url": "https://www.tumblr.com/dashboard",
+  "provider": "https://68.media.tumblr.com",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/1198284-tumblr-oknx8cyrzh1uazugyo1-500-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 500,
+  "height": 281,
+  "orientation": "landscape",
+  "palette": [
+    "#00495e",
+    "#c5240d",
+    "#050000",
+    "#7d0b04",
+    "#430b05"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "611e1310507431e6",
+  "tags": [
+    "gif",
+    "landscape",
+    "high-chroma",
+    "dark"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 1198284,
+    "class": "Image",
+    "connected_at": "2019-02-06T16:11:11.206Z",
+    "created_at": "2017-08-16T05:41:24.121Z"
+  },
+  "section": "B",
+  "vibe": [
+    "phosphor text",
+    "alert board"
+  ],
+  "elements": [
+    "window",
+    "list",
+    "alert",
+    "timestamp",
+    "label",
+    "box",
+    "grid"
+  ],
+  "screen": [
+    "clean-render",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "partly",
+    "expected": 45,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "The device fills the 500 x 281 frame at a ~8 deg tilt in perspective: a cyan bezel with dot screws and a strip of keys bottom left, the clock box (60 x 18 px, 12 px digits) at the lower left of the screen; the text runs in two columns of ~7 px bold mono lines; the DELETED grid covers the upper half in two blocks of 4 x 7 cells (~45 x 14 px each, the word in 11 px bold); 19 frames at 70 ms: black, then the text, then the stamps tile in row by row",
+    "what": "A tilted cyan device screen with a boxed 06:00AM clock that fills with paragraphs of orange monospaced text, then with a grid of red cells each stamped DELETED in white bold capitals",
+    "proposal": null
+  }
+}

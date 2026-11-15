@@ -1,0 +1,73 @@
+{
+  "id": "arena-3544211",
+  "source": "arena",
+  "kind": "link",
+  "title": "Cult Classic",
+  "description": "By clicking the \"Sign up\" button, I am agreeing to receive product drop emails, news about upcoming events, and more from Cult Classic and their Partners. Cult Classic's partners align with our reader's interests and we will never sell your information to third parties.",
+  "author": "Drew Garvey",
+  "url": "https://www.are.na/block/3544211",
+  "source_url": "https://cultclassicmag.com/",
+  "provider": "Cultclassicmag",
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/3544211-cult-classic",
+  "file": null,
+  "preview": "preview.png",
+  "frames": null,
+  "width": 1280,
+  "height": 1280,
+  "orientation": "square",
+  "palette": [
+    "#0d23c0",
+    "#4d61cf",
+    "#909bd3",
+    "#05082a"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "49512f0dd37d0e0f",
+  "tags": [
+    "link",
+    "square",
+    "high-chroma",
+    "dark",
+    "off-target"
+  ],
+  "family": "off-target",
+  "notes": "",
+  "status": "preview-only",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 3544211,
+    "class": "Link",
+    "connected_at": "2024-12-04T16:41:51.398Z",
+    "created_at": "2019-02-01T14:19:05.151Z"
+  },
+  "section": "B",
+  "vibe": [
+    "surveillance frame"
+  ],
+  "elements": [
+    "label",
+    "list",
+    "button",
+    "logo",
+    "box"
+  ],
+  "screen": [
+    "web",
+    "crt",
+    "blur"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "partly",
+    "expected": 55,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "A 1280 square: a logo badge top-centre, the paragraph justified across ~1150 px in ~42 px light and bold grotesk lines, a full-measure strike rule closing it, the blurred OSD word TRACKING bottom-left with the yellow link beside it, a centred form row and two footer links; the blue field carries a faint video noise; static.",
+    "what": "A magazine's web page (Cult Classic, issue 02) stored as a link preview: a VHS-blue screen with a justified paragraph of page numbers 1–112 where contributors' names replace their pages in bold and skipped runs are struck through, a VCR TRACKING label, a yellow GET THE MAGAZINE link and a sign-up form.",
+    "proposal": null
+  }
+}

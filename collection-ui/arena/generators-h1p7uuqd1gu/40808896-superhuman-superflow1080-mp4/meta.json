@@ -1,0 +1,79 @@
+{
+  "id": "arena-40808896",
+  "source": "arena",
+  "kind": "video",
+  "title": "superhuman_superflow1080.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/40808896",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/40808896-superhuman-superflow1080-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#ffffff",
+    "#464646",
+    "#c4c4c5",
+    "#858585",
+    "#a3a3a4"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "7c78e0c081030f1f",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 40808896,
+    "class": "Attachment",
+    "connected_at": "2025-11-03T13:08:18.514Z",
+    "created_at": "2025-11-03T13:08:18.503Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console"
+  ],
+  "canvas": "pattern tool",
+  "elements": [
+    "canvas",
+    "grid",
+    "slider",
+    "readout",
+    "label",
+    "menu",
+    "checkbox",
+    "button",
+    "icon"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "close",
+    "expected": 62,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "a 1920 x 1080 frame: a 235 px light sidebar card at left (x 14–248) with a caps title row, caps section heads (GRID, ELEMENTS, FLOW, IMAGE UPLOAD, COLORS), paired half-width sliders (Columns/Rows, Min/Max Weight, Phase/Randomness) with 9 px value lines under them, full-width selects, an iOS toggle, a 46 px lilac download button and a '4,100 shapes' footnote; the canvas fills x 255–1920: marks on a 52 px pitch (18 px spacing at 300 % zoom), 15–35 px tall, each rotated by the flow's angle at its cell and scaled by its weight",
+    "what": "Superhuman's 'SUPERFLOW' tool: a 100 x 41 grid of black marks on white (arrowhead icons, then the letters of SUPER) each turned by a sine or diagonal flow and swollen by a weight field, beside a light sidebar of grid, element and flow sliders, selects, a toggle and a lilac 'Download SVG' button",
+    "proposal": "pattern tool"
+  }
+}

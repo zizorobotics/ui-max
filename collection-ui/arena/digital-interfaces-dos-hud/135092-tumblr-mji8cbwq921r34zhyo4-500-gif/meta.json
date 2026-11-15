@@ -1,0 +1,75 @@
+{
+  "id": "arena-135092",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_mji8cbwQ921r34zhyo4_500.gif",
+  "description": "",
+  "author": "Eric Hu",
+  "url": "https://www.are.na/block/135092",
+  "source_url": "http://25.media.tumblr.com/c30daf3e25e94f81d21b4d639f8c9603/tumblr_mji8cbwQ921r34zhyo4_500.gif",
+  "provider": "http://25.media.tumblr.com",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/135092-tumblr-mji8cbwq921r34zhyo4-500-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 500,
+  "height": 376,
+  "orientation": "landscape",
+  "palette": [
+    "#5c6e74",
+    "#0d100f",
+    "#242927",
+    "#414842"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "c4cd58584aaa000a",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "people"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 135092,
+    "class": "Image",
+    "connected_at": "2018-10-12T23:51:57.836Z",
+    "created_at": "2013-07-26T19:53:33.065Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cockpit readout",
+    "alert board"
+  ],
+  "elements": [
+    "reticle",
+    "label",
+    "rule",
+    "box",
+    "footage",
+    "readout"
+  ],
+  "screen": [
+    "drawn",
+    "film-composite",
+    "grain"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "not-yet",
+    "expected": 22,
+    "confidence": "medium",
+    "level": "values",
+    "layout": "A viewfinder overlay over the full 500 x 376 frame: an inset rectangle with diagonals running from its corners toward the centre, one horizontal rule through mid-height, three short white dashes as the reticle, labels of 8-10 px hand-lettered capitals at the top centre, the top right (stacked vertically) and along the bottom edge; the overlay is static while the drawn figure and a yellow beam animate under it in 12 frames at 50 ms",
+    "what": "An 80s OVA cel seen through a powered suit's viewfinder: an armoured figure running across a night street under power lines, with thin white frame lines, corner diagonals, a centre tick reticle and pale yellow-green labels (MMD MODE L/M, AF, ECM C/O, LEVEL, EHR AUTO, DISTORSION, HUD SET)",
+    "proposal": null
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "arena-40478945",
+  "source": "arena",
+  "kind": "video",
+  "title": "er_pattern_generator.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/40478945",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/40478945-er-pattern-generator-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#171717",
+    "#434343",
+    "#6f6f6e"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "8eb4b6aa382a7434",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 40478945,
+    "class": "Attachment",
+    "connected_at": "2025-10-21T13:33:09.789Z",
+    "created_at": "2025-10-21T13:33:09.775Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console"
+  ],
+  "canvas": "pattern tool",
+  "elements": [
+    "window",
+    "title-bar",
+    "canvas",
+    "slider",
+    "readout",
+    "label",
+    "button",
+    "swatch",
+    "icon",
+    "logo",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 40,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "a 1920 x 1080 macOS Safari window: a 66 px toolbar (traffic lights, sidebar and arrows, a 775 px URL field 'tool.eternalresearch.com', share/new/tabs); a 422 px sidebar at x 26–448 of rounded dark cards (radius ~8, 30 px inner margins): 20 px grotesk card titles with a mono note right, 15 px labels over thin slider rules with a ringed knob and a mono value box, italic serif sub-labels with two-state mono toggles, icon tiles for aspect presets and fleuron swatches; the canvas centred in the remaining space (984 x 900 at x 709 or 760 x 870 after a size change), the ornament symmetric about both axes with an optional empty central text area",
+    "what": "Eternal Research's pattern generator in a dark Safari window: white calligraphic flourishes (scrolls, curls, swashes with lozenge knots and spear-tipped rules) mirrored four ways on a black canvas, re-drawn every few hundred ms, beside a scrolling sidebar of dark cards (canvas presets, size and text-area sliders, motion, audio input, style swatches and sliders, Randomize Style)",
+    "proposal": "pattern tool"
+  }
+}

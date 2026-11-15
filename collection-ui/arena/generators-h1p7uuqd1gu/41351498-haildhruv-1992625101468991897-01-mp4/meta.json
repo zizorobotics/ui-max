@@ -1,0 +1,80 @@
+{
+  "id": "arena-41351498",
+  "source": "arena",
+  "kind": "video",
+  "title": "haildhruv-1992625101468991897-01.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/41351498",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/41351498-haildhruv-1992625101468991897-01-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#171717",
+    "#0461a4",
+    "#2781b2",
+    "#59acd1",
+    "#e0e3e3"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "61893133330b1b3e",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 41351498,
+    "class": "Attachment",
+    "connected_at": "2025-11-24T20:33:44.823Z",
+    "created_at": "2025-11-24T20:33:44.794Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel",
+    "phosphor text"
+  ],
+  "canvas": "shader playground",
+  "elements": [
+    "window",
+    "title-bar",
+    "label",
+    "list",
+    "menu",
+    "readout",
+    "canvas",
+    "cursor",
+    "grid"
+  ],
+  "screen": [
+    "clean-render",
+    "bitmap",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 52,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "a 1920 x 1080 recording: a 40 px dark tab bar; a 265 px black text column at left ruled off by a 1 px grey line: 15 px mono lines on a ~20.7 px line pitch (title, a dashed underline, ten 'name value' rows in two columns with the selected row on a cream highlight and a '>' marker, CONTROLS: six '[key] action' lines, Status, MODE, Particles, FPS, Physics and Render timings); the canvas fills x 268–1920 on dark grey #1a1a1a with cells ~18 px wide and ~20 px tall, the letters 7 cells of stroke-less 1-cell-wide walls spanning y 370–745",
+    "what": "a fluid simulation running inside a terminal (Windows Terminal tabs 'terminal-fluid-simulation'): a text-mode parameter list with a highlighted row, a controls legend and live stats at left, and a canvas of coarse terminal cells where white block walls spell FLUiD and blue water, spawned at the cursor, pours over the letters, fills the U and pools at the bottom",
+    "proposal": "shader playground"
+  }
+}

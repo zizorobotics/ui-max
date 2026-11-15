@@ -1,0 +1,33 @@
+{
+  "id": "arena-158394",
+  "section": "B",
+  "bot": 9,
+  "channel": "sci-fi-hud",
+  "family": "off-target",
+  "family_new": null,
+  "vibe": ["cockpit readout"],
+  "vibe_new": null,
+  "a_vibe": null,
+  "kind": "image",
+  "what": "A browser screenshot of a live F1 stream: a thermal on-board shot of a hot tyre (orange and purple on grey) under broadcast graphics (REPLAY tag, a driver lower-third 'M WEBBER, Red Bull Racing Renault, 5, LG', the F1 logo, an NBCSN LIVE bug), a football fantasy-league ad above",
+  "layout": "A 1366 x 768 page: a 728 px banner ad at the top centre, the video in a 1190 x 670 box below it; inside, a slanted 100 px REPLAY tag top centre, the channel bug top right, the lower-third bottom left as two slanted dark bars with white sans text, a flag, a number box and a sponsor tab; a still.",
+  "elements": ["footage", "label", "logo", "card", "title-bar"],
+  "screen": ["web", "film-composite"],
+  "people": false,
+  "process": "A thermal camera feed false-coloured by a palette, overlaid with a sports broadcast's graphics package, captured in a browser.",
+  "systems": ["image (a stand-in thermal frame)", "post gradientMap ironbow (the thermal palette)", "shape (slanted lower-third bars)", "glyphs (Arial for the broadcast sans)"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "not-yet",
+  "expected_score": 12,
+  "confidence": "high",
+  "missing": [
+    { "need": "the broadcast footage of the car and tyre", "tag": "footage-under-ui", "kind": "content", "smallest_addition": "none: a stand-in frame only", "points": 50 },
+    { "need": "the ad banner and logos", "tag": "logo-content", "kind": "content", "smallest_addition": "none: brand content", "points": 10 }
+  ],
+  "blocker": "broadcast footage and brand graphics",
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": false,
+  "notes": "A web screenshot of a broadcast: off-target. The thermal look itself is one gradientMap (ironbow) over a grey render, if a piece ever wants it."
+}

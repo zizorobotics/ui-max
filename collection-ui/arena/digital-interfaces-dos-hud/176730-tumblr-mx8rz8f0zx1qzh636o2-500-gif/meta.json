@@ -1,0 +1,74 @@
+{
+  "id": "arena-176730",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_mx8rz8f0ZX1qzh636o2_500.gif",
+  "description": "",
+  "author": "James Chae",
+  "url": "https://www.are.na/block/176730",
+  "source_url": "https://31.media.tumblr.com/a663f56356edd0a786a9c4fed76517a5/tumblr_mx8rz8f0ZX1qzh636o2_500.gif",
+  "provider": "https://31.media.tumblr.com",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/176730-tumblr-mx8rz8f0zx1qzh636o2-500-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 500,
+  "height": 330,
+  "orientation": "landscape",
+  "palette": [
+    "#000200",
+    "#fefffc",
+    "#12e397",
+    "#064832",
+    "#08cd73"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "03535b1313176769",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "terminal-dos",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 176730,
+    "class": "Image",
+    "connected_at": "2019-02-06T16:11:15.172Z",
+    "created_at": "2013-12-05T13:59:19.034Z"
+  },
+  "section": "B",
+  "vibe": [
+    "phosphor text"
+  ],
+  "elements": [
+    "window",
+    "button",
+    "label",
+    "list",
+    "table",
+    "box"
+  ],
+  "screen": [
+    "crt",
+    "jpeg",
+    "glow"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "partly",
+    "expected": 52,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "The form (~420 x 260 px, slightly barrel-bent) centred on black: a title row of three boxed headers, then rows of 'label : value' fields in bold mono in two columns; the dialog (360 x 115 px) centred over it, the two text lines left-aligned at 12 px (Japanese) and 10 px (English) from its top left, the OK button (85 x 22 px, rounded, thin border) bottom right, the cross above the dialog's top right corner; 18 frames at 70 ms, the form's blobs and edges flicker while the dialog holds still",
+    "what": "A crushed, flickering green terminal data-entry form (posterized and bloated like a bad video capture) under a clean white modern dialog box: 'それはあなたのコンピュータに恋をしているようだ。 it seems you are in love with your computer.' with an OK button and a close cross",
+    "proposal": null
+  }
+}

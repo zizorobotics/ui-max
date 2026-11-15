@@ -1,0 +1,78 @@
+{
+  "id": "arena-26800072",
+  "source": "arena",
+  "kind": "video",
+  "title": "background.mp4",
+  "description": "",
+  "author": "Eugene Lee",
+  "url": "https://www.are.na/block/26800072",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/26800072-background-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#fdfdfd",
+    "#194137",
+    "#dddddb",
+    "#65cc5a",
+    "#b61382"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "9b99113160f49498",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "light"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 26800072,
+    "class": "Attachment",
+    "connected_at": "2025-11-26T17:41:46.198Z",
+    "created_at": "2024-03-06T01:39:43.786Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "pattern tool",
+  "elements": [
+    "window",
+    "title-bar",
+    "button",
+    "checkbox",
+    "slider",
+    "readout",
+    "label",
+    "canvas",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "bitmap",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 48,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "a 1920 x 1080 recording: a light-grey desktop, a 1754 x 927 window (x 82–1836, y 77–1003) with a 28 px title bar and a centred bold title; the canvas fills the window; a 255 x 445 dark-grey panel at top left (x 92–347, y 116–560) with a 'CONTROLS' header bar and a collapse arrow, five 46 x 30 grey square buttons with 8 px pixel-font caps labels to their right at 41 px pitch, a BACKGROUND COLOR label over two 18 px toggles (BLACK, WHITE), and two 100 px number sliders (BIT WIDTH, BIT HEIGHT) with values in the bar; the bit itself 24–283 px by 39–278 px as the panel sets it",
+    "what": "'Entropy Grower — Backgrounds — 01', a Processing tool in a macOS window: a gradient 'bit' (a rectangle running magenta to lime to cyan across and to black at its foot) stamped wherever the mouse drags on a white canvas that is never cleared, so the drags pile up into stepped, extruded-looking ribbons, with a dark ControlP5 panel of square buttons, two toggles and two number sliders in a pixel font",
+    "proposal": "pattern tool"
+  }
+}

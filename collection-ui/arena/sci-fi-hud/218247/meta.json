@@ -1,0 +1,73 @@
+{
+  "id": "arena-218247",
+  "source": "arena",
+  "kind": "image",
+  "title": "Untitled",
+  "description": "[Source](http://www.wired.com/wiredscience/2014/03/zebra-stripes-grawk/?mbid=social_twitter)",
+  "author": "Bryce Wilner",
+  "url": "https://www.are.na/block/218247",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "sci-fi-hud"
+  ],
+  "dir": "collection-ui/arena/sci-fi-hud/218247",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 660,
+  "height": 832,
+  "orientation": "portrait",
+  "palette": [
+    "#fffeff",
+    "#c89f9d",
+    "#ac8789",
+    "#a7b5a9",
+    "#dae8c1"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "f0cc9ef2f0d89cc8",
+  "tags": [
+    "image",
+    "portrait",
+    "muted-chroma",
+    "light"
+  ],
+  "family": "plot-schematic",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 218247,
+    "class": "Image",
+    "connected_at": "2019-01-28T07:54:37.187Z",
+    "created_at": "2014-03-21T00:36:44.665Z"
+  },
+  "section": "B",
+  "vibe": [
+    "plot & schematic"
+  ],
+  "elements": [
+    "graticule",
+    "contour",
+    "label",
+    "rule",
+    "swatch",
+    "canvas"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "A 660 x 832 portrait: the plot box at x 90-548, y 37-775 with ticks and 14 px numbers on the left (0-100) and bottom (-3 to 3), axis labels in 14 px italic serif, the title centred above; inside, a smooth field coloured by a custom pastel map (teal, yellow, lavender, salmon, orange, blue) with about 40 black 1 px contours that run as waves in the upper half and wind into a swirl in the lower third; a 25 px colour bar at the right with 10^-2 to 10^0 labels; a still.",
+    "what": "A matplotlib frame of a plasma simulation: a pastel colour map of phase-space density f with black contour lines rolling into a cat's-eye vortex, axes K (keV) against phi, title 't = 50.5 hr', a logarithmic colour bar",
+    "proposal": null
+  }
+}

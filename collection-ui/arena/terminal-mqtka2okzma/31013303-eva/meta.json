@@ -1,0 +1,77 @@
+{
+  "id": "arena-31013303",
+  "source": "arena",
+  "kind": "image",
+  "title": "EVA",
+  "description": "Personal exploration and recreation of scenes, maps and HUDs from Neon Genesis Evangelion",
+  "author": "David Ogbuike",
+  "url": "https://www.are.na/block/31013303",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/31013303-eva",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1945,
+  "height": 1256,
+  "orientation": "landscape",
+  "palette": [
+    "#ffffff",
+    "#e7e7e7",
+    "#bbbbbc",
+    "#767575"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "46ce13191911ca46",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "light"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 31013303,
+    "class": "Image",
+    "connected_at": "2024-12-04T16:47:21.787Z",
+    "created_at": "2024-09-28T09:31:18.694Z"
+  },
+  "section": "B",
+  "vibe": [
+    "plot & schematic",
+    "alert board"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "list",
+    "icon",
+    "readout",
+    "label",
+    "scope",
+    "rule",
+    "box",
+    "grid"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "partly",
+    "expected": 52,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Left a ~360 px Layers panel (tabs, a search field, ~34 rows of 31 px each: eye, chevron, thumbnail, name, target circle; nested indent); right the canvas with rulers along the top and left: a ring system centred at (1140, 660) of ~12 concentric circles with capsule-shaped slots in rings and radial rows, a three-armed wedge of condensed labels rotated 120° apart around MAGI 01 DAMAGE, numbered ticks 1–14 along two axes, and four corner boxes of heavy condensed caps and big readouts cropped by the artboard edges; static.",
+    "what": "A screenshot of Adobe Illustrator in outline mode with an Evangelion MAGI defence-screen recreation on the artboard (concentric rings and capsule slots, the three-way MAGI-01 label wedge, TIME REMAINING 223,231, PROJECT NO. 666) beside the Layers panel's list of groups and paths.",
+    "proposal": null
+  }
+}

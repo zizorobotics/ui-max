@@ -1,0 +1,71 @@
+{
+  "id": "arena-26013347",
+  "source": "arena",
+  "kind": "image",
+  "title": "gfau1xvxwaaofr0?format=png-name=small",
+  "description": "",
+  "author": "eric couture",
+  "url": "https://www.are.na/block/26013347",
+  "source_url": "https://twitter.com/Unsecured_CCTV",
+  "provider": "https://pbs.twimg.com",
+  "channels": [
+    "favorites-from-unsecured-cctv-cameras"
+  ],
+  "dir": "collection-ui/arena/favorites-from-unsecured-cctv-cameras/26013347-gfau1xvxwaaofr0-format-png-name-small",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 600,
+  "height": 600,
+  "orientation": "square",
+  "palette": [
+    "#7c7b75",
+    "#000000",
+    "#525453",
+    "#283134",
+    "#a1aaa3"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "1f17171e0c253717",
+  "tags": [
+    "image",
+    "square",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "cctv-osd",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 26013347,
+    "class": "Image",
+    "connected_at": "2024-01-30T04:03:50.005Z",
+    "created_at": "2024-01-30T04:03:49.996Z"
+  },
+  "section": "B",
+  "vibe": [
+    "surveillance frame"
+  ],
+  "elements": [
+    "timestamp",
+    "label",
+    "footage"
+  ],
+  "screen": [
+    "bitmap",
+    "curvature",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "not-yet",
+    "expected": 28,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "600 x 600: a circular fisheye image (centre ~300, 300, radius ~300) inside a black surround, the horizon bent into the circle's rim; the pole and a mesh dish rise from the bottom centre toward the middle, a solar panel on a post at the top centre, two pale concrete pads left of centre, the road curving down the right side; one line of white OSD text at the top left over the black ('R61:ABERDEEN 2024/01/29 13:12:40', ~9 px)",
+    "what": "a circular fisheye frame from a roadside pole camera (R61: ABERDEEN): looking down past a mesh dish and antennas at concrete pads, a solar panel and a curving road in dry scrub, with a one-line OSD",
+    "proposal": null
+  }
+}

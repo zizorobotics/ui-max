@@ -1,0 +1,84 @@
+{
+  "id": "arena-24442710",
+  "source": "arena",
+  "kind": "video",
+  "title": "philharmonie_luxembourg_generative_logo_tool.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/24442710",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/24442710-philharmonie-luxembourg-generative-logo",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#ffffff",
+    "#e4e3e3",
+    "#7d7d7d",
+    "#9b9b9b"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "0937636323390f03",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 24442710,
+    "class": "Attachment",
+    "connected_at": "2023-10-30T22:10:58.655Z",
+    "created_at": "2023-10-30T22:10:58.608Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "icon",
+    "label",
+    "menu",
+    "slider",
+    "readout",
+    "button",
+    "box",
+    "rule",
+    "waveform",
+    "spectrum",
+    "canvas",
+    "logo"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "A browser mock (grey title bar with three dots, white canvas, 1488 x 784 at x 216, y 148) centred on black; a column of four 28 px icon buttons at the top left; a 235 px Audio Manager panel at the left and a 195 px Design Properties panel at the right, each a black title strip, collapsible section headers with triangles and full-width rules, then rows of tiny uppercase labels (~7 px caps, a Helvetica-like UI face) over dropdowns, black buttons, a NO/YES toggle and two-up slider rows whose values sit in black number boxes; the logo is centred, bars 270 px tall over a two-line bold grotesque wordmark (~110 px caps, tight leading); only the bars' pinches, the waveform's playhead and the panel values move.",
+    "what": "A brand-generator web tool for Philharmonie Luxembourg: an audio-reactive logo of ~40 pinched vertical bars under a stepped roof line above the bold wordmark, between an Audio Manager panel and a Design Properties panel, inside a drawn browser window on black.",
+    "proposal": null
+  }
+}

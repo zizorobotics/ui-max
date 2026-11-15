@@ -1,0 +1,82 @@
+{
+  "id": "arena-24442688",
+  "source": "arena",
+  "kind": "video",
+  "title": "atkinsrealis_brilliance_tool_01.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/24442688",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/24442688-atkinsrealis-brilliance-tool-01-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#b9fd00",
+    "#b0d0db",
+    "#829ba8",
+    "#000000",
+    "#3d5140"
+  ],
+  "chroma": "high-chroma",
+  "tone": "light",
+  "hash": "649a939393d3f22c",
+  "tags": [
+    "video",
+    "landscape",
+    "high-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 24442688,
+    "class": "Attachment",
+    "connected_at": "2023-10-30T22:09:35.118Z",
+    "created_at": "2023-10-30T22:09:35.075Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "window",
+    "label",
+    "menu",
+    "slider",
+    "readout",
+    "button",
+    "icon",
+    "logo",
+    "canvas",
+    "box",
+    "rule",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 54,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1546 x 732 window with rounded corners and a soft drop shadow at (187, 173) on #bfff00; a 46 px light-blue tab strip with three rotated labels split by rules, then a 322 px navy panel of label-left (~13 px grotesk) and control-right rows every 24 px in groups separated by full-width rules (four canvas rows; a 2 x 2 button grid; colour dropdown with an INVERT checkbox; width, height, steps, size sliders whose values sit right-aligned; a 2 x 2 corner picker with corner glyphs; speed and motion; X and Y sliders; two buttons; three export checkboxes; three light buttons), a logo at the bottom left; the canvas (1128 x 634 landscape, or a centred square in QUAD) holds 5 nested quarter-rounded bands and 5 vertical strips stepping one tint each; FULLSCREEN label top right; a translucent dropdown menu opens over the panel, values and the bands change with the cursor.",
+    "what": "The AtkinsRéalis 'Brilliance' brand tool: a black app window on lime with a navy control panel (vertical light-blue tabs CANVAS, SHAPES, POSITION; dropdowns, hairline sliders with values, button pairs, a corner picker, export checkboxes) beside a canvas of stepped, translucent rounded bands and vertical strips in a blue-to-lime ramp.",
+    "proposal": null
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "arena-42287318",
+  "source": "arena",
+  "kind": "video",
+  "title": "@amuki.ec.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/42287318",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/42287318-amuki-ec-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 720,
+  "height": 960,
+  "orientation": "portrait",
+  "palette": [
+    "#4b4340",
+    "#f67425",
+    "#edd9ca",
+    "#905732",
+    "#dbb59f"
+  ],
+  "chroma": "high-chroma",
+  "tone": "light",
+  "hash": "234766eaf4e34c8c",
+  "tags": [
+    "video",
+    "portrait",
+    "high-chroma",
+    "light"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 42287318,
+    "class": "Attachment",
+    "connected_at": "2026-01-03T20:54:12.094Z",
+    "created_at": "2026-01-03T20:54:12.085Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "image-to-marks",
+  "elements": [
+    "window",
+    "title-bar",
+    "label",
+    "textarea",
+    "slider",
+    "checkbox",
+    "button",
+    "swatch",
+    "grid",
+    "canvas",
+    "thumbnail",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "jpeg",
+    "blur"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 40,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "a 720 x 960 Instagram frame: a 550 px band (y 130–680) holds the tool window (a 15 px white title bar 'Embroidery_Tool_4'); the window's left column (x 5–138): a two-line outlined orange title, a text box 'A', about 15 slim grey slider bars with 5 px labels, a 6 x 5 grid of 11 px toggles (one red), four grey buttons at y 665; a top row of grey text fields and buttons (FUENTE, B, FUENTEFORMA, A, FUENTEFORMAFUERA, SUBIR IMG with a red swatch, SUBIR BG); the canvas on orange with a white grid of ~9 px cells, the butterfly centred (x 222–686, y 323–570); above and below the band, the same canvas enlarged about 3x and blurred; a second window (x 350–690, y 635–890) shows the source photograph",
+    "what": "'Embroidery Type Tool Nro. 4' (amuki.ec), a Processing tool in a Windows window: an uploaded monarch-butterfly photograph turned into a dark-grey stitched silhouette on an orange ground ruled with a white grid, its wing cells left open as holes, the grid later warped into cellular bubbles, with a grey slider column, a 6 x 5 toggle grid, text fields and PNG / PDF / STOP / F5 buttons; the post frames the window between enlarged, blurred crops of itself",
+    "proposal": "image-to-marks"
+  }
+}

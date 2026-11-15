@@ -1,0 +1,78 @@
+{
+  "id": "arena-42287323",
+  "source": "arena",
+  "kind": "video",
+  "title": "@designfamilymarket.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/42287323",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/42287323-designfamilymarket-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 720,
+  "height": 458,
+  "orientation": "landscape",
+  "palette": [
+    "#ffffff",
+    "#99979a"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "81043019180c0264",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "light"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 42287323,
+    "class": "Attachment",
+    "connected_at": "2026-01-03T20:54:34.690Z",
+    "created_at": "2026-01-03T20:54:34.681Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "image-to-marks",
+  "a_vibe": "pixel craft",
+  "elements": [
+    "window",
+    "logo",
+    "menu",
+    "label",
+    "slider",
+    "readout",
+    "button",
+    "grid",
+    "canvas",
+    "icon",
+    "list"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 45,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "the same 720 x 458 browser page as arena-42287320 (the 145 px mono left column with 'upload image' and a 'tresholo: 0.56' slider row now; the canvas on a light-grey grid at x 168–720); first a Finder open dialog (x 35–405, y 38–313: a sidebar of recent files, three empty columns, Show Options / Cancel / Open); then the marks: on a 23 px grid ~10 px dots and 2-cell capsules around a dense black core, on an 8 px grid hundreds of small dots and diagonal dashes",
+    "what": "GRIDMETHOD again, image mode: a macOS file dialog picks a picture, which the tool redraws on its grid as black rounded cells, dots and short capsules thresholded from the image (a diagonal smear of marks), then re-cuts it finer with the grid at 8 px and the brush in 45° mode",
+    "proposal": "image-to-marks"
+  }
+}

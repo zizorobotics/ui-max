@@ -1,0 +1,76 @@
+{
+  "id": "arena-10515618",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_mu105pxm6m1s3wjuno1_400.gifv",
+  "description": "",
+  "author": "Adam Verones Parry",
+  "url": "https://www.are.na/block/10515618",
+  "source_url": "https://animeuserinterface.tumblr.com/",
+  "provider": "https://64.media.tumblr.com",
+  "channels": [
+    "anime-interfaces-qnbnimspwp4"
+  ],
+  "dir": "collection-ui/arena/anime-interfaces-qnbnimspwp4/10515618-tumblr-mu105pxm6m1s3wjuno1-400-gifv",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 400,
+  "height": 216,
+  "orientation": "landscape",
+  "palette": [
+    "#4efbc3",
+    "#65b5a6",
+    "#2c7170",
+    "#e07576",
+    "#4d9691"
+  ],
+  "chroma": "high-chroma",
+  "tone": "light",
+  "hash": "7f3d87f3efee3636",
+  "tags": [
+    "gif",
+    "landscape",
+    "high-chroma",
+    "light"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10515618,
+    "class": "Image",
+    "connected_at": "2024-03-11T01:17:09.529Z",
+    "created_at": "2021-02-01T19:28:43.526Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board"
+  ],
+  "elements": [
+    "bar",
+    "table",
+    "window",
+    "title-bar",
+    "hazard-stripe",
+    "label",
+    "list",
+    "box"
+  ],
+  "screen": [
+    "drawn",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "partly",
+    "expected": 45,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "400 x 216, the whole stack receding to the upper right at ~20 degrees: a large dark-teal panel (x 40-330, y 0-140) holds three long horizontal segmented meters, each a row of ~60 cells lit green with a yellow (and one red) segment run at the right, a blue rule and a dotted strip under them; a wide band of red-and-black diagonal hazard stripes frames the panel on its top and right; in front, three or four white-and-teal windows of tiny tabular text slide in from the lower left (the left one tall, the middle one wide) with teal title bars and small boxes; small green keys at the lower right; 22 frames at ~135 ms as the windows stack up",
+    "what": "an anime monitor wall in teal: a big segmented level-meter panel framed by red-and-black hazard stripes, with windows of tiny white data tables popping in front, all in steep perspective",
+    "proposal": null
+  }
+}

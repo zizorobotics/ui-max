@@ -1,0 +1,76 @@
+{
+  "id": "arena-10675987",
+  "source": "arena",
+  "kind": "image",
+  "title": "diablo-iii-forge-weapons-1920x1080.jpg",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10675987",
+  "source_url": "https://interfaceingame.com/wp-content/uploads/diablo-iii/diablo-iii-forge-weapons-1920x1080.jpg",
+  "provider": "https://interfaceingame.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10675987-diablo-iii-forge-weapons-1920x1080-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#302e24",
+    "#7b663e"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "0f98a898597b9323",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10675987,
+    "class": "Image",
+    "connected_at": "2021-02-09T22:41:27.326Z",
+    "created_at": "2021-02-09T22:41:27.302Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid",
+    "skin bitmap"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "window",
+    "card",
+    "icon",
+    "readout",
+    "label",
+    "grid",
+    "gauge",
+    "footage"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "not-yet",
+    "expected": 25,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Three tall framed panels over the dimmed scene: Forge Weapons at left (a gold-coin crest on a red banner, a tracked-caps title in the Diablo face, a filter row, a tree list of categories with + toggles and orange item names, the chosen one outlined gold, a materials box, a gold readout), two tooltip boxes in the middle (gold-filigree header, a big white DPS number ~45 px, 30-odd lines of 15 px stats in white, blue, green and orange, a footer row), Inventory at right (a stats column, a paper doll of 13 item slots on a silhouette, a 10 x 6 grid of item icons with counts and stars, a gold readout); along the bottom the skill bar of square icons between two ~200 px liquid orbs framed by sculpted demons; a still.",
+    "what": "Diablo III's blacksmith and inventory (1920 x 1080): ornate stone-and-gold panels with red banners, a recipe tree list, two item tooltips with coloured stat lines, a paper doll and an inventory grid of gem and weapon icons, the red and orange resource orbs held by demon sculptures and the skill bar, over the dungeon.",
+    "proposal": null
+  }
+}

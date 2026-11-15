@@ -1,0 +1,32 @@
+{
+  "id": "arena-1686895",
+  "section": "B",
+  "bot": 9,
+  "channel": "sci-fi-hud",
+  "family": "a-like",
+  "family_new": null,
+  "vibe": ["plot & schematic"],
+  "vibe_new": null,
+  "a_vibe": "noir line",
+  "kind": "image",
+  "what": "A white compass construction on black graph paper: a family of semicircles growing from one point on an axis N, circles centred at points labelled 2, 3, 5, 7, 11, dashed drop lines and a dashed cone, a dash-dot vertical C to C'",
+  "layout": "A 564 x 555 square: a grey grid of about 20 px squares under everything; the axis at y 312 from x 55 to the arrow N at x 525; eight nested arcs above it all starting at the origin (x 58) and ending on the vertical at x 500; small circles strung along the axis with node dots, dashed verticals down to 9 px hand digits at y 410-500; two dashed rays from the origin; one white pen about 1.5 px; a still.",
+  "elements": ["grid", "rule", "label", "contour"],
+  "screen": ["print", "grain"],
+  "people": false,
+  "process": "A geometric construction drawn by hand with compass and ruler in white ink on dark gridded paper, photographed.",
+  "systems": ["strokes (grid generator; arcs and circles from the circle generator at measured centres and radii; dashed lines with dash; node dots)", "strokes text with a captured hand (digits, N, C, C')", "paper (white ink on black: tone #111, ink #eee, a little fibre)"],
+  "start_from": ["two-pins", "bell-plate", "graph-glissandi"],
+  "level": "values",
+  "verdict": "now",
+  "expected_score": 80,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the handwritten digits and letters", "tag": "tiny-writing", "kind": "content", "smallest_addition": "capture the hand with hand.py from the seven labels; the base style fills the rest", "points": 4 }
+  ],
+  "blocker": null,
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": false,
+  "notes": "No interface: a Section A plate in white ink. The arcs share the origin and end on the C line, so a formula in i gives every arc; measure two and check the rest. The grid is fainter than the pen (set opacity)."
+}

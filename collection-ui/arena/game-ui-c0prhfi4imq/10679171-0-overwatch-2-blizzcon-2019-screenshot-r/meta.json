@@ -1,0 +1,76 @@
+{
+  "id": "arena-10679171",
+  "source": "arena",
+  "kind": "image",
+  "title": "0_overwatch-2_blizzcon_2019_screenshot_rio_reinhardt_1p_gameplay_01_png_jpgcopy.jpg",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10679171",
+  "source_url": "https://i2-prod.dailystar.co.uk/incoming/article20796113.ece/ALTERNATES/s1227b/0_Overwatch-2_Blizzcon_2019_Screenshot_Rio_Reinhardt_1P_Gameplay_01_png_jpgcopy.jpg",
+  "provider": "https://i2-prod.dailystar.co.uk",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10679171-0-overwatch-2-blizzcon-2019-screenshot-r",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 2181,
+  "height": 1227,
+  "orientation": "landscape",
+  "palette": [
+    "#4c5c90",
+    "#1d5ebe",
+    "#315b71",
+    "#1c284e",
+    "#7c74b4"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "731f0c0c0d3c3769",
+  "tags": [
+    "image",
+    "landscape",
+    "high-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10679171,
+    "class": "Image",
+    "connected_at": "2021-02-10T01:27:11.746Z",
+    "created_at": "2021-02-10T01:27:11.712Z"
+  },
+  "section": "B",
+  "vibe": [
+    "play hud",
+    "menu grid"
+  ],
+  "elements": [
+    "bar",
+    "readout",
+    "portrait",
+    "icon",
+    "label",
+    "reticle",
+    "gauge",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "not-yet",
+    "expected": 20,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Corner-anchored on 2181 x 1227 with wide margins: a column of three portrait rows top left (55-255 x 60-230), a right-aligned two-line objective top right, the hero hexagon and a slanted segmented bar bottom left (45-410 x 930-1065), a circular meter at bottom centre (1000, 985), four slanted key tiles and a weapon icon bottom right, a small crosshair and arc at the exact centre; bars are rows of slanted white segments, labels a bold italic sans ~14-20 px; a still.",
+    "what": "An Overwatch 2 first-person gameplay frame: team portraits with segmented health bars, an objective line, the player's segmented health bar with a hexagon portrait, a round ultimate meter, ability keys and a crosshair with an arc meter, over a bright rendered club scene with robots and the player's hammer.",
+    "proposal": "game hud"
+  }
+}

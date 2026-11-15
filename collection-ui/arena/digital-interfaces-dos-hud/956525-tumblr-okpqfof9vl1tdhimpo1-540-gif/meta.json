@@ -1,0 +1,74 @@
+{
+  "id": "arena-956525",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_okpqfof9vl1tdhimpo1_540.gif",
+  "description": "",
+  "author": "Stephane Elbaz",
+  "url": "https://www.are.na/block/956525",
+  "source_url": "http://internetblake.tumblr.com/",
+  "provider": "http://68.media.tumblr.com",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/956525-tumblr-okpqfof9vl1tdhimpo1-540-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 540,
+  "height": 399,
+  "orientation": "landscape",
+  "palette": [
+    "#161a19",
+    "#5e6b6f",
+    "#a1b0b4",
+    "#2d373a"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "4459c6146d643717",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "instrument-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 956525,
+    "class": "Image",
+    "connected_at": "2019-10-25T22:17:45.900Z",
+    "created_at": "2017-04-01T23:51:02.332Z"
+  },
+  "section": "B",
+  "vibe": [
+    "segment glow"
+  ],
+  "elements": [
+    "bar",
+    "label",
+    "icon",
+    "box",
+    "readout",
+    "gauge"
+  ],
+  "screen": [
+    "lcd",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "close",
+    "expected": 62,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 540 x 399 frame: the mode labels in a row at y~130 (Hi-Fi box at the left, the trapezoid in the middle, the I right of it), the L meter at y~205 and the R meter at y~290 (segments ~6 x 14 px at 9 px pitch from x~35), the dB scale (~13 px) between them, the right column of a boxed kanji pair, small kanji, the icon and kanji under it, the subtitle centred over the bottom quarter (~22 px and ~17 px bold); 13 frames at 40 ms: the meters bounce, the rest holds",
+    "what": "A Japanese VCR commercial on VHS: the deck's fluorescent display (boxed Hi-Fi, DIGITAL NR in a trapezoid outline, a roman I, L and R level meters of segment bars under a dB scale ending in red, a boxed 再生 with 標準, a cassette icon and ツメ折れ) with a two-line white subtitle with a black edge (再生画面のノイズをおさえる / S-デジタル・ノイズ・ワイパー)",
+    "proposal": null
+  }
+}

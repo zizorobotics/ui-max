@@ -1,0 +1,79 @@
+{
+  "id": "arena-185120",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_myn157LcO91sho8mro1_400.gif",
+  "description": "",
+  "author": "James Chae",
+  "url": "https://www.are.na/block/185120",
+  "source_url": "https://31.media.tumblr.com/c24a0d10a3dfe26bb7f0d04d5d49253d/tumblr_myn157LcO91sho8mro1_400.gif",
+  "provider": "https://31.media.tumblr.com",
+  "channels": [
+    "sci-fi-hud"
+  ],
+  "dir": "collection-ui/arena/sci-fi-hud/185120-tumblr-myn157lco91sho8mro1-400-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 400,
+  "height": 228,
+  "orientation": "landscape",
+  "palette": [
+    "#43a287",
+    "#3a5959",
+    "#888dc8",
+    "#2d7497",
+    "#54b8a6"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "9b19375673697a3c",
+  "tags": [
+    "gif",
+    "landscape",
+    "high-chroma",
+    "dark"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 185120,
+    "class": "Image",
+    "connected_at": "2018-01-18T18:18:40.333Z",
+    "created_at": "2014-01-07T17:09:18.530Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cel monitor",
+    "alert board",
+    "war room"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "canvas",
+    "bar",
+    "readout",
+    "label",
+    "box",
+    "grid"
+  ],
+  "screen": [
+    "drawn",
+    "film-composite",
+    "scanlines",
+    "grain"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "partly",
+    "expected": 35,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "Five overlapping windows on a teal desk in a 400 x 228 frame: a large plot window top left (x 15-205), a bar-chart strip top centre, a dark plot window right (x 220-385), a small dotted text window bottom left and a readout box with '30.88' in 12 px digits bottom centre; each window has a 3-4 px bevelled green frame with tabs and small header blocks, columns of 2 px text sit beside the plots; the plots and bars animate over 32 frames of 30 ms, the frames hold.",
+    "what": "A 90s anime computer screen: green bevelled panels holding a purple 3D surface plot, a yellow ribbon surface, coloured bar charts, dotted text panels and a big '30.88' readout",
+    "proposal": "cel monitor: a 90s anime's computer screen, CG panels composited onto the cel: bevelled teal frames, 3D surface plots and bar charts, dense small text, big digits, a fine dither or scanline texture over all"
+  }
+}

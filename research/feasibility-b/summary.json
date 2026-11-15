@@ -1,0 +1,2708 @@
+{
+ "section": "B",
+ "judged": 508,
+ "of": 508,
+ "mean_expected": 47.1,
+ "verdicts": {
+  "partly": 292,
+  "close": 113,
+  "not-yet": 86,
+  "now": 17
+ },
+ "levels": {
+  "inline": 123,
+  "foundation": 358,
+  "values": 23,
+  "mix": 2,
+  "recipe": 2
+ },
+ "families": {
+  "generator-panel": 108,
+  "a-like": 29,
+  "anime-screen": 58,
+  "game-menu": 80,
+  "player-skin": 43,
+  "vector-y2k": 22,
+  "off-target": 13,
+  "plot-schematic": 15,
+  "film-fui": 85,
+  "hud-cockpit": 19,
+  "cyber-wire": 15,
+  "terminal-dos": 11,
+  "cctv-osd": 10
+ },
+ "by_vibe": {
+  "panel & slider": {
+   "n": 109,
+   "mean": 51.5,
+   "verdicts": {
+    "partly": 70,
+    "close": 34,
+    "not-yet": 5
+   },
+   "calibration": [
+    "arena-24442710",
+    "arena-24442712",
+    "arena-24442983",
+    "arena-24442715",
+    "arena-24442688",
+    "arena-24442718",
+    "arena-24442719",
+    "arena-24442722",
+    "arena-24442727",
+    "arena-24442749",
+    "arena-24442809",
+    "arena-24443107",
+    "arena-24449720",
+    "arena-18468936",
+    "arena-4864654",
+    "arena-27193679",
+    "arena-29214479",
+    "arena-31692680",
+    "arena-31692681",
+    "arena-33550051",
+    "arena-35009514",
+    "arena-35314499",
+    "arena-35710798",
+    "arena-35782285",
+    "arena-35782287",
+    "arena-35782292",
+    "arena-35782294",
+    "arena-35782296",
+    "arena-36018024",
+    "arena-40353119",
+    "arena-40808896",
+    "arena-40838548",
+    "arena-40838601",
+    "arena-41253312",
+    "arena-41351498",
+    "arena-17908611",
+    "arena-26800082",
+    "arena-26800078",
+    "arena-32746311",
+    "arena-43373876",
+    "arena-43374107",
+    "arena-9600275",
+    "arena-9601218",
+    "arena-9601857",
+    "arena-9602123",
+    "arena-9602191",
+    "arena-6479956"
+   ]
+  },
+  "?": {
+   "n": 1,
+   "mean": 48.0,
+   "verdicts": {
+    "partly": 1
+   },
+   "calibration": []
+  },
+  "drawn console": {
+   "n": 45,
+   "mean": 49.4,
+   "verdicts": {
+    "partly": 19,
+    "not-yet": 8,
+    "close": 17,
+    "now": 1
+   },
+   "calibration": [
+    "arena-10675014",
+    "arena-10675477",
+    "arena-215322",
+    "arena-2272377",
+    "arena-268537",
+    "arena-740485",
+    "arena-740483",
+    "arena-740482",
+    "arena-1642906",
+    "arena-193405",
+    "arena-5416964",
+    "arena-740492",
+    "arena-740490",
+    "arena-740479",
+    "arena-740484",
+    "arena-740487",
+    "arena-740481",
+    "arena-26897791",
+    "arena-26897779",
+    "arena-10515532",
+    "arena-10515493",
+    "arena-4501383",
+    "arena-26897796",
+    "arena-26897801",
+    "arena-10515761",
+    "arena-10515684",
+    "arena-10515590"
+   ]
+  },
+  "hologram glow": {
+   "n": 29,
+   "mean": 41.6,
+   "verdicts": {
+    "partly": 20,
+    "not-yet": 7,
+    "close": 2
+   },
+   "calibration": [
+    "arena-10675026",
+    "arena-4287865",
+    "arena-4287869",
+    "arena-4287868",
+    "arena-4287921",
+    "arena-4287925",
+    "arena-740834"
+   ]
+  },
+  "menu grid": {
+   "n": 69,
+   "mean": 35.5,
+   "verdicts": {
+    "partly": 34,
+    "not-yet": 29,
+    "close": 6
+   },
+   "calibration": [
+    "arena-7380556",
+    "arena-10675187",
+    "arena-10675543",
+    "arena-10675561",
+    "arena-10675832",
+    "arena-10675891",
+    "arena-10675893",
+    "arena-10676610",
+    "arena-10676613",
+    "arena-10771697",
+    "arena-10771702",
+    "arena-10771705",
+    "arena-10818777",
+    "arena-10818781",
+    "arena-10818968",
+    "arena-5609113",
+    "arena-33679412",
+    "arena-740393",
+    "arena-12122088"
+   ]
+  },
+  "war room": {
+   "n": 50,
+   "mean": 47.8,
+   "verdicts": {
+    "close": 14,
+    "partly": 33,
+    "not-yet": 3
+   },
+   "calibration": [
+    "arena-10675138",
+    "arena-5152155",
+    "arena-10676009",
+    "arena-10676022",
+    "arena-10771995",
+    "arena-4287843",
+    "arena-4287886",
+    "arena-4287891",
+    "arena-4287922",
+    "arena-4287923",
+    "arena-4287986",
+    "arena-4287987",
+    "arena-4287988",
+    "arena-4287989",
+    "arena-4287991",
+    "arena-4287992",
+    "arena-4287996",
+    "arena-4287997",
+    "arena-4287998",
+    "arena-4288001",
+    "arena-4288008",
+    "arena-3125207",
+    "arena-740730",
+    "arena-740726",
+    "arena-1949411",
+    "arena-193905",
+    "arena-740395",
+    "arena-3628090",
+    "arena-1992136"
+   ]
+  },
+  "skin bitmap": {
+   "n": 45,
+   "mean": 40.4,
+   "verdicts": {
+    "partly": 30,
+    "now": 1,
+    "close": 1,
+    "not-yet": 13
+   },
+   "calibration": [
+    "arena-7054217",
+    "arena-10819162",
+    "arena-956525",
+    "arena-15210290",
+    "arena-15210349",
+    "arena-15210356",
+    "arena-15210357",
+    "arena-15210362",
+    "arena-15210376"
+   ]
+  },
+  "vector flash": {
+   "n": 32,
+   "mean": 52.0,
+   "verdicts": {
+    "partly": 17,
+    "close": 13,
+    "not-yet": 2
+   },
+   "calibration": [
+    "arena-2928898",
+    "arena-3737794",
+    "arena-294417",
+    "arena-3465171",
+    "arena-294416"
+   ]
+  },
+  "cockpit readout": {
+   "n": 42,
+   "mean": 40.4,
+   "verdicts": {
+    "not-yet": 13,
+    "now": 2,
+    "partly": 20,
+    "close": 7
+   },
+   "calibration": [
+    "arena-4287881",
+    "arena-4287885",
+    "arena-4288003",
+    "arena-4288004",
+    "arena-4288006",
+    "arena-182210",
+    "arena-210719",
+    "arena-83691",
+    "arena-318484",
+    "arena-4188254",
+    "arena-1108182",
+    "arena-3233171",
+    "arena-6128255",
+    "arena-17732651",
+    "arena-10515546",
+    "arena-9471429",
+    "arena-153744"
+   ]
+  },
+  "plot & schematic": {
+   "n": 25,
+   "mean": 63.2,
+   "verdicts": {
+    "now": 5,
+    "partly": 9,
+    "not-yet": 1,
+    "close": 10
+   },
+   "calibration": [
+    "arena-10771707",
+    "arena-10771691",
+    "arena-4131911",
+    "arena-928688",
+    "arena-15174775",
+    "arena-31013343",
+    "arena-10232176",
+    "arena-31373357",
+    "arena-2460808",
+    "arena-22769214",
+    "arena-507155"
+   ]
+  },
+  "phosphor text": {
+   "n": 16,
+   "mean": 55.9,
+   "verdicts": {
+    "close": 5,
+    "partly": 10,
+    "now": 1
+   },
+   "calibration": [
+    "arena-10818714",
+    "arena-161620",
+    "arena-4131902",
+    "arena-1437883",
+    "arena-14600172",
+    "arena-535635",
+    "arena-9970477",
+    "arena-243958",
+    "arena-2868004",
+    "arena-204126"
+   ]
+  },
+  "wireframe cyber": {
+   "n": 21,
+   "mean": 54.0,
+   "verdicts": {
+    "partly": 14,
+    "close": 4,
+    "not-yet": 1,
+    "now": 2
+   },
+   "calibration": [
+    "arena-149863",
+    "arena-2844303",
+    "arena-1026202",
+    "arena-1471040",
+    "arena-182192",
+    "arena-740739",
+    "arena-591296",
+    "arena-776010",
+    "arena-10515573",
+    "arena-16612210",
+    "arena-1599508",
+    "arena-10293825"
+   ]
+  },
+  "surveillance frame": {
+   "n": 13,
+   "mean": 44.8,
+   "verdicts": {
+    "partly": 8,
+    "not-yet": 4,
+    "now": 1
+   },
+   "calibration": [
+    "arena-2544885",
+    "arena-26013520",
+    "arena-26013522",
+    "arena-26465534"
+   ]
+  },
+  "flat editorial": {
+   "n": 8,
+   "mean": 54.5,
+   "verdicts": {
+    "partly": 6,
+    "now": 2
+   },
+   "calibration": [
+    "arena-15386898",
+    "arena-13697216",
+    "arena-29148398",
+    "arena-22455506"
+   ]
+  },
+  "type as matter": {
+   "n": 1,
+   "mean": 86.0,
+   "verdicts": {
+    "now": 1
+   },
+   "calibration": []
+  },
+  "1-bit & stipple": {
+   "n": 1,
+   "mean": 35.0,
+   "verdicts": {
+    "partly": 1
+   },
+   "calibration": []
+  },
+  "noir line": {
+   "n": 1,
+   "mean": 86.0,
+   "verdicts": {
+    "now": 1
+   },
+   "calibration": []
+  }
+ },
+ "proposed": {
+  "families": {
+   "brand-reel": 1,
+   "app-workspace": 1,
+   "device-skin: widen player-skin to any themed skin over a real device's software (a media player, a phone launcher, a desktop): fixed widget slots, tiny type, the theme's colours and art carry it": 1,
+   "design-spec": 3,
+   "hardware-panel: a photograph of a real control panel, dashboard or cockpit where the screen is one part of the hardware (backlit legends, knobs, switches, gauges round a display)": 1,
+   "hardware-panel: a photograph of a real control panel, dashboard or cockpit where the screen is one part of the hardware": 2,
+   "medical-overlay (or fold into hardware-panel): real instrument symbology projected over a live medical image, a surgical microscope's guidance ring": 1,
+   "device-display: the fluorescent or lcd panel of a consumer device (vcr, hi-fi deck, car stereo, camera): fixed segments, level meters, boxed mode labels, icons and kanji": 1,
+   "mono-print: graphic design in the terminal idiom (bitmap or monospace type, pictograms, rules, spec tables) laid out as print, web or brand motion on paper white or one flat colour, with no screen in it": 5,
+   "infographic: isometric explanatory drawings with numbered markers, callout lists, a title band and an inset map, flat shaded (h5's remind me, popular mechanics)": 1
+  },
+  "vibes": {
+   "type tool": 19,
+   "image-to-marks": 8,
+   "shader playground": 8,
+   "pattern tool": 9,
+   "brand tool": 5,
+   "play hud: corner-anchored overlays over a live 3d scene (health and resource bars, minimap, objective line, waypoint markers, a target reticle); the scene under it is content": 9,
+   "ransom pop: loud red, black and white; ransom-note words of mixed faces each letter in its own box and turn, jagged slanted panels, halftone dots, drawn character art, every change animated (persona 5)": 4,
+   "switchboard: a fictional machine's control board drawn flat (breakers, toggles, lock switches, knobs, ports, fuses) in two or three muted inks on a dark plate; calm, tactile, every control labelled": 1,
+   "game map": 2,
+   "game hud": 9,
+   "spec sheet": 1,
+   "station terminal": 4,
+   "bitmap ui": 1,
+   "sensor scan: a 3d subject as a depth sensor sees it (point clouds, contour slices with stair-stepped edges, low-poly wire), crisp and unglowing": 2,
+   "dial cluster: flat concentric gauges (rings, arc segments, tick rings, nested polygons) with tagged readouts in two or three hues on black; the designed-instrument look of film cockpits": 7,
+   "floating widgets: unboxed widgets (a wire globe, rings, scans, lists, a mesh organ) floating on black, tied by leader lines and tiny labels, two accent hues (teal and amber); the guardians dossier look": 1,
+   "worn signal: a simple interface seen through a failing video signal (horizontal banding, chroma split, noise, rolling dark bars, lost-feed panes)": 3,
+   "instrument console: operator screens of real machinery (sonar waterfalls, radar discs with rings and sweeps, filled readout boxes, button grids, bar gauges, audio desks) in one phosphor hue on black, flat and realistic": 16,
+   "alert board: urgent, bold condensed capitals in red or orange boxes and brackets, warning triangles, hazard stripes, blinking; the feel of drawn console without the hand-drawn medium": 1,
+   "paper interface: a few flat navy marks and tiny mono labels on a grainy pale paper ground, slightly misregistered like a print; quiet where vector flash is loud": 1,
+   "spec sheet: deadpan product-label typography, mono or bitmap caps on a character grid, pictograms, generous white": 5,
+   "bitmap desktop: an 8- or 16-bit gui (overlapping windows with title bars, menus, icons, a taskbar) in 1-bit or a few colours, every pixel on the grid": 2,
+   "fan-art skin: a character or franchise illustration fills one or more windows and the controls are a thin overlay in its colours; the art carries it, not the scheme": 29,
+   "flat motion ident: a broadcast or brand package in fui dress; flat panels in two or three tones, a wide square techno face typed on, a logo written on, no glow and no grain": 1,
+   "hairline build: one-hue hairlines on black (rings with ticks, small panels of waveforms and labels, leader lines and curves joining them) that build on piece by piece round a central target; no footage, no glow": 1,
+   "cel monitor: a 90s anime's computer screen, cg panels composited onto the cel: bevelled teal frames, 3d surface plots and bar charts, dense small text, big digits, a fine dither or scanline texture over all": 5,
+   "play hud: readouts and bars pinned to the corners over a live 3d game scene (lap timers, position, speed), between cockpit readout and menu grid": 1
+  }
+ },
+ "people": [
+  "arena-24442736",
+  "arena-34097674",
+  "arena-41245786",
+  "arena-41392491",
+  "arena-42287320",
+  "arena-42484660",
+  "arena-43374172",
+  "arena-10675062",
+  "arena-10675066",
+  "arena-7380628",
+  "arena-7359469",
+  "arena-7380627",
+  "arena-7380584",
+  "arena-10675540",
+  "arena-10675895",
+  "arena-10675896",
+  "arena-10675898",
+  "arena-10676017",
+  "arena-10676218",
+  "arena-10676230",
+  "arena-10676514",
+  "arena-10679850",
+  "arena-10679857",
+  "arena-10681707",
+  "arena-10771704",
+  "arena-4287870",
+  "arena-4287918",
+  "arena-4287917",
+  "arena-135092",
+  "arena-368781",
+  "arena-457823",
+  "arena-1021204",
+  "arena-1810452",
+  "arena-3125206",
+  "arena-3086740",
+  "arena-5128679",
+  "arena-1574327",
+  "arena-16632046",
+  "arena-15210248",
+  "arena-15210252",
+  "arena-15210255",
+  "arena-15210262",
+  "arena-15210264",
+  "arena-15210268",
+  "arena-15210272",
+  "arena-15210274",
+  "arena-15210277",
+  "arena-15210283",
+  "arena-15210286",
+  "arena-15210288",
+  "arena-15210293",
+  "arena-15210297",
+  "arena-15210300",
+  "arena-15210302",
+  "arena-15210303",
+  "arena-15210306",
+  "arena-15210310",
+  "arena-15210311",
+  "arena-15210323",
+  "arena-15210335",
+  "arena-15210337",
+  "arena-15210346",
+  "arena-15210347",
+  "arena-15210397",
+  "arena-15210398",
+  "arena-254193",
+  "arena-769279",
+  "arena-1471026",
+  "arena-6840231",
+  "arena-5740252",
+  "arena-4340703",
+  "arena-12121894",
+  "arena-26897776",
+  "arena-10515721",
+  "arena-10515613",
+  "arena-10515588"
+ ],
+ "a_like": {
+  "arena-24442725": "type as matter",
+  "arena-41018152": "type as matter",
+  "arena-4287871": "op & warp",
+  "arena-15386898": "flat editorial",
+  "arena-5984431": "flat editorial",
+  "arena-13697216": "flat editorial",
+  "arena-14811870": "type as matter",
+  "arena-3491979": "flat editorial",
+  "arena-25720956": "flat editorial",
+  "arena-2249741": "flat editorial",
+  "arena-29148398": "flat editorial",
+  "arena-5866495": "1-bit & stipple",
+  "arena-22455506": "flat editorial",
+  "arena-7094358": "noir line",
+  "arena-769279": "colour bloom",
+  "arena-1323144": "paper & ink",
+  "arena-883069": "noir line",
+  "arena-1104661": "scan & relief",
+  "arena-1180204": "noir line",
+  "arena-1686895": "noir line",
+  "arena-1471026": "op & warp",
+  "arena-1704092": "paper & ink",
+  "arena-4340703": "pixel craft",
+  "arena-1513761": "signal & glitch",
+  "arena-12121845": "chrome & bevel",
+  "arena-12121992": "flat editorial",
+  "arena-12122100": "op & warp",
+  "arena-12122101": "flat editorial",
+  "arena-12122104": "type as matter"
+ },
+ "off_target": [
+  "arena-10675596",
+  "arena-10676218",
+  "arena-10729602",
+  "arena-457823",
+  "arena-2935320",
+  "arena-1169564",
+  "arena-3359396",
+  "arena-3193663",
+  "arena-3544211",
+  "arena-809380",
+  "arena-919541",
+  "arena-158394",
+  "arena-12122028"
+ ],
+ "elements": {
+  "label": 474,
+  "readout": 321,
+  "icon": 222,
+  "rule": 201,
+  "box": 200,
+  "list": 161,
+  "button": 159,
+  "slider": 146,
+  "menu": 145,
+  "footage": 137,
+  "grid": 135,
+  "bar": 128,
+  "window": 124,
+  "table": 114,
+  "canvas": 113,
+  "logo": 98,
+  "title-bar": 95,
+  "cursor": 90,
+  "reticle": 88,
+  "wireframe": 81,
+  "portrait": 71,
+  "gauge": 70,
+  "map": 61,
+  "spectrum": 55,
+  "swatch": 53,
+  "alert": 49,
+  "scrollbar": 42,
+  "card": 40,
+  "skin-art": 40,
+  "particles": 39,
+  "waveform": 38,
+  "timestamp": 38,
+  "thumbnail": 37,
+  "hologram": 37,
+  "diagonal": 36,
+  "tape": 36,
+  "graticule": 35,
+  "progress": 25,
+  "compass": 24,
+  "checkbox": 22
+ },
+ "screens": {
+  "clean-render": 257,
+  "none": 173,
+  "glow": 148,
+  "web": 108,
+  "blur": 97,
+  "film-composite": 90,
+  "jpeg": 89,
+  "bitmap": 77,
+  "grain": 61,
+  "drawn": 55,
+  "photo-of-screen": 34,
+  "crt": 32,
+  "print": 25,
+  "lcd": 12,
+  "scanlines": 10,
+  "curvature": 8,
+  "moiré": 3
+ },
+ "gaps": [
+  {
+   "tag": "footage-under-ui",
+   "items": 91,
+   "points": 2154.0,
+   "kinds": {
+    "content": 91
+   },
+   "vibes": {
+    "panel & slider": 2,
+    "menu grid": 44,
+    "war room": 9,
+    "cockpit readout": 16,
+    "plot & schematic": 2,
+    "hologram glow": 5,
+    "drawn console": 5,
+    "surveillance frame": 2,
+    "vector flash": 4,
+    "phosphor text": 1,
+    "wireframe cyber": 1
+   },
+   "top_addition": "a stand-in plate"
+  },
+  {
+   "tag": "photo-content",
+   "items": 76,
+   "points": 1426.0,
+   "kinds": {
+    "content": 76
+   },
+   "vibes": {
+    "panel & slider": 25,
+    "menu grid": 8,
+    "war room": 8,
+    "cockpit readout": 8,
+    "plot & schematic": 2,
+    "hologram glow": 4,
+    "flat editorial": 2,
+    "vector flash": 6,
+    "phosphor text": 1,
+    "wireframe cyber": 2,
+    "drawn console": 2,
+    "surveillance frame": 8
+   },
+   "top_addition": "stand-in images in card slots"
+  },
+  {
+   "tag": "layout-grid",
+   "items": 153,
+   "points": 895.0,
+   "kinds": {
+    "engine": 153
+   },
+   "vibes": {
+    "panel & slider": 38,
+    "drawn console": 11,
+    "hologram glow": 8,
+    "menu grid": 20,
+    "war room": 40,
+    "skin bitmap": 1,
+    "phosphor text": 6,
+    "cockpit readout": 11,
+    "wireframe cyber": 2,
+    "flat editorial": 6,
+    "vector flash": 8,
+    "surveillance frame": 1,
+    "noir line": 1
+   },
+   "top_addition": "a layout system"
+  },
+  {
+   "tag": "typeface-missing",
+   "items": 162,
+   "points": 751.0,
+   "kinds": {
+    "content": 157,
+    "engine": 5
+   },
+   "vibes": {
+    "panel & slider": 63,
+    "hologram glow": 3,
+    "menu grid": 27,
+    "war room": 8,
+    "vector flash": 13,
+    "cockpit readout": 10,
+    "plot & schematic": 12,
+    "phosphor text": 3,
+    "drawn console": 13,
+    "wireframe cyber": 4,
+    "flat editorial": 2,
+    "surveillance frame": 3,
+    "noir line": 1
+   },
+   "top_addition": "per-glyph face choice by measured error"
+  },
+  {
+   "tag": "slider-panel",
+   "items": 101,
+   "points": 685.0,
+   "kinds": {
+    "engine": 101
+   },
+   "vibes": {
+    "panel & slider": 93,
+    "war room": 8
+   },
+   "top_addition": "a panel generator with a dark skin"
+  },
+  {
+   "tag": "skin-art",
+   "items": 44,
+   "points": 670.0,
+   "kinds": {
+    "content": 44
+   },
+   "vibes": {
+    "menu grid": 2,
+    "skin bitmap": 41,
+    "vector flash": 1
+   },
+   "top_addition": "stand-in frame art only (or the reference's crops under the reference policy)"
+  },
+  {
+   "tag": "window-chrome",
+   "items": 86,
+   "points": 518.0,
+   "kinds": {
+    "engine": 86
+   },
+   "vibes": {
+    "panel & slider": 32,
+    "menu grid": 1,
+    "war room": 1,
+    "phosphor text": 3,
+    "plot & schematic": 2,
+    "skin bitmap": 42,
+    "drawn console": 3,
+    "vector flash": 1,
+    "surveillance frame": 1
+   },
+   "top_addition": "a player-skin template: the element map as data drawn by shape and pixels"
+  },
+  {
+   "tag": "menu-list",
+   "items": 113,
+   "points": 506.0,
+   "kinds": {
+    "engine": 113
+   },
+   "vibes": {
+    "panel & slider": 2,
+    "menu grid": 45,
+    "war room": 12,
+    "cockpit readout": 3,
+    "plot & schematic": 2,
+    "hologram glow": 4,
+    "drawn console": 1,
+    "phosphor text": 1,
+    "skin bitmap": 42,
+    "vector flash": 1
+   },
+   "top_addition": "a list system: rows as data with normal/current/selected colours"
+  },
+  {
+   "tag": "bitmap-font",
+   "items": 77,
+   "points": 500.0,
+   "kinds": {
+    "engine": 76,
+    "content": 1
+   },
+   "vibes": {
+    "panel & slider": 5,
+    "menu grid": 2,
+    "skin bitmap": 43,
+    "wireframe cyber": 4,
+    "phosphor text": 10,
+    "flat editorial": 2,
+    "plot & schematic": 2,
+    "vector flash": 1,
+    "war room": 1,
+    "cockpit readout": 1,
+    "surveillance frame": 6
+   },
+   "top_addition": "a bitmap-font system reading the skin's glyph strips off the reference"
+  },
+  {
+   "tag": "trace-to-strokes",
+   "items": 50,
+   "points": 442.0,
+   "kinds": {
+    "content": 45,
+    "tool": 5
+   },
+   "vibes": {
+    "panel & slider": 9,
+    "?": 1,
+    "drawn console": 8,
+    "menu grid": 8,
+    "plot & schematic": 2,
+    "hologram glow": 4,
+    "war room": 6,
+    "cockpit readout": 2,
+    "wireframe cyber": 2,
+    "flat editorial": 1,
+    "vector flash": 4,
+    "phosphor text": 2,
+    "skin bitmap": 1
+   },
+   "top_addition": "trace into shape paths"
+  },
+  {
+   "tag": "text-content",
+   "items": 62,
+   "points": 279.0,
+   "kinds": {
+    "engine": 2,
+    "content": 60
+   },
+   "vibes": {
+    "panel & slider": 1,
+    "drawn console": 9,
+    "menu grid": 8,
+    "war room": 22,
+    "skin bitmap": 1,
+    "cockpit readout": 4,
+    "hologram glow": 4,
+    "phosphor text": 5,
+    "flat editorial": 1,
+    "vector flash": 3,
+    "plot & schematic": 4
+   },
+   "top_addition": "several text items per glyphs system; rows as data in the list generators"
+  },
+  {
+   "tag": "reticle-ladder",
+   "items": 49,
+   "points": 238.0,
+   "kinds": {
+    "engine": 49
+   },
+   "vibes": {
+    "cockpit readout": 30,
+    "war room": 11,
+    "hologram glow": 2,
+    "surveillance frame": 2,
+    "plot & schematic": 1,
+    "phosphor text": 1,
+    "wireframe cyber": 2
+   },
+   "top_addition": "a hud strokes generator"
+  },
+  {
+   "tag": "map-graticule",
+   "items": 25,
+   "points": 231.0,
+   "kinds": {
+    "engine": 16,
+    "content": 9
+   },
+   "vibes": {
+    "war room": 6,
+    "menu grid": 6,
+    "wireframe cyber": 5,
+    "cockpit readout": 2,
+    "plot & schematic": 5,
+    "drawn console": 1
+   },
+   "top_addition": "a minimap generator: a clipped plan, a compass ring with letters, markers at points, a view cone"
+  },
+  {
+   "tag": "screen-finish",
+   "items": 49,
+   "points": 197.0,
+   "kinds": {
+    "engine": 49
+   },
+   "vibes": {
+    "vector flash": 1,
+    "phosphor text": 6,
+    "plot & schematic": 4,
+    "menu grid": 2,
+    "cockpit readout": 6,
+    "war room": 3,
+    "wireframe cyber": 8,
+    "surveillance frame": 6,
+    "hologram glow": 1,
+    "skin bitmap": 1,
+    "drawn console": 11
+   },
+   "top_addition": "a captured-video finish preset"
+  },
+  {
+   "tag": "readout-numbers",
+   "items": 48,
+   "points": 187.0,
+   "kinds": {
+    "engine": 48
+   },
+   "vibes": {
+    "panel & slider": 1,
+    "cockpit readout": 6,
+    "menu grid": 10,
+    "phosphor text": 1,
+    "war room": 8,
+    "hologram glow": 4,
+    "wireframe cyber": 3,
+    "drawn console": 10,
+    "vector flash": 2,
+    "plot & schematic": 2,
+    "surveillance frame": 1
+   },
+   "top_addition": "a text-grid system: lines of monospace text on a cell grid whose fields take formatted numbers from drivers, with an inverse-video highlight row"
+  },
+  {
+   "tag": "model-content",
+   "items": 15,
+   "points": 166.0,
+   "kinds": {
+    "content": 15
+   },
+   "vibes": {
+    "panel & slider": 1,
+    "hologram glow": 6,
+    "cockpit readout": 6,
+    "war room": 2
+   },
+   "top_addition": "stand-in meshes with a glowing wire-and-shade material"
+  },
+  {
+   "tag": "character-art",
+   "items": 13,
+   "points": 154.0,
+   "kinds": {
+    "content": 13
+   },
+   "vibes": {
+    "drawn console": 1,
+    "menu grid": 11,
+    "war room": 1
+   },
+   "top_addition": "stand-ins only, or the reference's own crops under the reference policy"
+  },
+  {
+   "tag": "illustration-content",
+   "items": 8,
+   "points": 152.0,
+   "kinds": {
+    "content": 8
+   },
+   "vibes": {
+    "vector flash": 3,
+    "drawn console": 5
+   },
+   "top_addition": "none in 30 minutes: an authored vector character is a drawing job; leave a silhouette stand-in"
+  },
+  {
+   "tag": "waveform-scope",
+   "items": 33,
+   "points": 142.0,
+   "kinds": {
+    "engine": 33
+   },
+   "vibes": {
+    "panel & slider": 2,
+    "skin bitmap": 3,
+    "menu grid": 1,
+    "war room": 17,
+    "hologram glow": 2,
+    "drawn console": 5,
+    "cockpit readout": 2,
+    "wireframe cyber": 1
+   },
+   "top_addition": "a waveform generator for strokes: samples (noise or an audio file) as a polyline, a spectrum as bars"
+  },
+  {
+   "tag": "icon-set",
+   "items": 32,
+   "points": 139.0,
+   "kinds": {
+    "content": 32
+   },
+   "vibes": {
+    "drawn console": 1,
+    "hologram glow": 2,
+    "menu grid": 17,
+    "skin bitmap": 1,
+    "war room": 6,
+    "cockpit readout": 5
+   },
+   "top_addition": "icons traced once into shape paths on a shared icon sheet"
+  },
+  {
+   "tag": "tiny-writing",
+   "items": 32,
+   "points": 122.0,
+   "kinds": {
+    "engine": 6,
+    "content": 26
+   },
+   "vibes": {
+    "panel & slider": 2,
+    "menu grid": 8,
+    "hologram glow": 3,
+    "cockpit readout": 4,
+    "drawn console": 4,
+    "vector flash": 6,
+    "flat editorial": 1,
+    "skin bitmap": 1,
+    "war room": 1,
+    "plot & schematic": 2
+   },
+   "top_addition": "glyphs hinted at small sizes"
+  },
+  {
+   "tag": "japanese-type",
+   "items": 23,
+   "points": 105.0,
+   "kinds": {
+    "content": 15,
+    "engine": 8
+   },
+   "vibes": {
+    "panel & slider": 2,
+    "drawn console": 7,
+    "menu grid": 6,
+    "war room": 1,
+    "skin bitmap": 3,
+    "flat editorial": 1,
+    "wireframe cyber": 1,
+    "plot & schematic": 1,
+    "surveillance frame": 1
+   },
+   "top_addition": "confirm a CJK system face in glyphs"
+  },
+  {
+   "tag": "hologram-glow",
+   "items": 16,
+   "points": 97.0,
+   "kinds": {
+    "engine": 16
+   },
+   "vibes": {
+    "hologram glow": 11,
+    "menu grid": 2,
+    "drawn console": 3
+   },
+   "top_addition": "a hud ring-stack generator: radii, widths, dash patterns, arc spans and glow per ring as one strokes item"
+  },
+  {
+   "tag": "icon-glyphs",
+   "items": 18,
+   "points": 85.0,
+   "kinds": {
+    "content": 18
+   },
+   "vibes": {
+    "menu grid": 17,
+    "plot & schematic": 1
+   },
+   "top_addition": "an icon generator of pictograms as shape paths"
+  },
+  {
+   "tag": "ui-state-timeline",
+   "items": 13,
+   "points": 79.0,
+   "kinds": {
+    "engine": 2,
+    "content": 2,
+    "analysis": 9
+   },
+   "vibes": {
+    "panel & slider": 13
+   },
+   "top_addition": "a states list on the layout: each state's open rows and values, keyed transitions, a scripted cursor"
+  },
+  {
+   "tag": "video-footage",
+   "items": 9,
+   "points": 71.0,
+   "kinds": {
+    "content": 9
+   },
+   "vibes": {
+    "panel & slider": 1,
+    "menu grid": 2,
+    "wireframe cyber": 2,
+    "hologram glow": 1,
+    "cockpit readout": 1,
+    "vector flash": 1,
+    "phosphor text": 1
+   },
+   "top_addition": "sample frames from the video before a build"
+  },
+  {
+   "tag": "page-of-text",
+   "items": 4,
+   "points": 69.0,
+   "kinds": {
+    "content": 4
+   },
+   "vibes": {
+    "panel & slider": 1,
+    "flat editorial": 2,
+    "vector flash": 1
+   },
+   "top_addition": "transcribe the legible cards; tiny text at 13 % as grey bars"
+  },
+  {
+   "tag": "icon-art",
+   "items": 9,
+   "points": 65.0,
+   "kinds": {
+    "content": 9
+   },
+   "vibes": {
+    "panel & slider": 3,
+    "vector flash": 6
+   },
+   "top_addition": "stand-in icons as shaded shape data (radial gradients, a highlight); or a raymarched star rendered once into a layer and stamped as an image"
+  },
+  {
+   "tag": "mesh-wireframe",
+   "items": 6,
+   "points": 58.0,
+   "kinds": {
+    "engine": 5,
+    "content": 1
+   },
+   "vibes": {
+    "wireframe cyber": 4,
+    "drawn console": 1,
+    "hologram glow": 1
+   },
+   "top_addition": "a strokes generator 'mesh' that draws a primitive's or an OBJ's edges in world space (box, cylinder, torus, tunnel, plane grid), with hidden-line removal as an option"
+  },
+  {
+   "tag": "surface-plot",
+   "items": 6,
+   "points": 58.0,
+   "kinds": {
+    "engine": 6
+   },
+   "vibes": {
+    "plot & schematic": 1,
+    "drawn console": 1,
+    "wireframe cyber": 3,
+    "hologram glow": 1
+   },
+   "top_addition": "a strokes or shape generator: slice a height function or table into N profiles, fill each to a baseline and draw back to front"
+  },
+  {
+   "tag": "game-art",
+   "items": 7,
+   "points": 49.0,
+   "kinds": {
+    "content": 7
+   },
+   "vibes": {
+    "menu grid": 4,
+    "plot & schematic": 2,
+    "war room": 1
+   },
+   "top_addition": "a traced stand-in of the mark"
+  },
+  {
+   "tag": "texture-kind",
+   "items": 4,
+   "points": 45.0,
+   "kinds": {
+    "content": 2,
+    "engine": 1,
+    "analysis": 1
+   },
+   "vibes": {
+    "hologram glow": 1,
+    "war room": 2,
+    "phosphor text": 1
+   },
+   "top_addition": "none: the kind of texture, not the picture"
+  },
+  {
+   "tag": "cel-trace",
+   "items": 2,
+   "points": 40.0,
+   "kinds": {
+    "tool": 2
+   },
+   "vibes": {
+    "drawn console": 1,
+    "cockpit readout": 1
+   },
+   "top_addition": "a tool that segments a flat-colour cel into colour regions as shape polygons and its ink lines as strokes (trace.py for the lines, k-means regions for the fills)"
+  },
+  {
+   "tag": "screen-in-space",
+   "items": 4,
+   "points": 36.0,
+   "kinds": {
+    "engine": 4
+   },
+   "vibes": {
+    "cockpit readout": 1,
+    "plot & schematic": 1,
+    "hologram glow": 2
+   },
+   "top_addition": "an image-system 'plane' mode that lays a layer on a 3D quad through the document camera, plus a depth-of-field blur by distance"
+  },
+  {
+   "tag": "type-on-path",
+   "items": 5,
+   "points": 35.0,
+   "kinds": {
+    "engine": 5
+   },
+   "vibes": {
+    "panel & slider": 5
+   },
+   "top_addition": "a path option on glyphs: set text along a circle or any drawn path, letters turned to the tangent, repeat to fill"
+  },
+  {
+   "tag": "depth-contour",
+   "items": 6,
+   "points": 33.0,
+   "kinds": {
+    "engine": 6
+   },
+   "vibes": {
+    "hologram glow": 3,
+    "cockpit readout": 1,
+    "war room": 2
+   },
+   "top_addition": "a contour finish: iso-lines of a layer's depth or luma at n levels, aliased or anti-aliased, on a chosen cell size (marching squares in one pass)"
+  },
+  {
+   "tag": "motion-fit",
+   "items": 6,
+   "points": 32.0,
+   "kinds": {
+    "analysis": 6
+   },
+   "vibes": {
+    "panel & slider": 6
+   },
+   "top_addition": "measure tile offsets per frame from the video (a column-over-time image per tile row) before writing the formula"
+  },
+  {
+   "tag": "layer-perspective",
+   "items": 5,
+   "points": 32.0,
+   "kinds": {
+    "engine": 5
+   },
+   "vibes": {
+    "drawn console": 2,
+    "cockpit readout": 1,
+    "phosphor text": 1,
+    "plot & schematic": 1
+   },
+   "top_addition": "an image-system option that maps a layer onto a 3D quad (rotate about x or y with perspective, origin on an edge), driver-animated"
+  },
+  {
+   "tag": "gauge-bar",
+   "items": 8,
+   "points": 31.0,
+   "kinds": {
+    "engine": 8
+   },
+   "vibes": {
+    "menu grid": 7,
+    "skin bitmap": 1
+   },
+   "top_addition": "a gauge generator in shapes: track (line or arc), value, gradient stops, segments with gap, end cap shapes, a marker and a bound label"
+  },
+  {
+   "tag": "perspective-plane",
+   "items": 5,
+   "points": 30.0,
+   "kinds": {
+    "engine": 5
+   },
+   "vibes": {
+    "menu grid": 4,
+    "war room": 1
+   },
+   "top_addition": "an image-system option to place a layer on a quad in 3D under the document camera (or by four corner points)"
+  },
+  {
+   "tag": "scan-geometry",
+   "items": 1,
+   "points": 30.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "a stand-in room of boxes and a curved ceiling sampled on the sensor's grid; no way to recover the true scan from 2D frames"
+  },
+  {
+   "tag": "point-cloud",
+   "items": 5,
+   "points": 27.0,
+   "kinds": {
+    "engine": 5
+   },
+   "vibes": {
+    "hologram glow": 5
+   },
+   "top_addition": "an emitter shape that samples a mesh's or an SDF's surface (area-weighted), with colour by camera distance"
+  },
+  {
+   "tag": "simulation-field",
+   "items": 2,
+   "points": 27.0,
+   "kinds": {
+    "content": 1,
+    "analysis": 1
+   },
+   "vibes": {
+    "plot & schematic": 1,
+    "drawn console": 1
+   },
+   "top_addition": "fit an analytic swirl to the contours; or load the field from the picture's colours inverted through the colour bar"
+  },
+  {
+   "tag": "mesh-content",
+   "items": 2,
+   "points": 25.0,
+   "kinds": {
+    "content": 2
+   },
+   "vibes": {
+    "wireframe cyber": 2
+   },
+   "top_addition": "load a mesh file (OBJ or GLB) into bakeSDF or instances from a document"
+  },
+  {
+   "tag": "corner-pin",
+   "items": 5,
+   "points": 24.0,
+   "kinds": {
+    "engine": 5
+   },
+   "vibes": {
+    "hologram glow": 1,
+    "war room": 4
+   },
+   "top_addition": "a four-corner image placement plus a ramped blur"
+  },
+  {
+   "tag": "data-charts",
+   "items": 5,
+   "points": 24.0,
+   "kinds": {
+    "engine": 5
+   },
+   "vibes": {
+    "menu grid": 1,
+    "plot & schematic": 2,
+    "drawn console": 2
+   },
+   "top_addition": "a chart generator: radar, pie, line-with-nodes and bar rows from a table of values, emitted as shapes and strokes"
+  },
+  {
+   "tag": "warp-match",
+   "items": 3,
+   "points": 24.0,
+   "kinds": {
+    "analysis": 3
+   },
+   "vibes": {
+    "panel & slider": 3
+   },
+   "top_addition": "fit the warp field's frequency and the echo lag to the frames on the CPU before a capture"
+  },
+  {
+   "tag": "ui-transition",
+   "items": 5,
+   "points": 23.0,
+   "kinds": {
+    "engine": 5
+   },
+   "vibes": {
+    "menu grid": 5
+   },
+   "top_addition": "enter and exit keys per layer (from, to, ease, delay) as a transition vocabulary over the existing drivers"
+  },
+  {
+   "tag": "perspective-layer",
+   "items": 4,
+   "points": 23.0,
+   "kinds": {
+    "engine": 4
+   },
+   "vibes": {
+    "drawn console": 4
+   },
+   "top_addition": "a 'corners' option on the image system: four destination points, sampled through the homography"
+  },
+  {
+   "tag": "build-on",
+   "items": 5,
+   "points": 22.0,
+   "kinds": {
+    "engine": 5
+   },
+   "vibes": {
+    "war room": 2,
+    "menu grid": 1,
+    "drawn console": 1,
+    "hologram glow": 1
+   },
+   "top_addition": "a 'sequence' driver: one list of element ids with start times that sets visible, trim and fade together"
+  },
+  {
+   "tag": "gesture-paths",
+   "items": 2,
+   "points": 21.0,
+   "kinds": {
+    "content": 2
+   },
+   "vibes": {
+    "panel & slider": 2
+   },
+   "top_addition": "trace each ribbon's path from the frames (the stamp's size is printed in the panel) as keyed positions; else stand-in paths"
+  },
+  {
+   "tag": "ribbon-twist",
+   "items": 2,
+   "points": 20.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "?": 1,
+    "panel & slider": 1
+   },
+   "top_addition": "a twist option on strokes dashes: each dash turned about the path tangent by a driver, foreshortened, its colour taken from front or back"
+  },
+  {
+   "tag": "arabic-type",
+   "items": 1,
+   "points": 20.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "lend the reference's own silhouette (frame 040 is solid red on black: threshold it) as the mask under the reference policy, else an installed Arabic face such as Aldhabi or Sakkal Majalla as a stand-in"
+  },
+  {
+   "tag": "unseen-frames",
+   "items": 2,
+   "points": 20.0,
+   "kinds": {
+    "analysis": 2
+   },
+   "vibes": {
+    "plot & schematic": 1,
+    "drawn console": 1
+   },
+   "top_addition": "extract the gif's 40 frames and stitch the plan from the crops"
+  },
+  {
+   "tag": "field-display",
+   "items": 2,
+   "points": 20.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "panel & slider": 2
+   },
+   "top_addition": "a document system that draws a reaction or automaton field through a colour map and an emboss (today only a code piece can)"
+  },
+  {
+   "tag": "world-labels",
+   "items": 2,
+   "points": 18.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "hologram glow": 2
+   },
+   "top_addition": "glyphs anchored to a world point and plane (position, normal, up), projected with the document camera, drawn with coverage like 2D glyphs"
+  },
+  {
+   "tag": "ui-icons",
+   "items": 6,
+   "points": 16.0,
+   "kinds": {
+    "content": 6
+   },
+   "vibes": {
+    "panel & slider": 6
+   },
+   "top_addition": "a small icon set as svg paths"
+  },
+  {
+   "tag": "screen-perspective",
+   "items": 2,
+   "points": 16.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "panel & slider": 2
+   },
+   "top_addition": "a quad option on the image system: four corner points per frame (a homography), keyed from a tracked screen"
+  },
+  {
+   "tag": "projection-map",
+   "items": 2,
+   "points": 16.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "panel & slider": 2
+   },
+   "top_addition": "a 'project' option for raymarch/instances materials: sample a layer through a second camera's view-projection (position, rotation, fov as data)"
+  },
+  {
+   "tag": "ascii-render",
+   "items": 3,
+   "points": 16.0,
+   "kinds": {
+    "engine": 3
+   },
+   "vibes": {
+    "panel & slider": 3
+   },
+   "top_addition": "expose asciiPass as a document post step: cell size, set string, luma thresholds, colours, font"
+  },
+  {
+   "tag": "ransom-type",
+   "items": 3,
+   "points": 16.0,
+   "kinds": {
+    "engine": 3
+   },
+   "vibes": {
+    "menu grid": 3
+   },
+   "top_addition": "a per-glyph style list in glyphs (font, size, rotate, ink, box fill per letter) so a ransom word is one item"
+  },
+  {
+   "tag": "soft-cells",
+   "items": 1,
+   "points": 15.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a raymarch scene recipe for rounded Voronoi cells with a band material, plus depth-of-field (a depth-aware blur pass)"
+  },
+  {
+   "tag": "variable-type",
+   "items": 3,
+   "points": 15.0,
+   "kinds": {
+    "engine": 3
+   },
+   "vibes": {
+    "panel & slider": 3
+   },
+   "top_addition": "a per-glyph axis driver on glyphs: height, width, slant by a curve over the letter index"
+  },
+  {
+   "tag": "ribbon-sweep-3d",
+   "items": 1,
+   "points": 15.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "vector flash": 1
+   },
+   "top_addition": "a band sweep in system/tube or raymarch: a flat rectangle cross-section along a 3D path with twist, lit"
+  },
+  {
+   "tag": "modular-glyphs",
+   "items": 1,
+   "points": 14.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "author the line's 14 letters once as shape data (bars, ring arcs, discs) measured off the rest frame, or a tool that decomposes a font's outlines into shape primitives"
+  },
+  {
+   "tag": "png-glitch",
+   "items": 1,
+   "points": 14.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "an effect plugin: decode-time PNG filter errors per row (filter type, error rate, seed) over a layer, emulating sub, up, average and paeth with 8-bit wraparound"
+  },
+  {
+   "tag": "pattern-fill",
+   "items": 5,
+   "points": 14.0,
+   "kinds": {
+    "engine": 5
+   },
+   "vibes": {
+    "menu grid": 2,
+    "phosphor text": 1,
+    "plot & schematic": 1,
+    "cockpit readout": 1
+   },
+   "top_addition": "a pattern fill on shape items (the 17 bitmap fills plus a rotated dot lattice with a scale and angle)"
+  },
+  {
+   "tag": "plot-data",
+   "items": 2,
+   "points": 14.0,
+   "kinds": {
+    "content": 2
+   },
+   "vibes": {
+    "plot & schematic": 2
+   },
+   "top_addition": "fit a displacement formula to the dots (radial fronts from a source, lattice compression by distance) in a CPU script"
+  },
+  {
+   "tag": "plot-axes",
+   "items": 3,
+   "points": 14.0,
+   "kinds": {
+    "engine": 3
+   },
+   "vibes": {
+    "plot & schematic": 2,
+    "phosphor text": 1
+   },
+   "top_addition": "an axes element: plot rect, ranges, major/minor ticks, number format, titles, in any strokes text style"
+  },
+  {
+   "tag": "field-marks",
+   "items": 3,
+   "points": 13.0,
+   "kinds": {
+    "engine": 3
+   },
+   "vibes": {
+    "panel & slider": 3
+   },
+   "top_addition": "mark-grid colour bands: a list of [lo, hi, colour] over a layer's value, one mark per cell"
+  },
+  {
+   "tag": "depth-of-field",
+   "items": 3,
+   "points": 12.0,
+   "kinds": {
+    "engine": 3
+   },
+   "vibes": {
+    "panel & slider": 1,
+    "war room": 2
+   },
+   "top_addition": "a dof post pass reading the depth texture (circle of confusion by distance from a focus plane)"
+  },
+  {
+   "tag": "glyph-outline-morph",
+   "items": 1,
+   "points": 12.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a glyph-outline generator for strokes (contours of a set letter as paths, resampled to a common count so two faces interpolate)"
+  },
+  {
+   "tag": "cover-art",
+   "items": 1,
+   "points": 12.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a stand-in cover: green field, a stroked noise blob in red and blue lines, two set titles; the scan itself is content"
+  },
+  {
+   "tag": "outline-render",
+   "items": 1,
+   "points": 12.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "vector flash": 1
+   },
+   "top_addition": "an edge pass for depth and normal discontinuities (outlines from the raymarch's depth) so a lit 3D scene draws as flat fills with ink lines"
+  },
+  {
+   "tag": "row-stretch-type",
+   "items": 1,
+   "points": 12.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a 'bands' option on glyphs or warp: row heights as a function of x and time, each row's text resampled into its band"
+  },
+  {
+   "tag": "cell-raster",
+   "items": 2,
+   "points": 11.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "panel & slider": 2
+   },
+   "top_addition": "a deposit-to-grid step: particle counts per cell of a given pitch into a layer, then a palette by count (a trailField at cell resolution plus pixelScale may already do it)"
+  },
+  {
+   "tag": "wire-mesh",
+   "items": 3,
+   "points": 11.0,
+   "kinds": {
+    "engine": 3
+   },
+   "vibes": {
+    "hologram glow": 3
+   },
+   "top_addition": "a strokes generator that draws a mesh's edges in world space (any primitive or loaded mesh, decimated)"
+  },
+  {
+   "tag": "silhouette-fit",
+   "items": 2,
+   "points": 11.0,
+   "kinds": {
+    "analysis": 2
+   },
+   "vibes": {
+    "wireframe cyber": 2
+   },
+   "top_addition": "an analyzer step that fits a few gaussian bumps to a skyline traced off the reference"
+  },
+  {
+   "tag": "fisheye-lens",
+   "items": 2,
+   "points": 11.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "surveillance frame": 2
+   },
+   "top_addition": "a lens option: equidistant or equisolid fisheye remap with an image circle and a black surround"
+  },
+  {
+   "tag": "ornament-strokes",
+   "items": 1,
+   "points": 10.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a strokes generator 'flourish': seeded S-curves and scrolls with tapered pressure, spiral ends, lozenge and dot knots, plus a 2- or 4-fold mirror option on a strokes system"
+  },
+  {
+   "tag": "logo-content",
+   "items": 1,
+   "points": 10.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "cockpit readout": 1
+   },
+   "top_addition": "none: brand content"
+  },
+  {
+   "tag": "camera-solve",
+   "items": 1,
+   "points": 10.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "wireframe cyber": 1
+   },
+   "top_addition": "an analyzer step that solves a pinhole camera and box corners from tracked corners across frames"
+  },
+  {
+   "tag": "isometric-drawing",
+   "items": 1,
+   "points": 10.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "plot & schematic": 1
+   },
+   "top_addition": "an iso option for shape data: boxes and prisms given in plan (x, y, height) drawn as three flat faces with per-face patterns (windows, bricks)"
+  },
+  {
+   "tag": "transcription",
+   "items": 1,
+   "points": 10.0,
+   "kinds": {
+    "tool": 1
+   },
+   "vibes": {
+    "vector flash": 1
+   },
+   "top_addition": "a grid reader: boxes.py marks snapped to the cell grid and written as shape data (or a mark-grid row table), with the cut corners recognised"
+  },
+  {
+   "tag": "cel-paint",
+   "items": 1,
+   "points": 10.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "drawn console": 1
+   },
+   "top_addition": "a cel system: traced line art plus a fill per closed region from a colour table (a flood fill on the GPU)"
+  },
+  {
+   "tag": "draw-on-ribbon",
+   "items": 1,
+   "points": 10.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a trim driver on system/ribbon paths that writes each band on at the pen's recorded speed"
+  },
+  {
+   "tag": "voxel-noise",
+   "items": 1,
+   "points": 10.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a voxel raymarch system: a 3D field (fbm or a texture) stepped cell by cell with a threshold and a colour ramp by depth"
+  },
+  {
+   "tag": "rounded-cells",
+   "items": 2,
+   "points": 9.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "panel & slider": 2
+   },
+   "top_addition": "a pixels option: round convex corners of the inked region by a radius (keep concave corners square)"
+  },
+  {
+   "tag": "tangent-belt",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a generator next to plugins/generator/hull: ordered circles with per-circle turn side, arcs and outer/inner tangents as one closed path"
+  },
+  {
+   "tag": "type-mosaic",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a glyph atlas readable in a shader system (distance field per letter) with a run-finding helper"
+  },
+  {
+   "tag": "paper-curl",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a raymarch recipe: a bent plane with a paper normal (relief from grain noise) under a sun"
+  },
+  {
+   "tag": "wave-field",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a wave field atom (leapfrog, damping, anisotropy from a direction layer) plus a document system that draws any field's texture through a shade (hue by phase)"
+  },
+  {
+   "tag": "rect-growth",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a generator that grows boxes from a mask's edge outward (size range, rows and columns, overlap allowed) and writes them as shape data"
+  },
+  {
+   "tag": "wall-mask-collide",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a 2D collide rule that reads a layer as walls (inside = solid, normal from its gradient) for stage2d particles"
+  },
+  {
+   "tag": "terminal-buffer",
+   "items": 2,
+   "points": 8.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "phosphor text": 2
+   },
+   "top_addition": "a terminal element: a line buffer that types rows of formatted values over time, scrolls, blinks a cursor"
+  },
+  {
+   "tag": "layer-in-3d",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "drawn console": 1
+   },
+   "top_addition": "an image system option: draw a layer on a plane in 3D (position, rotation, camera) with repeat on a lattice"
+  },
+  {
+   "tag": "schematic-wires",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "drawn console": 1
+   },
+   "top_addition": "a schematic generator: named nodes on a grid and wires routed at right angles between their ports, as shapes and strokes"
+  },
+  {
+   "tag": "glyph-erosion",
+   "items": 1,
+   "points": 8.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "an erode option on glyphs distance output: a noise threshold and row tear whose strength follows a ramp along the text"
+  },
+  {
+   "tag": "panel-perspective",
+   "items": 2,
+   "points": 7.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "cockpit readout": 1,
+    "menu grid": 1
+   },
+   "top_addition": "the image system placing a layer on four corners (a projective quad) or on a plane under the document camera"
+  },
+  {
+   "tag": "lathe-wire",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a strokes generator next to sphere and knot: lathe from a profile curve with meridians, parallels and triangle diagonals"
+  },
+  {
+   "tag": "voronoi-cells",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a generator next to hull: Voronoi of seeds clipped to a rect, each cell inset by gap / 2 and rounded by a radius, as shape polygons"
+  },
+  {
+   "tag": "weave-marks",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a mark-grid option: per-cell role from the layer's local gradient (top edge, interior, below) choosing mark length, colour and offset, plus a seeded thread choice"
+  },
+  {
+   "tag": "shatter-shards",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "an effect plugin: seeded cut lines (count, angle spread) partition the frame, each shard offset along its cut by an amount, optional sliver streaks"
+  },
+  {
+   "tag": "glitch-content",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "none: seeded damage matches the kind, not the letters"
+  },
+  {
+   "tag": "text-envelope",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a glyphs motion or warp mode: per line, an upper and a lower curve (arc, wave, bulge) the line is stretched between"
+  },
+  {
+   "tag": "photo-of-screen",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "vector flash": 1
+   },
+   "top_addition": "a photographed-screen step: a homography of the screen layer, a depth-of-field blur ramp across it, the bezel as a shape"
+  },
+  {
+   "tag": "point-scan",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "1-bit & stipple": 1
+   },
+   "top_addition": "an emitter that samples a distance field along a camera's ray grid and keeps the hits as points"
+  },
+  {
+   "tag": "segment-display",
+   "items": 2,
+   "points": 6.0,
+   "kinds": {
+    "engine": 2
+   },
+   "vibes": {
+    "cockpit readout": 1,
+    "wireframe cyber": 1
+   },
+   "top_addition": "a segment-digit face (7- and 14-segment) for glyphs, lit and unlit segments"
+  },
+  {
+   "tag": "relief-lamps",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "hologram glow": 1
+   },
+   "top_addition": "relief with a list of lamps (azimuth, elevation, colour)"
+  },
+  {
+   "tag": "surface-contours",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "wireframe cyber": 1
+   },
+   "top_addition": "a raymarch material helper: level-set lines of a 3D field with width, period and drift"
+  },
+  {
+   "tag": "paint-texture",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "plot & schematic": 1
+   },
+   "top_addition": "shape fills with a brushed noise across the gradient (a 'paint' finish: streaks along an angle at low amplitude)"
+  },
+  {
+   "tag": "field-lines",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "drawn console": 1
+   },
+   "top_addition": "warp with a 'pinch' field (a moving point that pulls lines toward a vertical) beside noise and curl"
+  },
+  {
+   "tag": "collage-of-stills",
+   "items": 1,
+   "points": 6.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "war room": 1
+   },
+   "top_addition": "build one panel as the piece and lay the others as stand-ins"
+  },
+  {
+   "tag": "reeded-glass",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "an effect plugin: strips of width w (vertical or radial), each sampling the source offset by a displacement and a slight lens per strip"
+  },
+  {
+   "tag": "marks-along-path",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a mark option on strokes: stamp a small shape at even arc length (system/stamp does it for one spine; make it per path with a mark list)"
+  },
+  {
+   "tag": "gradient-drag",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "an effect: a layer's columns shifted by a stack of drawn paths (offset along y over an x band), or drag with a flow layer made from the paths"
+  },
+  {
+   "tag": "tile-remap",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "an effect plugin: tiles [nx, ny], per-tile source offset and scale as formulas of the tile index and phase, nearest or linear"
+  },
+  {
+   "tag": "audio-content",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "key every letter's box from the frames (the engine's audio input is there, the track is not)"
+  },
+  {
+   "tag": "colour-halftone",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a halftone option: square grid at angle 0, dot colour from the cell mean instead of one ink"
+  },
+  {
+   "tag": "scatter-along-path",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "menu grid": 1
+   },
+   "top_addition": "shape repeat or scatter placed along a drawn curve with a falloff (rule/path-birth exists for particles, not for shapes)"
+  },
+  {
+   "tag": "fingerprint",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "war room": 1
+   },
+   "top_addition": "a fingerprint generator: ridges as a flow field of streamlines round cores and deltas (strokes flow with singularities)"
+  },
+  {
+   "tag": "chroma-fringe",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "hologram glow": 1
+   },
+   "top_addition": "lens's chromatic aberration with a per-edge spread (a dispersion step on the edge gradient)"
+  },
+  {
+   "tag": "ascii-doc",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "phosphor text": 1
+   },
+   "top_addition": "expose asciiPass as a post step with 'ramp' (a string of glyphs), cell [w, h], font and gamma"
+  },
+  {
+   "tag": "material-match",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "vector flash": 1
+   },
+   "top_addition": "a raymarch material preset for satin anodised metal (broad soft highlight, low contrast reflections)"
+  },
+  {
+   "tag": "offset-contours",
+   "items": 1,
+   "points": 5.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a chamfer (octagonal) metric option for glyph distance output, so bands keep 45-degree corners"
+  },
+  {
+   "tag": "bitmap-patterns",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "read the tool's pattern per tone off the poster's tiles (one tile per tone level) into a pattern table"
+  },
+  {
+   "tag": "barcode-screen",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a band option on the halftone or rules patterns: a line screen per row band with widths from the band's tone"
+  },
+  {
+   "tag": "run-bars",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a strokes generator or effect: sample a layer on a pitch, one capsule per run of ink per column (or row), width and gap as params"
+  },
+  {
+   "tag": "metaball-field",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a shape option or plugin: listed balls and segments summed as a field and cut at an iso level with exact edge coverage"
+  },
+  {
+   "tag": "textured-mesh",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a texture slot on instances or raymarch materials (albedo from an image or layer per face)"
+  },
+  {
+   "tag": "brush-fill",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "menu grid": 1
+   },
+   "top_addition": "an arc stroke with tremor, taper and a noisy edge (shape edge wave plus noise), or a brush stamp along the arc (system/stamp)"
+  },
+  {
+   "tag": "node-graph",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "menu grid": 1
+   },
+   "top_addition": "a graph generator in strokes: nodes [x, y, state], edges [i, j], a style per state and per branch"
+  },
+  {
+   "tag": "particle-placement",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "hologram glow": 1
+   },
+   "top_addition": "birth positions read off the reference (boxes.py marks) as a points emitter"
+  },
+  {
+   "tag": "schematic",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "war room": 1
+   },
+   "top_addition": "a schematic generator: nodes (circle symbols with glyphs) joined by orthogonal pipes, dashed or solid, with arrows"
+  },
+  {
+   "tag": "gif-palette",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "drawn console": 1
+   },
+   "top_addition": "an export-palette finish: a k-means palette of N colours with Floyd-Steinberg, as gif encoders do"
+  },
+  {
+   "tag": "perspective-grid",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "wireframe cyber": 1
+   },
+   "top_addition": "a strokes generator 'plane grid': lines of a ruled plane in world space (spacing, extent, both directions)"
+  },
+  {
+   "tag": "flat-solids",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "wireframe cyber": 1
+   },
+   "top_addition": "instances with a flat 'unlit' material (one colour per face group), no tone map"
+  },
+  {
+   "tag": "block-spread",
+   "items": 1,
+   "points": 4.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "drawn console": 1
+   },
+   "top_addition": "a shape fill option: a block grid whose cells switch colour by a driven threshold over a noise or a distance from the edge"
+  },
+  {
+   "tag": "hex-halftone",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a lattice option on post halftone (square, hex, radial) with dot shape"
+  },
+  {
+   "tag": "sequence-timing",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "drawn console": 1
+   },
+   "top_addition": "read the 18 frames' states into keys (an analyzer step listing which element changes when)"
+  },
+  {
+   "tag": "page-fold",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "plot & schematic": 1
+   },
+   "top_addition": "paper's light with a band shading at a line (a fold) instead of a linear falloff"
+  },
+  {
+   "tag": "text-on-path",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "wireframe cyber": 1
+   },
+   "top_addition": "glyphs along a circle or path (ribbon exists for strips; a simple 'path' option on glyphs)"
+  },
+  {
+   "tag": "orbit-arcs",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "drawn console": 1
+   },
+   "top_addition": "strokes space world with generate circle tilted per arc and a trim driver (already possible, needs the orbit angles measured)"
+  },
+  {
+   "tag": "screen-recording",
+   "items": 1,
+   "points": 3.0,
+   "kinds": {
+    "tool": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a cursor element following a keyed path, with slider values keyed to the same times"
+  },
+  {
+   "tag": "gradient-space",
+   "items": 1,
+   "points": 2.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "sample the bar's ramp and pick oklab or srgb stops to match"
+  },
+  {
+   "tag": "video-analysis",
+   "items": 1,
+   "points": 2.0,
+   "kinds": {
+    "analysis": 1
+   },
+   "vibes": {
+    "menu grid": 1
+   },
+   "top_addition": "analyze.py reading a video (or the frames folder as a sequence) for motion and timing"
+  },
+  {
+   "tag": "pixel-palette",
+   "items": 1,
+   "points": 2.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "skin bitmap": 1
+   },
+   "top_addition": "a pixels legend with two-character keys or a palette list per sprite"
+  },
+  {
+   "tag": "hex-pattern",
+   "items": 1,
+   "points": 2.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "drawn console": 1
+   },
+   "top_addition": "a hex pattern in <pattern> (hex cells, hex outlines)"
+  },
+  {
+   "tag": "double-stroke",
+   "items": 1,
+   "points": 2.0,
+   "kinds": {
+    "engine": 1
+   },
+   "vibes": {
+    "drawn console": 1
+   },
+   "top_addition": "a strokes option 'double': two parallel pens at a gap along every path"
+  },
+  {
+   "tag": "icon-content",
+   "items": 1,
+   "points": 1.0,
+   "kinds": {
+    "content": 1
+   },
+   "vibes": {
+    "panel & slider": 1
+   },
+   "top_addition": "a few pixels as a pixels sprite (the space-invader emoji)"
+  },
+  {
+   "tag": "section-b-lookup",
+   "items": 1,
+   "points": 1.0,
+   "kinds": {
+    "tool": 1
+   },
+   "vibes": {
+    "skin bitmap": 1
+   },
+   "top_addition": "the measuring tools look up arena-<id> in collection-ui/manifest.json too"
+  },
+  {
+   "tag": "embed-preview-only",
+   "items": 4,
+   "points": 0.0,
+   "kinds": {
+    "content": 4
+   },
+   "vibes": {
+    "menu grid": 2,
+    "cockpit readout": 2
+   },
+   "top_addition": "download frames of the video if its UI is wanted; otherwise drop the item"
+  },
+  {
+   "tag": "preview-only",
+   "items": 20,
+   "points": 0.0,
+   "kinds": {
+    "tool": 20
+   },
+   "vibes": {
+    "vector flash": 18,
+    "plot & schematic": 1,
+    "menu grid": 1
+   },
+   "top_addition": "sample the embed's video into frames/"
+  }
+ ]
+}

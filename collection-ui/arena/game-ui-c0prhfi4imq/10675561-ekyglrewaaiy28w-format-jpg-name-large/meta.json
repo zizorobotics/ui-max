@@ -1,0 +1,80 @@
+{
+  "id": "arena-10675561",
+  "source": "arena",
+  "kind": "image",
+  "title": "ekyglrewaaiy28w?format=jpg-name=large",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10675561",
+  "source_url": "https://pbs.twimg.com/media/EkyGlReWAAIY28W?format=jpg&name=large",
+  "provider": "https://pbs.twimg.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10675561-ekyglrewaaiy28w-format-jpg-name-large",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#35352d",
+    "#57574d",
+    "#bcbca4",
+    "#a19f8b",
+    "#887f72"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "090d368c9c91f85a",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10675561,
+    "class": "Image",
+    "connected_at": "2021-02-09T22:22:50.412Z",
+    "created_at": "2021-02-09T22:22:50.397Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid",
+    "war room"
+  ],
+  "elements": [
+    "list",
+    "menu",
+    "table",
+    "readout",
+    "label",
+    "icon",
+    "bar",
+    "portrait",
+    "box",
+    "rule",
+    "progress"
+  ],
+  "screen": [
+    "bitmap",
+    "none"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "On the PSP's 480 x 272 grid at 4x: a black STAFF tag top left and a white two-row readout box (GMP 29484, FOOD 143%) top right in large pixel numerals; a row of nine tab icons with the active one raised, LIST MODE and two view icons on the right, a rule under them; the team name in a wide-tracked sans with LV. 9 and 10 / 50; below, three columns: a list (header NAME, 8 rows of 13 px pixel caps with a POW / NML badge, a pixel icon and a checkbox; the first row red; a scrollbar at left), the halftone portrait in the middle, and a stat block (LIFE and PSYCHE red label bars with values, a GMP+ box, five tall columns whose red fills rise to different heights with a white pixel icon each); a DETAILS / HELP strip and a black ticker line of wide-tracked text along the bottom; a still.",
+    "what": "Metal Gear Solid: Peace Walker's STAFF screen (a PSP frame scaled 4x to 1920 x 1080): a staff list in a blocky pixel face with the selected row red, a halftoned ID portrait, LIFE and PSYCHE bars, five red skill columns with pixel icons, GMP and FOOD readouts, tabs, and a ticker line, on beige paper with faint stamps.",
+    "proposal": null
+  }
+}

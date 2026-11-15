@@ -1,0 +1,80 @@
+{
+  "id": "arena-41710864",
+  "source": "arena",
+  "kind": "video",
+  "title": "@contemporarytype.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/41710864",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/41710864-contemporarytype-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 720,
+  "height": 720,
+  "orientation": "square",
+  "palette": [
+    "#fdfdfd",
+    "#333330",
+    "#656565",
+    "#868787",
+    "#d7dada"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "c978786478012020",
+  "tags": [
+    "video",
+    "square",
+    "muted-chroma",
+    "light"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 41710864,
+    "class": "Attachment",
+    "connected_at": "2025-12-10T15:24:01.622Z",
+    "created_at": "2025-12-10T15:24:01.601Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "type tool",
+  "a_vibe": "signal & glitch",
+  "elements": [
+    "window",
+    "title-bar",
+    "textarea",
+    "slider",
+    "label",
+    "button",
+    "rule",
+    "canvas",
+    "thumbnail",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 38,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "a 720 square: Safari's toolbar, a favourites row and three tabs (y 0–52); a 140 px left column (x 14–152): a 137 x 57 textarea, three labelled sliders (11 px Courier label over a 3 px black rule with a 10 px knob, 38 px pitch), three black pills, dotted rules between blocks of 10 px Courier text, an 'Instagram!' label over a 130 px glitched thumbnail; the canvas fills x 170–720 on white, the text set by size, tracking, leading and alignment (letters 150 px tall in two lines, up to 450 px for a single H)",
+    "what": "'png glitchy typewriter' (Dongjun Choi, a glitch-class project) in Safari: text typed into a field is set in huge letters, each a corrupted PNG of a bold grotesk glyph (rows shifted and smeared, greys broken into contour-like bands and streaks), beside a plain left column of Courier labels, thick black sliders, Left / Center / Right pill buttons, dotted rules, a statement and a glitched thumbnail",
+    "proposal": "type tool"
+  }
+}

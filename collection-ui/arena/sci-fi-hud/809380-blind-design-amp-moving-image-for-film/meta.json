@@ -1,0 +1,75 @@
+{
+  "id": "arena-809380",
+  "source": "arena",
+  "kind": "link",
+  "title": "BLIND : DESIGN &amp; MOVING IMAGE FOR FILM.",
+  "description": "BLIND is a creative agency specialising in user interface design and moving image solutions for major feature films productions",
+  "author": "Daniel Pianetti",
+  "url": "https://www.are.na/block/809380",
+  "source_url": "http://www.blindltd.com/rogue-one",
+  "provider": "Blindltd",
+  "channels": [
+    "sci-fi-hud"
+  ],
+  "dir": "collection-ui/arena/sci-fi-hud/809380-blind-design-amp-moving-image-for-film",
+  "file": null,
+  "preview": "preview.png",
+  "frames": null,
+  "width": 1280,
+  "height": 1280,
+  "orientation": "square",
+  "palette": [
+    "#101010",
+    "#292736",
+    "#4d5364"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "33c8cc91192b92d2",
+  "tags": [
+    "link",
+    "square",
+    "muted-chroma",
+    "dark",
+    "off-target"
+  ],
+  "family": "off-target",
+  "notes": "",
+  "status": "preview-only",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 809380,
+    "class": "Link",
+    "connected_at": "2018-01-18T18:16:35.339Z",
+    "created_at": "2016-12-22T07:18:24.275Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room"
+  ],
+  "elements": [
+    "logo",
+    "title-bar",
+    "rule",
+    "footage",
+    "map",
+    "grid",
+    "readout",
+    "label"
+  ],
+  "screen": [
+    "web",
+    "photo-of-screen",
+    "film-composite"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "not-yet",
+    "expected": 15,
+    "confidence": "high",
+    "level": "foundation",
+    "layout": "A centred 900 px web column on near-black: a header row (BLIND. logo left, phone, mail and five social squares right) over a 1 px rule, a black title bar with a hamburger and the bold sans title, then three full-width 16:6.7 stills stacked with 20 px gutters; nothing moves.",
+    "what": "BLIND studio's Rogue One project page as a link preview: logo and nav bar over three film stills of practical set screens (a silhouetted officer in a dark control room, red consoles with white vector maps, a dot-grid targeting screen)",
+    "proposal": null
+  }
+}

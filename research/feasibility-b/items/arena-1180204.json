@@ -1,0 +1,32 @@
+{
+  "id": "arena-1180204",
+  "section": "B",
+  "bot": 9,
+  "channel": "sci-fi-hud",
+  "family": "a-like",
+  "family_new": null,
+  "vibe": ["plot & schematic"],
+  "vibe_new": null,
+  "a_vibe": "noir line",
+  "kind": "gif",
+  "what": "A 1-bit textbook figure: a column of spheres pinched together, a 'World-Line' wandering through them (solid in front, dashed behind), a dashed equator labelled 'Now', cup-shaped caps at both ends",
+  "layout": "A 250 x 563 portrait on white: five circles of 35-75 px radius stacked on a vertical axis at x 125 and touching at narrow necks, the world-line a 1.7 px wavy path from top to bottom, dashed where hidden, the largest sphere's equator a dashed ellipse at y 285 with a leader to 'Now', 'World-Line' set inside the big sphere in 11 px Helvetica; one pen; a single still frame.",
+  "elements": ["wireframe", "label", "rule"],
+  "screen": ["print", "none"],
+  "people": false,
+  "process": "A pen-and-ink textbook diagram (circles by compass, a hand-drawn world-line), printed and scanned to one bit.",
+  "systems": ["strokes (circles from the circle generator, the equator as a dashed ellipse, the world-line and caps traced by tools/trace.py, dash per path)", "glyphs (Arial for Helvetica at the measured boxes)", "post onebit", "display flat"],
+  "start_from": ["bell-plate", "two-pins"],
+  "level": "values",
+  "verdict": "now",
+  "expected_score": 85,
+  "confidence": "high",
+  "missing": [
+    { "need": "Helvetica of the two labels", "tag": "typeface-missing", "kind": "content", "smallest_addition": "Arial at the measured boxes", "points": 2 }
+  ],
+  "blocker": null,
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": true,
+  "notes": "A still gif (1 frame), 1-bit, hard edges, 1.7 px strokes: a Section A noir-line plate, not an interface. Measure the circles first (they touch at the necks); the dashes are drawn by hand, so trace them rather than set a dash period."
+}

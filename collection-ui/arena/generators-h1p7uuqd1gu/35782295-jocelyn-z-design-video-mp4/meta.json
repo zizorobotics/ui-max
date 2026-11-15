@@ -1,0 +1,73 @@
+{
+  "id": "arena-35782295",
+  "source": "arena",
+  "kind": "video",
+  "title": "jocelyn-z-design-video.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/35782295",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/35782295-jocelyn-z-design-video-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 720,
+  "height": 720,
+  "orientation": "square",
+  "palette": [
+    "#dfdbcd",
+    "#eb176f",
+    "#a0a291",
+    "#5b644e",
+    "#dda4a0"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "4144703193d16061",
+  "tags": [
+    "video",
+    "square",
+    "muted-chroma",
+    "light"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 35782295,
+    "class": "Attachment",
+    "connected_at": "2025-04-05T14:31:43.992Z",
+    "created_at": "2025-04-05T14:31:43.983Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "type tool",
+  "elements": [
+    "canvas",
+    "label",
+    "textarea",
+    "grid"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 56,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "a 430 x 620 portrait sheet (#dedad0) centred on black in a 720 square (the camera zooms in and out); two-line titles set flush left with ~15 px margins, caps ~70 px tall, the second pair a block lower; a 15 px grotesk label 'slide shuttle to send' centred near the foot over a 200 x 24 outlined input box; the woven words climb as new ones are sent",
+    "what": "a woven-type poster tool (Jocelyn Z): words typed into a 'slide shuttle to send' field are woven into a beige sheet as rows of short thread marks (red dashed edges, magenta and dark-green blocks), the cloth scrolling up like fabric off a loom: FABRIC MUSEUM / TACTILE MEMORY",
+    "proposal": "type tool"
+  }
+}

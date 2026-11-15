@@ -1,0 +1,78 @@
+{
+  "id": "arena-40808895",
+  "source": "arena",
+  "kind": "video",
+  "title": "superhuman_superdotsascii.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/40808895",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/40808895-superhuman-superdotsascii-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#1b1a3a",
+    "#f2f2f2",
+    "#bab8c0"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "cfc5c5c0d0d4d4d2",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 40808895,
+    "class": "Attachment",
+    "connected_at": "2025-11-03T13:08:15.741Z",
+    "created_at": "2025-11-03T13:08:15.726Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console"
+  ],
+  "canvas": "image-to-marks",
+  "elements": [
+    "canvas",
+    "slider",
+    "readout",
+    "label",
+    "menu",
+    "list",
+    "button",
+    "checkbox",
+    "swatch",
+    "textarea",
+    "icon"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 46,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "a 1920 x 1080 frame: a 259 px light-grey sidebar card (x 20–279, radius 8) with a 16 px caps title row, a full-width 'Replace Media' button, 8 px source note, caps section heads (MEDIA SETTINGS, SHAPES, ASCII SETTINGS, ZOOM, COLORS) and ~55 px rows of 15 px label over a slider with a value line under it, an iOS-style toggle, a two-knob range, white select boxes (one open as a list of nine character-set presets with inline previews) and three swatches; the canvas fills the rest: characters on a ~17 px square cell grid, 10 px glyphs, the picture's dark areas left empty",
+    "what": "Superhuman's 'SUPERDOTS' tool in ASCII mode: a zoomed flower-field picture redrawn as a grid of pink and white mono characters on dark navy (dashes and equals, then tildes and colons, then digits 0–4 as the character set changes), beside a light sidebar of selects, sliders, a toggle, a dual range, a preview field and colour swatches",
+    "proposal": "image-to-marks"
+  }
+}

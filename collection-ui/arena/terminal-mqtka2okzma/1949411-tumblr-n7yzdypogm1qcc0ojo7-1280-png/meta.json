@@ -1,0 +1,81 @@
+{
+  "id": "arena-1949411",
+  "source": "arena",
+  "kind": "image",
+  "title": "tumblr_n7yzdyPOgM1qcc0ojo7_1280.png",
+  "description": "",
+  "author": "Baptiste Roulin",
+  "url": "https://www.are.na/block/1949411",
+  "source_url": "http://blog.presentandcorrect.com/wp-content/uploads/2017/05/tumblr_n7yzdyPOgM1qcc0ojo7_1280.png",
+  "provider": "http://blog.presentandcorrect.com",
+  "channels": [
+    "terminal-mqtka2okzma",
+    "sci-fi-hud"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/1949411-tumblr-n7yzdypogm1qcc0ojo7-1280-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 638,
+  "height": 480,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#f39200",
+    "#936602",
+    "#2c1c00",
+    "#c97e00"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "191e5e991bdb4142",
+  "tags": [
+    "image",
+    "landscape",
+    "high-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "terminal-dos",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 1949411,
+    "class": "Image",
+    "connected_at": "2024-12-03T19:01:31.274Z",
+    "created_at": "2018-03-26T08:53:06.939Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room",
+    "phosphor text"
+  ],
+  "elements": [
+    "button",
+    "readout",
+    "table",
+    "map",
+    "tape",
+    "menu",
+    "label",
+    "box",
+    "cursor",
+    "alert",
+    "graticule"
+  ],
+  "screen": [
+    "bitmap",
+    "none"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "partly",
+    "expected": 45,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 640 × 480 bitmap at 1 : 1 on a strict grid: a ~55 px header split into seven readout cells (one big ~20 px clock), a row of nine outlined buttons (~68 × 38 px, two lines of 8 × 14 Cyrillic caps), the left 350 × 245 px orange plot (curve, dotted and dashed levels, a tick scale with a marker), a right column of two-line buttons, a 2 × 2 readout table, time entry boxes and a 2 × 7 keypad; then a row of 17 letter tabs, a row of nine filled function buttons over numbered keys 1–18, and a bottom bar of ten soft keys with an arrow cursor on one; static.",
+    "what": "A Soyuz-style spacecraft control program in VGA amber on black: a header of clocks and readouts (23:55:00, fuel, stopwatch, a world-map strip, comms status), a row of Cyrillic command buttons, a large orange descent plot with a scale, readout tables, a numeric keypad, alphabet tabs, numbered function keys and a soft-key bar.",
+    "proposal": null
+  }
+}

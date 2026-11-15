@@ -1,0 +1,75 @@
+{
+  "id": "arena-2844303",
+  "source": "arena",
+  "kind": "gif",
+  "title": "retro-ui-2.gif",
+  "description": "",
+  "author": "mauricio vio",
+  "url": "https://www.are.na/block/2844303",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/2844303-retro-ui-2-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 425,
+  "height": 319,
+  "orientation": "landscape",
+  "palette": [
+    "#06131a",
+    "#3d6f76",
+    "#12304a",
+    "#74b0ac"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "825369890f3fa2d4",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "cyber-wire",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 2844303,
+    "class": "Image",
+    "connected_at": "2019-01-22T16:33:40.294Z",
+    "created_at": "2018-10-09T21:16:15.114Z"
+  },
+  "section": "B",
+  "vibe": [
+    "wireframe cyber",
+    "cockpit readout"
+  ],
+  "elements": [
+    "wireframe",
+    "readout",
+    "bar",
+    "gauge",
+    "label",
+    "grid"
+  ],
+  "screen": [
+    "crt",
+    "photo-of-screen",
+    "glow"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "A 4:3 screen inside a dark bezel: the wire terrain (~250 x 90 px) across the middle with the yellow concentric rings centred on it, the quarter sector rising from its left end, a large 7-segment number top right with a small one under it, a two-line digit stack top left, a 6 x 5 grid of square blocks bottom left under an 8-digit row, the round gauge right of centre, one 8 px spaced-capital label bottom right; 19 frames at 70 ms: the digits count, the blocks and the label switch, the terrain stays",
+    "what": "An 80s TV-prop monitor filmed in its bezel: a green wire terrain mesh with a yellow ring target over it, a white quarter-circle sector, green seven-segment digits (342 / 30) that count, white digit pairs, a block bar chart that changes, a glowing blue half-filled gauge and a label (NAVIGATOR / ATTENTION)",
+    "proposal": null
+  }
+}

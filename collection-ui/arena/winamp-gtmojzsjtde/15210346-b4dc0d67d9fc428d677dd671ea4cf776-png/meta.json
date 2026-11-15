@@ -1,0 +1,85 @@
+{
+  "id": "arena-15210346",
+  "source": "arena",
+  "kind": "image",
+  "title": "b4dc0d67d9fc428d677dd671ea4cf776.png",
+  "description": "",
+  "author": "splitends 8707",
+  "url": "https://www.are.na/block/15210346",
+  "source_url": "https://mirror.webampskins.org/screenshots/b4dc0d67d9fc428d677dd671ea4cf776.png",
+  "provider": "https://mirror.webampskins.org",
+  "channels": [
+    "winamp-gtmojzsjtde"
+  ],
+  "dir": "collection-ui/arena/winamp-gtmojzsjtde/15210346-b4dc0d67d9fc428d677dd671ea4cf776-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 275,
+  "height": 348,
+  "orientation": "portrait",
+  "palette": [
+    "#ffffff",
+    "#92b6e2",
+    "#3664a3",
+    "#061938",
+    "#c1c4d3"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "9b89bab0fcb88398",
+  "tags": [
+    "image",
+    "portrait",
+    "muted-chroma",
+    "light",
+    "people"
+  ],
+  "family": "device-skin",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 15210346,
+    "class": "Image",
+    "connected_at": "2022-02-17T07:24:16.296Z",
+    "created_at": "2022-02-17T07:24:16.052Z"
+  },
+  "section": "B",
+  "vibe": [
+    "skin bitmap",
+    "vector flash"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "readout",
+    "label",
+    "spectrum",
+    "slider",
+    "bar",
+    "button",
+    "icon",
+    "list",
+    "table",
+    "scrollbar",
+    "eq-curve",
+    "portrait",
+    "skin-art",
+    "barcode"
+  ],
+  "screen": [
+    "bitmap",
+    "none"
+  ],
+  "judge": {
+    "bot": 8,
+    "verdict": "partly",
+    "expected": 40,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Winamp 2's fixed skin grid at 1 : 1, three 275 x 116 windows stacked on white: main (the tagline in a bold 14 px serif across the title bar, 'nExt' mirrored; blue 9 x 13 digits in a dark well at 48,26 over a green-yellow-red level bar; blue marquee at 111,27; blue square keys at y 57; EQ/PL words; transport row at y 88 as thin pale glyphs, SHUFFLE and REP words), equalizer (a dotted curve, eleven 14 x 63 blue gradient cylinders with dark thumbs; a vertical barcode and two lines of 4 px rotated text at the right edge), playlist (four 13 px rows of ~9 px Arial in blue on white with a #c0c0c0 selection, times right over 243 x 58; ADD REM SEL MISC and LIST OPTS in grey 5 px; a black 'MENU' block and blue time well); the duotone picture occupies x 100-260 of both upper windows; static",
+    "what": "Lain Winamp skin 'Close the world, Open the nExt': white and electric blue, a blue duotone of the girl at a keyboard in the main and equalizer windows, a bold serif tagline with mirrored letters, blue LED digits, a green-to-red level bar, blue cylinder EQ columns, a barcode and tiny vertical technical text, and a white playlist in blue with a grey selection",
+    "proposal": null
+  }
+}

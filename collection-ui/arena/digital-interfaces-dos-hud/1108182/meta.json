@@ -1,0 +1,77 @@
+{
+  "id": "arena-1108182",
+  "source": "arena",
+  "kind": "image",
+  "title": "Untitled",
+  "description": "",
+  "author": "Christina Badal",
+  "url": "https://www.are.na/block/1108182",
+  "source_url": "https://68.media.tumblr.com/e9efda60c578d337e6b258d703e1f91b/tumblr_oqk0ihbtnl1qghzg0o1_400.jpg",
+  "provider": "https://68.media.tumblr.com",
+  "channels": [
+    "digital-interfaces-dos-hud",
+    "sci-fi-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/1108182",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 368,
+  "height": 525,
+  "orientation": "portrait",
+  "palette": [
+    "#f5f6f1",
+    "#a49b99",
+    "#dbd7d3",
+    "#c0bab7",
+    "#7e7271"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "245ed6b616133094",
+  "tags": [
+    "image",
+    "portrait",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "hud-cockpit",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 1108182,
+    "class": "Image",
+    "connected_at": "2019-08-30T18:14:54.531Z",
+    "created_at": "2017-07-03T01:13:02.291Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cockpit readout",
+    "plot & schematic"
+  ],
+  "elements": [
+    "ladder",
+    "tape",
+    "reticle",
+    "compass",
+    "readout",
+    "label",
+    "box",
+    "rule"
+  ],
+  "screen": [
+    "print"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "close",
+    "expected": 74,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 368 x 525 portrait sheet: the display area (~350 x 410 px) above a thin rule, mode labels across its top at three fixed x, the tape (a vertical rule with ticks every ~23 px, 9 px numbers to its right) down the right third with the big 90000 readout above and the boxed rolling digits at mid-height, the attitude group (aircraft symbol, rung fragments, small circles) left of centre rolled ~15 deg, the readout block (five rows of 8 px bold mono) bottom left, the compass dial (~70 px) bottom centre with VS beside it; the caption row (three scripts, ~9 px) centred at the bottom under three 8 px squares; a still",
+    "what": "A print of flight-display symbology in black line on white, captioned 'Six-Day War' in Arabic, English and Hebrew under three black squares: mode labels (VOR/LOC, G/S, FD), a rolled attitude symbol with rung fragments, an altitude tape (85000-90000) with a rolling-digit box and ALT, a small compass dial, arrows, and a readout block (TGS322 TSPD999, AUH /931.1, TTG 312:14, XTK R 0.0 NM, BHD 15:09)",
+    "proposal": null
+  }
+}

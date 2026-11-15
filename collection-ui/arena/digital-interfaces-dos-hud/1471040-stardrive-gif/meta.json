@@ -1,0 +1,78 @@
+{
+  "id": "arena-1471040",
+  "source": "arena",
+  "kind": "gif",
+  "title": "stardrive.gif",
+  "description": "",
+  "author": "Hugo Dumont",
+  "url": "https://www.are.na/block/1471040",
+  "source_url": "https://scifiinterfaces.com/wp-content/uploads/2014/06/stardrive.gif",
+  "provider": "https://scifiinterfaces.com",
+  "channels": [
+    "digital-interfaces-dos-hud",
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/1471040-stardrive-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 520,
+  "height": 338,
+  "orientation": "landscape",
+  "palette": [
+    "#cd686c",
+    "#2f253b",
+    "#bd4a50",
+    "#4f3e35",
+    "#864734"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "4606066666060617",
+  "tags": [
+    "gif",
+    "landscape",
+    "high-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "cyber-wire",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 1471040,
+    "class": "Image",
+    "connected_at": "2019-02-06T16:11:38.314Z",
+    "created_at": "2017-11-30T16:17:59.296Z"
+  },
+  "section": "B",
+  "vibe": [
+    "wireframe cyber",
+    "cockpit readout"
+  ],
+  "elements": [
+    "graticule",
+    "label",
+    "button",
+    "readout",
+    "wireframe",
+    "box",
+    "rule"
+  ],
+  "screen": [
+    "crt",
+    "photo-of-screen",
+    "glow"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "partly",
+    "expected": 56,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "Inside a grey CRT housing: a top strip of seven boxed toggles (~40 x 14 px, 7 px labels), the main plot (~270 x 200 px, an orange frame) left, its centre at the plot's middle with 3-12 ellipses (aspect ~1.4) and 24 spokes, the label column (4 two-line labels, 9 px) to its right above a 70 x 80 px boxed icon, the title in ~20 px orange squared capitals along the bottom, the digit row under it; 78 frames at 30 ms: the rings multiply outward from the centre and the camera pushes in on the plot",
+    "what": "A filmed prop monitor: a polar grid of blue concentric ellipses and orange spokes that multiply outward under GENERATING WARP FIELD in a squared techno face, with a row of boxed toggle labels on top, a column of blue labels (TACHYON CAPTURE, FIELD INST DISTORT, GRAVITIC FEEDBACK, ENERGY LEVELS), a small box with a turning violet ring shape and a row of eight 4-digit numbers",
+    "proposal": null
+  }
+}

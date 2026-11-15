@@ -1,0 +1,74 @@
+{
+  "id": "arena-35782293",
+  "source": "arena",
+  "kind": "video",
+  "title": "instagram-video-7-.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/35782293",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/35782293-instagram-video-7-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 720,
+  "height": 720,
+  "orientation": "square",
+  "palette": [
+    "#ffffff",
+    "#ec4141",
+    "#f7e3e2",
+    "#f3afb0"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "0dace498a8b2b9ae",
+  "tags": [
+    "video",
+    "square",
+    "muted-chroma",
+    "light"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 35782293,
+    "class": "Attachment",
+    "connected_at": "2025-04-05T14:31:41.439Z",
+    "created_at": "2025-04-05T14:31:41.429Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "image-to-marks",
+  "elements": [
+    "canvas",
+    "slider",
+    "swatch",
+    "menu",
+    "colour-picker",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 45,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "a 720 square, black; the composition fills it with ~25 px margins; the controls are unthemed browser widgets stacked top left (two 34 x 16 colour inputs, a 95 px 'None' select, two more colour inputs, two Chrome-blue range sliders, 8–22 px pitch), Chrome's own colour picker popping over them (a saturation square, a hue strip, R G B fields); the bars sit on one column pitch (~6 px) and their ends round where the ink ends",
+    "what": "a bare web tool that redraws a square Arabic calligraphic composition (three stacked lines) as rows of vertical rounded bars, white, a white-to-grey gradient or solid chunky red on black, steered by browser-default colour inputs, a select and two range sliders",
+    "proposal": "image-to-marks"
+  }
+}

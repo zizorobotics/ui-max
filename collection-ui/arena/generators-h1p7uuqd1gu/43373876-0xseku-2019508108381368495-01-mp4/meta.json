@@ -1,0 +1,79 @@
+{
+  "id": "arena-43373876",
+  "source": "arena",
+  "kind": "video",
+  "title": "0xseku-2019508108381368495-01.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/43373876",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/43373876-0xseku-2019508108381368495-01-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 3414,
+  "height": 1758,
+  "orientation": "landscape",
+  "palette": [
+    "#cfff0a",
+    "#cccccc",
+    "#444d2a",
+    "#cee769",
+    "#cef337"
+  ],
+  "chroma": "high-chroma",
+  "tone": "light",
+  "hash": "616168e828292323",
+  "tags": [
+    "video",
+    "landscape",
+    "high-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 43373876,
+    "class": "Attachment",
+    "connected_at": "2026-02-06T15:54:40.315Z",
+    "created_at": "2026-02-06T15:54:40.296Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console"
+  ],
+  "canvas": "type tool",
+  "elements": [
+    "canvas",
+    "button",
+    "slider",
+    "label",
+    "menu",
+    "swatch",
+    "readout",
+    "icon",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "close",
+    "expected": 66,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "a 3414 x 1758 frame (measured on the 2000 px view): lime page #d4fb05; a grey artboard (#cccccc) centred, 882 x 934 then zoomed out to 678 x 717; the text centred in four lines (~95 px x-height, ~150 px line pitch), strips ~6–15 px wide over the whole block; 'Animation' panel (x 35–311, y 645–985, radius ~16, translucent dark olive): a 15 px title with a minimise bar, 9 px caps section labels, three two-way segmented controls (Mp4 / WebM, Auto / Custom, Bounce / Smooth), a filled bar slider labelled Mass, a hex field '#D4FB05' and a swatch; 'Effects' panel (x 1796–1966, y 716–985): three icon toggles (rows, columns, grid) and three bar sliders (Count, Shift, Move); pill buttons top left and top right; a 9 px hint line centred at the foot",
+    "what": "a strip-shift type tool (0xseku): four lines of lowercase grotesk ('thanks for / all the joy / they're bringing') in lime on a light-grey artboard, cut into thin vertical strips that slide up and down by different amounts so the letters break into offset slices and settle again, on a lime page with a dark olive 'Animation' panel bottom left, an 'Effects' panel bottom right, Back and Start record buttons and a faint hint line",
+    "proposal": "type tool"
+  }
+}

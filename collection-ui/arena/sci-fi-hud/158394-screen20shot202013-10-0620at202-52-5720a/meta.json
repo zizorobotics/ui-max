@@ -1,0 +1,73 @@
+{
+  "id": "arena-158394",
+  "source": "arena",
+  "kind": "image",
+  "title": "screen20shot202013-10-0620at202.52.5720am.png",
+  "description": "",
+  "author": "Carson Salter",
+  "url": "https://www.are.na/block/158394",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "sci-fi-hud"
+  ],
+  "dir": "collection-ui/arena/sci-fi-hud/158394-screen20shot202013-10-0620at202-52-5720a",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1366,
+  "height": 768,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#48494b",
+    "#646769",
+    "#9da09d",
+    "#262725"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "1f3f3f6f6f3f377f",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "off-target"
+  ],
+  "family": "off-target",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 158394,
+    "class": "Image",
+    "connected_at": "2019-01-18T08:36:59.798Z",
+    "created_at": "2013-10-06T23:18:29.957Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cockpit readout"
+  ],
+  "elements": [
+    "footage",
+    "label",
+    "logo",
+    "card",
+    "title-bar"
+  ],
+  "screen": [
+    "web",
+    "film-composite"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "not-yet",
+    "expected": 12,
+    "confidence": "high",
+    "level": "foundation",
+    "layout": "A 1366 x 768 page: a 728 px banner ad at the top centre, the video in a 1190 x 670 box below it; inside, a slanted 100 px REPLAY tag top centre, the channel bug top right, the lower-third bottom left as two slanted dark bars with white sans text, a flag, a number box and a sponsor tab; a still.",
+    "what": "A browser screenshot of a live F1 stream: a thermal on-board shot of a hot tyre (orange and purple on grey) under broadcast graphics (REPLAY tag, a driver lower-third 'M WEBBER, Red Bull Racing Renault, 5, LG', the F1 logo, an NBCSN LIVE bug), a football fantasy-league ad above",
+    "proposal": null
+  }
+}

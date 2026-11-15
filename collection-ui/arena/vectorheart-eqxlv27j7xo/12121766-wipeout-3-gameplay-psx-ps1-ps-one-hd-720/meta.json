@@ -1,0 +1,73 @@
+{
+  "id": "arena-12121766",
+  "source": "arena",
+  "kind": "embed",
+  "title": "Wipeout 3 - Gameplay PSX / PS1 / PS One / HD 720P (Epsxe)",
+  "description": "Wipeout 3 - Gameplay PSX / PS1 / PS One / HD 720P (Epsxe)Visit us at http://www.godgames-world.com for moreWipeout 3, released in Europe and Japan as Wip3out...",
+  "author": "Evan Collins",
+  "url": "https://www.are.na/block/12121766",
+  "source_url": "https://www.youtube.com/watch?v=WkF8qI0v-ZA",
+  "provider": "YouTube",
+  "channels": [
+    "vectorheart-eqxlv27j7xo"
+  ],
+  "dir": "collection-ui/arena/vectorheart-eqxlv27j7xo/12121766-wipeout-3-gameplay-psx-ps1-ps-one-hd-720",
+  "file": null,
+  "preview": "preview.jpg",
+  "frames": null,
+  "width": 480,
+  "height": 360,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#816a62",
+    "#626891",
+    "#45343b",
+    "#31477b"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "6969309300503737",
+  "tags": [
+    "embed",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "preview-only",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 12121766,
+    "class": "Media",
+    "connected_at": "2021-05-30T19:23:57.921Z",
+    "created_at": "2021-05-30T19:23:57.853Z"
+  },
+  "section": "B",
+  "vibe": [
+    "play hud"
+  ],
+  "elements": [
+    "readout",
+    "label",
+    "bar",
+    "logo",
+    "timestamp",
+    "footage"
+  ],
+  "screen": [
+    "clean-render",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "not-yet",
+    "expected": 28,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "a 480 x 360 poster of a full-frame 3D race scene (track running to a vanishing point at centre, cranes and palm trees, a billboard with a green robot pictogram, the ship low centre); the HUD hugs the edges: position '2/12' in large white outlined digits at the top left beside a PlayStation logo, 'pit' with a translucent bar top centre, 'check 0:49 47' at the top right; lap times '0:00.53' small over '0:00 53' large at the bottom left on a white bar, '010.70 / 100.00' small at bottom centre, a translucent blue speed bar along the bottom right; all type in the game's own square techno digits",
+    "what": "a Wipeout 3 gameplay frame (PS1, emulated at 720p): a low-poly race track with an anti-grav ship, framed by the game's white outlined digit readouts and translucent bars",
+    "proposal": "play hud: readouts and bars pinned to the corners over a live 3D game scene (lap timers, position, speed), between cockpit readout and menu grid"
+  }
+}

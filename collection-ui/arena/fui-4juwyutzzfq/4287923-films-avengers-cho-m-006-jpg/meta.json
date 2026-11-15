@@ -1,0 +1,75 @@
+{
+  "id": "arena-4287923",
+  "source": "arena",
+  "kind": "image",
+  "title": "films_avengers_cho_m_006.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287923",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287923-films-avengers-cho-m-006-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1200,
+  "height": 675,
+  "orientation": "landscape",
+  "palette": [
+    "#1c1347",
+    "#1d3b77"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "0f2f2d2d0f6f3b39",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287923,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:44:39.103Z",
+    "created_at": "2019-05-16T19:44:39.093Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room"
+  ],
+  "elements": [
+    "reticle",
+    "gauge",
+    "label",
+    "readout",
+    "list",
+    "box",
+    "icon",
+    "grid",
+    "spectrum",
+    "rule"
+  ],
+  "screen": [
+    "clean-render",
+    "glow"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "partly",
+    "expected": 52,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "The reticle (about 260 px, five rings, 12 radial bars) at (630, 330) with a 350 px thin ring and a 900 px arc around it; a horizontal axis through it carrying a row of 45 px ringed buttons to the left; a 140 px framed panel top left (PRC_303 / 52), tag-row columns at the left edge and right (DRV M:33, DRV M:34), translucent panels of 5 px rows scattered at about 20 % opacity, dotted grids of 6 px pitch right and bottom, a spectrum strip bottom right, labels 7-12 px squarish caps; static frame.",
+    "what": "A flat Cho lab screen from Avengers: Age of Ultron with no subject: a central multi-ring reticle with blue radial bar segments and a crosshair, a row of ringed buttons (03S, 25C, 808), translucent panels of tiny labels, columns of blue tag rows (DRV_SCN_H728, PROTOCOL_YU75), dotted grids, a small spectrum strip, a very large arc crossing the top right, on navy",
+    "proposal": null
+  }
+}

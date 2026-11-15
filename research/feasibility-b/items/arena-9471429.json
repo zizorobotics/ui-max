@@ -1,0 +1,33 @@
+{
+  "id": "arena-9471429",
+  "section": "B",
+  "bot": 9,
+  "channel": "cyber-interfaces-and-lines",
+  "family": "anime-screen",
+  "family_new": null,
+  "vibe": ["cockpit readout", "drawn console"],
+  "vibe_new": null,
+  "a_vibe": null,
+  "kind": "image",
+  "what": "Evangelion's targeting scope over a painted sunset valley: an orange bracket frame with chamfered corners, two vertical scales (+4 to -4), tick rows, nine cross marks, 'OBJECT: 13th ANGEL' and 'x05', black pylons and wires in silhouette in front",
+  "layout": "A 4096 x 2560 screenshot with black pillar bars (the 4:3 picture at x 340-3760): the frame's brackets run down both sides at x 790 and x 3390 with numbered scales of major and minor ticks, chamfered 45-degree corners top and bottom, four short ticks at each top and bottom end; cross marks on a 3 x 3 grid (corners, mid-edges, centre); the label in 100 px condensed bold caps at the top left inside the frame, 'x05' in 120 px bold at the lower right; the painting (sky, sun, mountains, rice-field grid, pylons) fills everything behind; a still.",
+  "elements": ["reticle", "tape", "label", "readout", "footage", "rule"],
+  "screen": ["drawn", "film-composite", "glow"],
+  "people": false,
+  "process": "An anime background painting with a HUD cel in one orange laid over it additively, pylons drawn on a cel in front.",
+  "systems": ["image (a stand-in painting)", "strokes (brackets with chamfers, scales of ticks, cross marks)", "glyphs (Arial Narrow bold or Bahnschrift condensed bold for the label and zoom)", "post: bloom (the orange glows a little)"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 35,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the painted valley, sun and pylons (most of the frame)", "tag": "footage-under-ui", "kind": "content", "smallest_addition": "a stand-in painting only", "points": 35 },
+    { "need": "numbered tick scales, a chamfered bracket frame and cross marks as one HUD item", "tag": "reticle-ladder", "kind": "engine", "smallest_addition": "a hud generator: scales (range, major and minor ticks, labels), brackets and cross grids from a few numbers", "points": 8 }
+  ],
+  "blocker": "the painting under the HUD",
+  "calibration_candidate": true,
+  "why": "a complete, crisp HUD frame in one orange: two numbered scales, cross grid, a label and a zoom, all measurable; the painting would be a stand-in",
+  "used_trace": false,
+  "notes": "Crop the pillar bars before measuring. The HUD alone (on black) would be a 75+ piece today with strokes and glyphs; the whole frame caps on the painting."
+}

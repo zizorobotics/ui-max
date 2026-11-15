@@ -1,0 +1,71 @@
+{
+  "id": "arena-10293825",
+  "source": "arena",
+  "kind": "image",
+  "title": "pjwvf.png",
+  "description": "",
+  "author": "Jon Chen",
+  "url": "https://www.are.na/block/10293825",
+  "source_url": "https://www.google.com/search?q=n+dimensional+space&rlz=1C1CHBD_enUS884US884&sxsrf=ALeKk03XLaGkw1_fvnqbX9lyky78_QE2Kw:1610991593323&source=lnms&tbm=isch&sa=X&ved=2ahUKEwjEtp-tg6buAhVVFzQIHXmoB-wQ_AUoAXoECBcQAw&biw=996&bih=956#imgrc=9ywMY5FJjn_leM",
+  "provider": "https://i.stack.imgur.com",
+  "channels": [
+    "cyber-interfaces-and-lines"
+  ],
+  "dir": "collection-ui/arena/cyber-interfaces-and-lines/10293825-pjwvf-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 487,
+  "height": 488,
+  "orientation": "square",
+  "palette": [
+    "#000000",
+    "#414141",
+    "#6f6f6f",
+    "#1b1b1b",
+    "#9a9a9a"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "a0e0597d4145f0d0",
+  "tags": [
+    "image",
+    "square",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "cyber-wire",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10293825,
+    "class": "Image",
+    "connected_at": "2024-03-31T14:27:49.644Z",
+    "created_at": "2021-01-18T17:42:21.243Z"
+  },
+  "section": "B",
+  "vibe": [
+    "wireframe cyber"
+  ],
+  "elements": [
+    "grid",
+    "wireframe",
+    "rule"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "now",
+    "expected": 92,
+    "confidence": "high",
+    "level": "values",
+    "layout": "On a 487 x 488 black square: one fan from about (60, 220) and one from about (425, 268), each about 60-70 evenly spaced rays running to the frame's edges; 1 px anti-aliased white lines; the rays crowd into solid white wedges toward each point; no labels, no frame; a still.",
+    "what": "A two-point perspective grid: two fans of thin white rays from vanishing points at the left and right of a black square, crossing into a warped mesh, white-hot where the rays bunch at each point",
+    "proposal": null
+  }
+}

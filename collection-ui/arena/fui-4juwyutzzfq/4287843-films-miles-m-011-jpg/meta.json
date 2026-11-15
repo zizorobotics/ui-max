@@ -1,0 +1,77 @@
+{
+  "id": "arena-4287843",
+  "source": "arena",
+  "kind": "image",
+  "title": "films_miles_m_011.jpg",
+  "description": "https://territorystudio.com/project/miles/",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287843",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287843-films-miles-m-011-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1200,
+  "height": 675,
+  "orientation": "landscape",
+  "palette": [
+    "#001317",
+    "#1e2b2d"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "c0e3eae868293388",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287843,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:36:13.473Z",
+    "created_at": "2019-05-16T19:36:13.462Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room"
+  ],
+  "elements": [
+    "box",
+    "rule",
+    "label",
+    "readout",
+    "timestamp",
+    "reticle",
+    "grid",
+    "icon",
+    "marker",
+    "code-listing",
+    "keypad",
+    "scatter-plot"
+  ],
+  "screen": [
+    "clean-render",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "partly",
+    "expected": 45,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Symmetric five-column band (narrow side panel, wide plot pane, reticle column, wide plot pane, narrow side panel) under a mirrored header row (timecode left, place name and coordinates twice), each pane a 1.25 px light-grey ruled box with a 6 px title strip and quadrant cross rules, tiny 5-7 px mono labels and a 14-20 px DIN-like face for headers and big digits, two keypads of 2 x 16 boxed icons and two small sequencing boxes along the bottom; everything static.",
+    "what": "Territory Studio's drone-control console for Miles: two plot panes of red target squares, three stacked reticles between them, side panels of code and big digits, two icon keypads below, on near-black teal",
+    "proposal": null
+  }
+}

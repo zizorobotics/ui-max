@@ -1,0 +1,76 @@
+{
+  "id": "arena-24442736",
+  "source": "arena",
+  "kind": "video",
+  "title": "brunswick_ai_painter_tool.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/24442736",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/24442736-brunswick-ai-painter-tool-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#cacccc",
+    "#fefefe",
+    "#aaa9c8"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "06173939b93983c0",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "light",
+    "people"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 24442736,
+    "class": "Attachment",
+    "connected_at": "2023-10-30T22:12:04.865Z",
+    "created_at": "2023-10-30T22:12:04.844Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "label",
+    "slider",
+    "button",
+    "progress",
+    "footage",
+    "canvas"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 40,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1156 x 774 browser mock (traffic lights, a long empty URL pill) at (381, 120) with a soft shadow; a 234 px panel: a ~11 px title, then groups each with a ~7 px bold uppercase header and rows every 17 px of a ~5 px label and a hairline slider whose knob is a 12 px disc in the row's colour, three segmented button rows (white cells, the chosen one dark grey), a full-width CREATE button; the white canvas holds the photo (763 x 506 at (693, 254)) or a centred 480 px hairline progress bar with a tiny caption; knobs slide and the photo gives way to the progress bar.",
+    "what": "The Brunswick 'Impact Filter Tool' in a browser mock on grey: a light grey panel of colour sliders with coloured knobs (base and detail colours), segmented buttons for detail, depth and resolution and a CREATE button, beside a canvas that shows a stock photograph of three business people on a rooftop, then an empty page with a thin 'Downloading...' progress line.",
+    "proposal": null
+  }
+}

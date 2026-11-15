@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section B · the vibes</title>
+<style>
+  :root { --bg: #0b0b0b; --ink: #ebebe6; --dim: #787876; --green: #7dff8a; --line: #2a2a2e; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 13px/1.5 Consolas, "SF Mono", Menlo, monospace; }
+  header { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 14px 24px; z-index: 2; }
+  header b { color: var(--green); font-weight: normal; letter-spacing: .08em; text-transform: uppercase; }
+  header span { color: var(--dim); }
+  nav { padding: 10px 24px 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  nav a { color: var(--dim); text-decoration: none; }
+  nav a:hover { color: var(--green); }
+  nav a i { font-style: normal; color: var(--ink); }
+  section { padding: 26px 24px 8px; }
+  h2 { font-size: 13px; font-weight: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin: 0 0 8px; }
+  h2 span { color: var(--dim); text-transform: none; letter-spacing: 0; }
+  img { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+  footer { color: var(--dim); padding: 30px 24px 50px; }
+</style>
+</head>
+<body>
+<header><b>Section B · the vibes</b> <span>· 508 items in 23 vibes (and the Section A vibes of 24 a-like items) · each sheet sorted by expected score · green = calibration candidate, red = people</span></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer>Built from <code>collection-ui/manifest.json</code> after the Section B research run (2026-11-09). The words are defined in <code>docs/vibes-b.md</code>; the per-item judgements are in <code>research/feasibility-b/items/</code>.</footer>
+<script>
+const VIBES = [
+  ['sketch panel', 60], ['brand console', 48], ['alert board', 45], ['menu grid', 44], ['war room', 32], ['cockpit readout', 29],
+  ['fan-art skin', 29], ['vector flash', 26], ['hologram glow', 25], ['wireframe cyber', 19], ['play hud', 19], ['plot & schematic', 18],
+  ['instrument console', 16], ['skin bitmap', 15], ['surveillance frame', 13], ['phosphor text', 11], ['spec sheet', 9], ['dial cluster', 7],
+  ['station terminal', 5], ['cel monitor', 5], ['ransom pop', 4], ['segment glow', 3], ['bitmap desktop', 2],
+  ['flat editorial', 5], ['noir line', 4], ['type as matter', 4], ['op & warp', 3], ['paper & ink', 2], ['scan & relief', 1], ['chrome & bevel', 1],
+  ['signal & glitch', 1], ['pixel craft', 1], ['1-bit & stipple', 1], ['colour bloom', 1],
+];
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+document.getElementById('nav').innerHTML = VIBES.map(([v, n], i) => `<a href="#${slug(v)}">${esc(v)} <i>${n}</i>${i === 22 ? ' ·' : ''}</a>`).join('');
+document.getElementById('main').innerHTML = VIBES.map(([v, n], i) =>
+  `<section id="${slug(v)}"><h2>${esc(v)} <span>· ${n} item${n === 1 ? '' : 's'}${i >= 23 ? ' · a-like, a Section A vibe' : ''}</span></h2><img loading="lazy" src="${slug(v)}.png" alt="${esc(v)}"></section>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+{
+  "id": "arena-243958",
+  "source": "arena",
+  "kind": "image",
+  "title": "Bild-42-SARG-AudreyII.jpg",
+  "description": "",
+  "author": "Morgan Sutherland",
+  "url": "https://www.are.na/block/243958",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/243958-bild-42-sarg-audreyii-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1009,
+  "height": 762,
+  "orientation": "landscape",
+  "palette": [
+    "#ffffff",
+    "#b2b2b2",
+    "#000000",
+    "#868686",
+    "#6a6a6a"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "3636d2e696d624a4",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "terminal-dos",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 243958,
+    "class": "Image",
+    "connected_at": "2025-01-14T20:49:20.959Z",
+    "created_at": "2014-06-11T20:39:07.838Z"
+  },
+  "section": "B",
+  "vibe": [
+    "bitmap desktop",
+    "phosphor text",
+    "plot & schematic"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "menu",
+    "gauge",
+    "wireframe",
+    "button",
+    "label",
+    "cursor",
+    "timestamp",
+    "list"
+  ],
+  "screen": [
+    "bitmap",
+    "print",
+    "grain"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "partly",
+    "expected": 46,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A ~1010 × 770 scan of a white screen with black 1 px rules: a five-cell menu bar across the top (letters letter-spaced in ~12 px caps), the 3D view (~745 × 490) beneath it, a right column of a 3 × 6 grid of ~60 px dials with spaced-caps labels above each row (BASE, SHOULDER, ELBOW, WRIST-ROT, WRIST-BEND, EE-ROT) and arm names under; below the view two rows of four panes (title strip of spaced N O N E, a bold No Port, two arrow buttons in 50 % stipple), and at the right a message pane and the listener pane with a scroll bar; a black mouse-doc strip and a status line along the bottom; static.",
+    "what": "A Lisp-machine robotics screen (SARG – AudreyII) printed in 1-bit: a hidden-line wireframe of a two-arm robot workcell, a top menu bar of five spaced-letter items, a panel of 18 pie gauges for each arm's joints, eight No Port panes with stippled arrow buttons, a Lisp listener with a SATURN> prompt and a status line.",
+    "proposal": "bitmap desktop: an 8- or 16-bit GUI (overlapping windows with title bars, menus, icons, a taskbar) in 1-bit or a few colours, every pixel on the grid"
+  }
+}

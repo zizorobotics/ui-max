@@ -1,0 +1,75 @@
+{
+  "id": "arena-24443107",
+  "source": "arena",
+  "kind": "video",
+  "title": "squarespace_cube_control.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/24443107",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/24443107-squarespace-cube-control-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1722,
+  "height": 968,
+  "orientation": "landscape",
+  "palette": [
+    "#ffffff",
+    "#d1cfcd",
+    "#a4a3a3"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "0333717070707000",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 24443107,
+    "class": "Attachment",
+    "connected_at": "2023-10-30T22:40:06.321Z",
+    "created_at": "2023-10-30T22:40:06.312Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel",
+    "live"
+  ],
+  "elements": [
+    "canvas",
+    "logo",
+    "label",
+    "slider",
+    "box",
+    "rule",
+    "grid"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "close",
+    "expected": 68,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1722 x 968 white frame: the stack centred, a honeycomb of seven cubes (~282 px across a cube) drawn as three parallelograms each (top, left, right faces in one flat grey ~#d0d0d0) split by 1-2 px white edges; one word or the logo on some faces, turned and sheared into the face's plane (~28 px cap height italic-looking grotesk); a 248 x 243 grey panel flush to the top right corner with bold mono text (~12 px) in two blocks (KEYBOARD, INPUTS), three full-width light tracks with dark square thumbs, two small checkboxes; frame 001 is the logo alone, the stack and words appear and the content reloads.",
+    "what": "A Squarespace prototype ('cube control'): an isometric stack of flat grey cubes with white edges on white, the brand's words (Name it., Dream it., Make it., Build it., Sell it., Share it.) and logo laid on their faces in isometric perspective, steered by a small grey prototype panel of bold monospace text, three sliders and two checkboxes at the top right.",
+    "proposal": null
+  }
+}

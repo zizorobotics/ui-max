@@ -1,0 +1,33 @@
+{
+  "id": "arena-10771996",
+  "section": "B",
+  "bot": 4,
+  "channel": "game-ui-c0prhfi4imq",
+  "family": "game-menu",
+  "family_new": null,
+  "vibe": ["cockpit readout"],
+  "vibe_new": null,
+  "a_vibe": null,
+  "kind": "embed",
+  "what": "The opening frame of a game UI motion style guide video ('SOF motion style guide'): on a warm near-black field, a small grey line logo, the label STATE_0F_FREE in orange condensed mono caps and a solid orange bar, centred in one row.",
+  "layout": "One centred row on 1280 x 720 at y ~356: the logo (425-478 x 336-376, thin grey strokes), the ~14 px label (545-673) and a 96 x 22 px orange bar (705-801); everything else is an even dark field (#231f20 or so) with faint grain; what moves in the video is unknown (a preview only).",
+  "elements": ["logo", "label", "bar", "progress"],
+  "screen": ["clean-render", "grain"],
+  "people": false,
+  "process": "A motion-design title card: a logo, a mono label and a bar placed on one baseline row over a flat dark field, presumably animated on (typed label, growing bar).",
+  "systems": ["shapes (the bar, the dark field)", "glyphs (Bahnschrift condensed or Consolas for the mono label, measured box)", "strokes (the logo's few lines)", "effect/scan-grain at a low amount"],
+  "start_from": ["kunst-tunnels"],
+  "level": "values",
+  "verdict": "now",
+  "expected_score": 85,
+  "confidence": "low",
+  "missing": [
+    { "need": "the video: only its first frame was scraped; the motion the guide is about is unknown", "tag": "embed-preview-only", "kind": "content", "smallest_addition": "download frames of the video before a build", "points": 0 },
+    { "need": "the condensed mono face with a slashed zero", "tag": "typeface-missing", "kind": "content", "smallest_addition": "Bahnschrift condensed or Consolas per measured box", "points": 4 }
+  ],
+  "blocker": null,
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": false,
+  "notes": "The frame is trivial to match; its value is the motion style guide behind it, which we do not have. Confidence low for that reason. If the video is fetched, it is a typing-and-bar motion study (blink, count)."
+}

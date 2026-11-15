@@ -1,0 +1,79 @@
+{
+  "id": "arena-7380584",
+  "source": "arena",
+  "kind": "gif",
+  "title": "Persona 5: Shop Airsoft Shop",
+  "description": "",
+  "author": "J T",
+  "url": "https://www.are.na/block/7380584",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/7380584-persona-5-shop-airsoft-shop",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 640,
+  "height": 356,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#7df700",
+    "#3fa415",
+    "#296129",
+    "#cafc97"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "6cccca8c9832347a",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "people"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 7380584,
+    "class": "Image",
+    "connected_at": "2021-02-09T21:56:49.152Z",
+    "created_at": "2020-05-22T03:26:56.598Z"
+  },
+  "section": "B",
+  "vibe": [
+    "ransom pop",
+    "menu grid"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "card",
+    "readout",
+    "label",
+    "icon",
+    "portrait",
+    "footage",
+    "grid",
+    "diagonal"
+  ],
+  "screen": [
+    "clean-render",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "partly",
+    "expected": 35,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A lime chain-link lattice (diamond cells ~45 px, lines ~4 px) covers the whole frame over the green-tinted shop photo; the drawn shopkeeper fills the centre right; a black star-burst badge with the shop name in a grungy condensed face sits top left; five rounded tags (~110 x 50 px, BUY in heavy caps over a small category line, white for the selected, lime for the rest, yellow SELL) step from upper left to lower centre, each turned 5-15 degrees; a black money box with a lime header line sits bottom right, button prompts under it; in the second state a black item panel with icon thumbnails and four names replaces the tags, a lime paint swoosh and a ball chain with a dog tag swing in.",
+    "what": "Persona 5's airsoft shop (640 x 356, 243 frames at 25 fps): the drawn shopkeeper behind a lime chain-link fence over a green-tinted shop, five tilted BUY / SELL tags stepping down a diagonal, a jagged shop-name badge, a money box, then an item list and a swinging dog tag on a ball chain.",
+    "proposal": "ransom pop: loud red, black and white; ransom-note words of mixed faces each letter in its own box and turn, jagged slanted panels, halftone dots, drawn character art, every change animated (Persona 5)"
+  }
+}

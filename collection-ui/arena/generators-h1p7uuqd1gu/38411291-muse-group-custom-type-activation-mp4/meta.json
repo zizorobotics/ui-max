@@ -1,0 +1,75 @@
+{
+  "id": "arena-38411291",
+  "source": "arena",
+  "kind": "video",
+  "title": "muse_group_custom_type_activation.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/38411291",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/38411291-muse-group-custom-type-activation-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#db8a01",
+    "#222120",
+    "#c6402e",
+    "#801c28"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "0ecccd9e1b329484",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 38411291,
+    "class": "Attachment",
+    "connected_at": "2025-07-28T16:42:58.938Z",
+    "created_at": "2025-07-28T16:42:58.815Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console"
+  ],
+  "canvas": "type tool",
+  "elements": [
+    "window",
+    "title-bar",
+    "rule",
+    "button",
+    "canvas",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 44,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "a 1920 x 1080 frame: a browser window (1396 x 937, a 40 px dark title bar with a centred URL pill) on #141414; inside, black, a top and a bottom rule spanning x 290–1630 and four rules framing two text lines at y 498–656; the headline centred, ~85 px x-height, two lines tight-leaded; five outlined mono buttons (34 px tall, 11 px gaps) centred at y 972, the active one filled with the genre colour; the burst keeps the letters' parts near their homes, rotated and scaled",
+    "what": "Muse Group's custom-type activation in a browser mock-up: the line 'It's oh so quiet.' set in a condensed modular face between white staff rules; a row of genre buttons (Downtempo, Smooth Jazz, Funk Pop, Stoner Rock, Randomize) bursts the letters into their parts (bars, half rings, discs, wedges) in a genre palette while the rules tilt",
+    "proposal": "type tool"
+  }
+}

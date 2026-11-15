@@ -1,0 +1,82 @@
+{
+  "id": "arena-15210331",
+  "source": "arena",
+  "kind": "image",
+  "title": "9f3174bb2bc99c1e736bb49a92698bc8.png",
+  "description": "",
+  "author": "splitends 8707",
+  "url": "https://www.are.na/block/15210331",
+  "source_url": "https://mirror.webampskins.org/screenshots/9f3174bb2bc99c1e736bb49a92698bc8.png",
+  "provider": "https://mirror.webampskins.org",
+  "channels": [
+    "winamp-gtmojzsjtde"
+  ],
+  "dir": "collection-ui/arena/winamp-gtmojzsjtde/15210331-9f3174bb2bc99c1e736bb49a92698bc8-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 275,
+  "height": 348,
+  "orientation": "portrait",
+  "palette": [
+    "#91b3f5",
+    "#f5f118",
+    "#000000",
+    "#3a7b3a",
+    "#d6c7df"
+  ],
+  "chroma": "high-chroma",
+  "tone": "light",
+  "hash": "d08c172b930cfc9c",
+  "tags": [
+    "image",
+    "portrait",
+    "high-chroma",
+    "light"
+  ],
+  "family": "device-skin",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 15210331,
+    "class": "Image",
+    "connected_at": "2022-02-17T07:21:33.617Z",
+    "created_at": "2022-02-17T07:21:33.567Z"
+  },
+  "section": "B",
+  "vibe": [
+    "fan-art skin",
+    "skin bitmap"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "readout",
+    "label",
+    "spectrum",
+    "slider",
+    "bar",
+    "button",
+    "icon",
+    "list",
+    "table",
+    "scrollbar",
+    "eq-curve",
+    "skin-art"
+  ],
+  "screen": [
+    "bitmap",
+    "none"
+  ],
+  "judge": {
+    "bot": 8,
+    "verdict": "partly",
+    "expected": 40,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Winamp 2's fixed skin grid at 1 : 1, three 275 x 116 windows stacked: main (blue bold 'SNOOPYamp' in the 14 px bar; orange 9 x 13 digits in a black well at 48,26 with a green visualiser; a green marquee on black at 111,27; kbps/kHz; grey slider thumbs at y 57; EQ/PL; seek bar; transport row at y 88 as pale outlines, SHUFFLE and REP words), equalizer (ON/AUTO/PRESETS at y 18, a green curve, eleven green 14 x 63 bands with grey thumbs over the yellow roof), playlist (four 13 px rows of ~9 px Arial in green on black with a #0000d8 selection, times right over 243 x 58; +FILE -FILE SEL ALL MISC OPTS LOAD LIST); the cartoon's horizon (roof edge) runs across the equalizer at y ~150, sky above, grass at the bottom; the base frame of arena-15210226; static",
+    "what": "'SNOOPYamp' Winamp skin: a flat cartoon of the beagle asleep on a yellow doghouse roof against blue sky and green grass fills the main and equalizer windows under the common base frame (black wells, orange digits, green marquee, green EQ bands with grey thumbs), with a black playlist in green and a blue selection",
+    "proposal": "fan-art skin: a character or franchise illustration fills one or more windows and the controls are a thin overlay in its colours; the art carries it, not the scheme"
+  }
+}

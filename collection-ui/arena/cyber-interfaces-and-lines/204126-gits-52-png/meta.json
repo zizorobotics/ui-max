@@ -1,0 +1,72 @@
+{
+  "id": "arena-204126",
+  "source": "arena",
+  "kind": "image",
+  "title": "GITS-52.png",
+  "description": "",
+  "author": "Morgan Sutherland",
+  "url": "https://www.are.na/block/204126",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "cyber-interfaces-and-lines"
+  ],
+  "dir": "collection-ui/arena/cyber-interfaces-and-lines/204126-gits-52-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1440,
+  "height": 900,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#0e4325",
+    "#157841"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "cd1d944d69cb8928",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 204126,
+    "class": "Image",
+    "connected_at": "2024-03-31T12:55:35.439Z",
+    "created_at": "2014-02-20T00:34:47.653Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cel monitor",
+    "phosphor text",
+    "wireframe cyber"
+  ],
+  "elements": [
+    "readout",
+    "list",
+    "grid"
+  ],
+  "screen": [
+    "drawn",
+    "film-composite",
+    "bitmap"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "close",
+    "expected": 65,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1440 x 900 frame: letterbox bars above y 60 and below y 840; between them about 16 rows of digits with no gaps between characters, cap heights alternating near 40 px and 25 px, baselines every 45-55 px, all running off the left and right edges (about 35 digits a row); each glyph a bold serif filled by a dot lattice of about 4 px pitch, bright green on black; a still.",
+    "what": "Ghost in the Shell's wall of digits: sixteen rows of green bold serif digits, each glyph filled with a fine dot screen, rows alternating large and small, cut at both edges, between black letterbox bars",
+    "proposal": "cel monitor: a 90s anime's computer screen, CG panels composited onto the cel: bevelled teal frames, 3D surface plots and bar charts, dense small text, big digits, a fine dither or scanline texture over all"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "arena-31373357",
+  "source": "arena",
+  "kind": "image",
+  "title": "washingtonsqpark-2048x1150.jpg",
+  "description": "",
+  "author": "rae_ _",
+  "url": "https://www.are.na/block/31373357",
+  "source_url": "https://banthescan.amnesty.org/decode/index.html",
+  "provider": "https://banthescan.amnesty.org",
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/31373357-washingtonsqpark-2048x1150-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 2048,
+  "height": 1150,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#8c272f",
+    "#c13842",
+    "#361012",
+    "#5e1b1f"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "cc1317171323a703",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "plot-schematic",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 31373357,
+    "class": "Image",
+    "connected_at": "2024-12-03T19:01:39.383Z",
+    "created_at": "2024-10-12T19:24:35.107Z"
+  },
+  "section": "B",
+  "vibe": [
+    "plot & schematic"
+  ],
+  "elements": [
+    "map",
+    "label",
+    "box",
+    "rule",
+    "icon",
+    "alert"
+  ],
+  "screen": [
+    "clean-render",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "close",
+    "expected": 76,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 2048 × 1150 frame: the street grid as ~1 px grey lines at two angles across the whole frame; the discs (~450 px across) cluster in a band through the middle, overlapping additively; the route runs left to right through them; tags (~45 px tall boxes of condensed white caps on grey) tilted ~50° at three places; the legend top-left (a sample disc, two leader lines, three labels in ~22 px grotesk); static.",
+    "what": "A surveillance-coverage map around Washington Square Park: thin grey streets on black, about 14 overlapping translucent red discs (120 m camera ranges, dark centres and bright rims) around red camera dots, a white walking route with ring markers, three tilted grey label tags and a legend.",
+    "proposal": null
+  }
+}

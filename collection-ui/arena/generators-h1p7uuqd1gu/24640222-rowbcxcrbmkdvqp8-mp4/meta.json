@@ -1,0 +1,79 @@
+{
+  "id": "arena-24640222",
+  "source": "arena",
+  "kind": "video",
+  "title": "rowbcxcrbmkdvqp8.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/24640222",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/24640222-rowbcxcrbmkdvqp8-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 720,
+  "height": 720,
+  "orientation": "square",
+  "palette": [
+    "#e7fe00",
+    "#ffffff",
+    "#eb5544",
+    "#804f2a",
+    "#b7533b"
+  ],
+  "chroma": "high-chroma",
+  "tone": "light",
+  "hash": "116ae2667a646480",
+  "tags": [
+    "video",
+    "square",
+    "high-chroma",
+    "light"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 24640222,
+    "class": "Attachment",
+    "connected_at": "2023-11-10T10:39:40.713Z",
+    "created_at": "2023-11-10T10:39:40.510Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "logo",
+    "label",
+    "readout",
+    "swatch",
+    "slider",
+    "button",
+    "cursor",
+    "canvas"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 55,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "A 720 x 720 frame: a 662 x 527 Safari window (traffic lights, sidebar, back and forward, shield, URL pill, four icons) at (30, 87) with a soft shadow on #e6ff00; a 183 px panel: the logo (~24 px condensed serif caps) centred, then label-left rows every 27 px with outlined rounded fields and 20 px swatches, a checkbox row, a slider with a value field, outlined buttons (two half-width, one full-width), a 5-line credit in ~7 px; the 468 x 468 canvas at (214, 138); each drag shifts a vertical band of columns so the gradient's stops follow the cursor's path, leaving curved boundaries rimmed with the bottom colour.",
+    "what": "Gradientor (gradientor.afterimage.cc) in a Safari window on lime: a white panel (condensed serif logo, size fields, top, middle and bottom colour swatches with hex fields, a middle-position slider, grain checkbox, Undo, Reset canvas, Download JPG, a credit line) beside a canvas where a three-colour vertical gradient is dragged by the cursor into strips and curled lips with violet rims.",
+    "proposal": null
+  }
+}

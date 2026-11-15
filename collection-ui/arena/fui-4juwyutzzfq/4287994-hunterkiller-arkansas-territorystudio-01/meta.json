@@ -1,0 +1,79 @@
+{
+  "id": "arena-4287994",
+  "source": "arena",
+  "kind": "image",
+  "title": "hunterkiller_arkansas_territorystudio_01.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287994",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287994-hunterkiller-arkansas-territorystudio-01",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1280,
+  "height": 1024,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#1c1c1c",
+    "#501c1d"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "23a382030360c181",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287994,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:51:35.187Z",
+    "created_at": "2019-05-16T19:51:35.178Z"
+  },
+  "section": "B",
+  "vibe": [
+    "instrument console",
+    "war room",
+    "cockpit readout"
+  ],
+  "elements": [
+    "readout",
+    "label",
+    "box",
+    "menu",
+    "gauge",
+    "bar",
+    "tape",
+    "icon",
+    "table",
+    "alert",
+    "rule",
+    "slider"
+  ],
+  "screen": [
+    "clean-render",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "1280 x 1024 grey ground holding two 630 x 840 px black screens side by side; each screen: a header row of four label + filled box + unit groups, then stacked sections with 6-7 px caps captions; left: seven valve columns (dial icon, readout box, level bar, FROM button), a 560 x 230 px schematic of 24 circle symbols on dashed and solid pipes, two 95 x 45 px filled buttons, 2-column spec tables; right: two 165 px dials stacked at centre-left, four vertical gauges top right, a 3 x 6 button grid bottom right, nine round buttons in a row; static, with a few stray glitch pixels.",
+    "what": "Two portrait consoles of the Arkansas from Hunter Killer: a ballast and trim panel (header readouts, a row of valve controls with level bars, a piping schematic of pumps and valves with flow arrows, two teal FIRED buttons, pump spec tables, SECURED / UNLOCK buttons) and a helm panel (two large attitude dials, vertical bar gauges for pitch, rate and accel, a strip chart, a half dial with a green arc, a grid of SECURE / OTBD / INBD / AUTO buttons with red alarms, a row of round arrow buttons), green and teal on black against grey",
+    "proposal": "instrument console: operator screens of real machinery (sonar waterfalls, radar discs with rings and sweeps, filled readout boxes, button grids, bar gauges, audio desks) in one phosphor hue on black, flat and realistic"
+  }
+}

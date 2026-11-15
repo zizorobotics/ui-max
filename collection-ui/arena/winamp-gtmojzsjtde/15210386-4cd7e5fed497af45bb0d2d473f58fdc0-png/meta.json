@@ -1,0 +1,82 @@
+{
+  "id": "arena-15210386",
+  "source": "arena",
+  "kind": "image",
+  "title": "4cd7e5fed497af45bb0d2d473f58fdc0.png",
+  "description": "",
+  "author": "splitends 8707",
+  "url": "https://www.are.na/block/15210386",
+  "source_url": "https://mirror.webampskins.org/screenshots/4cd7e5fed497af45bb0d2d473f58fdc0.png",
+  "provider": "https://mirror.webampskins.org",
+  "channels": [
+    "winamp-gtmojzsjtde"
+  ],
+  "dir": "collection-ui/arena/winamp-gtmojzsjtde/15210386-4cd7e5fed497af45bb0d2d473f58fdc0-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 275,
+  "height": 348,
+  "orientation": "portrait",
+  "palette": [
+    "#3b3c54",
+    "#000000",
+    "#1f2531",
+    "#817761",
+    "#9ba48c"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "870312459316fc1d",
+  "tags": [
+    "image",
+    "portrait",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "device-skin",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 15210386,
+    "class": "Image",
+    "connected_at": "2022-02-17T07:29:47.331Z",
+    "created_at": "2022-02-17T07:29:47.301Z"
+  },
+  "section": "B",
+  "vibe": [
+    "skin bitmap"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "readout",
+    "label",
+    "spectrum",
+    "slider",
+    "bar",
+    "button",
+    "icon",
+    "list",
+    "table",
+    "scrollbar",
+    "eq-curve",
+    "logo",
+    "bevel"
+  ],
+  "screen": [
+    "bitmap",
+    "none"
+  ],
+  "judge": {
+    "bot": 8,
+    "verdict": "partly",
+    "expected": 48,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Winamp 2's fixed skin grid at 1 : 1, three 275 x 116 windows stacked on navy: main ('UC DAVIS' in white caps at the top left of the 14 px bar; gold 9 x 13 digits in a gold-rimmed black well at 48,26 with a vertical OAIDV strip and a gold visualiser; marquee at 111,27; kbps/kHz; grey thumbs at y 57; small EQ and PL keys; seek bar; transport row at y 88 as white glyphs on navy; the mark occupies x 120-275, y 15-110), equalizer (white caps 'WINAMP EQUALIZER' centred; ON/AUTO keys with lamps and PRESETS at y 18; a gold curve in a box; a +12 db/+0 db/-12 db scale; eleven 14 x 63 tracks filled in yellow, green and blue with grey thumbs; PREAMP and 5 px frequency labels), playlist ('WINAMP PLAYLIST' centred, four 13 px rows of ~9 px Arial in green and white on black with a #0000ff selection, times right over 243 x 58; gold-rimmed keys ADD REM SEL MISC and LIST OPTS); static",
+    "what": "'UC DAVIS' Winamp skin in navy and gold: a university's gold-and-navy mustang-head mark fills the main window's right, gold-rimmed black wells with gold digits, a classic equalizer ('WINAMP EQUALIZER', +12/+0/-12 db, PREAMP 60 ... 16K) with multicolour slider fills and a gold curve, and a black 'WINAMP PLAYLIST' in green and white with a blue selection",
+    "proposal": null
+  }
+}

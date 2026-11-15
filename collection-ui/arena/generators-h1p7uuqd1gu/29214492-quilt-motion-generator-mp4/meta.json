@@ -1,0 +1,79 @@
+{
+  "id": "arena-29214492",
+  "source": "arena",
+  "kind": "video",
+  "title": "quilt-motion-generator.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/29214492",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/29214492-quilt-motion-generator-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1280,
+  "orientation": "landscape",
+  "palette": [
+    "#d4bfa1",
+    "#fdf6ef",
+    "#3a3939",
+    "#e8dac6",
+    "#645f5b"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "c0c0363626269819",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "light"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 29214492,
+    "class": "Attachment",
+    "connected_at": "2024-07-03T15:59:14.985Z",
+    "created_at": "2024-07-03T15:59:14.953Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "logo",
+    "label",
+    "readout",
+    "slider",
+    "swatch",
+    "button",
+    "menu",
+    "canvas",
+    "grid",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 52,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "A 1438 x 755 dark window (#2e2e2e) at (241, 263): the serif-bold 'Quilt' logo top left, the canvas (1099 x 618 at (255, 333)) on cream or pale cyan, a 220 px panel (fields, a text field with two toggles, then label-over-slider pairs in two columns every 40 px: white fills on dark tracks, a row of ten 16 px colour chips, wave and camera groups, a pill button, a play toggle) and a 62 px column of outlined pills; on the canvas the rows of words (letters ~12-35 px, wide tracking) lie on a waved sheet: columns of the same word converge and fan as the surface turns toward and away from the camera; the wave rolls through the loop.",
+    "what": "The 'Quilt' motion generator: a dark app on a blurred warm gradient, its canvas showing a sheet of repeated letterspaced capitals ('BETTER CLIMATE BY DESIGN') bent by a 3D wave and seen in perspective, beside a dark panel of fields, toggles, two-up sliders, colour chips, camera controls and a column of preset and export pills.",
+    "proposal": null
+  }
+}

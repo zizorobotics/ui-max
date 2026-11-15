@@ -1,0 +1,72 @@
+{
+  "id": "arena-26013245",
+  "source": "arena",
+  "kind": "image",
+  "title": "ge7jo_bw0aegbph?format=png-name=small",
+  "description": "",
+  "author": "eric couture",
+  "url": "https://www.are.na/block/26013245",
+  "source_url": "https://twitter.com/i/bookmarks",
+  "provider": "https://pbs.twimg.com",
+  "channels": [
+    "favorites-from-unsecured-cctv-cameras"
+  ],
+  "dir": "collection-ui/arena/favorites-from-unsecured-cctv-cameras/26013245-ge7jo-bw0aegbph-format-png-name-small",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 640,
+  "height": 480,
+  "orientation": "landscape",
+  "palette": [
+    "#464141",
+    "#f9f9f9",
+    "#e5ded5",
+    "#b9958d",
+    "#282324"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "e89b97242d0f1ff8",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "cctv-osd",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 26013245,
+    "class": "Image",
+    "connected_at": "2024-01-30T03:53:48.202Z",
+    "created_at": "2024-01-30T03:53:48.190Z"
+  },
+  "section": "B",
+  "vibe": [
+    "surveillance frame"
+  ],
+  "elements": [
+    "timestamp",
+    "footage",
+    "label"
+  ],
+  "screen": [
+    "bitmap",
+    "jpeg",
+    "grain",
+    "blur"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "partly",
+    "expected": 52,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "640 x 480: a black OSD bar across the top (y 0-15) with white antialiased sans text at the left (~11 px: day, date, time, year separated by wide gaps); below it an overexposed white band (y 15-150) showing faint orange, red and grey line doodles and a few coloured objects at its lower edge; a dark warm-grey mass (an out-of-focus object against the lens) fills y 150-470 with a gently curved top edge and a convex lower edge; a white sliver along the bottom; colour fringes on the edges",
+    "what": "an unsecured webcam frame: an object pressed close to the lens fills most of the picture as a dark curved mass under an overexposed strip of a doodled ceiling, with a black OSD bar 'Sun Jan 28 4:52:25 AM 2024'",
+    "proposal": null
+  }
+}

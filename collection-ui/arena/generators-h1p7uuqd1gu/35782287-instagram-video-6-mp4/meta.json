@@ -1,0 +1,77 @@
+{
+  "id": "arena-35782287",
+  "source": "arena",
+  "kind": "video",
+  "title": "instagram-video-6-.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/35782287",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/35782287-instagram-video-6-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 900,
+  "height": 900,
+  "orientation": "square",
+  "palette": [
+    "#2427f4",
+    "#12fe1a",
+    "#29a688",
+    "#19b25b",
+    "#1a58a8"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "33336969e8cccc86",
+  "tags": [
+    "video",
+    "square",
+    "high-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 35782287,
+    "class": "Attachment",
+    "connected_at": "2025-04-05T14:31:31.280Z",
+    "created_at": "2025-04-05T14:31:31.142Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "type tool",
+  "elements": [
+    "slider",
+    "readout",
+    "label",
+    "swatch",
+    "colour-wheel",
+    "canvas",
+    "grid",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "close",
+    "expected": 60,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "a 900 square: three ControlP5 sliders stacked top left (black 100 x 18 px bars with a white value at left and a white handle, caps labels TILEX, TILEY, SPEED 9 px below each, 50 px pitch), two colour wheels top right (90 px discs on dark tiles, a thin swatch bar under each, BACKCOL / FORECOL in 6 px type); the letter centred, ~610 px tall, over a full-frame tile grid",
+    "what": "a Processing sketch with ControlP5 controls: a big sans 'A' cut into a TILEX x TILEY grid of tiles, each tile showing a shifted, scaled window of the letter, so it reads as stripes, nested squares or a moire of green and blue lines as the sliders move",
+    "proposal": "type tool"
+  }
+}

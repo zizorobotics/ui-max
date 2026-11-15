@@ -1,0 +1,82 @@
+{
+  "id": "arena-43374107",
+  "source": "arena",
+  "kind": "video",
+  "title": "@slanted_publishers.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/43374107",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/43374107-slanted-publishers-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1180,
+  "height": 720,
+  "orientation": "landscape",
+  "palette": [
+    "#ebebeb",
+    "#d5fb83",
+    "#94c9f3",
+    "#5d4e5f",
+    "#d4c4b8"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "d052d2d0f2d0d0d0",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 43374107,
+    "class": "Attachment",
+    "connected_at": "2026-02-06T16:00:23.539Z",
+    "created_at": "2026-02-06T16:00:23.491Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console"
+  ],
+  "canvas": "brand tool",
+  "elements": [
+    "canvas",
+    "grid",
+    "logo",
+    "button",
+    "menu",
+    "slider",
+    "readout",
+    "label",
+    "swatch",
+    "checkbox",
+    "rule",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 55,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "a 1180 x 720 recording on light grey: the canvas a 703 px square (x 129–832, y 8–711); a 237 px panel at the right (x 841–1078) of white rounded cards: a logo card (mark + 'mlink' + 'Generative Tool'), a 2 x 2 grid of format buttons, three full-width grey buttons, rows of 10 px bold labels left and grey dropdowns or slider + value boxes right at 26 px pitch, tabbed sub-cards (Column 1 / Column 2, Shapes / Background), swatch + hex rows, a two-line mono credit at the foot; in the canvas 2–3 columns (flex widths) of 2–4 rows each, shapes inset in their cells, stripes at ~16 px pitch; the cover view: a 298 x 295 tile with a white strip under it holding three 11 px bold caps lines on black rules and the small logo",
+    "what": "mlink's 'Generative Tool' for record covers (shared by Slanted): a square cover built of columns of cells, each cell a flat shape (rectangle, disc, arch, stripes, bars) over a linear gradient, the columns repeated and flipped, beside a white sectioned panel (format buttons, Magic Buttons, Animation dropdowns, Master Component per column and row, Layout & Repeats sliders, Colors with hex fields); the result shown as a cover with three ruled lines of bold caps",
+    "proposal": "brand tool"
+  }
+}

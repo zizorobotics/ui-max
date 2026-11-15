@@ -1,0 +1,76 @@
+{
+  "id": "arena-24442723",
+  "source": "arena",
+  "kind": "video",
+  "title": "not_wk_logo_generator.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/24442723",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/24442723-not-wk-logo-generator-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1280,
+  "orientation": "landscape",
+  "palette": [
+    "#b4b8fe",
+    "#f2f1f4",
+    "#5593dd",
+    "#b7b6b0"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "8023276363370b80",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "light"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 24442723,
+    "class": "Attachment",
+    "connected_at": "2023-10-30T22:11:28.336Z",
+    "created_at": "2023-10-30T22:11:28.301Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "button",
+    "icon",
+    "slider",
+    "label",
+    "cursor",
+    "canvas"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 45,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1500 x 876 browser mock (grey bar, three dots) at (208, 200) on #b3b8ff; a pale rounded canvas inset at (268, 345) to about x 1400; a 228 px control column at x 1424: two wide and four round icon buttons (outlined 2 px pills), two centred labels over hairline sliders with black knobs, a full-width Icon pill, then a 2 x 4 grid of pill buttons (~110 x 52, 63 px pitch) with centred ~17 px grotesk labels; the canvas shows the strokes as they are drawn, each a ribbon of 3-4 parallel lanes of stamped icons, a larger icon capping each stroke's end.",
+    "what": "The NOT WK drawing generator in a light browser mock on periwinkle: the cursor draws strokes that are stamped densely with glossy 3D icons (yellow stars, blue flowers) into ribbed ribbons spelling '207', beside a column of outlined pill buttons (tool icons, Size and Density sliders, Icon, and eight motion presets).",
+    "proposal": null
+  }
+}

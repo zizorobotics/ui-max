@@ -1,0 +1,79 @@
+{
+  "id": "arena-27241688",
+  "source": "arena",
+  "kind": "video",
+  "title": "WRS + Aliexpress",
+  "description": "source https://neuf.whiterussian.studio",
+  "author": "Sergey Khorosh",
+  "url": "https://www.are.na/block/27241688",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/27241688-wrs-aliexpress",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#eceaeb",
+    "#fe2600",
+    "#c36555",
+    "#9e1803"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "3333332b2b2b0f0c",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 27241688,
+    "class": "Attachment",
+    "connected_at": "2025-03-17T19:48:13.849Z",
+    "created_at": "2024-03-28T15:35:10.374Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "logo",
+    "button",
+    "icon",
+    "slider",
+    "label",
+    "canvas",
+    "grid",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "close",
+    "expected": 60,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "A 1212 x 805 Safari window (traffic lights, sidebar, arrows, shield, URL pill, icons) at (354, 133) on black; on the grey (#ebe9ea) page a two-line bold logo with small coloured glyphs top left and a 258 px column of white cards with 24 px radius at the right (B2C, B2B, PATTERN, SETTINGS, each ~70 px tall with a tiny bold centred label, expanding when open; SAVE black), the canvas filling the page: in 001 one cell of the pattern (a red field with an elliptical hole and scalloped holes, cut by the page edges), in 016 a plane of ~600 red scalloped badges on a 30-px grid tilted away in perspective; the camera zooms out and tilts as the user opens cards and drags.",
+    "what": "The AliExpress x Pattern Generator (White Russian studio) in Safari: a grey canvas where a flat red pattern of scalloped badge shapes on a grid is shown huge and close or as a tilted plane receding in perspective, beside a stack of large white rounded cards (B2C, B2B, PATTERN with a 5 x 3 grid of black shape icons, SETTINGS with two capsule slider knobs) and a black SAVE card.",
+    "proposal": null
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "arena-4287870",
+  "source": "arena",
+  "kind": "image",
+  "title": "digital_intel_m_003.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287870",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287870-digital-intel-m-003-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1200,
+  "height": 675,
+  "orientation": "landscape",
+  "palette": [
+    "#143776",
+    "#285899",
+    "#4475bc",
+    "#0b204c"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "0115373636909008",
+  "tags": [
+    "image",
+    "landscape",
+    "high-chroma",
+    "dark",
+    "people"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287870,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:39:05.407Z",
+    "created_at": "2019-05-16T19:39:05.386Z"
+  },
+  "section": "B",
+  "vibe": [
+    "hologram glow"
+  ],
+  "elements": [
+    "hologram",
+    "contour",
+    "readout",
+    "label",
+    "particles",
+    "rule"
+  ],
+  "screen": [
+    "clean-render",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "partly",
+    "expected": 48,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "The figure centred and cropped at the waist (about 55 % of the frame wide with its arms), its body regions as 2-4 nested outline loops in cyan, violet and gold, long curves crossing the whole frame, 10-12 px circle markers scattered along them; a right-aligned column of stats about 40 % across from the right edge: 8 px caps labels over 28-40 px condensed bold numerals with small units, a larger repeat at top right; static frame.",
+    "what": "A translucent blue figure with raised hands drawn as nested outline loops, glowing wispy line fields at the fingertips, sweeping curves and small numbered circle markers around it, and a column of shopper statistics (TIME SPENT AT DISPLAY 87s, 06 MINUTES) on the right, on a blue gradient",
+    "proposal": null
+  }
+}

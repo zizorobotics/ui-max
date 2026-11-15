@@ -1,0 +1,76 @@
+{
+  "id": "arena-40476223",
+  "source": "arena",
+  "kind": "video",
+  "title": "algekalipso-1980513129772765519-01.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/40476223",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/40476223-algekalipso-1980513129772765519-01-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1512,
+  "height": 800,
+  "orientation": "landscape",
+  "palette": [
+    "#7d7371",
+    "#1c2726",
+    "#493d9a",
+    "#9f8953",
+    "#5e8981"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "b195193111119515",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 40476223,
+    "class": "Attachment",
+    "connected_at": "2025-10-21T11:04:39.869Z",
+    "created_at": "2025-10-21T11:04:39.857Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "shader playground",
+  "elements": [
+    "canvas",
+    "slider",
+    "readout",
+    "label",
+    "checkbox",
+    "button",
+    "window"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 44,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "a 1512 x 800 frame: the canvas fills it; a 370 px dark translucent card at left (x 14–383, from y 68) with a 15 px cyan glowing mono title, 10 px mono body text, four outlined pill section heads (Wave Field, Liquid Crystal (Nematic), Chirality, Display) separated by 1 px rules, ~26 px rows of label (left, x 25), a 136 px native slider (x 195–331) and a right-aligned value (x 370), one checkbox row and a native 'Flip Handedness' button; a 625 x 30 status pill centred at the top with 10 px mono 'phase=hue · magnitude=brightness · …'",
+    "what": "'INDRA'S NET · Liquid Crystal & Chirality', a browser simulation: a full-frame wave field coloured phase-to-hue in chunky rainbow bands and moire, under a dark translucent control card of mono labels, native blue sliders and values grouped by pill headers, and a mono status pill at the top",
+    "proposal": "shader playground"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "arena-26013520",
+  "source": "arena",
+  "kind": "image",
+  "title": "ge6elawxoaaa5la?format=png-name=360x360",
+  "description": "",
+  "author": "eric couture",
+  "url": "https://www.are.na/block/26013520",
+  "source_url": "https://twitter.com/Unsecured_CCTV",
+  "provider": "https://pbs.twimg.com",
+  "channels": [
+    "favorites-from-unsecured-cctv-cameras"
+  ],
+  "dir": "collection-ui/arena/favorites-from-unsecured-cctv-cameras/26013520-ge6elawxoaaa5la-format-png-name-360x360",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 320,
+  "height": 240,
+  "orientation": "landscape",
+  "palette": [
+    "#ffffff",
+    "#e0051b",
+    "#0d448b",
+    "#4f1930",
+    "#bf909b"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "86ccccd4ccc4d878",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "cctv-osd",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 26013520,
+    "class": "Image",
+    "connected_at": "2024-01-30T04:13:25.652Z",
+    "created_at": "2024-01-30T04:13:25.642Z"
+  },
+  "section": "B",
+  "vibe": [
+    "surveillance frame"
+  ],
+  "elements": [
+    "icon",
+    "alert",
+    "label"
+  ],
+  "screen": [
+    "bitmap",
+    "none"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "now",
+    "expected": 85,
+    "confidence": "high",
+    "level": "values",
+    "layout": "320 x 240 on white, centred: a blue outlined video camera (a rounded-rectangle body x 75-225, y 40-155, stroke ~9 px, and a trapezoid lens on its right side to x 262) crossed by a red X of two thick round-capped strokes from (40, 18) to (265, 160) and back; 'No Images!' in black rounded bold (~22 px cap, x 75-245, y 185-215) centred under it with a faint light outline",
+    "what": "a camera viewer's 'No Images!' placeholder: a blue outlined video-camera icon struck through by a red X above the words in black rounded bold, on white",
+    "proposal": null
+  }
+}

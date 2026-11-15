@@ -1,0 +1,78 @@
+{
+  "id": "arena-31692680",
+  "source": "arena",
+  "kind": "video",
+  "title": "funky-generator.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/31692680",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/31692680-funky-generator-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#f4f5f4",
+    "#9b9b9b",
+    "#7d7d7d",
+    "#3f3f3f"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "1359007030100008",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 31692680,
+    "class": "Attachment",
+    "connected_at": "2024-10-24T23:54:43.339Z",
+    "created_at": "2024-10-24T23:54:43.327Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel",
+    "live"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "slider",
+    "readout",
+    "label",
+    "button",
+    "canvas",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "close",
+    "expected": 68,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1528 x 954 Safari window (traffic lights, sidebar, arrows, shield, URL pill, three icons) at (196, 63); on the black page a control row at y 145: five columns ~140 px apart, each a ~15 px label over radios, a checkbox or a pill slider (a dark rounded track with a white knob), a grey pill at the far right; the text centred in one line (~185 px cap height for size 57-74), each glyph a set of 2-5 parallel bars slanted ~25 degrees, bar ends cut horizontal (Square) or rounded (Round), letters' bars aligned on shared slanted columns; a faint 'Right click to save image' at the bottom centre; text, weight and style change as the user types and clicks.",
+    "what": "A slash-type generator (backslash.org) in a Safari window on black: a top row of controls (size slider with value, Square or Round style, 2 to 5 slash weight, an Interactive checkbox, Left or Center alignment, a Toggle Controls pill) over a black canvas where typed text ('start typing', '123&456') is built from parallel slanted bars, dark grey as a placeholder and white when typed.",
+    "proposal": null
+  }
+}

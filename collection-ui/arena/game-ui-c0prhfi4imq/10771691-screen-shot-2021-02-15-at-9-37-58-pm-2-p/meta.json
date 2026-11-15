@@ -1,0 +1,73 @@
+{
+  "id": "arena-10771691",
+  "source": "arena",
+  "kind": "image",
+  "title": "screen-shot-2021-02-15-at-9.37.58-pm-2-.png",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10771691",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10771691-screen-shot-2021-02-15-at-9-37-58-pm-2-p",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#e7e7e7",
+    "#8f9090",
+    "#cfd0d0"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "0393c9c9c1e4e423",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "design-spec",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10771691,
+    "class": "Image",
+    "connected_at": "2021-02-16T03:29:37.481Z",
+    "created_at": "2021-02-16T03:29:37.452Z"
+  },
+  "section": "B",
+  "vibe": [
+    "spec sheet"
+  ],
+  "elements": [
+    "icon",
+    "label",
+    "grid",
+    "box",
+    "rule",
+    "diagonal"
+  ],
+  "screen": [
+    "clean-render",
+    "blur",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "now",
+    "expected": 85,
+    "confidence": "high",
+    "level": "values",
+    "layout": "On 1920 x 1080 light grey: a header row (a green bar and '2 The Process' top left at y 66, the talk's name right-aligned top right), a green rule at the left edge (0-112 x 132) and the ~75 px condensed bold title at x 165; a 4 + 3 grid of 241 px square tiles at a 276 px pitch (x 316-1384, rows y 300-541 and 650-890), each glyph centred in its tile and a ~15 px bold sans caption centred 25 px under it; the angle diagram in the empty eighth cell (1238-1550 x 680-860); five page dots stacked at the left edge (x 63, y 917-1007); GDC watermark bottom right; a still frame of a talk video.",
+    "what": "A GDC talk slide, 'Icon Specs' (Art Direction for AAA UI): seven grey tiles each showing one icon primitive (a corner, a rounded bar, a dot, a ring, an arc, a gapped cross, two bars) with a two-line caption, an angle diagram of a half circle with 90/45/22/180 degree rays, a section header and page dots.",
+    "proposal": null
+  }
+}

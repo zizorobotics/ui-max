@@ -1,0 +1,76 @@
+{
+  "id": "arena-740492",
+  "source": "arena",
+  "kind": "gif",
+  "title": "EVANGELION-UI_10.gif",
+  "description": "",
+  "author": "Figs Lab",
+  "url": "https://www.are.na/block/740492",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "terminal-mqtka2okzma",
+    "sci-fi-hud"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/740492-evangelion-ui-10-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 495,
+  "height": 338,
+  "orientation": "landscape",
+  "palette": [
+    "#730101",
+    "#280000",
+    "#509d59",
+    "#753a20"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "1c080d4f64260727",
+  "tags": [
+    "gif",
+    "landscape",
+    "high-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 740492,
+    "class": "Image",
+    "connected_at": "2024-12-04T16:50:54.361Z",
+    "created_at": "2016-10-18T15:02:30.016Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board"
+  ],
+  "elements": [
+    "label",
+    "box",
+    "graticule",
+    "ladder",
+    "alert",
+    "readout"
+  ],
+  "screen": [
+    "drawn",
+    "film-composite",
+    "blur",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "close",
+    "expected": 66,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 495 × 338 frame: the title box top-left (~200 × 25 px) with two small from:/to: lines under it, the status box mid-left, the y axis near the right edge (+7 … −4) and the x axis across the lower middle (−14 … +2), the two tags at the axes; the green bands (~25 px wide, ~250 long, at ~60°) with stepped notches cross at the centre with thin red guide lines; the red field is soft blobs; the bands and field flicker between frames.",
+    "what": "Evangelion's PSYCHIC ESSENCE THRESHOLD SIGNAL screen: two notched green bands rising diagonally through the centre over a mottled dark-red field, orange condensed caps in rounded boxes (title, STATUS: ALL GREEN, LIBIDO, DESTRUDO) and orange signed axes with tick numbers.",
+    "proposal": null
+  }
+}

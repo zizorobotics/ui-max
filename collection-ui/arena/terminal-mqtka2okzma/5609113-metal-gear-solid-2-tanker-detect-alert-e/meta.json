@@ -1,0 +1,75 @@
+{
+  "id": "arena-5609113",
+  "source": "arena",
+  "kind": "embed",
+  "title": "Metal Gear Solid 2 - Tanker - Detect, Alert, Evasion",
+  "description": "Request for SaviourV. Source is \"The Document of Metal Gear Solid 2\", a companion PS2 game disc that was bundled with Metal Gear Solid 2 Substance in Europe, and available to buy at the time in America.",
+  "author": "tranquility 2099",
+  "url": "https://www.are.na/block/5609113",
+  "source_url": "https://www.youtube.com/watch?v=_0ISWncpO7o",
+  "provider": "YouTube",
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/5609113-metal-gear-solid-2-tanker-detect-alert-e",
+  "file": null,
+  "preview": "preview.jpg",
+  "frames": null,
+  "width": 480,
+  "height": 360,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#2a130c",
+    "#552917",
+    "#974921",
+    "#cf6d2d"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "01491b710f173630",
+  "tags": [
+    "embed",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "preview-only",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 5609113,
+    "class": "Media",
+    "connected_at": "2025-01-14T20:44:04.454Z",
+    "created_at": "2019-11-29T00:49:40.051Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "button",
+    "readout",
+    "label",
+    "diagonal",
+    "logo"
+  ],
+  "screen": [
+    "clean-render",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "close",
+    "expected": 64,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 480 × 360 frame (letterboxed): SOUND top-left, the game logo top-right in white, the selector row at y ~110 with arrow heads at both ends, the room name under it, a full-width row of a filled tab (TRACK 09, left) and an outlined timer (right) with slanted ends, then a diamond of thin orange lines (~190 px wide) with filled slanted tags at its corners and edges and the label in its centre, the PLAY tab bottom-left; one selection outline marks the current track.",
+    "what": "The sound-test menu of The Document of Metal Gear Solid 2 (a video's preview frame): orange squared caps on black, a track selector row (03 … 15 with 09 boxed), ENGINE ROOM, a TRACK 09 tab and a 00:01:27 timer, a diamond of music-state tags (ALERT, DETECT, EVASION, SNEAKING, CAUTION) around MUSIC PATTERN, and a PLAY button.",
+    "proposal": null
+  }
+}

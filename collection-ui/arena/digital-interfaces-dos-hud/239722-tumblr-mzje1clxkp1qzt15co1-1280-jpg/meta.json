@@ -1,0 +1,73 @@
+{
+  "id": "arena-239722",
+  "source": "arena",
+  "kind": "image",
+  "title": "tumblr_mzje1clxkP1qzt15co1_1280.jpg",
+  "description": "",
+  "author": "Bryn Fenemor",
+  "url": "https://www.are.na/block/239722",
+  "source_url": "http://24.media.tumblr.com/0f5029f1b4e27c81e39d21678defda0d/tumblr_mzje1clxkP1qzt15co1_1280.jpg",
+  "provider": "http://24.media.tumblr.com",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/239722-tumblr-mzje1clxkp1qzt15co1-1280-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1280,
+  "height": 1032,
+  "orientation": "landscape",
+  "palette": [
+    "#707e8d",
+    "#aebcc7",
+    "#8b99a7",
+    "#1f2028",
+    "#434e60"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "5376644c4d191333",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "hud-cockpit",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 239722,
+    "class": "Image",
+    "connected_at": "2019-07-10T19:14:38.179Z",
+    "created_at": "2014-05-25T05:33:10.434Z"
+  },
+  "section": "B",
+  "vibe": [
+    "surveillance frame"
+  ],
+  "a_vibe": "scan & relief",
+  "elements": [
+    "reticle",
+    "tape",
+    "label",
+    "box",
+    "footage"
+  ],
+  "screen": [
+    "drawn",
+    "grain"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "partly",
+    "expected": 48,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "The canvas (~1150 x 1000 px) inside a black border: the road band runs from the top right to the bottom left, the symbology is square to the frame: a top scale (~320 px, five ticks and a caret) at the top edge, a left scale (~70 x 310 px) at mid-height, the four brackets marking a ~580 x 590 px field round the centre, the LASE box (~200 x 55 px, 26 px capitals) above the field, the target bracket at the vehicle (~70 px) just below the centre; a still with canvas texture",
+    "what": "An oil painting of a drone's targeting view, photographed: a grey-blue infrared-like road with a vehicle between smeared dark tree lines running diagonally, overpainted in black with the camera's symbology (a tick scale along the top and the left, four corner brackets, LASE in a box, a small target bracket on the vehicle, an N)",
+    "proposal": null
+  }
+}

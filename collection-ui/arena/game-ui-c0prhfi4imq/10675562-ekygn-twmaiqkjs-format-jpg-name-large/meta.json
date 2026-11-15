@@ -1,0 +1,76 @@
+{
+  "id": "arena-10675562",
+  "source": "arena",
+  "kind": "image",
+  "title": "ekygn_twmaiqkjs?format=jpg-name=large",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10675562",
+  "source_url": "https://pbs.twimg.com/media/EkyGn_TWMAIqkJs?format=jpg&name=large",
+  "provider": "https://pbs.twimg.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10675562-ekygn-twmaiqkjs-format-jpg-name-large",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#7b7a76",
+    "#343328",
+    "#d9d9d6",
+    "#605c4b",
+    "#100f0b"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "060e7b3f43425342",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10675562,
+    "class": "Image",
+    "connected_at": "2021-02-09T22:22:55.354Z",
+    "created_at": "2021-02-09T22:22:55.339Z"
+  },
+  "section": "B",
+  "vibe": [
+    "play hud",
+    "menu grid"
+  ],
+  "elements": [
+    "menu",
+    "card",
+    "list",
+    "readout",
+    "label",
+    "icon",
+    "bar",
+    "footage"
+  ],
+  "screen": [
+    "bitmap",
+    "none"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "partly",
+    "expected": 38,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "On the 480 x 272 grid at 4x: the low-resolution 3D warehouse fills the frame; a white vertical bar (~70 px wide) at ~20 % from the left carries 1:BIGBOSS rotated 90 degrees and slot digits above; a heading and a four-line description in a wide-tracked smooth sans sit top centre; a white ammo box with a pixel bullet icon and large pixel numerals mid-left; a row of seven cards (~100 x 515 px, 20 px gaps) fills the lower centre, each with a box icon at the top, star marks, a label rotated 90 degrees and an item silhouette at the bottom, the selected one white; a narrow status column at the right edge holds a Fulton balloon icon, camo and stamina bars and sideways labels; a still.",
+    "what": "Metal Gear Solid: Peace Walker's item selection over gameplay (a PSP frame at 4x, 1920 x 1080): seven tall grey item cards with sideways pixel labels and black pixel silhouettes (the chosen one white), a white ammo box 0032/0032, a four-line weapon description, a sideways 1:BIGBOSS bar and status gauges at the right edge, over a pixelated warehouse.",
+    "proposal": "play hud: corner-anchored overlays over a live 3D scene (health and resource bars, minimap, objective line, waypoint markers, a target reticle); the scene under it is content"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "arena-10818784",
+  "source": "arena",
+  "kind": "image",
+  "title": "ace-combat-7-skies-unknown06162020-041441-39707.jpg",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10818784",
+  "source_url": "https://gameuidatabase.com/uploads/Ace-Combat-7-Skies-Unknown06162020-041441-39707.jpg",
+  "provider": "https://gameuidatabase.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10818784-ace-combat-7-skies-unknown06162020-04144",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#3e6894",
+    "#27415d",
+    "#5f82a2",
+    "#1e2939",
+    "#7ba2b8"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "ff67130f0737731c",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10818784,
+    "class": "Image",
+    "connected_at": "2021-02-18T19:23:50.230Z",
+    "created_at": "2021-02-18T19:23:50.210Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "bar",
+    "gauge",
+    "table",
+    "icon",
+    "label",
+    "readout",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "glow"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "partly",
+    "expected": 35,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "The shared frame (double rule at x 188-195, title at 202, 105): the list at x 232 with a 40 px pitch (y 182-770, ~26 px), four rows outlined by 550 px boxes; two spec columns (1053-1418 and 1456-1820 x 180-790) each a name line, a bracketed head and six label/bar rows at a 34 px pitch; under the left one a row of eight 42 px tiles and three gauges of 30 segments (yellow, orange, grey) with fractions right-aligned; under the right one a type line and a 3-row ammo table; the description at y 828 and the legend at y 1007; the jet render fills the middle and right behind the panels; a still.",
+    "what": "Ace Combat 7's Select Parts over a rendered F-22 in a hangar: a fifteen-row parts list with category icons (equipped rows outlined, the cursor row marked by the orange glow), two specification panels of stat bars, a row of part tiles, segmented slot gauges for body, arms and misc, a weapon type and ammo table, a description and a legend.",
+    "proposal": null
+  }
+}

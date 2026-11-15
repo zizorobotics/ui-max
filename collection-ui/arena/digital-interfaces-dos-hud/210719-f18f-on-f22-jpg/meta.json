@@ -1,0 +1,77 @@
+{
+  "id": "arena-210719",
+  "source": "arena",
+  "kind": "image",
+  "title": "F18f_on_F22.jpg",
+  "description": "",
+  "author": "Morgan Sutherland",
+  "url": "https://www.are.na/block/210719",
+  "source_url": "http://www.cleanmpg.com/photos/data/2/F18f_on_F22.jpg",
+  "provider": "http://www.cleanmpg.com",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/210719-f18f-on-f22-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 640,
+  "height": 500,
+  "orientation": "landscape",
+  "palette": [
+    "#50728d",
+    "#6196b1",
+    "#93c5cd",
+    "#a9e8e6",
+    "#6ed8ca"
+  ],
+  "chroma": "high-chroma",
+  "tone": "light",
+  "hash": "4a9624a6646c6ce8",
+  "tags": [
+    "image",
+    "landscape",
+    "high-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "hud-cockpit",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 210719,
+    "class": "Image",
+    "connected_at": "2018-12-05T17:30:05.684Z",
+    "created_at": "2014-03-04T08:19:35.298Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cockpit readout"
+  ],
+  "elements": [
+    "reticle",
+    "ladder",
+    "tape",
+    "readout",
+    "label",
+    "timestamp",
+    "box",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "glow",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "partly",
+    "expected": 40,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "The real Hornet HUD layout in 640 x 500: speed box left and altitude box right at the same height (y~130), the heading tape off the top edge, the pitch ladder rolled ~60 deg across the right half with numbered rungs (30, 35, 40, -30 dashed), a left column of four readouts (alpha 19.5, M 0.37, G 1.9, 7.6) in ~16 px stroke capitals, the time and the crossed GUN cue along the bottom, the 90 px gun reticle circle upper left; everything one green, strokes about 2 px with glow, still",
+    "what": "A real F/A-18F gun-camera frame: green stroke-written HUD symbology (gun reticle round an F-22, a rolled pitch ladder, boxed airspeed 183 and altitude 15090, alpha, Mach and G readouts, a Zulu time, GUN crossed out) over blue sky and cloud",
+    "proposal": null
+  }
+}

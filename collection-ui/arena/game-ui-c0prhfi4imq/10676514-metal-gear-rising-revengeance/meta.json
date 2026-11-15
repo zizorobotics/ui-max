@@ -1,0 +1,74 @@
+{
+  "id": "arena-10676514",
+  "source": "arena",
+  "kind": "embed",
+  "title": "METAL GEAR RISING REVENGEANCE オーグメントモード その２",
+  "description": "METAL GEAR RISING: REVENGEANCE Developer's Blog by PlatinumGames-日本語- http://www.platinumgames.co.jp/mgr/blog/-English- http://platinumgames.com/games/metal-...",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10676514",
+  "source_url": "https://youtu.be/1FQ6GGXLuhE",
+  "provider": "YouTube",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10676514-metal-gear-rising-revengeance",
+  "file": null,
+  "preview": "preview.jpg",
+  "frames": null,
+  "width": 480,
+  "height": 360,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#44483c",
+    "#a5a68d",
+    "#2a2d24",
+    "#8f8974"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "562c0d9101e7fd28",
+  "tags": [
+    "embed",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "people"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "preview-only",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10676514,
+    "class": "Media",
+    "connected_at": "2021-02-09T23:00:25.079Z",
+    "created_at": "2021-02-09T23:00:25.036Z"
+  },
+  "section": "B",
+  "vibe": [
+    "play hud",
+    "menu grid"
+  ],
+  "elements": [
+    "bar",
+    "readout",
+    "label",
+    "map",
+    "footage"
+  ],
+  "screen": [
+    "clean-render",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "not-yet",
+    "expected": 10,
+    "confidence": "high",
+    "level": "foundation",
+    "layout": "A letterboxed gameplay frame: Raiden left of centre and the mech right of centre among tangled wreckage, the scene darkened and desaturated; small HUD clusters in the corners (RAIDEN with an amber bar and two status lines top left; a square pink minimap, a combo HITS counter and a parts count top right; a red bar tag over the enemy); text ~8 px in a condensed sans at this size; a still preview of a video.",
+    "what": "The preview frame of a Metal Gear Rising: Revengeance augment-mode video (480 x 360, letterboxed): Raiden and a Gekko in a ruined town seen through the darkened augment view, with the HUD (name and bars top left, a red enemy tag, a pink minimap and a HITS counter top right).",
+    "proposal": "play hud: corner-anchored overlays over a live 3D scene (health and resource bars, minimap, objective line, waypoint markers, a target reticle); the scene under it is content"
+  }
+}

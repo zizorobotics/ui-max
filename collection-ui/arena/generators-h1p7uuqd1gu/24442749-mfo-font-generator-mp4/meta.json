@@ -1,0 +1,79 @@
+{
+  "id": "arena-24442749",
+  "source": "arena",
+  "kind": "video",
+  "title": "mfo_font_generator.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/24442749",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/24442749-mfo-font-generator-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "palette": [
+    "#a79d9b",
+    "#f4e9e7",
+    "#d7d4d4",
+    "#10374b",
+    "#c0b5b2"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "787838f43030b090",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 24442749,
+    "class": "Attachment",
+    "connected_at": "2023-10-30T22:12:46.172Z",
+    "created_at": "2023-10-30T22:12:46.155Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "label",
+    "menu",
+    "button",
+    "icon",
+    "slider",
+    "swatch",
+    "cursor",
+    "canvas",
+    "box"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "close",
+    "expected": 62,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1280 x 720 screen: a 452 px panel on #f3e7e5 with 45 px margins: a 357 x 82 white text field, two underlined links on one line, a row of seven 46 px mark tiles (the selected one white with a dark underline bar), a checkbox row, three label-left slider rows every 48 px (light ~16 px grotesk labels, track from x 140, 30 px white knobs), a row of six 46 px swatches with an underline on the chosen one, a link, and a 310 x 60 dark teal button; the canvas (#a69d9a) shows the letters at the top left from (490, 70), ~120 px cap height, each letter's marks placed along its strokes at the density, a selected letter cell highlighted pale; the cursor drags sliders and the marks re-space live.",
+    "what": "The MFO font generator: a pale pink panel (text field, underlined text links, seven mark-type tiles, a 'follow the curves' checkbox, density, size and curve-height sliders, six colour swatches, a 'Last ned' button, Norwegian labels) beside a warm grey canvas where the typed letters M F O are built from marks along their skeletons: dots, bars, a ring.",
+    "proposal": null
+  }
+}

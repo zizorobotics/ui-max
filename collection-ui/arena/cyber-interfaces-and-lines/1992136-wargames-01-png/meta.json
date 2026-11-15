@@ -1,0 +1,76 @@
+{
+  "id": "arena-1992136",
+  "source": "arena",
+  "kind": "image",
+  "title": "wargames-01.png",
+  "description": "",
+  "author": "Matt Lenz",
+  "url": "https://www.are.na/block/1992136",
+  "source_url": "http://phk.freebsd.dk/_images/wargames-01.png",
+  "provider": "http://phk.freebsd.dk",
+  "channels": [
+    "cyber-interfaces-and-lines"
+  ],
+  "dir": "collection-ui/arena/cyber-interfaces-and-lines/1992136-wargames-01-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 762,
+  "height": 672,
+  "orientation": "square",
+  "palette": [
+    "#160c12",
+    "#244e80",
+    "#4f75a2",
+    "#172c50",
+    "#68a2c9"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "1a99303293b13130",
+  "tags": [
+    "image",
+    "square",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 1992136,
+    "class": "Image",
+    "connected_at": "2024-03-31T14:25:53.860Z",
+    "created_at": "2018-04-04T01:10:36.812Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room",
+    "wireframe cyber"
+  ],
+  "elements": [
+    "map",
+    "label",
+    "graticule",
+    "reticle",
+    "rule",
+    "readout"
+  ],
+  "screen": [
+    "film-composite",
+    "photo-of-screen",
+    "glow"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "partly",
+    "expected": 42,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 762 x 672 collage of six panels (each about 375 x 220, thin black gutters): each a vector map in 1-2 px cyan lines on dark navy with its title in 30-40 px single-stroke caps across the upper part, small 8-10 px stroke labels at towns, a pink circle about a base, orange outlines and markers; the US panel adds parallel white tracks from the top, triangles and two-digit sector numbers, the Alaska panel a cyan network of nodes and orange zones; stills, slightly soft with glow.",
+    "what": "Six WarGames (1983) NORAD big-board stills in a 2 x 3 collage: cyan vector maps of coasts, rivers and borders with stroke-font labels (ELMENDORF, LORING, GRAND FORKS AIR FORCE BASE, NORAD, ALASKAN AIR DEFENSE ZONE), pink range circles, orange base outlines, white missile tracks, site triangles and sector numbers",
+    "proposal": null
+  }
+}

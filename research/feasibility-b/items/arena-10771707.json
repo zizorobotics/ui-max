@@ -1,0 +1,33 @@
+{
+  "id": "arena-10771707",
+  "section": "B",
+  "bot": 4,
+  "channel": "game-ui-c0prhfi4imq",
+  "family": "plot-schematic",
+  "family_new": "design-spec",
+  "vibe": ["plot & schematic"],
+  "vibe_new": null,
+  "a_vibe": null,
+  "kind": "image",
+  "what": "A GDC talk slide, 'Golden Ratio Grid': a construction grid of thin grey rules and corner-to-corner diagonals over a light grey striped ground, with thick red rules on the thirds and a condensed bold title.",
+  "layout": "One rectangle (95-1825 x 52-1027 on 1920 x 1080) ruled by ~16 grey verticals and 6 horizontals at golden-section positions, two red verticals and two red horizontals on the thirds (x 670, 1247; y 375, 702), and about 30 diagonals fanning from the four corners and the edge midpoints to the grid's crossings; the title top left in a ~60 px condensed bold grey sans; the ground behind is vertical light/dark bands (~37 px period); a GDC watermark bottom right; a still frame of a talk video.",
+  "elements": ["grid", "rule", "label", "logo"],
+  "screen": ["clean-render", "blur", "jpeg"],
+  "people": false,
+  "process": "Construction geometry ruled by a vector tool: a rectangle subdivided at golden and third positions, diagonals drawn between named points, then captured from a talk video (a little soft).",
+  "systems": ["strokes (line items at measured positions, generate grid, the diagonals as paths between the crossings; red pen ~4.5 px, grey pen ~1.1 px)", "shapes (the band ground as a repeated box)", "glyphs (Bahnschrift condensed bold stand-in for the title)", "a display-space soften for the video capture"],
+  "start_from": ["two-pins", "bell-plate", "hundred-patterns"],
+  "level": "values",
+  "verdict": "now",
+  "expected_score": 84,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the title's condensed face (Oswald-like)", "tag": "typeface-missing", "kind": "content", "smallest_addition": "Bahnschrift condensed bold or Arial Narrow bold on the measured box", "points": 4 },
+    { "need": "the GDC watermark", "tag": "game-art", "kind": "content", "smallest_addition": "a traced stand-in of the mark", "points": 2 }
+  ],
+  "blocker": null,
+  "calibration_candidate": true,
+  "why": "exact construction geometry on a plain ground: measurable line positions and pen widths (trace: grey median 1.14 px, red ~5 px, soft 0.74 px), no people; the plates' method applies directly",
+  "used_trace": true,
+  "notes": "Measure every rule with boxes.py line h|v, then read the rule off the fits (thirds and golden sections of the rectangle) before drawing. The trace's staves hint fires on the grid: ignore it. A slide about layout grids: worth keeping as the layout system's test card."
+}

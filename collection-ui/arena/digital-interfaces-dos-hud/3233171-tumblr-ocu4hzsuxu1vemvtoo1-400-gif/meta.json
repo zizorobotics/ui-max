@@ -1,0 +1,73 @@
+{
+  "id": "arena-3233171",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_ocu4hzsuxu1vemvtoo1_400.gif",
+  "description": "",
+  "author": "Harry Boyd",
+  "url": "https://www.are.na/block/3233171",
+  "source_url": "https://66.media.tumblr.com/196509123aeeb063ddea47d5db591669/tumblr_ocu4hzSuXu1vemvtoo1_400.gif",
+  "provider": "https://66.media.tumblr.com",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/3233171-tumblr-ocu4hzsuxu1vemvtoo1-400-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 400,
+  "height": 417,
+  "orientation": "square",
+  "palette": [
+    "#000000",
+    "#9e9e9e",
+    "#7c7c7c",
+    "#424242",
+    "#1b1b1b"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "7830b40c0c54c0b0",
+  "tags": [
+    "gif",
+    "square",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "hud-cockpit",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 3233171,
+    "class": "Image",
+    "connected_at": "2019-10-10T17:25:32.878Z",
+    "created_at": "2018-12-19T09:56:43.356Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cockpit readout",
+    "surveillance frame"
+  ],
+  "elements": [
+    "reticle",
+    "readout",
+    "label",
+    "alert"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "now",
+    "expected": 80,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 400 x 417 black frame: a four-line block top left (14 px Arial-like capitals, 24 px leading, values tabbed to x~85), TARGET LOCKED right-aligned on the first line, a four-line block bottom left with C2's value tabbed and the OX code right-aligned on the last line, the crosshair (~90 px, 1 px lines) and its brackets (~90 px box, 20 px arms) at the centre; 18 frames at 100 ms (24-frame loop with holds): values change every frame, the brackets tighten, the lock label blinks",
+    "what": "A plain white-on-black targeting readout in Latin-Cyrillic capitals (CYCTEMA PHK 90, PTE ^56.001, KYPC: BOCTOK, C1 860.443; X, Z, Y, C2 905.009, OX: 22_67_BZ) round a centred crosshair in four corner brackets, the numbers ticking and TARGET LOCKED blinking in at the top right",
+    "proposal": null
+  }
+}

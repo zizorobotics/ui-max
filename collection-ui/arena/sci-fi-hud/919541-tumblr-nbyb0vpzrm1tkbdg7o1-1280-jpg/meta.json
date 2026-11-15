@@ -1,0 +1,73 @@
+{
+  "id": "arena-919541",
+  "source": "arena",
+  "kind": "image",
+  "title": "tumblr_nbyb0vPZRm1tkbdg7o1_1280.jpg",
+  "description": "",
+  "author": "Callil Capuozzo",
+  "url": "https://www.are.na/block/919541",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "sci-fi-hud"
+  ],
+  "dir": "collection-ui/arena/sci-fi-hud/919541-tumblr-nbyb0vpzrm1tkbdg7o1-1280-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1024,
+  "height": 768,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#334a3c",
+    "#162117",
+    "#789895",
+    "#e2dad2"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "316113081c531b36",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "off-target"
+  ],
+  "family": "off-target",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 919541,
+    "class": "Image",
+    "connected_at": "2019-01-17T12:12:33.677Z",
+    "created_at": "2017-03-10T17:51:26.104Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cockpit readout"
+  ],
+  "elements": [
+    "readout",
+    "gauge",
+    "icon",
+    "bar",
+    "footage"
+  ],
+  "screen": [
+    "photo-of-screen",
+    "lcd"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "not-yet",
+    "expected": 15,
+    "confidence": "high",
+    "level": "foundation",
+    "layout": "The wheel rim fills the 1024 x 768 frame's centre-left; the instrument cluster is a 330 x 130 px black window above the hub (x 220-630, y 145-280) with two fans of green bar lines converging on a pink car icon, 7-segment readouts in cyan along the top, columns of coloured icon squares at both ends; button pods left and right of the wheel; the windscreen shows a street at the top; a still.",
+    "what": "A photograph of an 80s concept car's interior: steering wheel with a pad of coloured round buttons, a vacuum-fluorescent instrument cluster (fanned green bar scales, segment digits, warning icons), a Sony radio panel, brown leather",
+    "proposal": null
+  }
+}

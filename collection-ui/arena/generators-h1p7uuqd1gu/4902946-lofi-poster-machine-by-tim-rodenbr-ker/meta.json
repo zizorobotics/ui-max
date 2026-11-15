@@ -1,0 +1,76 @@
+{
+  "id": "arena-4902946",
+  "source": "arena",
+  "kind": "link",
+  "title": "LoFi Poster Machine by Tim Rodenbröker",
+  "description": "",
+  "author": "U-Zor Media",
+  "url": "https://www.are.na/block/4902946",
+  "source_url": "https://timrodenbroeker.github.io/lofi-poster-machine/",
+  "provider": "Timrodenbroeker",
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/4902946-lofi-poster-machine-by-tim-rodenbr-ker",
+  "file": null,
+  "preview": "preview.png",
+  "frames": null,
+  "width": 1280,
+  "height": 1280,
+  "orientation": "square",
+  "palette": [
+    "#000000",
+    "#efefef",
+    "#280d8e",
+    "#e90e0f",
+    "#a498bf"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "6060636363676060",
+  "tags": [
+    "link",
+    "square",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "preview-only",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4902946,
+    "class": "Link",
+    "connected_at": "2023-11-10T11:55:03.112Z",
+    "created_at": "2019-08-27T08:45:42.948Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "elements": [
+    "label",
+    "button",
+    "menu",
+    "slider",
+    "swatch",
+    "canvas",
+    "rule",
+    "footage"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "bitmap"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1280 x 1280 page: a 350 px panel on #efefef with 15 px margins and full-width black rules between sections: a 3-line mono credit, then sections with a ~20 px bold sans title and label-left rows (~11 px mono caps labels at x 15, controls from x 102: 174 px white boxes, bar sliders with an 11 px black dot, 30 px colour squares, white buttons with bold centred labels); the poster (417 x 576 at (607, 352)) on black: the image as a grid of ~6 px tiles each holding a 1-bit pattern chosen by the tile's tone in one blue (#2200aa) on white, the headline in three lines (~115 px cap height) of a black ultra-condensed sans in red from the top left, a two-line red caption bottom right; static.",
+    "what": "The link preview of Tim Rodenbröker's LO-FI POSTER MACHINE: a light grey panel of sections (layer radio buttons, headline and text fields, font name, white bar sliders with black dots, three colour squares, image tiling sliders, save buttons) in mono and bold sans, beside a poster on black where a photograph is rebuilt from tiles of tiny blue bitmap patterns under the red ultra-condensed headline 'DESIGN IN THE AGE OF AUTOMATION'.",
+    "proposal": null
+  }
+}

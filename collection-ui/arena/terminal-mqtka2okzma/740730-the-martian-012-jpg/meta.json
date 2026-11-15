@@ -1,0 +1,80 @@
+{
+  "id": "arena-740730",
+  "source": "arena",
+  "kind": "image",
+  "title": "THE_MARTIAN_012.jpg",
+  "description": "",
+  "author": "Figs Lab",
+  "url": "https://www.are.na/block/740730",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/740730-the-martian-012-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1140,
+  "height": 885,
+  "orientation": "landscape",
+  "palette": [
+    "#01210b",
+    "#314231",
+    "#686a53"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "c65313f7ee3b33e5",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 740730,
+    "class": "Image",
+    "connected_at": "2024-12-04T16:50:09.566Z",
+    "created_at": "2016-10-18T15:17:05.156Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room"
+  ],
+  "elements": [
+    "button",
+    "menu",
+    "readout",
+    "map",
+    "contour",
+    "graticule",
+    "wireframe",
+    "label",
+    "bar",
+    "progress",
+    "tape",
+    "compass",
+    "title-bar",
+    "table"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "partly",
+    "expected": 42,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Each 555 × 420 screen shares one chrome: a header strip (title tab left, IP readout, R1 box right), a left and a right column of 7 outlined buttons (~75 × 24 px, ~43 px pitch, squared caps ~8 px), a bottom row of five buttons with a compass N S E W group, a footer of three orange progress bars with labels; the central viewport (~355 × 270) differs per screen and holds the content: map graticule and labels, wireframes with callout tags, readouts in boxes; static.",
+    "what": "Four rover consoles from The Martian (GPS, AIRLOCK, VIDEO, DRIVE) in a 2 × 2 sheet: dark green panels with a grey title tab and an orange IP readout, columns of orange-outlined buttons both sides, a central viewport (a contour map, an airlock wireframe with a pressure box, the rover's camera layout, a drive dial with tapes) and a status bar of orange bars.",
+    "proposal": null
+  }
+}

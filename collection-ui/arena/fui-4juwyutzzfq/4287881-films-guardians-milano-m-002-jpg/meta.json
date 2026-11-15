@@ -1,0 +1,75 @@
+{
+  "id": "arena-4287881",
+  "source": "arena",
+  "kind": "image",
+  "title": "films_guardians_milano_m_002.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287881",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287881-films-guardians-milano-m-002-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1200,
+  "height": 675,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#542415",
+    "#290f0a",
+    "#6e422b"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "aaa3115353338341",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287881,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:40:57.901Z",
+    "created_at": "2019-05-16T19:40:57.891Z"
+  },
+  "section": "B",
+  "vibe": [
+    "dial cluster",
+    "cockpit readout"
+  ],
+  "elements": [
+    "gauge",
+    "reticle",
+    "readout",
+    "label",
+    "rule",
+    "icon",
+    "box"
+  ],
+  "screen": [
+    "clean-render",
+    "blur"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "close",
+    "expected": 66,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Three dials on one horizontal axis at about 50 % height (left 210 px, middle 250 px, right 440 px across, the right one cut by a horizontal hairline through its centre), labels hung off them on short leaders, coordinate pairs at top left in 9 px type, a row of seven 45 px round buttons along the bottom right, dark grey rules at top and bottom framing the screen; type a squarish techno face 9-16 px; static frame of an animated display.",
+    "what": "The Milano cockpit display from Guardians of the Galaxy: three circular gauges of concentric orange, red and white rings with arc segments, ticks and a hexagon, orange tag labels (TP829.1, TP37), small coordinate readouts and a row of seven round buttons, on black",
+    "proposal": "dial cluster: flat concentric gauges (rings, arc segments, tick rings, nested polygons) with tagged readouts in two or three hues on black; the designed-instrument look of film cockpits"
+  }
+}

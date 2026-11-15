@@ -1,0 +1,78 @@
+{
+  "id": "arena-12122088",
+  "source": "arena",
+  "kind": "embed",
+  "title": "Wipeout HD Fury PS3 Intro",
+  "description": "",
+  "author": "Evan Collins",
+  "url": "https://www.are.na/block/12122088",
+  "source_url": "https://www.youtube.com/watch?v=Q7twLw55L9k",
+  "provider": "YouTube",
+  "channels": [
+    "vectorheart-eqxlv27j7xo"
+  ],
+  "dir": "collection-ui/arena/vectorheart-eqxlv27j7xo/12122088-wipeout-hd-fury-ps3-intro",
+  "file": null,
+  "preview": "preview.jpg",
+  "frames": null,
+  "width": 480,
+  "height": 360,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#1f1f1e",
+    "#46080b",
+    "#675b5c",
+    "#454645"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "007d7333272b1b00",
+  "tags": [
+    "embed",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "preview-only",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 12122088,
+    "class": "Media",
+    "connected_at": "2021-05-30T19:56:57.583Z",
+    "created_at": "2021-05-30T19:56:57.561Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid",
+    "vector flash"
+  ],
+  "elements": [
+    "menu",
+    "title-bar",
+    "grid",
+    "icon",
+    "bar",
+    "label",
+    "readout",
+    "rule",
+    "box"
+  ],
+  "screen": [
+    "clean-render",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "partly",
+    "expected": 45,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "a 480 x 360 poster on black with red brushed smoke streaks behind: a header 'SHIP SELECT' in ~12 px white condensed caps with a red marker and a full-width hairline under it (y 75); a left column (x 45-165) with a 'CHOOSE TEAM' outlined hexagon field on top and a honeycomb of ~30 hexagon slots below (grey padlocks, red for the selected team), each section under a 3 px label; the ship render fills the centre right (x 180-440, y 85-240); a 2 x 3 table of stat rows at the lower right (x 180-440, y 235-280: SPEED, THRUST, LOYALTY, HANDLING, SHIELD in white caps on grey bars with a red fill segment and 3 px values); button hints (NAVIGATION, CONFIRM, BACK with controller glyphs) along the bottom left; thin frame lines and corner ticks around the whole",
+    "what": "the SHIP SELECT menu of Wipeout HD Fury (PS3): a hexagon grid of team slots, a rendered anti-grav ship, five stat bars and button hints over red smoke on black",
+    "proposal": null
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "arena-4864654",
+  "source": "arena",
+  "kind": "link",
+  "title": "SPACE TYPE GENERATOR",
+  "description": "",
+  "author": "Alex See",
+  "url": "https://www.are.na/block/4864654",
+  "source_url": "http://spacetypegenerator.com/",
+  "provider": "Spacetypegenerator",
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/4864654-space-type-generator",
+  "file": null,
+  "preview": "preview.png",
+  "frames": null,
+  "width": 1280,
+  "height": 1280,
+  "orientation": "square",
+  "palette": [
+    "#ffffff",
+    "#cfcfce",
+    "#e7e6e6",
+    "#8d8d8d"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "0100006868000303",
+  "tags": [
+    "link",
+    "square",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "preview-only",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4864654,
+    "class": "Link",
+    "connected_at": "2023-11-10T11:55:57.211Z",
+    "created_at": "2019-08-20T21:45:14.147Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "elements": [
+    "slider",
+    "label",
+    "readout",
+    "button",
+    "menu",
+    "logo",
+    "canvas"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 55,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "A 1280 x 1280 white page: a 130 px left column of 20 slider rows every 30 px (grey ~7 px mono labels with values, a 100 px track with a small striped handle), grouped by rules and one boxed group with a note; two small native buttons and two colour inputs beside it; three vertical sliders and a zoom slider at the bottom left; a row of seven native buttons under a 'PRESETS' rule at the bottom; a 'Select...' dropdown top right; a title block bottom right (white-on-black condensed title, letterspaced italic version line, a 2-line text area, a credit line, a ReadMe button); the ring centred near (640, 620), ~520 px across, letters ~45-60 px tall drawn as 1-2 px lines in perspective; static.",
+    "what": "The link preview of SPACE TYPE GENERATOR (v.cylinder 1.1, by kielm): a raw white p5 page with a column of tiny-labelled native sliders (cylinder, wave, type, tweak), vertical camera sliders, preset buttons and a title block, around a ring of thin monoline capitals ('I-TRY-ALL-THINGS;-I-ACHIEVE-WHAT-I-CAN.//') wrapped on a 3D cylinder, the near side black, the far side grey and mirrored.",
+    "proposal": null
+  }
+}

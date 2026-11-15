@@ -1,0 +1,82 @@
+{
+  "id": "arena-15210356",
+  "source": "arena",
+  "kind": "image",
+  "title": "ff65b547d66dc3fe44d6618ca41a771c.png",
+  "description": "",
+  "author": "splitends 8707",
+  "url": "https://www.are.na/block/15210356",
+  "source_url": "https://mirror.webampskins.org/screenshots/ff65b547d66dc3fe44d6618ca41a771c.png",
+  "provider": "https://mirror.webampskins.org",
+  "channels": [
+    "winamp-gtmojzsjtde"
+  ],
+  "dir": "collection-ui/arena/winamp-gtmojzsjtde/15210356-ff65b547d66dc3fe44d6618ca41a771c-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 275,
+  "height": 348,
+  "orientation": "portrait",
+  "palette": [
+    "#000000",
+    "#86547a",
+    "#1c1c24",
+    "#977aae",
+    "#3a4565"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "8c44704810687c7d",
+  "tags": [
+    "image",
+    "portrait",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "device-skin",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 15210356,
+    "class": "Image",
+    "connected_at": "2022-02-17T07:26:37.433Z",
+    "created_at": "2022-02-17T07:26:37.342Z"
+  },
+  "section": "B",
+  "vibe": [
+    "skin bitmap"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "readout",
+    "label",
+    "spectrum",
+    "slider",
+    "bar",
+    "button",
+    "icon",
+    "list",
+    "table",
+    "scrollbar",
+    "eq-curve",
+    "skin-art"
+  ],
+  "screen": [
+    "bitmap",
+    "glow"
+  ],
+  "judge": {
+    "bot": 8,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "Winamp 2's fixed skin grid at 1 : 1, three 275 x 116 windows stacked on black: main (a glowing pink-white italic 'Starfaller' centred in the 14 px bar; blue 9 x 13 digits at 48,26 with a vertical OAIDV strip and a blue visualiser; blue marquee at 111,27; kbps/kHz; pink bars for volume and balance at y 57; pink square EQ and PL keys; seek bar; transport row at y 88 as solid pink glyphs), equalizer (pink ON, AUTO and PRESETS keys at y 18, a pale curve, eleven violet-to-blue gradient 14 x 63 columns with pink square thumbs), playlist (four 13 px rows of ~9 px Arial in blue with the current track pink and a #808080 grey selection under pink text, times right over 243 x 58; pink square keys +FILE -FILE SEL ALL MISC OPTS LOAD LIST); the neon arcs fill the right third of the main and equalizer windows, the stars are scattered everywhere at 3-8 px; static",
+    "what": "'Starfaller' Winamp skin on black: small outlined pink and blue stars scattered over all three windows, sweeping neon arcs in pink, violet and white curling in from the right, a glowing italic title, blue digits, solid pink transport glyphs and square keys, violet-gradient EQ columns with pink square thumbs, and a black playlist in blue and pink",
+    "proposal": null
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "arena-10675066",
+  "source": "arena",
+  "kind": "image",
+  "title": "astral-chain-preview_022.jpg",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10675066",
+  "source_url": "https://assets.rpgsite.net/images/images/000/079/514/original/astral-chain-preview_022.jpg",
+  "provider": "https://assets.rpgsite.net",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10675066-astral-chain-preview-022-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#171c32",
+    "#5d95b7",
+    "#33406b"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "676d0123471f0919",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "people"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10675066,
+    "class": "Image",
+    "connected_at": "2021-02-09T21:53:12.371Z",
+    "created_at": "2021-02-09T21:53:12.333Z"
+  },
+  "section": "B",
+  "vibe": [
+    "play hud",
+    "menu grid",
+    "hologram glow"
+  ],
+  "elements": [
+    "bar",
+    "readout",
+    "label",
+    "map",
+    "icon",
+    "gauge",
+    "box",
+    "hologram",
+    "particles",
+    "footage",
+    "grid"
+  ],
+  "screen": [
+    "clean-render",
+    "glow",
+    "scanlines"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "not-yet",
+    "expected": 30,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 3D action scene fills the frame (navy void, a green perspective floor grid from the horizon at ~52 % height, three figures on a diagonal from bottom centre to right of centre, lightning and particles along the strike); the HUD keeps the corner layout with ~50 px margins: health bar (purple fill, 776/800) and counters top left, tilted minimap and one-line objective top right, Training Menu and the d-pad cluster bottom left, item and Legion panels bottom right, a ring gauge with 119/110 by the player and the // UNCHAINED // caption bottom centre; white rounded geometric sans at 20-30 px; a still.",
+    "what": "An Astral Chain training-room screenshot (1920 x 1080): the player and her purple sword Legion strike a striped green-blue hologram dummy in a navy void with a green floor grid, blue lightning everywhere, under the purple-accented HUD.",
+    "proposal": "play hud: corner-anchored overlays over a live 3D scene (health and resource bars, minimap, objective line, waypoint markers, a target reticle); the scene under it is content"
+  }
+}

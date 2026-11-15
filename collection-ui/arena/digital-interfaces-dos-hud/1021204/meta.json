@@ -1,0 +1,76 @@
+{
+  "id": "arena-1021204",
+  "source": "arena",
+  "kind": "gif",
+  "title": "Untitled",
+  "description": "",
+  "author": "Christina Badal",
+  "url": "https://www.are.na/block/1021204",
+  "source_url": "https://68.media.tumblr.com/2c9d08b3c5bf8feb447b00dbd2a2b6c7/tumblr_npsmdiMWvO1rsobu7o1_540.gif",
+  "provider": "https://68.media.tumblr.com",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/1021204",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 530,
+  "height": 400,
+  "orientation": "landscape",
+  "palette": [
+    "#182c6c",
+    "#918598",
+    "#455172",
+    "#090b1b",
+    "#c8c2d1"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "26d3c7caa9640c33",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "people"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 1021204,
+    "class": "Image",
+    "connected_at": "2019-02-06T16:10:58.307Z",
+    "created_at": "2017-05-14T19:31:59.941Z"
+  },
+  "section": "B",
+  "vibe": [
+    "hologram glow",
+    "alert board"
+  ],
+  "elements": [
+    "window",
+    "hologram",
+    "bar",
+    "map",
+    "label",
+    "portrait",
+    "particles"
+  ],
+  "screen": [
+    "drawn",
+    "glow"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "not-yet",
+    "expected": 18,
+    "confidence": "high",
+    "level": "foundation",
+    "layout": "The sphere fills the 530 x 400 frame, the seated figure at its centre; the windows (10-60 px each) tile the sphere's inside, smaller toward the rim like a map on a globe; three dashed cyan ellipses at different heights circle the figure; a lattice girder enters bottom right; 16 frames at 130 ms, the rings turn and a few windows flicker",
+    "what": "An anime operator girl seated in a pod chair inside a glass sphere wallpapered with dozens of floating window screens (bar charts, radar, pink panels, Japanese signs), dashed cyan rings turning round her in perspective",
+    "proposal": null
+  }
+}

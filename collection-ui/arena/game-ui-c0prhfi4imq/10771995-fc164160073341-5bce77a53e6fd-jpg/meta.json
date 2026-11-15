@@ -1,0 +1,70 @@
+{
+  "id": "arena-10771995",
+  "source": "arena",
+  "kind": "image",
+  "title": "fc164160073341.5bce77a53e6fd.jpg",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10771995",
+  "source_url": "https://mir-s3-cdn-cf.behance.net/project_modules/fs/fc164160073341.5bce77a53e6fd.jpg",
+  "provider": "https://mir-s3-cdn-cf.behance.net",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10771995-fc164160073341-5bce77a53e6fd-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#05090c",
+    "#262a2f",
+    "#5b5e60"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "67cf4f7647dbdce0",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "design-spec",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10771995,
+    "class": "Image",
+    "connected_at": "2021-02-16T04:02:12.017Z",
+    "created_at": "2021-02-16T04:02:11.988Z"
+  },
+  "section": "B",
+  "vibe": [
+    "spec sheet"
+  ],
+  "elements": [
+    "label",
+    "table",
+    "rule",
+    "logo"
+  ],
+  "screen": [
+    "clean-render",
+    "grain"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "close",
+    "expected": 76,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "On 1920 x 1080 with a 47 px left margin: a top block (GLOBAL MINIMUMS and two spec rows) closed by a full-width hairline at y 158; below, three columns starting at x 47, 662/835 and 1211: each section a ~34 px cream title tracked very wide with a short underline tick, then specimen/spec pairs (a white specimen from 20 to 62 px, a grey ~20 px spec line with values in fixed columns at x 400, 475, 545 within the column); the biggest specimen (SUB-SCREEN HEADER, 62 px bold, tight) at y 415-470; the Bungie logo bottom left and the tracked DESTINY 2 wordmark with its emblem bottom right; the ground: navy with faint rings centred near (968, 545), a dark disc at the centre, a faint fine grid and grain; a still.",
+    "what": "Destiny 2's UI typography spec (Bungie): a type hierarchy of headers, HUD, non-active and active text, each a specimen line over its face, size, tracking and leading, under widely tracked cream section titles, on a dark navy ground with faint concentric rings and a dark disc.",
+    "proposal": "spec sheet"
+  }
+}

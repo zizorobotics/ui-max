@@ -1,0 +1,73 @@
+{
+  "id": "arena-10678460",
+  "source": "arena",
+  "kind": "image",
+  "title": "2185597d.jpg",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10678460",
+  "source_url": "https://livedoor.blogimg.jp/west_and_east/imgs/2/1/2185597d.jpg",
+  "provider": "https://livedoor.blogimg.jp",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10678460-2185597d-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1024,
+  "height": 573,
+  "orientation": "landscape",
+  "palette": [
+    "#525f4d",
+    "#171917",
+    "#000100",
+    "#6e8c65"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "8e92a72716bb591b",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10678460,
+    "class": "Image",
+    "connected_at": "2021-02-10T00:37:47.459Z",
+    "created_at": "2021-02-10T00:37:47.442Z"
+  },
+  "section": "B",
+  "vibe": [
+    "plot & schematic"
+  ],
+  "elements": [
+    "map",
+    "graticule",
+    "reticle",
+    "icon",
+    "label",
+    "readout",
+    "menu"
+  ],
+  "screen": [
+    "clean-render",
+    "glow"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "partly",
+    "expected": 40,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "Full-bleed 1024 x 573 map: the islands fill the middle two thirds (x 160-850, y 60-390) round a segmented cursor ring at the centre (512, 290); a title chip centred at the top (395-630 x 10-45), the gem counter top right, a pill-shaped legend bar centred at the bottom (215-810 x 530-565) with five button glyphs and Japanese labels; ornament lines and stars fill the margins; a still.",
+    "what": "The same game's world map: a dozen coloured region islands with dot-lattice fills and glowing rims, circled markers, a player arrow in a green ring and a segmented cursor ring, over an ornamental line-drawn backdrop and a faint globe graticule, with a title chip and a Japanese button legend.",
+    "proposal": "game map"
+  }
+}

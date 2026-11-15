@@ -1,0 +1,33 @@
+{
+  "id": "arena-1813590",
+  "section": "B",
+  "bot": 6,
+  "channel": "digital-interfaces-dos-hud",
+  "family": "anime-screen",
+  "family_new": null,
+  "vibe": ["drawn console"],
+  "vibe_new": null,
+  "a_vibe": null,
+  "kind": "gif",
+  "what": "An 80s anime cockpit painted in red light: a console whose monitor shows green vector lines, two joysticks, button banks and round scopes, then a pan up the cabin to a screen with an orange targeting reticle over stars and small screens with crosses",
+  "layout": "A painted interior fills the 500 x 375 frame: the console centred low (the monitor ~150 x 120 px with a dark blue field and green lines, two round scopes under it, button grids either side), joysticks left and right; the pan reveals an upper screen (~260 x 130 px) with concentric orange arcs and a crosshair centred on it; 33 frames at 100 ms, a camera pan and a cut, the screens' lines move a little",
+  "elements": ["scope", "reticle", "button", "map", "footage", "wireframe"],
+  "screen": ["drawn", "grain"],
+  "people": false,
+  "process": "Cel animation: painted background art of the cockpit panned under the camera, the screen graphics drawn on cels and lit, shot on film with grain",
+  "systems": ["images (the painted cockpit: content)", "strokes (screen lines, arcs, crosshairs) and shape (screen fields) for the screens only", "post: silver, grade red"],
+  "start_from": [],
+  "level": "values",
+  "verdict": "not-yet",
+  "expected_score": 18,
+  "confidence": "high",
+  "missing": [
+    { "need": "the painted cockpit (almost the whole frame) and the pan across it", "tag": "footage-under-ui", "kind": "content",
+      "smallest_addition": "none in the engine: painted background art is content", "points": 55 }
+  ],
+  "blocker": "painted background art",
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": true,
+  "notes": "The screens are a small share of the frame; the piece is the painting. 38 loop frames of 33 sampled (some held)."
+}

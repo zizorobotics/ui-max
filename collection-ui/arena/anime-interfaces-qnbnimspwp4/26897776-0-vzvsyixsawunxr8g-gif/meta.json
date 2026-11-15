@@ -1,0 +1,76 @@
+{
+  "id": "arena-26897776",
+  "source": "arena",
+  "kind": "gif",
+  "title": "0-vzvsyixsawunxr8g.gif",
+  "description": "",
+  "author": "Ky Decker",
+  "url": "https://www.are.na/block/26897776",
+  "source_url": "https://medium.com/astromono/the-amazing-ui-design-of-evangelion-de1126a7a85d",
+  "provider": "https://miro.medium.com",
+  "channels": [
+    "anime-interfaces-qnbnimspwp4"
+  ],
+  "dir": "collection-ui/arena/anime-interfaces-qnbnimspwp4/26897776-0-vzvsyixsawunxr8g-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 500,
+  "height": 375,
+  "orientation": "landscape",
+  "palette": [
+    "#010201",
+    "#91663e",
+    "#bb8e54",
+    "#5c3c25"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "860e0d1d0e0c8416",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "people"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 26897776,
+    "class": "Image",
+    "connected_at": "2024-03-11T01:11:57.663Z",
+    "created_at": "2024-03-11T01:11:57.648Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board",
+    "wireframe cyber"
+  ],
+  "elements": [
+    "wireframe",
+    "grid",
+    "label",
+    "rule",
+    "box",
+    "reticle"
+  ],
+  "screen": [
+    "drawn",
+    "crt",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "partly",
+    "expected": 38,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "500 x 375 on black: a faint blue square grid (~60 px pitch) with brighter tick crosses covers the frame; an orange-yellow wireframe body (quad mesh, ~10 px cells) stands centred from y 40 to the bottom edge, right arm stretched to x 420; five green-cyan ellipse rings circle the head, chest, waist, left wrist and left knee, each with a short leader line out to a 5-6 px green label and a small filled box; the figure holds still while the rings and labels flicker (15 frames at 90 ms)",
+    "what": "an anime body-scan screen: an orange wire-mesh human figure with one arm out, ringed by green scan ellipses with leader-line labels, over a faint blue grid on black",
+    "proposal": null
+  }
+}

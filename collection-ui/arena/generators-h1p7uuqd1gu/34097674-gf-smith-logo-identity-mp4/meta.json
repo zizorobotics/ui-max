@@ -1,0 +1,78 @@
+{
+  "id": "arena-34097674",
+  "source": "arena",
+  "kind": "video",
+  "title": "gf-smith-logo-identity.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/34097674",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/34097674-gf-smith-logo-identity-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1238,
+  "height": 1238,
+  "orientation": "square",
+  "palette": [
+    "#28389f",
+    "#e8e6e3",
+    "#acd3dd",
+    "#202860",
+    "#cfa272"
+  ],
+  "chroma": "high-chroma",
+  "tone": "light",
+  "hash": "7a30ae8282828705",
+  "tags": [
+    "video",
+    "square",
+    "high-chroma",
+    "light",
+    "people"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 34097674,
+    "class": "Attachment",
+    "connected_at": "2025-01-29T14:20:05.519Z",
+    "created_at": "2025-01-29T14:20:05.495Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel",
+    "live"
+  ],
+  "elements": [
+    "canvas",
+    "logo",
+    "label",
+    "readout",
+    "slider",
+    "swatch",
+    "footage",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 35,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "A 1238 x 1238 square: a full-frame photograph (hands, yellow, blue and cyan paper shapes on a white table) behind a 1131 x 649 canvas at (54, 294); inside it a flat ground above and a sheet below whose top edge curves (a soft bright rim), the sheet's face showing a fine paper grain and a long shading gradient; the logo's letters (~12 px, pink) on an arc at (80, 320); a 180 x 395 Tweakpane panel at the top right of the canvas: a drag-handle header, then 18 rows every 20 px of a ~7 px mono label, a colour chip with a hex field or a blue-filled slider track with a value box; the curl and colours change as sliders move.",
+    "what": "The GF Smith identity tool laid over a photograph of hands arranging coloured paper on a table: a canvas where a sheet of textured paper curls up toward the camera in one flat colour (olive, then ultramarine), the smiling arc of the 'G F SMITH' logo top left, and a dark Tweakpane panel of colour fields and blue-filled sliders for camera, light, offset, rotation, curve and curl.",
+    "proposal": null
+  }
+}

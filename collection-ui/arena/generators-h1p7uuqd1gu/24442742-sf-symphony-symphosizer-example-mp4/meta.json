@@ -1,0 +1,74 @@
+{
+  "id": "arena-24442742",
+  "source": "arena",
+  "kind": "video",
+  "title": "sf_symphony_symphosizer_example.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/24442742",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/24442742-sf-symphony-symphosizer-example-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#2a2a2a",
+    "#909090",
+    "#e1e1e1",
+    "#545454"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "01808092abaacc8c",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 24442742,
+    "class": "Attachment",
+    "connected_at": "2023-10-30T22:12:22.030Z",
+    "created_at": "2023-10-30T22:12:22.021Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "canvas",
+    "button",
+    "icon"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 55,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1600 x 794 dark browser mock (three dots, a centred URL pill) at (160, 143) on #141414; the canvas is black; one line of type centred at y ~560 on a shared baseline, letters from ~75 px to ~250 px tall in a narrow high-contrast serif, word spaces kept; a 40 px toolbar 37 px above the bottom edge: a close button at the far left, a centred group of three segmented clusters (2, 3 and 2 square buttons with 1 px white outlines, the active one filled white), an info button at the far right; letters appear one by one and their heights move with the sound.",
+    "what": "The SF Symphony 'Symphosizer' (symphosizer.wearecollins.com) in a dark browser mock: a black canvas where typed words ('MAKE SOME NOISE') appear in the symphony's variable serif with each letter's height pushed by the microphone's sound, over a small bottom toolbar of square icon buttons.",
+    "proposal": null
+  }
+}

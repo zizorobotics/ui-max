@@ -1,0 +1,74 @@
+{
+  "id": "arena-6128255",
+  "source": "arena",
+  "kind": "gif",
+  "title": "original_f280c013200e92c52a1e7ab1d18bc3d9.gif",
+  "description": "",
+  "author": "Alexander Ablola",
+  "url": "https://www.are.na/block/6128255",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/6128255-original-f280c013200e92c52a1e7ab1d18bc3d",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 636,
+  "height": 432,
+  "orientation": "landscape",
+  "palette": [
+    "#6e6e6e",
+    "#535353",
+    "#0e0e0e"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "2c9fe5c7c3dd4f3f",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "hud-cockpit",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 6128255,
+    "class": "Image",
+    "connected_at": "2024-12-03T18:44:49.892Z",
+    "created_at": "2020-02-10T03:22:43.608Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cockpit readout"
+  ],
+  "elements": [
+    "reticle",
+    "readout",
+    "label",
+    "footage",
+    "box",
+    "timestamp"
+  ],
+  "screen": [
+    "film-composite",
+    "grain",
+    "blur",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "partly",
+    "expected": 40,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 636 × 432 grey frame: the header row of ~18 px stroked caps across the top, short labels on both edges (~16 px caps, AGC stacked vertically), four L-shaped corners ~320 × 210 px around the centre, a ~45 px crosshair with a ~35 px gate on the target, IR POINT T under the corners, a small waveform glyph and the soft keys along the bottom edge; the symbology is fixed while the jet drifts and the digits change.",
+    "what": "Targeting-pod TV video of an F-16 seen from above over cloud, under the pod's white OSD: mode header (A-A MAN NARO OVRD CNTL), zoom 1.0X, a range readout counting down, a crosshair with a square track gate inside four corner brackets, side labels (GRAY OFF, A G C, TV, CAL), a status block, and soft-key words along the bottom (SWAP, TGP boxed, SIM, DCLT).",
+    "proposal": null
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "arena-10819234",
+  "source": "arena",
+  "kind": "gif",
+  "title": "b25f986514058ffcf679ab56d3a9e7ba.gif",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10819234",
+  "source_url": "https://i.pinimg.com/originals/b2/5f/98/b25f986514058ffcf679ab56d3a9e7ba.gif",
+  "provider": "https://i.pinimg.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10819234-b25f986514058ffcf679ab56d3a9e7ba-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 540,
+  "height": 371,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#2e3a3c",
+    "#161d1f",
+    "#789087"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "99494d795d6d4d1d",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10819234,
+    "class": "Image",
+    "connected_at": "2021-02-18T19:45:27.420Z",
+    "created_at": "2021-02-18T19:45:27.377Z"
+  },
+  "section": "B",
+  "vibe": [
+    "station terminal",
+    "menu grid",
+    "phosphor text"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "icon",
+    "progress",
+    "bar",
+    "label",
+    "readout",
+    "wireframe",
+    "alert",
+    "box",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "bitmap"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "partly",
+    "expected": 44,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "On 540 x 371: the resource column right-aligned at x ~122 (eight labelled rows of 9 px cells at a ~30 px pitch), the centre panel (165-340 x 45-300: title, progress bar, button, three staggered slots wired by dotted elbow lines, the recipe), the blueprint panel (365-520 x 45-300), a two-line description at y 328-342 and the watermark at y 352; in the last frames a 190 x 90 px white box with two lines of black caps sits over the centre (147-337 x 158-250); 37 frames at 70 ms (2.59 s), no holds; motion: the fill, the blueprint swap, the popup and a slow drift of the scene.",
+    "what": "A gif of Alien: Isolation's crafting screen making a medikit: the progress bar fills, the blueprint redraws, an ITEM CONSTRUCTED box pops up in white, over the dark station scene that drifts slightly behind the UI; a site watermark at the foot.",
+    "proposal": "station terminal"
+  }
+}

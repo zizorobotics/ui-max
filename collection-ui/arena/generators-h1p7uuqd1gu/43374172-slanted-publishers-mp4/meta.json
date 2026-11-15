@@ -1,0 +1,81 @@
+{
+  "id": "arena-43374172",
+  "source": "arena",
+  "kind": "video",
+  "title": "@slanted_publishers.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/43374172",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/43374172-slanted-publishers-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1180,
+  "height": 720,
+  "orientation": "landscape",
+  "palette": [
+    "#ffffff",
+    "#000000",
+    "#dadad9",
+    "#45372f",
+    "#c2bcb6"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "3f1ecc4bc3664711",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "light",
+    "people"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 43374172,
+    "class": "Attachment",
+    "connected_at": "2026-02-06T16:00:46.875Z",
+    "created_at": "2026-02-06T16:00:46.866Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "pattern tool",
+  "elements": [
+    "window",
+    "title-bar",
+    "menu",
+    "button",
+    "slider",
+    "label",
+    "readout",
+    "canvas",
+    "thumbnail",
+    "footage",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 38,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "a 1180 x 720 recording: the macOS menu bar (Arc's menus) and a black-framed Arc window (x 40–1140, y 30–713) on white; a '365 Everyday' pill top left and 'Toggle UI' / 'Toggle Values' pills top right; a 103 x 270 rounded grey panel (x 45–148, y 58–328) of rows at 33 px pitch: a slider, black pill toggles with '+', an outlined pill, a 'Color' pill, 9 px bold labels '0 - Size' … '5 - Delete', a Save row and a '0 - Controls' row; the counter centred, ~210 px tall light grey numerals; slices 10–150 px wide placed along drag paths, overlapping",
+    "what": "'365 Everyday' in the Arc browser: a year of phone photographs (selfies, streets, cars, interiors) stamped as rectangular slices wherever the mouse drags, over a huge pale-grey day counter (42/365, 166/365); a toggle turns every slice into its mean colour, leaving a collage of flat brown, ochre, blue and green bars and L-shapes; a small grey panel of numbered controls at top left",
+    "proposal": "pattern tool"
+  }
+}

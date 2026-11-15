@@ -1,0 +1,78 @@
+{
+  "id": "arena-215322",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_mkk87qTUB91qeumowo1_500.gif",
+  "description": "",
+  "author": "James Chae",
+  "url": "https://www.are.na/block/215322",
+  "source_url": "https://24.media.tumblr.com/294cb74f180da7fc503e4506228534cb/tumblr_mkk87qTUB91qeumowo1_500.gif",
+  "provider": "https://24.media.tumblr.com",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/215322-tumblr-mkk87qtub91qeumowo1-500-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": null,
+  "width": 500,
+  "height": 370,
+  "orientation": "landscape",
+  "palette": [
+    "#040301",
+    "#a44324",
+    "#e76548",
+    "#cbcf76",
+    "#d73e36"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "4c1e2b271b3b0f9d",
+  "tags": [
+    "gif",
+    "landscape",
+    "high-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 215322,
+    "class": "Image",
+    "connected_at": "2018-10-12T23:37:35.130Z",
+    "created_at": "2014-03-13T17:34:59.966Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board",
+    "hologram glow"
+  ],
+  "elements": [
+    "hologram",
+    "wireframe",
+    "readout",
+    "label",
+    "hazard-stripe",
+    "box",
+    "rule"
+  ],
+  "screen": [
+    "drawn",
+    "film-composite",
+    "glow",
+    "grain"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "partly",
+    "expected": 48,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "No grid: a radial composition about the gimbal at the centre (about eight rings as tilted ellipses, two hazard-striped), three straight axis lines crossing the whole frame with numerals 12-15 px high in a stencil-like techno face every ~60 px along them, a 90 x 60 px readout box top left (RP42 large, five rows of seven-digit numbers in ~8 px type), four amber line-drawn craft at the edges; 4 frames at 110 ms that only boil and flicker (3 % change per frame), nothing travels",
+    "what": "An anime cel HUD: a glowing red gyroscope of tilted rings with yellow-black hazard bands round a small craft, green axis lines carrying cyan tick numerals, amber line drawings of craft at the edges and a boxed XYZ readout top left",
+    "proposal": null
+  }
+}

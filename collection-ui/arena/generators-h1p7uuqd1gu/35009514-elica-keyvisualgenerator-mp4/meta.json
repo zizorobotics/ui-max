@@ -1,0 +1,78 @@
+{
+  "id": "arena-35009514",
+  "source": "arena",
+  "kind": "video",
+  "title": "elica_keyvisualgenerator.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/35009514",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/35009514-elica-keyvisualgenerator-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1032,
+  "orientation": "landscape",
+  "palette": [
+    "#1f1f1f",
+    "#000000",
+    "#d51f17",
+    "#950b69",
+    "#cf7a31"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "9887838363838702",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 35009514,
+    "class": "Attachment",
+    "connected_at": "2025-03-05T18:17:00.122Z",
+    "created_at": "2025-03-05T18:17:00.105Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "label",
+    "readout",
+    "slider",
+    "button",
+    "swatch",
+    "canvas",
+    "grid",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "close",
+    "expected": 66,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "A 1920 x 1032 screen: a 520 px black panel with 20 px margins: a ~24 px title, then sections every ~68 px with an uppercase ~15 px label and a value beside it, wide dark slider tracks (480 x 20) with a white square thumb, outlined button rows (selected filled white), a 3 x 3 grid of 154 x 28 gradient swatches with an outline on the chosen one, small outlined buttons; the canvas area #212121 holds a 700 x 700 square at (870, 175): N columns by M rows of cells, each cell a vertical gradient between the swatch's stops whose offset differs per column (and per module), separated by hairline gaps; the gradients scroll vertically at the speed.",
+    "what": "The Elica Key Visuals Generator: a black panel (title, three outlined type buttons, columns, rows, modules and speed sliders with values, a 3 x 3 grid of gradient swatches, format and output button rows, DOWNLOAD) beside a square canvas of columns and rows of vertical gradient strips (black-red-black, or orange-red-violet) shifted in phase per column so the cells form a woven, banded field.",
+    "proposal": null
+  }
+}

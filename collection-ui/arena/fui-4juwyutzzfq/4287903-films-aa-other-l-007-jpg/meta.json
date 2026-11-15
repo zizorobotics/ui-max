@@ -1,0 +1,76 @@
+{
+  "id": "arena-4287903",
+  "source": "arena",
+  "kind": "image",
+  "title": "films_aa_other_l_007.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287903",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287903-films-aa-other-l-007-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1600,
+  "height": 900,
+  "orientation": "landscape",
+  "palette": [
+    "#34537f",
+    "#223146",
+    "#0a0e15",
+    "#e8ecf0",
+    "#6e849c"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "98c9f1717970f879",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287903,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:42:12.860Z",
+    "created_at": "2019-05-16T19:42:12.849Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room"
+  ],
+  "elements": [
+    "map",
+    "footage",
+    "reticle",
+    "wireframe",
+    "label",
+    "readout",
+    "table",
+    "rule"
+  ],
+  "screen": [
+    "photo-of-screen",
+    "blur",
+    "glow"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "not-yet",
+    "expected": 28,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "The screen recedes to the right; a 900 px range ring centred right of middle with a dashed ring of 600 px inside it, the globe (130 px) on the ring's upper inside, markers scattered along a coastal track, a target box with a label stack at centre, two table panels cut by the right edge; 7-10 px labels; the left 40 % is satellite imagery; static.",
+    "what": "A tactical display photographed at an angle: satellite imagery of a mountainous coast on the left, dark sea with a large range ring and a dashed inner ring, a geodesic wire globe labelled SAT LINKS VIASAT-1, red and cyan target markers, red tracks, a boxed CHIMERA target, and blurred tables at the right edge, blue-tinted, shallow focus",
+    "proposal": null
+  }
+}

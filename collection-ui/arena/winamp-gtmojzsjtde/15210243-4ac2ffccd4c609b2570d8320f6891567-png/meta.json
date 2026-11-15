@@ -1,0 +1,80 @@
+{
+  "id": "arena-15210243",
+  "source": "arena",
+  "kind": "image",
+  "title": "4ac2ffccd4c609b2570d8320f6891567.png",
+  "description": "",
+  "author": "splitends 8707",
+  "url": "https://www.are.na/block/15210243",
+  "source_url": "https://mirror.webampskins.org/screenshots/4ac2ffccd4c609b2570d8320f6891567.png",
+  "provider": "https://mirror.webampskins.org",
+  "channels": [
+    "winamp-gtmojzsjtde"
+  ],
+  "dir": "collection-ui/arena/winamp-gtmojzsjtde/15210243-4ac2ffccd4c609b2570d8320f6891567-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 275,
+  "height": 348,
+  "orientation": "portrait",
+  "palette": [
+    "#7a77c4",
+    "#ab66a1",
+    "#b8496f",
+    "#b3a4b2",
+    "#555794"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "3343c96425070329",
+  "tags": [
+    "image",
+    "portrait",
+    "high-chroma",
+    "dark"
+  ],
+  "family": "device-skin",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 15210243,
+    "class": "Image",
+    "connected_at": "2022-02-17T07:05:16.534Z",
+    "created_at": "2022-02-17T07:05:16.445Z"
+  },
+  "section": "B",
+  "vibe": [
+    "fan-art skin",
+    "skin bitmap"
+  ],
+  "elements": [
+    "window",
+    "readout",
+    "label",
+    "spectrum",
+    "slider",
+    "bar",
+    "button",
+    "icon",
+    "list",
+    "table",
+    "scrollbar",
+    "skin-art"
+  ],
+  "screen": [
+    "bitmap",
+    "none"
+  ],
+  "judge": {
+    "bot": 8,
+    "verdict": "partly",
+    "expected": 36,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Winamp 2's fixed skin grid at 1 : 1, three 275 x 116 windows stacked: main (14 px title bar; time in 9 x 13 digits at 48,26; 76 x 16 visualiser at 24,43; 154 x 6 marquee at 111,27 with kbps/kHz boxes; volume, balance, seek bar; transport row at y 88), equalizer, playlist (20 px title, four 13 px rows of ~9 px Arial with times right-aligned over 243 x 58, scroll bar, 38 px button bar); here the main window's controls sit in 1 px rounded outline wells in its top half, the illustration crosses the main/equalizer seam as one picture, the equalizer shows no title bar or sliders (the skin hides them in the art), and the playlist is three flat lavender tones; static",
+    "what": "Kirby Winamp skin: a lavender-to-violet gradient main window with outlined stars and thin rounded display wells, a large Kirby-with-paintbrush illustration and rainbow paint splash running from the main window's foot through the whole equalizer (no sliders shown), and a flat lavender playlist titled 'Kirby!'",
+    "proposal": "fan-art skin: a character or franchise illustration fills one or more windows and the controls are a thin overlay in its colours; the art carries it, not the scheme"
+  }
+}

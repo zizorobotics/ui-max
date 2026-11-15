@@ -1,0 +1,81 @@
+{
+  "id": "arena-10819154",
+  "source": "arena",
+  "kind": "image",
+  "title": "tron_ui_so_far_08-16-10.jpg",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10819154",
+  "source_url": "https://nspaceinc.files.wordpress.com/2011/04/tron_ui_so_far_08-16-10.jpg",
+  "provider": "https://nspaceinc.files.wordpress.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10819154-tron-ui-so-far-08-16-10-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1691,
+  "height": 1225,
+  "orientation": "landscape",
+  "palette": [
+    "#1e4252",
+    "#080d15",
+    "#558ab6",
+    "#75b1d3",
+    "#1e628b"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "c7e7d714d4a284ac",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10819154,
+    "class": "Image",
+    "connected_at": "2021-02-18T19:41:48.042Z",
+    "created_at": "2021-02-18T19:41:48.017Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid",
+    "wireframe cyber"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "menu",
+    "list",
+    "card",
+    "readout",
+    "icon",
+    "logo",
+    "portrait",
+    "map",
+    "label",
+    "box"
+  ],
+  "screen": [
+    "clean-render",
+    "glow",
+    "bitmap"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "partly",
+    "expected": 36,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "A 6 x 5 grid of equal windows (~262 x 228 px at a ~281 x 243 px pitch on 1691 x 1225), each an XP title bar (blue gradient, a file icon, a truncated file name, three caption buttons) over a 256 x 192-like screen; inside each, chamfered neon panels with 1-2 px cyan strokes and soft glow, button rows (BACK / MAIN / ACCEPT) along the bottom of many, small caps labels and big digits in a rounded techno face; some screens hold art (the TRON logo, characters, portraits, a lightcycle render, the n-Space logo); a still.",
+    "what": "A designer's progress board for Tron: Evolution's handheld UI: thirty Windows XP image-viewer windows in a 6 x 5 grid, each showing one screen (title, HUDs, lobbies, vendor, menus, keypad, map, puzzles, character creator, tutorials) built from glowing cyan chamfered outlines on dark blue.",
+    "proposal": null
+  }
+}

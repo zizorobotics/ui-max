@@ -1,0 +1,75 @@
+{
+  "id": "arena-2935320",
+  "source": "arena",
+  "kind": "image",
+  "title": "wwfjop1.jpg",
+  "description": "",
+  "author": "Justin Platnar",
+  "url": "https://www.are.na/block/2935320",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/2935320-wwfjop1-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1280,
+  "height": 960,
+  "orientation": "landscape",
+  "palette": [
+    "#050004",
+    "#604a33",
+    "#746b4d",
+    "#ded2bc",
+    "#36221b"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "0638e8880c67368d",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "instrument-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 2935320,
+    "class": "Image",
+    "connected_at": "2019-02-11T17:15:52.471Z",
+    "created_at": "2018-10-26T02:32:13.179Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cockpit readout"
+  ],
+  "elements": [
+    "gauge",
+    "readout",
+    "button",
+    "menu",
+    "grid",
+    "label",
+    "icon"
+  ],
+  "screen": [
+    "photo-of-screen",
+    "crt",
+    "lcd"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "not-yet",
+    "expected": 12,
+    "confidence": "high",
+    "level": "values",
+    "layout": "A 1280 x 960 photograph: the wheel centre right, the cluster (~420 x 140 px) seen through its top, the touch screen (~270 x 190 px) in the purple centre stack left, the gear lever bottom left; inside the screen a 4 x 6 grid of labelled buttons with a car icon, green boxes for the active choices; a still",
+    "what": "A studio photograph of an 80s Japanese concept car's interior in beige leather and purple trim: a blue fluorescent cluster (arc speedometer and tachometer, segment digits, a P R N D 2 1 column, a clock) behind the steering wheel and a centre touch-screen CRT of blue and green buttons for the air suspension (HEIGHT, SPRING, S-ABS, HIGH/NORM/LOW, HARD/SOFT, SPORTY/NORMAL)",
+    "proposal": null
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "arena-24449720",
+  "source": "arena",
+  "kind": "video",
+  "title": "mellon-variable_v2-1080p-with-30fps-.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/24449720",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/24449720-mellon-variable-v2-1080p-with-30fps-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#fdfdfd",
+    "#000000",
+    "#484848",
+    "#626364",
+    "#9fa0a0"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "86866676d2d9a480",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 24449720,
+    "class": "Attachment",
+    "connected_at": "2023-10-31T10:34:51.976Z",
+    "created_at": "2023-10-31T10:34:51.956Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel",
+    "live"
+  ],
+  "elements": [
+    "window",
+    "label",
+    "menu",
+    "slider",
+    "readout",
+    "icon",
+    "cursor",
+    "canvas",
+    "rule"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "close",
+    "expected": 66,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1920 x 1080 artboard on near-white with a hairline baseline at y 745 across x 120 to 1797; the letter (~725 x 340, pen ~66 px, round caps and joins) sits on the baseline left of centre; Illustrator's dark grey Character panel (318 x 213 at (1359, 71)): a tab header, a font dropdown, a style dropdown with an axes button, two rows of icon + stepper + value fields; the axes popup (320 x 360) drops over it with five label-over-slider rows every 66 px (hollow circle thumbs, the active one blue) and value fields at the right; the letter's curve and loops change as a slider moves.",
+    "what": "The Mellon variable font in Adobe Illustrator: one thick monoline letter 'm' (a round-capped marker stroke) on a white artboard with a hairline baseline, reshaped live by the Character panel's variable-axis popup (Curve, Slant, LHeight, RHeight, Loop sliders with value fields).",
+    "proposal": null
+  }
+}

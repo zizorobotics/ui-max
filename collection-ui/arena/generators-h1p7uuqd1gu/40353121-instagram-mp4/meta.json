@@ -1,0 +1,78 @@
+{
+  "id": "arena-40353121",
+  "source": "arena",
+  "kind": "video",
+  "title": "instagram.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/40353121",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/40353121-instagram-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 720,
+  "height": 900,
+  "orientation": "portrait",
+  "palette": [
+    "#ffffff",
+    "#b4c6d4",
+    "#d4dde8",
+    "#8aa7ba",
+    "#4a6e83"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "7ffebbcfdec6e4e6",
+  "tags": [
+    "video",
+    "portrait",
+    "muted-chroma",
+    "light"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 40353121,
+    "class": "Attachment",
+    "connected_at": "2025-10-15T19:02:55.204Z",
+    "created_at": "2025-10-15T19:02:55.195Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "type tool",
+  "elements": [
+    "canvas",
+    "label",
+    "menu",
+    "textarea",
+    "slider",
+    "readout",
+    "checkbox",
+    "button",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 45,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "the same 720 x 900 page as arena-40353119: a 128 px white form sidebar (CANVAS, TYPE, GRID, ANIMATION with an Upload Image button and filename line, EXPORT) and a black canvas at x 132–716; five centred lines of condensed caps on a 10 px staggered lattice filling the canvas height, columns streaming to the foot in the waterfall phase",
+    "what": "the same 'Inscript Waterfall' tool with 'Image Foreground' on: PARALLEL LINES MEETING AT INFINITY as a staggered dot lattice and pouring columns coloured by an uploaded cloud photograph (cloud2.jpg, cloud3.jpg), beside the white form sidebar",
+    "proposal": "type tool"
+  }
+}

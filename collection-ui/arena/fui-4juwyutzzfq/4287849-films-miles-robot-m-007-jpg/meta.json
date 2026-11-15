@@ -1,0 +1,81 @@
+{
+  "id": "arena-4287849",
+  "source": "arena",
+  "kind": "image",
+  "title": "films_miles_robot_m_007.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287849",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287849-films-miles-robot-m-007-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1200,
+  "height": 675,
+  "orientation": "landscape",
+  "palette": [
+    "#010101",
+    "#2d3b43",
+    "#2d181c",
+    "#46717b"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "4220199993263681",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287849,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:37:10.512Z",
+    "created_at": "2019-05-16T19:37:10.495Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cockpit readout",
+    "hologram glow"
+  ],
+  "elements": [
+    "box",
+    "rule",
+    "grid",
+    "tape",
+    "readout",
+    "label",
+    "timestamp",
+    "reticle",
+    "wireframe",
+    "contour",
+    "thumbnail",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "curvature",
+    "grain",
+    "glow"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "partly",
+    "expected": 36,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "A letterboxed wide frame bent like a curved screen (top and bottom edges bow): a 2 px red border with corner tabs, a red square grid behind, tick tapes on the left and right edges, a row of tiny red readouts and square indicators along the top, the scan centred low across 60 % of the width, a framed inset (about 20 % wide) right of centre with its own title strip, a timecode box and location label bottom right; type 5-8 px plus a 12 px timecode; static apart from implied scanning.",
+    "what": "A drone view for Miles: a red curved HUD frame with a perspective grid, side tick tapes and tiny readouts around a terrain scan of cyan contours and yellow-white wire triangles, a pixelated rider inset at right, timecode box below, under heavy grain",
+    "proposal": null
+  }
+}

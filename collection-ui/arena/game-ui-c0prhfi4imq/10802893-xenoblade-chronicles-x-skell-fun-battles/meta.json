@@ -1,0 +1,78 @@
+{
+  "id": "arena-10802893",
+  "source": "arena",
+  "kind": "embed",
+  "title": "Xenoblade Chronicles X - Skell Fun - Battles/Flight/Vehicle/Exploring",
+  "description": "Messing about in a flying skell.Xenoblade Chronicles X Playlist: https://www.youtube.com/playlist?list=PLoBdFj1THOCzxjerpgHJCX7Fh8mCe5i2D",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10802893",
+  "source_url": "https://youtu.be/uzG-oIxHB7Y",
+  "provider": "YouTube",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10802893-xenoblade-chronicles-x-skell-fun-battles",
+  "file": null,
+  "preview": "preview.jpg",
+  "frames": null,
+  "width": 480,
+  "height": 360,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#386179",
+    "#8aa9b4",
+    "#b4d9e3",
+    "#5c7e8e"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "14cac2c6c6c25018",
+  "tags": [
+    "embed",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "preview-only",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10802893,
+    "class": "Media",
+    "connected_at": "2021-02-17T20:47:07.235Z",
+    "created_at": "2021-02-17T20:47:07.223Z"
+  },
+  "section": "B",
+  "vibe": [
+    "play hud",
+    "menu grid"
+  ],
+  "elements": [
+    "map",
+    "reticle",
+    "bar",
+    "icon",
+    "list",
+    "label",
+    "readout",
+    "timestamp",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "jpeg",
+    "blur"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "not-yet",
+    "expected": 12,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 480 x 360 letterboxed thumbnail (picture band y 45-315): the mech fills the left half; the HUD is a right-aligned column (345-470 x 55-215): name and clock on a rule, a ~70 px circular radar with a sweep and a north mark, an icon row, a bar, a two-column list of six actions and a two-line tooltip; type ~6-8 px at this size; a still of a video.",
+    "what": "A YouTube preview of Xenoblade Chronicles X gameplay: a purple mech (Skell) flying over an alien landscape of arches, with the HUD top right (area name and clock, a round radar minimap, a row of status icons, a health bar, a small action list and a tooltip box).",
+    "proposal": "game hud"
+  }
+}

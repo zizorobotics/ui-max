@@ -1,0 +1,77 @@
+{
+  "id": "arena-10771694",
+  "source": "arena",
+  "kind": "image",
+  "title": "screen-shot-2021-02-15-at-9.46.13-pm-2-.png",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10771694",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10771694-screen-shot-2021-02-15-at-9-46-13-pm-2-p",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#e7e7e7",
+    "#161413",
+    "#292e2f",
+    "#414e54",
+    "#5b676b"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "1cdedc1c77575d18",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10771694,
+    "class": "Image",
+    "connected_at": "2021-02-16T03:29:37.760Z",
+    "created_at": "2021-02-16T03:29:37.739Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid"
+  ],
+  "elements": [
+    "list",
+    "menu",
+    "table",
+    "thumbnail",
+    "map",
+    "icon",
+    "label",
+    "readout",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "jpeg",
+    "blur"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "not-yet",
+    "expected": 24,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Four 960 x 540 quadrants with no gutter; the title in a ~75 px condensed bold grey sans centred in the top-left quadrant; top right a 13-row list at a 28 px pitch (thumbnail, two-line name, players and ping columns) with one white selected row and a filter column on the right; bottom left a map (145-500) beside a character strip and two team lists of eight rows; bottom right a map card, a five-item menu list and a 13-row squad list split into two team tints; 7-16 px type; GDC watermark; a still frame of a talk video.",
+    "what": "A GDC talk slide titled 'Server / Lobby': a 2 x 2 grid with the title on light grey and three lobby screens (Battlefield 1's server browser list with thumbnails and one selected row, Metal Gear Online's lobby with a base map and two team lists, Crysis 3's match lobby with a menu list and a squad list).",
+    "proposal": null
+  }
+}

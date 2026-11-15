@@ -1,5 +1,5 @@
 {
- "built": "2026-11-09T16:40:43.942Z",
+ "built": "2026-11-15T13:30:49.504Z",
  "vibes": [
   "noir line",
   "paper & ink",
@@ -14,6 +14,31 @@
   "op & warp",
   "type as matter",
   "scan & relief"
+ ],
+ "vibesB": [
+  "sketch panel",
+  "brand console",
+  "alert board",
+  "menu grid",
+  "war room",
+  "cockpit readout",
+  "fan-art skin",
+  "vector flash",
+  "hologram glow",
+  "wireframe cyber",
+  "play hud",
+  "plot & schematic",
+  "instrument console",
+  "skin bitmap",
+  "surveillance frame",
+  "phosphor text",
+  "spec sheet",
+  "dial cluster",
+  "station terminal",
+  "cel monitor",
+  "ransom pop",
+  "segment glow",
+  "bitmap desktop"
  ],
  "colours": {
   "foundation": "#3457d5",
@@ -36,7 +61,9 @@
   "atoms": 170,
   "templates": 91,
   "plugins": 19,
-  "bot-made": 74
+  "bot-made": 74,
+  "section B": 0,
+  "section other": 0
  },
  "entries": [
   {
@@ -59,6 +86,7 @@
    "code": "p.vel += R.g * dt;",
    "file": "lib/engine/rules.js",
    "line": 141,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -105,6 +133,7 @@
    "code": "p.vel *= exp(-R.k * dt);",
    "file": "lib/engine/rules.js",
    "line": 142,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "type as matter"
@@ -235,6 +264,7 @@
    "code": "p.vel += R.dir * (R.strength + R.gust * snoise3(p.pos * R.scale + vec3f(0.0, 0.0, F.time * R.speed))) * dt;",
    "file": "lib/engine/rules.js",
    "line": 143,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -284,6 +314,7 @@
    "code": "p.vel += curl3(p.pos * R.scale + R.offset + vec3f(0.0, 0.0, F.time * R.speed), R.eps) * R.strength * dt;",
    "file": "lib/engine/rules.js",
    "line": 145,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "type as matter",
@@ -323,6 +354,7 @@
    "code": "let $c = curl3(p.pos * R.scale + R.offset + vec3f(0.0, 0.0, F.time * R.speed), R.eps) * R.strength; p.vel = mix(p.vel, $c, R.mix);",
    "file": "lib/engine/rules.js",
    "line": 147,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "type as matter"
@@ -443,6 +475,7 @@
    "code": "let $a = max(R.core, 1e-4); let $ax = normalize(R.axis); let $G = 4.0 * PI * $a * R.strength;\n    if (R.mode < 0.5) {\n      let $h = 0.5 * dt; var $q = p.pos - R.center;\n      var $k1 = vortex_ring_vel($q, $ax, R.radius, $a, $G); var $k2 = vortex_ring_vel($q + $k1 * (0.5 * $h), $ax, R.radius, $a, $G);\n      var $k3 = vortex_ring_vel($q + $k2 * (0.5 * $h), $ax, R.radius, $a, $G); var $k4 = vortex_ring_vel($q + $k3 * $h, $ax, R.radius, $a, $G);\n      $q += ($k1 + 2.0 * $k2 + 2.0 * $k3 + $k4) * ($h / 6.0);\n      $k1 = vortex_ring_vel($q, $ax, R.radius, $a, $G); $k2 = vortex_ring_vel($q + $k1 * (0.5 * $h), $ax, R.radius, $a, $G);\n      $k3 = vortex_ring_vel($q + $k2 * (0.5 * $h), $ax, R.radius, $a, $G); $k4 = vortex_ring_vel($q + $k3 * $h, $ax, R.radius, $a, $G);\n      $q += ($k1 + 2.0 * $k2 + 2.0 * $k3 + $k4) * ($h / 6.0);\n      p.pos = R.center + $q;\n    } else { p.vel += vortex_ring_vel(p.pos - R.center, $ax, R.radius, $a, $G) * dt; }",
    "file": "lib/engine/rules.js",
    "line": 149,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -511,6 +544,7 @@
    "code": "let $q = p.pos * R.scale + vec3f(F.time * R.speed); p.vel += vec3f(snoise3($q), snoise3($q + vec3f(31.7, 0.0, 0.0)), snoise3($q + vec3f(0.0, 57.3, 0.0))) * R.strength * dt;",
    "file": "lib/engine/rules.js",
    "line": 166,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -539,6 +573,7 @@
    "code": "p.vel += (rnd - 0.5) * 2.0 * R.strength * dt;",
    "file": "lib/engine/rules.js",
    "line": 168,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -608,6 +643,7 @@
    "code": "let $d = R.point - p.pos; let $r = max(length($d), R.minDist); if ($r < R.radius) { p.vel += $d / $r * R.strength * pow(1.0 - $r / R.radius, R.falloff) * dt; }",
    "file": "lib/engine/rules.js",
    "line": 170,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "type as matter"
@@ -668,6 +704,7 @@
    "code": "let $d = p.pos - R.point; let $r = max(length($d), R.minDist); if ($r < R.radius) { p.vel += $d / $r * R.strength * pow(1.0 - $r / R.radius, R.falloff) * dt; }",
    "file": "lib/engine/rules.js",
    "line": 172,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -702,6 +739,7 @@
    "code": "let $d = R.point - p.pos; let $r2 = dot($d, $d) + R.soften * R.soften; p.vel += $d * R.mass / ($r2 * sqrt($r2)) * dt;",
    "file": "lib/engine/rules.js",
    "line": 174,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "noir line"
@@ -743,6 +781,7 @@
    "code": "let $a = normalize(R.axis); let $d = p.pos - R.point; let $rad = $d - $a * dot($d, $a); let $r = length($rad); if ($r < R.radius && $r > 1e-4) { let $w = 1.0 - $r / R.radius; p.vel += cross($a, $rad / $r) * R.strength * $w * dt - $rad / $r * R.pull * $w * dt; }",
    "file": "lib/engine/rules.js",
    "line": 176,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -782,6 +821,7 @@
    "code": "let $a = normalize(R.axis); let $d = p.pos - R.point; let $rad = $d - $a * dot($d, $a); let $r = max(length($rad), 1e-4); let $t = cross($a, $rad / $r); p.vel += ($t * R.speed - p.vel) * R.stiffness * dt;",
    "file": "lib/engine/rules.js",
    "line": 178,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "noir line"
@@ -818,6 +858,7 @@
    "code": "p.vel += (p.aux.xyz - p.pos) * R.stiffness * dt - p.vel * R.damping * dt;",
    "file": "lib/engine/rules.js",
    "line": 180,
+   "section": "A",
    "vibes": [
     "type as matter",
     "dust & smoke"
@@ -859,6 +900,7 @@
    "code": "p.vel += (R.anchor - p.pos) * R.stiffness * dt - p.vel * R.damping * dt;",
    "file": "lib/engine/rules.js",
    "line": 182,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -899,6 +941,7 @@
    "code": "let $q = (p.pos - R.center) / R.scale; let $r = length($q);\n    if ($r > R.radius) {\n      let $g = ($q / $r) / R.scale; let $gl = max(length($g), 1e-6); let $n = $g / $gl;\n      let $vn = max(dot(p.vel, $n), 0.0);\n      p.vel -= $n * (($r - R.radius) / $gl * R.stiffness * dt + $vn * (1.0 - exp(-R.damping * dt)));\n    }",
    "file": "lib/engine/rules.js",
    "line": 184,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -966,6 +1009,7 @@
    "code": "let $s = length(p.vel); if ($s > R.max) { p.vel *= R.max / $s; } else if ($s < R.min && $s > 1e-6) { p.vel *= R.min / $s; }",
    "file": "lib/engine/rules.js",
    "line": 192,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -996,6 +1040,7 @@
    "code": "let $q = p.pos * R.scale + vec3f(F.time * R.speed); p.pos += vec3f(snoise3($q), snoise3($q + 19.1), snoise3($q + 41.7)) * R.strength * dt;",
    "file": "lib/engine/rules.js",
    "line": 194,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -1036,6 +1081,7 @@
    "code": "let $uv = (p.pos.xy - R.min.xy) / (R.max.xy - R.min.xy); let $v = textureSampleLevel({tex}, linear, vec2f($uv.x, 1.0 - $uv.y), 0.0).xy * R.strength; p.vel = mix(p.vel, vec3f($v, 0.0), R.mix);",
    "file": "lib/engine/rules.js",
    "line": 196,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "colour bloom"
@@ -1077,6 +1123,7 @@
    "code": "let $uv = (p.pos.xy - R.min.xy) / (R.max.xy - R.min.xy); let $u = vec2f($uv.x, 1.0 - $uv.y); let $e = vec2f(R.step, 0.0);\n    let $gx = luma(textureSampleLevel({tex}, linear, $u + $e, 0.0).rgb) - luma(textureSampleLevel({tex}, linear, $u - $e, 0.0).rgb);\n    let $gy = luma(textureSampleLevel({tex}, linear, $u + $e.yx, 0.0).rgb) - luma(textureSampleLevel({tex}, linear, $u - $e.yx, 0.0).rgb);\n    p.vel += vec3f($gx, -$gy, 0.0) * R.strength * dt;",
    "file": "lib/engine/rules.js",
    "line": 198,
+   "section": "A",
    "vibes": [
     "type as matter",
     "1-bit & stipple"
@@ -1121,6 +1168,7 @@
    "code": "var $h = select(normalize(p.vel.xy), vec2f(1.0, 0.0), length(p.vel.xy) < 1e-6);\n    let $ext = R.max.xy - R.min.xy;\n    let $pl = p.pos.xy + rot2($h, R.sensorAngle) * R.sensorDist; let $pc = p.pos.xy + $h * R.sensorDist; let $pr = p.pos.xy + rot2($h, -R.sensorAngle) * R.sensorDist;\n    let $sl = luma(textureSampleLevel({tex}, linear, vec2f(($pl.x - R.min.x) / $ext.x, 1.0 - ($pl.y - R.min.y) / $ext.y), 0.0).rgb);\n    let $sc = luma(textureSampleLevel({tex}, linear, vec2f(($pc.x - R.min.x) / $ext.x, 1.0 - ($pc.y - R.min.y) / $ext.y), 0.0).rgb);\n    let $sr = luma(textureSampleLevel({tex}, linear, vec2f(($pr.x - R.min.x) / $ext.x, 1.0 - ($pr.y - R.min.y) / $ext.y), 0.0).rgb);\n    var $turn = 0.0;\n    if ($sc > $sl && $sc > $sr) { $turn = 0.0; }\n    else if ($sl > $sr) { $turn = R.turn; } else if ($sr > $sl) { $turn = -R.turn; }\n    else { $turn = (rnd.x - 0.5) * 2.0 * R.turn; }\n    $turn += (rnd.y - 0.5) * R.jitter;\n    $h = rot2($h, $turn * dt);\n    p.vel = vec3f($h * R.speed, 0.0);",
    "file": "lib/engine/rules.js",
    "line": 203,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -1174,6 +1222,7 @@
    "code": "let $uv = (p.pos - R.min) / (R.max - R.min); if (all($uv > vec3f(0.0)) && all($uv < vec3f(1.0))) {\n      let $d = textureSampleLevel({tex}, linear, $uv, 0.0).x - R.skin;\n      if ($d < 0.0) { let $e = vec3f(0.01, 0.0, 0.0); let $ext = R.max - R.min;\n        let $n = normalize(vec3f(textureSampleLevel({tex}, linear, $uv + $e.xyy / $ext, 0.0).x - textureSampleLevel({tex}, linear, $uv - $e.xyy / $ext, 0.0).x,\n          textureSampleLevel({tex}, linear, $uv + $e.yxy / $ext, 0.0).x - textureSampleLevel({tex}, linear, $uv - $e.yxy / $ext, 0.0).x,\n          textureSampleLevel({tex}, linear, $uv + $e.yyx / $ext, 0.0).x - textureSampleLevel({tex}, linear, $uv - $e.yyx / $ext, 0.0).x) + vec3f(1e-6));\n        p.pos -= $n * $d; let $vn = dot(p.vel, $n); if ($vn < 0.0) { p.vel = p.vel - $n * $vn * (1.0 + R.bounce); } } }",
    "file": "lib/engine/rules.js",
    "line": 217,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -1214,6 +1263,7 @@
    "code": "let $uv = (p.pos - R.min) / (R.max - R.min); if (all($uv > vec3f(0.0)) && all($uv < vec3f(1.0))) {\n      let $ext = R.max - R.min; let $e = vec3f(0.01, 0.0, 0.0);\n      let $d = textureSampleLevel({tex}, linear, $uv, 0.0).x - R.target;\n      let $g = vec3f(textureSampleLevel({tex}, linear, $uv + $e.xyy / $ext, 0.0).x - textureSampleLevel({tex}, linear, $uv - $e.xyy / $ext, 0.0).x,\n        textureSampleLevel({tex}, linear, $uv + $e.yxy / $ext, 0.0).x - textureSampleLevel({tex}, linear, $uv - $e.yxy / $ext, 0.0).x,\n        textureSampleLevel({tex}, linear, $uv + $e.yyx / $ext, 0.0).x - textureSampleLevel({tex}, linear, $uv - $e.yyx / $ext, 0.0).x);\n      p.vel -= normalize($g + vec3f(1e-6)) * $d * R.strength * dt; }",
    "file": "lib/engine/rules.js",
    "line": 225,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "type as matter"
@@ -1266,6 +1316,7 @@
    "code": "// code built per spec (build(spec))",
    "file": "lib/engine/rules.js",
    "line": 233,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "type as matter"
@@ -1365,6 +1416,7 @@
    "code": "if (R.mode < 0.5) { if (any(p.pos < R.min) || any(p.pos > R.max)) { p.life = 0.0; } }\n    else if (R.mode < 1.5) { let $ext = R.max - R.min; p.pos = R.min + ((p.pos - R.min) % $ext + $ext) % $ext; }\n    else { if (p.pos.x < R.min.x) { p.pos.x = R.min.x; p.vel.x = abs(p.vel.x) * R.bounce; } if (p.pos.x > R.max.x) { p.pos.x = R.max.x; p.vel.x = -abs(p.vel.x) * R.bounce; }\n      if (p.pos.y < R.min.y) { p.pos.y = R.min.y; p.vel.y = abs(p.vel.y) * R.bounce; } if (p.pos.y > R.max.y) { p.pos.y = R.max.y; p.vel.y = -abs(p.vel.y) * R.bounce; }\n      if (p.pos.z < R.min.z) { p.pos.z = R.min.z; p.vel.z = abs(p.vel.z) * R.bounce; } if (p.pos.z > R.max.z) { p.pos.z = R.max.z; p.vel.z = -abs(p.vel.z) * R.bounce; } }",
    "file": "lib/engine/rules.js",
    "line": 237,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -1417,6 +1469,7 @@
    "code": "let $n = normalize(R.normal); let $h = dot(p.pos - R.point, $n); if ($h < 0.0) { p.pos -= $n * $h; let $vn = dot(p.vel, $n); if ($vn < 0.0) { p.vel = (p.vel - $n * $vn) * (1.0 - R.friction) - $n * $vn * R.bounce; } }",
    "file": "lib/engine/rules.js",
    "line": 244,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -1452,6 +1505,7 @@
    "code": "let $d = p.pos - R.center; let $r = max(length($d), 1e-5); let $n = $d / $r;\n    if (R.inside < 0.5 && $r < R.radius) { p.pos = R.center + $n * R.radius; let $vn = dot(p.vel, $n); if ($vn < 0.0) { p.vel -= $n * $vn * (1.0 + R.bounce); } }\n    if (R.inside > 0.5 && $r > R.radius) { p.pos = R.center + $n * R.radius; let $vn = dot(p.vel, $n); if ($vn > 0.0) { p.vel -= $n * $vn * (1.0 + R.bounce); } }",
    "file": "lib/engine/rules.js",
    "line": 246,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -1492,6 +1546,7 @@
    "code": "p.color = mix(R.from, R.to, pow(life01, R.curve));",
    "file": "lib/engine/rules.js",
    "line": 252,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "colour bloom"
@@ -1539,6 +1594,7 @@
    "code": "p.color = select(mix(R.b, R.c, (life01 - R.mid) / max(1.0 - R.mid, 1e-4)), mix(R.a, R.b, life01 / max(R.mid, 1e-4)), life01 < R.mid);",
    "file": "lib/engine/rules.js",
    "line": 254,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "colour bloom"
@@ -1581,6 +1637,7 @@
    "code": "p.color = mix(R.slow, R.fast, saturate((length(p.vel) - R.min) / max(R.max - R.min, 1e-4)));",
    "file": "lib/engine/rules.js",
    "line": 256,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -1611,6 +1668,7 @@
    "code": "p.misc.y = mix(R.from, R.to, pow(life01, R.curve));",
    "file": "lib/engine/rules.js",
    "line": 258,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -1640,6 +1698,7 @@
    "code": "p.aux.w = smoothstep(0.0, max(R.in, 1e-4), life01) * smoothstep(1.0, 1.0 - max(R.out, 1e-4), life01);",
    "file": "lib/engine/rules.js",
    "line": 260,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -1691,6 +1750,7 @@
    "code": "p.aux.w = R.value;",
    "file": "lib/engine/rules.js",
    "line": 262,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -1720,6 +1780,7 @@
    "code": "p.aux.w *= 1.0 - R.amount * (0.5 + 0.5 * sin(F.time * R.speed + f32(p.seed & 1023u)));",
    "file": "lib/engine/rules.js",
    "line": 263,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -1781,6 +1842,7 @@
    "code": "if ({when}) { p.life = 0.0; }",
    "file": "lib/engine/rules.js",
    "line": 265,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -1809,6 +1871,7 @@
    "code": "p.age += dt * (R.rate - 1.0);",
    "file": "lib/engine/rules.js",
    "line": 266,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -1837,6 +1900,7 @@
    "code": "{code}",
    "file": "lib/engine/rules.js",
    "line": 267,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "type as matter"
@@ -1866,6 +1930,7 @@
    "code": "p.pos += (r - 0.5) * 2.0 * R.amount;",
    "file": "lib/engine/rules.js",
    "line": 270,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -1892,6 +1957,7 @@
    "code": "p.aux = vec4f(p.pos, p.aux.w);",
    "file": "lib/engine/rules.js",
    "line": 271,
+   "section": "A",
    "vibes": [
     "type as matter",
     "dust & smoke"
@@ -1932,6 +1998,7 @@
    "code": "p.color = mix(R.a, R.b, r.z);",
    "file": "lib/engine/rules.js",
    "line": 272,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "colour bloom"
@@ -1962,6 +2029,7 @@
    "code": "// pre\nvar $acc = vec3f(0.0); var $n = 0.0;\n// each\n$acc -= n * w; $n += 1.0;\n// post\nif ($n > 0.0) { p.vel += $acc / $n * R.strength * dt; }",
    "file": "lib/engine/rules.js",
    "line": 275,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -1991,6 +2059,7 @@
    "code": "// pre\nvar $acc = vec3f(0.0); var $n = 0.0;\n// each\n$acc += o.vel; $n += 1.0;\n// post\nif ($n > 0.0) { p.vel += ($acc / $n - p.vel) * R.strength * dt; }",
    "file": "lib/engine/rules.js",
    "line": 277,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -2020,6 +2089,7 @@
    "code": "// pre\nvar $acc = vec3f(0.0); var $n = 0.0;\n// each\n$acc += o.pos; $n += 1.0;\n// post\nif ($n > 0.0) { p.vel += ($acc / $n - p.pos) * R.strength * dt; }",
    "file": "lib/engine/rules.js",
    "line": 279,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -2116,6 +2186,7 @@
    "code": "// pre\nvar $acc = vec3f(0.0);\n// each\nlet $s = R.m[p.kind * u32(R.K) + o.kind]; $acc += n * $s * w;\n// post\np.vel += $acc * R.strength * dt;",
    "file": "lib/engine/rules.js",
    "line": 281,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "colour bloom"
@@ -2146,6 +2217,7 @@
    "code": "// pre\nvar $push = vec3f(0.0);\n// each\n$push -= n * (R.radius - dist) * 0.5;\n// post\np.pos += $push * R.stiffness; p.vel += $push * R.stiffness / max(dt, 1e-4) * 0.5;",
    "file": "lib/engine/rules.js",
    "line": 283,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -2174,6 +2246,7 @@
    "code": "// pre\nvar $n = 0.0;\n// each\n$n += 1.0;\n// post\np.aux.z = $n;",
    "file": "lib/engine/rules.js",
    "line": 285,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -2224,6 +2297,7 @@
    "code": "",
    "file": "lib/engine/rules.js",
    "line": 289,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -2248,6 +2322,7 @@
    "code": "",
    "file": "lib/engine/rules.js",
    "line": 83,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -2278,6 +2353,7 @@
    "code": "",
    "file": "lib/engine/rules.js",
    "line": 83,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "flat editorial",
@@ -2526,6 +2602,7 @@
    "code": "",
    "file": "lib/engine/rules.js",
    "line": 83,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "1-bit & stipple"
@@ -2551,6 +2628,7 @@
    "code": "",
    "file": "lib/engine/rules.js",
    "line": 83,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "op & warp",
@@ -2621,6 +2699,7 @@
    "code": "",
    "file": "lib/engine/rules.js",
    "line": 83,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -2645,6 +2724,7 @@
    "code": "",
    "file": "lib/engine/rules.js",
    "line": 83,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -2709,6 +2789,7 @@
    "code": "// where it is born (shape 0)\n  var pos = R.center;   // point: every particle at center\n\n// how fast and which way (velocity: none | radial | direction | normal | tangent | random)\nlet vm = u32(R.velocity);\n  let speed = mix(R.speed.x, R.speed.y, r2.z);\n  var dir = vec3f(0.0);\n  if (vm == 1u) { let d = pos - R.center; dir = select(sphere_dir(r2.xy), d / length(d), length(d) > 1e-6); }\n  else if (vm == 2u) { dir = normalize(R.dir); }\n  else if (vm == 3u) { dir = normalize(R.axis); }\n  else if (vm == 4u) { let d = pos - R.center; dir = normalize(cross(normalize(R.axis), d) + vec3f(1e-6)); }\n  else if (vm == 5u) { dir = sphere_dir(r2.xy); }\n  if (vm != 0u && R.spread > 0.0) { dir = normalize(dir + sphere_dir(r3.xy) * R.spread); }\n  p.vel = dir * speed;",
    "file": "lib/engine/particles.js",
    "line": 84,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -2811,6 +2892,7 @@
    "code": "// where it is born (shape 1)\nif (shape == 1u) { pos = R.center + sphere_dir(r.xy) * R.radius * pow(r.z, 1.0 / 3.0); }\n\n// how fast and which way (velocity: none | radial | direction | normal | tangent | random)\nlet vm = u32(R.velocity);\n  let speed = mix(R.speed.x, R.speed.y, r2.z);\n  var dir = vec3f(0.0);\n  if (vm == 1u) { let d = pos - R.center; dir = select(sphere_dir(r2.xy), d / length(d), length(d) > 1e-6); }\n  else if (vm == 2u) { dir = normalize(R.dir); }\n  else if (vm == 3u) { dir = normalize(R.axis); }\n  else if (vm == 4u) { let d = pos - R.center; dir = normalize(cross(normalize(R.axis), d) + vec3f(1e-6)); }\n  else if (vm == 5u) { dir = sphere_dir(r2.xy); }\n  if (vm != 0u && R.spread > 0.0) { dir = normalize(dir + sphere_dir(r3.xy) * R.spread); }\n  p.vel = dir * speed;",
    "file": "lib/engine/particles.js",
    "line": 84,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -2933,6 +3015,7 @@
    "code": "// where it is born (shape 2)\nelse if (shape == 2u) { pos = R.center + sphere_dir(r.xy) * R.radius; }\n\n// how fast and which way (velocity: none | radial | direction | normal | tangent | random)\nlet vm = u32(R.velocity);\n  let speed = mix(R.speed.x, R.speed.y, r2.z);\n  var dir = vec3f(0.0);\n  if (vm == 1u) { let d = pos - R.center; dir = select(sphere_dir(r2.xy), d / length(d), length(d) > 1e-6); }\n  else if (vm == 2u) { dir = normalize(R.dir); }\n  else if (vm == 3u) { dir = normalize(R.axis); }\n  else if (vm == 4u) { let d = pos - R.center; dir = normalize(cross(normalize(R.axis), d) + vec3f(1e-6)); }\n  else if (vm == 5u) { dir = sphere_dir(r2.xy); }\n  if (vm != 0u && R.spread > 0.0) { dir = normalize(dir + sphere_dir(r3.xy) * R.spread); }\n  p.vel = dir * speed;",
    "file": "lib/engine/particles.js",
    "line": 84,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "noir line"
@@ -3016,6 +3099,7 @@
    "code": "// where it is born (shape 3)\nelse if (shape == 3u) { pos = R.center + M * vec3f(disc_pt(r.xy) * R.radius, 0.0); }\n\n// how fast and which way (velocity: none | radial | direction | normal | tangent | random)\nlet vm = u32(R.velocity);\n  let speed = mix(R.speed.x, R.speed.y, r2.z);\n  var dir = vec3f(0.0);\n  if (vm == 1u) { let d = pos - R.center; dir = select(sphere_dir(r2.xy), d / length(d), length(d) > 1e-6); }\n  else if (vm == 2u) { dir = normalize(R.dir); }\n  else if (vm == 3u) { dir = normalize(R.axis); }\n  else if (vm == 4u) { let d = pos - R.center; dir = normalize(cross(normalize(R.axis), d) + vec3f(1e-6)); }\n  else if (vm == 5u) { dir = sphere_dir(r2.xy); }\n  if (vm != 0u && R.spread > 0.0) { dir = normalize(dir + sphere_dir(r3.xy) * R.spread); }\n  p.vel = dir * speed;",
    "file": "lib/engine/particles.js",
    "line": 84,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -3098,6 +3182,7 @@
    "code": "// where it is born (shape 4)\nelse if (shape == 4u) { let a = TAU * r.x; pos = R.center + M * vec3f(vec2f(cos(a), sin(a)) * mix(R.radius2, R.radius, r.y), 0.0); }\n\n// how fast and which way (velocity: none | radial | direction | normal | tangent | random)\nlet vm = u32(R.velocity);\n  let speed = mix(R.speed.x, R.speed.y, r2.z);\n  var dir = vec3f(0.0);\n  if (vm == 1u) { let d = pos - R.center; dir = select(sphere_dir(r2.xy), d / length(d), length(d) > 1e-6); }\n  else if (vm == 2u) { dir = normalize(R.dir); }\n  else if (vm == 3u) { dir = normalize(R.axis); }\n  else if (vm == 4u) { let d = pos - R.center; dir = normalize(cross(normalize(R.axis), d) + vec3f(1e-6)); }\n  else if (vm == 5u) { dir = sphere_dir(r2.xy); }\n  if (vm != 0u && R.spread > 0.0) { dir = normalize(dir + sphere_dir(r3.xy) * R.spread); }\n  p.vel = dir * speed;",
    "file": "lib/engine/particles.js",
    "line": 84,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "noir line"
@@ -3176,6 +3261,7 @@
    "code": "// where it is born (shape 5)\nelse if (shape == 5u) { pos = R.center + (r - 0.5) * R.extent; }\n\n// how fast and which way (velocity: none | radial | direction | normal | tangent | random)\nlet vm = u32(R.velocity);\n  let speed = mix(R.speed.x, R.speed.y, r2.z);\n  var dir = vec3f(0.0);\n  if (vm == 1u) { let d = pos - R.center; dir = select(sphere_dir(r2.xy), d / length(d), length(d) > 1e-6); }\n  else if (vm == 2u) { dir = normalize(R.dir); }\n  else if (vm == 3u) { dir = normalize(R.axis); }\n  else if (vm == 4u) { let d = pos - R.center; dir = normalize(cross(normalize(R.axis), d) + vec3f(1e-6)); }\n  else if (vm == 5u) { dir = sphere_dir(r2.xy); }\n  if (vm != 0u && R.spread > 0.0) { dir = normalize(dir + sphere_dir(r3.xy) * R.spread); }\n  p.vel = dir * speed;",
    "file": "lib/engine/particles.js",
    "line": 84,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "signal & glitch"
@@ -3300,6 +3386,7 @@
    "code": "// where it is born (shape 6)\nelse if (shape == 6u) { pos = mix(R.a, R.b, r.x); }\n\n// how fast and which way (velocity: none | radial | direction | normal | tangent | random)\nlet vm = u32(R.velocity);\n  let speed = mix(R.speed.x, R.speed.y, r2.z);\n  var dir = vec3f(0.0);\n  if (vm == 1u) { let d = pos - R.center; dir = select(sphere_dir(r2.xy), d / length(d), length(d) > 1e-6); }\n  else if (vm == 2u) { dir = normalize(R.dir); }\n  else if (vm == 3u) { dir = normalize(R.axis); }\n  else if (vm == 4u) { let d = pos - R.center; dir = normalize(cross(normalize(R.axis), d) + vec3f(1e-6)); }\n  else if (vm == 5u) { dir = sphere_dir(r2.xy); }\n  if (vm != 0u && R.spread > 0.0) { dir = normalize(dir + sphere_dir(r3.xy) * R.spread); }\n  p.vel = dir * speed;",
    "file": "lib/engine/particles.js",
    "line": 84,
+   "section": "A",
    "vibes": [
     "signal & glitch",
     "dust & smoke"
@@ -3393,6 +3480,7 @@
    "code": "// where it is born (shape 7)\nelse if (shape == 7u) { let u = TAU * r.x; let v = TAU * r.y; let rr = R.radius2 * sqrt(r.z); pos = R.center + M * vec3f((R.radius + rr * cos(v)) * cos(u), (R.radius + rr * cos(v)) * sin(u), rr * sin(v)); }\n\n// how fast and which way (velocity: none | radial | direction | normal | tangent | random)\nlet vm = u32(R.velocity);\n  let speed = mix(R.speed.x, R.speed.y, r2.z);\n  var dir = vec3f(0.0);\n  if (vm == 1u) { let d = pos - R.center; dir = select(sphere_dir(r2.xy), d / length(d), length(d) > 1e-6); }\n  else if (vm == 2u) { dir = normalize(R.dir); }\n  else if (vm == 3u) { dir = normalize(R.axis); }\n  else if (vm == 4u) { let d = pos - R.center; dir = normalize(cross(normalize(R.axis), d) + vec3f(1e-6)); }\n  else if (vm == 5u) { dir = sphere_dir(r2.xy); }\n  if (vm != 0u && R.spread > 0.0) { dir = normalize(dir + sphere_dir(r3.xy) * R.spread); }\n  p.vel = dir * speed;",
    "file": "lib/engine/particles.js",
    "line": 84,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -3457,6 +3545,7 @@
    "code": "// where it is born (shape 8)\nif (shape == 8u) {\n    // emit where the image is bright: rejection sampling over the texture, eight tries\n    var uv = r.xy; var c = textureSampleLevel({tex}, nearest, uv, 0.0); var ok = false;\n    for (var t = 0u; t < 8u; t++) {\n      uv = rand2(s.xy + vec2u(t * 7919u, k * 104729u + t));\n      c = textureSampleLevel({tex}, nearest, uv, 0.0);\n      if (luma(c.rgb) > R.texThreshold && luma(c.rgb) >= rand1(s.z + t * 31u + k * 17u)) { ok = true; break; }\n    }\n    if (!ok) { p.life = 0.0; }\n    pos = R.texMin + vec3f(uv.x, 1.0 - uv.y, 0.0) * (R.texMax - R.texMin);\n    if (R.texColor > 0.5) { texColor = vec4f(c.rgb, 1.0); }\n  }\n\n// how fast and which way (velocity: none | radial | direction | normal | tangent | random)\nlet vm = u32(R.velocity);\n  let speed = mix(R.speed.x, R.speed.y, r2.z);\n  var dir = vec3f(0.0);\n  if (vm == 1u) { let d = pos - R.center; dir = select(sphere_dir(r2.xy), d / length(d), length(d) > 1e-6); }\n  else if (vm == 2u) { dir = normalize(R.dir); }\n  else if (vm == 3u) { dir = normalize(R.axis); }\n  else if (vm == 4u) { let d = pos - R.center; dir = normalize(cross(normalize(R.axis), d) + vec3f(1e-6)); }\n  else if (vm == 5u) { dir = sphere_dir(r2.xy); }\n  if (vm != 0u && R.spread > 0.0) { dir = normalize(dir + sphere_dir(r3.xy) * R.spread); }\n  p.vel = dir * speed;",
    "file": "lib/engine/particles.js",
    "line": 84,
+   "section": "A",
    "vibes": [
     "type as matter",
     "1-bit & stipple",
@@ -3523,6 +3612,7 @@
    "code": "// where it is born (shape 9)\nelse if (shape == 9u) { let h = r.z * R.radius; pos = R.center + M * vec3f(disc_pt(r.xy) * R.radius2 * h / max(R.radius, 1e-4), h); }\n\n// how fast and which way (velocity: none | radial | direction | normal | tangent | random)\nlet vm = u32(R.velocity);\n  let speed = mix(R.speed.x, R.speed.y, r2.z);\n  var dir = vec3f(0.0);\n  if (vm == 1u) { let d = pos - R.center; dir = select(sphere_dir(r2.xy), d / length(d), length(d) > 1e-6); }\n  else if (vm == 2u) { dir = normalize(R.dir); }\n  else if (vm == 3u) { dir = normalize(R.axis); }\n  else if (vm == 4u) { let d = pos - R.center; dir = normalize(cross(normalize(R.axis), d) + vec3f(1e-6)); }\n  else if (vm == 5u) { dir = sphere_dir(r2.xy); }\n  if (vm != 0u && R.spread > 0.0) { dir = normalize(dir + sphere_dir(r3.xy) * R.spread); }\n  p.vel = dir * speed;",
    "file": "lib/engine/particles.js",
    "line": 84,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -3547,6 +3637,7 @@
    "code": "fn shade(p: Particle, uv: vec2f, depthFade: f32) -> vec4f { let a = smoothstep(1.0, 0.6, length(uv)); return p.color * a * p.aux.w; }",
    "file": "lib/engine/particles.js",
    "line": 72,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -3639,6 +3730,7 @@
    "code": "fn shade(p: Particle, uv: vec2f, depthFade: f32) -> vec4f { let d = length(uv); let a = 1.0 - smoothstep(0.9, 1.0, d); return p.color * a * p.aux.w; }",
    "file": "lib/engine/particles.js",
    "line": 73,
+   "section": "A",
    "vibes": [
     "signal & glitch",
     "1-bit & stipple",
@@ -3693,6 +3785,7 @@
    "code": "fn shade(p: Particle, uv: vec2f, depthFade: f32) -> vec4f { let d2 = dot(uv, uv); let a = exp(-d2 * 4.0) * (1.0 - smoothstep(0.8, 1.0, sqrt(d2))); return p.color * a * p.aux.w; }",
    "file": "lib/engine/particles.js",
    "line": 74,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "colour bloom"
@@ -3718,6 +3811,7 @@
    "code": "fn shade(p: Particle, uv: vec2f, depthFade: f32) -> vec4f { let d = length(uv); let a = smoothstep(0.45, 0.6, d) * (1.0 - smoothstep(0.85, 1.0, d)); return p.color * a * p.aux.w; }",
    "file": "lib/engine/particles.js",
    "line": 75,
+   "section": "A",
    "vibes": [
     "noir line",
     "dust & smoke"
@@ -3743,6 +3837,7 @@
    "code": "fn shade(p: Particle, uv: vec2f, depthFade: f32) -> vec4f { return p.color * p.aux.w; }",
    "file": "lib/engine/particles.js",
    "line": 76,
+   "section": "A",
    "vibes": [
     "pixel craft",
     "signal & glitch"
@@ -3768,6 +3863,7 @@
    "code": "fn shade(p: Particle, uv: vec2f, depthFade: f32) -> vec4f { return p.color * p.aux.w; }",
    "file": "lib/engine/particles.js",
    "line": 77,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "noir line",
@@ -3807,6 +3903,7 @@
    "code": "fn shade(p: Particle, uv: vec2f, depthFade: f32) -> vec4f { let a = smoothstep(1.0, 0.4, length(uv)) * p.color.a; return vec4f(p.color.rgb * p.aux.w * a, a); }",
    "file": "lib/engine/particles.js",
    "line": 80,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -3908,6 +4005,7 @@
    "code": "",
    "file": "lib/engine/strokes.js",
    "line": 248,
+   "section": "A",
    "vibes": [
     "noir line",
     "paper & ink",
@@ -3966,6 +4064,7 @@
    "code": "",
    "file": "lib/engine/strokes.js",
    "line": 253,
+   "section": "A",
    "vibes": [
     "noir line",
     "paper & ink"
@@ -4038,6 +4137,7 @@
    "code": "",
    "file": "lib/engine/strokes.js",
    "line": 264,
+   "section": "A",
    "vibes": [
     "noir line",
     "flat editorial"
@@ -4072,6 +4172,7 @@
    "code": "",
    "file": "lib/engine/strokes.js",
    "line": 272,
+   "section": "A",
    "vibes": [
     "flat editorial",
     "noir line"
@@ -4108,6 +4209,7 @@
    "code": "",
    "file": "lib/engine/strokes.js",
    "line": 281,
+   "section": "A",
    "vibes": [
     "op & warp",
     "noir line"
@@ -4142,6 +4244,7 @@
    "code": "",
    "file": "lib/engine/strokes.js",
    "line": 292,
+   "section": "A",
    "vibes": [
     "noir line",
     "op & warp"
@@ -4179,6 +4282,7 @@
    "code": "",
    "file": "lib/engine/strokes.js",
    "line": 303,
+   "section": "A",
    "vibes": [
     "noir line"
    ],
@@ -4238,6 +4342,7 @@
    "code": "",
    "file": "lib/engine/strokes.js",
    "line": 312,
+   "section": "A",
    "vibes": [
     "paper & ink",
     "noir line"
@@ -4282,6 +4387,7 @@
    "code": "",
    "file": "lib/engine/strokes.js",
    "line": 326,
+   "section": "A",
    "vibes": [
     "op & warp"
    ],
@@ -4321,6 +4427,7 @@
    "code": "",
    "file": "lib/engine/strokes.js",
    "line": 339,
+   "section": "A",
    "vibes": [
     "noir line",
     "op & warp",
@@ -4392,6 +4499,7 @@
    "code": "",
    "file": "lib/engine/strokes.js",
    "line": 353,
+   "section": "A",
    "vibes": [
     "paper & ink",
     "noir line",
@@ -4458,6 +4566,7 @@
    "code": "",
    "file": "lib/engine/strokes.js",
    "line": 382,
+   "section": "A",
    "vibes": [
     "paper & ink",
     "1-bit & stipple",
@@ -4503,6 +4612,7 @@
    "code": "",
    "file": "lib/engine/strokes.js",
    "line": 391,
+   "section": "A",
    "vibes": [
     "paper & ink"
    ],
@@ -4558,6 +4668,7 @@
    "code": "",
    "file": "lib/engine/strokes.js",
    "line": 396,
+   "section": "A",
    "vibes": [
     "paper & ink"
    ],
@@ -4646,6 +4757,7 @@
    "code": "",
    "file": "lib/engine/strokes.js",
    "line": 402,
+   "section": "A",
    "vibes": [
     "paper & ink",
     "type as matter",
@@ -4828,6 +4940,7 @@
    "code": "",
    "file": "lib/engine/strokes.js",
    "line": 409,
+   "section": "A",
    "vibes": [
     "op & warp",
     "1-bit & stipple",
@@ -4869,6 +4982,7 @@
    "code": "",
    "file": "lib/engine/strokes.js",
    "line": 436,
+   "section": "A",
    "vibes": [
     "flat editorial",
     "paper & ink",
@@ -4924,6 +5038,7 @@
    "code": "",
    "file": "lib/engine/strokes.js",
    "line": 446,
+   "section": "A",
    "vibes": [
     "op & warp",
     "noir line"
@@ -4966,6 +5081,7 @@
    "code": "",
    "file": "lib/engine/strokes.js",
    "line": 451,
+   "section": "A",
    "vibes": [
     "paper & ink"
    ],
@@ -5022,6 +5138,7 @@
    "code": "",
    "file": "lib/engine/strokes.js",
    "line": 471,
+   "section": "A",
    "vibes": [
     "paper & ink"
    ],
@@ -5063,6 +5180,7 @@
    "code": "",
    "file": "lib/engine/strokes.js",
    "line": 484,
+   "section": "A",
    "vibes": [
     "noir line"
    ],
@@ -5103,6 +5221,7 @@
    "code": "",
    "file": "lib/engine/strokes.js",
    "line": 502,
+   "section": "A",
    "vibes": [
     "noir line",
     "op & warp"
@@ -5141,6 +5260,7 @@
    "code": "",
    "file": "lib/engine/post.js",
    "line": 49,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "flat editorial",
@@ -5306,6 +5426,7 @@
    "code": "",
    "file": "lib/engine/post.js",
    "line": 69,
+   "section": "A",
    "vibes": [
     "pixel craft",
     "flat editorial"
@@ -5336,6 +5457,7 @@
    "code": "",
    "file": "lib/engine/post.js",
    "line": 73,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "noir line",
@@ -5385,6 +5507,7 @@
    "code": "",
    "file": "lib/engine/post.js",
    "line": 85,
+   "section": "A",
    "vibes": [
     "1-bit & stipple",
     "pixel craft",
@@ -5472,6 +5595,7 @@
    "code": "",
    "file": "lib/engine/post.js",
    "line": 94,
+   "section": "A",
    "vibes": [
     "colour bloom",
     "dust & smoke",
@@ -5609,6 +5733,7 @@
    "code": "",
    "file": "lib/engine/post.js",
    "line": 117,
+   "section": "A",
    "vibes": [
     "colour bloom",
     "dust & smoke",
@@ -5861,6 +5986,7 @@
    "code": "",
    "file": "lib/engine/post.js",
    "line": 137,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "colour bloom",
@@ -6009,6 +6135,7 @@
    "code": "",
    "file": "lib/engine/post.js",
    "line": 180,
+   "section": "A",
    "vibes": [
     "1-bit & stipple",
     "pixel craft",
@@ -6041,6 +6168,7 @@
    "code": "",
    "file": "lib/engine/post.js",
    "line": 198,
+   "section": "A",
    "vibes": [
     "toner & grit",
     "1-bit & stipple"
@@ -6075,6 +6203,7 @@
    "code": "",
    "file": "lib/engine/post.js",
    "line": 217,
+   "section": "A",
    "vibes": [
     "toner & grit"
    ],
@@ -6118,6 +6247,7 @@
    "code": "",
    "file": "lib/engine/post.js",
    "line": 240,
+   "section": "A",
    "vibes": [
     "signal & glitch"
    ],
@@ -6145,6 +6275,7 @@
    "code": "",
    "file": "lib/engine/post.js",
    "line": 264,
+   "section": "A",
    "vibes": [
     "chrome & bevel",
     "colour bloom",
@@ -6198,6 +6329,7 @@
    "code": "",
    "file": "lib/engine/post.js",
    "line": 282,
+   "section": "A",
    "vibes": [
     "op & warp",
     "chrome & bevel",
@@ -6272,6 +6404,7 @@
    "code": "",
    "file": "lib/engine/post.js",
    "line": 382,
+   "section": "A",
    "vibes": [
     "signal & glitch",
     "op & warp",
@@ -6367,6 +6500,7 @@
    "code": "",
    "file": "lib/engine/post.js",
    "line": 411,
+   "section": "A",
    "vibes": [
     "toner & grit",
     "signal & glitch",
@@ -6421,6 +6555,7 @@
    "code": "",
    "file": "lib/engine/post.js",
    "line": 426,
+   "section": "A",
    "vibes": [
     "pixel craft",
     "signal & glitch"
@@ -6449,6 +6584,7 @@
    "code": "",
    "file": "lib/engine/post.js",
    "line": 447,
+   "section": "A",
    "vibes": [
     "noir line",
     "flat editorial",
@@ -6509,6 +6645,7 @@
    "code": "",
    "file": "lib/engine/post.js",
    "line": 462,
+   "section": "A",
    "vibes": [
     "toner & grit",
     "1-bit & stipple",
@@ -6540,6 +6677,7 @@
    "code": "",
    "file": "lib/engine/post.js",
    "line": 476,
+   "section": "A",
    "vibes": [
     "signal & glitch"
    ],
@@ -6570,6 +6708,7 @@
    "code": "",
    "file": "lib/engine/post.js",
    "line": 491,
+   "section": "A",
    "vibes": [
     "signal & glitch"
    ],
@@ -6600,6 +6739,7 @@
    "code": "",
    "file": "lib/engine/post.js",
    "line": 524,
+   "section": "A",
    "vibes": [
     "signal & glitch"
    ],
@@ -6633,6 +6773,7 @@
    "code": "",
    "file": "lib/engine/textsdf.js",
    "line": 696,
+   "section": "A",
    "vibes": [
     "chrome & bevel",
     "dust & smoke"
@@ -6678,6 +6819,7 @@
    "code": "",
    "file": "lib/engine/textsdf.js",
    "line": 745,
+   "section": "A",
    "vibes": [
     "chrome & bevel",
     "pixel craft"
@@ -6743,6 +6885,7 @@
    "code": "",
    "file": "lib/engine/looks.js",
    "line": 31,
+   "section": "A",
    "vibes": [
     "scan & relief",
     "paper & ink",
@@ -6811,6 +6954,7 @@
    "code": "",
    "file": "lib/engine/looks.js",
    "line": 93,
+   "section": "A",
    "vibes": [
     "signal & glitch",
     "scan & relief",
@@ -6892,6 +7036,7 @@
    "code": "",
    "file": "lib/engine/looks.js",
    "line": 207,
+   "section": "A",
    "vibes": [
     "signal & glitch",
     "scan & relief",
@@ -6968,6 +7113,7 @@
    "code": "",
    "file": "lib/engine/looks.js",
    "line": 512,
+   "section": "A",
    "vibes": [
     "op & warp",
     "chrome & bevel"
@@ -7014,6 +7160,7 @@
    "code": "",
    "file": "lib/engine/looks.js",
    "line": 670,
+   "section": "A",
    "vibes": [
     "pixel craft",
     "1-bit & stipple",
@@ -7054,6 +7201,7 @@
    "code": "",
    "file": "lib/engine/warp.js",
    "line": 40,
+   "section": "A",
    "vibes": [
     "type as matter",
     "op & warp"
@@ -7097,6 +7245,7 @@
    "code": "",
    "file": "lib/engine/paper.js",
    "line": 237,
+   "section": "A",
    "vibes": [
     "paper & ink",
     "colour bloom",
@@ -7324,6 +7473,7 @@
    "code": "",
    "file": "lib/engine/print.js",
    "line": 459,
+   "section": "A",
    "vibes": [
     "1-bit & stipple",
     "toner & grit"
@@ -7378,6 +7528,7 @@
    "code": "",
    "file": "lib/engine/print.js",
    "line": 567,
+   "section": "A",
    "vibes": [
     "1-bit & stipple",
     "paper & ink",
@@ -7404,6 +7555,7 @@
    "code": "",
    "file": "lib/engine/print.js",
    "line": 622,
+   "section": "A",
    "vibes": [
     "1-bit & stipple",
     "paper & ink"
@@ -7440,6 +7592,7 @@
    "code": "",
    "file": "lib/engine/print.js",
    "line": 672,
+   "section": "A",
    "vibes": [
     "toner & grit"
    ],
@@ -7464,6 +7617,7 @@
    "code": "",
    "file": "lib/engine/print.js",
    "line": 744,
+   "section": "A",
    "vibes": [
     "toner & grit",
     "op & warp",
@@ -7542,6 +7696,7 @@
    "code": "",
    "file": "lib/engine/print.js",
    "line": 1042,
+   "section": "A",
    "vibes": [
     "toner & grit"
    ],
@@ -7616,6 +7771,7 @@
    "code": "",
    "file": "lib/engine/print.js",
    "line": 1068,
+   "section": "A",
    "vibes": [
     "toner & grit"
    ],
@@ -7649,6 +7805,7 @@
    "file": "lib/engine/fields.js",
    "line": 70,
    "op": true,
+   "section": "A",
    "vibes": [
     "colour bloom",
     "dust & smoke"
@@ -7684,6 +7841,7 @@
    "file": "lib/engine/fields.js",
    "line": 104,
    "op": true,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "colour bloom"
@@ -7713,6 +7871,7 @@
    "file": "lib/engine/fields.js",
    "line": 139,
    "op": true,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -7742,6 +7901,7 @@
    "file": "lib/engine/fields.js",
    "line": 157,
    "op": true,
+   "section": "A",
    "vibes": [
     "colour bloom",
     "scan & relief"
@@ -7772,6 +7932,7 @@
    "file": "lib/engine/fields.js",
    "line": 160,
    "op": true,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "colour bloom"
@@ -7802,6 +7963,7 @@
    "file": "lib/engine/fields.js",
    "line": 163,
    "op": true,
+   "section": "A",
    "vibes": [
     "colour bloom"
    ],
@@ -7830,6 +7992,7 @@
    "file": "lib/engine/fields.js",
    "line": 172,
    "op": true,
+   "section": "A",
    "vibes": [
     "colour bloom",
     "dust & smoke"
@@ -7865,6 +8028,7 @@
    "file": "lib/engine/fields.js",
    "line": 222,
    "op": true,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "signal & glitch",
@@ -7896,6 +8060,7 @@
    "file": "lib/engine/fields.js",
    "line": 230,
    "op": true,
+   "section": "A",
    "vibes": [
     "colour bloom",
     "dust & smoke"
@@ -7922,6 +8087,7 @@
    "file": "lib/engine/fields.js",
    "line": 606,
    "systemType": true,
+   "section": "A",
    "vibes": [
     "dust & smoke"
    ],
@@ -7970,6 +8136,7 @@
    "file": "lib/engine/fields.js",
    "line": 248,
    "systemType": true,
+   "section": "A",
    "vibes": [
     "colour bloom",
     "dust & smoke"
@@ -8002,6 +8169,7 @@
    "file": "lib/engine/fields.js",
    "line": 399,
    "systemType": true,
+   "section": "A",
    "vibes": [
     "op & warp",
     "1-bit & stipple",
@@ -8029,6 +8197,7 @@
    "file": "lib/engine/fields.js",
    "line": 498,
    "systemType": true,
+   "section": "A",
    "vibes": [
     "pixel craft",
     "1-bit & stipple",
@@ -8061,6 +8230,7 @@
    "code": "",
    "file": "lib/engine/document.js",
    "line": 165,
+   "section": "A",
    "vibes": [
     "dust & smoke",
     "type as matter",
@@ -8261,6 +8431,7 @@
    "code": "",
    "file": "lib/engine/document.js",
    "line": 61,
+   "section": "A",
    "vibes": [
     "colour bloom",
     "1-bit & stipple",
@@ -8512,6 +8683,7 @@
    "code": "",
    "file": "lib/engine/document.js",
    "line": 62,
+   "section": "A",
    "vibes": [
     "noir line",
     "paper & ink",
@@ -8757,6 +8929,7 @@
    "code": "",
    "file": "lib/engine/document.js",
    "line": 63,
+   "section": "A",
    "vibes": [
     "toner & grit",
     "scan & relief",
@@ -8879,6 +9052,7 @@
    "code": "",
    "file": "lib/engine/document.js",
    "line": 64,
+   "section": "A",
    "vibes": [
     "flat editorial",
     "type as matter",
@@ -9118,6 +9292,7 @@
    "code": "",
    "file": "lib/engine/document.js",
    "line": 65,
+   "section": "A",
    "vibes": [
     "chrome & bevel",
     "type as matter",
@@ -9218,6 +9393,7 @@
    "code": "",
    "file": "lib/engine/document.js",
    "line": 66,
+   "section": "A",
    "vibes": [
     "1-bit & stipple",
     "toner & grit",
@@ -9362,6 +9538,7 @@
    "code": "",
    "file": "lib/engine/document.js",
    "line": 67,
+   "section": "A",
    "vibes": [
     "flat editorial",
     "colour bloom",
@@ -9611,6 +9788,7 @@
    "code": "",
    "file": "lib/engine/document.js",
    "line": 68,
+   "section": "A",
    "vibes": [
     "pixel craft",
     "1-bit & stipple",
@@ -9697,6 +9875,7 @@
    "code": "",
    "file": "lib/engine/document.js",
    "line": 69,
+   "section": "A",
    "vibes": [
     "op & warp",
     "chrome & bevel"
@@ -9735,6 +9914,7 @@
    "code": "",
    "file": "lib/engine/document.js",
    "line": 70,
+   "section": "A",
    "vibes": [
     "1-bit & stipple",
     "toner & grit"
@@ -9778,6 +9958,7 @@
    "code": "",
    "file": "lib/engine/patterns.js",
    "line": 21,
+   "section": "A",
    "vibes": [
     "1-bit & stipple",
     "toner & grit"
@@ -9803,6 +9984,7 @@
    "code": "",
    "file": "lib/engine/patterns.js",
    "line": 22,
+   "section": "A",
    "vibes": [
     "1-bit & stipple",
     "pixel craft"
@@ -9828,6 +10010,7 @@
    "code": "",
    "file": "lib/engine/patterns.js",
    "line": 23,
+   "section": "A",
    "vibes": [
     "1-bit & stipple"
    ],
@@ -9852,6 +10035,7 @@
    "code": "",
    "file": "lib/engine/patterns.js",
    "line": 24,
+   "section": "A",
    "vibes": [
     "1-bit & stipple",
     "pixel craft"
@@ -9877,6 +10061,7 @@
    "code": "",
    "file": "lib/engine/patterns.js",
    "line": 25,
+   "section": "A",
    "vibes": [
     "1-bit & stipple",
     "pixel craft",
@@ -9903,6 +10088,7 @@
    "code": "",
    "file": "lib/engine/patterns.js",
    "line": 26,
+   "section": "A",
    "vibes": [
     "1-bit & stipple",
     "pixel craft"
@@ -9928,6 +10114,7 @@
    "code": "",
    "file": "lib/engine/patterns.js",
    "line": 27,
+   "section": "A",
    "vibes": [
     "1-bit & stipple",
     "toner & grit"
@@ -9953,6 +10140,7 @@
    "code": "",
    "file": "lib/engine/patterns.js",
    "line": 28,
+   "section": "A",
    "vibes": [
     "1-bit & stipple",
     "toner & grit"
@@ -9991,6 +10179,7 @@
    "code": "",
    "file": "lib/engine/patterns.js",
    "line": 29,
+   "section": "A",
    "vibes": [
     "1-bit & stipple"
    ],
@@ -10015,6 +10204,7 @@
    "code": "",
    "file": "lib/engine/patterns.js",
    "line": 30,
+   "section": "A",
    "vibes": [
     "1-bit & stipple"
    ],
@@ -10039,6 +10229,7 @@
    "code": "",
    "file": "lib/engine/patterns.js",
    "line": 31,
+   "section": "A",
    "vibes": [
     "1-bit & stipple",
     "paper & ink"
@@ -10064,6 +10255,7 @@
    "code": "",
    "file": "lib/engine/patterns.js",
    "line": 32,
+   "section": "A",
    "vibes": [
     "1-bit & stipple",
     "pixel craft"
@@ -10089,6 +10281,7 @@
    "code": "",
    "file": "lib/engine/patterns.js",
    "line": 33,
+   "section": "A",
    "vibes": [
     "1-bit & stipple",
     "toner & grit"
@@ -10114,6 +10307,7 @@
    "code": "",
    "file": "lib/engine/patterns.js",
    "line": 34,
+   "section": "A",
    "vibes": [
     "1-bit & stipple"
    ],
@@ -10138,6 +10332,7 @@
    "code": "",
    "file": "lib/engine/patterns.js",
    "line": 35,
+   "section": "A",
    "vibes": [
     "1-bit & stipple",
     "toner & grit"
@@ -10163,6 +10358,7 @@
    "code": "",
    "file": "lib/engine/patterns.js",
    "line": 36,
+   "section": "A",
    "vibes": [
     "1-bit & stipple",
     "chrome & bevel"
@@ -10188,6 +10384,7 @@
    "code": "",
    "file": "lib/engine/patterns.js",
    "line": 37,
+   "section": "A",
    "vibes": [
     "1-bit & stipple"
    ],
@@ -10211,6 +10408,8 @@
     "colour bloom"
    ],
    "family": "chroma-field",
+   "section": "A",
+   "project": null,
    "reference": "arena-2122734",
    "score": 0.846,
    "region": 0.505,
@@ -10247,6 +10446,8 @@
     "colour bloom"
    ],
    "family": "chroma-field",
+   "section": "A",
+   "project": null,
    "reference": "arena-2122734",
    "score": 0.923,
    "region": 0.726,
@@ -10283,6 +10484,8 @@
     "paper & ink"
    ],
    "family": "chroma-field",
+   "section": "A",
+   "project": null,
    "reference": "arena-2122734",
    "score": 0.967,
    "region": 0.91,
@@ -10318,6 +10521,8 @@
     "colour bloom"
    ],
    "family": "chroma-field",
+   "section": "A",
+   "project": null,
    "reference": "arena-4000934",
    "score": 0.916,
    "region": 0.861,
@@ -10357,6 +10562,8 @@
     "flat editorial"
    ],
    "family": "chroma-field",
+   "section": "A",
+   "project": null,
    "reference": "arena-47743789",
    "score": 0.898,
    "region": 0.807,
@@ -10396,6 +10603,8 @@
     "pixel craft"
    ],
    "family": "chrome-logo",
+   "section": "A",
+   "project": null,
    "reference": "arena-32412129",
    "score": 0.902,
    "region": 0.864,
@@ -10436,6 +10645,8 @@
     "pixel craft"
    ],
    "family": "chrome-logo",
+   "section": "A",
+   "project": null,
    "reference": "arena-32412096",
    "score": 0.688,
    "region": 0.079,
@@ -10475,6 +10686,8 @@
     "pixel craft"
    ],
    "family": "chrome-logo",
+   "section": "A",
+   "project": null,
    "reference": "arena-32412084",
    "score": 0.904,
    "region": 0.671,
@@ -10512,6 +10725,8 @@
     "chrome & bevel"
    ],
    "family": "chrome-logo",
+   "section": "A",
+   "project": null,
    "reference": "arena-32412052",
    "score": 0.858,
    "region": 0.561,
@@ -10552,6 +10767,8 @@
     "chrome & bevel"
    ],
    "family": "chrome-logo",
+   "section": "A",
+   "project": null,
    "reference": "arena-32412052",
    "score": 0.848,
    "region": 0.521,
@@ -10591,6 +10808,8 @@
     "pixel craft"
    ],
    "family": "chrome-logo",
+   "section": "A",
+   "project": null,
    "reference": "arena-32412053",
    "score": 0.942,
    "region": 0.945,
@@ -10628,6 +10847,8 @@
     "pixel craft"
    ],
    "family": "chrome-logo",
+   "section": "A",
+   "project": null,
    "reference": "arena-32412198",
    "score": 0.981,
    "region": 0.998,
@@ -10670,6 +10891,8 @@
     "type as matter"
    ],
    "family": "chrome-logo",
+   "section": "A",
+   "project": null,
    "reference": "arena-32412179",
    "score": 1,
    "region": null,
@@ -10707,6 +10930,8 @@
     "pixel craft"
    ],
    "family": "chrome-logo",
+   "section": "A",
+   "project": null,
    "reference": "arena-32412051",
    "score": 0.861,
    "region": 0.782,
@@ -10744,6 +10969,8 @@
     "1-bit & stipple"
    ],
    "family": "dither-1bit",
+   "section": "A",
+   "project": null,
    "reference": "arena-14871647",
    "score": 0.936,
    "region": 0.901,
@@ -10781,6 +11008,8 @@
     "paper & ink"
    ],
    "family": "dither-1bit",
+   "section": "A",
+   "project": null,
    "reference": "arena-2034792",
    "score": 0.981,
    "region": 0.942,
@@ -10816,6 +11045,8 @@
     "1-bit & stipple"
    ],
    "family": "dither-1bit",
+   "section": "A",
+   "project": null,
    "reference": "arena-14871647",
    "score": 0.865,
    "region": 0.696,
@@ -10854,6 +11085,8 @@
     "1-bit & stipple"
    ],
    "family": "dither-1bit",
+   "section": "A",
+   "project": null,
    "reference": "arena-3284909",
    "score": null,
    "region": null,
@@ -10890,6 +11123,8 @@
     "1-bit & stipple"
    ],
    "family": "dither-1bit",
+   "section": "A",
+   "project": null,
    "reference": "arena-205264",
    "score": 0.892,
    "region": 0.716,
@@ -10926,6 +11161,8 @@
     "flat editorial"
    ],
    "family": "dither-1bit",
+   "section": "A",
+   "project": null,
    "reference": "arena-1160619",
    "score": 0.942,
    "region": 0.814,
@@ -10963,6 +11200,8 @@
     "1-bit & stipple"
    ],
    "family": "dither-1bit",
+   "section": "A",
+   "project": null,
    "reference": "arena-5152581",
    "score": 0.849,
    "region": 0.524,
@@ -10999,6 +11238,8 @@
     "1-bit & stipple"
    ],
    "family": "dither-1bit",
+   "section": "A",
+   "project": null,
    "reference": "arena-5152581",
    "score": 0.868,
    "region": 0.538,
@@ -11034,6 +11275,8 @@
     "1-bit & stipple"
    ],
    "family": "dither-1bit",
+   "section": "A",
+   "project": null,
    "reference": "arena-5966399",
    "score": 0.977,
    "region": 0.931,
@@ -11069,6 +11312,8 @@
     "1-bit & stipple"
    ],
    "family": "dither-1bit",
+   "section": "A",
+   "project": null,
    "reference": "arena-250298",
    "score": 0.982,
    "region": 0.968,
@@ -11105,6 +11350,8 @@
     "colour bloom"
    ],
    "family": "dither-1bit",
+   "section": "A",
+   "project": null,
    "reference": "arena-5152579",
    "score": 0.907,
    "region": 0.817,
@@ -11141,6 +11388,8 @@
     "flat editorial"
    ],
    "family": "editorial-poster",
+   "section": "A",
+   "project": null,
    "reference": "arena-174106",
    "score": 0.989,
    "region": 0.993,
@@ -11179,6 +11428,8 @@
     "flat editorial"
    ],
    "family": "editorial-poster",
+   "section": "A",
+   "project": null,
    "reference": "arena-179934",
    "score": 0.922,
    "region": 0.804,
@@ -11219,6 +11470,8 @@
     "flat editorial"
    ],
    "family": "editorial-poster",
+   "section": "A",
+   "project": null,
    "reference": "arena-179933",
    "score": 0.939,
    "region": 0.775,
@@ -11255,6 +11508,8 @@
     "dust & smoke"
    ],
    "family": "fields",
+   "section": "A",
+   "project": null,
    "reference": null,
    "score": null,
    "region": null,
@@ -11298,6 +11553,8 @@
     "op & warp"
    ],
    "family": "fourth-wall",
+   "section": "A",
+   "project": null,
    "reference": "arena-2886122",
    "score": 0.786,
    "region": 0.463,
@@ -11334,6 +11591,8 @@
     "op & warp"
    ],
    "family": "fourth-wall",
+   "section": "A",
+   "project": null,
    "reference": "arena-2886122",
    "score": 0.833,
    "region": 0.461,
@@ -11374,6 +11633,8 @@
     "flat editorial"
    ],
    "family": "fourth-wall",
+   "section": "A",
+   "project": null,
    "reference": "arena-35125526",
    "score": 0.786,
    "region": 0.139,
@@ -11413,6 +11674,8 @@
     "noir line"
    ],
    "family": "fourth-wall",
+   "section": "A",
+   "project": null,
    "reference": "arena-549724",
    "score": 0.851,
    "region": 0.907,
@@ -11450,6 +11713,8 @@
     "op & warp"
    ],
    "family": "fourth-wall",
+   "section": "A",
+   "project": null,
    "reference": "arena-859600",
    "score": 0.787,
    "region": 0.482,
@@ -11488,6 +11753,8 @@
     "op & warp"
    ],
    "family": "glitch-signal",
+   "section": "A",
+   "project": null,
    "reference": "arena-999878",
    "score": 0.693,
    "region": 0,
@@ -11526,6 +11793,8 @@
     "colour bloom"
    ],
    "family": "glitch-signal",
+   "section": "A",
+   "project": null,
    "reference": "arena-3900170",
    "score": 0.866,
    "region": 0.771,
@@ -11564,6 +11833,8 @@
     "1-bit & stipple"
    ],
    "family": "glitch-signal",
+   "section": "A",
+   "project": null,
    "reference": "arena-1513761",
    "score": 0.863,
    "region": 0.804,
@@ -11602,6 +11873,8 @@
     "signal & glitch"
    ],
    "family": "glitch-signal",
+   "section": "A",
+   "project": null,
    "reference": "arena-263741",
    "score": 0.757,
    "region": 0.331,
@@ -11643,6 +11916,8 @@
     "signal & glitch"
    ],
    "family": "glitch-signal",
+   "section": "A",
+   "project": null,
    "reference": "arena-263741",
    "score": 0.784,
    "region": 0.309,
@@ -11687,6 +11962,8 @@
     "op & warp"
    ],
    "family": "glitch-signal",
+   "section": "A",
+   "project": null,
    "reference": "arena-6319988",
    "score": 0.729,
    "region": 0.455,
@@ -11728,6 +12005,8 @@
     "noir line"
    ],
    "family": "line-geometry",
+   "section": "A",
+   "project": null,
    "reference": "arena-474341",
    "score": 0.967,
    "region": 0.935,
@@ -11766,6 +12045,8 @@
     "noir line"
    ],
    "family": "line-geometry",
+   "section": "A",
+   "project": null,
    "reference": "arena-841677",
    "score": 0.956,
    "region": 0.952,
@@ -11803,6 +12084,8 @@
     "noir line"
    ],
    "family": "line-geometry",
+   "section": "A",
+   "project": null,
    "reference": "arena-841677",
    "score": 0.983,
    "region": 0.962,
@@ -11840,6 +12123,8 @@
     "op & warp"
    ],
    "family": "line-geometry",
+   "section": "A",
+   "project": null,
    "reference": "arena-2185654",
    "score": 0.916,
    "region": 0.808,
@@ -11876,6 +12161,8 @@
     "scan & relief"
    ],
    "family": "particle-matter",
+   "section": "A",
+   "project": null,
    "reference": "arena-1965622",
    "score": 0.686,
    "region": 0.181,
@@ -11912,6 +12199,8 @@
     "dust & smoke"
    ],
    "family": "particle-matter",
+   "section": "A",
+   "project": null,
    "reference": "arena-12646541",
    "score": 0.737,
    "region": 0.173,
@@ -11951,6 +12240,8 @@
     "dust & smoke"
    ],
    "family": "particle-matter",
+   "section": "A",
+   "project": null,
    "reference": "arena-13917008",
    "score": 0.747,
    "region": 0.396,
@@ -11994,6 +12285,8 @@
     "dust & smoke"
    ],
    "family": "particle-matter",
+   "section": "A",
+   "project": null,
    "reference": "arena-19237636",
    "score": 0.793,
    "region": 0.435,
@@ -12042,6 +12335,8 @@
     "dust & smoke"
    ],
    "family": "particle-matter",
+   "section": "A",
+   "project": null,
    "reference": "arena-27848686",
    "score": 0.681,
    "region": 0,
@@ -12081,6 +12376,8 @@
     "dust & smoke"
    ],
    "family": "particle-matter",
+   "section": "A",
+   "project": null,
    "reference": "arena-27848686",
    "score": 0.715,
    "region": 0.213,
@@ -12124,6 +12421,8 @@
     "dust & smoke"
    ],
    "family": "particle-matter",
+   "section": "A",
+   "project": null,
    "reference": "arena-27848686",
    "score": 0.771,
    "region": 0.426,
@@ -12168,6 +12467,8 @@
     "dust & smoke"
    ],
    "family": "particle-matter",
+   "section": "A",
+   "project": null,
    "reference": "arena-27848686",
    "score": 0.698,
    "region": 0,
@@ -12212,6 +12513,8 @@
     "dust & smoke"
    ],
    "family": "particle-matter",
+   "section": "A",
+   "project": null,
    "reference": "arena-13419164",
    "score": 0.891,
    "region": 0.568,
@@ -12258,6 +12561,8 @@
     "colour bloom"
    ],
    "family": "particle-matter",
+   "section": "A",
+   "project": null,
    "reference": "arena-14255254",
    "score": 0.89,
    "region": 0.73,
@@ -12300,6 +12605,8 @@
     "dust & smoke"
    ],
    "family": "particles",
+   "section": "A",
+   "project": null,
    "reference": null,
    "score": null,
    "region": null,
@@ -12344,6 +12651,8 @@
     "pixel craft"
    ],
    "family": "pixel-1bit",
+   "section": "A",
+   "project": null,
    "reference": "arena-4351144",
    "score": 1,
    "region": 1,
@@ -12380,6 +12689,8 @@
     "pixel craft"
    ],
    "family": "pixel-1bit",
+   "section": "A",
+   "project": null,
    "reference": "arena-4351144",
    "score": 1,
    "region": 1,
@@ -12416,6 +12727,8 @@
     "1-bit & stipple"
    ],
    "family": "pixel-1bit",
+   "section": "A",
+   "project": null,
    "reference": "arena-4351174",
    "score": 0.983,
    "region": 0.965,
@@ -12452,6 +12765,8 @@
     "noir line"
    ],
    "family": "score-diagram",
+   "section": "A",
+   "project": null,
    "reference": "arena-50121193",
    "score": 0.99,
    "region": 0.989,
@@ -12489,6 +12804,8 @@
     "paper & ink"
    ],
    "family": "score-diagram",
+   "section": "A",
+   "project": null,
    "reference": "arena-1205215",
    "score": 0.938,
    "region": 0.793,
@@ -12530,6 +12847,8 @@
     "flat editorial"
    ],
    "family": "score-diagram",
+   "section": "A",
+   "project": null,
    "reference": "arena-2601514",
    "score": 0.889,
    "region": 0.772,
@@ -12571,6 +12890,8 @@
     "flat editorial"
    ],
    "family": "score-diagram",
+   "section": "A",
+   "project": null,
    "reference": "arena-25070182",
    "score": 0.996,
    "region": 0.992,
@@ -12607,6 +12928,8 @@
     "paper & ink"
    ],
    "family": "score-diagram",
+   "section": "A",
+   "project": null,
    "reference": "arena-195587",
    "score": 0.913,
    "region": 0.8,
@@ -12648,6 +12971,8 @@
     "paper & ink"
    ],
    "family": "score-diagram",
+   "section": "A",
+   "project": null,
    "reference": "arena-195587",
    "score": 0.891,
    "region": 0.791,
@@ -12687,6 +13012,8 @@
     "paper & ink"
    ],
    "family": "score-diagram",
+   "section": "A",
+   "project": null,
    "reference": "arena-195587",
    "score": 0.913,
    "region": 0.793,
@@ -12729,6 +13056,8 @@
     "paper & ink"
    ],
    "family": "score-diagram",
+   "section": "A",
+   "project": null,
    "reference": "arena-1205181",
    "score": 0.958,
    "region": 0.973,
@@ -12769,6 +13098,8 @@
     "paper & ink"
    ],
    "family": "score-diagram",
+   "section": "A",
+   "project": null,
    "reference": "arena-670775",
    "score": 0.944,
    "region": 0.882,
@@ -12806,6 +13137,8 @@
     "paper & ink"
    ],
    "family": "score-diagram",
+   "section": "A",
+   "project": null,
    "reference": "arena-670775",
    "score": 0.915,
    "region": 0.889,
@@ -12843,6 +13176,8 @@
     "paper & ink"
    ],
    "family": "score-diagram",
+   "section": "A",
+   "project": null,
    "reference": "arena-670775",
    "score": 0.918,
    "region": 0.888,
@@ -12880,6 +13215,8 @@
     "paper & ink"
    ],
    "family": "score-diagram",
+   "section": "A",
+   "project": null,
    "reference": "arena-195585",
    "score": 0.84,
    "region": 0.796,
@@ -12919,6 +13256,8 @@
     "paper & ink"
    ],
    "family": "score-diagram",
+   "section": "A",
+   "project": null,
    "reference": "arena-1548651",
    "score": 0.949,
    "region": 0.923,
@@ -12957,6 +13296,8 @@
     "noir line"
    ],
    "family": "score-diagram",
+   "section": "A",
+   "project": null,
    "reference": "arena-25014376",
    "score": 0.991,
    "region": 0.992,
@@ -12994,6 +13335,8 @@
     "paper & ink"
    ],
    "family": "score-diagram",
+   "section": "A",
+   "project": null,
    "reference": "arena-2226792",
    "score": 0.932,
    "region": 0.896,
@@ -13031,6 +13374,8 @@
     "noir line"
    ],
    "family": "score-diagram",
+   "section": "A",
+   "project": null,
    "reference": "arena-28239883",
    "score": 0.994,
    "region": 0.993,
@@ -13068,6 +13413,8 @@
     "noir line"
    ],
    "family": "type-ascii",
+   "section": "A",
+   "project": null,
    "reference": "arena-10025454",
    "score": 0.917,
    "region": 0.828,
@@ -13104,6 +13451,8 @@
     "1-bit & stipple"
    ],
    "family": "type-ascii",
+   "section": "A",
+   "project": null,
    "reference": "arena-1515156",
    "score": 0.938,
    "region": 0.944,
@@ -13142,6 +13491,8 @@
     "type as matter"
    ],
    "family": "type-ascii",
+   "section": "A",
+   "project": null,
    "reference": "arena-9601242",
    "score": 0.828,
    "region": 0.446,
@@ -13181,6 +13532,8 @@
     "paper & ink"
    ],
    "family": "type-ascii",
+   "section": "A",
+   "project": null,
    "reference": "arena-1092219",
    "score": 0.857,
    "region": 0.863,
@@ -13221,6 +13574,8 @@
     "flat editorial"
    ],
    "family": "type-ascii",
+   "section": "A",
+   "project": null,
    "reference": "arena-11579709",
    "score": 0.976,
    "region": 0.992,
@@ -13258,6 +13613,8 @@
     "type as matter"
    ],
    "family": "type-ascii",
+   "section": "A",
+   "project": null,
    "reference": "arena-9601242",
    "score": 0.829,
    "region": 0.449,
@@ -13296,6 +13653,8 @@
     "flat editorial"
    ],
    "family": "xerox-print",
+   "section": "A",
+   "project": null,
    "reference": "arena-1240484",
    "score": 0.924,
    "region": 0.938,
@@ -13338,6 +13697,8 @@
     "flat editorial"
    ],
    "family": "xerox-print",
+   "section": "A",
+   "project": null,
    "reference": "arena-1240485",
    "score": 0.939,
    "region": 0.872,
@@ -13379,6 +13740,8 @@
     "scan & relief"
    ],
    "family": "xerox-print",
+   "section": "A",
+   "project": null,
    "reference": "arena-34106289",
    "score": 0.868,
    "region": 0.761,
@@ -13418,6 +13781,8 @@
     "op & warp"
    ],
    "family": "xerox-print",
+   "section": "A",
+   "project": null,
    "reference": "arena-5339068",
    "score": 0.748,
    "region": 0.72,
@@ -13456,6 +13821,8 @@
     "toner & grit"
    ],
    "family": "xerox-print",
+   "section": "A",
+   "project": null,
    "reference": "arena-25926722",
    "score": 0.806,
    "region": 0.553,
@@ -13498,6 +13865,8 @@
     "colour bloom"
    ],
    "family": "xerox-print",
+   "section": "A",
+   "project": null,
    "reference": "arena-5328999",
    "score": 0.944,
    "region": 0.903,
@@ -13536,6 +13905,8 @@
     "toner & grit"
    ],
    "family": "xerox-print",
+   "section": "A",
+   "project": null,
    "reference": "arena-1868947",
    "score": 0.648,
    "region": 0,
@@ -13574,6 +13945,8 @@
     "toner & grit"
    ],
    "family": "xerox-print",
+   "section": "A",
+   "project": null,
    "reference": "arena-1868947",
    "score": 0.58,
    "region": 0.021,
@@ -13614,6 +13987,8 @@
     "toner & grit"
    ],
    "family": "xerox-print",
+   "section": "A",
+   "project": null,
    "reference": "arena-3923764",
    "score": 0.89,
    "region": 0.696,
@@ -13660,6 +14035,8 @@
     "flat editorial"
    ],
    "family": "zine-flyer",
+   "section": "A",
+   "project": null,
    "reference": "arena-1489014",
    "score": 0.947,
    "region": 0.876,
@@ -13703,6 +14080,8 @@
     "toner & grit"
    ],
    "family": "zine-flyer",
+   "section": "A",
+   "project": null,
    "reference": "arena-4083612",
    "score": 0.711,
    "region": 0,
@@ -13746,6 +14125,8 @@
    "since": "2026-11-09",
    "status": "reviewed",
    "for": "arena-5328999",
+   "section": "A",
+   "project": null,
    "params": {
     "grain": 1,
     "cell": 1.2,
@@ -13822,6 +14203,8 @@
    "since": "2026-11-09",
    "status": "reviewed",
    "for": "arena-4351174",
+   "section": "A",
+   "project": null,
    "params": {
     "scale": [
      2.734177,
@@ -13911,6 +14294,8 @@
    "since": "2026-11-09",
    "status": "reviewed",
    "for": "arena-32412198",
+   "section": "A",
+   "project": null,
    "params": {},
    "seeAlso": [],
    "defines": {
@@ -14009,6 +14394,8 @@
    "since": "2026-11-09",
    "status": "reviewed",
    "for": "arena-4000934",
+   "section": "A",
+   "project": null,
    "params": {
     "amount": 0.03,
     "mono": 0.84,
@@ -14124,6 +14511,8 @@
    "since": "2026-11-09",
    "status": "reviewed",
    "for": "arena-25926722",
+   "section": "A",
+   "project": null,
    "params": {},
    "seeAlso": [],
    "defines": {
@@ -14178,6 +14567,8 @@
    "since": "2026-11-09",
    "status": "reviewed",
    "for": "arena-179934",
+   "section": "A",
+   "project": null,
    "params": {
     "skew": [
      0,
@@ -14245,6 +14636,8 @@
    "since": "2026-11-08",
    "status": "reviewed",
    "for": "arena-5152579",
+   "section": "A",
+   "project": null,
    "params": {},
    "seeAlso": [],
    "defines": {
@@ -14300,6 +14693,8 @@
    "since": "2026-11-07",
    "status": "reviewed",
    "for": "arena-1417254",
+   "section": "A",
+   "project": null,
    "params": {},
    "seeAlso": [],
    "defines": {
@@ -14348,6 +14743,8 @@
    "since": "2026-11-09",
    "status": "reviewed",
    "for": "arena-12646541",
+   "section": "A",
+   "project": null,
    "params": {},
    "seeAlso": [],
    "defines": {
@@ -14403,6 +14800,8 @@
    "since": "2026-11-09",
    "status": "reviewed",
    "for": "arena-13419164",
+   "section": "A",
+   "project": null,
    "params": {},
    "seeAlso": [],
    "defines": {
@@ -14459,6 +14858,8 @@
    "since": "2026-11-09",
    "status": "reviewed",
    "for": "arena-5630819",
+   "section": "A",
+   "project": null,
    "params": {},
    "seeAlso": [],
    "defines": {
@@ -14507,6 +14908,8 @@
    "since": "2026-11-07",
    "status": "reviewed",
    "for": "arena-27848686",
+   "section": "A",
+   "project": null,
    "params": {},
    "seeAlso": [],
    "defines": {
@@ -14562,6 +14965,8 @@
    "since": "2026-11-07",
    "status": "reviewed",
    "for": null,
+   "section": "A",
+   "project": null,
    "params": {
     "dir": "the push direction (unit vector; the sway happens along it)",
     "along": "the axis the wave travels along (position dotted with it sets the phase)",
@@ -14615,6 +15020,8 @@
    "since": "2026-11-07",
    "status": "reviewed",
    "for": "arena-13917008",
+   "section": "A",
+   "project": null,
    "params": {},
    "seeAlso": [],
    "defines": {
@@ -14672,6 +15079,8 @@
    "since": "2026-11-09",
    "status": "reviewed",
    "for": "arena-10025454",
+   "section": "A",
+   "project": null,
    "params": {},
    "seeAlso": [],
    "defines": {
@@ -14739,6 +15148,8 @@
    "since": "2026-11-09",
    "status": "reviewed",
    "for": "arena-1965622",
+   "section": "A",
+   "project": null,
    "params": {},
    "seeAlso": [],
    "defines": {
@@ -14804,6 +15215,8 @@
    "since": "2026-11-08",
    "status": "reviewed",
    "for": "arena-9600294",
+   "section": "A",
+   "project": null,
    "params": {},
    "seeAlso": [],
    "defines": {
@@ -14851,6 +15264,8 @@
    "since": "2026-11-08",
    "status": "reviewed",
    "for": "arena-35125526",
+   "section": "A",
+   "project": null,
    "params": {},
    "seeAlso": [],
    "defines": {
@@ -14906,6 +15321,8 @@
    "since": "2026-11-09",
    "status": "reviewed",
    "for": "arena-549724",
+   "section": "A",
+   "project": null,
    "params": {},
    "seeAlso": [],
    "defines": {

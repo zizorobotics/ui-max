@@ -1,0 +1,33 @@
+{
+  "id": "arena-12122064",
+  "section": "B",
+  "bot": 10,
+  "channel": "vectorheart-eqxlv27j7xo",
+  "family": "vector-y2k",
+  "family_new": null,
+  "vibe": ["vector flash"],
+  "vibe_new": null,
+  "a_vibe": null,
+  "kind": "embed",
+  "what": "a poster frame of 2Advanced's '25 Milligrams': a dark green angular monolith with a finned grille against an olive field of white light beams, with faint 'ANXIETY' caps and a line of small text",
+  "layout": "16:9 letterboxed in a 480 x 360 poster, one olive-green hue: white beams stream outward from a vanishing point behind the centre to both side edges (six to eight wedges of different widths, brightest at the edges, fading inward); a dark green faceted monolith rises from the bottom centre (x 120-330) to the top edge, a stack of pale horizontal fins on its upper face; 'ANXIETY' in large thin pale caps at the left middle (cap ~18 px, half transparent) with a 3 px caps line under it running right; a faint circle outline at the right edge and a small framed tag at the lower right",
+  "elements": ["diagonal", "label", "box", "rule"],
+  "screen": ["clean-render", "blur", "jpeg"],
+  "people": false,
+  "process": "a 3D-rendered monolith flat-shaded in two greens, composited over an animated burst of light beams and faded type, all graded to one olive hue",
+  "systems": ["strokes rays or shape rays (the beams from a measured convergence point, feathered toward the centre)", "shape (the monolith as polygons with linear gradients, the fins as a box repeat)", "glyphs ('ANXIETY' in Bahnschrift Light caps at reduced opacity, the 3 px line as a stand-in)", "grade to one hue, post blur ~0.4"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "low",
+  "missing": [
+    { "need": "the video itself: only the poster frame is stored", "tag": "preview-only", "kind": "tool",
+      "smallest_addition": "sample the embed's video into frames/", "points": 0 }
+  ],
+  "blocker": "a soft video poster: edges and beam falloffs are guessed",
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": false,
+  "notes": "The trace's convergence on a sharp frame would give the beams' origin and spans; on this soft poster read it by eye. Build in grey and grade to olive once."
+}

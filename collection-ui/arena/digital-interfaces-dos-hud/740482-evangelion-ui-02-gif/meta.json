@@ -1,0 +1,77 @@
+{
+  "id": "arena-740482",
+  "source": "arena",
+  "kind": "gif",
+  "title": "EVANGELION-UI_02.gif",
+  "description": "",
+  "author": "Figs Lab",
+  "url": "https://www.are.na/block/740482",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "digital-interfaces-dos-hud",
+    "terminal-mqtka2okzma",
+    "sci-fi-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/740482-evangelion-ui-02-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 635,
+  "height": 359,
+  "orientation": "landscape",
+  "palette": [
+    "#020001",
+    "#bf5e1c",
+    "#5b1d0d",
+    "#2d1a0f",
+    "#87441a"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "790c9f9b9b9bc9d9",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 740482,
+    "class": "Image",
+    "connected_at": "2019-02-11T16:12:56.142Z",
+    "created_at": "2016-10-18T15:02:27.954Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board",
+    "plot & schematic"
+  ],
+  "elements": [
+    "waveform",
+    "graticule",
+    "label",
+    "box",
+    "readout",
+    "scope"
+  ],
+  "screen": [
+    "drawn",
+    "glow"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "close",
+    "expected": 70,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A plot filling the 635 x 359 frame: the bottom scale (+0 to +110, 10 px labels every ~44 px) and the left scale (+01 to +12, ~27 px pitch) in orange with ticks, teal vertical rules at +0, +30, +60, +90 and teal + markers on a ~44 x 27 px lattice, the trace (~2 px orange line) crossing left to right, the scribble block ~120 x 290 px; two boxed titles in condensed bold with outlined rounded frames top left and top right with a 7 px line under each; 16 frames at 40 ms: the scribble and the right-hand trace redraw each frame (jagged, then stepped)",
+    "what": "Evangelion's PSYCHOGRAPHIC DISPLAY (Phase 4 LINK A, EVA-01 PILOT : SHINJI IKARI, DATA ANALYZED BY CASPER): an orange trace on a teal-crossed grid that rises, knots into a dense scribble inside a box between +30 and +60, then falls away as jagged noise or steps, with orange tick scales on the left and bottom",
+    "proposal": null
+  }
+}

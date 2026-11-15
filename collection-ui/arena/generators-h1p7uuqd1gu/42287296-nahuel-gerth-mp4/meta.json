@@ -1,0 +1,81 @@
+{
+  "id": "arena-42287296",
+  "source": "arena",
+  "kind": "video",
+  "title": "@nahuel.gerth.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/42287296",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/42287296-nahuel-gerth-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 720,
+  "height": 902,
+  "orientation": "portrait",
+  "palette": [
+    "#1b3bca",
+    "#eeeeee",
+    "#000000",
+    "#272636",
+    "#837255"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "919e961034361a90",
+  "tags": [
+    "video",
+    "portrait",
+    "high-chroma",
+    "dark"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 42287296,
+    "class": "Attachment",
+    "connected_at": "2026-01-03T20:53:42.159Z",
+    "created_at": "2026-01-03T20:53:42.142Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "image-to-marks",
+  "elements": [
+    "canvas",
+    "grid",
+    "slider",
+    "readout",
+    "label",
+    "menu",
+    "checkbox",
+    "swatch",
+    "button",
+    "list",
+    "icon",
+    "footage"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 36,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "a 720 x 902 portrait: the 212 px black sidebar (rows at 17 px pitch: Preset, Width, Height; '2. Input' with Video mode, an Upload video button, the file name and Zoom 2.38; '3. Output — ASCII' with tiles per row 79, grid lines, the wave folders, the glyph collection grid, checkboxes, Edge Settings (threshold 118, edge glyph '—', edge colour ff8847), Step 1 with glyph '*' and two colour rows, closed Steps 2–5); the canvas at x 227–708, y 150–750 on a grid of ~6 px tiles",
+    "what": "the same Nahuel Gerth ASCII tile tool in video mode: a cartoon clip (maulwurf.mp4: a small house with an X-braced door, a pointed roof and cartoon characters) read at 79 tiles per row into greens, orange and black tiles with orange edge dashes on an electric-blue field of tiny diamond glyphs, beside the black sidebar scrolled to Input, Output, Edge Settings and Step 1",
+    "proposal": "image-to-marks"
+  }
+}

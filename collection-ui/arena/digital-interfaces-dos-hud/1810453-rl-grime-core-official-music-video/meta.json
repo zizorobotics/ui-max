@@ -1,0 +1,74 @@
+{
+  "id": "arena-1810453",
+  "source": "arena",
+  "kind": "embed",
+  "title": "RL Grime - Core (Official Music Video)",
+  "description": "Watch RL Grime - Core (Official Music Video) stay for it feat. miguel official audio: https://youtu.be/nnmt1rStweI au/nz documentary: https://youtu.be/3BQvJlNKkug stay for it live at edc 2017: https://youtu.be/5ICoA-NT9oQ Directed by David Rudnick &amp; Daniel Swan rl grime store: https://store.rlgri.me stay for it feat.",
+  "author": "Tess Havas",
+  "url": "https://www.are.na/block/1810453",
+  "source_url": "https://www.youtube.com/watch?v=04ufimjXEbA",
+  "provider": "YouTube",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/1810453-rl-grime-core-official-music-video",
+  "file": null,
+  "preview": "preview.jpg",
+  "frames": null,
+  "width": 480,
+  "height": 360,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#660508",
+    "#f50612",
+    "#192954",
+    "#b20e14"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "008ccc4d69ab8c00",
+  "tags": [
+    "embed",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "preview-only",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 1810453,
+    "class": "Media",
+    "connected_at": "2019-02-06T16:11:47.760Z",
+    "created_at": "2018-02-25T23:02:20.573Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board",
+    "hologram glow"
+  ],
+  "elements": [
+    "alert",
+    "hologram",
+    "particles",
+    "icon",
+    "box",
+    "label"
+  ],
+  "screen": [
+    "clean-render",
+    "glow"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "partly",
+    "expected": 55,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "Symmetric about the centre of a letterboxed frame: three tall dark panels side by side, the middle one (~110 x 200 px) holding the blue core, the outer two each carrying a triangle icon over a two-line 22 px condensed bold label inside four corner brackets in red; partial copies at the far edges; preview only",
+    "what": "A frame of the RL Grime 'Core' music video: two red CORE CRITICAL alert panels (bracketed boxes, warning triangles, bold condensed capitals) flanking a blue holographic reactor core drawn as a cylinder of glowing points and lines, dark tall panels between them",
+    "proposal": "alert board: urgent, bold condensed capitals in red or orange boxes and brackets, warning triangles, hazard stripes, blinking; the feel of drawn console without the hand-drawn medium"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "arena-3125206",
+  "source": "arena",
+  "kind": "image",
+  "title": "tumblr_nxotppi5fx1u2y46bo4_1280.jpg",
+  "description": "",
+  "author": "The Real Steve ?",
+  "url": "https://www.are.na/block/3125206",
+  "source_url": "https://66.media.tumblr.com/c541a3fd6b68d2ea2dee607b5ce4e17e/tumblr_nxotppI5fX1u2y46bo4_1280.jpg",
+  "provider": "https://66.media.tumblr.com",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/3125206-tumblr-nxotppi5fx1u2y46bo4-1280-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1200,
+  "height": 900,
+  "orientation": "landscape",
+  "palette": [
+    "#15060c",
+    "#1d293c",
+    "#b89d94",
+    "#8e4e84",
+    "#593062"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "2c8c646163e30301",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "people"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 3125206,
+    "class": "Image",
+    "connected_at": "2019-02-11T16:12:45.581Z",
+    "created_at": "2018-11-30T14:46:51.139Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room",
+    "hologram glow"
+  ],
+  "elements": [
+    "graticule",
+    "label",
+    "rule",
+    "box",
+    "gauge",
+    "thumbnail",
+    "footage",
+    "readout",
+    "icon"
+  ],
+  "screen": [
+    "clean-render",
+    "glow",
+    "grain"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "partly",
+    "expected": 35,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Two columns under a header rule at y~145: left (~350 px) the chart (0-50 scale, 8 px tick labels, a grid of ~20 px cells, five pale contour lines under the orange line) above a Japanese label with three 6 px lines and the 200 x 200 thumbnail; right (~740 px) the eye panel with an 8 px title top left, the iris centred at (840, 625) inside ~5 arc rings, four callout nodes on thin leaders with 5 px two-line labels, a boxed label with a figure icon top right; a still with a soft glow and grain",
+    "what": "A close crop of the same designer's biometric FUI: the SUBJECT . IMPUT header with an ornament, a pink-violet gradient area chart with an orange line and a peak marker on a ruled grid, a hooded figure thumbnail with glowing eyes, and a large photographed eye under pink and blue arc rings with callout nodes and a Japanese label box",
+    "proposal": null
+  }
+}

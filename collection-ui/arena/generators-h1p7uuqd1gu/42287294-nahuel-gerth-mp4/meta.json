@@ -1,0 +1,81 @@
+{
+  "id": "arena-42287294",
+  "source": "arena",
+  "kind": "video",
+  "title": "@nahuel.gerth.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/42287294",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/42287294-nahuel-gerth-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 720,
+  "height": 900,
+  "orientation": "portrait",
+  "palette": [
+    "#eeeeee",
+    "#000000",
+    "#4e7fd9",
+    "#0108b6",
+    "#137c7d"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "1e90a0820b1f0691",
+  "tags": [
+    "video",
+    "portrait",
+    "high-chroma",
+    "dark"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 42287294,
+    "class": "Attachment",
+    "connected_at": "2026-01-03T20:53:40.258Z",
+    "created_at": "2026-01-03T20:53:40.233Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "image-to-marks",
+  "elements": [
+    "canvas",
+    "grid",
+    "slider",
+    "readout",
+    "label",
+    "menu",
+    "checkbox",
+    "swatch",
+    "button",
+    "list",
+    "icon",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "a 720 x 900 portrait: a 212 px black sidebar at left: folder heads ('1. Canvas — Settings', '2. Input', '3. Output — ASCII', 'Grid Size Animation', 'Glyph Wave Animation', 'Step 1: Black' …) with disclosure arrows, 17 px rows of 8 px labels at x 17 (nested ones at x 45), 68 px slider tracks with 34 px value boxes in blue, checkboxes, a 98 x 98 glyph-collection tile of symbols, colour rows (a swatch and a hex box), blue Randomize buttons; a light-grey page at right with the output canvas (x 227–708, y 150–750): a 37 x 46 grid of 13 px tiles",
+    "what": "Nahuel Gerth's ASCII tile tool: a turning 3D model (a bell) read on a 37-tile-per-row grid, each tile filled by one of five tone steps with its own glyph, glyph colour and background (greens, orange and black on electric blue), the blue background tiles animated as a wave of thin bars, beside a black sidebar of numbered folders, sliders with blue values, checkboxes, a glyph collection grid and per-step colour rows with Randomize buttons",
+    "proposal": "image-to-marks"
+  }
+}

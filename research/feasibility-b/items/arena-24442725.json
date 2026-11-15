@@ -1,0 +1,33 @@
+{
+  "id": "arena-24442725",
+  "section": "B",
+  "bot": 1,
+  "channel": "generators-h1p7uuqd1gu",
+  "family": "a-like",
+  "family_new": null,
+  "vibe": [],
+  "vibe_new": null,
+  "a_vibe": "type as matter",
+  "kind": "video",
+  "what": "The Rio Carnaval identity in motion: the stacked lowercase wordmark 'rio / car / na / val' drawn as combs of short bars across each letter's centre line, which then twist into two-coloured ribbons (green and pink, orange and black) that swirl and unravel, on white and then on black.",
+  "layout": "A 1920 x 1080 frame with the wordmark centred in a ~460 x 780 column, four lines of 2-3 letters at ~180 px line pitch; each letter is a path of 20-40 bars (bar length ~30-60 px, tapering to dots at stroke ends) set perpendicular to the path at even spacing; no interface; in motion the bars of one letter after another turn about the path into flat ribbons showing a different colour on each face, then the whole mass swirls and the ground flips to black.",
+  "elements": ["logo", "canvas"],
+  "screen": ["clean-render", "none"],
+  "people": false,
+  "process": "A wide pen is dashed along each letter's single-stroke skeleton, so every dash becomes a bar across the stroke; the bars are then turned about the path like slats of a twisted ribbon whose two faces carry two colours.",
+  "systems": ["strokes (each letter's centre line traced from the frame; a wide pen with dash and taper gives the perpendicular bars)", "ribbon or text3d deform twist (the twisting two-faced ribbons) or a shader system that turns each bar about the path tangent and picks the face colour by the sign of its normal", "drivers keys (twist per letter staggered, ground flip)", "display flat"],
+  "start_from": ["dash-alphabet", "letters-yep-okay"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 48,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the wordmark's letter skeletons (a custom script-like face)", "tag": "trace-to-strokes", "kind": "content", "smallest_addition": "tools/trace.py on frame 001 to centre lines, cleaned per letter", "points": 10 },
+    { "need": "bars turned about the path as a two-faced twisted ribbon, colour by face", "tag": "ribbon-twist", "kind": "engine", "smallest_addition": "a twist option on strokes dashes: each dash turned about the path tangent by a driver, foreshortened, its colour taken from front or back", "points": 15 }
+  ],
+  "blocker": "the ribbon twist of the bars; the dashed state is strokes with dash and taper",
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": false,
+  "notes": "Frames 001 (dashed letters, the 'u' of 'val' already twisting green-pink) and 006 (ribbons swirling on black, white dashed letters left). A wide pen with dash [on, off] gives bars across the path exactly; taper shrinks them at the ends. The comb spacing varies along curves: the bars fan out on the outside of a bend, which the dash on a wide pen reproduces."
+}

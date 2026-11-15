@@ -1,0 +1,73 @@
+{
+  "id": "arena-4131911",
+  "source": "arena",
+  "kind": "image",
+  "title": "12f096e7592cf1cfcf161eced5128479.jpg",
+  "description": "",
+  "author": "LIL' MIGGI",
+  "url": "https://www.are.na/block/4131911",
+  "source_url": "https://i.pinimg.com/564x/12/f0/96/12f096e7592cf1cfcf161eced5128479.jpg",
+  "provider": "https://i.pinimg.com",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/4131911-12f096e7592cf1cfcf161eced5128479-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 564,
+  "height": 423,
+  "orientation": "landscape",
+  "palette": [
+    "#060605",
+    "#59312b",
+    "#391916",
+    "#a07157"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "3f2b39191f3f3b2f",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "plot-schematic",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4131911,
+    "class": "Image",
+    "connected_at": "2019-04-22T17:06:30.533Z",
+    "created_at": "2019-04-22T16:16:25.973Z"
+  },
+  "section": "B",
+  "vibe": [
+    "plot & schematic"
+  ],
+  "elements": [
+    "graticule",
+    "label",
+    "rule",
+    "box",
+    "readout"
+  ],
+  "screen": [
+    "crt",
+    "photo-of-screen",
+    "glow"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "close",
+    "expected": 60,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A square plot frame (~320 x 320 px) centred in a 564 x 423 photo of the screen: two title lines of ~6 px stroke capitals above it at the left, tick numbers 0-20 along the bottom and -10 to 10 up the left (stroke digits ~6 px, axis names rotated on the left), a ground line at y~228 across the frame; above it ~12 concentric dotted arcs centred near R=4, below it ~40 dotted columns (dots ~2 px) whose spacing compresses toward R=4; a still",
+    "what": "A photographed 1977 vector-display plot of a soil simulation (SBAR1-SOIL-BRYAN-05DEC77, CYCLE 1621, TIME 8.10+00): amber dots tracing curved shock fronts above a ground line and a lattice of dotted columns below it that crowds toward the left, inside a frame with R-AXIS and Z-AXIS tick scales",
+    "proposal": null
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "arena-41258134",
+  "source": "arena",
+  "kind": "video",
+  "title": "uuuuuulala-1991517544226910467-01.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/41258134",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/41258134-uuuuuulala-1991517544226910467-01-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 2006,
+  "height": 1504,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#e38e2c",
+    "#f0efe6",
+    "#9683a0",
+    "#5f78b5"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "011909c949397960",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 41258134,
+    "class": "Attachment",
+    "connected_at": "2025-11-20T18:33:49.428Z",
+    "created_at": "2025-11-20T18:33:49.416Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "shader playground",
+  "elements": [
+    "canvas",
+    "slider",
+    "readout",
+    "label",
+    "button",
+    "swatch",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "close",
+    "expected": 62,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "a 2006 x 1504 frame, black; the 592 px light card at top right (x 1399–1989, y 8–1156): 'Presets' and a 2 x 2 grid of grey buttons (Default, Ink Drops, Solar, Background), a rule, then 62 px rows of a 20 px mono label, a swatch + hex field or a slider + value box; up to six colour rows appear as colorCount rises; the blobs move freely over the canvas left of the card, 30 to 700 px across",
+    "what": "a metaballs shader playground: drifting balls on black that merge into crisp-edged blobs whose insides blend their colours softly (one violet colour at count 5 and size 0.05, then six colours at count 6.8 and size 0.68), beside the same light panel of preset buttons, colour rows with hex codes and mono-labelled sliders",
+    "proposal": "shader playground"
+  }
+}

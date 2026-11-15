@@ -1,0 +1,75 @@
+{
+  "id": "arena-40838601",
+  "source": "arena",
+  "kind": "video",
+  "title": "@studiostudio.be.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/40838601",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/40838601-studiostudio-be-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 720,
+  "height": 720,
+  "orientation": "square",
+  "palette": [
+    "#ffffff",
+    "#00fe00",
+    "#010101",
+    "#99ad9e",
+    "#c6f7d2"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "3319596471710125",
+  "tags": [
+    "video",
+    "square",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 40838601,
+    "class": "Attachment",
+    "connected_at": "2025-11-04T13:28:50.517Z",
+    "created_at": "2025-11-04T13:28:50.508Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "type tool",
+  "elements": [
+    "window",
+    "title-bar",
+    "button",
+    "logo",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "close",
+    "expected": 70,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "a 720 square: #00ff00 ground; a Safari window (x 82–696, y 28–692, radius 8) with a 34 px toolbar and URL pill; the wordmark in three lines of ~100 px caps (cap height ~95 px, line pitch ~103 px) starting at x 188, each letter on a column of the line's character grid so inserted spaces push letters right by whole cells; two light macOS buttons (180 x 36, 130 x 36) centred near the foot",
+    "what": "studiostudio.be's ART.ENGLISH logo generator in a Safari window on green: the name broken over three lines (ART / .ENG / LISH) in a black grotesk, its letters shuffled along their lines by random spaces each time 'Randomize Spaces' is pressed, with an 'Export to PNG' button beside it",
+    "proposal": "type tool"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "arena-1510672",
+  "source": "arena",
+  "kind": "embed",
+  "title": "Rez HD: Area 5 - 'Eden'",
+  "description": "This is the fifth and final level of the Xbox Live Arcade Rail Shooter 'Rez HD', a remake of the original PS2 game 'Rez'. As one of my most enjoyed games, I decided to upload the HD version of each level, so as if you were interested in the game you might see how simple, yet psychedelically impressive and immersive it is.",
+  "author": "Daniel ⚡️",
+  "url": "https://www.are.na/block/1510672",
+  "source_url": "https://www.youtube.com/watch?v=B5zOd3rkgJQ",
+  "provider": "YouTube",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/1510672-rez-hd-area-5-eden",
+  "file": null,
+  "preview": "preview.jpg",
+  "frames": null,
+  "width": 480,
+  "height": 360,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#280f54",
+    "#140c2b",
+    "#4d3766",
+    "#706b89"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "8e13232d0d0b1b0e",
+  "tags": [
+    "embed",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "preview-only",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 1510672,
+    "class": "Media",
+    "connected_at": "2018-11-01T16:40:41.178Z",
+    "created_at": "2017-12-15T18:41:46.459Z"
+  },
+  "section": "B",
+  "vibe": [
+    "wireframe cyber",
+    "menu grid"
+  ],
+  "elements": [
+    "wireframe",
+    "readout",
+    "list",
+    "bar",
+    "reticle",
+    "grid",
+    "label"
+  ],
+  "screen": [
+    "clean-render",
+    "glow"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "partly",
+    "expected": 40,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "A 16:9 frame letterboxed in 480 x 360: the 3D wireframe fills the centre (two large concentric rings about the middle, a lock-on square at the centre), the HUD hugs the corners: a green score box (~90 x 12 px, 8-digit zero-padded counter) top right, a health bar top centre, a left column of ~8 log lines in a 6 px pixel face, 8 small squares bottom left, a label and four red bar segments bottom right",
+    "what": "A Rez HD gameplay frame (Area 5): white and violet wireframe rings and panels in a tunnel over a red wire floor, blue beams crossing a lock-on square, with a sparse game HUD (score counter, a log of FIRE and N-Boundary lines, a life row and an overdrive bar)",
+    "proposal": null
+  }
+}

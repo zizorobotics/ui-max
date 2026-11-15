@@ -1,0 +1,73 @@
+{
+  "id": "arena-3491979",
+  "source": "arena",
+  "kind": "image",
+  "title": "screen-shot-2019-01-23-at-9.58.31-pm.jpg",
+  "description": "",
+  "author": "Evan Collins",
+  "url": "https://www.are.na/block/3491979",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/3491979-screen-shot-2019-01-23-at-9-58-31-pm-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 2052,
+  "height": 1466,
+  "orientation": "landscape",
+  "palette": [
+    "#ffffff",
+    "#e0dde2",
+    "#beb5b3"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "0311011101040a0a",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "light"
+  ],
+  "family": "design-spec",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 3491979,
+    "class": "Image",
+    "connected_at": "2024-12-03T18:49:53.966Z",
+    "created_at": "2019-01-25T03:39:03.268Z"
+  },
+  "section": "B",
+  "vibe": [
+    "spec sheet",
+    "flat editorial"
+  ],
+  "a_vibe": "flat editorial",
+  "elements": [
+    "table",
+    "grid",
+    "label",
+    "icon",
+    "thumbnail"
+  ],
+  "screen": [
+    "print",
+    "jpeg",
+    "grain"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "partly",
+    "expected": 33,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A ragged-right table of square cells (~122 px pitch) on a pale grey sheet with a wide margin: one cell for F above a row starting S, P, then rows of 9–15 cells, each with a bold two-digit code and superscript top-left, a centred drawing and a tiny caption with a coloured dot bottom-right; the legend sits bottom-right in three columns of ~4 px lines; static.",
+    "what": "A scanned catalogue poster laid out like a periodic table: F, S, P in big bold caps, then about 110 ruled cells of small product line drawings (bottles, jars, compacts) with numbered codes, colour dots and tiny captions, and a three-column legend of tiny text.",
+    "proposal": "spec sheet: deadpan product-label typography, mono or bitmap caps on a character grid, pictograms, generous white"
+  }
+}

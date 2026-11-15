@@ -1,0 +1,72 @@
+{
+  "id": "arena-4287869",
+  "source": "arena",
+  "kind": "image",
+  "title": "digital_intel_m_004.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287869",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287869-digital-intel-m-004-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1200,
+  "height": 675,
+  "orientation": "landscape",
+  "palette": [
+    "#053672",
+    "#2e65a9",
+    "#324098",
+    "#588cd2"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "f7e7efcfcfcfcf8f",
+  "tags": [
+    "image",
+    "landscape",
+    "high-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287869,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:39:04.906Z",
+    "created_at": "2019-05-16T19:39:04.895Z"
+  },
+  "section": "B",
+  "vibe": [
+    "hologram glow"
+  ],
+  "elements": [
+    "hologram",
+    "contour",
+    "particles",
+    "rule"
+  ],
+  "screen": [
+    "clean-render",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "close",
+    "expected": 60,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "Radially centred on (600, 330) of 1200 x 675: the glowing ball about 180 px across, about 15 nested closed contours growing from 200 to 900 px wide and loosening outward, 6 hairline rays at irregular angles reaching the edges, short rows of 3-6 dots arranged on rings at four or five radii, one 8 x 250 px violet bar on the vertical through the centre; no text; static frame of an animation.",
+    "what": "A data sphere for an Intel brand film: a glowing cyan-white ball at the centre inside nested wobbling contour loops, thin rays crossing through it, radial rows of dots, a vertical violet bar, bokeh and light leaks on a blue-violet gradient",
+    "proposal": null
+  }
+}

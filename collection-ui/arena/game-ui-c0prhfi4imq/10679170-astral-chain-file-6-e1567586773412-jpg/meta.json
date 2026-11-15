@@ -1,0 +1,75 @@
+{
+  "id": "arena-10679170",
+  "source": "arena",
+  "kind": "image",
+  "title": "astral-chain-file-6-e1567586773412.jpg",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10679170",
+  "source_url": "https://cdn.segmentnext.com/wp-content/uploads/2019/09/astral-chain-file-6-e1567586773412.jpg",
+  "provider": "https://cdn.segmentnext.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10679170-astral-chain-file-6-e1567586773412-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1200,
+  "height": 675,
+  "orientation": "landscape",
+  "palette": [
+    "#020a13",
+    "#2a3f37",
+    "#5e5e4d",
+    "#8b8d75"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "063c0f8f8b9b190d",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10679170,
+    "class": "Image",
+    "connected_at": "2021-02-10T01:27:01.284Z",
+    "created_at": "2021-02-10T01:27:01.196Z"
+  },
+  "section": "B",
+  "vibe": [
+    "play hud",
+    "menu grid"
+  ],
+  "elements": [
+    "bar",
+    "readout",
+    "map",
+    "icon",
+    "label",
+    "box",
+    "footage",
+    "portrait"
+  ],
+  "screen": [
+    "film-composite",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "not-yet",
+    "expected": 22,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Four corner clusters on 1200 x 675 inside a dotted-texture frame: a health bar and two counters top left (40-300 x 60-140), a bracketed minimap with an objective line top right (900-1140 x 50-235), a d-pad cross of item icons bottom left, two stacked item/arm slots with button glyphs bottom right; two speaker labels with dark text boxes float near the centre; small dotted fields and thin corner brackets frame each cluster; type is a light geometric sans ~16 px; a still.",
+    "what": "An Astral Chain gameplay frame in a dim market: the HUD (health bar with 226/900, hearts and currency, a minimap in a bracketed frame, objective line, a d-pad item wheel, ammo and arm slots) and two speech labels over the rendered 3D scene with characters.",
+    "proposal": "game hud"
+  }
+}

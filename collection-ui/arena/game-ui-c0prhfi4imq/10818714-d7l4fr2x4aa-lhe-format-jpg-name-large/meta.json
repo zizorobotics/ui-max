@@ -1,0 +1,80 @@
+{
+  "id": "arena-10818714",
+  "source": "arena",
+  "kind": "image",
+  "title": "d7l4fr2x4aa_lhe?format=jpg-name=large",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10818714",
+  "source_url": "https://pbs.twimg.com/media/D7l4fR2X4AA_Lhe?format=jpg&name=large",
+  "provider": "https://pbs.twimg.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10818714-d7l4fr2x4aa-lhe-format-jpg-name-large",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#1c0000",
+    "#62413a",
+    "#52251f",
+    "#907565"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "21595f5d5b755d8c",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10818714,
+    "class": "Image",
+    "connected_at": "2021-02-18T19:20:46.652Z",
+    "created_at": "2021-02-18T19:20:46.628Z"
+  },
+  "section": "B",
+  "vibe": [
+    "station terminal",
+    "phosphor text",
+    "menu grid"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "label",
+    "readout",
+    "box",
+    "rule",
+    "hazard-stripe",
+    "icon",
+    "cursor",
+    "alert"
+  ],
+  "screen": [
+    "crt",
+    "glow",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "close",
+    "expected": 72,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Letterboxed 1920 x 1080 (picture band y 100-980): a tab bar of five labels at y 130 under a rule with the active tab in yellow-green (350-480), one big bracketed frame (130-1790 x 195-890) split into a left column of three bracketed panels (150-530: two outlined status boxes; a 2 x 3 grid of number steppers with up/down triangles and hazard-striped bars; a striped key box) and a right area holding the ~30 px title, the diagram (seven 178 x 34 px name boxes at a 45.6 px pitch x 737-915, fan lines to the router box 1085-1250 x 373-518, two port boxes and lines to the BROADCAST box 1456-1650 x 365-525), a two-line mono paragraph at y 665-688, and a bottom strip with ONLINE (RU4) at ~55 px and the direction numbers at ~45 px; a legend centred at y 960; small grey-red labels (~13 px) caption each panel; a still.",
+    "what": "A diegetic station-computer screen from a space game (crew names Elias, Morgan, Fisher, Yang, Leonov, Ramon, SAM): a tab bar, bracketed panels with RA/DEC steppers, hazard-striped bars and status boxes, and a broadcast signal router diagram where seven crew boxes fan into a router box that feeds STATION and EXTERNAL to BROADCAST, all in salmon and cream phosphor on dark red-black.",
+    "proposal": "station terminal"
+  }
+}

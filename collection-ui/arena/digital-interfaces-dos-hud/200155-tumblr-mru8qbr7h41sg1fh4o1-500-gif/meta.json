@@ -1,0 +1,70 @@
+{
+  "id": "arena-200155",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_mru8qbr7H41sg1fh4o1_500.gif",
+  "description": "",
+  "author": "James Chae",
+  "url": "https://www.are.na/block/200155",
+  "source_url": "https://31.media.tumblr.com/b53326998608762594cfc9ca3317bcf4/tumblr_mru8qbr7H41sg1fh4o1_500.gif",
+  "provider": "https://31.media.tumblr.com",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/200155-tumblr-mru8qbr7h41sg1fh4o1-500-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 480,
+  "height": 330,
+  "orientation": "landscape",
+  "palette": [
+    "#080606",
+    "#373737"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "60e0c470707070e0",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "terminal-dos",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 200155,
+    "class": "Image",
+    "connected_at": "2019-02-27T17:12:40.606Z",
+    "created_at": "2014-02-11T23:58:00.199Z"
+  },
+  "section": "B",
+  "vibe": [
+    "phosphor text"
+  ],
+  "elements": [
+    "list",
+    "cursor",
+    "label",
+    "alert"
+  ],
+  "screen": [
+    "crt",
+    "bitmap",
+    "blur",
+    "grain"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "partly",
+    "expected": 52,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Left-aligned rows of a monospace bitmap face (~11 px cells, 12 px line pitch, about 18 rows visible) starting ~15 px from the left edge, ragged right, most lines short, one long error line across the full width; dark grey ground; 38 frames at 60 ms: new lines type in at the bottom and the block scrolls up a line at a time, the ghost of the previous screen drifts behind",
+    "what": "A filmed monochrome terminal scrolling a garbled machine dialogue in pale grey blocky capitals (DISCOVERY, ERROR..AS..OID..DISCOVERY..SYSTEM.TRUE????, UNKN?WN C?MMAND, NO REPLY, SYSTEM HELP, EMISSION M$SS$NG) with corrupted characters, a block cursor and a faint ghost of earlier text",
+    "proposal": null
+  }
+}

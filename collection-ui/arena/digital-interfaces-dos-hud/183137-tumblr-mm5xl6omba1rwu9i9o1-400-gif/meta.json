@@ -1,0 +1,74 @@
+{
+  "id": "arena-183137",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_mm5xl6oMbA1rwu9i9o1_400.gif",
+  "description": "",
+  "author": "Eric Hu",
+  "url": "https://www.are.na/block/183137",
+  "source_url": "http://31.media.tumblr.com/a539c0a90c27489c66b5d06e30983b4b/tumblr_mm5xl6oMbA1rwu9i9o1_400.gif",
+  "provider": "http://31.media.tumblr.com",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/183137-tumblr-mm5xl6omba1rwu9i9o1-400-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 400,
+  "height": 169,
+  "orientation": "landscape",
+  "palette": [
+    "#170006",
+    "#60140c",
+    "#892d11"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "a1b92d2d4b494971",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 183137,
+    "class": "Image",
+    "connected_at": "2018-10-12T23:52:14.413Z",
+    "created_at": "2013-12-30T00:31:08.681Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cockpit readout",
+    "hologram glow"
+  ],
+  "elements": [
+    "grid",
+    "button",
+    "label",
+    "reticle",
+    "icon",
+    "box",
+    "rule"
+  ],
+  "screen": [
+    "film-composite",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "partly",
+    "expected": 52,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "Three columns in a 400 x 169 widescreen crop: soft keys stacked down both edges (rounded boxes ~30 x 20 px, a 7 px label over a 4 px sub-label, a pair of chevrons beside each), a central grid of ~10 x 6 thin rules with 4 px numbers at the ends, a 30 px cluster of tiny squares and triangles at its centre; the edges fall out of focus; over 46 frames at 25 fps the cluster draws on and four red icons blink in round it",
+    "what": "A film multifunction display in glowing orange-red, shot close with a shallow focus: a ruled targeting grid with tick numbers between two columns of rounded soft-key buttons (EDT, TAD, CFA, VDC, IR, EHC), where a cluster of small squares and red aircraft icons lock on",
+    "proposal": null
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "arena-10675540",
+  "source": "arena",
+  "kind": "image",
+  "title": "emfqa2sw4aiylhv?format=jpg-name=4096x4096",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10675540",
+  "source_url": "https://pbs.twimg.com/media/EmfQa2SW4AIYLhV?format=jpg&name=4096x4096",
+  "provider": "https://pbs.twimg.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10675540-emfqa2sw4aiylhv-format-jpg-name-4096x409",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 3840,
+  "height": 2160,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#102329",
+    "#6b6051"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "8e2f2f2f2b2b234d",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "people"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10675540,
+    "class": "Image",
+    "connected_at": "2021-02-09T22:22:05.208Z",
+    "created_at": "2021-02-09T22:22:04.993Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid"
+  ],
+  "elements": [
+    "menu",
+    "card",
+    "thumbnail",
+    "icon",
+    "label",
+    "readout",
+    "bar",
+    "portrait",
+    "footage",
+    "box"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "not-yet",
+    "expected": 32,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Mirror-symmetric about the vertical centre: a tab bar of six words with shoulder-button badges (the active tab teal with an underline glow) under a top strip with Main and Store at the corners; the hero stands full height in the middle over a dark teal ground with faint rune circles; two columns of four square gear cards (~130 px, painted item art, a gold corner ornament, an upgrade arrow, three state dots) sit ~1/4 and ~3/4 across with roman numerals under the bottom ones; quiver and rations cards with segment bars and serif caps sit at the far left, a diamond bag and four outlined counter boxes at the far right; POWER and a large serif 41 at bottom centre; a prompt row along the bottom edge; a humanist sans for tabs and prompts, a serif for labels; a still.",
+    "what": "Assassin's Creed Valhalla's inventory screen (3840 x 2160): the rendered hero in the centre between two columns of four gold-cornered gear cards, quiver and rations cards at left, a bag diamond and four resource counters at right, a teal-lit tab bar on top and button prompts below.",
+    "proposal": null
+  }
+}

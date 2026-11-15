@@ -1,0 +1,75 @@
+{
+  "id": "arena-31013343",
+  "source": "arena",
+  "kind": "image",
+  "title": "screenshot-2023-07-15-213846.png",
+  "description": "",
+  "author": "David Ogbuike",
+  "url": "https://www.are.na/block/31013343",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/31013343-screenshot-2023-07-15-213846-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1847,
+  "height": 1301,
+  "orientation": "landscape",
+  "palette": [
+    "#ffffff",
+    "#d4d4d4",
+    "#a4a4a4"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "a2c69292822c2a46",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 31013343,
+    "class": "Image",
+    "connected_at": "2024-12-04T16:47:16.697Z",
+    "created_at": "2024-09-28T09:36:53.629Z"
+  },
+  "section": "B",
+  "vibe": [
+    "plot & schematic",
+    "alert board"
+  ],
+  "elements": [
+    "graticule",
+    "grid",
+    "rule",
+    "label",
+    "box",
+    "readout",
+    "window",
+    "ladder"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "close",
+    "expected": 72,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1847 × 1301 canvas under pixel rulers (top and left, ticks every 5 px, numbers every 50): a 60 px square grid of 1 px black rules, the x axis at y ~787 with a fine tick comb and signed numbers below it, the y axis at x ~1480 with numbers right of it; the header block top-left (a rounded box around ~60 px condensed caps, then from:/to: lines at ~40 px), STATUS: ALL GREEN in a rounded box mid-left, the two tags near the axes; seven slanted band outlines with stepped notches run up to the right, and six long lines cross the field; static.",
+    "what": "An Evangelion PSYCHIC ESSENCE THRESHOLD SIGNAL graph rebuilt in Illustrator, seen in outline mode: a square grid with signed axes (−19 … +4, −5 … +8), condensed-caps headers and status, LIBIDO and DESTRUDO tags in rounded boxes, outlined signal bands and long crossing lines, framed by the app's rulers and status bar.",
+    "proposal": null
+  }
+}

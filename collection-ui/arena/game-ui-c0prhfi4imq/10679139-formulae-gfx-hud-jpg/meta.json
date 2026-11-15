@@ -1,0 +1,77 @@
+{
+  "id": "arena-10679139",
+  "source": "arena",
+  "kind": "image",
+  "title": "formulae_gfx_hud.jpg",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10679139",
+  "source_url": "https://dixonbaxi.com/wp-content/uploads/2018/01/FormulaE_GFX_HUD.jpg",
+  "provider": "https://dixonbaxi.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10679139-formulae-gfx-hud-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1077,
+  "orientation": "landscape",
+  "palette": [
+    "#21302f",
+    "#0b1212",
+    "#567989",
+    "#424743",
+    "#225d71"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "2e0b336dcd957169",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10679139,
+    "class": "Image",
+    "connected_at": "2021-02-10T01:23:36.170Z",
+    "created_at": "2021-02-10T01:23:36.061Z"
+  },
+  "section": "B",
+  "vibe": [
+    "play hud",
+    "cockpit readout"
+  ],
+  "elements": [
+    "readout",
+    "gauge",
+    "tape",
+    "label",
+    "list",
+    "map",
+    "bar",
+    "footage",
+    "diagonal"
+  ],
+  "screen": [
+    "film-composite",
+    "glow"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "not-yet",
+    "expected": 32,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Symmetric about the frame's vertical axis on 1920 x 1077: two round/hexagonal gauges at the upper thirds (centres ~480, 320 and ~1512, 300), the lap counter and flag banner centred at the top under a dotted rule, two curved tick tapes hugging the left and right edges, and four text panels in the lower half tilted a few degrees in perspective (driver tag, lap times with a 3-row position list, track map, battery and location); cyan speed dashes stream in from both edges; type is a wide bold geometric sans, big numerals ~50 px, labels ~14 px letterspaced; a still of a moving HUD.",
+    "what": "A Formula E HUD concept over onboard race footage: a throttle tick fan with a dotted ring and speed, a hexagon power gauge, a lap counter and yellow-flag banner, curved side tapes, a timing list, a track outline and battery readout, all in cyan and white.",
+    "proposal": "game hud"
+  }
+}

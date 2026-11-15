@@ -1,0 +1,72 @@
+{
+  "id": "arena-928688",
+  "source": "arena",
+  "kind": "image",
+  "title": "hp-013_Opaque_Planes.jpg",
+  "description": "",
+  "author": "mega 3000",
+  "url": "https://www.are.na/block/928688",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/928688-hp-013-opaque-planes-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1024,
+  "height": 768,
+  "orientation": "landscape",
+  "palette": [
+    "#030102",
+    "#fe7430",
+    "#fb8a80",
+    "#581b29"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "c81e272b0b0f0f07",
+  "tags": [
+    "image",
+    "landscape",
+    "high-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "plot-schematic",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 928688,
+    "class": "Image",
+    "connected_at": "2024-12-04T21:56:23.461Z",
+    "created_at": "2017-03-16T21:30:51.714Z"
+  },
+  "section": "B",
+  "vibe": [
+    "plot & schematic"
+  ],
+  "elements": [
+    "wireframe",
+    "label",
+    "rule"
+  ],
+  "screen": [
+    "crt",
+    "photo-of-screen",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "close",
+    "expected": 72,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "One object centred on black: the slices step up and back from a wide base (x 95–980 of 1024, y 735) to a narrow top (y ~75), each a filled profile drawn over the one behind, the top edges stepping in ~20 px per slice; three soft-key labels in ~12 px bitmap caps (green, yellow, red) on one baseline at y ~690 at the screen's left, left-third and right edge; static.",
+    "what": "A photographed HP graphics terminal demo (Opaque Planes): a surface plotted as about 17 stacked opaque orange slices outlined in magenta, a bump and a trough, with soft-key labels NEXT, DUMP, RET along the bottom.",
+    "proposal": null
+  }
+}

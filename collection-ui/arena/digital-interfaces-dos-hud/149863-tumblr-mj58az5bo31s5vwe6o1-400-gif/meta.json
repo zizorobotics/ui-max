@@ -1,0 +1,71 @@
+{
+  "id": "arena-149863",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_mj58az5bO31s5vwe6o1_400.gif",
+  "description": "",
+  "author": "James Chae",
+  "url": "https://www.are.na/block/149863",
+  "source_url": "http://25.media.tumblr.com/d70734dc92c98be1bd9ef992bd3828a9/tumblr_mj58az5bO31s5vwe6o1_400.gif",
+  "provider": "http://25.media.tumblr.com",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/149863-tumblr-mj58az5bo31s5vwe6o1-400-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 400,
+  "height": 320,
+  "orientation": "landscape",
+  "palette": [
+    "#070a0d",
+    "#538590",
+    "#426c75",
+    "#243f46",
+    "#67abbb"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "8c0e26331222a64c",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "cyber-wire",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 149863,
+    "class": "Image",
+    "connected_at": "2018-10-12T23:38:53.998Z",
+    "created_at": "2013-09-13T19:59:10.025Z"
+  },
+  "section": "B",
+  "vibe": [
+    "wireframe cyber"
+  ],
+  "elements": [
+    "wireframe",
+    "map",
+    "graticule"
+  ],
+  "screen": [
+    "crt",
+    "glow"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "partly",
+    "expected": 35,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "One centred element: a circle of ~240 px diameter at (196, 147) in a 400 x 320 frame, the equator a dashed horizontal line across it, the coastlines of the near hemisphere only (back face culled), nothing else on screen; 98 frames at 80 ms turn the globe once west to east",
+    "what": "A vector-display globe turning on black: cyan coastlines drawn twice like a beam retracing, a thin outline circle, a dashed equator and a few scattered dots",
+    "proposal": null
+  }
+}

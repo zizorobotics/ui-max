@@ -1,0 +1,80 @@
+{
+  "id": "arena-4287922",
+  "source": "arena",
+  "kind": "image",
+  "title": "films_avengers_cho_m_022.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287922",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287922-films-avengers-cho-m-022-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1200,
+  "height": 675,
+  "orientation": "landscape",
+  "palette": [
+    "#0d203c",
+    "#02021f",
+    "#585690",
+    "#323160"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "634d0f2e1d1b131b",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287922,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:44:38.462Z",
+    "created_at": "2019-05-16T19:44:38.448Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room",
+    "hologram glow"
+  ],
+  "elements": [
+    "hologram",
+    "particles",
+    "table",
+    "readout",
+    "slider",
+    "gauge",
+    "label",
+    "box",
+    "icon",
+    "rule",
+    "grid",
+    "window"
+  ],
+  "screen": [
+    "clean-render",
+    "glow"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "partly",
+    "expected": 42,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "A strict screen grid: a 30 px top bar of tags and icon buttons across the full width, the viewport (x 55-985, y 58-500) with a 2 px cyan border, a right sidebar (x 1005-1195) of two dial groups (3 + 3 arc dials, 45 px) and two highlighted readouts over a dotted table, a bottom band (y 515-675) split into a slider block (two rows of tick sliders with ratios), four 8-row tables in two pairs, two monitor tables and a dial block at the far right; all type 6-14 px squarish caps and mono numbers, highlighted cells in cyan; static frame.",
+    "what": "Dr Cho's full workstation from Avengers: Age of Ultron: a cyan-bordered viewport holding a violet particle sheet of skin tissue with a hexagonal mesh and white stitch waves, panels and rings inside it, a right sidebar of arc dials and readouts (62_H_7, PR_37.2), a bottom band of tick-slider controls (GX_8:1, DX_2:3) and six data tables (JS_DS_5, GT_AC_6, CT_MONITOR_78 X/HR, SCAN_MTR_56 S_1.2), and a top bar of tags and X:01 Y:01",
+    "proposal": null
+  }
+}

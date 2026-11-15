@@ -1,0 +1,33 @@
+{
+  "id": "arena-5740252",
+  "section": "B",
+  "bot": 9,
+  "channel": "cyber-interfaces-and-lines",
+  "family": "film-fui",
+  "family_new": null,
+  "vibe": ["hologram glow", "cockpit readout"],
+  "vibe_new": null,
+  "a_vibe": null,
+  "kind": "gif",
+  "what": "A commercial's face-scan interface: a false-colour thermal face, a yellow line drawing of a face that fills with red features and a cyan circuit overlay, a grid with a coloured blob, a cyan helix icon, a 'DNA SOURCE' data block, 'ERL.SN' set vertically at both edges, corner brackets",
+  "layout": "Three panels across a 1000 x 496 frame: the thermal face at the left (x 60-370), the line face at the centre (x 375-690), a 230 x 150 px grid at the top right with three yellow blocks under it, the helix icon and a five-line 6 px data block below it, a swoosh logo bottom right; vertical labels 'ERL.SN' in 16 px bold at x 20 and x 970, corner brackets at the four corners, a 6 px header line at the top; the faces cycle colour and the overlays build on over 49 frames of 70 ms.",
+  "elements": ["portrait", "wireframe", "grid", "label", "logo", "readout", "box"],
+  "screen": ["clean-render", "glow", "blur"],
+  "people": true,
+  "process": "A motion-graphics scan: a face photographed or rendered through a thermal colour ramp, a traced line face with animated overlays, data blocks typed on, slightly soft from video compression.",
+  "systems": ["image (a stand-in face) with post gradientMap thermal", "strokes (the line face traced, overlays drawn on with trim)", "shape (grid, blocks, brackets)", "glyphs (vertical labels, data block)", "post: blur 0.8, bloom"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "not-yet",
+  "expected_score": 25,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the face (thermal and drawn) that the screen is about", "tag": "photo-content", "kind": "content", "smallest_addition": "none: a face is content; trace the line face only", "points": 35 },
+    { "need": "overlays that build on over the line face", "tag": "build-on", "kind": "engine", "smallest_addition": "a 'sequence' driver: element ids with start times that set trim and visible together", "points": 4 }
+  ],
+  "blocker": "a person's face is the subject",
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": true,
+  "notes": "Trace: 49 frames at 70 ms, edges 3.4 px (video softness). A brand piece (a swoosh in the corner): the logo is content too."
+}

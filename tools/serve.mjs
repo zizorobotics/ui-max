@@ -29,7 +29,8 @@ const srv = createServer((req, res) => {
     return res.end(JSON.stringify(appStamp(+url.searchParams.get('since') || 0)));
   }
   if (url.pathname === '/__build-app' && req.method === 'POST') {   // the app's "rebuild" button: node tools/app.mjs build
-    execFile(process.execPath, [join(ROOT, 'tools/app.mjs'), 'build'], { cwd: ROOT, timeout: 600000 }, (err, stdout, stderr) => {
+    const section = url.searchParams.get('section') === 'B' ? ['--section', 'B'] : [];   // the Section B app (app-b/) rebuilds its own set
+    execFile(process.execPath, [join(ROOT, 'tools/app.mjs'), 'build', ...section], { cwd: ROOT, timeout: 600000 }, (err, stdout, stderr) => {
       res.writeHead(err ? 500 : 200, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end(`${stdout || ''}${stderr || ''}${err ? `\n${err.message}` : ''}`);
     });

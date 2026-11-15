@@ -1,0 +1,81 @@
+{
+  "id": "arena-10515721",
+  "source": "arena",
+  "kind": "image",
+  "title": "tumblr_npmy86leyc1rg96sno7_1280.png",
+  "description": "",
+  "author": "Adam Verones Parry",
+  "url": "https://www.are.na/block/10515721",
+  "source_url": "https://uibaka.tumblr.com/post/121032523969/%E3%82%B7%E3%83%89%E3%83%8B%E3%82%A2%E3%81%AE%E9%A8%8E%E5%A3%AB",
+  "provider": "https://64.media.tumblr.com",
+  "channels": [
+    "anime-interfaces-qnbnimspwp4"
+  ],
+  "dir": "collection-ui/arena/anime-interfaces-qnbnimspwp4/10515721-tumblr-npmy86leyc1rg96sno7-1280-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1280,
+  "height": 800,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#2c1209",
+    "#4b482a",
+    "#437263",
+    "#867446"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "084d4809484949a9",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "people"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10515721,
+    "class": "Image",
+    "connected_at": "2024-03-11T01:17:00.828Z",
+    "created_at": "2021-02-01T19:33:43.829Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board",
+    "hologram glow"
+  ],
+  "elements": [
+    "readout",
+    "label",
+    "table",
+    "list",
+    "bar",
+    "portrait",
+    "waveform",
+    "alert",
+    "hazard-stripe",
+    "rule",
+    "box",
+    "graticule"
+  ],
+  "screen": [
+    "drawn",
+    "glow"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "partly",
+    "expected": 42,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "1280 x 800 with black letterbox bars: the display recedes to the right in perspective (x 470-1260, y 40-760), framed by a cyan rule with corner ticks; left column: a hazard strip and '危' tag on top, '723' in large thin digits on a cyan plate, a framed greyscale portrait, then a 4-row table of big cyan kanji (心 圧 温 脳, ~60 px) against yellow segment-style numbers (54, 51, 35, 8); a vertical ruler with ticks; centre: a stick-figure body schematic of nodes, boxes and lines with two red '重傷' tags; right: a katakana name box at the top, two columns of eight status bars (yellow, green, red) each with a 3 px label and leader lines into the schematic, a 14-row checklist table with small coloured checkboxes at the bottom right; yellow waveform traces on the left edge; the foreground pilot's dark red hair and shoulder fill the left third",
+    "what": "a Knights of Sidonia medical display: a translucent cyan panel in perspective with a pilot ID 723 and portrait, vital signs as big kanji with yellow digits, a body schematic tagged 重傷, colour status bars and a checklist, seen past a red-haired pilot's head",
+    "proposal": null
+  }
+}

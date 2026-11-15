@@ -1,0 +1,77 @@
+{
+  "id": "arena-10515546",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_mvyjvq7a8f1s5oxc0o1_500.gifv",
+  "description": "",
+  "author": "Adam Verones Parry",
+  "url": "https://www.are.na/block/10515546",
+  "source_url": "https://animeuserinterface.tumblr.com/",
+  "provider": "https://64.media.tumblr.com",
+  "channels": [
+    "cyber-interfaces-and-lines"
+  ],
+  "dir": "collection-ui/arena/cyber-interfaces-and-lines/10515546-tumblr-mvyjvq7a8f1s5oxc0o1-500-gifv",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 500,
+  "height": 281,
+  "orientation": "landscape",
+  "palette": [
+    "#24466b",
+    "#4c7e87",
+    "#92c3e2",
+    "#000000",
+    "#c9e6e9"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "ec2a8f8c180d7030",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10515546,
+    "class": "Image",
+    "connected_at": "2024-03-31T12:54:38.774Z",
+    "created_at": "2021-02-01T19:25:52.633Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cockpit readout",
+    "alert board"
+  ],
+  "elements": [
+    "tape",
+    "reticle",
+    "readout",
+    "bar",
+    "label",
+    "footage",
+    "box"
+  ],
+  "screen": [
+    "drawn",
+    "film-composite",
+    "blur"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "partly",
+    "expected": 35,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "On a 500 x 281 frame: a black bar along the top edge with a tick at the centre; a 1 px cyan heading tape at y 45 numbered -70 to 70 every 10 with minor ticks; a vertical tape at x 445 numbered 20 to -50 with a yellow 00:09:37 readout on its pointer; the reticle (two curved brackets and four short bars, about 80 px across) at the centre; a second short tape at y 200 (-20 to 20); a 12 px segmented cyan counter '00:8745:58' and a yellow bar at the lower left; a black trapezoid bezel at the bottom centre with 'CENTER'; the painting fills everything behind; the counters run and the reticle bobs over 26 frames of 80 ms.",
+    "what": "An anime gun-camera view over a painted mountain valley with crows: a heading tape across the top, an elevation tape at the right, a yellow bracket reticle locked on a distant creature, a yellow time readout, a cyan counter with a level bar, a dark bezel at the foot marked CENTER",
+    "proposal": null
+  }
+}

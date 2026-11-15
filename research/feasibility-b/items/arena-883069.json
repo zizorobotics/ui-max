@@ -1,0 +1,33 @@
+{
+  "id": "arena-883069",
+  "section": "B",
+  "bot": 9,
+  "channel": "sci-fi-hud",
+  "family": "a-like",
+  "family_new": null,
+  "vibe": ["plot & schematic"],
+  "vibe_new": null,
+  "a_vibe": "noir line",
+  "kind": "image",
+  "what": "Chladni's 1787 plate Tab. IX: twenty numbered squares (107-126) of nodal-line patterns, engraved, in a double frame on an old folded sheet",
+  "layout": "A 1280 x 1624 scan: a double-ruled frame (x 55-1235, y 85-1565) holding a 4 x 5 grid of squares about 230 px a side with 60 px gutters, each with a 20 px italic number above its left corner and a few italic letter labels at its edges; one engraved pen about 4 px for the patterns and 2 px for the frames; 'Tab. IX.' top right, the engraver's signature bottom right; a vertical fold down the middle, foxing specks; a still.",
+  "elements": ["grid", "box", "label", "contour", "rule"],
+  "screen": ["print", "grain"],
+  "people": false,
+  "process": "Copperplate engraving of sand figures on vibrating square plates, printed on laid paper and scanned from a folded book page.",
+  "systems": ["strokes (tools/trace.py centre lines of every pattern; the squares and double frame as boxes)", "glyphs or strokes text (italic numbers and letters with serif, slant and nib)", "paper (tone, fibre, age with foxing, light across the fold)"],
+  "start_from": ["hundred-patterns", "two-pins", "four-elements-written"],
+  "level": "values",
+  "verdict": "now",
+  "expected_score": 80,
+  "confidence": "high",
+  "missing": [
+    { "need": "the fold's shading down the middle of the sheet", "tag": "page-fold", "kind": "engine", "smallest_addition": "paper's light with a band shading at a line (a fold) instead of a linear falloff", "points": 3 },
+    { "need": "the engraved italic numerals and script 'Tab. IX'", "tag": "typeface-missing", "kind": "content", "smallest_addition": "strokes text with serif, slant and nib on measured boxes", "points": 4 }
+  ],
+  "blocker": null,
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": false,
+  "notes": "No interface: a Section A plate (hundred-patterns traced forty tiles the same way, 0.967 / 88). The patterns could also be generated (zero sets of cos(n pi x) cos(m pi y) minus its swap), but the engraver's hand bends them: trace, don't solve."
+}

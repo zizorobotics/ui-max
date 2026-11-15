@@ -1,0 +1,80 @@
+{
+  "id": "arena-4288003",
+  "source": "arena",
+  "kind": "image",
+  "title": "hunterkiller_volk_territorystudio_02.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4288003",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4288003-hunterkiller-volk-territorystudio-02-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1280,
+  "height": 1024,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#1a281a",
+    "#207a19",
+    "#26a41c"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "c8bc340e3e3e9c98",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4288003,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:51:39.336Z",
+    "created_at": "2019-05-16T19:51:39.324Z"
+  },
+  "section": "B",
+  "vibe": [
+    "instrument console",
+    "cockpit readout",
+    "war room"
+  ],
+  "elements": [
+    "scope",
+    "reticle",
+    "map",
+    "readout",
+    "label",
+    "table",
+    "alert",
+    "box",
+    "menu",
+    "rule",
+    "compass"
+  ],
+  "screen": [
+    "clean-render",
+    "glow"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "close",
+    "expected": 64,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "1280 x 1024 on black: the disc (centre 560, 505; radius 410) with eight rings, four radials, an inner bold ring of 190 px and a 40 px ringed box at the centre, rim ticks every 5 degrees and a ring of dots outside it; the sweep at about 155 degrees; a right column (x 1060-1260) of two Cyrillic tables (labels left, two number columns, 11 px squarish numerals), the alert box, a 28 px readout, two button + value rows, a second readout, a lower table and a filled button; small status tabs top left and readouts bottom left; P884 P885 P886 legends at the top and bottom right; static frame of a sweeping display.",
+    "what": "The Russian submarine Konek's radar from Hunter Killer: a plan-position display of range rings and radials with a bright sweep line, green returns smeared and fading behind the sweep, a ringed centre, rim ticks and dots, Cyrillic readout tables in a squarish face, a TORPEDO DETECTED alert box, large readouts (4.7, 3.4), boxed values and buttons; green on black",
+    "proposal": "instrument console: operator screens of real machinery (sonar waterfalls, radar discs with rings and sweeps, filled readout boxes, button grids, bar gauges, audio desks) in one phosphor hue on black, flat and realistic"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "arena-15210376",
+  "source": "arena",
+  "kind": "image",
+  "title": "8157a139cb24e90e309ad6465ca1568a.png",
+  "description": "",
+  "author": "splitends 8707",
+  "url": "https://www.are.na/block/15210376",
+  "source_url": "https://mirror.webampskins.org/screenshots/8157a139cb24e90e309ad6465ca1568a.png",
+  "provider": "https://mirror.webampskins.org",
+  "channels": [
+    "winamp-gtmojzsjtde"
+  ],
+  "dir": "collection-ui/arena/winamp-gtmojzsjtde/15210376-8157a139cb24e90e309ad6465ca1568a-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 275,
+  "height": 348,
+  "orientation": "portrait",
+  "palette": [
+    "#ffffff",
+    "#bfbbc0",
+    "#969696",
+    "#d9ceda"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "7135483331314373",
+  "tags": [
+    "image",
+    "portrait",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "device-skin",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 15210376,
+    "class": "Image",
+    "connected_at": "2022-02-17T07:29:38.096Z",
+    "created_at": "2022-02-17T07:29:38.059Z"
+  },
+  "section": "B",
+  "vibe": [
+    "skin bitmap"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "readout",
+    "label",
+    "spectrum",
+    "slider",
+    "bar",
+    "button",
+    "icon",
+    "list",
+    "table",
+    "scrollbar",
+    "gauge",
+    "bevel"
+  ],
+  "screen": [
+    "bitmap",
+    "none"
+  ],
+  "judge": {
+    "bot": 8,
+    "verdict": "partly",
+    "expected": 52,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "Winamp 2's fixed skin grid at 1 : 1, three 275 x 116 windows stacked, each under a silver bar with a centred caps title ('SPYAMP', 'EQUALIZER', 'PLAYLIST'): main (a recessed panel with dark 9 x 13 digits at 48,26, a level meter and a 'VISUAL' caption; marquee at 111,27; '128 KBPS 44 KHZ' and a MONO/STEREO lamp pair; VOLUME and BALANCE captions under the sliders; violet EQ and PL keys; transport row at y 88 as round chrome buttons of 14-22 px with captions under them; an OPTIONS block at the right), equalizer (EQ ON/OFF and AUTO toggles at y 18, PRESETS right, a +20dB/0dB/-20dB scale beside PREAMP, eleven white 14 x 63 tracks with violet thumbs over a faint disc graphic), playlist (four 13 px rows of ~9 px Arial in violet on white, times right over 243 x 58; round keys ADD REMOVE SELECT MISC with captions, a mini time and a large round star key at the lower right); every caption is 4-5 px caps; static",
+    "what": "'SPYAMP' Winamp skin: an industrial silver-white and violet hardware look with round chrome buttons, dark LED digits, a green-to-red level meter, tiny technical caps labels (VISUAL, STOP, PAUSE, OPEN, OPTIONS, VOLUME, BALANCE, MONO STEREO, PRESETS, PREAMP, ADD, REMOVE, SELECT, MISC), a ghosted disc behind the preamp, violet EQ thumbs on a +20dB/0dB/-20dB scale, and a white playlist in violet",
+    "proposal": null
+  }
+}

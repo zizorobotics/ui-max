@@ -1,0 +1,75 @@
+{
+  "id": "arena-26121273",
+  "source": "arena",
+  "kind": "image",
+  "title": "gfyiu99xyaai04y?format=png-name=900x900",
+  "description": "",
+  "author": "eric couture",
+  "url": "https://www.are.na/block/26121273",
+  "source_url": "https://twitter.com/home",
+  "provider": "https://pbs.twimg.com",
+  "channels": [
+    "favorites-from-unsecured-cctv-cameras"
+  ],
+  "dir": "collection-ui/arena/favorites-from-unsecured-cctv-cameras/26121273-gfyiu99xyaai04y-format-png-name-900x900",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "palette": [
+    "#b77b36",
+    "#12161c",
+    "#667e7b",
+    "#48504f",
+    "#d8f4e7"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "c8c271b398392acb",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "cctv-osd",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 26121273,
+    "class": "Image",
+    "connected_at": "2024-02-03T22:08:43.906Z",
+    "created_at": "2024-02-03T22:08:43.895Z"
+  },
+  "section": "B",
+  "vibe": [
+    "surveillance frame"
+  ],
+  "elements": [
+    "footage",
+    "icon",
+    "box",
+    "timestamp",
+    "label",
+    "reticle"
+  ],
+  "screen": [
+    "bitmap",
+    "grain",
+    "jpeg",
+    "curvature"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "not-yet",
+    "expected": 24,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "800 x 600: a steep downward wide-angle view, orange wooden beams crossing from the top left to the centre and down the right, dark clutter and racks down the right side, a pale lit floor at the bottom left, all under heavy colour noise and smear; the viewer overlay: a grey round PTZ pad with four arrows at the top left (x 15-60), a yellow disc at the top right, a 1 px dotted rectangle at the centre (x 350-460, y 300-395), dotted arcs of the fisheye circle at both sides, 4 px OSD text along the top edge and two lines of 5 px white text at the bottom left (one reads 'Storage cannot be written (bad storage)')",
+    "what": "a noisy dewarped fisheye view looking down a cluttered shaft lined with orange beams and shelving, under a camera viewer's overlay: a PTZ arrow pad, a yellow status dot, a dotted zone box, dotted circle guides and an error line 'Storage cannot be written'",
+    "proposal": null
+  }
+}

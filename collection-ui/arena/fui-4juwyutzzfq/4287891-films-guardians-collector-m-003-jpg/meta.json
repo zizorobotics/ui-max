@@ -1,0 +1,78 @@
+{
+  "id": "arena-4287891",
+  "source": "arena",
+  "kind": "image",
+  "title": "films_guardians_collector_m_003.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287891",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287891-films-guardians-collector-m-003-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1200,
+  "height": 675,
+  "orientation": "landscape",
+  "palette": [
+    "#2a0d39",
+    "#0f0419",
+    "#622871",
+    "#7c549e"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "1705151f4d696533",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287891,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:41:02.746Z",
+    "created_at": "2019-05-16T19:41:02.736Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room"
+  ],
+  "elements": [
+    "spectrum",
+    "bar",
+    "label",
+    "box",
+    "logo",
+    "icon",
+    "rule",
+    "hazard-stripe"
+  ],
+  "screen": [
+    "crt",
+    "scanlines",
+    "grain",
+    "glow",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "close",
+    "expected": 60,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "The same notched frame as arena-4287886: the top 45 % a chart of about 120 thin bars (2-4 px wide, heights 30-190 px) rising from an axis at y 305 with a column of alien labels at the left, the hexagon row on the centre line, a diagonally hatched rectangle (x 145-1055, y 505-620) with six 70 px ring buttons evenly spaced, tiny footer labels; 7-9 px alien script with chroma fringes; static frame.",
+    "what": "The Collector's screen from Guardians of the Galaxy, second state: a dense bar chart of thin pink and blue vertical bars with alien glyph labels over a red axis, the red hexagon emblem with smaller hexagon outlines, a hatched box holding six ringed buttons with alien labels, a red notched frame, all under heavy video degradation",
+    "proposal": "worn signal: a simple interface seen through a failing video signal (horizontal banding, chroma split, noise, rolling dark bars, lost-feed panes)"
+  }
+}

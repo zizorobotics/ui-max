@@ -1,0 +1,75 @@
+{
+  "id": "arena-15174775",
+  "source": "arena",
+  "kind": "image",
+  "title": "a_p_fitadv_04_fallback.png.jpeg",
+  "description": "",
+  "author": "antoine mougenot",
+  "url": "https://www.are.na/block/15174775",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/15174775-a-p-fitadv-04-fallback-png-jpeg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1600,
+  "height": 894,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#ffffff",
+    "#b92728",
+    "#e6e6e6",
+    "#b34646"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "f0717070707071f0",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "plot-schematic",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 15174775,
+    "class": "Image",
+    "connected_at": "2024-12-03T18:44:43.824Z",
+    "created_at": "2022-02-15T09:56:24.593Z"
+  },
+  "section": "B",
+  "vibe": [
+    "plot & schematic"
+  ],
+  "elements": [
+    "map",
+    "contour",
+    "compass",
+    "readout",
+    "label",
+    "scope",
+    "graticule"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "close",
+    "expected": 72,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Three equal full-height columns (~530 × 894 px): each has a three-line mono caption top-left (~13 px caps, wide tracking), a readout row at y ~210 (value left, N centre, value right), a ~440 px circular plot centred with W and E at its equator, a coordinate row at y ~690 and a one-line footer at y ~870; the plots are concentric rings with hour arcs, a grid of arrows with dotted isolines labelled 230–250, and contour lines labelled 991–1033; static, with some captions caught mid-decode (shifted letters).",
+    "what": "Three weather-instrument panels for a sportswear campaign: a sun-path diagram in white on red, a field of wind arrows and dotted isolines on black, isobars with H/L marks and a cold front on white, each framed by mono readouts (temperatures, speeds, coordinates) and compass letters.",
+    "proposal": null
+  }
+}

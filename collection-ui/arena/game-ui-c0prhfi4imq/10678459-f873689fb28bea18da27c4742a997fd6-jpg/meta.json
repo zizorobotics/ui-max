@@ -1,0 +1,75 @@
+{
+  "id": "arena-10678459",
+  "source": "arena",
+  "kind": "image",
+  "title": "f873689fb28bea18da27c4742a997fd6.jpg",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10678459",
+  "source_url": "https://i.pinimg.com/originals/f8/73/68/f873689fb28bea18da27c4742a997fd6.jpg",
+  "provider": "https://i.pinimg.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10678459-f873689fb28bea18da27c4742a997fd6-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 960,
+  "height": 540,
+  "orientation": "landscape",
+  "palette": [
+    "#2a4050",
+    "#0e131d",
+    "#302632",
+    "#af8575",
+    "#d8ceaa"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "4e6f3f0f0fce490b",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10678459,
+    "class": "Image",
+    "connected_at": "2021-02-10T00:37:38.003Z",
+    "created_at": "2021-02-10T00:37:37.987Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "label",
+    "icon",
+    "logo",
+    "box",
+    "readout",
+    "card"
+  ],
+  "screen": [
+    "clean-render",
+    "glow"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "partly",
+    "expected": 45,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Centred column on 960 x 540: seven equal capsules (~300 x 30 px, ~43 px pitch, x 330-630, y 115-410) with letterspaced Japanese labels centred, lock icons at their left ends, the selected one pink with a white rim; the logo centred above (y 25-85), a gold-rimmed help box centred below (300-660 x 425-475), a gem counter top right, a legend chip bottom right, a card bottom left; arcs and star trails sweep diagonally behind; a still.",
+    "what": "A Japanese game's pause menu: a centred stack of seven teal capsule buttons (the first pink and selected) under a logo in an invented alphabet, over a dark gradient swept by cream arcs and a trail of glowing stars, with a tarot-style cat card bottom left.",
+    "proposal": null
+  }
+}

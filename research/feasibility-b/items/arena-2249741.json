@@ -1,0 +1,33 @@
+{
+  "id": "arena-2249741",
+  "section": "B",
+  "bot": 7,
+  "channel": "terminal-mqtka2okzma",
+  "family": "a-like",
+  "family_new": null,
+  "vibe": ["flat editorial"],
+  "vibe_new": null,
+  "a_vibe": "flat editorial",
+  "kind": "gif",
+  "what": "SPACE FOR THOUGHT: a fixed field of about 50 small white plus marks on black; each frame a different hairline polygon joins some of them, with SPACE set in outline along one edge and FOR THOUGHT in solid white grotesk caps in a corner.",
+  "layout": "A 1280 × 1576 black frame with the marks scattered over the middle 80 % (each ~18 px across, 1.5 px lines, never moving); per frame one closed polygon of 4–6 vertices sits on marks (1.5 px white rule, ticks overshooting at corners), SPACE (~60 px caps, outline) laid along an edge or a corner, FOR THOUGHT (~60 px, two right-aligned lines) tucked into the opposite inside corner; the gif steps through 8 such states.",
+  "elements": ["label", "rule", "grid"],
+  "screen": ["clean-render", "none"],
+  "people": false,
+  "process": "A layout system shown as a slideshow: one constellation of registration crosses, and each slide draws a different frame through them for the same two words.",
+  "systems": ["strokes (plus marks as dots of two short lines at measured centres; one polygon path per state with visible keys)", "glyphs (FOR THOUGHT in Arial stand-in on measured boxes; SPACE with outline, rotate per state)", "drivers (step keys over the 8 frames)", "display flat"],
+  "start_from": ["kunst-tunnels", "two-pins"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 85,
+  "confidence": "high",
+  "missing": [
+    { "need": "the grotesk (Helvetica-like) with its outline cut", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Arial on measured boxes; outline width measured off the frame", "points": 4 }
+  ],
+  "blocker": null,
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": true,
+  "notes": "8 frames at 2 fps (loop ~7 s), motion flicker = a slideshow of states; monochrome. Read each state's polygon vertices off the marks (they coincide), and the marks once from frame 1. No interface: a typographic poster series."
+}

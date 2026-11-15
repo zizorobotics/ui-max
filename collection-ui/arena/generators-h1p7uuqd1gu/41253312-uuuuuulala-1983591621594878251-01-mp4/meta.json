@@ -1,0 +1,78 @@
+{
+  "id": "arena-41253312",
+  "source": "arena",
+  "kind": "video",
+  "title": "uuuuuulala-1983591621594878251-01.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/41253312",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/41253312-uuuuuulala-1983591621594878251-01-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 2006,
+  "height": 1504,
+  "orientation": "landscape",
+  "palette": [
+    "#e6ff0c",
+    "#25ed88",
+    "#f1efe7",
+    "#b6bcb0",
+    "#b1f936"
+  ],
+  "chroma": "high-chroma",
+  "tone": "light",
+  "hash": "1f39695169219c9c",
+  "tags": [
+    "video",
+    "landscape",
+    "high-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 41253312,
+    "class": "Attachment",
+    "connected_at": "2025-11-20T15:37:46.379Z",
+    "created_at": "2025-11-20T15:37:46.325Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "shader playground",
+  "elements": [
+    "canvas",
+    "slider",
+    "readout",
+    "label",
+    "button",
+    "swatch",
+    "colour-picker",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "close",
+    "expected": 66,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "a 2006 x 1504 frame: the canvas fills it; a 592 px light-grey card (x 1397–1989, y 8–1140, radius ~12, soft shadow) at top right: a 'Presets' heading, a 2 x 2 grid of 270 x 48 grey buttons, then 62 px rows: a 20 px mono label at x 1415, a 48 px swatch and a hex field or a 210 px slider (rule with a 14 x 32 grey knob) and a 92 x 44 value box right-aligned at x 1968; a colour picker (saturation square, hue strip, alpha strip) drops over the rows in one frame; the spiral centred at about (990, 760), arms widening outward",
+    "what": "a spiral shader playground: a two-colour spiral (navy and white, then mint and yellow, then thin grey lines on mint with noise) filling the frame and turning, beside a light floating panel with four preset buttons, two colour rows with hex fields and fourteen mono-labelled sliders with value boxes",
+    "proposal": "shader playground"
+  }
+}

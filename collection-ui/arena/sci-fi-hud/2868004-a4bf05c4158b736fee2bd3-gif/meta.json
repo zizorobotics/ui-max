@@ -1,0 +1,70 @@
+{
+  "id": "arena-2868004",
+  "source": "arena",
+  "kind": "gif",
+  "title": "a4bf05c4158b736fee2bd3.gif",
+  "description": "",
+  "author": "Terkel Gjervig",
+  "url": "https://www.are.na/block/2868004",
+  "source_url": "https://savee.it/i/yw3nYXW/",
+  "provider": "https://dr.savee-cdn.com",
+  "channels": [
+    "sci-fi-hud"
+  ],
+  "dir": "collection-ui/arena/sci-fi-hud/2868004-a4bf05c4158b736fee2bd3-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 500,
+  "height": 278,
+  "orientation": "landscape",
+  "palette": [
+    "#010001",
+    "#2c2b2c",
+    "#565456",
+    "#757375"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "45535b322331a9ac",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "terminal-dos",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 2868004,
+    "class": "Image",
+    "connected_at": "2019-01-21T10:07:12.155Z",
+    "created_at": "2018-10-14T13:24:49.936Z"
+  },
+  "section": "B",
+  "vibe": [
+    "phosphor text"
+  ],
+  "a_vibe": "type as matter",
+  "elements": [
+    "grid",
+    "label"
+  ],
+  "screen": [
+    "bitmap",
+    "none"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "partly",
+    "expected": 40,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A text-mode grid filling the 500 x 278 frame: about 62 columns by 23 rows of 8 x 12 px cells, every cell one glyph chosen by the brightness under it, columns of glyphs down both edges and a figure or corridor shape in the middle; no frame, no labels; the grid stays put while the glyphs change with the video over 69 frames of 70 ms.",
+    "what": "An ASCII-art video: white monospace characters (. : ; i r 7 2 Z 8 B M W) on black drawing a moving dark scene, the densest glyphs where the picture is brightest",
+    "proposal": null
+  }
+}

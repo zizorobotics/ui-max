@@ -1,0 +1,75 @@
+{
+  "id": "arena-776010",
+  "source": "arena",
+  "kind": "image",
+  "title": "R-5438821-1393495540-6796.jpeg.jpg",
+  "description": "",
+  "author": "Chris Sherrón",
+  "url": "https://www.are.na/block/776010",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "sci-fi-hud"
+  ],
+  "dir": "collection-ui/arena/sci-fi-hud/776010-r-5438821-1393495540-6796-jpeg-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 600,
+  "height": 597,
+  "orientation": "square",
+  "palette": [
+    "#ffffff",
+    "#0f1416",
+    "#103f69",
+    "#0a2740",
+    "#9ea5a0"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "f0ecd0cc8cf2ecf0",
+  "tags": [
+    "image",
+    "square",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "cyber-wire",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 776010,
+    "class": "Image",
+    "connected_at": "2019-01-25T10:21:43.315Z",
+    "created_at": "2016-11-22T20:19:07.670Z"
+  },
+  "section": "B",
+  "vibe": [
+    "wireframe cyber",
+    "plot & schematic"
+  ],
+  "elements": [
+    "map",
+    "graticule",
+    "rule",
+    "label",
+    "logo",
+    "wireframe"
+  ],
+  "screen": [
+    "print",
+    "bitmap"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 600 x 597 scan: the disc a 560 px circle centred at x 300, y 300 with a silver 60 px hub and clear ring; on it the map's coastlines as 2 px blue lines stepped on a pixel grid, a tilted ellipse crossing the globe, a vertical axis from the hub up to y 75 and a horizontal one to the right edge with tick marks every 40 px and an arrowhead, two 12 px bitmap labels at left and below, a logo and catalogue number right of the hub, copyright text curved round the lower rim; a still.",
+    "what": "A CD (Record Makers, 2002) scanned on white: a black disc printed with a blue pixel-stepped world map (Europe, Africa, the Americas' edge), an orbit ellipse, two ticked axes, bitmap labels 'Wireless Internet' and 'Arpanet', rim text in tiny type",
+    "proposal": null
+  }
+}

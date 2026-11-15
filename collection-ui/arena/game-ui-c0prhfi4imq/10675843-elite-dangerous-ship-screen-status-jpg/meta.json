@@ -1,0 +1,80 @@
+{
+  "id": "arena-10675843",
+  "source": "arena",
+  "kind": "image",
+  "title": "elite-dangerous-ship-screen-status.jpg",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10675843",
+  "source_url": "https://interfaceingame.com/wp-content/uploads/elite-dangerous/elite-dangerous-ship-screen-status.jpg",
+  "provider": "https://interfaceingame.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10675843-elite-dangerous-ship-screen-status-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#380101",
+    "#94552d",
+    "#552317"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "0113170b63e393cc",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10675843,
+    "class": "Image",
+    "connected_at": "2021-02-09T22:32:24.555Z",
+    "created_at": "2021-02-09T22:32:24.518Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid",
+    "hologram glow"
+  ],
+  "elements": [
+    "menu",
+    "card",
+    "list",
+    "bar",
+    "gauge",
+    "progress",
+    "readout",
+    "label",
+    "icon",
+    "portrait",
+    "button",
+    "footage",
+    "starfield"
+  ],
+  "screen": [
+    "film-composite",
+    "glow"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "partly",
+    "expected": 40,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "One panel (~1060 x 640 px) turned toward the viewer: a tab bar of five words plus a home button; a left column with a portrait card (CMDR name), four rank rows (an emblem icon left, a small caption and a large right-aligned rank title in the rank's colour, a thin progress bar and a percentage) and a three-line BALANCE / REBUY / NOTORIETY list with right-aligned values; a right column with a ship card (maker's logo box, three lines) over a tile grid (2 large, then 2, then 3 tiles, each a line icon over a caps label, ~1 px rules between tiles) and a transport bar with a wide yellow play button; further left on the dashboard, three segmented SYS / ENG / WEP pip columns, a FUEL bar and three status lines, also in perspective; an orange cratered planet top right, stars, the dark cockpit pipe across the bottom; a still.",
+    "what": "Elite Dangerous' right cockpit panel, Status tab (1920 x 1080): commander card and four rank rows with coloured progress bars, a ship card, a 2-3-3 tile grid of line-icon buttons and a yellow media bar, in perspective beside the power-distributor pips and fuel gauge, under an orange planet and stars.",
+    "proposal": null
+  }
+}

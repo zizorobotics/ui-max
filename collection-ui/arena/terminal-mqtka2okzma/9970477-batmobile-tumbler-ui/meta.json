@@ -1,0 +1,79 @@
+{
+  "id": "arena-9970477",
+  "source": "arena",
+  "kind": "link",
+  "title": "Batmobile (Tumbler) UI",
+  "description": "https://blindltd.com/batman-begins",
+  "author": "Maxim Leyzerovich",
+  "url": "https://www.are.na/block/9970477",
+  "source_url": "https://twitter.com/BLIND_LTD/status/1307431261447880713",
+  "provider": "Twitter",
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/9970477-batmobile-tumbler-ui",
+  "file": null,
+  "preview": "preview.gif",
+  "frames": null,
+  "width": 720,
+  "height": 540,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#69451c",
+    "#22150a",
+    "#c78218"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "00412d2d252d1100",
+  "tags": [
+    "link",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "preview-only",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 9970477,
+    "class": "Link",
+    "connected_at": "2025-01-14T20:46:40.209Z",
+    "created_at": "2020-12-20T23:27:47.617Z"
+  },
+  "section": "B",
+  "vibe": [
+    "phosphor text",
+    "plot & schematic"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "menu",
+    "table",
+    "list",
+    "wireframe",
+    "grid",
+    "readout",
+    "label",
+    "progress",
+    "box"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "partly",
+    "expected": 58,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 720 × 540 preview with one framed panel (~610 × 280 px) centred: a header strip (a filled tab, an outlined tab, a right-aligned caption, the table title in its own cell), the viewport ~470 × 245 px with a ~22 px square grid and the wireframe centred, a right column (~125 px) with the table in ~9 px mono (four columns: №, PROG, CODE, RES, 16 rows at ~11 px pitch), the thumbnail with five labelled checkboxes, and 15 bar cells in a box along the bottom; static in the preview.",
+    "what": "A Batmobile (Tumbler) diagnostic panel in amber on black: TOP_VIEW / REAR_VIEW tabs over a gridded viewport with the vehicle's wireframe top view, a PLAN DETAIL: LOW / SCALE 1:100 caption, a DIAGNOSTIC_CHECKS table of 16 coded rows (01 BIOS 07/4E OK …), a small vehicle thumbnail with view checkboxes and a row of bar cells.",
+    "proposal": null
+  }
+}

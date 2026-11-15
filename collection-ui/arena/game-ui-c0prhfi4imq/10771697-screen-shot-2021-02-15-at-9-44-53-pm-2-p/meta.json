@@ -1,0 +1,76 @@
+{
+  "id": "arena-10771697",
+  "source": "arena",
+  "kind": "image",
+  "title": "screen-shot-2021-02-15-at-9.44.53-pm-2-.png",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10771697",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10771697-screen-shot-2021-02-15-at-9-44-53-pm-2-p",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#262c28",
+    "#394746",
+    "#cfd1d0",
+    "#826c53"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "4b69393919c8d131",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "design-spec",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10771697,
+    "class": "Image",
+    "connected_at": "2021-02-16T03:29:37.929Z",
+    "created_at": "2021-02-16T03:29:37.907Z"
+  },
+  "section": "B",
+  "vibe": [
+    "spec sheet"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "label",
+    "icon",
+    "box",
+    "rule",
+    "hazard-stripe",
+    "footage"
+  ],
+  "screen": [
+    "clean-render",
+    "blur",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "close",
+    "expected": 70,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Three columns at x 142, 713 and 1295 (each button ~490 x 118 px) by five rows at a ~182 px pitch (y 122-968) on 1920 x 1080; every button is a left accent (a 2 px rule, a 20 px bar, a dashed rule, a lock or star on a broken rule) plus an uppercase label ~28 px in a light geometric sans starting ~70 px right of it; highlighted adds a dot screen or a hatched bar, selected fills the whole box (white, orange #e07a28, grey hatch, red, white) with dark type; the GDC watermark bottom right; a still frame of a talk video.",
+    "what": "A GDC talk slide of a game's button states: a 3 x 5 matrix (idle, highlighted, selected by normal, previous, disabled, locked, new) of list buttons built from accent bars, dot screens, diagonal hatching, filled boxes, a lock and a star, over a heavily blurred forest photo.",
+    "proposal": null
+  }
+}

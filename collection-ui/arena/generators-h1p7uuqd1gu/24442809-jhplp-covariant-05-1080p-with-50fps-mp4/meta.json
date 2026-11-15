@@ -1,0 +1,81 @@
+{
+  "id": "arena-24442809",
+  "source": "arena",
+  "kind": "video",
+  "title": "jhplp_covariant_05-1080p-with-50fps-.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/24442809",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/24442809-jhplp-covariant-05-1080p-with-50fps-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#f7d6ce",
+    "#274c5f",
+    "#80e9fc",
+    "#b2e2ed",
+    "#76929e"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "ccccdcd0c8c8c0c4",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 24442809,
+    "class": "Attachment",
+    "connected_at": "2023-10-30T22:16:41.907Z",
+    "created_at": "2023-10-30T22:16:41.896Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "label",
+    "readout",
+    "slider",
+    "swatch",
+    "button",
+    "menu",
+    "logo",
+    "canvas",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "grain"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "close",
+    "expected": 60,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "A 1204 x 838 window with a soft shadow at (361, 112) on #f6d5cc; a 282 px navy (#1f3a52) panel with 28 px margins: a two-tab segmented control (active cyan), then groups of a ~19 px title with a small grey value beside it over a hairline slider with end ticks and grey end labels, three 32 px diagonal-split swatches with numbers, an outlined On/Off pair, a small cyan button, the lowercase wordmark (~36 px light grotesk) at the foot; a 68 px export bar under the canvas with a label, two outlined dropdowns and two cyan download squares; the canvas (922 x 770) is the field; it flows continuously, sliders move as the cursor drags.",
+    "what": "The 'covariantflow' brand tool in a macOS window on pale pink: a navy panel (Basic and Advanced tabs, split-colour swatches, sliders with values and end labels, an On/Off toggle, Randomise, the wordmark) and an export bar frame a grainy canvas where a soft band of colour flows in an S-curve, one edge cut by a crisp bright rim, the other fading out.",
+    "proposal": null
+  }
+}

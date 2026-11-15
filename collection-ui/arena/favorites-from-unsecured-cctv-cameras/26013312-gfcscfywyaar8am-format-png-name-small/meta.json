@@ -1,0 +1,70 @@
+{
+  "id": "arena-26013312",
+  "source": "arena",
+  "kind": "image",
+  "title": "gfcscfywyaar8am?format=png-name=small",
+  "description": "",
+  "author": "eric couture",
+  "url": "https://www.are.na/block/26013312",
+  "source_url": "https://twitter.com/Unsecured_CCTV",
+  "provider": "https://pbs.twimg.com",
+  "channels": [
+    "favorites-from-unsecured-cctv-cameras"
+  ],
+  "dir": "collection-ui/arena/favorites-from-unsecured-cctv-cameras/26013312-gfcscfywyaar8am-format-png-name-small",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 640,
+  "height": 480,
+  "orientation": "landscape",
+  "palette": [
+    "#5f7d96",
+    "#1e2022",
+    "#8c8e8f",
+    "#c1b6a5"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "9f070f07131f4f6e",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "cctv-osd",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 26013312,
+    "class": "Image",
+    "connected_at": "2024-01-30T04:00:23.183Z",
+    "created_at": "2024-01-30T04:00:23.149Z"
+  },
+  "section": "B",
+  "vibe": [
+    "surveillance frame"
+  ],
+  "elements": [
+    "timestamp",
+    "label",
+    "footage"
+  ],
+  "screen": [
+    "bitmap",
+    "jpeg",
+    "grain"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "partly",
+    "expected": 35,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "640 x 480: the mountain's snowy cone fills the centre and lower half (summit at x ~330, y 190), flanks running off both sides; a dark trunk and branches frame the left edge and a bare branch the top right; a band of dark conifers along the bottom; the OSD at the top left in white with a black outline: the date and time on one line (~14 px cap, x 20-260, y 15-32) and the katakana name under it (x 20-80, y 37-50)",
+    "what": "a Japanese webcam frame of snow-capped Mount Fuji at dawn under a blue sky, framed by dark tree silhouettes, with an outlined OSD '2024/01/30 07:02:25' and 'フジサン'",
+    "proposal": null
+  }
+}

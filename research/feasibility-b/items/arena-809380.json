@@ -1,0 +1,33 @@
+{
+  "id": "arena-809380",
+  "section": "B",
+  "bot": 9,
+  "channel": "sci-fi-hud",
+  "family": "off-target",
+  "family_new": null,
+  "vibe": ["war room"],
+  "vibe_new": null,
+  "a_vibe": null,
+  "kind": "link",
+  "what": "BLIND studio's Rogue One project page as a link preview: logo and nav bar over three film stills of practical set screens (a silhouetted officer in a dark control room, red consoles with white vector maps, a dot-grid targeting screen)",
+  "layout": "A centred 900 px web column on near-black: a header row (BLIND. logo left, phone, mail and five social squares right) over a 1 px rule, a black title bar with a hamburger and the bold sans title, then three full-width 16:6.7 stills stacked with 20 px gutters; nothing moves.",
+  "elements": ["logo", "title-bar", "rule", "footage", "map", "grid", "readout", "label"],
+  "screen": ["web", "photo-of-screen", "film-composite"],
+  "people": false,
+  "process": "A web page laying out photographs of film-set screens; the screens themselves are white vector line art on dark CRTs photographed on a lit set.",
+  "systems": ["shape (page column, bars, rules)", "glyphs (Arial Black stand-in for the logo, Arial for the nav)", "image (three stand-in stills)"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "not-yet",
+  "expected_score": 15,
+  "confidence": "high",
+  "missing": [
+    { "need": "the three film stills that are 85 % of the page", "tag": "footage-under-ui", "kind": "content", "smallest_addition": "stand-in stills only; or fetch the stills as their own references and judge those", "points": 45 },
+    { "need": "the page grid (header row, title bar, stacked image column)", "tag": "layout-grid", "kind": "engine", "smallest_addition": "a layout system: boxes, rules and text placed on a declared column grid", "points": 5 }
+  ],
+  "blocker": "the photographs are the page",
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": false,
+  "notes": "A link preview, so off-target by the brief. The screens inside are good film-fui (white vector building maps on CRTs, a dot-grid with a targeting box and corner numbers 330 / 863): worth fetching as stills of their own. The officer is a small silhouette, not a portrait."
+}

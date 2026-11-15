@@ -1,0 +1,77 @@
+{
+  "id": "arena-4287885",
+  "source": "arena",
+  "kind": "image",
+  "title": "films_guardians_milano_m_004.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287885",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287885-films-guardians-milano-m-004-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1200,
+  "height": 675,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#311e0d",
+    "#55381e"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "51694dd68cac6351",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287885,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:41:00.153Z",
+    "created_at": "2019-05-16T19:41:00.100Z"
+  },
+  "section": "B",
+  "vibe": [
+    "dial cluster",
+    "cockpit readout"
+  ],
+  "elements": [
+    "map",
+    "grid",
+    "gauge",
+    "reticle",
+    "rule",
+    "readout",
+    "label",
+    "tape",
+    "box",
+    "particles"
+  ],
+  "screen": [
+    "clean-render",
+    "blur"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "close",
+    "expected": 63,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A framed rectangle (about 1080 x 480 inside a ruled border): a header band at top (two rows of 8 number pairs between bar-tick blocks), header and footer readout rows outside the frame in 13 px squarish type, a vertical ticked tape at the right edge with readouts, a left edge of small tag bars; inside, a dot matrix of about 24 px pitch, a 420 px nest of concentric arcs centred slightly right of middle, a diagonal through two 40 px ringed nodes each with a fan of 20-25 rays reaching 300-400 px, small labels (LOC_01, PROCESS, 025_A0) and three tag boxes at bottom right; static frame.",
+    "what": "A Milano navigation chart from Guardians of the Galaxy: concentric orbit arcs round a ringed centre, a diagonal line through two ringed nodes each throwing a fan of rays with small markers, over a dot-matrix field of red and orange squares and circles, framed by rows of readouts, a header band of number columns with bar ticks, a vertical tape at right and tag boxes",
+    "proposal": "dial cluster: flat concentric gauges (rings, arc segments, tick rings, nested polygons) with tagged readouts in two or three hues on black; the designed-instrument look of film cockpits"
+  }
+}

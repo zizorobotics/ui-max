@@ -1,0 +1,75 @@
+{
+  "id": "arena-4207497",
+  "source": "arena",
+  "kind": "image",
+  "title": "IMG_4487.jpg",
+  "description": "",
+  "author": "3000000000 am",
+  "url": "https://www.are.na/block/4207497",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/4207497-img-4487-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1024,
+  "height": 563,
+  "orientation": "landscape",
+  "palette": [
+    "#4b4e61",
+    "#9e9dad",
+    "#7a7983",
+    "#cacccd",
+    "#343846"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "df676d7602d99d16",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "light"
+  ],
+  "family": "hud-cockpit",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4207497,
+    "class": "Image",
+    "connected_at": "2019-05-07T16:43:14.446Z",
+    "created_at": "2019-05-04T15:51:08.407Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cockpit readout"
+  ],
+  "elements": [
+    "ladder",
+    "reticle",
+    "tape",
+    "readout",
+    "label",
+    "box",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "partly",
+    "expected": 38,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "The real Hornet HUD in a 1024 x 563 frame: the boxes left and right at y~125 (~120 x 45 px), the W at the centre top, the +5 rung pair at the top with numbers at their ends, the horizon as two long rules at y~290 broken in the middle, the velocity vector and dotted -5 rungs low centre, readouts in ~22 px stroke digits at the corners; one green with a soft VHS bleed; a still",
+    "what": "A VHS capture of a real carrier-jet HUD tape: green symbology (boxed airspeed 140, an empty altitude box with R, -820 vertical speed, the W waterline, ±5 pitch rungs dotted below, a horizon line, the velocity vector, 0.3 MS, heading 031) over grey sky, cloud, a dark sea and the carrier's deck and island",
+    "proposal": null
+  }
+}

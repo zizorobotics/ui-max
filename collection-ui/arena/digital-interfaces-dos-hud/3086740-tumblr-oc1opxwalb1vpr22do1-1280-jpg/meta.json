@@ -1,0 +1,72 @@
+{
+  "id": "arena-3086740",
+  "source": "arena",
+  "kind": "image",
+  "title": "tumblr_oc1opxwalb1vpr22do1_1280.jpg",
+  "description": "",
+  "author": "max p",
+  "url": "https://www.are.na/block/3086740",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/3086740-tumblr-oc1opxwalb1vpr22do1-1280-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 640,
+  "height": 640,
+  "orientation": "square",
+  "palette": [
+    "#5a575a",
+    "#776a70",
+    "#a5838d",
+    "#d1d8e6",
+    "#bfafba"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "f0dcae7232269cd9",
+  "tags": [
+    "image",
+    "square",
+    "muted-chroma",
+    "dark",
+    "people"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 3086740,
+    "class": "Image",
+    "connected_at": "2019-08-14T16:45:26.511Z",
+    "created_at": "2018-11-23T11:39:21.999Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cockpit readout"
+  ],
+  "elements": [
+    "reticle",
+    "footage",
+    "portrait"
+  ],
+  "screen": [
+    "photo-of-screen",
+    "moiré",
+    "blur"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "not-yet",
+    "expected": 18,
+    "confidence": "high",
+    "level": "values",
+    "layout": "The iris (~560 px) fills the 640 x 640 square, the pupil centred slightly left; the reticle is concentric with the pupil: ~28 ticks round a ring of ~230 px radius, a cross of ~120 px on the pupil, shorter crosses at left, right and bottom on the ring; screen moiré and soft focus over everything; a still",
+    "what": "A photograph off a screen of a human eye in extreme close-up with a scan reticle over the iris: a ring of short pink-violet tick marks round it, red crosshairs on the pupil and at the ring's cardinal points, three window highlights in the cornea",
+    "proposal": null
+  }
+}

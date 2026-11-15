@@ -1,0 +1,79 @@
+{
+  "id": "arena-7380556",
+  "source": "arena",
+  "kind": "gif",
+  "title": "Persona 5: Save Files",
+  "description": "",
+  "author": "J T",
+  "url": "https://www.are.na/block/7380556",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/7380556-persona-5-save-files",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 640,
+  "height": 358,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#4c4c4c",
+    "#4c0900",
+    "#1d1615",
+    "#727171"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "a264161f8f4b074e",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 7380556,
+    "class": "Image",
+    "connected_at": "2021-02-09T21:56:46.836Z",
+    "created_at": "2020-05-22T03:24:53.978Z"
+  },
+  "section": "B",
+  "vibe": [
+    "ransom pop",
+    "menu grid"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "card",
+    "readout",
+    "label",
+    "timestamp",
+    "window",
+    "icon",
+    "diagonal",
+    "footage"
+  ],
+  "screen": [
+    "clean-render",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "partly",
+    "expected": 42,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "The ransom-note LOAD title sits top left with a one-line question beside it; save slots are long bars tilted ~10 degrees, stacked from top right to bottom left, each a slot number badge at its left end, the selected slot twice as tall in red with a 50 px italic date, weekday tag, time of day, play time and location in small caps and the level at its right end, unselected slots thin white or grey bars; the 3D platform with standing orange silhouettes shows through below; in the second state a grey dialog box (gear outlines behind, ransom SYSTEM title, two lines of sans, a Yes / No pair with a white selection bar) sits centre right while everything behind darkens; button prompts bottom left.",
+    "what": "Persona 5's LOAD screen (640 x 358, 151 frames at 25 fps): a tilted stack of save slots (the chosen one a big red bar with date, play time, place and level) over a grey subway platform of orange silhouettes, then a grey SYSTEM dialog with gears asking Yes / No.",
+    "proposal": "ransom pop: loud red, black and white; ransom-note words of mixed faces each letter in its own box and turn, jagged slanted panels, halftone dots, drawn character art, every change animated (Persona 5)"
+  }
+}

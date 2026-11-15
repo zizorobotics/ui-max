@@ -1,0 +1,33 @@
+{
+  "id": "arena-769279",
+  "section": "B",
+  "bot": 9,
+  "channel": "sci-fi-hud",
+  "family": "a-like",
+  "family_new": null,
+  "vibe": ["hologram glow"],
+  "vibe_new": null,
+  "a_vibe": "colour bloom",
+  "kind": "gif",
+  "what": "A soft iridescent render of face fragments (an ear, a profile with lips and nose, a small figure) glowing white-blue with rainbow fringes on a blurred blue-black ground; no interface",
+  "layout": "Three pale masses on a 500 x 500 square: an ear shape cut by the top left corner, the largest profile in the upper middle (x 230-420, y 40-260), a small twisted form low centre (x 245-310, y 340-490); everything soft (edges over 7 px), the ground a dark blurred field; the masses breathe in brightness (±39 %) over 24 frames of 40 ms.",
+  "elements": ["portrait"],
+  "screen": ["clean-render", "glow", "blur"],
+  "people": true,
+  "process": "A smeared or displaced video of a face, blurred and glowed, with the channels split at the edges into rainbow fringes.",
+  "systems": ["shape (feathered masses with OKLab gradients)", "post: lens (chromatic aberration), bloom, blur, grade, silver"],
+  "start_from": ["scan-clip"],
+  "level": "foundation",
+  "verdict": "not-yet",
+  "expected_score": 20,
+  "confidence": "low",
+  "missing": [
+    { "need": "the face fragments themselves", "tag": "photo-content", "kind": "content", "smallest_addition": "none: a face is content; feathered stand-in masses only", "points": 35 },
+    { "need": "rainbow fringes that follow every edge", "tag": "chroma-fringe", "kind": "engine", "smallest_addition": "lens's chromatic aberration with a per-edge spread (a dispersion step on the edge gradient)", "points": 5 }
+  ],
+  "blocker": "a face as content",
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": true,
+  "notes": "Only one frame was sampled. Not an interface: a-like, near colour bloom (scan-clip's feathered masses are the closest start). The face reading is mine at low confidence: check the whole gif."
+}

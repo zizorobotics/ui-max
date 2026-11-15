@@ -1,0 +1,80 @@
+{
+  "id": "arena-27193679",
+  "source": "arena",
+  "kind": "video",
+  "title": "d6a208e9-7481b597.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/27193679",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/27193679-d6a208e9-7481b597-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#dfdfdf",
+    "#000000",
+    "#adadad",
+    "#242424",
+    "#8e8e8e"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "cec6cacec6cec8dc",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 27193679,
+    "class": "Attachment",
+    "connected_at": "2024-03-26T11:24:19.691Z",
+    "created_at": "2024-03-26T11:24:19.678Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "menu",
+    "button",
+    "slider",
+    "label",
+    "readout",
+    "swatch",
+    "progress",
+    "canvas",
+    "cursor",
+    "rule"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 52,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "A 1444 x 1013 app at (238, 33) on light grey: a 298 px black panel with a 1 px white right border: uppercase section labels (~15 px) at x 258 and indented controls at x 278 (outlined rounded pills, 240 px outlined slider tracks with white disc knobs, labels above them every 40 px, round checkboxes, a column of four 50 x 26 colour stripes, text links); the canvas area to the right, a white rule above a 190 px bottom bar (two outlined number fields, a full-width outlined scrubber with frame labels and a moving marker, a short speed slider, outlined buttons and fields on one line); the canvas shows a square or 16:9 frame of the sliced animation; values, the marker and the slices move continuously.",
+    "what": "A black-and-white time-slice tool: a black panel of white outlined controls (an input dropdown, a Horizontal/Vertical switch, rows, row offset, columns, column offset and ease sliders, colour checkboxes and swatches, content sizes S M L XL) and a timeline bar (size fields, a play button and frame scrubber, speed, Record, start and duration fields, Export .jpg) around a canvas where an animation of letters is sliced into bands each shown at a different moment: stretched L, M, S letterforms, or a colour weave of striped triangles.",
+    "proposal": null
+  }
+}

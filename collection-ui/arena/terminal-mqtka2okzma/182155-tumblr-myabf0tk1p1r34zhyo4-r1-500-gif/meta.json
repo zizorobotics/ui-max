@@ -1,0 +1,76 @@
+{
+  "id": "arena-182155",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_myabf0TK1P1r34zhyo4_r1_500.gif",
+  "description": "",
+  "author": "James Chae",
+  "url": "https://www.are.na/block/182155",
+  "source_url": "https://31.media.tumblr.com/545e100d2c3c470e2711a4e5646b58de/tumblr_myabf0TK1P1r34zhyo4_r1_500.gif",
+  "provider": "https://31.media.tumblr.com",
+  "channels": [
+    "terminal-mqtka2okzma",
+    "cyber-interfaces-and-lines"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/182155-tumblr-myabf0tk1p1r34zhyo4-r1-500-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 500,
+  "height": 341,
+  "orientation": "landscape",
+  "palette": [
+    "#131517",
+    "#52a19e",
+    "#33545a",
+    "#75222d"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "656d4956728f6711",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "cyber-wire",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 182155,
+    "class": "Image",
+    "connected_at": "2024-12-04T21:58:36.909Z",
+    "created_at": "2013-12-24T02:46:03.281Z"
+  },
+  "section": "B",
+  "vibe": [
+    "wireframe cyber",
+    "phosphor text"
+  ],
+  "elements": [
+    "wireframe",
+    "map",
+    "graticule",
+    "label",
+    "alert",
+    "readout"
+  ],
+  "screen": [
+    "crt",
+    "film-composite",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "partly",
+    "expected": 56,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 500 × 341 frame: the globe's limb arcs across the lower third (radius well beyond the frame, centre below it), coastlines of the Americas and Europe in ~1.5 px cyan; satellites at (75, 125) small and (265, 95) larger; the tag top-left at y ~45 and the code flush-right in four lines (~12 px serif mono) top-right; red beams grow from the right edge to the large satellite, then to the small one and down.",
+    "what": "An 80s screen from a film: a cyan wire Earth with coastlines and graticule along the bottom, two line-drawn satellites, a magenta *SECRET* tag, cyan BASIC code fragments, and red beams that draw between the satellites and the ground.",
+    "proposal": null
+  }
+}

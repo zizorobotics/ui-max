@@ -1,0 +1,72 @@
+{
+  "id": "arena-97390",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_mjx1jl8DlW1r34zhyo2_500.gif",
+  "description": "",
+  "author": "Eric Hu",
+  "url": "https://www.are.na/block/97390",
+  "source_url": "http://25.media.tumblr.com/5eae1613768beb1cbc36fabdcb772b13/tumblr_mjx1jl8DlW1r34zhyo2_500.gif",
+  "provider": "http://25.media.tumblr.com",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/97390-tumblr-mjx1jl8dlw1r34zhyo2-500-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 500,
+  "height": 330,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#0336fc",
+    "#350f21",
+    "#96191b",
+    "#6954ed"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "00000c0e0e0c0800",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 97390,
+    "class": "Image",
+    "connected_at": "2019-08-14T17:57:14.374Z",
+    "created_at": "2013-04-11T23:54:01.373Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board"
+  ],
+  "elements": [
+    "scope",
+    "reticle",
+    "gauge",
+    "button",
+    "footage"
+  ],
+  "screen": [
+    "drawn",
+    "glow"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "not-yet",
+    "expected": 24,
+    "confidence": "medium",
+    "level": "values",
+    "layout": "Starts on the disc centred in a 500 x 330 frame, then the camera pulls back until the round screen (~200 px) sits at the centre of a symmetric console (lamp panels top left and right, bar indicators at mid-height, switch rows at the sides), the boots under it; the screen's graphics are a few red arcs, a horizontal and a vertical rule and yellow tick pairs; 51 frames at 50 ms: a pull-back, the red lines swing",
+    "what": "An 80s anime mecha cockpit: a glowing blue disc with red curved attitude lines pulls back to reveal a round glass screen (red arcs, yellow ticks, a cross over a blue-grey tinted glass with window reflections) set in a dark console of coloured lamps and switches, the pilot's boots at the bottom",
+    "proposal": null
+  }
+}

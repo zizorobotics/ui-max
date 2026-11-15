@@ -1,0 +1,590 @@
+{
+ "size": [
+  500,
+  376
+ ],
+ "frames": 17,
+ "fps_est": 20.0,
+ "loop_est": null,
+ "onebit": false,
+ "dark_background": true,
+ "foreground_share": 0.123,
+ "luma": {
+  "mean": 0.2052,
+  "std": 0.163
+ },
+ "palette": [
+  {
+   "hex": "#141414",
+   "share": 0.386
+  },
+  {
+   "hex": "#472354",
+   "share": 0.355
+  },
+  {
+   "hex": "#806a87",
+   "share": 0.214
+  },
+  {
+   "hex": "#30183c",
+   "share": 0.024
+  },
+  {
+   "hex": "#121413",
+   "share": 0.022
+  }
+ ],
+ "detail": 0.039,
+ "spectrum": {
+  "scale": 0.0589,
+  "grain": 0.0171
+ },
+ "centroid": [
+  322.4,
+  273.9
+ ],
+ "radial": {
+  "profile": [
+   0.423,
+   0.4466,
+   0.4447,
+   0.461,
+   0.3794,
+   0.1541,
+   0.1071,
+   0.0351,
+   0.037,
+   0.0141,
+   0.006,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "arms_by_ring": [
+   2,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "blobs": {
+  "count": 246,
+  "size_median": 1.0,
+  "size_p90": 7.5,
+  "single_pixel_share": 0.687
+ },
+ "motion": [
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.01,
+   "change": 0.0638
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": 0.02,
+   "change": 0.0057
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": 0.0,
+   "change": 0.0038
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.02,
+   "change": 0.0055
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.02,
+   "change": 0.0077
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": 0.03,
+   "change": 0.0076
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": 0.04,
+   "change": 0.0108
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.02,
+   "change": 0.0106
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.02,
+   "change": 0.0087
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": 0.02,
+   "change": 0.0085
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": 0.02,
+   "change": 0.0119
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": 0.0,
+   "change": 0.0093
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": 0.01,
+   "change": 0.0091
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": 0.01,
+   "change": 0.0176
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": -0.02,
+   "change": 0.017
+  },
+  {
+   "dx": 0,
+   "dy": 0,
+   "rot_deg": 0.0,
+   "change": 0.0125
+  }
+ ],
+ "timing": {
+  "durations_ms": [
+   400,
+   50,
+   50,
+   50,
+   50,
+   50,
+   50,
+   50,
+   50,
+   110,
+   50,
+   70,
+   50,
+   100,
+   100,
+   150,
+   350
+  ],
+  "median_ms": 50.0,
+  "total_ms": 1780,
+  "holds": [
+   [
+    0,
+    400
+   ],
+   [
+    9,
+    110
+   ],
+   [
+    13,
+    100
+   ],
+   [
+    14,
+    100
+   ],
+   [
+    15,
+    150
+   ],
+   [
+    16,
+    350
+   ]
+  ],
+  "loop_frames": 36,
+  "starts": [
+   0,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   18,
+   19,
+   21,
+   22,
+   24,
+   26,
+   29
+  ]
+ },
+ "motion_summary": {
+  "rot_deg_median": 0.0,
+  "dx_median": 0.0,
+  "dy_median": 0.0,
+  "change_mean": 0.0131,
+  "change": 0.0131,
+  "rot_deg_per_frame": 0.0,
+  "rot_consistency": 0.0,
+  "shift_px_per_frame": [
+   0.0,
+   0.0
+  ],
+  "shift_consistency": 0.0,
+  "lag2_ratio": 1.28,
+  "pulse_amp": 0.49,
+  "pulse_smooth": 0.55,
+  "pulse_reversals": 1,
+  "breathe": 0.6,
+  "flow_px": 0.0,
+  "frame_step": 1.0
+ },
+ "edges": {
+  "hardness": 0.598,
+  "hist": [
+   0.011,
+   0.107,
+   0.39,
+   0.353,
+   0.14
+  ],
+  "width_px": 1.65,
+  "width_p90": 6.54,
+  "blur_px": 0.56,
+  "contrast": 0.529,
+  "edge_share": 0.0566,
+  "samples": 2709,
+  "soft_share": 0.118,
+  "ramp_share": 0.15
+ },
+ "orientation": {
+  "rose": [
+   0.0311,
+   0.0828,
+   0.0515,
+   0.0346,
+   0.0204,
+   0.0159,
+   0.0144,
+   0.0111,
+   0.0104,
+   0.0095,
+   0.0095,
+   0.0109,
+   0.0129,
+   0.0296,
+   0.0269,
+   0.0331,
+   0.0304,
+   0.0358,
+   0.0738,
+   0.0423,
+   0.0315,
+   0.0346,
+   0.0375,
+   0.0195,
+   0.0143,
+   0.0131,
+   0.0111,
+   0.0113,
+   0.0109,
+   0.0165,
+   0.0225,
+   0.0214,
+   0.024,
+   0.0434,
+   0.0686,
+   0.0329
+  ],
+  "bin_deg": 5,
+  "dominant": [
+   {
+    "angle": 5.5,
+    "share": 0.233
+   },
+   {
+    "angle": 90.2,
+    "share": 0.214
+   }
+  ],
+  "angle": 5.5,
+  "coherence": 0.81,
+  "linearity": 0.622,
+  "parallel": 0.05,
+  "radial": 0.155,
+  "tangential": 0.0,
+  "spiral": 0.02,
+  "centre": [
+   322.4,
+   273.9
+  ],
+  "centre_from": "foreground"
+ },
+ "palette_stats": {
+  "count": 12,
+  "label": "full",
+  "colours": [
+   {
+    "hex": "#141415",
+    "share": 0.495,
+    "L": 0.193,
+    "C": 0.001
+   },
+   {
+    "hex": "#401e53",
+    "share": 0.159,
+    "L": 0.316,
+    "C": 0.095
+   },
+   {
+    "hex": "#978593",
+    "share": 0.074,
+    "L": 0.638,
+    "C": 0.03
+   },
+   {
+    "hex": "#51315c",
+    "share": 0.052,
+    "L": 0.386,
+    "C": 0.072
+   },
+   {
+    "hex": "#674970",
+    "share": 0.043,
+    "L": 0.453,
+    "C": 0.072
+   },
+   {
+    "hex": "#c5bfbe",
+    "share": 0.043,
+    "L": 0.81,
+    "C": 0.006
+   },
+   {
+    "hex": "#5c4037",
+    "share": 0.027,
+    "L": 0.396,
+    "C": 0.044
+   },
+   {
+    "hex": "#85686b",
+    "share": 0.02,
+    "L": 0.54,
+    "C": 0.039
+   },
+   {
+    "hex": "#2c252d",
+    "share": 0.017,
+    "L": 0.278,
+    "C": 0.017
+   },
+   {
+    "hex": "#aca9be",
+    "share": 0.013,
+    "L": 0.738,
+    "C": 0.034
+   },
+   {
+    "hex": "#1d1841",
+    "share": 0.013,
+    "L": 0.244,
+    "C": 0.074
+   },
+   {
+    "hex": "#776b9c",
+    "share": 0.012,
+    "L": 0.559,
+    "C": 0.075
+   }
+  ],
+  "ends": null,
+  "two_tone": 0.654,
+  "exact_colours": null,
+  "chroma_mean": 0.034,
+  "chroma_median": 0.0162,
+  "chroma_p95": 0.0989,
+  "colourfulness": 29.6,
+  "flatness": 0.789,
+  "lightness": {
+   "mean": 0.334,
+   "p5": 0.191,
+   "p95": 0.778
+  }
+ },
+ "strokes": {
+  "line_likeness": 0.726,
+  "ink_share": 0.2067,
+  "polarity": "light on dark",
+  "dots": 292,
+  "shading": 0.194,
+  "levels": [
+   0.089,
+   0.764
+  ],
+  "length": 6365.0,
+  "density": 33.857,
+  "endpoints": 161,
+  "junctions": 229,
+  "strokes": 272,
+  "width": {
+   "median": 9.27,
+   "p10": 2.45,
+   "p90": 27.27
+  },
+  "width_var": 2.68,
+  "curvature": {
+   "turn_deg_per_px": 0.4,
+   "turn_p90": 1.68,
+   "straight_share": 0.617,
+   "wobble": 0.42
+  },
+  "elongation": 1.91,
+  "aspect": 8.5,
+  "samples": 3997
+ },
+ "grain": {
+  "amplitude": 0.0,
+  "size_px": 1.0,
+  "flat_share": 0.4
+ },
+ "pixel_grid": {
+  "size": 1,
+  "phase": null,
+  "share": 0.076,
+  "score": 0.01,
+  "regions": []
+ },
+ "screen": null,
+ "gradient_stops": [
+  [
+   0.082,
+   "#151517"
+  ],
+  [
+   0.185,
+   "#422252"
+  ],
+  [
+   0.28,
+   "#5a3f5c"
+  ],
+  [
+   0.374,
+   "#705873"
+  ],
+  [
+   0.474,
+   "#867487"
+  ],
+  [
+   0.55,
+   "#978799"
+  ],
+  [
+   0.661,
+   "#a7a7bf"
+  ],
+  [
+   0.771,
+   "#c6c4c9"
+  ]
+ ],
+ "convergence": null,
+ "staves": {
+  "count": 1,
+  "spacing": 6.21,
+  "drift": -0.06,
+  "systems": [
+   {
+    "rect": [
+     9.5,
+     348.86,
+     114.0,
+     24.86
+    ],
+    "staves": 1,
+    "lines": 5,
+    "spacing": 6.21,
+    "bars": [
+     13.0
+    ],
+    "tops": [
+     348.86
+    ],
+    "pitch_err": 0.0,
+    "drift": -0.06,
+    "ink": 0.187
+   }
+  ]
+ },
+ "motion_type": "pulse",
+ "hints": [
+  "held frames (frame 0 400 ms, frame 9 110 ms, frame 13 100 ms): pauses or cuts, not motion; play at fps 20 with loop 36 and capture one frame per gif frame: --frames 0,8:17,18,19,21,22,24,26,29 (compare.py pairs frames in order)",
+  "medium edges (0.60, 1.6 px): anti-aliased or slightly soft; blur radius \u2264 0.3, no threshold",
+  "1 five-line staves in 1 system, 6.21 px between lines: one strokes generator per system, {\"shape\": \"staff\", \"rect\", \"staves\", \"spacing\", \"bars\"} from staves.systems (\"notes\" takes the same keys, \"staff\": true draws the staff too); the first: rect [9.5, 348.86, 114.0, 24.86], staves 1, bars [13.0]",
+  "full colour (12 clusters, chroma 0.03, colourfulness 30)",
+  "strokes ~9.3 px wide, gently curving: strokes width 9.3, weight varies (2.5\u201327.3): pressure (272 strokes, 229 junctions)",
+  "clean flat areas, no grain: no silver, no dither",
+  "motion: pulse (the foreground breathes \u00b124%): an lfo on size or level"
+ ],
+ "vibe_guess": {
+  "top": [
+   [
+    "dust & smoke",
+    0.71
+   ],
+   [
+    "chrome & bevel",
+    0.61
+   ],
+   [
+    "type as matter",
+    0.55
+   ]
+  ],
+  "confidence": "low",
+  "basis": [
+   "dark 1",
+   "bands 0.294",
+   "diffuse 1",
+   "granular 0.687"
+  ],
+  "blind": "letters (type as matter) and hand-placed pixels (pixel craft) are guessed from texture alone; the eye decides"
+ }
+}

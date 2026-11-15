@@ -1,0 +1,80 @@
+{
+  "id": "arena-27812493",
+  "source": "arena",
+  "kind": "video",
+  "title": "boundary_analytics_generator.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/27812493",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/27812493-boundary-analytics-generator-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#272727",
+    "#000000",
+    "#9e55dd",
+    "#34cce9",
+    "#718be3"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "232327830387cb67",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 27812493,
+    "class": "Attachment",
+    "connected_at": "2024-04-28T12:17:24.204Z",
+    "created_at": "2024-04-28T12:17:24.193Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "menu",
+    "list",
+    "swatch",
+    "button",
+    "icon",
+    "label",
+    "canvas",
+    "footage",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 45,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "A 1920 x 1080 screen: the macOS menu bar (Finder menus, status icons, date) on a dark desktop with a drive icon; a 1370 x 946 Chrome window at (274, 68) (tab strip, address bar, bookmarks row); on the black page two columns with 20 px margins: 'Parameters' (515 px: a titled outlined box with three 60 px option rows, two titled swatch rows of eight 64 x 64 squares, two outlined buttons with icons at the bottom) and 'Output' (a 785 x 748 canvas); the canvas is ~28 row bands of ~27 px, each a run of vertical bars 2-14 px wide whose density follows the image's tone along the row; options and colours change as the cursor clicks.",
+    "what": "The Boundary Analytics image tool in Chrome on a macOS desktop: a black page with a 'Parameters' column (three outlined density options, one selected white; foreground and background rows of eight test-card colour swatches; Download and Replace Image buttons) and an 'Output' square where an image is re-drawn as rows of barcode-like vertical bars in two chosen colours.",
+    "proposal": null
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "arena-3737794",
+  "source": "arena",
+  "kind": "embed",
+  "title": "Instagram post by Nicolas Lopardo * Feb 16, 2019 at 1:07pm UTC",
+  "description": "441 Likes, 4 Comments - Nicolas Lopardo (@nicolaslopardo) on Instagram",
+  "author": "Vincent Drayne",
+  "url": "https://www.are.na/block/3737794",
+  "source_url": "https://www.instagram.com/p/Bt8Zn5hnCxe/?utm_source=ig_share_sheet&igshid=1qpxqiq8edoj5",
+  "provider": "Instagram",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/3737794-instagram-post-by-nicolas-lopardo-feb-16",
+  "file": null,
+  "preview": "preview.jpg",
+  "frames": null,
+  "width": 640,
+  "height": 800,
+  "orientation": "portrait",
+  "palette": [
+    "#c4c8ba",
+    "#969c97"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "90806c33300c2c17",
+  "tags": [
+    "embed",
+    "portrait",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "vector-y2k",
+  "notes": "",
+  "status": "preview-only",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 3737794,
+    "class": "Media",
+    "connected_at": "2019-09-18T17:48:52.812Z",
+    "created_at": "2019-02-26T18:44:05.308Z"
+  },
+  "section": "B",
+  "vibe": [
+    "vector flash"
+  ],
+  "elements": [
+    "box",
+    "label",
+    "icon",
+    "rule",
+    "progress"
+  ],
+  "screen": [
+    "print",
+    "grain"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "close",
+    "expected": 72,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 640 x 800 portrait with wide empty margins: the tile block (~95 px) a little above centre, the panel (~105 x 105 px) diagonally below right joined by a 1.5 px line, labels of 5-7 px mono capitals at loose but aligned positions (left edges on two columns at x~90 and x~230); one navy ink plus its lighter offset shadow on paper grain; preview only",
+    "what": "The preview of an Instagram post by Nicolas Lopardo: a sparse UI composition printed in navy on grainy grey-green paper: a 2 x 2 block of squares (FW and W tiles, a rounded corner) with a pale offset shadow, a connector line to a bracketed panel (DAT -I*, OUT, a ring, a corner flag) and tiny mono labels scattered round ([X] DECLINE OPT A, CAS . IDEN, ID . 05, PRIM . SL, >>>, LOADING...)",
+    "proposal": "paper interface: a few flat navy marks and tiny mono labels on a grainy pale paper ground, slightly misregistered like a print; quiet where vector flash is loud"
+  }
+}

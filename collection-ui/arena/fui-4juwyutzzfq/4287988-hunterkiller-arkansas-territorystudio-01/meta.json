@@ -1,0 +1,77 @@
+{
+  "id": "arena-4287988",
+  "source": "arena",
+  "kind": "image",
+  "title": "hunterkiller_arkansas_territorystudio_010.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287988",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287988-hunterkiller-arkansas-territorystudio-01",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 864,
+  "height": 652,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#294225"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "131f0d9b09195959",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287988,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:51:28.725Z",
+    "created_at": "2019-05-16T19:51:28.659Z"
+  },
+  "section": "B",
+  "vibe": [
+    "instrument console",
+    "war room"
+  ],
+  "elements": [
+    "window",
+    "card",
+    "list",
+    "table",
+    "waveform",
+    "slider",
+    "icon",
+    "label",
+    "readout",
+    "timestamp",
+    "box",
+    "menu"
+  ],
+  "screen": [
+    "clean-render"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "close",
+    "expected": 62,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "864 x 652: a 170 px control column at left (sections 01-03 with tiny captions, toggle switches, a 30 px knob, four faders under EN/REM/DIS button stacks); a 2 x 2 grid of cards (285 x 115 px each, a 22 px title bar with 11 px bold caps, a waveform box 230 x 75) with button pairs under each; a 7-row list (rows 25 px, columns COMMS, THREAD, KIND, REC/SENT, dim rows at 40 % for unread) with 45 px round arrow buttons at the right; two tab buttons top right; type a plain bold sans 7-11 px; static.",
+    "what": "The Arkansas's comms console from Hunter Killer: a left column of switches, a knob and channel faders, four message cards (WHALE FREQUENCY 02, 03, 01 and INCOMING FREQUENCY) with title bars, timestamps, an audio-bar waveform or a block of message text and FORWARD / REPLY buttons, a message list (WHALE SONG, WEATHER FORECAST BARENTS SEA, INTELLIGENCE UPDATE ...) with kind icons and times, FLAG / DELETE buttons and a 1502 MESSAGES 42 UNREAD footer; green on black",
+    "proposal": "instrument console: operator screens of real machinery (sonar waterfalls, radar discs with rings and sweeps, filled readout boxes, button grids, bar gauges, audio desks) in one phosphor hue on black, flat and realistic"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "arena-18468936",
+  "source": "arena",
+  "kind": "link",
+  "title": "🏺",
+  "description": "pitchyawwireframe",
+  "author": "Mátyás Czél",
+  "url": "https://www.are.na/block/18468936",
+  "source_url": "https://shelby.cool/vases/",
+  "provider": "shelby.cool",
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/18468936",
+  "file": null,
+  "preview": "preview.png",
+  "frames": null,
+  "width": 1800,
+  "height": 1800,
+  "orientation": "square",
+  "palette": [
+    "#ffffff",
+    "#bbc6e6",
+    "#6f98e7",
+    "#d8a1dc",
+    "#dbe2f0"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "028080b0b0000000",
+  "tags": [
+    "link",
+    "square",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "preview-only",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 18468936,
+    "class": "Link",
+    "connected_at": "2023-11-10T11:48:26.343Z",
+    "created_at": "2022-10-12T11:21:26.595Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "elements": [
+    "logo",
+    "button",
+    "label",
+    "slider",
+    "wireframe",
+    "canvas"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "close",
+    "expected": 66,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "An 1800 x 1800 white page: the logo's letters scattered over a 260 x 120 block at the top left in a thin grotesk (~34 px caps); a 374 x 78 lavender ellipse with a bold letterspaced label at (28, 267); slider rows every 39.4 px from y 379, labels right-aligned to x 205 (~19 px grotesk), native range inputs 170 px wide (blue fill, 20 px blue knob, grey track), one checkbox row; three controls right-aligned at the top right; the vase (~440 x 320) centred near (958, 895) as 1 px blue edges of a lathe mesh (about 24 meridians, 16 parallels, diagonals), with two small handles; static.",
+    "what": "The link preview of a vase generator (Shelby Wilson): a white page with a scattered-letter name logo, a pink oval RANDOM VASE button, a column of eighteen right-aligned labels with native blue range sliders and a checkbox, pitch and yaw sliders at the top right, and a blue triangulated wireframe vase in the middle.",
+    "proposal": null
+  }
+}

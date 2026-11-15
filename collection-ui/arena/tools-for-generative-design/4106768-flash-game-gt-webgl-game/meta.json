@@ -1,0 +1,76 @@
+{
+  "id": "arena-4106768",
+  "source": "arena",
+  "kind": "gif",
+  "title": "Flash Game -&gt; WebGL Game",
+  "description": "",
+  "author": "Edwin Morris",
+  "url": "https://www.are.na/block/4106768",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "tools-for-generative-design"
+  ],
+  "dir": "collection-ui/arena/tools-for-generative-design/4106768-flash-game-gt-webgl-game",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 768,
+  "height": 862,
+  "orientation": "square",
+  "palette": [
+    "#f3e4e5",
+    "#5584cc",
+    "#c0c3c0",
+    "#b56c50",
+    "#d2ac77"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "13796943848088ec",
+  "tags": [
+    "gif",
+    "square",
+    "muted-chroma",
+    "light"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4106768,
+    "class": "Image",
+    "connected_at": "2020-12-07T07:06:09.410Z",
+    "created_at": "2019-04-18T14:32:09.302Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "button",
+    "menu",
+    "canvas",
+    "label",
+    "readout",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "bitmap"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "partly",
+    "expected": 42,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "768 x 862: Chrome's window chrome on top (traffic lights, one tab 'sandspiel', the address bar 'https://sandspiel.club', toolbar icons); under it a toolbar of grey buttons in three rows (y 95-183): row 1 a pause icon, Upload, Browse, Reset, Info, five brush-size dots (one selected black), Empty, Wall, Sand, Water; row 2 twelve element names; row 3 four wide buttons (Oil, Firework, Wind, back arrow), the selected one black with white text, all in ~16 px mono; the canvas below (x 15-755, y 185-845) on pale pink: a pixel field (~3 px cells) of a tan floor, a blue water band streaked by falling sand columns, an orange slope above it, grey gas clouds and sparse falling specks; 'FPS:58' at the bottom right; the cursor picks elements and drops them",
+    "what": "a recording of Sandspiel in a Chrome window: three rows of monospace element buttons (Sand, Water, Fire, Firework...) over a falling-sand canvas of tan sand, blue water with sand columns, an orange layer and drifting grey gas",
+    "proposal": null
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "arena-10675543",
+  "source": "arena",
+  "kind": "image",
+  "title": "emfqa20xuaibsqb?format=jpg-name=4096x4096",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10675543",
+  "source_url": "https://pbs.twimg.com/media/EmfQa20XUAIbsqb?format=jpg&name=4096x4096",
+  "provider": "https://pbs.twimg.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10675543-emfqa20xuaibsqb-format-jpg-name-4096x409",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 3840,
+  "height": 2160,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#1b3238"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "9e0f0f0e0f178f89",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10675543,
+    "class": "Image",
+    "connected_at": "2021-02-09T22:22:11.795Z",
+    "created_at": "2021-02-09T22:22:11.776Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid",
+    "hologram glow"
+  ],
+  "elements": [
+    "node-graph",
+    "starfield",
+    "icon",
+    "label",
+    "readout",
+    "menu",
+    "particles",
+    "wireframe"
+  ],
+  "screen": [
+    "clean-render",
+    "glow"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "partly",
+    "expected": 52,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A starfield and soft teal nebula fill the frame; a white ring node (~90 px) sits at the exact centre with three polyline branches of 10-15 small dot nodes each (red up, gold down-left, blue down-right), one larger icon node per branch, and grey locked icon nodes scattered further out over faint line drawings of animals; the same tab bar as the inventory screen (Skills active, teal glow) on top, a teal diamond badge with 1 and a serif SKILL POINTS caption bottom left, POWER 38 at bottom centre, prompts bottom right; a still.",
+    "what": "Assassin's Creed Valhalla's skill tree (3840 x 2160): three branches of glowing nodes in red, gold and blue joined by thin lines into constellations from a central ring, over a teal starfield with faint knotwork animal figures, the tab bar on top and SKILL POINTS and POWER at the bottom.",
+    "proposal": null
+  }
+}

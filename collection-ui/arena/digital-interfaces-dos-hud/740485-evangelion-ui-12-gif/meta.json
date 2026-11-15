@@ -1,0 +1,76 @@
+{
+  "id": "arena-740485",
+  "source": "arena",
+  "kind": "gif",
+  "title": "EVANGELION-UI_12.gif",
+  "description": "",
+  "author": "Figs Lab",
+  "url": "https://www.are.na/block/740485",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "digital-interfaces-dos-hud",
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/740485-evangelion-ui-12-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": null,
+  "width": 500,
+  "height": 281,
+  "orientation": "landscape",
+  "palette": [
+    "#0c1727",
+    "#664229",
+    "#eaa71e",
+    "#cc8635",
+    "#72984c"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "3367e3a3d6ec9636",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 740485,
+    "class": "Image",
+    "connected_at": "2019-02-06T16:10:44.197Z",
+    "created_at": "2016-10-18T15:02:28.841Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board"
+  ],
+  "elements": [
+    "readout",
+    "label",
+    "alert",
+    "button",
+    "hazard-stripe",
+    "box",
+    "rule"
+  ],
+  "screen": [
+    "drawn",
+    "glow"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "close",
+    "expected": 64,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "One panel tilted ~10 deg in perspective across the 500 x 281 frame: the countdown (digits ~120 px tall, colons between pairs) fills the left two thirds, a two-line label (Japanese 14 px, English 9 px capitals) above its left end, the INTERNAL block (a bold 40 px Mincho pair over a 14 px English word, then a Japanese line and a 9 px English line, each in its own ruled box) top right with a red diagonal stripe in its corner, four 50 x 20 px buttons in a row at the bottom with the last one lit red, a green-to-orange gradient border down the left edge; 4 frames at 100 ms, only the last digits change",
+    "what": "Evangelion's internal-battery countdown: huge orange seven-segment digits 4:59:87 under ACTIVE TIME REMAINING and its Japanese line, a boxed 内部 INTERNAL / 主電源供給システム MAIN ENERGY SUPPLY SYSTEM block with a red hazard stripe, and mode buttons STOP SLOW NORMAL RACING along the bottom, the whole panel seen at a tilt",
+    "proposal": null
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "arena-3482408",
+  "source": "arena",
+  "kind": "image",
+  "title": "tumblr_naofaqixwk1sqxw6oo1_1280.jpg",
+  "description": "",
+  "author": "Justin Sloane",
+  "url": "https://www.are.na/block/3482408",
+  "source_url": "https://66.media.tumblr.com/0fb52fa4e8235f44bb9163193f820ae1/tumblr_naofaqiXWk1sqxw6oo1_1280.jpg",
+  "provider": "https://66.media.tumblr.com",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/3482408-tumblr-naofaqixwk1sqxw6oo1-1280-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1280,
+  "height": 960,
+  "orientation": "landscape",
+  "palette": [
+    "#0c0f10",
+    "#2f363b",
+    "#545c5e"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "9ffbf1666e6fa63e",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "instrument-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 3482408,
+    "class": "Image",
+    "connected_at": "2019-01-25T17:35:48.020Z",
+    "created_at": "2019-01-23T23:45:53.488Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cockpit readout"
+  ],
+  "elements": [
+    "menu",
+    "label",
+    "icon",
+    "tab",
+    "button",
+    "wireframe",
+    "diagonal",
+    "box"
+  ],
+  "screen": [
+    "photo-of-screen",
+    "lcd",
+    "glow"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "not-yet",
+    "expected": 20,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "The display (~520 x 380 px) sits centre right in a 1280 x 960 photograph: inside it a gear column of six 24 px letters down the left edge with P inverted, the car drawing filling the middle (~350 px wide), a vertical rule and a seat-belt icon at the right, a row of four tabs with diagonal cut corners along the bottom (12 px labels); round it the hardware: two columns of square backlit buttons left, a strip of rocker legends and knobs below, round dimmer knobs in two columns right; a still, shot at a slight angle",
+    "what": "A photograph of a supercar's aircraft-style dashboard: an orange monochrome display showing a line drawing of the car with its door up, a P R N D 2 1 gear column and tabbed pages (MAIN, PERFORMANCE, CHASSIS), framed by backlit push buttons, slide dimmers, knobs and a Hobbs meter in a black suede binnacle",
+    "proposal": null
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "arena-10675014",
+  "source": "arena",
+  "kind": "image",
+  "title": "1ee56f84fa07d62d6a3b44dd5dd9507e.jpg",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10675014",
+  "source_url": "https://i.pinimg.com/564x/1e/e5/6f/1ee56f84fa07d62d6a3b44dd5dd9507e.jpg",
+  "provider": "https://i.pinimg.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10675014-1ee56f84fa07d62d6a3b44dd5dd9507e-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 490,
+  "height": 800,
+  "orientation": "portrait",
+  "palette": [
+    "#000000",
+    "#52504f",
+    "#222020",
+    "#848585"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "9198a62643f28607",
+  "tags": [
+    "image",
+    "portrait",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10675014,
+    "class": "Image",
+    "connected_at": "2021-02-09T21:50:21.956Z",
+    "created_at": "2021-02-09T21:50:21.906Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board",
+    "war room"
+  ],
+  "elements": [
+    "grid",
+    "box",
+    "rule",
+    "label",
+    "readout",
+    "gauge",
+    "waveform",
+    "alert",
+    "icon",
+    "wireframe",
+    "map",
+    "logo"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "partly",
+    "expected": 40,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Everything sits on a dotted square grid turned 45 degrees: about 25 nested box panels (white 1-2 px rules) march diagonally from upper right to lower left, each holding kanji labels and numerals in one custom squared face at 3-4 sizes (about 8-40 px cap), a large ring gauge (~170 px, a tick ring and a split dial) sits on the diagonal right of centre, small boxed number stacks scatter lower left, a blue dotted track with markers runs down the lower middle, and the bottom fifth is a centred title block (logo, KNIGHTS OF SIDONIA, two credit lines) on plain black; a still.",
+    "what": "A portfolio card for the Knights of Sidonia ship GUI: a 45-degree lattice of white-line panels with kanji labels, gauges, a ring dial, a waveform and orange alert tags on black, the series logo and a credit line below.",
+    "proposal": null
+  }
+}

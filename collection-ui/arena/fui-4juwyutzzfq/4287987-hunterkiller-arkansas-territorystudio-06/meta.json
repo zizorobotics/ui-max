@@ -1,0 +1,79 @@
+{
+  "id": "arena-4287987",
+  "source": "arena",
+  "kind": "image",
+  "title": "hunterkiller_arkansas_territorystudio_06.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287987",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287987-hunterkiller-arkansas-territorystudio-06",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1280,
+  "height": 1024,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#151d13",
+    "#334e2a"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "323417975a691998",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287987,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:51:26.829Z",
+    "created_at": "2019-05-16T19:51:26.811Z"
+  },
+  "section": "B",
+  "vibe": [
+    "instrument console",
+    "war room",
+    "cockpit readout"
+  ],
+  "elements": [
+    "readout",
+    "label",
+    "box",
+    "reticle",
+    "gauge",
+    "scope",
+    "waveform",
+    "grid",
+    "rule",
+    "tape",
+    "particles",
+    "alert"
+  ],
+  "screen": [
+    "clean-render"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "close",
+    "expected": 66,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "1280 x 1024 on black: a header row at y 60 of four label + filled box + unit groups; left 40 %: two 380 px circular plots stacked (rings every 26 px labelled 100-180, a 40-degree shaded sector, tick arcs, side labels THR/BRG/QIT/RNG, a green RANGE tag below each) with a column of filled green tags beside them; middle: three 155 px wide dot plots (top) and two 250 px wide time plots (bottom) each with headers, scales and footers (330 N, ACT RSV); right column 150 px: S-5 in 32 px light numerals, an UNKNOWN box, a 120 px scope, readouts and a narrow plot; type a plain sans 7-32 px; static.",
+    "what": "The Arkansas's fire-control console from Hunter Killer: a header of green filled readouts, two circular range plots with concentric rings and a shaded bearing sector (one with a red ring and contact S-2), three bearing-time dot plots, two time plots of green and red curves over grey bands, and a right column with the contact S-5 UNKNOWN, a small scope and course readouts, green, red and grey on black",
+    "proposal": "instrument console: operator screens of real machinery (sonar waterfalls, radar discs with rings and sweeps, filled readout boxes, button grids, bar gauges, audio desks) in one phosphor hue on black, flat and realistic"
+  }
+}

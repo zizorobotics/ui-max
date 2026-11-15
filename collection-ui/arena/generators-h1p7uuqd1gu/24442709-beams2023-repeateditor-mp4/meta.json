@@ -1,0 +1,79 @@
+{
+  "id": "arena-24442709",
+  "source": "arena",
+  "kind": "video",
+  "title": "beams2023-repeateditor.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/24442709",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/24442709-beams2023-repeateditor-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#ffffff",
+    "#060606",
+    "#d1d2d4",
+    "#b9b7b6",
+    "#4e4e4e"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "540787c7c3c32314",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "light"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 24442709,
+    "class": "Attachment",
+    "connected_at": "2023-10-30T22:10:54.579Z",
+    "created_at": "2023-10-30T22:10:54.569Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "canvas",
+    "label",
+    "menu",
+    "slider",
+    "readout",
+    "button",
+    "grid",
+    "box",
+    "rule",
+    "footage"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1458 x 692 white card at (231, 194) over a full-frame wall photograph; the canvas is 1040 px wide, the panel 418 px with a hairline left border and full-width rules between six groups; panel rows hold a ~20 px grotesk label at x 1292 and a control right-aligned to x 1667 (outlined text field, stepper with triangles, ratio box, hairline slider with a 4 px black thumb, a 3 x 3 grid of 8 px squares with one filled); the canvas word copies run diagonally from Text A's anchor to Text B's, sizes interpolated (here ~45 px to ~280 px cap height), each copy drawn over the previous with a white outline so edges read as steps; the copy count, text and anchors change as the cursor edits.",
+    "what": "The BEAMS 2023 repeat editor: a white tool card over a photograph of a peeling plaster wall, where a typed word is repeated N times between a small Text A and a huge Text B, each copy black with a white outline over the last, stepping into a staircase of type; the right panel has a text field, a repetitions stepper, a ratio field, size sliders, 3 x 3 position pickers and Reset and Save as buttons.",
+    "proposal": null
+  }
+}

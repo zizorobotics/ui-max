@@ -1,0 +1,33 @@
+{
+  "id": "arena-10729602",
+  "section": "B",
+  "bot": 4,
+  "channel": "game-ui-c0prhfi4imq",
+  "family": "off-target",
+  "family_new": null,
+  "vibe": ["menu grid"],
+  "vibe_new": null,
+  "a_vibe": null,
+  "kind": "embed",
+  "what": "A YouTube thumbnail for a Metal Gear Solid Peace Walker let's-play (episode 05): a painterly close-up of a tank turret with the game's logo, a big #05 and a red PS3 corner band; the UI the video may show is not in what we have.",
+  "layout": "A 480 x 360 thumbnail: the logo stacked top left (a peace emblem in a ring beside the condensed wordmark), #05 below it in a large condensed face, a diagonal red PS3 band across the top-right corner, the tank fills the frame; a still.",
+  "elements": ["logo", "label", "footage", "diagonal"],
+  "screen": ["web", "jpeg"],
+  "people": false,
+  "process": "A video thumbnail: a game frame run through a painterly filter with a logo and an episode number pasted on.",
+  "systems": ["images (stand-in frame)", "glyphs", "shapes (the corner band)"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "not-yet",
+  "expected_score": 10,
+  "confidence": "high",
+  "missing": [
+    { "need": "the video itself: only a thumbnail of a let's-play was scraped", "tag": "embed-preview-only", "kind": "content", "smallest_addition": "download frames of the video if its UI is wanted; otherwise drop the item", "points": 0 },
+    { "need": "the game frame under the logo", "tag": "footage-under-ui", "kind": "content", "smallest_addition": "a stand-in plate", "points": 20 }
+  ],
+  "blocker": "it is a video thumbnail, not an interface",
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": false,
+  "notes": "Off-target: a thumbnail with a logo. vibe is the channel's nearest only so the aggregate has a row for it."
+}

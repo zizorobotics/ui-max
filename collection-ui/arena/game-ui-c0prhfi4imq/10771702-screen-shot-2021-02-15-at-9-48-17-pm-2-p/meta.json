@@ -1,0 +1,79 @@
+{
+  "id": "arena-10771702",
+  "source": "arena",
+  "kind": "image",
+  "title": "screen-shot-2021-02-15-at-9.48.17-pm-2-.png",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10771702",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10771702-screen-shot-2021-02-15-at-9-48-17-pm-2-p",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#393833",
+    "#4b5553",
+    "#767266",
+    "#1b1c1a",
+    "#8d9f91"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "37353b2b37373732",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10771702,
+    "class": "Image",
+    "connected_at": "2021-02-16T03:29:38.585Z",
+    "created_at": "2021-02-16T03:29:38.573Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid"
+  ],
+  "elements": [
+    "table",
+    "list",
+    "readout",
+    "timestamp",
+    "icon",
+    "label",
+    "logo",
+    "alert",
+    "box",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "blur",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "partly",
+    "expected": 52,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "On 1920 x 1080 with a ~190 px left margin: the title (~36 px caps) at y 123, five tab glyphs centred at y 190; two round rows (220-1220 x 245-390 and 405-550) each a bracketed box holding a label over a ~60 px timer, an icon and three bracketed icons, and a two-line verdict in red or yellow; the emblem block on the right (1265-1665 x 245-560); two tables side by side (190-955 and 962-1728 x 577-917), each a coloured header row, 8 rows at a 33.5 px pitch (name, rank chip, class icon, six numeric columns centred, a right-aligned points column) with the player's row tinted, and a total row; a four-item legend at y 963; type is a squared mono-like sans; a still frame of a talk video.",
+    "what": "Metal Gear Online's match results: a title line, round tabs, two round rows with big timers, bracketed objective icons struck through and ROUND LOST / ROUND WON, a team emblem with YOUR TEAM WON!, and two eight-player score tables (SOLID in blue, LIQUID in orange) with icon column heads and totals, over a blurred dark backdrop.",
+    "proposal": null
+  }
+}

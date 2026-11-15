@@ -1,0 +1,80 @@
+{
+  "id": "arena-40353119",
+  "source": "arena",
+  "kind": "video",
+  "title": "instagram.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/40353119",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/40353119-instagram-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 720,
+  "height": 900,
+  "orientation": "portrait",
+  "palette": [
+    "#000000",
+    "#ffffff",
+    "#b0b0b0",
+    "#2d2d2d",
+    "#e7e8e8"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "c0c0f0cbd8d8c0c0",
+  "tags": [
+    "video",
+    "portrait",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 40353119,
+    "class": "Attachment",
+    "connected_at": "2025-10-15T19:02:51.591Z",
+    "created_at": "2025-10-15T19:02:51.574Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "type tool",
+  "elements": [
+    "canvas",
+    "label",
+    "menu",
+    "textarea",
+    "slider",
+    "readout",
+    "checkbox",
+    "swatch",
+    "button",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "a 720 x 900 portrait: a 128 px white sidebar at left (8 px margins): an 18 px two-line sans title, 8 px intro text with a blue link, then caps section heads (CANVAS, TYPE, GRID, ANIMATION, EXPORT) each over 1–6 controls (full-width selects 18 px tall, a textarea, label + number field with spinner + slider rows, checkbox pairs, two swatch boxes, a select + button pair), ~20 px row pitch; the canvas fills x 132–716 edge to edge (black or white), the type centred on a 10 px staggered lattice",
+    "what": "the 'Inscript Waterfall' web tool: festival lines (INSCRIPT TYPE+TECH FESTIVAL) drawn as a staggered lattice of white dots that pour down the canvas in streaks, with radial and split reveals, beside a white form sidebar of selects, number fields, sliders, checkboxes and an export button",
+    "proposal": "type tool"
+  }
+}

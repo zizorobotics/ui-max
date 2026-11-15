@@ -1,0 +1,78 @@
+{
+  "id": "arena-41018146",
+  "source": "arena",
+  "kind": "video",
+  "title": "instagram.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/41018146",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/41018146-instagram-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "palette": [
+    "#e5e5e5",
+    "#ddc41d",
+    "#fdde13",
+    "#c3c1be",
+    "#978d62"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "54255594546424c4",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "light"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 41018146,
+    "class": "Attachment",
+    "connected_at": "2025-11-11T08:26:58.672Z",
+    "created_at": "2025-11-11T08:26:58.640Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "pattern tool",
+  "elements": [
+    "window",
+    "title-bar",
+    "slider",
+    "button",
+    "label",
+    "canvas",
+    "footage",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "photo-of-screen",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 38,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "a 1280 x 720 frame split at x 640 by a black rule: left, on grey, a 545 x 600 Safari window with a 30 px toolbar row of a two-line 9 px title, three line sliders with square knobs (Field W, Field H, Stroke Thickness) and two outlined buttons, and a yellow canvas (first a dashed drop zone with 'Drop your SVG file here' in 45 px sans, then a 500 px square artwork); right, a photograph of a door and a tote bag carrying the same artwork",
+    "what": "a split screen: at left the 'Horizontal and Vertical Growth' web tool in Safari (agrshch.github.io), where a dropped SVG of outlined lettering (FUTURE HUMAN) grows a crust of overlapping white squares with black outlines on yellow; at right a photograph of the result printed on a yellow tote bag hanging from a door handle",
+    "proposal": "pattern tool"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "arena-1642906",
+  "source": "arena",
+  "kind": "gif",
+  "title": "Post-Modern Fantasy.",
+  "description": "tagged: # Neon Genesis Evangelion # Eva # Evangelion # NGE # my gif # eva gif # Eva Interface # Interface Porn # is that even a tag # well it is now # entry plug",
+  "author": "Ollie Eco",
+  "url": "https://www.are.na/block/1642906",
+  "source_url": "http://postmodernfantasy.tumblr.com/post/42621637159",
+  "provider": "Tumblr",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/1642906-post-modern-fantasy",
+  "file": "original.gif",
+  "preview": null,
+  "frames": null,
+  "width": 500,
+  "height": 340,
+  "orientation": "landscape",
+  "palette": [
+    "#000001",
+    "#a02b15",
+    "#6d170b",
+    "#e07230",
+    "#c64d2a"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "18195b8e9c7ce484",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 1642906,
+    "class": "Image",
+    "connected_at": "2019-07-03T06:18:40.520Z",
+    "created_at": "2018-01-24T18:35:40.848Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board"
+  ],
+  "elements": [
+    "bar",
+    "label",
+    "box",
+    "readout",
+    "rule",
+    "alert"
+  ],
+  "screen": [
+    "drawn",
+    "glow"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "close",
+    "expected": 74,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 500 x 340 plot: the scale (+01 to +05, ~37 px pitch, ticks between) down the left edge, five bars (~65 x 14 px, rounded, a 6 px SEG label above each) stepping up and right by ~80 px across and ~37 px up, three stacked label boxes (~190 x 22 px, 14 px condensed capitals) top left with lamps beside two of them, the cyan rule at y~258 across the full width with a centred pill label, a green stub at its left end, the two-line title box (16 px condensed bold, double outline) bottom right; 2 frames at 50 ms, a flicker",
+    "what": "Evangelion's RESERVE ENERGY REMAINING / EVA-01 : ENTRY PLUG board: glowing orange rounded bars stepping up the screen as a staircase (SEG.2 to SEG.6) against a +01 to +05 scale, three boxed system labels (LIFE SUPPORT SYSTEM, LINK CONTROL SYSTEM, EXTERNAL COMMUNICATIONS) with square lamps, and a cyan BORDER LINE rule with a pill label",
+    "proposal": null
+  }
+}

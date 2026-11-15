@@ -1,0 +1,73 @@
+{
+  "id": "arena-3181049",
+  "source": "arena",
+  "kind": "gif",
+  "title": "Shadow Tower Abyss - Menu UI",
+  "description": "Accompanied by quality fromsoftware sound design\n\nSource: https://www.youtube.com/watch?v=i6lksFOmsz8 (1:16)",
+  "author": "dareux moy",
+  "url": "https://www.are.na/block/3181049",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "sci-fi-hud"
+  ],
+  "dir": "collection-ui/arena/sci-fi-hud/3181049-shadow-tower-abyss-menu-ui",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 831,
+  "height": 575,
+  "orientation": "landscape",
+  "palette": [
+    "#0b0a0c",
+    "#272627"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "cd4d6aaa289c0d19",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 3181049,
+    "class": "Image",
+    "connected_at": "2019-01-18T14:27:00.176Z",
+    "created_at": "2018-12-10T07:19:05.579Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "readout",
+    "label",
+    "icon",
+    "card",
+    "bar",
+    "cursor"
+  ],
+  "screen": [
+    "crt",
+    "blur",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "partly",
+    "expected": 35,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "On an 831 x 575 capture: a left column (x 70-380) of two wide pills for HP and MP, then two staggered columns of small rounded pills, each with a 20 px kanji badge, a 9 px italic caption above and a 20 px italic serif number, about 34 px apart; a right zone that swaps between a three-item menu of slanted bars (the selected one lit teal) and an equipment figure with slot boxes and a RING bar; a Japanese prompt top right, button hints along the bottom edge, a scroll bar at the far right; menus cut and slide over 164 frames of 30 ms, the stats hold.",
+    "what": "Shadow Tower Abyss (PS2) status and equipment menu captured off video: a column of stat pills (HP, MP, Stamina, Strength...) with kanji badges and italic serif labels, ITEM / EQUIPMENT / DATABOOK on slanted bars with a teal highlight, an equipment-slot body diagram, bone-like ornament behind, all murky grey",
+    "proposal": null
+  }
+}

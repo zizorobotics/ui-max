@@ -1,0 +1,74 @@
+{
+  "id": "arena-294416",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_nckd4rJXNb1s7elebo2_500.gif",
+  "description": "",
+  "author": "James Chae",
+  "url": "https://www.are.na/block/294416",
+  "source_url": "http://31.media.tumblr.com/1bd614de27e6cd49f4a97f8f5c44dbb7/tumblr_nckd4rJXNb1s7elebo2_500.gif",
+  "provider": "http://31.media.tumblr.com",
+  "channels": [
+    "sci-fi-hud"
+  ],
+  "dir": "collection-ui/arena/sci-fi-hud/294416-tumblr-nckd4rjxnb1s7elebo2-500-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 480,
+  "height": 272,
+  "orientation": "landscape",
+  "palette": [
+    "#143338",
+    "#52bbc1",
+    "#459fa6",
+    "#32777d"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "5c5c5c0c7d7c6d6d",
+  "tags": [
+    "gif",
+    "landscape",
+    "high-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "vector-y2k",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 294416,
+    "class": "Image",
+    "connected_at": "2018-01-18T18:17:04.670Z",
+    "created_at": "2014-10-21T18:47:23.461Z"
+  },
+  "section": "B",
+  "vibe": [
+    "vector flash"
+  ],
+  "elements": [
+    "box",
+    "bar",
+    "rule",
+    "label",
+    "logo",
+    "icon",
+    "wireframe"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "partly",
+    "expected": 55,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Flat boxes in two tones (#52bbc1 on #143338, 96 % of pixels) on an implicit grid of a 480 x 272 frame: a large left panel (x 30-275, stepped in at mid-height), two tall slabs and a strip at the top right, a dark bar across the panel at y 123-138 with an 8 px wide square-sans label left-aligned at x 58 above it, a 4 px text block and small barcode marks lower right of the panel, a long rule along its foot, the logo lower right; the panels hold still while the label, the small text and the logo type on and cut over 56 frames of 40 ms.",
+    "what": "A two-tone teal motion graphic of a fake 'CONTROL SYSTEM BIOS' boot screen for the FH4OG Racing League: flat panels, a dark title bar, tiny labels and a logo that types on",
+    "proposal": "flat motion ident: a broadcast or brand package in FUI dress; flat panels in two or three tones, a wide square techno face typed on, a logo written on, no glow and no grain"
+  }
+}

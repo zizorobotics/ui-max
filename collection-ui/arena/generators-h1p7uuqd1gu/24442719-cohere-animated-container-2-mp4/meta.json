@@ -1,0 +1,78 @@
+{
+  "id": "arena-24442719",
+  "source": "arena",
+  "kind": "video",
+  "title": "cohere_animated_container_2.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/24442719",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/24442719-cohere-animated-container-2-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1918,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#202020",
+    "#e15c41",
+    "#e87b65",
+    "#b6513d",
+    "#593832"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "c0413d3f37364800",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 24442719,
+    "class": "Attachment",
+    "connected_at": "2023-10-30T22:11:21.174Z",
+    "created_at": "2023-10-30T22:11:21.164Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "label",
+    "menu",
+    "card",
+    "icon",
+    "logo",
+    "box",
+    "rule",
+    "canvas"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "close",
+    "expected": 62,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1918 x 1080 page on #212121: the mono caption top left and logo top right as in its sibling; a 400 x 658 rounded panel at (1468, 133): a title row, then three groups split by rules, each a bold group label and label/value/caret rows every 35 px (switches, a text field and a small dropdown in the Word group); the pills are 134 px tall with ~18 px gutters, rows left-aligned at x 412 and 153 px apart, each pill's width set by its word (~64 px x-height grotesk, ~56 px side padding) and its left and right edges slanted by the angulation sequence; rows run off under the panel at the right; pills appear and re-flow as Rows and Words change.",
+    "what": "Cohere's 'Cells as words tool': a sentence set word by word in coral pills whose sides slant at -75 or 90 degrees, flowed into rows (one pill holds a bolt icon), controlled by a dark panel of Paragraph, Row and Word groups with dropdowns, switches and a text field.",
+    "proposal": null
+  }
+}

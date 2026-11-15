@@ -1,0 +1,77 @@
+{
+  "id": "arena-785957",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_oftu6ge8W31qzxv73o1_r1_540.gif",
+  "description": "",
+  "author": "James Chae",
+  "url": "https://www.are.na/block/785957",
+  "source_url": "https://www.tumblr.com/dashboard",
+  "provider": "https://66.media.tumblr.com",
+  "channels": [
+    "digital-interfaces-dos-hud",
+    "cyber-interfaces-and-lines"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/785957-tumblr-oftu6ge8w31qzxv73o1-r1-540-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 540,
+  "height": 406,
+  "orientation": "landscape",
+  "palette": [
+    "#131515",
+    "#195a23",
+    "#1f8734",
+    "#a3261b",
+    "#521516"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "902c362a32b60408",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "cyber-wire",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 785957,
+    "class": "Image",
+    "connected_at": "2019-07-09T16:25:30.051Z",
+    "created_at": "2016-11-29T14:47:45.838Z"
+  },
+  "section": "B",
+  "vibe": [
+    "wireframe cyber",
+    "war room"
+  ],
+  "elements": [
+    "wireframe",
+    "map",
+    "graticule",
+    "waveform",
+    "bar",
+    "gauge",
+    "box",
+    "label"
+  ],
+  "screen": [
+    "clean-render",
+    "glow"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "The globe (~270 px) centred in a 540 x 406 frame on near-black, two orange panels (~135 x 75 px, double frames, a waveform and two bars in one, three coloured bars, two lines and a pie in the other) overlapping its top right and bottom left; in the later frames three red dashed bands (~25 px wide, dashes ~30 px) arc across the frame through the globe's centre and its limb; 52 sampled frames of a 105-frame loop at 30 ms: the globe turns, panels pop, the bands draw on",
+    "what": "A turning green wire globe (meridians, parallels and coastlines of Asia and Africa) with orange framed info panels (a waveform, bars and a pie chart) that pop in at its corners, then thick red dashed trajectory bands that sweep round the globe from a launch point marked by red circles",
+    "proposal": null
+  }
+}

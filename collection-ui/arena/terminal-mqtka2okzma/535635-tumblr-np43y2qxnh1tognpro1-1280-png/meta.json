@@ -1,0 +1,79 @@
+{
+  "id": "arena-535635",
+  "source": "arena",
+  "kind": "image",
+  "title": "tumblr_np43y2QXnh1tognpro1_1280.png",
+  "description": "",
+  "author": "Garry Ing",
+  "url": "https://www.are.na/block/535635",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/535635-tumblr-np43y2qxnh1tognpro1-1280-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1280,
+  "height": 1440,
+  "orientation": "square",
+  "palette": [
+    "#324663",
+    "#45489a",
+    "#6c98bc",
+    "#a8cbd5",
+    "#4c739d"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "1333030f67676f7f",
+  "tags": [
+    "image",
+    "square",
+    "high-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "terminal-dos",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 535635,
+    "class": "Image",
+    "connected_at": "2024-12-04T16:49:31.803Z",
+    "created_at": "2016-02-03T04:06:35.026Z"
+  },
+  "section": "B",
+  "vibe": [
+    "phosphor text"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "cursor",
+    "label",
+    "grid",
+    "wireframe",
+    "list",
+    "box"
+  ],
+  "screen": [
+    "crt",
+    "photo-of-screen",
+    "scanlines",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "partly",
+    "expected": 48,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Top half (1280 × 720): a framed code window (~570 × 450, title bar of ~14 px bitmap caps, 15 lines of code at a ~21 px pitch, indented blocks), a right column with two status lines, a light input box and a field under it, a narrow column of 13 eight-character strings at the bottom-left, and a one-point perspective floor grid filling the lower middle; bottom half: the same face magnified ~2.5×, two text columns of code with ragged wraps; static.",
+    "what": "Two stacked film stills of a home-computer hacking screen (Kung Fury's time hack): a C64-blue CRT with an INITIALIZING HACK SEQUENCE code window, a white E-mc2 CONVERTER input box, a perspective grid corridor and a column of code strings, then a close-up of the same pale-blue 8 × 8 bitmap code text.",
+    "proposal": null
+  }
+}

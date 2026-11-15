@@ -1,0 +1,76 @@
+{
+  "id": "arena-10681707",
+  "source": "arena",
+  "kind": "image",
+  "title": "monster-hunter-world-forge-armor-1920x1080.jpg",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10681707",
+  "source_url": "https://interfaceingame.com/wp-content/uploads/monster-hunter-world/monster-hunter-world-forge-armor-1920x1080.jpg",
+  "provider": "https://interfaceingame.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10681707-monster-hunter-world-forge-armor-1920x10",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#17171e",
+    "#39393e",
+    "#000000",
+    "#6b645e"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "cb496d6565717f2f",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "people"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10681707,
+    "class": "Image",
+    "connected_at": "2021-02-10T04:53:45.662Z",
+    "created_at": "2021-02-10T04:53:45.633Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "table",
+    "icon",
+    "label",
+    "readout",
+    "card",
+    "portrait",
+    "footage"
+  ],
+  "screen": [
+    "clean-render",
+    "film-composite"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "partly",
+    "expected": 34,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Three columns right of the character on 1920 x 1080: the list panel (550-1090 x 100-915) with a teal serif title, three tabs, two column heads and eleven rows at 60 px pitch (name left in a ~20 px sans, five 44 px icon tiles right, one row selected with a green box), the centre panel (1110-1475) holding the helm render, a 4-row materials list and the cost, and the info panel (1500-1830 x 100-960) as a two-column stats table with icons, dashed row rules and right-aligned values (red for negatives); a breadcrumb top left, currency top right, a two-line button legend and a status line at the bottom; ornament brackets at every panel corner; a still.",
+    "what": "Monster Hunter World's Forge Armor screen: a rendered hunter in a cat mask on the left, an armour list of eleven sets by five part icons with rank tabs, a preview of the selected helm with its required materials and cost, and an equipment-info stats table with skills, in dark panels with ornamental green corners.",
+    "proposal": null
+  }
+}

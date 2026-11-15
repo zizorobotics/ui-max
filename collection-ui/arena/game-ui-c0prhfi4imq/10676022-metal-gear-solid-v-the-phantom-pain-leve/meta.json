@@ -1,0 +1,77 @@
+{
+  "id": "arena-10676022",
+  "source": "arena",
+  "kind": "image",
+  "title": "metal-gear-solid-v-the-phantom-pain-level-complete.jpg",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10676022",
+  "source_url": "https://interfaceingame.com/wp-content/uploads/metal-gear-solid-v-the-phantom-pain/metal-gear-solid-v-the-phantom-pain-level-complete.jpg",
+  "provider": "https://interfaceingame.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10676022-metal-gear-solid-v-the-phantom-pain-leve",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#121212",
+    "#4a4a4a",
+    "#2d2e2d",
+    "#818281"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "af47475f5f0d0dc7",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10676022,
+    "class": "Image",
+    "connected_at": "2021-02-09T22:43:02.908Z",
+    "created_at": "2021-02-09T22:43:02.895Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room",
+    "menu grid"
+  ],
+  "elements": [
+    "table",
+    "readout",
+    "label",
+    "timestamp",
+    "icon",
+    "button",
+    "footage",
+    "rule"
+  ],
+  "screen": [
+    "film-composite",
+    "grain",
+    "blur"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "partly",
+    "expected": 55,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Centred block between x 150 and 1770: SCORE and the episode title centred at the top over a hairline; two tables side by side (PLAY RATING ~930 px wide with label, value and points columns, BONUS ~660 px with label and value), rows ~36 px with alternating translucent grey bands and a gap between columns, labels left-aligned in caps ~26 px, numbers right-aligned; a TOTAL row under each with a ~40 px numeral, then a full-width SCORE band with the large total right-aligned; below, CODENAME CHICK right-aligned beside a ~230 px grainy chick, RANK and a ~170 px grainy A on the right, a Next prompt bottom right; the background is a desaturated, blurred, noisy scene (a horse statue, a burning building); one plain sans; a still.",
+    "what": "Metal Gear Solid V's mission score screen (1920 x 1080): a two-column results table in white on translucent grey bands (play rating and bonus rows, totals, a full-width SCORE bar), a grainy white chick emblem with CODENAME CHICK and a grainy RANK A, over a blurred black-and-white scene.",
+    "proposal": null
+  }
+}

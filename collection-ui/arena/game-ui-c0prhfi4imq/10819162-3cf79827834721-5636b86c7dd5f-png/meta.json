@@ -1,0 +1,75 @@
+{
+  "id": "arena-10819162",
+  "source": "arena",
+  "kind": "image",
+  "title": "3cf79827834721.5636b86c7dd5f.png",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10819162",
+  "source_url": "https://www.behance.net/gallery/27834721/Bunker-interface",
+  "provider": "https://mir-s3-cdn-cf.behance.net",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10819162-3cf79827834721-5636b86c7dd5f-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 680,
+  "height": 1212,
+  "orientation": "portrait",
+  "palette": [
+    "#172122",
+    "#44544d"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "8e8eae8eb63a0eac",
+  "tags": [
+    "image",
+    "portrait",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10819162,
+    "class": "Image",
+    "connected_at": "2021-02-18T19:42:41.042Z",
+    "created_at": "2021-02-18T19:42:41.013Z"
+  },
+  "section": "B",
+  "vibe": [
+    "skin bitmap"
+  ],
+  "elements": [
+    "card",
+    "menu",
+    "list",
+    "portrait",
+    "icon",
+    "bar",
+    "readout",
+    "label",
+    "box",
+    "window"
+  ],
+  "screen": [
+    "bitmap",
+    "none"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "now",
+    "expected": 88,
+    "confidence": "medium",
+    "level": "values",
+    "layout": "A portrait 680 x 1212 screen on an exact 2 px art grid (340 x 606 art pixels): the bezel (a 30-60 px riveted frame with a top badge and a red 'Пионер' sign at y 1010), the screen panel inset (40-640 x 50-990) holding a title row, six stat icons with values at a 90 px pitch (y 128), a centred health bar (245-430 x 160-185), a bordered sub-panel (95-565 x 168-770) with status left, level centre, effects right, the sprite centred (290-380 x 290-540), three outlined buttons at y 575-605, a three-line paragraph and three tabs on its bottom rule, a carousel of five 90 x 100 portrait cards with arrows (y 815-918); a bottom bar of three 115 px square buttons and a counter block; one Cyrillic pixel font ~7-8 px tall at 2x; static.",
+    "what": "A pixel-art mobile game's character card (Soviet-themed, Cyrillic text): a riveted green-grey device frame with a red star around a dark green screen showing a pioneer sprite saluting, stat icons, a red health bar, status and effects, three buttons, a short biography, tabs, a row of five portrait cards and a bottom bar of three big buttons and a counter.",
+    "proposal": "bitmap ui"
+  }
+}

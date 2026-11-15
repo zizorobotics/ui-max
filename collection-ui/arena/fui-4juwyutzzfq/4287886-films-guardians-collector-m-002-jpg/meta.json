@@ -1,0 +1,77 @@
+{
+  "id": "arena-4287886",
+  "source": "arena",
+  "kind": "image",
+  "title": "films_guardians_collector_m_002.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287886",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287886-films-guardians-collector-m-002-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1200,
+  "height": 675,
+  "orientation": "landscape",
+  "palette": [
+    "#360d3e",
+    "#100419",
+    "#6f6c91",
+    "#582758"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "53430d794d6d1133",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287886,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:41:00.513Z",
+    "created_at": "2019-05-16T19:41:00.499Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room"
+  ],
+  "elements": [
+    "waveform",
+    "rule",
+    "label",
+    "list",
+    "box",
+    "logo",
+    "alert"
+  ],
+  "screen": [
+    "crt",
+    "scanlines",
+    "grain",
+    "glow",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "close",
+    "expected": 60,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A notched red frame inset about 60 px; the chart fills the top 45 % (axis along y 305, 40 tick marks, 8 vertical marker posts with tiny tags), a row of hexagons on the centre line (the middle one 120 px, bold red, flanked by 3 + 3 outlines), four text blocks of 6-8 lines in the bottom third at about 25 % spacing, each headed by a red rule, tiny footer labels; type a 7-9 px white alien bitmap-like script with chroma fringes; static frame of a flickering screen.",
+    "what": "The Collector's screen from Guardians of the Galaxy: a fan of jagged line-chart traces rising from bottom left to top right in a violet-to-cyan gradient over a red ticked axis with marker posts, a bold red hexagon emblem with alien text and smaller hexagon outlines, four blocks of white alien script with red underline bars, a red notched frame, all under heavy video degradation",
+    "proposal": "worn signal: a simple interface seen through a failing video signal (horizontal banding, chroma split, noise, rolling dark bars, lost-feed panes)"
+  }
+}

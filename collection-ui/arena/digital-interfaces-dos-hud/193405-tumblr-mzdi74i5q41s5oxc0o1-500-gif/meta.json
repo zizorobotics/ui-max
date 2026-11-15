@@ -1,0 +1,73 @@
+{
+  "id": "arena-193405",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_mzdi74I5Q41s5oxc0o1_500.gif",
+  "description": "",
+  "author": "James Chae",
+  "url": "https://www.are.na/block/193405",
+  "source_url": "https://24.media.tumblr.com/4c7feb40a68e487782a68d21e083abeb/tumblr_mzdi74I5Q41s5oxc0o1_500.gif",
+  "provider": "https://24.media.tumblr.com",
+  "channels": [
+    "digital-interfaces-dos-hud",
+    "sci-fi-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/193405-tumblr-mzdi74i5q41s5oxc0o1-500-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 500,
+  "height": 505,
+  "orientation": "square",
+  "palette": [
+    "#13161e",
+    "#376f8a",
+    "#192b45"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "1d8a9e969686aa4d",
+  "tags": [
+    "gif",
+    "square",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 193405,
+    "class": "Image",
+    "connected_at": "2019-07-05T23:07:58.355Z",
+    "created_at": "2014-01-27T14:23:18.554Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board"
+  ],
+  "elements": [
+    "logo",
+    "label",
+    "reticle",
+    "box",
+    "rule"
+  ],
+  "screen": [
+    "drawn",
+    "glow",
+    "grain"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "close",
+    "expected": 66,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Centred and symmetric in a 500 x 505 frame: a full-frame crosshair through the centre, an outer frame (~410 px square) and an inner frame (~215 x 230 px) both marked by white corner brackets, the logo (~120 x 220 px: a circle and two half-arcs making an S, ruled boxes behind) in the inner frame, three centred title lines (~14 px bold sans, glowing) between the outer and inner frame tops, a short (c) line under the inner frame; 18 frames at 100 ms: the inner box fills and empties, the arcs draw on, the title appears",
+    "what": "The Patlabor 'Hyper Operating System Ver1.0 for ALL LABORS' boot screen: a cyan S-shaped logo of two arcs inside nested rectangles that draw on and flip, centred in a crosshair and two bracket-cornered square frames, the title in glowing blue-white bold type above and a (c) line below, on dark navy",
+    "proposal": null
+  }
+}

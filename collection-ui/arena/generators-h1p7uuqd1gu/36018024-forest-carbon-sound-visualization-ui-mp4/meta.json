@@ -1,0 +1,83 @@
+{
+  "id": "arena-36018024",
+  "source": "arena",
+  "kind": "video",
+  "title": "forest_carbon_sound_visualization_ui.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/36018024",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/36018024-forest-carbon-sound-visualization-ui-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#fe4995",
+    "#fd9d03",
+    "#fde5bd",
+    "#edd197",
+    "#f7c567"
+  ],
+  "chroma": "high-chroma",
+  "tone": "light",
+  "hash": "2575796b69753541",
+  "tags": [
+    "video",
+    "landscape",
+    "high-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 36018024,
+    "class": "Attachment",
+    "connected_at": "2025-04-15T19:41:47.247Z",
+    "created_at": "2025-04-15T19:41:47.236Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console"
+  ],
+  "canvas": "shader playground",
+  "elements": [
+    "window",
+    "logo",
+    "label",
+    "button",
+    "swatch",
+    "slider",
+    "canvas",
+    "progress",
+    "waveform",
+    "readout",
+    "rule",
+    "grid",
+    "icon"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "a 1920 x 1080 frame: a 1640 x 915 cream card (radius ~20) inset 142/82 px on #ff4f8e; a 335 px left column (x 182–515) of rows separated by 1 px rules: a serif wordmark, 'Comp Settings', label-left / control-right rows (pills 52 x 30, radius 15), eight 24 px colour dots, two slider groups (single-letter or word labels at 12 px Plex Mono, 268 px rules with end ticks and a 10 px dark-green knob), export pills; a 1180 x 625 canvas (x 556–1737, radius 16) with a 45 px play bar under it; a full-width rule at y 780, then the audio row: upload, a red filename, 'Mean Frequency 734 Hz', and a 1182 x 140 waveform panel with 10 tick columns labelled 5–50 and a red playhead",
+    "what": "Forest Carbon's sound-visualisation app: a cream window on hot pink with a mono-type control column (resolution pills, uploads, eight colour-scheme dots, M N C D sliders, speed/seed/scale, export pills), a Chladni-like sand pattern in two colours that takes a serif headline, a play bar, and an audio waveform with a time ruler",
+    "proposal": "shader playground"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "arena-31692681",
+  "source": "arena",
+  "kind": "video",
+  "title": "osesp-pattern-generator.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/31692681",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/31692681-osesp-pattern-generator-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#b80057",
+    "#fd0000",
+    "#ce5d7d",
+    "#c19aa1",
+    "#973d6a"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "66e773d1e2626263",
+  "tags": [
+    "video",
+    "landscape",
+    "high-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 31692681,
+    "class": "Attachment",
+    "connected_at": "2024-10-24T23:54:48.461Z",
+    "created_at": "2024-10-24T23:54:48.447Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "logo",
+    "label",
+    "slider",
+    "readout",
+    "button",
+    "swatch",
+    "progress",
+    "canvas",
+    "grid"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "blur"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "close",
+    "expected": 60,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "A 1920 x 1080 canvas: ellipses (20-280 px, rotated, overlapping) scattered from a grid by randomize amounts; at the left a 390 px column of six frosted rounded panels (16 px radius, ~20 px gaps, 30 px from the edges) whose backdrop shows the blobs blurred: a logo panel, a player panel (play triangle, a hairline scrubber with a knob, a timecode, a native file button), STYLE and RANDOMIZE panels of label-left rows every 34 px (~20 px grotesk, hairline track, black knob), a COLOR panel with two pill toggles and a 7 x 4 grid of 44 x 20 pill swatches, an Export panel with two pills; blobs drift, swell and re-scatter with the audio.",
+    "what": "The OSESP 'Instrumento' pattern generator: a full-screen field of ellipses on a jittered grid, soft-edged blue blobs on grey or flat sky-blue ellipses on olive, moving to music, under a column of frosted translucent panels (the |o|s|e|s|p| logo, an audio scrubber with time, style sliders, foreground and background toggles over 28 pill swatches, randomize sliders, SVG and PNG pills).",
+    "proposal": null
+  }
+}

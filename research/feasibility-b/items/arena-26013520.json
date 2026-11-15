@@ -1,0 +1,33 @@
+{
+  "id": "arena-26013520",
+  "section": "B",
+  "bot": 10,
+  "channel": "favorites-from-unsecured-cctv-cameras",
+  "family": "cctv-osd",
+  "family_new": null,
+  "vibe": ["surveillance frame"],
+  "vibe_new": null,
+  "a_vibe": null,
+  "kind": "image",
+  "what": "a camera viewer's 'No Images!' placeholder: a blue outlined video-camera icon struck through by a red X above the words in black rounded bold, on white",
+  "layout": "320 x 240 on white, centred: a blue outlined video camera (a rounded-rectangle body x 75-225, y 40-155, stroke ~9 px, and a trapezoid lens on its right side to x 262) crossed by a red X of two thick round-capped strokes from (40, 18) to (265, 160) and back; 'No Images!' in black rounded bold (~22 px cap, x 75-245, y 185-215) centred under it with a faint light outline",
+  "elements": ["icon", "alert", "label"],
+  "screen": ["bitmap", "none"],
+  "people": false,
+  "process": "a viewer application's static placeholder bitmap: a vector icon and a line of rounded type exported flat",
+  "systems": ["shape (the camera body as a rounded box with stroke align inside, the lens as a polygon outline)", "strokes (the red X as two round-capped lines)", "glyphs ('No Images!' in Arial Black or Segoe UI Black, gamma srgb)", "display flat"],
+  "start_from": ["disc-bites", "kunst-tunnels"],
+  "level": "values",
+  "verdict": "now",
+  "expected_score": 85,
+  "confidence": "high",
+  "missing": [
+    { "need": "the rounded bold face of 'No Images!'", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Arial Rounded MT Bold if installed, else Arial Black grown and its corners rounded by a small blur and cut", "points": 4 }
+  ],
+  "blocker": null,
+  "calibration_candidate": true,
+  "why": "the 'no signal' placeholder of surveillance frame: three shapes and one line of type, exact edges, no people",
+  "used_trace": false,
+  "notes": "The X runs under the icon's outline at the crossings? Check the stacking order on a zoom (it is drawn over). Not a camera frame at all: a viewer's error image, which is what the channel collects too."
+}

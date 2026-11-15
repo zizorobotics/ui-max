@@ -1,0 +1,76 @@
+{
+  "id": "arena-9601218",
+  "source": "arena",
+  "kind": "gif",
+  "title": "Here Today, Gone Tomorrow",
+  "description": "[@kiel.d.m](https://www.instagram.com/kiel.d.m/)",
+  "author": "~ yana",
+  "url": "https://www.are.na/block/9601218",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "tools-for-generative-design"
+  ],
+  "dir": "collection-ui/arena/tools-for-generative-design/9601218-here-today-gone-tomorrow",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 720,
+  "height": 720,
+  "orientation": "square",
+  "palette": [
+    "#ffffff",
+    "#fd1906",
+    "#fff606",
+    "#0d0efd",
+    "#4146c2"
+  ],
+  "chroma": "high-chroma",
+  "tone": "light",
+  "hash": "cee0d8868c9ce298",
+  "tags": [
+    "gif",
+    "square",
+    "high-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 9601218,
+    "class": "Image",
+    "connected_at": "2020-11-22T02:22:35.663Z",
+    "created_at": "2020-11-22T02:22:35.654Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "elements": [
+    "canvas",
+    "slider",
+    "label",
+    "swatch",
+    "checkbox",
+    "textarea",
+    "button",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "720 x 720 on white: the canvas (x 65-655, y 0-715) holds ~14 rows; each row is a colour band (red, yellow, blue, white in turn) with the phrase set in a thin condensed sans in a contrasting colour, every column of the row stretched vertically so the band's height follows a sine across x that travels with time; a column of tiny p5 sliders with 6 px blue labels ('TYPE: X-Scale', 'Weight', 'Tracking', 'Line Spacing', 'GRID: Rows', 'WAVE: Length', 'Speed', 'Slope') floats over the canvas's left edge, with five checkbox-and-swatch pairs and a large white swatch; a 'SPACE TYPE GENERATOR' label in white on black, a text area with the phrase and a 'ReadMe' button sit at the lower right; the cursor moves over the sliders",
+    "what": "a recording of Space Type Generator: rows of 'HERE TODAY. GONE TOMORROW.' in a thin condensed face on red, yellow, blue and white bands whose heights swell in a travelling wave, with a column of tiny p5 sliders and colour checkboxes at the left and a text box at the lower right",
+    "proposal": null
+  }
+}

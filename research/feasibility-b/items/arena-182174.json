@@ -1,0 +1,33 @@
+{
+  "id": "arena-182174",
+  "section": "B",
+  "bot": 9,
+  "channel": "sci-fi-hud",
+  "family": "film-fui",
+  "family_new": null,
+  "vibe": ["plot & schematic"],
+  "vibe_new": null,
+  "a_vibe": null,
+  "kind": "gif",
+  "what": "Close crops of a red-and-blue line plan on dark navy: thin rules, a blue rectangle, a diagonal, letters C and E, and numbered circles (3, then 8) whose digits are filled red with a speckled texture",
+  "layout": "Each frame is a 495 x 495 crop of a larger plan: 2-4 px red and blue rules running off the edges, a 170 px circle with a 70 px rounded-sans digit at its centre, 20 px letters beside the rules; the crop cuts from one numbered circle to the next (3 to 8) and drifts over 40 frames of 40 ms.",
+  "elements": ["rule", "label", "box", "diagonal"],
+  "screen": ["clean-render", "grain"],
+  "people": false,
+  "process": "A vector plan drawn in two line colours, filmed by a virtual camera that cuts and drifts across it; the gif's palette speckles the red fills.",
+  "systems": ["strokes (rules, circles, the diagonal)", "glyphs (digits and letters in Century Gothic as the rounded stand-in)", "image (the plan as a layer, cropped and moved per cut)", "post: dither or scan-grain for the speckle"],
+  "start_from": ["two-pins"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 50,
+  "confidence": "low",
+  "missing": [
+    { "need": "the rest of the plan the camera crosses between the two sampled frames", "tag": "unseen-frames", "kind": "analysis", "smallest_addition": "extract the gif's 40 frames and stitch the plan from the crops", "points": 15 },
+    { "need": "the rounded geometric digits", "tag": "typeface-missing", "kind": "content", "smallest_addition": "Century Gothic stand-in at the measured boxes", "points": 3 }
+  ],
+  "blocker": "only two of forty frames seen: the plan's layout and the cut timing are unknown",
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": true,
+  "notes": "Trace: limited palette (navy #000f1a ground, red, blue), 40 frames at 40 ms, lines ~4 px, 'flow' with no drift (cuts, not pans). The red fills carry a gif dither speckle; keep it as grain on the red only."
+}

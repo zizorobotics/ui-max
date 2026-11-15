@@ -1,0 +1,76 @@
+{
+  "id": "arena-740479",
+  "source": "arena",
+  "kind": "gif",
+  "title": "EVANGELION-UI_01.gif",
+  "description": "",
+  "author": "Figs Lab",
+  "url": "https://www.are.na/block/740479",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "terminal-mqtka2okzma",
+    "sci-fi-hud"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/740479-evangelion-ui-01-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 450,
+  "height": 300,
+  "orientation": "landscape",
+  "palette": [
+    "#040304",
+    "#545d76",
+    "#2b585e",
+    "#692e21",
+    "#131f31"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "4d2b3719197769cd",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 740479,
+    "class": "Image",
+    "connected_at": "2024-12-04T16:51:29.714Z",
+    "created_at": "2016-10-18T15:02:27.522Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board"
+  ],
+  "elements": [
+    "graticule",
+    "ladder",
+    "waveform",
+    "readout",
+    "rule",
+    "label"
+  ],
+  "screen": [
+    "drawn",
+    "film-composite",
+    "blur"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "close",
+    "expected": 66,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 450 × 300 frame: a vertical scale at x ~40 (ticks every 10, labels +90 … −90, ~8 px digits), the zero line at y ~150 across the width, nine green rules above and nine red below at ~15 px pitch; the blue curves enter from the left edge and converge near x ~385; readouts (~16 px digits with a sign) at the top (x ~175 and ~325) and bottom; the curves wobble and the digits change between frames.",
+    "what": "An Evangelion graph screen: green horizontal rules above a white zero line and red rules below it, a ±90 scale on the left, about twenty blue curves bending through the field and pinching to a knot at the right, and four eight-digit signed readouts in white.",
+    "proposal": null
+  }
+}

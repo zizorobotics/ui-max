@@ -1,0 +1,80 @@
+{
+  "id": "arena-10818539",
+  "source": "arena",
+  "kind": "video",
+  "title": "crafting-ui-alien-isolation_dvd.mp4",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10818539",
+  "source_url": "https://videos.files.wordpress.com/9v191yne/crafting-ui-alien-isolation_dvd.mp4",
+  "provider": "https://videos.files.wordpress.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10818539-crafting-ui-alien-isolation-dvd-mp4",
+  "file": "original.mpg4",
+  "preview": null,
+  "frames": "frames",
+  "width": 640,
+  "height": 360,
+  "orientation": "landscape",
+  "palette": [
+    "#121615",
+    "#e3e5e3",
+    "#2a2f2e"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "71ab0f0e0f0f4326",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10818539,
+    "class": "Attachment",
+    "connected_at": "2021-02-18T19:14:07.959Z",
+    "created_at": "2021-02-18T19:14:07.931Z"
+  },
+  "section": "B",
+  "vibe": [
+    "station terminal",
+    "menu grid",
+    "phosphor text"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "icon",
+    "bar",
+    "progress",
+    "label",
+    "readout",
+    "wireframe",
+    "box",
+    "rule",
+    "cursor",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "jpeg",
+    "blur"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "partly",
+    "expected": 36,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "On 640 x 360: the resource column right-aligned at x ~200 (eight labelled rows at a ~30 px pitch, each 3-5 square cells of ~11 px, the lit ones white), the centre panel bracketed by corner rules (233-387 x 42-230) holding the title (~12 px), a progress bar, a boxed button and three 22 px component squares placed on a stagger and wired to their rows by right-angled lines, the recipe line (10 + 1 x ...) and a 4-line ~6 px paragraph below; the blueprint panel (410-600 x 42-280) with a thin-line drawing; the legend centred at y 338 in green and white; between frames the item, the wiring, the progress fill and the scene's lighting change (frames 001, 016, 031).",
+    "what": "Alien: Isolation's crafting screen as a low-resolution video: a column of resource rows (small-caps labels over rows of square icon cells), a centre panel with the item's name, a progress bar, a craft button and component slots joined to the resource rows by elbow lines, a recipe readout and a description, a cyan wireframe blueprint of the item on the right, and a key legend, over a dim corridor scene.",
+    "proposal": "station terminal"
+  }
+}

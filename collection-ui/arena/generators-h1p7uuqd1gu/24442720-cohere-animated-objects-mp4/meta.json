@@ -1,0 +1,82 @@
+{
+  "id": "arena-24442720",
+  "source": "arena",
+  "kind": "video",
+  "title": "cohere_animated_objects.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/24442720",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/24442720-cohere-animated-objects-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#424242",
+    "#bfc9ed",
+    "#252727",
+    "#86595b",
+    "#9a877c"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "9296b696a6b69e9a",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 24442720,
+    "class": "Attachment",
+    "connected_at": "2023-10-30T22:11:23.334Z",
+    "created_at": "2023-10-30T22:11:23.323Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "label",
+    "readout",
+    "slider",
+    "menu",
+    "button",
+    "swatch",
+    "thumbnail",
+    "cursor",
+    "canvas",
+    "box",
+    "rule"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "blur"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 33,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "A 1658 x 836 window with rounded corners and a soft shadow at (131, 121) on lavender; the canvas is mid grey with 15-25 soft cells (60-400 px) scattered and overlapping, some cropped by the frame; a 340 px panel inset at the right (top at y 147): three tab buttons, a section title, then ~45 rows every ~19 px of tiny labels (~7 px) with value fields, sliders and checkboxes in grouped sections with uppercase headers; a 274 x 264 'Raw' sub-window at the bottom left with a checkerboard; the cells drift, swap places and refocus; the camera zooms between states.",
+    "what": "Cohere's 3D 'objects' tool: soft, rounded polyhedral cells (smoothed Voronoi pieces) in two-colour banded textures drift and swap on grey, with a dense dark settings panel (Setup, Style, Render tabs; number fields, sliders, checkboxes, palette chips, a gradient editor, colour pairs) and a small Raw preview of the low-poly cells on a transparency checker.",
+    "proposal": null
+  }
+}

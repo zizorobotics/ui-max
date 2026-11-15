@@ -1,0 +1,78 @@
+{
+  "id": "arena-740493",
+  "source": "arena",
+  "kind": "gif",
+  "title": "EVANGELION-UI_15.gif",
+  "description": "",
+  "author": "Figs Lab",
+  "url": "https://www.are.na/block/740493",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/740493-evangelion-ui-15-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": null,
+  "width": 970,
+  "height": 546,
+  "orientation": "landscape",
+  "palette": [
+    "#2b383e",
+    "#161817",
+    "#6c837b",
+    "#4a5556",
+    "#84a69a"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "0d0f130b1e1e1d38",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 740493,
+    "class": "Image",
+    "connected_at": "2024-12-04T16:50:58.080Z",
+    "created_at": "2016-10-18T15:02:30.184Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board",
+    "hologram glow"
+  ],
+  "elements": [
+    "wireframe",
+    "hologram",
+    "scope",
+    "label",
+    "table",
+    "bar",
+    "waveform",
+    "readout"
+  ],
+  "screen": [
+    "drawn",
+    "film-composite",
+    "blur",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "partly",
+    "expected": 38,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "The hand fills the left two thirds diagonally (wrist top-right, fingers bottom-left) inside two tilted rings; a circular scale with numbered ticks arcs from the left edge toward the top; small labels sit on the right margin (F2, F3, F1) and lower left (M2, M4); a chart panel ~290 × 190 px is cropped by the bottom-right corner with a red title tab (INEC CIRCUIT) and column heads (FCMC, PC, FEN); three frames flicker.",
+    "what": "An Evangelion analysis screen: a mecha hand drawn as cyan-green contour lines over a dim blue shaded hand, crossed by an orange ring and a translucent grey band, with a radial tick scale, F1–F3 and M2/M4 labels and a blue bar chart with a red trace bottom-right.",
+    "proposal": null
+  }
+}

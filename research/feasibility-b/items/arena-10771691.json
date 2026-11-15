@@ -1,0 +1,33 @@
+{
+  "id": "arena-10771691",
+  "section": "B",
+  "bot": 4,
+  "channel": "game-ui-c0prhfi4imq",
+  "family": "plot-schematic",
+  "family_new": "design-spec",
+  "vibe": ["plot & schematic"],
+  "vibe_new": null,
+  "a_vibe": null,
+  "kind": "image",
+  "what": "A GDC talk slide, 'Icon Specs' (Art Direction for AAA UI): seven grey tiles each showing one icon primitive (a corner, a rounded bar, a dot, a ring, an arc, a gapped cross, two bars) with a two-line caption, an angle diagram of a half circle with 90/45/22/180 degree rays, a section header and page dots.",
+  "layout": "On 1920 x 1080 light grey: a header row (a green bar and '2 The Process' top left at y 66, the talk's name right-aligned top right), a green rule at the left edge (0-112 x 132) and the ~75 px condensed bold title at x 165; a 4 + 3 grid of 241 px square tiles at a 276 px pitch (x 316-1384, rows y 300-541 and 650-890), each glyph centred in its tile and a ~15 px bold sans caption centred 25 px under it; the angle diagram in the empty eighth cell (1238-1550 x 680-860); five page dots stacked at the left edge (x 63, y 917-1007); GDC watermark bottom right; a still frame of a talk video.",
+  "elements": ["icon", "label", "grid", "box", "rule", "diagonal"],
+  "screen": ["clean-render", "blur", "jpeg"],
+  "people": false,
+  "process": "A design-spec slide: icon primitives built from boxes, capsules, circles and arcs on a 4 px grid, set in equal tiles and captioned, plus a ruled angle diagram.",
+  "systems": ["shapes (tiles, the corner as two boxes, capsule bar, circle, ring, arc with butt caps, the cross as two rotated rounded boxes with a gap, bars, page dots)", "strokes (the angle diagram: an arc and rays from one origin)", "glyphs (Bahnschrift condensed bold for the title, Arial bold for captions)", "a display-space soften for the video capture"],
+  "start_from": ["kunst-tunnels", "disc-bites", "two-pins"],
+  "level": "values",
+  "verdict": "now",
+  "expected_score": 85,
+  "confidence": "high",
+  "missing": [
+    { "need": "the title's condensed face (Oswald-like) and the captions' face", "tag": "typeface-missing", "kind": "content", "smallest_addition": "Bahnschrift condensed bold and Arial bold per measured box", "points": 4 },
+    { "need": "the GDC watermark", "tag": "game-art", "kind": "content", "smallest_addition": "a traced stand-in of the mark", "points": 2 }
+  ],
+  "blocker": null,
+  "calibration_candidate": true,
+  "why": "flat primitives on an exact tile grid, every edge measurable, two type sizes, no people; a quick proof of shapes and glyphs on a UI design sheet",
+  "used_trace": false,
+  "notes": "Proposed family 'design-spec': slides and spec sheets from UI design talks (layout grids, button-state matrices, icon construction) on flat light or dark grounds; four GDC 18 slides in this slice. The icon primitives themselves are the vocabulary an icon generator needs."
+}

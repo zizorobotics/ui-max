@@ -1,0 +1,76 @@
+{
+  "id": "arena-33550051",
+  "source": "arena",
+  "kind": "video",
+  "title": "sustainable-entertainment-alliance-logo.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/33550051",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/33550051-sustainable-entertainment-alliance-logo",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#01392d",
+    "#19783f"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "3333131717333333",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 33550051,
+    "class": "Attachment",
+    "connected_at": "2025-01-09T18:33:12.536Z",
+    "created_at": "2025-01-09T18:33:12.519Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "button",
+    "label",
+    "readout",
+    "slider",
+    "icon",
+    "canvas",
+    "logo",
+    "box",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "close",
+    "expected": 75,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1478 x 962 rounded app (#003a2e) at (221, 59) on darker green: a 'Toggle Controls' button, then a 430 px panel of rows every 24-30 px in four small groups: a 16 px line icon, a ~12 px label, a right-aligned value, a unit, and a 140 px teal slider with a light knob; a 'Download' button below; the canvas (400 x 742 or 1160 x 829, centred in the rest) on #003a2e holds an inner rectangle's four corner brackets (white, stroke 8-10 px) and behind each a stack of larger L-frames stepped by gap and frame growth, coloured along a white-to-#00e54a ramp in steps, clipped by the canvas; values and the stacks change as the cursor drags.",
+    "what": "The Sustainable Entertainment Alliance logo generator: a dark green app with a panel of nine icon-labelled slider rows (canvas width and height, inner rectangle width and height, stroke weight, gap, base frame size, frame growth, colour gradation) and two buttons, beside a canvas where four corner brackets around an inner rectangle repeat outward as nested L-frames, stepping from white to bright green and running off the canvas edges.",
+    "proposal": null
+  }
+}

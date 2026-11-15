@@ -1,0 +1,80 @@
+{
+  "id": "arena-4287996",
+  "source": "arena",
+  "kind": "image",
+  "title": "le_chant_du_loup_screens_territorystudio_004a.png",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287996",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287996-le-chant-du-loup-screens-territorystudio",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1600,
+  "height": 900,
+  "orientation": "landscape",
+  "palette": [
+    "#000914",
+    "#173538",
+    "#378082"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "331b1113111f2f33",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287996,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:51:35.775Z",
+    "created_at": "2019-05-16T19:51:35.762Z"
+  },
+  "section": "B",
+  "vibe": [
+    "instrument console",
+    "war room",
+    "brand console"
+  ],
+  "elements": [
+    "waveform",
+    "spectrum",
+    "grid",
+    "readout",
+    "label",
+    "slider",
+    "gauge",
+    "bar",
+    "menu",
+    "icon",
+    "timestamp",
+    "rule"
+  ],
+  "screen": [
+    "clean-render",
+    "glow"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "partly",
+    "expected": 58,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "1600 x 900 inside a 1100 px wide frame: a two-row top bar of tab cells (8 px caps, orange and cyan underlines), the waveform plot (x 298-1220, y 75-300) and the spectrogram plot (y 360-590) sharing a time axis 1:00-13:00 with left scales, a 90 px gauge column at the right, a transport row (y 620-660), a bottom band (y 670-880) split into knobs (3 x 30 px with tags), two 140 px faders with tick scales, and two plot panes with frequency axes (20k ... 50 Hz); type 7-12 px squarish caps, numerals orange for live values; static frame of a playing tool.",
+    "what": "The acoustic analyst's console from Le Chant du Loup: a green audio waveform of bursts on a dB and time grid, a blue-cyan spectrogram of rising and falling harmonics with an orange playhead (T 00:00), cyan PITCH bars and ACCEL gauges at the right, a transport bar, and a bottom row of three knobs with orange KHz tags, two vertical faders (AUGMENTER, PASSE-BAS), an EQ plot of ringed dots and a flat spectrum plot, under a top bar of tabs (CAP 217, VITESSE 15 ND, PROFONDEUR 1000 M)",
+    "proposal": "instrument console: operator screens of real machinery (sonar waterfalls, radar discs with rings and sweeps, filled readout boxes, button grids, bar gauges, audio desks) in one phosphor hue on black, flat and realistic"
+  }
+}

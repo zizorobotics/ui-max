@@ -1,0 +1,74 @@
+{
+  "id": "arena-26800100",
+  "source": "arena",
+  "kind": "video",
+  "title": "82619014_111385546903941_8133759057571395041_n.mp4",
+  "description": "",
+  "author": "Eugene Lee",
+  "url": "https://www.are.na/block/26800100",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/26800100-82619014-111385546903941-813375905757139",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 720,
+  "height": 720,
+  "orientation": "square",
+  "palette": [
+    "#000000",
+    "#aeaeaf",
+    "#060a36",
+    "#102491",
+    "#071160"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "f0a08ea6b2b2b2b2",
+  "tags": [
+    "video",
+    "square",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 26800100,
+    "class": "Attachment",
+    "connected_at": "2025-11-26T17:39:39.092Z",
+    "created_at": "2024-03-06T01:39:51.094Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "type tool",
+  "elements": [
+    "window",
+    "title-bar",
+    "slider",
+    "label",
+    "canvas",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "close",
+    "expected": 62,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "a 720 square: a 646 x 662 macOS window (x 42–688, y 28–690) with a 16 px title bar; the sketch fills it; a strip of five equal ControlP5 sliders 96 x 18 px at y 659–677 spaced 110 px apart from x 55, each an outlined box with a thin fill bar and a 7 px caps label above; the tunnel centred at about (370, 360), its walls tiled with the word in rings that shrink toward the centre and fade to black",
+    "what": "a Processing sketch '/GMW_1' in a macOS window: the letters GMW repeated on the walls of a three- or four-sided tunnel receding to a dark centre, red or blue on black, the walls waving, with five outlined slider boxes (CROP, REPETITIONS, COLOR, WALLS, WEIRDO) along the bottom",
+    "proposal": "type tool"
+  }
+}

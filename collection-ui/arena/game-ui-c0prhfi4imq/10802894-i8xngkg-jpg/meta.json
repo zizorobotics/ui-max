@@ -1,0 +1,79 @@
+{
+  "id": "arena-10802894",
+  "source": "arena",
+  "kind": "image",
+  "title": "i8xngkg.jpg",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10802894",
+  "source_url": "https://i.imgur.com/i8xnGkG.jpg",
+  "provider": "https://i.imgur.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10802894-i8xngkg-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "palette": [
+    "#456a83",
+    "#9ebdc6",
+    "#6b6e54",
+    "#608599",
+    "#1c252a"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "30f2cbc6ce6635f0",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10802894,
+    "class": "Image",
+    "connected_at": "2021-02-17T20:47:16.933Z",
+    "created_at": "2021-02-17T20:47:16.912Z"
+  },
+  "section": "B",
+  "vibe": [
+    "play hud",
+    "menu grid"
+  ],
+  "elements": [
+    "bar",
+    "readout",
+    "portrait",
+    "map",
+    "reticle",
+    "icon",
+    "list",
+    "label",
+    "timestamp",
+    "gauge",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "not-yet",
+    "expected": 18,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Corner and edge clusters on 1280 x 720: three party rows top left (50-330 x 125-280, portrait, name, two bars with numbers, a column of small status icons), the enemy bar top centre (445-845 x 50-95), the radar disc top right (1035-1235 x 70-260) under area name and clock, control hints and a quest panel mid right (985-1260 x 330-475), the player's bars above a centred row of circular buttons (405-885 x 590-665, the centre two larger and lit), a one-line description and a battle-menu chip along the bottom; type a light sans 10-16 px; damage numbers ~30 px in white starbursts; a still.",
+    "what": "A Xenoblade Chronicles X battle frame: party rows with portraits and HP/TP bars, an enemy name bar with damage numbers bursting in star shapes, a round radar minimap with the clock, a quest panel and control hints on the right, and a row of eight circular art buttons with ring cooldowns along the bottom, over a bright rendered savanna with a giant beast.",
+    "proposal": "game hud"
+  }
+}

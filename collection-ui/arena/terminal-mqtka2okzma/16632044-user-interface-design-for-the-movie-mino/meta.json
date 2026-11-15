@@ -1,0 +1,77 @@
+{
+  "id": "arena-16632044",
+  "source": "arena",
+  "kind": "image",
+  "title": "User interface design for the movie, 'Minority Report' (2002)",
+  "description": "2002\nDesigned by Jorge Almeida",
+  "author": "Evan Collins",
+  "url": "https://www.are.na/block/16632044",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/16632044-user-interface-design-for-the-movie-mino",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#16191f",
+    "#3a4351",
+    "#76737f",
+    "#a6b0c9"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "796975757b17330b",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 16632044,
+    "class": "Image",
+    "connected_at": "2025-01-13T18:31:39.591Z",
+    "created_at": "2022-05-29T03:05:11.491Z"
+  },
+  "section": "B",
+  "vibe": [
+    "hologram glow",
+    "war room"
+  ],
+  "elements": [
+    "reticle",
+    "readout",
+    "label",
+    "hologram",
+    "particles",
+    "list",
+    "box",
+    "tape",
+    "wireframe"
+  ],
+  "screen": [
+    "film-composite",
+    "glow"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "partly",
+    "expected": 35,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "An 800 × 600 frame: the building fills it in one-point perspective (floors as horizontal slabs, columns receding to a centre near (330, 280)); markers spread over it with readouts set up-right; the 17 tab (~190 × 110 px) top-left with a ~90 px numeral, a matching tab top-right with micro text and a barcode, a vertical red bar at x ~680; a left column of ~8 px label groups (LOCATE QUADRANTS …); a white frame with chamfered corners and a scale along the bottom edge; static.",
+    "what": "A Minority Report search display (2002): a dark blue-grey 3D section of a building's floors in perspective, about twenty orange heat blobs each pinned by a diamond marker with paired readouts (7.71 / −5.95), red scan streaks, a big 17 in a pale-blue chamfered tab, a tab of tiny data top-right, label lists at the left and a tick scale along the bottom.",
+    "proposal": null
+  }
+}

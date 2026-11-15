@@ -1,0 +1,33 @@
+{
+  "id": "arena-254193",
+  "section": "B",
+  "bot": 9,
+  "channel": "sci-fi-hud",
+  "family": "anime-screen",
+  "family_new": null,
+  "vibe": ["drawn console", "wireframe cyber"],
+  "vibe_new": null,
+  "a_vibe": null,
+  "kind": "gif",
+  "what": "An 80s OVA cel of a woman's head in violet light, then a cyan wireframe scan of her head and shoulders drawn over it with small labels (P08, CD, 3F, 38C-A, 6667-5'R)",
+  "layout": "The portrait fills the 500 x 376 frame, face just right of centre; the scan is a contour wireframe that follows the drawn head (meridians over the skull, horizontal section lines running out past the face to the right edge, a vertical construction line at x 395), with five tiny labels set on the lines; the cel holds, the wire pops in and the colour pulses over 17 frames of 50 ms.",
+  "elements": ["portrait", "wireframe", "label", "rule"],
+  "screen": ["drawn", "film-composite", "glow"],
+  "people": true,
+  "process": "A painted anime cel photographed on the animation stand, with a hand-drawn wireframe cel of cyan lines double-exposed over it.",
+  "systems": ["image (a stand-in portrait)", "strokes (the wire contours as traced paths, cyan, additive)", "glyphs or strokes text (the labels)", "post: bloom, grade"],
+  "start_from": ["hundred-patterns"],
+  "level": "foundation",
+  "verdict": "not-yet",
+  "expected_score": 15,
+  "confidence": "high",
+  "missing": [
+    { "need": "the painted portrait cel that is the picture", "tag": "photo-content", "kind": "content", "smallest_addition": "none: a drawn person is content; a stand-in cel only", "points": 45 },
+    { "need": "the wire contours that wrap the drawn head", "tag": "trace-to-strokes", "kind": "content", "smallest_addition": "tools/trace.py on frame 002's cyan channel into strokes paths", "points": 10 }
+  ],
+  "blocker": "a drawn person is the main subject",
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": true,
+  "notes": "Trace: 17 frames at 50 ms, full palette, motion 'pulse' (the scan's flash). The wire can be traced from frame 002 and redrawn exactly; the woman cannot. Kept out of calibration for the person."
+}

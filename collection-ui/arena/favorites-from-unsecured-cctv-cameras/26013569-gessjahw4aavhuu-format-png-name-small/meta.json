@@ -1,0 +1,71 @@
+{
+  "id": "arena-26013569",
+  "source": "arena",
+  "kind": "image",
+  "title": "gessjahw4aavhuu?format=png-name=small",
+  "description": "",
+  "author": "eric couture",
+  "url": "https://www.are.na/block/26013569",
+  "source_url": "https://twitter.com/Unsecured_CCTV",
+  "provider": "https://pbs.twimg.com",
+  "channels": [
+    "favorites-from-unsecured-cctv-cameras"
+  ],
+  "dir": "collection-ui/arena/favorites-from-unsecured-cctv-cameras/26013569-gessjahw4aavhuu-format-png-name-small",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 640,
+  "height": 480,
+  "orientation": "landscape",
+  "palette": [
+    "#9d8f8a",
+    "#2b392a",
+    "#445643",
+    "#6a7a6b",
+    "#0e100c"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "d3d19e9e9d4c4e4f",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "cctv-osd",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 26013569,
+    "class": "Image",
+    "connected_at": "2024-01-30T04:19:45.260Z",
+    "created_at": "2024-01-30T04:19:45.250Z"
+  },
+  "section": "B",
+  "vibe": [
+    "surveillance frame"
+  ],
+  "elements": [
+    "timestamp",
+    "footage",
+    "label"
+  ],
+  "screen": [
+    "bitmap",
+    "jpeg",
+    "blur"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "not-yet",
+    "expected": 22,
+    "confidence": "high",
+    "level": "foundation",
+    "layout": "640 x 480: a high oblique view; a window frame and a stone wall run down the left third, a gravel path curves through the centre, round clipped shrubs and a small yucca along its right, a green vineyard slope across the top right; a black strip along the bottom (y 462-480) with the date and time in white ~10 px mono at the left",
+    "what": "a home security camera looking down on a garden: a gravel path between a stone wall and round shrubs, vineyard rows beyond, with a black OSD bar '01/25/2024 06:42:55 AM' along the bottom",
+    "proposal": null
+  }
+}

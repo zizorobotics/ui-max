@@ -1,0 +1,33 @@
+{
+  "id": "arena-1471026",
+  "section": "B",
+  "bot": 9,
+  "channel": "sci-fi-hud",
+  "family": "a-like",
+  "family_new": null,
+  "vibe": ["wireframe cyber"],
+  "vibe_new": null,
+  "a_vibe": "op & warp",
+  "kind": "gif",
+  "what": "A 3D bust of a bald head on black, its grey speckled surface crossed by white contour lines that crawl and reshape over the face; a small yellow 'KILLBOURNE' signature bottom left; no interface",
+  "layout": "The head three-quarter left, centred in a 500 x 500 square (x 100-360, y 40-465), neck cut at the bottom; 15-25 white contour lines 2-4 px wide follow level sets across the surface, densest round the eyes and mouth, a closed loop on the forehead; the surface between them is a fine grey dot texture; the head holds still while the contours flow over 120 frames of 40 ms.",
+  "elements": ["contour", "wireframe", "logo"],
+  "screen": ["clean-render", "grain"],
+  "people": true,
+  "process": "A head mesh shaded by a fine stipple, with the level sets of a drifting 3D noise field drawn on its surface as white lines.",
+  "systems": ["raymarch (a head as an SDF or a baked mesh; material: level-set lines of an fbm3 field moving in time, stipple between)", "glyphs (signature)", "display flat"],
+  "start_from": ["striped-knot", "folded-walls"],
+  "level": "inline",
+  "verdict": "not-yet",
+  "expected_score": 30,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the head mesh itself", "tag": "mesh-content", "kind": "content", "smallest_addition": "load a mesh file (OBJ or GLB) into bakeSDF or instances from a document", "points": 25 },
+    { "need": "contour lines of a moving field on a surface, as a document option", "tag": "surface-contours", "kind": "engine", "smallest_addition": "a raymarch material helper: level-set lines of a 3D field with width, period and drift", "points": 6 }
+  ],
+  "blocker": "a head model is content the engine cannot load from a document",
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": true,
+  "notes": "A generative art loop, not an interface: a-like (striped-knot's stripes rolling over a form are the nearest process). People true for the head, though it is a bare mannequin bust, not a portrait. Trace: monochrome, 120 frames at 40 ms."
+}

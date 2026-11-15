@@ -1,0 +1,72 @@
+{
+  "id": "arena-9602196",
+  "source": "arena",
+  "kind": "gif",
+  "title": "Silence",
+  "description": "[@kiel.d.m](https://www.instagram.com/kiel.d.m/)",
+  "author": "~ yana",
+  "url": "https://www.are.na/block/9602196",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "tools-for-generative-design"
+  ],
+  "dir": "collection-ui/arena/tools-for-generative-design/9602196-silence",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 720,
+  "height": 720,
+  "orientation": "square",
+  "palette": [
+    "#000000",
+    "#ffffff",
+    "#364154",
+    "#596271",
+    "#20242b"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "0a0303060c38300c",
+  "tags": [
+    "gif",
+    "square",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 9602196,
+    "class": "Image",
+    "connected_at": "2020-11-22T05:32:46.280Z",
+    "created_at": "2020-11-22T05:32:46.270Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "a_vibe": "type as matter",
+  "elements": [
+    "canvas",
+    "slider",
+    "cursor",
+    "label"
+  ],
+  "screen": [
+    "clean-render",
+    "web"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "partly",
+    "expected": 55,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "720 x 720 on black: 'SILENCE' in a heavy condensed sans (cap ~150 px) rotated ~-50 degrees, running from the lower left (x 90, y 610) to the upper right (x 650, y 70); the first three letters intact, the rest dissolving progressively into ragged horizontal tears and blocky noise fragments; three browser range sliders centred at the top (x 277-442, y 12, 34, 51: blue fill, light track, blue round knob) and two at the bottom (y 688, 705); the cursor moves a slider and the erosion re-rolls",
+    "what": "a recording of a type-erosion tool: SILENCE in white heavy caps set diagonally on black, clean at the S and breaking into noisy torn fragments toward the E, with three blue range sliders above and two below",
+    "proposal": null
+  }
+}

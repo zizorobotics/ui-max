@@ -1,0 +1,33 @@
+{
+  "id": "arena-12122028",
+  "section": "B",
+  "bot": 10,
+  "channel": "vectorheart-eqxlv27j7xo",
+  "family": "off-target",
+  "family_new": null,
+  "vibe": ["vector flash"],
+  "vibe_new": null,
+  "a_vibe": null,
+  "kind": "link",
+  "what": "a link preview of Joshua Davis Studios' page for ps2.praystation.v4: a modern dark web page with an address header, social links and an owl badge; the flash piece itself is not shown ('requires flash')",
+  "layout": "1800 x 1800: a dark grey header band (y 0-200) with the studio name in bold italic sans and a four-line address at the left, two columns of grey social links at x 825 and 1225, and a round owl badge at the right; below, a near-black page with 'ps2.praystation.v4' at the left and an underlined grey link 'praystation / ps2.v4 (requires flash)' at the centre on one baseline (y ~260); the remaining 85 % of the frame is empty",
+  "elements": ["label", "list", "logo", "rule"],
+  "screen": ["web", "none"],
+  "people": false,
+  "process": "a present-day web page rendered by a browser: system sans text on flat dark bands",
+  "systems": ["shape (header band, page, underline, badge circles)", "glyphs (Segoe UI or Arial stand-ins on measured boxes, gamma srgb)", "shape path (the owl)"],
+  "start_from": ["kunst-tunnels"],
+  "level": "values",
+  "verdict": "close",
+  "expected_score": 72,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the praystation flash piece the link points to", "tag": "preview-only", "kind": "tool",
+      "smallest_addition": "capture the archived flash piece (Ruffle or an archive video) into frames/; the page itself is not the reference", "points": 0 }
+  ],
+  "blocker": "off-target: the stored picture is the studio's archive page, not the work",
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": false,
+  "notes": "Off-target. The score is for the page as stored (easy: text on dark), which says nothing about Vectorheart; leave it out of the build lanes."
+}

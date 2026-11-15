@@ -1,0 +1,76 @@
+{
+  "id": "arena-4501383",
+  "source": "arena",
+  "kind": "image",
+  "title": "neon-genesis-evangelion-s01-e01-00007.jpg",
+  "description": "",
+  "author": "Travess Smalley",
+  "url": "https://www.are.na/block/4501383",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "cyber-interfaces-and-lines"
+  ],
+  "dir": "collection-ui/arena/cyber-interfaces-and-lines/4501383-neon-genesis-evangelion-s01-e01-00007-jp",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 2800,
+  "height": 2100,
+  "orientation": "landscape",
+  "palette": [
+    "#040f03",
+    "#4b864a",
+    "#152f14",
+    "#2b542a",
+    "#5a5033"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "85abccec348723c9",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4501383,
+    "class": "Image",
+    "connected_at": "2024-03-31T12:55:26.040Z",
+    "created_at": "2019-06-22T15:44:31.962Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board",
+    "plot & schematic"
+  ],
+  "elements": [
+    "map",
+    "contour",
+    "label",
+    "reticle",
+    "rule",
+    "graticule"
+  ],
+  "screen": [
+    "drawn",
+    "film-composite",
+    "glow"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "partly",
+    "expected": 52,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "A 2800 x 2100 frame filled edge to edge: about 60 green contours 4-6 px wide run diagonally (top right to bottom left) and fold round a wedge at the centre, where three narrow spikes rise to y 110; orange closed loops of double lines (8 px pairs) cross the map with small tick bars along them and 40 px labels; an orange ruler with ticks stands at x 1135 from the top to y 910; white 120 px cross marks sit in two columns at x 245 and x 1775, five each, evenly spaced; a still.",
+    "what": "Evangelion episode 1 tactical map: dense green contour lines sweeping across black and spiking at the centre, orange double-line route loops labelled R138 and R01 with tick bars, a vertical orange ruler, white cross marks in two columns",
+    "proposal": null
+  }
+}

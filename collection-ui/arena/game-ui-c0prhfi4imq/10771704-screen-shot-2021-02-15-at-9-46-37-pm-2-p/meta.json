@@ -1,0 +1,79 @@
+{
+  "id": "arena-10771704",
+  "source": "arena",
+  "kind": "image",
+  "title": "screen-shot-2021-02-15-at-9.46.37-pm-2-.png",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10771704",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10771704-screen-shot-2021-02-15-at-9-46-37-pm-2-p",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#e7e7e7",
+    "#4c504e",
+    "#1d2322",
+    "#878b89",
+    "#676c6b"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "1bdada1a3a3b3938",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "people"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10771704,
+    "class": "Image",
+    "connected_at": "2021-02-16T03:29:38.936Z",
+    "created_at": "2021-02-16T03:29:38.923Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "card",
+    "bar",
+    "icon",
+    "label",
+    "readout",
+    "thumbnail",
+    "portrait",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "jpeg",
+    "blur"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "not-yet",
+    "expected": 18,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Four 960 x 540 quadrants with no gutter; the title in a ~75 px condensed bold grey sans centred in the top-left quadrant; each loadout screen puts a rendered soldier at the centre with a column of category tiles and a long weapon list on the left and a stats card on the right (top right), a five-row item list with one outlined row and a slot column left of the soldier (bottom left), weapon slot cards left and module rows right of the soldier under a tab row of icons (bottom right); 7-24 px type; GDC watermark; a still frame of a talk video.",
+    "what": "A GDC talk slide titled 'Loadout': a 2 x 2 grid with the title on light grey and three loadout screens (Battlefield 1's Customize Medic with a soldier in fog, Metal Gear Online's support-weapon list beside a soldier, Crysis 3's assault loadout around an armoured soldier).",
+    "proposal": null
+  }
+}

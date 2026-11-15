@@ -1,0 +1,83 @@
+{
+  "id": "arena-24442722",
+  "source": "arena",
+  "kind": "video",
+  "title": "forskningsradet_logo_generator.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/24442722",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/24442722-forskningsradet-logo-generator-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1920,
+  "orientation": "square",
+  "palette": [
+    "#f9f9f9",
+    "#c0bfff",
+    "#1e1e1e",
+    "#798cb8"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "0c3079e4ccf8cda2",
+  "tags": [
+    "video",
+    "square",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 24442722,
+    "class": "Attachment",
+    "connected_at": "2023-10-30T22:11:25.276Z",
+    "created_at": "2023-10-30T22:11:25.264Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "icon",
+    "button",
+    "label",
+    "slider",
+    "readout",
+    "list",
+    "menu",
+    "swatch",
+    "cursor",
+    "grid",
+    "canvas",
+    "logo"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "A 1920 x 1920 screen: Safari's dark tab bar (traffic lights, URL pill, icons) over a dark 72 px toolbar (undo and redo left, three tool buttons centred with the active one blue, a blue 'Export as SVG' button right); a 298 px left panel (section titles ~16 px bold, label/slider rows with blue value badges, a full-width blue button, a Layers list of 'Point x:n Y:n' rows every 66 px under a highlighted 'Shape 1'); a 360 px right panel with tabs, sections split by rules, fields, two segmented controls, a 7 x 2 swatch grid, checkbox rows every 45 px and grey full-width buttons; the canvas between shows 16 grey dots on a 295 px pitch and the shape built point by point as the cursor clicks pegs, its radius and fill changing with the panel.",
+    "what": "The Forskningsrådet logo tool (dubins-generator.surge.sh in Safari): a light editor with a dark toolbar, a left Reference Image and Layers panel listing grid points, a right Design panel (grid size, point radius, stroked or filled, stroke, gradient or solid, colour fields, swatches, randomize options), and a canvas where a lilac shape wraps circles on a 4 x 4 peg grid with tangent lines.",
+    "proposal": null
+  }
+}

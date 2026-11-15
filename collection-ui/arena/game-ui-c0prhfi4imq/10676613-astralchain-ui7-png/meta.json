@@ -1,0 +1,78 @@
+{
+  "id": "arena-10676613",
+  "source": "arena",
+  "kind": "image",
+  "title": "astralchain_ui7.png",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10676613",
+  "source_url": "https://tcrf.net/images/4/47/AstralChain_UI7.png",
+  "provider": "https://tcrf.net",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10676613-astralchain-ui7-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1280,
+  "height": 950,
+  "orientation": "landscape",
+  "palette": [
+    "#555555",
+    "#2f2b30",
+    "#dbe9e3",
+    "#3767aa",
+    "#2e456a"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "7c60e1e3e3e6c49d",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10676613,
+    "class": "Image",
+    "connected_at": "2021-02-09T23:01:59.990Z",
+    "created_at": "2021-02-09T23:01:59.936Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid"
+  ],
+  "elements": [
+    "menu",
+    "card",
+    "list",
+    "label",
+    "readout",
+    "timestamp",
+    "icon",
+    "box",
+    "rule",
+    "title-bar"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "close",
+    "expected": 62,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Centred and nearly symmetric on 1280 x 950: a top bar (208-1088 x 35-140) holds a light SYSTEM_ chip, nine evenly spaced icons in a selection bracket, a dotted rule and one Japanese help line; below, a thin outline frame holds two equal slot panels (A dark blue, B bright blue, ~470 x 547 each, 64 px apart, each with a solid dark shadow offset ~12 px right and ~24 px down) stacking two save cards per panel (header bar with date and time, a ~26 px cap title, mode left and play time right-aligned, a dotted rule, an icon with two rank lines); a small summary chip bottom left and a three-button legend bottom right; one geometric sans in 3-4 sizes plus Japanese; everything static.",
+    "what": "An Astral Chain save/load screen mockup: two data-slot panels of save cards on a flat grey field, one card lifted as the selection, a tab bar of icons above and a button legend below.",
+    "proposal": null
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "arena-3708440",
+  "source": "arena",
+  "kind": "image",
+  "title": "fig-2.jpg",
+  "description": "Redbird Artificial Reef, Delaware - Retired NYC Subway Cars",
+  "author": "Pierce Myers",
+  "url": "https://www.are.na/block/3708440",
+  "source_url": "http://coastalcare.org/wp-content/gallery/bom-06-07-2013/fig-2.jpg",
+  "provider": "http://coastalcare.org",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/3708440-fig-2-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 769,
+  "height": 597,
+  "orientation": "landscape",
+  "palette": [
+    "#35328b",
+    "#0c0c12",
+    "#222535",
+    "#4b589a"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "3f1fef8f8e2c4901",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "plot-schematic",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 3708440,
+    "class": "Image",
+    "connected_at": "2019-07-03T06:19:22.644Z",
+    "created_at": "2019-02-22T17:56:30.037Z"
+  },
+  "section": "B",
+  "vibe": [
+    "plot & schematic",
+    "war room"
+  ],
+  "elements": [
+    "particles",
+    "graticule",
+    "compass",
+    "label",
+    "bar",
+    "map",
+    "reticle"
+  ],
+  "screen": [
+    "clean-render"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "partly",
+    "expected": 55,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "A 769 x 597 viewport: the floor fills the frame from the horizon at y~40 down, points densest near the camera, the cylinders (~25-120 px long) scattered at various depths; the axis cross centred at (380, 295) with arms ~240 px left/right and the vertical arm through the whole height, 6 px labels at the ticks; the compass (three rings, ~180 px across, cross hairs) bottom right; the colour bar (8 px wide, 0-20 labels) top right; a still",
+    "what": "A 3D sonar visualisation: a blue point-cloud sea floor in perspective strewn with white point-cloud cylinders (logs or pipes), a 3D axis cross with ticked, labelled arms ending in green arrows, a range-ring compass with a yellow target dot bottom right and a depth colour bar on the right edge",
+    "proposal": null
+  }
+}

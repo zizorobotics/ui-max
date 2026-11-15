@@ -1,0 +1,77 @@
+{
+  "id": "arena-4287997",
+  "source": "arena",
+  "kind": "image",
+  "title": "hunterkiller_warroom_territorystudio_06.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287997",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287997-hunterkiller-warroom-territorystudio-06",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1600,
+  "height": 900,
+  "orientation": "landscape",
+  "palette": [
+    "#1d1d1b",
+    "#42423b"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "80820f0f0ba98e06",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287997,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:51:36.236Z",
+    "created_at": "2019-05-16T19:51:36.224Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room",
+    "brand console"
+  ],
+  "elements": [
+    "waveform",
+    "grid",
+    "slider",
+    "gauge",
+    "readout",
+    "label",
+    "list",
+    "table",
+    "icon",
+    "menu",
+    "box",
+    "rule"
+  ],
+  "screen": [
+    "clean-render"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "close",
+    "expected": 60,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "1600 x 900 on #222: a tab strip, a title block top left (8 px caps over 16 px khaki caps), the plot (x 320-1268, y 152-458) with a 22 px grid and about six overlaid wavelet traces; mixer blocks at x 60-230 and x 1365-1535, each 2 rows of 4 strips (knob, button pair, 115 px fader well with two thumbs, tag); FREQUENCY readouts (12 px caps over 28 px light numerals with a grey unit) at the plot's lower corners, mirrored; three rows of five 18 px knobs on each side of centre; a 190 x 60 px sine plot and a 190 x 60 px noise burst in the middle; a folder list of 14 rows at the left, a 9-row table at the bottom centre with one highlighted row; type 5-28 px plain sans, khaki accent; static.",
+    "what": "The Pentagon's AUDIO CONTROLS screen from Hunter Killer (POLYARNY SCOPE FEED): a large gridded plot of a bundle of damped wavelet traces in khaki and grey, two mixer blocks of eight channel strips with knobs and fader thumbs, mirrored FREQUENCY 1039 MHz readouts, rows of small knobs, a sine plot and a noise-burst box, a list of folder rows (UNCLASSIFIED_DOC) and a results table, on dark grey",
+    "proposal": null
+  }
+}

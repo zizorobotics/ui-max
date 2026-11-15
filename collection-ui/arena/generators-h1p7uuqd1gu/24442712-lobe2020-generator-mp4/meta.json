@@ -1,0 +1,77 @@
+{
+  "id": "arena-24442712",
+  "source": "arena",
+  "kind": "video",
+  "title": "lobe2020_generator.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/24442712",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/24442712-lobe2020-generator-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#191919",
+    "#cecece",
+    "#696968"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "232370b42450f030",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 24442712,
+    "class": "Attachment",
+    "connected_at": "2023-10-30T22:11:03.432Z",
+    "created_at": "2023-10-30T22:11:03.400Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "label",
+    "menu",
+    "swatch",
+    "rule",
+    "cursor",
+    "canvas",
+    "logo"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "close",
+    "expected": 62,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A browser mock (light grey title bar, 1270 x 862 at x 325, y 110) on #1b1b1b; a 444 px left panel on near-black with the title 'Lobe' (~30 px, a neo-grotesk) at the top, accordion rows every 69 px each a full-width hairline rule with a 14 px label at the left and a + or - at the right, an expanded Colors row holding two 6-column grids of 22 px swatch circles under the labels Line and Background, and an Export row pinned to the bottom with .png .svg .mp4; the canvas fills the right two thirds with one flat colour and the wordmark as ~3 px monoline strokes (lines and circles) whose letters change size and baseline per state; the video fades in and out and a cursor clicks swatches.",
+    "what": "The Lobe wordmark generator: a dark accordion panel (Wordmark, Colors, Generator, Settings, Export) with colour swatches beside a canvas where the monoline letters L-o-b-e are rescaled and scattered on a flat colour ground, inside a drawn browser window.",
+    "proposal": null
+  }
+}

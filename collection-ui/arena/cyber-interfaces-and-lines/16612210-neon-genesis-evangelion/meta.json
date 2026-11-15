@@ -1,0 +1,76 @@
+{
+  "id": "arena-16612210",
+  "source": "arena",
+  "kind": "image",
+  "title": "neon-genesis-evangelion",
+  "description": "",
+  "author": "victor _",
+  "url": "https://www.are.na/block/16612210",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "cyber-interfaces-and-lines"
+  ],
+  "dir": "collection-ui/arena/cyber-interfaces-and-lines/16612210-neon-genesis-evangelion",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 2800,
+  "height": 2100,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#c1a6a1",
+    "#997d76",
+    "#4d342f",
+    "#70554e"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "c15c3c6cd3c3c73a",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 16612210,
+    "class": "Image",
+    "connected_at": "2024-03-31T12:55:43.785Z",
+    "created_at": "2022-05-26T21:09:40.285Z"
+  },
+  "section": "B",
+  "vibe": [
+    "wireframe cyber",
+    "plot & schematic"
+  ],
+  "elements": [
+    "wireframe",
+    "graticule",
+    "rule",
+    "readout",
+    "label",
+    "reticle"
+  ],
+  "screen": [
+    "drawn",
+    "film-composite",
+    "glow"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "close",
+    "expected": 62,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 2800 x 2100 frame: double rules at y 245 and y 1845 bound the plot; about ten tubes (each about 90 px across, 6 edges plus rings every 150 px) follow one sine of period about 2600 px, phase-shifted so they fan apart on the slopes and crowd at the crests (y 500 and y 1640); four columns of cross marks in three rows, a ticked vertical ruler at x 275, a column of short ticks at the right edge; numbers -5 to +5 every 260 px under a dotted ticked scale at the bottom; a thin segmented timecode '±0:01:970 11' at the top right; a still.",
+    "what": "Evangelion: a bundle of pale pink wireframe tubes sweeping as a sine wave across a ruled black screen, each tube a hexagonal prism with rings, a -5 to +5 scale along the bottom, cross marks, a ticked ruler and a timecode",
+    "proposal": null
+  }
+}

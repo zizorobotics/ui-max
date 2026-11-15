@@ -1,0 +1,68 @@
+{
+  "id": "arena-10515761",
+  "source": "arena",
+  "kind": "image",
+  "title": "tumblr_ni0ukaxfcj1rg96sno3_1280.png",
+  "description": "",
+  "author": "Adam Verones Parry",
+  "url": "https://www.are.na/block/10515761",
+  "source_url": "https://uibaka.tumblr.com/post/107799302759/aldnoah-zero-09",
+  "provider": "https://64.media.tumblr.com",
+  "channels": [
+    "anime-interfaces-qnbnimspwp4"
+  ],
+  "dir": "collection-ui/arena/anime-interfaces-qnbnimspwp4/10515761-tumblr-ni0ukaxfcj1rg96sno3-1280-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "palette": [
+    "#151417",
+    "#51221a"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "0f07230f0f230707",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10515761,
+    "class": "Image",
+    "connected_at": "2024-03-11T01:16:42.450Z",
+    "created_at": "2021-02-01T19:35:53.414Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board"
+  ],
+  "elements": [
+    "alert",
+    "label",
+    "box"
+  ],
+  "screen": [
+    "film-composite",
+    "grain"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "now",
+    "expected": 82,
+    "confidence": "high",
+    "level": "values",
+    "layout": "1280 x 720, everything centred: one orange-red box (x 432-847, y 336-383, ~415 x 47) on a near-black field; 'SIMULATION TERMINATED' in black bold grotesk caps (cap ~17 px) centred on the box's upper two thirds, 'Forcibly terminated this program' in ~6 px dark type centred under it; the field carries sparse white specks and a faint fine noise, slightly darker toward the corners",
+    "what": "an anime alert frame: a single orange-red bar reading SIMULATION TERMINATED, with 'Forcibly terminated this program' in tiny type, centred on a near-black field of fine noise",
+    "proposal": null
+  }
+}

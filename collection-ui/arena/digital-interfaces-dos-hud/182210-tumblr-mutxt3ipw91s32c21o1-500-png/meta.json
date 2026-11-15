@@ -1,0 +1,75 @@
+{
+  "id": "arena-182210",
+  "source": "arena",
+  "kind": "image",
+  "title": "tumblr_mutxt3iPW91s32c21o1_500.png",
+  "description": "",
+  "author": "James Chae",
+  "url": "https://www.are.na/block/182210",
+  "source_url": "https://24.media.tumblr.com/6c0f9d909092db75f33c8887798cb7cb/tumblr_mutxt3iPW91s32c21o1_500.png",
+  "provider": "https://24.media.tumblr.com",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/182210-tumblr-mutxt3ipw91s32c21o1-500-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 500,
+  "height": 500,
+  "orientation": "square",
+  "palette": [
+    "#2f4a5b",
+    "#546a75",
+    "#babdbc",
+    "#8d999c"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "fe7c7cfcf8f0fced",
+  "tags": [
+    "image",
+    "square",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "hud-cockpit",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 182210,
+    "class": "Image",
+    "connected_at": "2018-10-12T23:38:05.206Z",
+    "created_at": "2013-12-24T03:55:15.440Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cockpit readout"
+  ],
+  "elements": [
+    "reticle",
+    "ladder",
+    "tape",
+    "gauge",
+    "readout",
+    "label",
+    "box",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "glow"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "partly",
+    "expected": 42,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Symmetric about the vertical centre line of a 500 x 500 square: a rounded bracket frame (~130 x 140 px) round a small reticle at the centre, two 45 px tick-ring dials left and right at mid-height with bold 10 px numbers, a numbered tape (30-150) above at y~160 and another below at y~340, a long arc of ticks curving under everything, four stacks of three 5 px digit rows at the inner corners, a few labels in boxes (Rena, Erich), four small filled triangles near the outer corners as target marks; the type is a narrow 5-7 px technical sans, everything one colour, a still",
+    "what": "A designed fighter HUD in one pale mint green over a photograph of blue-grey clouds: corner brackets, a centre reticle, two round dials (402 and 8 m), heading tapes top and bottom, an arc of ticks and small labelled digit stacks",
+    "proposal": null
+  }
+}

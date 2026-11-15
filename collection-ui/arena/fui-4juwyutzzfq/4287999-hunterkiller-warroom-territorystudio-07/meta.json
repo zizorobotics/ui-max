@@ -1,0 +1,79 @@
+{
+  "id": "arena-4287999",
+  "source": "arena",
+  "kind": "image",
+  "title": "hunterkiller_warroom_territorystudio_07.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287999",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287999-hunterkiller-warroom-territorystudio-07",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1600,
+  "height": 900,
+  "orientation": "landscape",
+  "palette": [
+    "#1d1d1b",
+    "#4c4e3e",
+    "#707054",
+    "#8a8869"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "98392f4f0b091914",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287999,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:51:37.205Z",
+    "created_at": "2019-05-16T19:51:37.192Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room"
+  ],
+  "elements": [
+    "map",
+    "footage",
+    "contour",
+    "gauge",
+    "compass",
+    "readout",
+    "label",
+    "box",
+    "slider",
+    "bar",
+    "particles",
+    "rule",
+    "menu"
+  ],
+  "screen": [
+    "clean-render",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "partly",
+    "expected": 35,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "1600 x 900 on #222: the main map (x 400-1550, y 40-665) with eight smooth isobars 2-3 px wide, three label tags (16 px light H/L numbers with 5 px captions), a 130 px grey band; the small map (x 58-388, y 37-447) with a khaki rule under it; a 75 px wind dial and readouts below it, a 2 x 2 grid of DEWPOINT boxes (160 x 32 px); a bottom band: a 290 x 105 px scatter plot, a readout table, slider pairs, a temperature block (MIN / MAX columns), three 105 px vertical bar thermometers at the right; type 5-16 px plain sans; static.",
+    "what": "The Pentagon's weather screen from Hunter Killer: a khaki satellite map of the Kola coast under thick white isobars with pressure labels (65 H, 92L, KOALA PENINSULA tags) and a grey highlight band, a smaller greyscale map with blotchy cloud overlays, a wind dial (LEVEL, GUST, MAX, WINDCHILL), four DEWPOINT boxes, a dotted scatter plot, sensor readouts and temperature and humidity readouts with three thin thermometer bars, on dark grey",
+    "proposal": null
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "arena-182174",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_mw83rmwSz81s73uc3o1_500.gif",
+  "description": "",
+  "author": "James Chae",
+  "url": "https://www.are.na/block/182174",
+  "source_url": "https://24.media.tumblr.com/55985c6e465294095a6b33c47fb3730d/tumblr_mw83rmwSz81s73uc3o1_500.gif",
+  "provider": "https://24.media.tumblr.com",
+  "channels": [
+    "sci-fi-hud"
+  ],
+  "dir": "collection-ui/arena/sci-fi-hud/182174-tumblr-mw83rmwsz81s73uc3o1-500-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 495,
+  "height": 495,
+  "orientation": "square",
+  "palette": [
+    "#110013",
+    "#a8b0c1",
+    "#442048"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "70e0d89cd4acd864",
+  "tags": [
+    "gif",
+    "square",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 182174,
+    "class": "Image",
+    "connected_at": "2019-01-17T12:15:03.314Z",
+    "created_at": "2013-12-24T03:09:58.026Z"
+  },
+  "section": "B",
+  "vibe": [
+    "plot & schematic"
+  ],
+  "elements": [
+    "rule",
+    "label",
+    "box",
+    "diagonal"
+  ],
+  "screen": [
+    "clean-render",
+    "grain"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "Each frame is a 495 x 495 crop of a larger plan: 2-4 px red and blue rules running off the edges, a 170 px circle with a 70 px rounded-sans digit at its centre, 20 px letters beside the rules; the crop cuts from one numbered circle to the next (3 to 8) and drifts over 40 frames of 40 ms.",
+    "what": "Close crops of a red-and-blue line plan on dark navy: thin rules, a blue rectangle, a diagonal, letters C and E, and numbered circles (3, then 8) whose digits are filled red with a speckled texture",
+    "proposal": null
+  }
+}

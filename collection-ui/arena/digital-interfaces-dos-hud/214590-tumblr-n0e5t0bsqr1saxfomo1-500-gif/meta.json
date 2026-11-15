@@ -1,0 +1,76 @@
+{
+  "id": "arena-214590",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_n0e5t0bsqr1saxfomo1_500.gif",
+  "description": "",
+  "author": "James Chae",
+  "url": "https://www.are.na/block/214590",
+  "source_url": "https://31.media.tumblr.com/66aa6bbcc0766c6b8b9c94ffc9d1629c/tumblr_n0e5t0bsqr1saxfomo1_500.gif",
+  "provider": "https://31.media.tumblr.com",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/214590-tumblr-n0e5t0bsqr1saxfomo1-500-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": null,
+  "width": 500,
+  "height": 387,
+  "orientation": "landscape",
+  "palette": [
+    "#181818",
+    "#283439",
+    "#6b857e",
+    "#495052",
+    "#87b3a5"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "27090d1f1b1e1c38",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 214590,
+    "class": "Image",
+    "connected_at": "2019-07-09T16:19:40.816Z",
+    "created_at": "2014-03-12T13:13:42.391Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board",
+    "hologram glow"
+  ],
+  "elements": [
+    "wireframe",
+    "hologram",
+    "label",
+    "table",
+    "bar",
+    "readout",
+    "graticule"
+  ],
+  "screen": [
+    "drawn",
+    "glow",
+    "grain"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "partly",
+    "expected": 45,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "The hand reaches from the top right to the bottom left across a 500 x 387 frame, a large green ring (~230 px, ticks and numbered labels on its outer edge) round the wrist in perspective, an orange ellipse and a grey band ring lower down; labels of 7-9 px capitals scattered at the edges; the table (~140 x 130 px: a red title bar, three column heads, rows of red and blue bars and a red wave column) bottom right; 3 frames at 40 ms that only flicker",
+    "what": "A 90s anime cyborg-hand diagnostic: a mechanical hand drawn in green contour and cross-section lines over a purple shaded hand, tilted green, orange and grey rings round the wrist with tick labels, small codes (F-54703201, QE31, M2, M4, F1-F3) and a red and blue bar table in the lower right",
+    "proposal": null
+  }
+}

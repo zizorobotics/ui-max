@@ -1,0 +1,77 @@
+{
+  "id": "arena-10802900",
+  "source": "arena",
+  "kind": "image",
+  "title": "screen-shot-2021-02-17-at-3.43.57-pm.png",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10802900",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10802900-screen-shot-2021-02-17-at-3-43-57-pm-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 3360,
+  "height": 2100,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#283434",
+    "#4c5b56",
+    "#161b1a",
+    "#667a75"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "0c4cce1e3fbdb3ac",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10802900,
+    "class": "Image",
+    "connected_at": "2021-02-17T20:47:40.180Z",
+    "created_at": "2021-02-17T20:47:40.163Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "bar",
+    "readout",
+    "portrait",
+    "icon",
+    "label",
+    "timestamp",
+    "rule",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "not-yet",
+    "expected": 28,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A letterboxed 3360 x 2100 screenshot (picture band y 105-1995 at full size): the menu block hangs from the top right (title and clock right-aligned ~1690-1840 x 140-225 in the 2000 px view), the main list of nine items right-aligned at x ~1556 with a dot on a rail at 1588 and a 47 px pitch, a faded second list of eight items right-aligned at 1855 with its own rail; the bottom panel (915-1910 x 870-1080) in three columns of labelled values with progress bars; party rows top left (65-500 x 255-495); a darkening gradient behind the menu on the right; light sans 18-30 px; a still.",
+    "what": "Xenoblade Chronicles X's main menu over a jungle river: two right-aligned menu lists hung on thin vertical rails with dot markers (the selected items lit by a red gradient bar), the title with a play-time clock, party rows with portraits and bars top left, and a status panel of levels, bars and funds along the bottom right; letterboxed.",
+    "proposal": null
+  }
+}

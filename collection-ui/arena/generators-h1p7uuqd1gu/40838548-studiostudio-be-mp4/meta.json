@@ -1,0 +1,82 @@
+{
+  "id": "arena-40838548",
+  "source": "arena",
+  "kind": "video",
+  "title": "@studiostudio.be.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/40838548",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/40838548-studiostudio-be-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 716,
+  "height": 954,
+  "orientation": "portrait",
+  "palette": [
+    "#fdfdfd",
+    "#e4e4e4",
+    "#1f1f1f",
+    "#737373"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "281b3b3b3a347881",
+  "tags": [
+    "video",
+    "portrait",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 40838548,
+    "class": "Attachment",
+    "connected_at": "2025-11-04T13:27:32.640Z",
+    "created_at": "2025-11-04T13:27:32.618Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "type tool",
+  "elements": [
+    "window",
+    "title-bar",
+    "list",
+    "slider",
+    "readout",
+    "label",
+    "button",
+    "icon",
+    "swatch",
+    "canvas",
+    "grid",
+    "rule",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 48,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "a 716 x 954 portrait: a 48 px black-line square grid as the backdrop; a Safari window (y 160–795) with traffic lights and a URL pill; a 266 px panel at left: black layer header bars (name, four icons), caps mono section heads, label-left rows at 21 px pitch with dashed-rule sliders showing '[ 18 ]' values, On / Off text toggles, four shape icons, CMYK swatch rows, '+ New Layer' and 'Export SVG' black buttons; the poster canvas at right (x 303–716) on a 67 x 87 cell grid with 1 px rules, a thin frame of micro labels round its edge",
+    "what": "studiostudio.be's grid-poster tool in a Safari window over a ruled grid: a layer panel in mono type with ASCII-style sliders (GRID, GRID INTERSECTIONS, MACRO TEXT, MICRO TEXT) builds a black, white and grey poster in which a giant 'U' is rasterised into grid cells, cells carry tiny letters of 'DESTROY' and every intersection holds a dot",
+    "proposal": "type tool"
+  }
+}

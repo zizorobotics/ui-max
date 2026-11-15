@@ -1,0 +1,75 @@
+{
+  "id": "arena-35314499",
+  "source": "arena",
+  "kind": "video",
+  "title": "hongkong-land-patterns.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/35314499",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/35314499-hongkong-land-patterns-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1620,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#e7e3d9",
+    "#a6bae6",
+    "#1e2128"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "4e1c7873634e4c6c",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 35314499,
+    "class": "Attachment",
+    "connected_at": "2025-03-17T19:47:41.050Z",
+    "created_at": "2025-03-17T19:47:41.034Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "button",
+    "slider",
+    "label",
+    "canvas",
+    "grid",
+    "rule",
+    "hatch"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "close",
+    "expected": 64,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1620 x 1080 frame split at x 813: left, a black canvas with ~12 isometric tiles (L-shapes and bars on 30-degree axes, each filled with parallel 1 px lines ~6 px apart or a dot grid) floating above a control dock at the bottom: a 600 x 95 dark rounded segmented control (the active segment a white pill), a 120 px round dark button, a 600 x 95 slider pill with a ~16 px label and a hairline track, a 120 px white circle; right, a cream field with overlapping translucent isometric bars in three tints and 1 px grey guide lines; the right half later fills the frame as the camera zooms; the left tiles re-randomise.",
+    "what": "The Hongkong Land pattern generator in a split screen: on the left a black canvas of isometric L- and bar-shaped tiles drawn as fine hatched lines and dot screens over a dark pill toolbar (Solid, Textured and Perspective Pattern segments, a round Randomise button, a Zoom/Scale slider, a white Export circle); on the right the same isometric bars as translucent flat fills (cream, white, cornflower blue) with hairline construction lines, panning and zooming.",
+    "proposal": null
+  }
+}

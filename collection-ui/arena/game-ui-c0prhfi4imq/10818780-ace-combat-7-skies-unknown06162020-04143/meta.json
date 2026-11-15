@@ -1,0 +1,75 @@
+{
+  "id": "arena-10818780",
+  "source": "arena",
+  "kind": "image",
+  "title": "ace-combat-7-skies-unknown06162020-041437-69789.jpg",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10818780",
+  "source_url": "https://gameuidatabase.com/uploads/Ace-Combat-7-Skies-Unknown06162020-041437-69789.jpg",
+  "provider": "https://gameuidatabase.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10818780-ace-combat-7-skies-unknown06162020-04143",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#1e3754",
+    "#375d86",
+    "#0e1a2e",
+    "#91acc3",
+    "#6785a5"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "7b6959cd3f1f0f18",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10818780,
+    "class": "Image",
+    "connected_at": "2021-02-18T19:23:39.831Z",
+    "created_at": "2021-02-18T19:23:39.804Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "bar",
+    "table",
+    "icon",
+    "label",
+    "readout",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "glow"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "partly",
+    "expected": 36,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "On 1920 x 1080 the shared double rule at x 188-195; the title (~36 px) at (202, 105-140); the list at x 232 with a 40 px pitch (y 182-765, ~26 px), a scroll bar at x 175; the spec panel right-aligned to x 1820 (1455-1820 x 180-785): a name line, bracketed section heads (~18 px), six label/bar rows at a 34 px pitch with bars from x 1658 to 1820, eight 42 px tiles at a 46 px pitch, three label/fraction rows, a 3 x 2 ammo table; the legend at y 1007 from x 230; the hangar fills the frame behind, sharp; a still.",
+    "what": "Ace Combat 7's aircraft select over a rendered hangar roof: a list of fourteen aircraft with small type icons and a scroll bar (Su-47 marked by the orange glow), a specification panel of six stat bars, a row of eight part tiles, three fractions and a two-column ammo table, and a button legend, all in glowing cyan type.",
+    "proposal": null
+  }
+}

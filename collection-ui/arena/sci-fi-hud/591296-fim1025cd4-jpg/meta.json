@@ -1,0 +1,70 @@
+{
+  "id": "arena-591296",
+  "source": "arena",
+  "kind": "image",
+  "title": "fim1025cd4.jpg",
+  "description": "",
+  "author": "Gianluca Lonigro",
+  "url": "https://www.are.na/block/591296",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "sci-fi-hud"
+  ],
+  "dir": "collection-ui/arena/sci-fi-hud/591296-fim1025cd4-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 384,
+  "height": 300,
+  "orientation": "landscape",
+  "palette": [
+    "#0f0f11",
+    "#3f4d40",
+    "#617b5f"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "ccccccccc4cccccc",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "cyber-wire",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 591296,
+    "class": "Image",
+    "connected_at": "2019-01-25T09:48:54.951Z",
+    "created_at": "2016-04-14T14:46:23.241Z"
+  },
+  "section": "B",
+  "vibe": [
+    "wireframe cyber"
+  ],
+  "elements": [
+    "wireframe",
+    "grid",
+    "rule",
+    "box"
+  ],
+  "screen": [
+    "print",
+    "grain"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "partly",
+    "expected": 55,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 384 x 300 scan: a 100 x 270 px panel at x 142-242 framed by a 1 px violet line; inside it a mesh of about 30 by 40 green 1 px lines on a warped sheet that rises from the bottom left, crests and falls to the right, cut by the panel's edges; dotted vertical fold lines at x 18 and x 362; the rest flat black; a still.",
+    "what": "A CD inlay scan: black card with a thin violet-framed tall panel holding a green wireframe surface that curls like a wave, dotted fold marks at both spines",
+    "proposal": null
+  }
+}

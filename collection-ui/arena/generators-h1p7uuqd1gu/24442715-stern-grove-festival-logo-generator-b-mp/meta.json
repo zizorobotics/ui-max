@@ -1,0 +1,76 @@
+{
+  "id": "arena-24442715",
+  "source": "arena",
+  "kind": "video",
+  "title": "stern_grove_festival_logo_generator_b.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/24442715",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/24442715-stern-grove-festival-logo-generator-b-mp",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1080,
+  "height": 1080,
+  "orientation": "square",
+  "palette": [
+    "#003121",
+    "#65c820"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "259f173333178670",
+  "tags": [
+    "video",
+    "square",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 24442715,
+    "class": "Attachment",
+    "connected_at": "2023-10-30T22:11:10.662Z",
+    "created_at": "2023-10-30T22:11:10.646Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel",
+    "live"
+  ],
+  "elements": [
+    "canvas",
+    "logo",
+    "slider",
+    "readout",
+    "label",
+    "menu",
+    "button",
+    "cursor",
+    "box"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "close",
+    "expected": 66,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1080 x 1080 square: the emblem centred at (535, 540), up to ~930 px across, three rings of eight triangles at 45 degree steps (inner ring hugging the octagon, middle and outer rings as arrowheads further out); a 292 x 270 px panel at (768, 17) with rounded corners: a SETTINGS title bar, two folding groups (SHAPE RINGS, EXTRA) with a thin left guide line, rows every 26 px of an uppercase letterspaced mono label (~9 px caps) on the left and controls on the right (interval sliders with two number boxes, a checkbox, two dropdowns with carets, a full-width button); the cursor moves the sliders and ticks the checkbox; ring scales follow the audio and the whole emblem turns when ROTATING is on.",
+    "what": "A screen recording of the Stern Grove Festival logo generator: a lime emblem of three rings of eight triangles round an octagonal hole on dark green, rescaled by audio and turned, with a dark Tweakpane settings panel (interval sliders, a checkbox, dropdowns, a MIC IN button) at the top right.",
+    "proposal": null
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "arena-4287986",
+  "source": "arena",
+  "kind": "image",
+  "title": "hunterkiller_arkansas_territorystudio_04.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287986",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287986-hunterkiller-arkansas-territorystudio-04",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1280,
+  "height": 1024,
+  "orientation": "landscape",
+  "palette": [
+    "#101042",
+    "#000000",
+    "#263b3e"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "5329290101130941",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287986,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:51:25.008Z",
+    "created_at": "2019-05-16T19:51:24.995Z"
+  },
+  "section": "B",
+  "vibe": [
+    "instrument console",
+    "war room",
+    "cockpit readout"
+  ],
+  "elements": [
+    "readout",
+    "label",
+    "box",
+    "icon",
+    "tape",
+    "compass",
+    "waveform",
+    "reticle",
+    "rule",
+    "particles",
+    "map"
+  ],
+  "screen": [
+    "clean-render"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "close",
+    "expected": 68,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "1280 x 1024 on black: a header row at y 20 of four label + filled box + unit groups (16 px numerals in #7de07d boxes), a control row at y 85 with up/down arrow buttons above and below each value, the viewport rect (x 126-1163, y 133-903) in #101042 with a left scale every 100 px, six 32 px round buttons in a column on each side with 8 px caps labels under them, readout numbers in the side margins, a bottom bar with two filled tags and a 1-row compass strip (E 120 150 S 210 240 W); type a plain sans, 8-16 px; static.",
+    "what": "The Arkansas's depth sonar from Hunter Killer: a header of green filled readouts (HDG 50 DEG, SPD 1.4 KN, PCH -4.06 DEG, DPTH 587 FT), a control row (ATT, RES, PULSE A-D tabs, DEP EST, POW, an ON/OFF switch), a navy viewport with a depth scale, sparse speckle, ringed contacts with numbers, the submarine's outline on a dotted track over a green seabed of many overlapping noisy traces, columns of round arrow buttons at both sides and a compass strip below",
+    "proposal": "instrument console: operator screens of real machinery (sonar waterfalls, radar discs with rings and sweeps, filled readout boxes, button grids, bar gauges, audio desks) in one phosphor hue on black, flat and realistic"
+  }
+}

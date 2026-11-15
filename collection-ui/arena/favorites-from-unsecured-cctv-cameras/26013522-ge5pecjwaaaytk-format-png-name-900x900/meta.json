@@ -1,0 +1,71 @@
+{
+  "id": "arena-26013522",
+  "source": "arena",
+  "kind": "image",
+  "title": "ge5pecjwaaaytk-?format=png-name=900x900",
+  "description": "",
+  "author": "eric couture",
+  "url": "https://www.are.na/block/26013522",
+  "source_url": "https://twitter.com/Unsecured_CCTV",
+  "provider": "https://pbs.twimg.com",
+  "channels": [
+    "favorites-from-unsecured-cctv-cameras"
+  ],
+  "dir": "collection-ui/arena/favorites-from-unsecured-cctv-cameras/26013522-ge5pecjwaaaytk-format-png-name-900x900",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 704,
+  "height": 240,
+  "orientation": "landscape",
+  "palette": [
+    "#262626",
+    "#ebebeb",
+    "#0e0e0f",
+    "#4b4b4b"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "07c1e6e725372303",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "cctv-osd",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 26013522,
+    "class": "Image",
+    "connected_at": "2024-01-30T04:13:36.143Z",
+    "created_at": "2024-01-30T04:13:36.128Z"
+  },
+  "section": "B",
+  "vibe": [
+    "surveillance frame"
+  ],
+  "elements": [
+    "timestamp",
+    "label",
+    "footage"
+  ],
+  "screen": [
+    "bitmap",
+    "grain",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "partly",
+    "expected": 56,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "704 x 240, greyscale: a near-black sky over a slightly lighter ridge line (y ~50-90) with a faint glow at the top right; clusters of blown white lights at the left (x 15-170, y 60-90) and right of centre (x 440-495, y 70-90); a paler band across the middle (y 130-170) with two dark mounds on it; the whole frame under strong fine luminance noise; a white strip along the bottom (y 225-240) with black 9 px text at the left (a counter, the date, the time)",
+    "what": "a wide greyscale night frame from a low-light camera: heavy sensor noise over dark hills and a pale band, a few blown lights at the left and centre right, a white OSD strip '18686 01/27/2024 20:51:06' along the bottom",
+    "proposal": null
+  }
+}

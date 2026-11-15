@@ -1,0 +1,79 @@
+{
+  "id": "arena-10515532",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_mjvqgslq6a1rhs2z4o1_500.gifv",
+  "description": "",
+  "author": "Adam Verones Parry",
+  "url": "https://www.are.na/block/10515532",
+  "source_url": "https://animeuserinterface.tumblr.com/",
+  "provider": "https://64.media.tumblr.com",
+  "channels": [
+    "cyber-interfaces-and-lines"
+  ],
+  "dir": "collection-ui/arena/cyber-interfaces-and-lines/10515532-tumblr-mjvqgslq6a1rhs2z4o1-500-gifv",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 500,
+  "height": 374,
+  "orientation": "landscape",
+  "palette": [
+    "#133636",
+    "#48726f",
+    "#8e7a66",
+    "#091519",
+    "#c3ddd6"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "65454111154d6d5b",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10515532,
+    "class": "Image",
+    "connected_at": "2024-03-31T12:54:55.451Z",
+    "created_at": "2021-02-01T19:25:35.030Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board",
+    "plot & schematic"
+  ],
+  "elements": [
+    "box",
+    "rule",
+    "label",
+    "alert",
+    "table",
+    "swatch",
+    "readout",
+    "title-bar"
+  ],
+  "screen": [
+    "drawn",
+    "crt",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "On a 500 x 374 frame: a header row (two lines of 9 px squared caps and digits at the top left, 'COT F3' and the boxed POWER UNIT-OPEN title at the top centre-right); below, a schematic of about sixty 14 x 8 px rounded node boxes on an implicit grid of about 20 px, wires routed at right angles between them, five hexagon terminals along y 60 and one at the right; a 55 x 70 px glowing white block centre left, red glowing bars at six places, a row of seven colour swatches and an orange table (x 345-460, y 75-195) at the right; 8 px labels beside every node; red bars and the white block flicker over 10 frames of 90 ms.",
+    "what": "An anime monitor showing a power-unit schematic: grey node boxes (T1, H1, M1-M15, L1-L5) joined by pale orthogonal wires, blue hexagon terminals on top, glowing red bars, a white-hot panel, a 'POWER UNIT-OPEN' header box, a swatch strip and an orange table panel, dark teal ground",
+    "proposal": null
+  }
+}

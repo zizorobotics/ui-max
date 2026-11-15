@@ -1,0 +1,77 @@
+{
+  "id": "arena-10771695",
+  "source": "arena",
+  "kind": "image",
+  "title": "screen-shot-2021-02-15-at-9.46.18-pm-2-.png",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10771695",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10771695-screen-shot-2021-02-15-at-9-46-18-pm-2-p",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#e7e7e7",
+    "#555651",
+    "#1e211e",
+    "#727777",
+    "#3c3e38"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "1bdbdb1b3d3b3938",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10771695,
+    "class": "Image",
+    "connected_at": "2021-02-16T03:29:37.968Z",
+    "created_at": "2021-02-16T03:29:37.887Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "bar",
+    "table",
+    "thumbnail",
+    "label",
+    "readout",
+    "icon",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "jpeg",
+    "blur"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "not-yet",
+    "expected": 22,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Four 960 x 540 quadrants with no gutter; the title in a ~75 px condensed bold grey sans centred in the top-left quadrant; each screen centres a rendered gun with lists and stat panels on both sides: stacked option tiles left and a stats column with bar meters right (top right), a list of three selected rows, a stat table of five horizontal bars and slot rows (bottom left), a title block, dashed segment meters right-aligned to their labels and a row of four part tiles along the bottom (bottom right); 8-24 px type; GDC watermark; a still frame of a talk video.",
+    "what": "A GDC talk slide titled 'Customize': a 2 x 2 grid with the title on light grey and three weapon-customisation screens (Battlefield 1's MODIFY with a gun over a desert, MGS V online's attachment list with stat bars, Crysis 3's SELECT ATTACHMENTS with dashed stat meters and a row of part tiles).",
+    "proposal": null
+  }
+}

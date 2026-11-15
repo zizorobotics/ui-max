@@ -1,0 +1,79 @@
+{
+  "id": "arena-10818968",
+  "source": "arena",
+  "kind": "image",
+  "title": "post-645-0-25642100-1418669758.png",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10818968",
+  "source_url": "https://cdn.neow.in/forum/uploads/monthly_12_2014/post-645-0-25642100-1418669758.png",
+  "provider": "https://cdn.neow.in",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10818968-post-645-0-25642100-1418669758-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1680,
+  "height": 1050,
+  "orientation": "landscape",
+  "palette": [
+    "#060302",
+    "#1a1e1f",
+    "#495250"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "918dad2b2b2b3f76",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10818968,
+    "class": "Image",
+    "connected_at": "2021-02-18T19:30:57.690Z",
+    "created_at": "2021-02-18T19:30:57.673Z"
+  },
+  "section": "B",
+  "vibe": [
+    "station terminal",
+    "menu grid",
+    "phosphor text"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "icon",
+    "progress",
+    "bar",
+    "label",
+    "readout",
+    "wireframe",
+    "box",
+    "rule",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "clean-render"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "partly",
+    "expected": 52,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "On 1680 x 1050: the resource column right-aligned at x 512 (eight labels at a 79 px pitch from y 174, each over a row of 3-6 square cells of 27 px at a 39.5 px pitch running leftward), dotted wires leaving the lit cells at x 520-590 and turning at right angles to three 66 px slots staggered inside the centre panel (610-1005 x 163-660, open top and bottom rules with end ticks); the title (~30 px) centred at 806, a 165 px progress bar, a 380 px button; below it the recipe (10 + three 'n X ITEM' lines) and the description (~13 px caps, two lines, 612-1382); the blueprint panel (1072-1414 x 163-795) drawn in 1.5 px cyan lines; the legend at y 940; the station behind is dark with a glowing ring and two light tubes; a still.",
+    "what": "Alien: Isolation's crafting screen as a crisp still: a right-aligned column of eight resources (cyan small-caps labels over rows of square icon cells, the used ones lit white), dotted elbow wires to three component slots, the MEDIKIT title with a progress bar and a craft button in a bracketed panel, a recipe readout, a cyan line blueprint of the medikit, a two-line description and a key legend, over a dark station interior.",
+    "proposal": "station terminal"
+  }
+}

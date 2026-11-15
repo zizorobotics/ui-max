@@ -1,0 +1,78 @@
+{
+  "id": "arena-4287993",
+  "source": "arena",
+  "kind": "image",
+  "title": "hunterkiller_warroom_territorystudio_02.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287993",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287993-hunterkiller-warroom-territorystudio-02",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1600,
+  "height": 900,
+  "orientation": "landscape",
+  "palette": [
+    "#1d1d1b",
+    "#3b3d2f",
+    "#686754"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "859d6c747d180c0c",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287993,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:51:34.783Z",
+    "created_at": "2019-05-16T19:51:34.771Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room"
+  ],
+  "elements": [
+    "map",
+    "footage",
+    "reticle",
+    "table",
+    "list",
+    "label",
+    "readout",
+    "compass",
+    "tape",
+    "wireframe",
+    "rule",
+    "box",
+    "menu"
+  ],
+  "screen": [
+    "clean-render",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "partly",
+    "expected": 34,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "1600 x 900 on #222: a tab strip at the top (MAPS, PRESS ...), a thin left rail of readouts and three small dials, the map viewport (x 138-975, y 68-855) with two crosshair rules and three dashed bearing lines from the target box, a km scale (200-800) right of it, a right column (x 1005-1560): CURRENT LOCATION table (5 px), the USS ARKANSAS block (14 px caps title, 5 px table), two 230 px submarine line drawings, a 25-row crew list with a 16 px count (110), a 60 px compass dial, round buttons on the far right edge; type a plain sans 4-14 px, khaki-yellow accents; static.",
+    "what": "The Pentagon war room's map screen from Hunter Killer: a framed satellite map of the Kola coast (khaki land, black lakes, snow) under crosshair and dashed bearing lines with an ARKANSAS POSITION box, a NEW CONTACT - FRIENDLY / USS ARKANSAS panel with a vessel table, side and top line drawings of the submarine, a crew list (BARENTS SEA rows), a compass dial, a km scale and tabs along the top, on dark grey",
+    "proposal": null
+  }
+}

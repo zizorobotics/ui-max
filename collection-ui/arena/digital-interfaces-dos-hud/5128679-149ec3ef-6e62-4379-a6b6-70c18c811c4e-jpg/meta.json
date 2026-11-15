@@ -1,0 +1,73 @@
+{
+  "id": "arena-5128679",
+  "source": "arena",
+  "kind": "image",
+  "title": "149ec3ef-6e62-4379-a6b6-70c18c811c4e.jpg",
+  "description": "",
+  "author": "3000000000 am",
+  "url": "https://www.are.na/block/5128679",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/5128679-149ec3ef-6e62-4379-a6b6-70c18c811c4e-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 750,
+  "height": 726,
+  "orientation": "square",
+  "palette": [
+    "#f1cdb9",
+    "#a96b46",
+    "#c39c84",
+    "#c98454",
+    "#857e7d"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "1b7168ccec707133",
+  "tags": [
+    "image",
+    "square",
+    "muted-chroma",
+    "light",
+    "people"
+  ],
+  "family": "instrument-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 5128679,
+    "class": "Image",
+    "connected_at": "2019-09-30T06:43:42.015Z",
+    "created_at": "2019-09-29T17:19:49.248Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cockpit readout"
+  ],
+  "elements": [
+    "reticle",
+    "label",
+    "graticule",
+    "footage",
+    "portrait"
+  ],
+  "screen": [
+    "photo-of-screen",
+    "blur"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "not-yet",
+    "expected": 18,
+    "confidence": "high",
+    "level": "values",
+    "layout": "The eye fills the 750 x 726 frame, the overlay concentric with the pupil at (375, 340): ~60 ticks round a ~270 px radius, twelve labels in rounded boxes just inside them, two dotted rules crossing at the centre, three yellow outlined triangles on the ring at the axis ends, a two-line subtitle in ~30 px bold over the bottom fifth; a still",
+    "what": "A surgical microscope view of an eye during cataract surgery with the guidance overlay: a ring of degree ticks with cyan rounded labels (0 to 180 twice), dotted cross-hairs through the pupil, yellow triangle axis markers, and a translucent brown subtitle across the bottom",
+    "proposal": null
+  }
+}

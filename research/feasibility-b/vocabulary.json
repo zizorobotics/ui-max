@@ -1,0 +1,42 @@
+{
+  "note": "The integrator's vocabulary decisions after the ten Section B research reports (2026-11-09): how the bots' words map to docs/vibes-b.md. Read by the tag-apply step. 'adopted' proposals (vibe_new) replace the filed vibe; 'vibes' renames filed vibes; 'overrides' fix single items; a filed 'panel & slider' becomes 'brand console' unless the item is in the sketch-panel list; an a-like item's vibe is its Section A vibe.",
+  "vibes": [
+    { "from": ["drawn console"], "to": "alert board" },
+    { "from": ["game hud"], "to": "play hud" },
+    { "from": ["bitmap ui"], "to": "skin bitmap" },
+    { "from": ["panel & slider"], "to": "brand console" }
+  ],
+  "adopted": ["play hud", "game hud", "ransom pop", "station terminal", "spec sheet", "cel monitor", "instrument console", "dial cluster", "bitmap desktop", "fan-art skin", "alert board"],
+  "canvasKinds": ["type tool", "pattern tool", "image-to-marks", "shader playground", "brand tool"],
+  "families": [
+    { "from": ["player-skin"], "to": "device-skin" },
+    { "from": ["hardware-panel", "device-display", "medical-overlay"], "to": "instrument-panel" },
+    { "from": ["mono-print", "design-spec"], "to": "design-spec" },
+    { "from": ["brand-reel", "app-workspace"], "to": "generator-panel" },
+    { "from": ["infographic"], "to": "plot-schematic" }
+  ],
+  "adoptedFamilies": ["design-spec", "mono-print", "hardware-panel", "device-display", "medical-overlay"],
+  "sketchPanel": [
+    "arena-24442983", "arena-24442715", "arena-24442713", "arena-34097674", "arena-12425686", "arena-18468936", "arena-4864654", "arena-31692680", "arena-24443107", "arena-35710795", "arena-24656042", "arena-24449720", "arena-24946212", "arena-4902946", "arena-4902956",
+    "arena-35782285", "arena-35782286", "arena-35782287", "arena-35782292", "arena-35782293", "arena-35782294", "arena-35782295", "arena-35782296", "arena-40353119", "arena-40353121", "arena-40476223", "arena-40808197", "arena-40838548", "arena-40838551", "arena-40838601", "arena-41018146", "arena-41018147", "arena-41245786", "arena-41253312", "arena-41258134", "arena-41351498", "arena-17908611", "arena-26800100", "arena-26800097", "arena-26800088", "arena-26800072", "arena-32746311", "arena-41710864", "arena-42287294", "arena-42287296", "arena-42287318", "arena-42287320", "arena-42287323", "arena-43374106", "arena-43374172", "arena-43374109",
+    "arena-9600275", "arena-9602123", "arena-9602191", "arena-9601857", "arena-6479956", "arena-9600294", "arena-9601242", "arena-9602196", "arena-4106768", "arena-9601218"
+  ],
+  "overrides": {
+    "arena-83691": { "family": "instrument-panel", "vibe": ["segment glow"] },
+    "arena-318484": { "family": "instrument-panel", "vibe": ["segment glow"] },
+    "arena-956525": { "family": "instrument-panel", "vibe": ["segment glow"] },
+    "arena-3482408": { "family": "instrument-panel" },
+    "arena-1523324": { "family": "instrument-panel" },
+    "arena-5128679": { "family": "instrument-panel" },
+    "arena-1471040": { "family": "cyber-wire" },
+    "arena-2844303": { "family": "cyber-wire" },
+    "arena-1437883": { "family": "terminal-dos" },
+    "arena-10771707": { "family": "design-spec", "vibe": ["spec sheet"] },
+    "arena-10771691": { "family": "design-spec", "vibe": ["spec sheet"] },
+    "arena-10771995": { "family": "design-spec", "vibe": ["spec sheet"] },
+    "arena-10771697": { "family": "design-spec", "vibe": ["spec sheet"] },
+    "arena-10678460": { "vibe": ["plot & schematic"] },
+    "arena-10818715": { "vibe": ["station terminal"] },
+    "arena-12121766": { "vibe": ["play hud"] }
+  }
+}

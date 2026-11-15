@@ -1,0 +1,74 @@
+{
+  "id": "arena-24598218",
+  "source": "arena",
+  "kind": "video",
+  "title": "cm_supply_fdv.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/24598218",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/24598218-cm-supply-fdv-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1080,
+  "height": 1350,
+  "orientation": "portrait",
+  "palette": [
+    "#091219",
+    "#27447a"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "0090232347c70800",
+  "tags": [
+    "video",
+    "portrait",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 24598218,
+    "class": "Attachment",
+    "connected_at": "2023-11-08T08:56:55.610Z",
+    "created_at": "2023-11-08T08:56:55.597Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "button",
+    "label",
+    "slider",
+    "menu",
+    "cursor",
+    "canvas"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 56,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "A 1080 x 1350 frame: the 972 x 608 window centred vertically (y 370 to 978) on #0b1118; Safari's dark toolbar (sidebar, back, forward, an empty URL bar, share, plus, tabs icons); a 388 px black panel: a column of four 190 x 24 pill buttons (bold italic ~11 px labels, the active one lighter) at x 153, then label-over-slider rows every 28 px (labels ~10 px, a hairline track with a 4 px white dot); the 584 px canvas on #0e1a3a holds 30-60 copies of the word (~32-60 px tall) placed along 4-6 spiral arms about the canvas centre, each copy rotated to its arm; the arms re-form as the cursor drags sliders.",
+    "what": "A CM Supply type tool in a dark Safari window, filmed for a vertical post: a black panel (four pill mode buttons, a text input, eight thin sliders for clones, spirals, spiral position, radius, angle, rotation, type size and width) beside a navy canvas where a word ('rhythm', 'Share') is cloned along spiral arms, each copy turned, in bright blue bold italic.",
+    "proposal": null
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "arena-4287924",
+  "source": "arena",
+  "kind": "image",
+  "title": "films_avengers_cho_m_004.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287924",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287924-films-avengers-cho-m-004-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1200,
+  "height": 675,
+  "orientation": "landscape",
+  "palette": [
+    "#030329",
+    "#5b85a9",
+    "#203259",
+    "#3a577d",
+    "#94c2d9"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "0301010341414163",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287924,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:44:39.309Z",
+    "created_at": "2019-05-16T19:44:39.301Z"
+  },
+  "section": "B",
+  "vibe": [
+    "hologram glow"
+  ],
+  "elements": [
+    "hologram",
+    "reticle",
+    "label",
+    "readout",
+    "box",
+    "list",
+    "icon",
+    "rule",
+    "grid"
+  ],
+  "screen": [
+    "clean-render",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "partly",
+    "expected": 38,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "The cell mass from x 380 to the right edge (about 60 % of the frame), lit from within; a 320 px ring and a 180 px ring over its left lobe, two framed boxes (DRV M:34, 140 px), translucent blue bars across it at y 200-330, small rings and button rows at its edges; left third: a CELL_SAMPLING CORE title (12 px caps), small panels of 5 px rows, triangle markers in a column at the far left; tag rows in green and blue bottom right; static frame.",
+    "what": "CELL_SAMPLING CORE from Avengers: Age of Ultron: a lumpy translucent mass of white-blue cells with glowing cyan veins filling the right half, overlaid by rings, framed boxes, blue bars and tag rows, label panels on the left (PRC_303 / 52), on navy",
+    "proposal": null
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "arena-15210226",
+  "source": "arena",
+  "kind": "image",
+  "title": "3a0b808e4e4d95d93b1ed522c8a811e5.png",
+  "description": "",
+  "author": "splitends 8707",
+  "url": "https://www.are.na/block/15210226",
+  "source_url": "https://mirror.webampskins.org/screenshots/3a0b808e4e4d95d93b1ed522c8a811e5.png",
+  "provider": "https://mirror.webampskins.org",
+  "channels": [
+    "winamp-gtmojzsjtde"
+  ],
+  "dir": "collection-ui/arena/winamp-gtmojzsjtde/15210226-3a0b808e4e4d95d93b1ed522c8a811e5-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 275,
+  "height": 348,
+  "orientation": "portrait",
+  "palette": [
+    "#00001c",
+    "#c6e6fa",
+    "#5f6e7d",
+    "#98b1d3",
+    "#8d99aa"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "92896deccc8c9ebc",
+  "tags": [
+    "image",
+    "portrait",
+    "muted-chroma",
+    "light"
+  ],
+  "family": "device-skin",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 15210226,
+    "class": "Image",
+    "connected_at": "2022-02-17T07:02:06.764Z",
+    "created_at": "2022-02-17T07:02:06.737Z"
+  },
+  "section": "B",
+  "vibe": [
+    "fan-art skin",
+    "skin bitmap"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "readout",
+    "label",
+    "spectrum",
+    "slider",
+    "bar",
+    "button",
+    "icon",
+    "list",
+    "table",
+    "scrollbar",
+    "eq-curve",
+    "skin-art"
+  ],
+  "screen": [
+    "bitmap",
+    "none"
+  ],
+  "judge": {
+    "bot": 8,
+    "verdict": "partly",
+    "expected": 40,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Winamp 2's fixed skin grid at 1 : 1, three 275 x 116 windows stacked, each under a 14 px title bar (playlist 20 px): main (time in 9 x 13 digits at 48,26; 76 x 16 visualiser at 24,43; 154 x 6 marquee in the skin's 5 x 6 font at 111,27; kbps/kHz below it; volume and balance at y 57; EQ/PL at 219/242,58; 248 x 10 seek bar at y 72; transport row from 16,88), equalizer (ON/AUTO at 14/40,18, PRESETS at 217,18, a 113 x 19 curve at 86,17, eleven 14 x 63 sliders from x 21), playlist (four 13 px rows of ~9 px Arial, title left and time right, over 243 x 58; scroll bar right; 38 px button bar); here the art fills every window's ground at low contrast and the serif title lettering sits centred in each bar; static in the still (in use the marquee scrolls, the digits count, the bars dance)",
+    "what": "'CHAO WORLD' Winamp skin: a pale airbrushed Chao (the Sonic Adventure creature) ghosted in light blue across all three windows, controls drawn over it as thin light-blue outline icons, black display wells with white time digits, a magenta marquee and magenta EQ bands; title ribbons 'TO BE HERO?' and 'TO BE DARK?'",
+    "proposal": "fan-art skin: a character or franchise illustration fills one or more windows and the controls are a thin overlay in its colours; the art carries it, not the scheme"
+  }
+}

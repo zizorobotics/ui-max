@@ -1,0 +1,83 @@
+{
+  "id": "arena-15210290",
+  "source": "arena",
+  "kind": "image",
+  "title": "c5805eac8270f232f9d5103b81fd6c60.png",
+  "description": "",
+  "author": "splitends 8707",
+  "url": "https://www.are.na/block/15210290",
+  "source_url": "https://mirror.webampskins.org/screenshots/c5805eac8270f232f9d5103b81fd6c60.png",
+  "provider": "https://mirror.webampskins.org",
+  "channels": [
+    "winamp-gtmojzsjtde"
+  ],
+  "dir": "collection-ui/arena/winamp-gtmojzsjtde/15210290-c5805eac8270f232f9d5103b81fd6c60-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 275,
+  "height": 348,
+  "orientation": "portrait",
+  "palette": [
+    "#d277d2",
+    "#ffffff",
+    "#8a1375",
+    "#b65aac",
+    "#eacfe4"
+  ],
+  "chroma": "high-chroma",
+  "tone": "light",
+  "hash": "6b3a1c9362110383",
+  "tags": [
+    "image",
+    "portrait",
+    "high-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "device-skin",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 15210290,
+    "class": "Image",
+    "connected_at": "2022-02-17T07:14:48.805Z",
+    "created_at": "2022-02-17T07:14:48.774Z"
+  },
+  "section": "B",
+  "vibe": [
+    "skin bitmap"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "readout",
+    "label",
+    "spectrum",
+    "slider",
+    "bar",
+    "button",
+    "icon",
+    "list",
+    "table",
+    "scrollbar",
+    "eq-curve",
+    "skin-art",
+    "grid"
+  ],
+  "screen": [
+    "bitmap",
+    "none"
+  ],
+  "judge": {
+    "bot": 8,
+    "verdict": "partly",
+    "expected": 55,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "Winamp 2's fixed skin grid at 1 : 1, three 275 x 116 windows stacked: main (magenta 9 x 13 pixel digits in a white well at 48,26; a magenta 76 x 16 visualiser; a white marquee box at 111,27 with the 5 x 6 font; '128 KBPS', '44 KHZ' and 'stereo' tags; volume and balance as white bars with small thumbs at y 57; EQ/PL pills; a white seek bar at y 72; transport row at y 88 as five white flower glyphs and an eject; a SHUFFLE pill; a mascot peeking in the top right), equalizer (ON/AUTO pills and a PRESETS pill at y 18, a white curve box, eleven 14 x 63 white tracks with plum fills rising from the foot, a bee mascot at the left), playlist (four 13 px rows of ~9 px Arial in magenta on white with a #ff86ff selection, times right over 243 x 58; five mascot faces as the button bar's keys); every window ground is a 2-tone vertical pinstripe; static",
+    "what": "Kawaii magenta Winamp skin as pure pixel art: magenta pinstriped windows, white wells with magenta pixel digits and marquee, white flower-shaped transport buttons, classic white EQ tracks with plum fills, pill buttons, and tiny pixel mascots (a pup, a bee, and Sanrio-style faces as the playlist's buttons) over a white playlist in magenta",
+    "proposal": null
+  }
+}

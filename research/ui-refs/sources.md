@@ -145,6 +145,38 @@ python scraper/arena.py --collection collection-ui channel anime-interfaces-qnbn
 python scraper/arena.py --collection collection-ui channel sci-fi-hud vectorheart-eqxlv27j7xo game-ui-c0prhfi4imq tools-for-generative-design --limit 30
 ```
 
+## The user's reading of the shortlist (2026-11-09, on the dry-run page's strips) and the weights the scrape ran with
+- **Loved, taken whole (60 each):** Digital Interfaces • DOS • HUD, terminal, FUI+.
+- **The ones to take more of (100 each):** `generators` ("the one we want to be scraping more of": creative-coding tool
+  sliders over canvases, the lobe-generator kind) and `game ui` ("the best one": colour codes and creative UI designs).
+- **Winamp (50):** "looks amazing, definitely different": good for colour schemes more than for layouts.
+- **Cyber interfaces and lines (30):** cool; the "mental toxicity level" screen, the space one, the last one.
+- **sci-fi-hud (30):** the core-critical screen, the drawn girl, the eye (hard to replicate a human eye), the RH400 control
+  system BIOS, the BLIND screens; but careful: not many pictures of people, we want interfaces.
+- **Vectorheart (30):** not bad, but take the right ones (the UI-like screens, not the print covers).
+- **Unsecured CCTV (20):** possible, but most will need filtering out; rarely useful.
+- **Anime interfaces (15):** some, not many: the timer, the emergency screen.
+- **Tools for Generative Design (10):** the screenshotted panel is the thing, but we already have a lot of this.
+
+The rule from the reading: interfaces and UIs, not people. After the scrape, prune by eye on a contact sheet
+(`scraper/sheet.py`, `scraper/review.py`), the way the art set was curated.
+
+**The scrape (2026-11-09, 21:31–21:49, seven paced passes)** collected 565 blocks: 293 images, 120 gifs, 90 videos,
+38 embeds, 24 links (2.1 GB with the videos and their frames; originals, frames and previews are gitignored). Pruned by
+eye on the contact sheets in `collection-ui/_sheets/`: 57 removed and recorded in `collection-ui/arena/_rejected.json`
+so a re-scrape skips them: photographs and portraits of people (Winamp's eight photo skins, film stills, a soldier,
+pilots, a scanned man, speakers in talk recordings), web pages stored as link previews (Twitter, Pinterest, blogs, the
+Game UI Database's front page), CCTV scenery without on-screen text, book covers, a bust, a logo. 508 left: generators
+100, game ui 84, FUI+ 58, Digital Interfaces • DOS • HUD 57, terminal 57, Winamp 42, sci-fi-hud 29, cyber interfaces 26,
+Vectorheart 23, anime interfaces 12, CCTV 10, Tools for Generative Design 10. Kept on purpose: drawn characters inside
+interfaces (anime cockpits, Winamp's anime skins), faces that are part of a UI (ID cards, squad members), hands on
+devices, and the two eyes with reticles. Nothing of this is in git yet beyond the manifest-sized JSON.
+
+**What the user saw in it (2026-11-09, late):** a vibe family the engine has not touched: interfaces with their own
+layout structure (the electric grid UIs, the Batmobile UI, Connor Campbell's Nike Air panel, Zone of the Enders, Metal
+Gear Solid's menus) and the fighter-jet HUD ("almost like from a film"). The next adventure: these need their own
+metrics, as the 13 vibes did, and the engine will score near 0–20 on them until it learns the structures.
+
 ## Where to start
 1. Run the `discover` dry-run with the UI keyword file and read which channels pass; add the ★ channels by hand with `channel`.
 2. Pull the Internet Archive's winampskins metadata and a few hundred skin screenshots.

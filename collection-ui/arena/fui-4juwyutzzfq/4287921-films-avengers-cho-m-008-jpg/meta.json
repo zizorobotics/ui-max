@@ -1,0 +1,75 @@
+{
+  "id": "arena-4287921",
+  "source": "arena",
+  "kind": "image",
+  "title": "films_avengers_cho_m_008.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287921",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287921-films-avengers-cho-m-008-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1200,
+  "height": 675,
+  "orientation": "landscape",
+  "palette": [
+    "#0e0b2d",
+    "#202b5f",
+    "#5f61b0"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "25352636971a2521",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287921,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:44:38.367Z",
+    "created_at": "2019-05-16T19:44:38.357Z"
+  },
+  "section": "B",
+  "vibe": [
+    "hologram glow"
+  ],
+  "elements": [
+    "hologram",
+    "particles",
+    "reticle",
+    "label",
+    "readout",
+    "box",
+    "icon",
+    "waveform",
+    "rule"
+  ],
+  "screen": [
+    "clean-render",
+    "glow"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "partly",
+    "expected": 55,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "The helix centred (it dips from top left to bottom centre and rises to the right, about 450 px), a 300 px ring with tick arcs round its lowest turn and a 100 px ring to the right, the two particle masses each about 250 x 450 px rising to the top corners of the centre third; panels hug the edges: three label panels left (9-12 px caps titles, 5 px rows), two panels top right with icon buttons, a panel pair along the bottom right with a sine-helix chart; long hairlines cross the frame at shallow angles; static frame of an animation.",
+    "what": "Dr Cho's cradle screen from Avengers: Age of Ultron: a DNA double helix of glowing blue and violet particles inside a ring reticle, two particle masses of skin tissue rising from it in a V, framed by translucent navy panels with tiny labels (SKIN_MESH_SAMPLING, TS_029.23, SKIN_TISSUE_RESAMPLING), circle buttons, a helix chart and thin crossing hairlines",
+    "proposal": null
+  }
+}

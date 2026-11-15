@@ -1,0 +1,71 @@
+{
+  "id": "arena-4340703",
+  "source": "arena",
+  "kind": "gif",
+  "title": "rotating_pixel_david_color_nearestneighbor.gif",
+  "description": "",
+  "author": "David Goligorsky",
+  "url": "https://www.are.na/block/4340703",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "cyber-interfaces-and-lines"
+  ],
+  "dir": "collection-ui/arena/cyber-interfaces-and-lines/4340703-rotating-pixel-david-color-nearestneighb",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 1200,
+  "height": 1200,
+  "orientation": "square",
+  "palette": [
+    "#000000",
+    "#00ff66",
+    "#00a843",
+    "#005723"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "000c0e160e040400",
+  "tags": [
+    "gif",
+    "square",
+    "muted-chroma",
+    "dark",
+    "people",
+    "a-like"
+  ],
+  "family": "a-like",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4340703,
+    "class": "Image",
+    "connected_at": "2024-03-31T14:28:16.256Z",
+    "created_at": "2019-05-26T22:46:57.423Z"
+  },
+  "section": "B",
+  "vibe": [
+    "pixel craft"
+  ],
+  "a_vibe": "pixel craft",
+  "elements": [
+    "particles",
+    "portrait"
+  ],
+  "screen": [
+    "bitmap",
+    "none"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "now",
+    "expected": 90,
+    "confidence": "medium",
+    "level": "values",
+    "layout": "A 60 x 60 cell grid shown at 20 px a cell on a 1200 x 1200 square: the figure about 14 cells wide and 40 tall centred at x 28, y 30 of the grid, a scatter of single-cell specks round it; three exact colours (black, #00ff66, white); the figure turns about its vertical axis and thins to a sliver over 30 frames of 100 ms.",
+    "what": "A coarse pixel rendering of Michelangelo's David turning on black: green cells with white highlights and loose green specks, enlarged by nearest neighbour; no interface",
+    "proposal": null
+  }
+}

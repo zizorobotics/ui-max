@@ -1,0 +1,76 @@
+{
+  "id": "arena-10818781",
+  "source": "arena",
+  "kind": "image",
+  "title": "ace-combat-7-skies-unknown06162020-042016-82255.jpg",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10818781",
+  "source_url": "https://gameuidatabase.com/uploads/Ace-Combat-7-Skies-Unknown06162020-042016-82255.jpg",
+  "provider": "https://gameuidatabase.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10818781-ace-combat-7-skies-unknown06162020-04201",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#0b2040",
+    "#060c1d",
+    "#2b4677",
+    "#4771a7"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "6f6959494b2d3f1f",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10818781,
+    "class": "Image",
+    "connected_at": "2021-02-18T19:23:45.008Z",
+    "created_at": "2021-02-18T19:23:44.996Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid"
+  ],
+  "elements": [
+    "menu",
+    "card",
+    "icon",
+    "label",
+    "readout",
+    "bar",
+    "table",
+    "grid",
+    "rule"
+  ],
+  "screen": [
+    "clean-render",
+    "glow"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "close",
+    "expected": 66,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "On 1920 x 1080 a lattice of 180 px tiles at a 360 px horizontal and 360 px vertical pitch (columns at x 150, 870, 1230, 1590; rows at y 90, 450, 810 and beyond the frame), joined by 1 px elbow lines along the cell gutters, with 100 x 65 px sub-tiles under some nodes; all tiles dimmed except the centre one (870-1050 x 450-630, orange outline, bright pictogram); the title (~36 px) at (202, 105); the spec panel right-aligned at x 1820 (1455-1820 x 180-785) as in the aircraft select; MRP readouts at (230-618, 680-745); the paragraph (~22 px, three lines) at y 815-905; the legend at y 1007; a still.",
+    "what": "Ace Combat 7's Aircraft Tree: a node graph of square tiles on a grid (aircraft in purple, missiles in orange, parts in teal, each with a label and a pictogram) joined by thin elbow lines, the selected F/A-18F tile lit and outlined orange with three weapon sub-tiles, a specification panel on the right, cost readouts and a three-line description, on a dark navy field with a faint grid.",
+    "proposal": null
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "arena-10771698",
+  "source": "arena",
+  "kind": "image",
+  "title": "screen-shot-2021-02-15-at-9.46.04-pm-2-.png",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10771698",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10771698-screen-shot-2021-02-15-at-9-46-04-pm-2-p",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#e7e7e7",
+    "#161817",
+    "#224653",
+    "#4d595a",
+    "#908f85"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "1edede1c999591f1",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10771698,
+    "class": "Image",
+    "connected_at": "2021-02-16T03:29:38.051Z",
+    "created_at": "2021-02-16T03:29:38.029Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "card",
+    "table",
+    "thumbnail",
+    "icon",
+    "label",
+    "readout",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "jpeg",
+    "blur"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "not-yet",
+    "expected": 24,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Four 960 x 540 quadrants with no gutter; the title in a ~75 px condensed bold grey sans centred in the top-left quadrant; top right: a tab row at y 45, a greeting line, a row of five cards (one wide white-footed card, four tall image cards with two-line captions), shortcuts and a legend; bottom left: a left-aligned list of six items with icons and a ruled two-column loadout table on the right; bottom right: a left-aligned list of eight items (one yellow), a hexagon cluster with an image and a challenge card, two challenge rows at the foot; 8-20 px type; GDC watermark; a still frame of a talk video.",
+    "what": "A GDC talk slide titled 'Frontend': a 2 x 2 grid with the title on light grey and three game front-end menus (Battlefield 1's home with a tab bar and a row of image cards, Metal Gear Online's menu list beside a loadout table, Crysis 3's multiplayer list beside hexagonal tiles).",
+    "proposal": null
+  }
+}

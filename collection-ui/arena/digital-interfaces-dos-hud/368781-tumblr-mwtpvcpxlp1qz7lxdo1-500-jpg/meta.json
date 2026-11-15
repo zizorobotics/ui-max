@@ -1,0 +1,73 @@
+{
+  "id": "arena-368781",
+  "source": "arena",
+  "kind": "image",
+  "title": "tumblr_mwtpvcpXLP1qz7lxdo1_500.jpg",
+  "description": "",
+  "author": "S S",
+  "url": "https://www.are.na/block/368781",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/368781-tumblr-mwtpvcpxlp1qz7lxdo1-500-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 500,
+  "height": 348,
+  "orientation": "landscape",
+  "palette": [
+    "#01000e",
+    "#b1bab1",
+    "#654946",
+    "#480f1c"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "0c8e0e0e96966969",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "people"
+  ],
+  "family": "hud-cockpit",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 368781,
+    "class": "Image",
+    "connected_at": "2019-01-22T16:33:46.366Z",
+    "created_at": "2015-04-15T02:33:01.262Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cockpit readout"
+  ],
+  "elements": [
+    "reticle",
+    "readout",
+    "label",
+    "box",
+    "tape",
+    "portrait"
+  ],
+  "screen": [
+    "photo-of-screen",
+    "glow"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "not-yet",
+    "expected": 15,
+    "confidence": "high",
+    "level": "values",
+    "layout": "The helmet fills the centre of a 500 x 348 photograph on black; the HUD sits on the visor's band (~200 x 80 px) symmetric about the face's centre line: a long horizon rule with 4 px labels at its ends, a cross at the centre with a diagonal needle, three small boxed numbers, a row of short ticks across the bottom and a short bar graph above; the photograph is lit red from below, a still",
+    "what": "A photograph of a fighter pilot in helmet and mask under red cockpit light, the dark visor carrying a yellow helmet-mounted display: a horizon line with end labels, a needle from the centre, small boxed readouts and a tick row",
+    "proposal": null
+  }
+}

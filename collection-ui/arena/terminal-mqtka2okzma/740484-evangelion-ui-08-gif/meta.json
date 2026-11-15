@@ -1,0 +1,77 @@
+{
+  "id": "arena-740484",
+  "source": "arena",
+  "kind": "gif",
+  "title": "EVANGELION-UI_08.gif",
+  "description": "",
+  "author": "Figs Lab",
+  "url": "https://www.are.na/block/740484",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/740484-evangelion-ui-08-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 410,
+  "height": 273,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#ae3111",
+    "#bf5326",
+    "#811409",
+    "#430402"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "02020202020202c2",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 740484,
+    "class": "Image",
+    "connected_at": "2024-12-04T16:51:18.850Z",
+    "created_at": "2016-10-18T15:02:28.242Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board"
+  ],
+  "elements": [
+    "alert",
+    "label",
+    "list",
+    "card",
+    "bar",
+    "box",
+    "readout"
+  ],
+  "screen": [
+    "drawn",
+    "film-composite",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "close",
+    "expected": 70,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 410 × 273 frame on black: the alert box (~165 × 55 px, ~4 px orange outline, ~30 px condensed caps) left of centre at y ~120, joined by a short bus to the right half where cards (~140 × 30 px, outlined, two lines of ~8 px condensed caps) stack at a ~45 px pitch with filled tab pairs between them; stepped bar columns fill the strip between box and cards; the alert flickers and glows.",
+    "what": "An Evangelion alert: PENETRATING in heavy condensed orange caps inside a glowing rounded box, wired to a column of record cards (EVA-00-005 TORSO : BIOLOGICAL INTERSTICE 3 …) with LAYER 4 : REAR / FRONT tabs and stepped orange bar columns.",
+    "proposal": null
+  }
+}

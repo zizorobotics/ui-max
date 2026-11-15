@@ -1,0 +1,81 @@
+{
+  "id": "arena-41018147",
+  "source": "arena",
+  "kind": "video",
+  "title": "@slanted_publishers.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/41018147",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/41018147-slanted-publishers-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "palette": [
+    "#ffffff",
+    "#7c7c7c",
+    "#000000",
+    "#555457",
+    "#a9a8a8"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "4d255d5d14171755",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 41018147,
+    "class": "Attachment",
+    "connected_at": "2025-11-11T08:26:58.723Z",
+    "created_at": "2025-11-11T08:26:58.659Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "pattern tool",
+  "elements": [
+    "canvas",
+    "grid",
+    "slider",
+    "readout",
+    "label",
+    "menu",
+    "swatch",
+    "textarea",
+    "button",
+    "window",
+    "thumbnail",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "a 1280 x 720 screen recording of a dark window: the canvas (x 86–1193, y 48–671, 16 : 9) filled by a 12 x 12 or 4 x 4 grid of shapes (cell padding 4–12 %, 20–56 % of cells empty); a 296 px dark rounded panel floats at top right (x 780–1076 or 906–1201) with a 13 px bold title and a 'Hide' button, label-left rows at ~22 px pitch (two number fields, two red sliders with % values, a swatch, selects, a hex text field, + Add / Shuffle / Clear, a file input, three buttons) and a footer credit with links; the Finder open dialog (610 x 340) over everything in one frame",
+    "what": "Nicolas Tilly's 'Circle Square Triangle' web tool (shared by Slanted): a columns x rows grid of circles, squares or triangles with random empty cells over a background (an ochre field with a green worm path, a mint-magenta-peach grain gradient, black), steered by a dark floating panel of number fields, red sliders, preset and shape selects, a palette editor and export buttons; a macOS file dialog opens to pick a background image",
+    "proposal": "pattern tool"
+  }
+}

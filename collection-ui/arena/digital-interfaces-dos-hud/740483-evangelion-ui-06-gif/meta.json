@@ -1,0 +1,76 @@
+{
+  "id": "arena-740483",
+  "source": "arena",
+  "kind": "gif",
+  "title": "EVANGELION-UI_06.gif",
+  "description": "",
+  "author": "Figs Lab",
+  "url": "https://www.are.na/block/740483",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "digital-interfaces-dos-hud",
+    "terminal-mqtka2okzma",
+    "sci-fi-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/740483-evangelion-ui-06-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 500,
+  "height": 375,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#0311a4",
+    "#e8401f",
+    "#04093d",
+    "#67aeb1"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "37713b3f3d3d3f3f",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 740483,
+    "class": "Image",
+    "connected_at": "2019-02-06T16:10:42.775Z",
+    "created_at": "2016-10-18T15:02:28.110Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board"
+  ],
+  "elements": [
+    "bar",
+    "readout",
+    "label",
+    "alert",
+    "rule",
+    "gauge"
+  ],
+  "screen": [
+    "drawn",
+    "glow"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "close",
+    "expected": 70,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A header band (~40 px) with the title in 28 px red condensed bold and two right-aligned readout lines, a red rule under it; then three equal rows (~95 px pitch), each a left label block (SUBJECT 6 px, a 40 px two-digit number, a 6 px code) and a strip of ~33 rounded bars (8 x 70 px at 12 px pitch) starting at x~80, scale ticks and bracketed CAUTION / DANGER labels above each strip at fixed x, red rules between rows; 17 frames at 60 ms, the lit length of each strip flickers up and down",
+    "what": "Evangelion's MENTAL TOXICITY LEVEL board: three rows of rounded segment bars graded teal to blue to violet, one per pilot (SUBJECT 00 FIRST.C, 01 THIRD.C, 02 SECOND.C), with red condensed labels, a scale from -100.0 to +16.0, CAUTION and DANGER brackets, ELAPSED TIME and L.C.L. PURITY readouts and red rules",
+    "proposal": null
+  }
+}

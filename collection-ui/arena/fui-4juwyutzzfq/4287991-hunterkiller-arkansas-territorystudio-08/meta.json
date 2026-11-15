@@ -1,0 +1,81 @@
+{
+  "id": "arena-4287991",
+  "source": "arena",
+  "kind": "image",
+  "title": "hunterkiller_arkansas_territorystudio_08.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287991",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287991-hunterkiller-arkansas-territorystudio-08",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 864,
+  "height": 652,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#122a13",
+    "#284c23",
+    "#3f7737"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "113d3c5f792d1954",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287991,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:51:33.412Z",
+    "created_at": "2019-05-16T19:51:33.398Z"
+  },
+  "section": "B",
+  "vibe": [
+    "instrument console",
+    "war room",
+    "cockpit readout"
+  ],
+  "elements": [
+    "reticle",
+    "scope",
+    "map",
+    "tape",
+    "readout",
+    "label",
+    "box",
+    "compass",
+    "waveform",
+    "grid",
+    "rule",
+    "particles"
+  ],
+  "screen": [
+    "clean-render",
+    "grain"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "close",
+    "expected": 64,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "864 x 652: the sector plot (x 62-528, y 60-580) with its origin at (295, 545), arcs every 47 px, seven radial lines with tick ladders, a scale column at the left (0 ... 360) and a cross-range row along the bottom (18 ... 0 ... 18) in 7 px numerals, filled tags at the top corners and right edge; right column: a 160 px compass at the top, two 180 x 120 px waterfalls with headers and tags, readout stacks beside them; static.",
+    "what": "The Arkansas's forward sonar from Hunter Killer: a sector plot of range arcs and ticked radial lines from an origin at the bottom centre, patchy green speckle returns, a cyan bracketed target S-2 with a dotted bearing line, range and cross-range scales, filled readout tags, and at the right a compass and two small waterfalls (S-2 MERCH., S-3 UNIDENT.) with readouts; green and cyan on black",
+    "proposal": "instrument console: operator screens of real machinery (sonar waterfalls, radar discs with rings and sweeps, filled readout boxes, button grids, bar gauges, audio desks) in one phosphor hue on black, flat and realistic"
+  }
+}

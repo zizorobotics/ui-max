@@ -1,0 +1,80 @@
+{
+  "id": "arena-26800088",
+  "source": "arena",
+  "kind": "video",
+  "title": "@italiano.mp4",
+  "description": "",
+  "author": "Eugene Lee",
+  "url": "https://www.are.na/block/26800088",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/26800088-italiano-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 480,
+  "height": 480,
+  "orientation": "square",
+  "palette": [
+    "#000000",
+    "#8e8e8e",
+    "#1b1b20",
+    "#b9cec5",
+    "#b2e77e"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "006f4f5f3d3d1d00",
+  "tags": [
+    "video",
+    "square",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 26800088,
+    "class": "Attachment",
+    "connected_at": "2025-11-26T17:40:07.442Z",
+    "created_at": "2024-03-06T01:39:45.623Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "shader playground",
+  "elements": [
+    "window",
+    "title-bar",
+    "canvas",
+    "slider",
+    "readout",
+    "swatch",
+    "button",
+    "menu",
+    "colour-picker",
+    "gauge"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "jpeg",
+    "blur"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 58,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "a 480 square: black letterbox bands top and bottom; a 425 x 265 browser window (x 27–452, y 108–372) with a tab and URL bar; the canvas a 240 px square at the window's left edge, the rest of the page flat grey; a 75 x 100 dark panel at top right (x 376–450): a select and two small buttons, a 65 px gradient bar with stop markers, a row of swatch dots, four slider rows with value boxes, three full-width blue buttons; a 70 x 22 stats widget bottom left",
+    "what": "a web gradient generator in a dark Chrome window, filmed small: a square canvas of slowly folding liquid colour (lime, cyan, lavender, peach and black bands of a warped noise through a gradient), a dark panel at right with a gradient bar and its stops, swatches, four sliders and three blue buttons, and a stats.js meter bottom left",
+    "proposal": "shader playground"
+  }
+}

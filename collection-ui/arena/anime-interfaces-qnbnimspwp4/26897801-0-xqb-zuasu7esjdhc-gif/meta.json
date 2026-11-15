@@ -1,0 +1,75 @@
+{
+  "id": "arena-26897801",
+  "source": "arena",
+  "kind": "gif",
+  "title": "0-xqb-zuasu7esjdhc.gif",
+  "description": "",
+  "author": "Ky Decker",
+  "url": "https://www.are.na/block/26897801",
+  "source_url": "https://medium.com/astromono/the-amazing-ui-design-of-evangelion-de1126a7a85d",
+  "provider": "https://miro.medium.com",
+  "channels": [
+    "anime-interfaces-qnbnimspwp4"
+  ],
+  "dir": "collection-ui/arena/anime-interfaces-qnbnimspwp4/26897801-0-xqb-zuasu7esjdhc-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 500,
+  "height": 364,
+  "orientation": "landscape",
+  "palette": [
+    "#020000",
+    "#b20608",
+    "#6e1d18",
+    "#63aeeb",
+    "#2c1619"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "1f27626e3e591988",
+  "tags": [
+    "gif",
+    "landscape",
+    "high-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 26897801,
+    "class": "Image",
+    "connected_at": "2024-03-11T01:13:18.444Z",
+    "created_at": "2024-03-11T01:13:18.430Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board"
+  ],
+  "elements": [
+    "box",
+    "label",
+    "readout",
+    "list",
+    "alert",
+    "rule"
+  ],
+  "screen": [
+    "drawn",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "close",
+    "expected": 66,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "500 x 364 on black with thin orange frame rules: three large cut-corner polygons arranged round a centre (BALTHASAR-2 top centre x 225-405, CASPER-3 left x 35-270 y 125-325 in light blue, MELCHIOR lower right), joined by thick orange bars to a small 'MAGI' plate in bold serif at the centre (x 280-345, y 230-255); each panel's name in ~22 px dark bold caps inside it; a block of orange text at the top left (kanji '提訴' ~30 px, 'CODE : 378' ~20 px, then four 9 px mono lines FILE / EXTENTION / EX_MODE / PRIORITY); kanji '決議' and a boxed '審議中' tag at the right edge; over 21 frames red square blocks (~12 px) spread across the blue CASPER panel from its edges",
+    "what": "Evangelion's MAGI screen: three cut-corner panels CASPER-3 (blue, being eaten by red blocks), BALTHASAR-2 and MELCHIOR (red) wired to a central MAGI label, with orange file readouts and kanji verdict tags",
+    "proposal": null
+  }
+}

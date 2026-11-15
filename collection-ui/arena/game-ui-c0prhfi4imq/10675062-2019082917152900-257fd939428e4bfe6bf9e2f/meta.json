@@ -1,0 +1,78 @@
+{
+  "id": "arena-10675062",
+  "source": "arena",
+  "kind": "image",
+  "title": "2019082917152900-257fd939428e4bfe6bf9e2f559d5037a-jpg.177823",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10675062",
+  "source_url": "https://gbatemp.net/attachments/2019082917152900-257fd939428e4bfe6bf9e2f559d5037a-jpg.177823/",
+  "provider": "https://gbatemp.net",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10675062-2019082917152900-257fd939428e4bfe6bf9e2f",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#23292f",
+    "#535e60"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "6878291b1a99d999",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "people"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10675062,
+    "class": "Image",
+    "connected_at": "2021-02-09T21:53:03.054Z",
+    "created_at": "2021-02-09T21:53:03.041Z"
+  },
+  "section": "B",
+  "vibe": [
+    "play hud",
+    "menu grid",
+    "wireframe cyber"
+  ],
+  "elements": [
+    "bar",
+    "readout",
+    "label",
+    "map",
+    "icon",
+    "reticle",
+    "box",
+    "wireframe",
+    "footage",
+    "grid"
+  ],
+  "screen": [
+    "clean-render",
+    "glow"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "partly",
+    "expected": 35,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 3D scene fills the frame (a black void with cyan perspective lines converging on a vanishing point at centre right, outlined figures at eye level, the rendered character large at centre left); the HUD sits in the four corners with a ~30 px margin: health bar and counters top left, a tilted minimap panel and a one-line objective top right, a d-pad cluster bottom left, an item panel and the Legion slot bottom right, a centred caption (// UNCHAINED //) at the bottom third and a ring reticle near the centre; the rounded geometric sans is white at 14-20 px with cyan accents; a still.",
+    "what": "An Astral Chain gameplay screenshot (Switch, 1280 x 720): the player character stands in a black void ruled by cyan perspective grid lines and outlined bystanders, under the in-game HUD (health bar, counters, minimap, objective, item and d-pad widgets).",
+    "proposal": "play hud: corner-anchored overlays over a live 3D scene (health and resource bars, minimap, objective line, waypoint markers, a target reticle); the scene under it is content"
+  }
+}

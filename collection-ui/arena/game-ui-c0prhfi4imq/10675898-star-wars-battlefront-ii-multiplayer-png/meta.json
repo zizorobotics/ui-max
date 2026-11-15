@@ -1,0 +1,77 @@
+{
+  "id": "arena-10675898",
+  "source": "arena",
+  "kind": "image",
+  "title": "star-wars-battlefront-ii-multiplayer.png",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10675898",
+  "source_url": "https://interfaceingame.com/wp-content/uploads/star-wars-battlefront-ii/star-wars-battlefront-ii-multiplayer.png",
+  "provider": "https://interfaceingame.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10675898-star-wars-battlefront-ii-multiplayer-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#616e79",
+    "#161724",
+    "#30394a",
+    "#99a4ad",
+    "#030108"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "4d8c4a1a0e0d4d4d",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "people"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10675898,
+    "class": "Image",
+    "connected_at": "2021-02-09T22:35:49.751Z",
+    "created_at": "2021-02-09T22:35:49.739Z"
+  },
+  "section": "B",
+  "vibe": [
+    "play hud",
+    "menu grid"
+  ],
+  "elements": [
+    "bar",
+    "readout",
+    "label",
+    "map",
+    "compass",
+    "icon",
+    "list",
+    "footage"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "not-yet",
+    "expected": 28,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "The 3D corridor fills the frame in one-point perspective (the doorway centred at ~45 % height, the trooper lower centre); the HUD is identical in place to arena-10675896: top-centre bars and hexagon row with the objective line, a right-aligned kill feed of six lines, hexagon markers A-E pinned in the world, an orange outlined teammate at left, the octagonal minimap and four squad names bottom left, the health bar with 200 bottom centre, four ability hexagons with key letters bottom right; a still.",
+    "what": "A Star Wars Battlefront II multiplayer frame (1920 x 1080): a stormtrooper from behind in a cold grey corridor opening onto a lit hangar, with the same HUD as the level-up frame (team bars, five command-post hexagons, a kill feed, world-pinned hexagon markers, an orange teammate outline, the octagonal minimap with squad list, the health and points bar, ability hexagons).",
+    "proposal": "play hud: corner-anchored overlays over a live 3D scene (health and resource bars, minimap, objective line, waypoint markers, a target reticle); the scene under it is content"
+  }
+}

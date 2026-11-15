@@ -1,0 +1,74 @@
+{
+  "id": "arena-6479956",
+  "source": "arena",
+  "kind": "link",
+  "title": "Phase",
+  "description": "Phase is a generative type concept.",
+  "author": "Amanda /",
+  "url": "https://www.are.na/block/6479956",
+  "source_url": "https://www.eliashanzer.com/phase/",
+  "provider": "Elias Hanzer",
+  "channels": [
+    "tools-for-generative-design"
+  ],
+  "dir": "collection-ui/arena/tools-for-generative-design/6479956-phase",
+  "file": null,
+  "preview": "preview.png",
+  "frames": null,
+  "width": 1280,
+  "height": 1280,
+  "orientation": "square",
+  "palette": [
+    "#ffffff",
+    "#e3e3e3",
+    "#030303",
+    "#b3b3b3",
+    "#686868"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "24000098cc000082",
+  "tags": [
+    "link",
+    "square",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "preview-only",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 6479956,
+    "class": "Link",
+    "connected_at": "2020-12-17T02:17:25.434Z",
+    "created_at": "2020-03-17T20:02:19.031Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "elements": [
+    "slider",
+    "button",
+    "menu",
+    "label",
+    "readout",
+    "canvas"
+  ],
+  "screen": [
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "close",
+    "expected": 68,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "1280 x 1280 on white: a top row of four outlined rounded controls (y 27-47: 'Sliders | Voice' and 'Type Tester | About' as two-segment toggles with the left segment filled black, 'Background Image', 'Color') spanning the width with ~16 px gaps; 'Type Phase' centred (x 135-1140, baseline y ~663, cap ~130 px), plain letters with several (p, e, h, a, s, e) overlapped by rounded bubble outlines of the second master, overlaps knocked out white; at the bottom left a column of six small grey pills (ss01-ss04, onum, case), a 3 x 3 grid of outlined preset buttons (M1-A filled black ... M1M2-H), two large outlined buttons 'Random' and 'Download Typephase' at the right; a bottom line 'Selected: Phase-M1-A' and three sliders 'PH1(084)', 'PH2(044)', 'PH3(057)' with circle knobs on hairline tracks; all labels ~15 px in a light grotesk",
+    "what": "the Typephase type-tester page (Elias Hanzer): 'Type Phase' set large in a variable face whose letters overlap a second, blobby master, between rows of outlined toggle buttons, preset buttons and three hairline sliders PH1-PH3 on white",
+    "proposal": null
+  }
+}

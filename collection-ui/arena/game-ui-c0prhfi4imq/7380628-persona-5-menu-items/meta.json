@@ -1,0 +1,79 @@
+{
+  "id": "arena-7380628",
+  "source": "arena",
+  "kind": "gif",
+  "title": "Persona 5: Menu Items",
+  "description": "Another spinning match-cut on transition\n\nUsing a staggered PosX twitch to transition items",
+  "author": "J T",
+  "url": "https://www.are.na/block/7380628",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/7380628-persona-5-menu-items",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 960,
+  "height": 540,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#7e2207",
+    "#dadada",
+    "#515a5b",
+    "#7b7374"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "ce4a489ceeccc58e",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "people"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 7380628,
+    "class": "Image",
+    "connected_at": "2021-02-09T21:56:20.894Z",
+    "created_at": "2020-05-22T03:32:48.473Z"
+  },
+  "section": "B",
+  "vibe": [
+    "ransom pop",
+    "menu grid"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "table",
+    "label",
+    "readout",
+    "portrait",
+    "icon",
+    "diagonal",
+    "box",
+    "progress"
+  ],
+  "screen": [
+    "clean-render",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "partly",
+    "expected": 35,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Frame 1: a vertical list of nine ransom-note words (each letter its own face and size, ~25-40 px) stepped along a slight diagonal over a large drawn hand at left centre, the protagonist art and a black-and-white star-burst field on the right third, a money readout bottom left and button prompts bottom right; then the menu wipes to three slanted columns: a roster of 8 portrait rows on the left (level 40 px italic numerals, name, HP and SP in coloured italic boxes), the protagonist portrait in the middle, an item list of 8 rows on a white panel tilted ~5 degrees on the right (icon, name, count in a white pill, the selected row a red slanted bar), a help line under it and the jagged COMMAND lettering across the bottom; the panels slide and turn in over about a second.",
+    "what": "Persona 5's main menu choosing ITEM (960 x 540, 91 frames at 25 fps): the ransom-note command list over the protagonist's hand turns into the party roster, his portrait and a slanted item list with a red selection bar.",
+    "proposal": "ransom pop: loud red, black and white; ransom-note words of mixed faces each letter in its own box and turn, jagged slanted panels, halftone dots, drawn character art, every change animated (Persona 5)"
+  }
+}

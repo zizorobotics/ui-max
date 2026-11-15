@@ -1,0 +1,82 @@
+{
+  "id": "arena-15210362",
+  "source": "arena",
+  "kind": "image",
+  "title": "de5ad8d1517c29ec2a212650e3b9bdcc.png",
+  "description": "",
+  "author": "splitends 8707",
+  "url": "https://www.are.na/block/15210362",
+  "source_url": "https://mirror.webampskins.org/screenshots/de5ad8d1517c29ec2a212650e3b9bdcc.png",
+  "provider": "https://mirror.webampskins.org",
+  "channels": [
+    "winamp-gtmojzsjtde"
+  ],
+  "dir": "collection-ui/arena/winamp-gtmojzsjtde/15210362-de5ad8d1517c29ec2a212650e3b9bdcc-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 275,
+  "height": 348,
+  "orientation": "portrait",
+  "palette": [
+    "#000000",
+    "#353140",
+    "#1b1621",
+    "#686174",
+    "#8c8995"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "cc68096cf3183c06",
+  "tags": [
+    "image",
+    "portrait",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "device-skin",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 15210362,
+    "class": "Image",
+    "connected_at": "2022-02-17T07:27:33.269Z",
+    "created_at": "2022-02-17T07:27:33.213Z"
+  },
+  "section": "B",
+  "vibe": [
+    "skin bitmap"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "readout",
+    "label",
+    "spectrum",
+    "slider",
+    "bar",
+    "button",
+    "icon",
+    "list",
+    "table",
+    "scrollbar",
+    "skin-art",
+    "particles"
+  ],
+  "screen": [
+    "bitmap",
+    "glow"
+  ],
+  "judge": {
+    "bot": 8,
+    "verdict": "partly",
+    "expected": 47,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "Winamp 2's fixed skin grid at 1 : 1, three 275 x 116 windows stacked: main (the URL in small caps in the 14 px bar; magenta 9 x 13 digits in a dark well at 48,26 with a violet visualiser; magenta marquee at 111,27; kbps/kHz; grey square thumbs and a gold bar at y 57-70; a pink four-point flare at about (128, 108) where the streaks converge; transport row at y 88 as dark glyphs), equalizer (green-dot ON/AUTO and PRESETS at y 18; eleven violet 14 x 63 tracks with grey square thumbs), playlist (four 13 px rows of ~9 px Arial in white and violet on black with a #400080 selection, times right over 243 x 58; dark square keys); grey streaks run from the flare out to all edges of both upper windows; 106 px of the corners are transparent; static",
+    "what": "'WWW.MP3.COM/KNIGHTMARE' Winamp skin: a charcoal hyperspace of grey speed streaks converging on a pink lens-flare star, scattered glowing violet stars, magenta LED digits, a gold bar, grey square slider thumbs on violet tracks, and a black playlist in white and violet with a purple selection; the window corners are cut by a region mask",
+    "proposal": null
+  }
+}

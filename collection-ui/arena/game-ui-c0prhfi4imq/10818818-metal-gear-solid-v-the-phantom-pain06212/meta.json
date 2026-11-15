@@ -1,0 +1,79 @@
+{
+  "id": "arena-10818818",
+  "source": "arena",
+  "kind": "image",
+  "title": "metal-gear-solid-v-the-phantom-pain06212020-074423-67640.jpg",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10818818",
+  "source_url": "https://gameuidatabase.com/uploads/Metal-Gear-Solid-V-The-Phantom-Pain06212020-074423-67640.jpg",
+  "provider": "https://gameuidatabase.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10818818-metal-gear-solid-v-the-phantom-pain06212",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#2e667d",
+    "#124056",
+    "#0e2934",
+    "#4c7d8e",
+    "#81b1bd"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "33331b3b331b5d09",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10818818,
+    "class": "Image",
+    "connected_at": "2021-02-18T19:24:45.394Z",
+    "created_at": "2021-02-18T19:24:45.377Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid"
+  ],
+  "elements": [
+    "menu",
+    "card",
+    "table",
+    "bar",
+    "list",
+    "icon",
+    "label",
+    "readout",
+    "timestamp",
+    "progress",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "glow",
+    "grain"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "partly",
+    "expected": 46,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "On 1920 x 1080: a header (iDROID VER 3.02 over a yellow breadcrumb, 155-495 x 60-105) and a music strip top right (1180-1710 x 65-95); the tab strip (205-1545 x 130-195) of 15 numbered circles at an 80 px pitch over grey tabs; the left area holds three Grade heads (222-1087 x 263-287, 300 px pitch) over a 3 x 3 grid of 250 x 120 px cards joined by thin dashed lines and arrows, the requirements table (530-1165 x 460-705: a head row and rows at a 36 px pitch, right-aligned values), a usage box; the right card (1175-1700 x 215-765): a title bar, a 5-line paragraph (~20 px), a fraction, seven label/bar rows at a 28 px pitch and two yellow lines; the status widget bottom right and the help line at y 940; mono-squared digits, a humanist sans for prose; a still.",
+    "what": "Metal Gear Solid V's iDroid weapon development screen: translucent cyan panels over the dimmed game world, a tab strip of numbered category circles, three Grade columns of weapon cards (white gun silhouettes, red DMG tags, lock badges, GMP costs), a requirements table, a description card with stat bars tipped in orange and yellow, a status widget and a help line.",
+    "proposal": null
+  }
+}

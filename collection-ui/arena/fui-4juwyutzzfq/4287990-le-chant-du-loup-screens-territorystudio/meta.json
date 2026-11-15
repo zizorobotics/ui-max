@@ -1,0 +1,78 @@
+{
+  "id": "arena-4287990",
+  "source": "arena",
+  "kind": "image",
+  "title": "le_chant_du_loup_screens_territorystudio_009a.png",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287990",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287990-le-chant-du-loup-screens-territorystudio",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1600,
+  "height": 900,
+  "orientation": "landscape",
+  "palette": [
+    "#0c1624",
+    "#236a93",
+    "#143150",
+    "#154772",
+    "#69bfc0"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "82c0c0c8c8d88c8d",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287990,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:51:32.198Z",
+    "created_at": "2019-05-16T19:51:32.184Z"
+  },
+  "section": "B",
+  "vibe": [
+    "instrument console",
+    "war room"
+  ],
+  "elements": [
+    "map",
+    "contour",
+    "graticule",
+    "compass",
+    "reticle",
+    "label",
+    "readout",
+    "icon",
+    "slider",
+    "rule",
+    "box"
+  ],
+  "screen": [
+    "clean-render"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "partly",
+    "expected": 45,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "1600 x 900: a 4 x 2 grid of thin crosshair rules (400 px); the own-ship symbol at the exact centre (800, 450) with a 430 px dashed bearing ring labelled every 15 degrees (rotated 8 px numerals) and a 1350 px dashed range ring; contours run from top centre down round the middle and out left, 6-10 lines per bundle 10-25 px apart; land fills the right third and the bottom centre; a 30 px left rail of letter buttons and slider thumbs; a 50 px bottom bar of tiny readouts, two 28 px zoom buttons centred, rounded tags at the right; static.",
+    "what": "A submarine's nautical chart from Le Chant du Loup: dark navy sea with nested bathymetric contours hugging a coast, the land as blue-cyan hillshade, the own boat as a hatched ringed symbol with a heading arrow inside a dashed bearing ring with degree labels, track symbols (CARGO A-312, COMM 0022), depth labels, a large dashed range circle, crosshair rules, a left button rail and a bottom bar (HDG NAV SPD, zoom buttons, AH:00:14 tags)",
+    "proposal": "instrument console: operator screens of real machinery (sonar waterfalls, radar discs with rings and sweeps, filled readout boxes, button grids, bar gauges, audio desks) in one phosphor hue on black, flat and realistic"
+  }
+}

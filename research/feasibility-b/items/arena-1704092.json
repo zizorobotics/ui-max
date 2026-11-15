@@ -1,0 +1,33 @@
+{
+  "id": "arena-1704092",
+  "section": "B",
+  "bot": 9,
+  "channel": "sci-fi-hud",
+  "family": "a-like",
+  "family_new": null,
+  "vibe": ["plot & schematic"],
+  "vibe_new": null,
+  "a_vibe": "paper & ink",
+  "kind": "image",
+  "what": "Walter Russell's painted cosmology plate 'The Wave Cycle' (1959) as printed in a book: white line cubes and circles, violet painted spiral discs and a pyramid, red and blue wave arrows, hand-lettered captions on dark navy, the book's figure caption beneath",
+  "layout": "A 564 x 425 page: the painting fills x 0-564, y 0-395 on a navy ground; a two-line hand-lettered heading across the top (10 px architect caps), a row of five line cubes on a horizontal axis at y 195 with circles about them, two violet ringed discs (one large at x 160, y 105), a violet pyramid right, red and blue curved arrows weaving through with letter labels A and B, a block of lettering lower left, a ruled caption box lower right, a row of ringed circles along the foot, 'THE WAVE CYCLE.' centred at the bottom; a white strip below with 'Figure 21' left and a serif note right; a still.",
+  "elements": ["wireframe", "label", "rule", "box", "diagonal"],
+  "screen": ["print", "grain"],
+  "people": false,
+  "process": "A diagram painted in gouache on dark paper with ruled white line work and capitals lettered with a technical pen, photographed and printed in a book.",
+  "systems": ["strokes (cubes, circles, axes, wave arrows with arrowheads; the architect text style for every caption)", "shape (violet discs as rings with radial gradients, the pyramid's faces)", "glyphs (the book's serif caption in Times)", "paper (a printed page: light grain)"],
+  "start_from": ["four-elements-written", "fan-written"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "medium",
+  "missing": [
+    { "need": "painted gradients in the discs and pyramid, with brush texture", "tag": "paint-texture", "kind": "engine", "smallest_addition": "shape fills with a brushed noise across the gradient (a 'paint' finish: streaks along an angle at low amplitude)", "points": 6 },
+    { "need": "ten lines of hand lettering to place", "tag": "text-content", "kind": "content", "smallest_addition": "strokes text architect style on boxes measured with boxes.py", "points": 6 }
+  ],
+  "blocker": "the amount of authored geometry and lettering",
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": false,
+  "notes": "No interface: a Section A paper & ink plate in colour. The lettering is architect caps, which the strokes text generator writes natively. The book's white margin and caption are part of the picture."
+}

@@ -1,0 +1,69 @@
+{
+  "id": "arena-12121882",
+  "source": "arena",
+  "kind": "embed",
+  "title": "Funkstörung - Grammy Winners",
+  "description": "feat. Triple H",
+  "author": "Evan Collins",
+  "url": "https://www.are.na/block/12121882",
+  "source_url": "https://www.youtube.com/watch?v=CESYvCI66rY",
+  "provider": "YouTube",
+  "channels": [
+    "vectorheart-eqxlv27j7xo"
+  ],
+  "dir": "collection-ui/arena/vectorheart-eqxlv27j7xo/12121882-funkst-rung-grammy-winners",
+  "file": null,
+  "preview": "preview.jpg",
+  "frames": null,
+  "width": 125,
+  "height": 100,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#fefd02",
+    "#484515"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "0023233333131b00",
+  "tags": [
+    "embed",
+    "landscape",
+    "high-chroma",
+    "dark"
+  ],
+  "family": "vector-y2k",
+  "notes": "",
+  "status": "preview-only",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 12121882,
+    "class": "Media",
+    "connected_at": "2021-05-30T19:33:40.408Z",
+    "created_at": "2021-05-30T19:33:40.392Z"
+  },
+  "section": "B",
+  "vibe": [
+    "vector flash"
+  ],
+  "elements": [
+    "card",
+    "label",
+    "diagonal"
+  ],
+  "screen": [
+    "clean-render",
+    "jpeg",
+    "blur"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "close",
+    "expected": 68,
+    "confidence": "low",
+    "level": "values",
+    "layout": "a 125 x 100 poster: black ground, one saturated yellow panel (about x 18-108, y 15-82) with rounded corners and a diagonal cut across its lower-left corner; at its top edge a line of ~2 px caps and under it 'On behalf of the' in ~4 px dark sans, left aligned with a small inset; the rest of the card empty",
+    "what": "a 125 x 100 thumbnail of Funkstorung's 'Grammy Winners' video: one yellow cut-corner card on black with two lines of tiny type",
+    "proposal": null
+  }
+}

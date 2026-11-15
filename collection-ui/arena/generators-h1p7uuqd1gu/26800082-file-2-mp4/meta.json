@@ -1,0 +1,77 @@
+{
+  "id": "arena-26800082",
+  "source": "arena",
+  "kind": "video",
+  "title": "file-2.mp4",
+  "description": "",
+  "author": "Eugene Lee",
+  "url": "https://www.are.na/block/26800082",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/26800082-file-2-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1730,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#e13309",
+    "#faf0ec",
+    "#424343",
+    "#e1a59f",
+    "#db7b71"
+  ],
+  "chroma": "high-chroma",
+  "tone": "light",
+  "hash": "a886c6cacac686a8",
+  "tags": [
+    "video",
+    "landscape",
+    "high-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 26800082,
+    "class": "Attachment",
+    "connected_at": "2025-11-26T17:40:21.453Z",
+    "created_at": "2024-03-06T01:39:45.145Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console"
+  ],
+  "canvas": "brand tool",
+  "elements": [
+    "canvas",
+    "logo",
+    "slider",
+    "readout",
+    "label",
+    "swatch",
+    "button"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "close",
+    "expected": 74,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "a 1730 x 1080 frame: a cream page (#f8f0eb) with a red card (x 127–1605, y 93–987, radius ~30); a 312 x 648 dark card (x 248–560, y 213–861, radius ~30): a centred logo and 20 px wordmark, a gap, six rows at 31 px pitch (13 px label at x 273, a 185 px thin rule from x 347 with a 22 x 12 pill knob carrying the value in 7 px type), a 'Color' label, a row of six 24 px half-split swatch dots and a seventh with a '+', three 260 x 37 pill buttons at 50 px pitch; the mark centred at about (1088, 540), bars ~85 x 240 px whose outer ends reach a 300 px radius",
+    "what": "'RedRadix', a brand-mark generator: 9 to 11 lilac bars fanned round a centre like a shutter, each fading into the red ground toward the middle, on a red rounded canvas, with a dark rounded control card (logo, six sliders with value pills, two-tone colour swatches, three pill buttons) at left",
+    "proposal": "brand tool"
+  }
+}

@@ -143,6 +143,10 @@ it as a stand-in, and expect the by-eye score to follow what the policy lends (a
 lent with a stand-in face, 78; products as geometry only, 58).
 
 ## Rules (hard)
+- Sections: you are Section A, the art collection in `collection/` with its 13 vibes. Section B is the UI reference set
+  (`collection-ui/`, `docs/vibes-b.md`, `research/feasibility-b/`, `research/build-b/`): it has its own bots, and you
+  never read, judge or build anything of it. Everything you make is Section A: a recipe, plugin or note without a
+  `section` field is A, and you never write `"section": "B"`.
 - GPU: `tools/capture.mjs` and `tools/compare.py` only; the GPU lock queues captures across bots. Never run
   `tools/test-gpu.mjs`, `recipes.mjs verify`, `library.mjs previews`, the preview tool or a browser; never `about:gpucrash`.
   The machine enforces the budgets (the manual's "Budgets"): every capture runs under the bot caps (6M particles, 4 GB,

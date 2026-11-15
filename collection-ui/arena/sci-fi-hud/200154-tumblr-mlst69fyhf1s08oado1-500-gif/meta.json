@@ -1,0 +1,75 @@
+{
+  "id": "arena-200154",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_mlst69fyHf1s08oado1_500.gif",
+  "description": "",
+  "author": "James Chae",
+  "url": "https://www.are.na/block/200154",
+  "source_url": "https://24.media.tumblr.com/2a100869341490237a79e254a099c346/tumblr_mlst69fyHf1s08oado1_500.gif",
+  "provider": "https://24.media.tumblr.com",
+  "channels": [
+    "sci-fi-hud"
+  ],
+  "dir": "collection-ui/arena/sci-fi-hud/200154-tumblr-mlst69fyhf1s08oado1-500-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 500,
+  "height": 212,
+  "orientation": "landscape",
+  "palette": [
+    "#29000a",
+    "#681a0e",
+    "#913412"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "a5b12d2d4f4d4571",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 200154,
+    "class": "Image",
+    "connected_at": "2018-01-18T18:18:37.219Z",
+    "created_at": "2014-02-11T23:56:20.570Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cockpit readout",
+    "hologram glow"
+  ],
+  "elements": [
+    "menu",
+    "label",
+    "grid",
+    "rule",
+    "reticle",
+    "icon",
+    "box",
+    "alert"
+  ],
+  "screen": [
+    "film-composite",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "partly",
+    "expected": 38,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "An MFD on a tilted plane filling the 500 x 212 frame: two columns of boxed three-letter buttons with small sub-labels and C1-C6 numbers at the left and right edges (one, EMC, lit red), a ruled grid with tick scales between them, a cluster of contact symbols (triangles, squares, circles) each with a 4 px label at the centre, a brighter square frame and four red blocks that appear round it; the camera drifts and the far edges fall out of focus, the centre builds on over 23 frames of 80 ms.",
+    "what": "A glowing orange film cockpit display seen at an angle: bezel buttons (EDT, TAD, EFR, VDC, IR, EMC) down both sides, a tactical grid with ticks and labelled contact symbols in the middle, red target blocks popping in",
+    "proposal": null
+  }
+}

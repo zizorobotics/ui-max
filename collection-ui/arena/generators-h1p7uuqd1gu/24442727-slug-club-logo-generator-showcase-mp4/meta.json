@@ -1,0 +1,76 @@
+{
+  "id": "arena-24442727",
+  "source": "arena",
+  "kind": "video",
+  "title": "slug_club_logo_generator_showcase.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/24442727",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/24442727-slug-club-logo-generator-showcase-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#e5d3c8",
+    "#b9312a",
+    "#d38e88"
+  ],
+  "chroma": "high-chroma",
+  "tone": "light",
+  "hash": "c4c4dcdcccccccc8",
+  "tags": [
+    "video",
+    "landscape",
+    "high-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 24442727,
+    "class": "Attachment",
+    "connected_at": "2023-10-30T22:11:40.210Z",
+    "created_at": "2023-10-30T22:11:40.200Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "swatch",
+    "slider",
+    "button",
+    "thumbnail",
+    "cursor",
+    "canvas",
+    "logo",
+    "rule"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "close",
+    "expected": 72,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1342 x 838 card with ~44 px corner radius at (289, 121) on beige #e4d3c7; a 78 px swatch column (11 rings of 38 px with an inner rounded square, 59 px pitch); hairline borders divide a top slider band (two rows of four 235 px tracks, 4 px thick, one 12 px knob each, rows 45 px apart), the canvas (996 x 644) and a bottom band with two black pills (~124 and ~85 px wide, white ~14 px grotesk labels); a 268 px right column holds saved tiles; the two-line wordmark (~500 x 340) is centred, eight letters as rounded slabs on a shared baseline grid with near-zero gaps; sliders change letter widths live and a swatch flips the whole palette.",
+    "what": "The Slug Club logo generator: a rounded app card with a column of eleven two-colour swatch buttons, two rows of four thick sliders that set each letter's width, a canvas where the puffy slab letters SLUG / CLUB (rounded blocks cut by slits) stretch and recolour, Randomize and Save pills, and a column of saved logo tiles.",
+    "proposal": null
+  }
+}

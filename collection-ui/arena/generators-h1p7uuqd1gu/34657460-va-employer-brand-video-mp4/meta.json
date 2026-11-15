@@ -1,0 +1,79 @@
+{
+  "id": "arena-34657460",
+  "source": "arena",
+  "kind": "video",
+  "title": "va-employer-brand-video.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/34657460",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/34657460-va-employer-brand-video-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#fefc94",
+    "#fdf8e0",
+    "#b59dfb",
+    "#252322",
+    "#bc8d8f"
+  ],
+  "chroma": "high-chroma",
+  "tone": "light",
+  "hash": "c4d0f2f2f2f2d0cc",
+  "tags": [
+    "video",
+    "landscape",
+    "high-chroma",
+    "light"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 34657460,
+    "class": "Attachment",
+    "connected_at": "2025-02-19T15:27:41.995Z",
+    "created_at": "2025-02-19T15:27:41.984Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "button",
+    "label",
+    "slider",
+    "readout",
+    "canvas",
+    "logo",
+    "rule",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "close",
+    "expected": 64,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A flat vector MacBook (screen 1140 x 720 at (392, 158)) on #fffb94; Chrome's tab strip, address bar and a bookmarks row; a 165 px sidebar of rounded beige cards: a dark maroon primary button, outlined and disabled buttons, a checkbox, an instructions card of ~11 px text, then groups (Rotate shapes, Move shapes X, Move shapes Y, Animation Duration) each with three label-under-slider rows (pink fill on a dark track) and values; the 596 x 596 canvas at (589, 270): three ribbons ~85 px wide, each a polyline with sharp corners or a round bend, overlapping in order, one with a sentence set along it in a ~28 px grotesk; the logo (~150 px wide, a high-contrast serif) at the bottom right; the sidebar scrolls and the ribbons move as sliders change.",
+    "what": "The V&A 'together' motion tool in Chrome on a flat MacBook mockup on pale yellow: a beige sidebar of buttons, an instructions card and grouped pink sliders with 'Path n: value' readouts, beside a square canvas where three thick flat ribbons (pink, yellow, orange) cross a lilac ground as bent paths, one carrying the line 'Together, we make it V&A', with the serif V&A logo at the bottom right.",
+    "proposal": null
+  }
+}

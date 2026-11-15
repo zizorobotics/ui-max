@@ -1,0 +1,77 @@
+{
+  "id": "arena-10771703",
+  "source": "arena",
+  "kind": "image",
+  "title": "screen-shot-2021-02-15-at-9.36.30-pm-2-.png",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10771703",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10771703-screen-shot-2021-02-15-at-9-36-30-pm-2-p",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#2e302d",
+    "#46504b",
+    "#131513",
+    "#727a70"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "3337773325717774",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10771703,
+    "class": "Image",
+    "connected_at": "2021-02-16T03:29:38.881Z",
+    "created_at": "2021-02-16T03:29:38.856Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid"
+  ],
+  "elements": [
+    "table",
+    "list",
+    "map",
+    "card",
+    "logo",
+    "icon",
+    "label",
+    "readout",
+    "timestamp",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "jpeg",
+    "blur"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "not-yet",
+    "expected": 26,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Four 960 x 540 quadrants with no gutter, each a menu at quarter size: top left a map (100-330) beside a character strip, two team lists of six rows (365-895 x 150-275) and a briefing paragraph; top right a two-column loadout grid in a bordered panel (1362-1620) and a right-hand list with one row highlighted; bottom left two tall team cards (blue LIQUID with an emblem and round trophies, orange SOLID faded); bottom right a 15-row results table with icons, six numeric columns and a player panel; 7-16 px type throughout; GDC watermark; a still frame of a talk video.",
+    "what": "A GDC slide of four Metal Gear Online screens in a 2 x 2 grid: the pre-match lobby (a base map beside two team lists and a briefing), the deploy loadout table and loadout list, the final result with two team emblem cards, and the mission results table with a player panel, each over a game frame.",
+    "proposal": null
+  }
+}

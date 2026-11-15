@@ -1,0 +1,78 @@
+{
+  "id": "arena-9600275",
+  "source": "arena",
+  "kind": "gif",
+  "title": "$",
+  "description": "Dae In Chung [@cdaein](https://www.instagram.com/cdaein/)",
+  "author": "~ yana",
+  "url": "https://www.are.na/block/9600275",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "tools-for-generative-design"
+  ],
+  "dir": "collection-ui/arena/tools-for-generative-design/9600275",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 720,
+  "height": 720,
+  "orientation": "square",
+  "palette": [
+    "#c43433",
+    "#2c2e2f",
+    "#020202",
+    "#f9f9f9",
+    "#c4c3c2"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "0c3236f0d0dc9c0c",
+  "tags": [
+    "gif",
+    "square",
+    "high-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 9600275,
+    "class": "Image",
+    "connected_at": "2020-11-22T00:09:06.596Z",
+    "created_at": "2020-11-22T00:09:06.582Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "elements": [
+    "canvas",
+    "slider",
+    "label",
+    "button",
+    "menu",
+    "swatch",
+    "readout",
+    "window",
+    "title-bar",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "partly",
+    "expected": 44,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "720 x 720 on flat red (#c8383a): a 400 x 400 canvas centred (x 157-557, y 160-560) with nested stepped outlines (8-10 bands, 45-degree chamfered corners) round a glyph; floating light-grey panels with 11 px dark sans caps headers: CANVAS SETTINGS and GENERAL SETTINGS (fields, a colours dropdown, arrow buttons, a checkbox, five full-width buttons, two in red or amber text) and BLOCK SETTINGS (a dropdown, checkboxes, four labelled sliders with values right) down the left edge, FONT SETTINGS (ten labelled sliders, values right) on the right; in later frames an EDIT PALETTE panel of swatch pairs and a dark macOS Colors window with HSB sliders appear at the lower right; a cursor drags sliders while the canvas redraws; 260 frames at 30 ms, panels slide in and out",
+    "what": "a screen recording of a block-lettering generator: a square canvas of nested chamfered outlines growing into a '$' in black, white and greys, between floating grey panels of buttons and sliders (canvas, general, block and font settings) and a macOS colour picker, on red",
+    "proposal": null
+  }
+}

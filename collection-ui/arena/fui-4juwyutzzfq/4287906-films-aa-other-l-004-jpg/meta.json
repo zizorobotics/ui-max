@@ -1,0 +1,76 @@
+{
+  "id": "arena-4287906",
+  "source": "arena",
+  "kind": "image",
+  "title": "films_aa_other_l_004.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287906",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287906-films-aa-other-l-004-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1600,
+  "height": 900,
+  "orientation": "landscape",
+  "palette": [
+    "#07070a",
+    "#23323f",
+    "#42596a"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "7ef0f2f0f1e3c1e1",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287906,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:42:14.056Z",
+    "created_at": "2019-05-16T19:42:14.044Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room"
+  ],
+  "elements": [
+    "window",
+    "table",
+    "list",
+    "label",
+    "readout",
+    "icon",
+    "alert",
+    "rule",
+    "box",
+    "cursor"
+  ],
+  "screen": [
+    "photo-of-screen",
+    "blur",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "partly",
+    "expected": 35,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "Overlapping windows on a dark desktop seen obliquely (receding to the left and up): a table band across the top (two tables of about 15 rows, 6-8 px), a LIVE DATA header with dotted progress rows, the glitch window (about 700 x 620 px) and the black window (800 x 450) overlapping it at top right, both with 2 px red borders and a centred 14 px FEED LOST, a folder column with two groups of six icons and bezier connectors fanning to a scroll bar at the left, a decimal column and two dashed buttons at the right; static.",
+    "what": "A hacking console photographed at an angle: two red-bordered FEED LOST windows (one a field of corrupted colour macroblocks, one black with a diagonal), netstat-style tables (Active Connections, Local Address, CCRR), a folder tree joined by curved connector lines, a column of decimals, path buttons (C:\\DIR\\), grey-blue on black with shallow focus",
+    "proposal": "worn signal: a simple interface seen through a failing video signal (horizontal banding, chroma split, noise, rolling dark bars, lost-feed panes)"
+  }
+}

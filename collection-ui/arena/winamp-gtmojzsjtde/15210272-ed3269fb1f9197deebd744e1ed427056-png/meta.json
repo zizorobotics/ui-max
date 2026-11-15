@@ -1,0 +1,82 @@
+{
+  "id": "arena-15210272",
+  "source": "arena",
+  "kind": "image",
+  "title": "ed3269fb1f9197deebd744e1ed427056.png",
+  "description": "",
+  "author": "splitends 8707",
+  "url": "https://www.are.na/block/15210272",
+  "source_url": "https://mirror.webampskins.org/screenshots/ed3269fb1f9197deebd744e1ed427056.png",
+  "provider": "https://mirror.webampskins.org",
+  "channels": [
+    "winamp-gtmojzsjtde"
+  ],
+  "dir": "collection-ui/arena/winamp-gtmojzsjtde/15210272-ed3269fb1f9197deebd744e1ed427056-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 275,
+  "height": 348,
+  "orientation": "portrait",
+  "palette": [
+    "#f7fcf9",
+    "#c9efd7",
+    "#86a39d",
+    "#aac6bc",
+    "#637b77"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "39bece9c6df981cf",
+  "tags": [
+    "image",
+    "portrait",
+    "muted-chroma",
+    "light",
+    "people"
+  ],
+  "family": "device-skin",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 15210272,
+    "class": "Image",
+    "connected_at": "2022-02-17T07:11:18.443Z",
+    "created_at": "2022-02-17T07:11:18.417Z"
+  },
+  "section": "B",
+  "vibe": [
+    "fan-art skin",
+    "skin bitmap"
+  ],
+  "elements": [
+    "window",
+    "readout",
+    "label",
+    "spectrum",
+    "slider",
+    "bar",
+    "button",
+    "icon",
+    "list",
+    "table",
+    "scrollbar",
+    "portrait",
+    "skin-art"
+  ],
+  "screen": [
+    "bitmap",
+    "none"
+  ],
+  "judge": {
+    "bot": 8,
+    "verdict": "partly",
+    "expected": 42,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Winamp 2's fixed skin grid at 1 : 1, three 275 x 116 windows stacked: main (teal 9 x 13 digits at 48,26, no well; 76 x 16 visualiser; mixed-case 154 x 6 marquee at 111,27; kbps/kHz; volume and balance at y 57; EQ/PL words; seek bar; transport outlines at y 88 with SHUFFLE and REP), equalizer (ON/AUTO/PRESETS at y 18, eleven 14 x 63 tracks with white thumbs), playlist (four 13 px rows of ~9 px Arial on #c7eed3 with a #9dbec3 selection, times right over 243 x 58; button bar +FILE -FILE SEL ALL MISC OPTS LOAD LIST); the faded figure fills the right of both upper windows at low contrast; the same base frame as arena-15210226, -255, -262; static",
+    "what": "Washed-out mint Winamp skin: a long-haired anime figure faded almost to white-green fills the main and equalizer windows under the common base frame (teal digits, a mixed-case marquee, white thumbs, SHUFFLE/REP words), with a pale mint playlist in teal and grey",
+    "proposal": "fan-art skin: a character or franchise illustration fills one or more windows and the controls are a thin overlay in its colours; the art carries it, not the scheme"
+  }
+}

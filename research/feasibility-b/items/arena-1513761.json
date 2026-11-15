@@ -1,0 +1,32 @@
+{
+  "id": "arena-1513761",
+  "section": "B",
+  "bot": 9,
+  "channel": "cyber-interfaces-and-lines",
+  "family": "a-like",
+  "family_new": null,
+  "vibe": ["phosphor text"],
+  "vibe_new": null,
+  "a_vibe": "signal & glitch",
+  "kind": "gif",
+  "what": "A glowing cyan text-mode texture: four horizontal bands built of tiny dash cells on a fixed grid, their edges fraying into threads and drifting, on black; no interface",
+  "layout": "On a 500 x 500 square: a lattice of dash cells about 4 x 5 px inside a margin (x 35-465, y 40-465); four bands 50-90 px tall stacked with dark gaps, lit cells solid inside each band and thinning into wavy threads of dashes at the band edges; two tiny marks in the bottom corners; the lit regions slide and the frayed edges reshape over 90 frames of 30 ms; a soft bloom over everything.",
+  "elements": ["grid", "label"],
+  "screen": ["bitmap", "glow"],
+  "people": false,
+  "process": "A screen of fixed dash cells lit by sliding bands whose edges follow noise, the threads where the light thins, glowing like phosphor.",
+  "systems": ["template dash-fray (dash cells on a fixed lattice, bands as keyed edges per slot, fraying threads)", "post: bloom", "display flat"],
+  "start_from": ["dash-fray"],
+  "level": "mix",
+  "verdict": "close",
+  "expected_score": 65,
+  "confidence": "medium",
+  "missing": [
+    { "need": "this gif's band edges and drift", "tag": "texture-kind", "kind": "analysis", "smallest_addition": "read the band edges per column and frame off the gif (dash-fray's keys) instead of noise", "points": 10 }
+  ],
+  "blocker": null,
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": true,
+  "notes": "Very close to dash-fray's own reference (a Section A signal & glitch template, 0.863 / 68): start there, re-measure the cell lattice (horizontal dashes, no diagonal offset here?) and the glow. Trace: duotone cyan (#030a0a to #7aeeeb), 90 frames at 30 ms."
+}

@@ -1,0 +1,77 @@
+{
+  "id": "arena-10676009",
+  "source": "arena",
+  "kind": "image",
+  "title": "metal-gear-solid-v-the-phantom-pain-quest.jpg",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10676009",
+  "source_url": "https://interfaceingame.com/wp-content/uploads/metal-gear-solid-v-the-phantom-pain/metal-gear-solid-v-the-phantom-pain-quest.jpg",
+  "provider": "https://interfaceingame.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10676009-metal-gear-solid-v-the-phantom-pain-ques",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#2a6077",
+    "#0d374a",
+    "#6791a1"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "4e4e525343534b4d",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10676009,
+    "class": "Image",
+    "connected_at": "2021-02-09T22:42:11.978Z",
+    "created_at": "2021-02-09T22:42:11.964Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room",
+    "hologram glow"
+  ],
+  "elements": [
+    "table",
+    "list",
+    "menu",
+    "map",
+    "icon",
+    "label",
+    "readout",
+    "button",
+    "footage",
+    "rule"
+  ],
+  "screen": [
+    "film-composite",
+    "glow"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "partly",
+    "expected": 42,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Left half: a two-line monospace breadcrumb in yellow and white, a filter row of four icons with All Missions, then a table (header row of column icons; six rows ~38 px with a checkbox, an upper-case title, an icon, a right-aligned GMP, a rank letter and a count; hairline rules continue as empty rows; a scrollbar), a briefing heading with a button glyph and a three-line paragraph, and at the bottom a one-line instruction over a Deploy prompt strip; right half: a heading with an icon (Northern Kabul, Afghanistan), a skills line, and a blue terrain map with a square area turned 45 degrees, a glowing circle, white house icons, numbered dots and monospace place names; TIME / GMP / HEROISM bottom right; all in one pale cyan on a blue-tinted scene; a still.",
+    "what": "Metal Gear Solid V's iDroid mission list (1920 x 1080): a blue hologram over the helicopter cabin with a mission table (checkboxes, titles, icons, GMP, rank, count; the chosen row banded), a briefing paragraph, a Deploy prompt, and a terrain map of Northern Kabul with a turned mission square, outpost icons and place names.",
+    "proposal": null
+  }
+}

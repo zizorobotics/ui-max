@@ -1,0 +1,79 @@
+{
+  "id": "arena-4287917",
+  "source": "arena",
+  "kind": "image",
+  "title": "films_avengers_cho_m_014.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287917",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287917-films-avengers-cho-m-014-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1200,
+  "height": 675,
+  "orientation": "landscape",
+  "palette": [
+    "#02032c",
+    "#2b3c7e",
+    "#0d1f59",
+    "#807ed0"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "9442636733333218",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "people"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287917,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:44:38.103Z",
+    "created_at": "2019-05-16T19:44:38.093Z"
+  },
+  "section": "B",
+  "vibe": [
+    "hologram glow",
+    "war room"
+  ],
+  "elements": [
+    "hologram",
+    "particles",
+    "reticle",
+    "gauge",
+    "readout",
+    "label",
+    "list",
+    "box",
+    "icon",
+    "grid",
+    "rule"
+  ],
+  "screen": [
+    "clean-render",
+    "glow"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "partly",
+    "expected": 40,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "The torso centred right (x 630-980, y 130-560) inside a 440 px ring with a smaller offset ring left and right; an INJURY ANALYSIS title bar above it; left third: tag rows at the top, two translucent panels with the name in 14 px caps, button row on a hairline at y 425, two 60 px round buttons; bottom middle: two small plot grids with readouts in 16 px numerals; right column: six 45 px arc dials in a 2 x 3 grid with labels; a vertical number scale at the far left; static frame.",
+    "what": "INJURY ANALYSIS from Avengers: Age of Ultron: a particle torso with a glowing rib cage and spine inside a large ring, a name panel (CLINT BARTON) and blue tag rows on the left, round buttons (SCN, B3/6, x y z), heart-rate and blood-pressure readouts (HR 80, BP 123/85) with tiny plots, a column of arc dials on the right (DRV_02, PR_2 VS_92), navy, cyan and violet",
+    "proposal": null
+  }
+}

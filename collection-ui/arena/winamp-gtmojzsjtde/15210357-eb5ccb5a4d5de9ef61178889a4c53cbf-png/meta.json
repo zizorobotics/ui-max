@@ -1,0 +1,83 @@
+{
+  "id": "arena-15210357",
+  "source": "arena",
+  "kind": "image",
+  "title": "eb5ccb5a4d5de9ef61178889a4c53cbf.png",
+  "description": "",
+  "author": "splitends 8707",
+  "url": "https://www.are.na/block/15210357",
+  "source_url": "https://mirror.webampskins.org/screenshots/eb5ccb5a4d5de9ef61178889a4c53cbf.png",
+  "provider": "https://mirror.webampskins.org",
+  "channels": [
+    "winamp-gtmojzsjtde"
+  ],
+  "dir": "collection-ui/arena/winamp-gtmojzsjtde/15210357-eb5ccb5a4d5de9ef61178889a4c53cbf-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 275,
+  "height": 348,
+  "orientation": "portrait",
+  "palette": [
+    "#0530c8",
+    "#0568f0",
+    "#2203c5",
+    "#00000e",
+    "#14267d"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "c586857c6cb2fcf0",
+  "tags": [
+    "image",
+    "portrait",
+    "high-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "device-skin",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 15210357,
+    "class": "Image",
+    "connected_at": "2022-02-17T07:26:49.478Z",
+    "created_at": "2022-02-17T07:26:49.404Z"
+  },
+  "section": "B",
+  "vibe": [
+    "skin bitmap"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "readout",
+    "label",
+    "spectrum",
+    "slider",
+    "bar",
+    "button",
+    "icon",
+    "list",
+    "table",
+    "scrollbar",
+    "eq-curve",
+    "skin-art",
+    "bevel"
+  ],
+  "screen": [
+    "bitmap",
+    "glow"
+  ],
+  "judge": {
+    "bot": 8,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "Winamp 2's fixed skin grid at 1 : 1, three 275 x 116 windows stacked: main (bevelled blue wells; white-blue 9 x 13 digits at 48,26 with a vertical OAIDV strip and a visualiser; marquee at 111,27; 'kbps' and 'kHz' captions; a '(OO)' stereo tag; chrome thumbs at y 57; green-lit EQ and PL keys; seek bar; transport row at y 88 as six square bevelled keys; SHUFFLE and repeat keys with green lamps), equalizer (ON and AUTO keys with lamps and PRESETS at y 18, a curve, eleven dark 14 x 63 grooves with square chrome thumbs), playlist (black title blocks, four 13 px rows of ~9 px Arial in white on #2200c4 with a #1b7ecf selection, times right over 243 x 58; square bevelled keys); the streaks radiate from about (137, 175), the seam between equalizer and playlist; every key has a 1 px light top-left and dark bottom-right edge; static",
+    "what": "Electric-blue Winamp skin: a radial burst of blue light streaks zooming from the centre fills all three windows behind bevelled blue-chrome controls, white-blue LED digits, square gradient keys, chrome slider thumbs, and a deep blue playlist in white with a lighter blue selection",
+    "proposal": null
+  }
+}

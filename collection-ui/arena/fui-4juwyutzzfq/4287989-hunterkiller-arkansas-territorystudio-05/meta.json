@@ -1,0 +1,78 @@
+{
+  "id": "arena-4287989",
+  "source": "arena",
+  "kind": "image",
+  "title": "hunterkiller_arkansas_territorystudio_05.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287989",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287989-hunterkiller-arkansas-territorystudio-05",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1280,
+  "height": 1024,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#0e2512",
+    "#2d7839"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "1766676766666666",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287989,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:51:31.259Z",
+    "created_at": "2019-05-16T19:51:31.250Z"
+  },
+  "section": "B",
+  "vibe": [
+    "instrument console",
+    "war room",
+    "cockpit readout"
+  ],
+  "elements": [
+    "waveform",
+    "spectrum",
+    "tape",
+    "label",
+    "readout",
+    "compass",
+    "gauge",
+    "box",
+    "grid",
+    "rule"
+  ],
+  "screen": [
+    "clean-render",
+    "grain"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "close",
+    "expected": 66,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "1280 x 1024: two waterfall panels (x 45-967, y 100-500 and y 570-970) each under a scale strip with 30-degree labels and four contact tags (14 px S-numbers over 7 px boxed class labels), each panel cut into seven rows of about 57 px by 3 px dark separators; tracks at fixed bearings (the brightest about 25 px wide at 270, a 2 px line at about 60, others 3-10 px, some broken); a right column of a 175 px compass, readout stacks and four 30 px knobs in a 2 x 2 grid; header of four filled green boxes; bottom-right tags; static.",
+    "what": "The Arkansas's broadband sonar waterfalls from Hunter Killer: two bearing-time panels of green speckle with bright vertical contact tracks of different widths, dark row separators, bearing scales (180 ... 0 ... 180) and contact tags (S-64 MARINE L., S-59 MERCH., S-99 TRANS.), a compass with a heading needle, four labelled knobs and readouts at the right, green filled header readouts",
+    "proposal": "instrument console: operator screens of real machinery (sonar waterfalls, radar discs with rings and sweeps, filled readout boxes, button grids, bar gauges, audio desks) in one phosphor hue on black, flat and realistic"
+  }
+}

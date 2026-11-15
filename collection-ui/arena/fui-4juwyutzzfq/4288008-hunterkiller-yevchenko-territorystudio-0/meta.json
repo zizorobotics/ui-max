@@ -1,0 +1,80 @@
+{
+  "id": "arena-4288008",
+  "source": "arena",
+  "kind": "image",
+  "title": "hunterkiller_yevchenko_territorystudio_02.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4288008",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4288008-hunterkiller-yevchenko-territorystudio-0",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1280,
+  "height": 1024,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#192933",
+    "#526572"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "4b494839318d0f11",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4288008,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:51:42.675Z",
+    "created_at": "2019-05-16T19:51:42.662Z"
+  },
+  "section": "B",
+  "vibe": [
+    "instrument console",
+    "war room",
+    "cockpit readout"
+  ],
+  "elements": [
+    "compass",
+    "gauge",
+    "bar",
+    "readout",
+    "label",
+    "table",
+    "box",
+    "menu",
+    "waveform",
+    "tape",
+    "footage",
+    "rule"
+  ],
+  "screen": [
+    "lcd",
+    "glow"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "close",
+    "expected": 60,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "1280 x 1024 on black in a 3-column grid with 20 px gutters: top band (y 40-290): cell rows of 70 x 30 px label and value cells, a 170 px compass, two 560 px curved scales with a three-button row and a value box, a 280 x 155 px table with a highlighted row; middle band (y 330-640): cell rows, three readout rows with triangle markers, a 5-column row of label + value cells repeated twice around a 255 x 60 px offset plot, a 280 x 245 px sonar inset with a glowing frame; bottom band (y 685-960): a 250 x 200 px area chart with axes, seven bar gauges (30 x 195 px wells, white fills, scales left), readout boxes, a cell table at the right; type a plain condensed sans 9-14 px (Cyrillic and Latin); static.",
+    "what": "A Russian helm console from Hunter Killer (Yevchenko's ship): a compass dial with needles, two curved rudder scales (30 ... 0 ... 30) with a lit centre segment, rows of labelled value cells (ВЕТЕР 97.5, ВРАЩЕНИЕ, ЗАГОЛОВОК, СКОРОСТИ), a navigation table (ПИЛОТ-ТРЕК, ДОЛЖНОСТЬ, ШИРОТА, ДОЛГОТА), speed readouts with triangle markers (0.85 KT, 24.88 KT, 2.48 KT), a ruled offset plot, an area chart, seven vertical bar gauges with values (8.53 MW, 12 %, 126 RPM) and a sonar inset of white blotches, glowing blue-white outlines on black with an LCD grid",
+    "proposal": "instrument console: operator screens of real machinery (sonar waterfalls, radar discs with rings and sweeps, filled readout boxes, button grids, bar gauges, audio desks) in one phosphor hue on black, flat and realistic"
+  }
+}

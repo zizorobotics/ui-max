@@ -1,0 +1,75 @@
+{
+  "id": "arena-10818757",
+  "source": "arena",
+  "kind": "image",
+  "title": "alien-isolation12152020-025858-41316.jpg",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10818757",
+  "source_url": "https://gameuidatabase.com/uploads/Alien-Isolation12152020-025858-41316.jpg",
+  "provider": "https://gameuidatabase.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10818757-alien-isolation12152020-025858-41316-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#121717",
+    "#383c3a"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "bdcfc5c5c9dddd2d",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10818757,
+    "class": "Image",
+    "connected_at": "2021-02-18T19:22:33.960Z",
+    "created_at": "2021-02-18T19:22:33.942Z"
+  },
+  "section": "B",
+  "vibe": [
+    "play hud",
+    "menu grid",
+    "cockpit readout"
+  ],
+  "elements": [
+    "menu",
+    "reticle",
+    "icon",
+    "label",
+    "readout",
+    "progress",
+    "wireframe",
+    "box",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "clean-render"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "partly",
+    "expected": 38,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Radially symmetric about the frame centre (960, 540) on 1920 x 1080: five 130 x 70 px bracket slots on a ring (top 893-1027 x 178-250, left and right at y 400-475, bottom left and bottom right at y 765-838), each a ~18 px condensed label over a count, faint radial tick segments in two rings between them; a left block (120-310 x 380-755: a 36 px name, an amber count, a bracket column of three tool icons with counts); a right block in four corner ticks (1448-1718 x 335-790: title, blueprint drawing with three component squares, a progress bar); a prompt at y 922 and two tiny readouts top right; a still.",
+    "what": "Alien: Isolation's radial item selector over a dark ship corridor: five bracketed item slots (one filled white as the selection) set round the centre on faint radial ticks, the item name and count on the left with a bracketed tool column, a cyan blueprint of the flashbang in corner brackets with a progress bar on the right, and a build prompt.",
+    "proposal": "game hud"
+  }
+}

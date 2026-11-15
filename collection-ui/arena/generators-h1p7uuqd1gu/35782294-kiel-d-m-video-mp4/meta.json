@@ -1,0 +1,76 @@
+{
+  "id": "arena-35782294",
+  "source": "arena",
+  "kind": "video",
+  "title": "kiel-d.m.-video.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/35782294",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/35782294-kiel-d-m-video-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1080,
+  "height": 1350,
+  "orientation": "portrait",
+  "palette": [
+    "#000000",
+    "#2b2b2b",
+    "#5f5f5f",
+    "#9a9c9e"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "6f4d170f170f0f0f",
+  "tags": [
+    "video",
+    "portrait",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 35782294,
+    "class": "Attachment",
+    "connected_at": "2025-04-05T14:31:43.154Z",
+    "created_at": "2025-04-05T14:31:43.142Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "type tool",
+  "elements": [
+    "canvas",
+    "grid",
+    "label",
+    "slider",
+    "textarea",
+    "window",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "close",
+    "expected": 60,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "a 1080 x 1350 portrait, black, a 1 px dark-blue frame; the panel is a 228 x 168 box at top left (16 px inset): a 17 px mono title, an 11 px mono subtitle, a 'TEXT' header row with an arrow, a blue-ringed text input and a 'Balance' range slider; the canvas grid spans x 25–1055 and y 10–1330 with ~40 columns and ~60 rows whose spacing grows and shrinks exponentially (rows bunch into horizontal seams, columns fan from the centre), characters ~18 px caps in a grotesk",
+    "what": "kielm's 'STG V.EXPOGRID', a kinetic type generator: one character per cell of an exponential grid that crowds toward the top, middle and bottom, the text (WAVE FRONT LAST, mirrored) or a single glyph (a dash, ») repeated, white on black, with a small white-framed panel holding a text field and a Balance slider",
+    "proposal": "type tool"
+  }
+}

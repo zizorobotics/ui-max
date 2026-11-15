@@ -1,0 +1,85 @@
+{
+  "id": "arena-10675477",
+  "source": "arena",
+  "kind": "image",
+  "title": "fig-01-hq.png",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10675477",
+  "source_url": "https://3fl.jp/img/notes/npf002/fig-01-hq.png",
+  "provider": "https://3fl.jp",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10675477-fig-01-hq-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 2820,
+  "height": 2670,
+  "orientation": "square",
+  "palette": [
+    "#000000",
+    "#1e1e1e",
+    "#75797a",
+    "#3a3b3c",
+    "#5b524e"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "4d37445d6f5358dc",
+  "tags": [
+    "image",
+    "square",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10675477,
+    "class": "Image",
+    "connected_at": "2021-02-09T22:18:29.139Z",
+    "created_at": "2021-02-09T22:18:29.122Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board",
+    "war room"
+  ],
+  "elements": [
+    "grid",
+    "box",
+    "rule",
+    "label",
+    "readout",
+    "table",
+    "gauge",
+    "waveform",
+    "alert",
+    "hazard-stripe",
+    "icon",
+    "portrait",
+    "map",
+    "progress",
+    "wireframe",
+    "logo"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "partly",
+    "expected": 35,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A strict square grid (about 14 x 13 cells, 200 px in the design, + tick marks at every intersection, white hairline cell edges) on black hatched by faint 45-degree grey lines; each part spans whole cells with a small inset: comm windows with manga portraits top left, a countdown and kanji alert blocks top centre, the title block top right, vital-sign tables and waveforms on row 4, a 2-cell ring gauge and a 10 x 6 roster grid of numbered squares in the middle, damage diagrams and an asteroid map lower left, icon and label specimens bottom left, a 6 x 6-cell tactical map with dotted tracks and a long tick arc bottom right; type is one squared kanji/latin face in white at many sizes (about 10-90 px), alerts in orange and red boxes, icons in blue and red; a still.",
+    "what": "The Knights of Sidonia monitor design system sheet (3flab, 2013): every GUI part of the series laid out on a declared 200 px grid on black, with crew comm portraits, kanji readouts, gauges, a squad roster, a ring dial, ship damage diagrams, icon and label specimens and a tactical map.",
+    "proposal": null
+  }
+}

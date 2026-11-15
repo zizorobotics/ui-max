@@ -1,0 +1,76 @@
+{
+  "id": "arena-32790926",
+  "source": "arena",
+  "kind": "video",
+  "title": "centersquare-logo-identity.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/32790926",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/32790926-centersquare-logo-identity-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#c4aec3",
+    "#101111",
+    "#5e5e61",
+    "#7f8f85",
+    "#39383a"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "0747d2f0a1c3d4d4",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 32790926,
+    "class": "Attachment",
+    "connected_at": "2024-12-06T11:09:46.289Z",
+    "created_at": "2024-12-06T11:09:46.277Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console"
+  ],
+  "elements": [
+    "canvas",
+    "logo",
+    "label",
+    "readout",
+    "slider",
+    "button",
+    "swatch",
+    "cursor",
+    "footage"
+  ],
+  "screen": [
+    "clean-render",
+    "photo-of-screen"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "not-yet",
+    "expected": 28,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Cut between shots: (1) a front-on rendered MacBook (screen 1276 x 740 at (322, 150)): a white canvas with the two-line condensed wordmark (~240 px caps) and a diagonal ribbon of hundreds of short coloured capsules in rows, beside a 240 px dark panel of label/value rows every 25 px, segmented controls, an 8 x 5 swatch grid; (2) a turned 3D monitor on a dark perforated table (product render, perspective) showing a web page: centred nav with the logo, a two-line headline over a rainbow voxel cube; (3) the logo alone: two lines of condensed capitals of varying heights stacked into a square with a hole at its centre; shots change by cuts.",
+    "what": "The CenterSquare identity reel: a rendered laptop showing the brand's data-streak generator (condensed black 'CENTER SQUARE' crossed by a 3D ribbon of multicoloured capsule streaks, a dark settings panel of rows, segmented toggles and a colour-combo grid), a rendered monitor on a perforated metal plinth showing the website, and the white condensed logo lockup on black.",
+    "proposal": null
+  }
+}

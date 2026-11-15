@@ -1,0 +1,76 @@
+{
+  "id": "arena-10675138",
+  "source": "arena",
+  "kind": "image",
+  "title": "etss5uevkaigcgh?format=jpg-name=large",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10675138",
+  "source_url": "https://pbs.twimg.com/media/EtSS5UeVkAIgcGH?format=jpg&name=large",
+  "provider": "https://pbs.twimg.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10675138-etss5uevkaigcgh-format-jpg-name-large",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1500,
+  "height": 844,
+  "orientation": "landscape",
+  "palette": [
+    "#1a2129",
+    "#596963",
+    "#47484e",
+    "#94ad92"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "93938b878595c494",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10675138,
+    "class": "Image",
+    "connected_at": "2021-02-09T21:57:28.914Z",
+    "created_at": "2021-02-09T21:57:28.897Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room"
+  ],
+  "elements": [
+    "box",
+    "button",
+    "label",
+    "readout",
+    "icon",
+    "rule",
+    "grid",
+    "card",
+    "gauge"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "close",
+    "expected": 60,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A dark plate split by a vertical rule at ~15 % into a left rail (four bracketed A-0n tags each over a rounded Link 01 card, evenly spaced) and a main field holding, top to bottom: a 4 x 2 grid of breaker modules (mint label CIRCUT, square button, number 001-008, small bars above and below) between two CXT A badges, three toggles with mauve titles over a dotted field, linked by bracket lines, A / B buttons at both sides, a symmetric row of five round ports and knobs, then a horizontal rule and a bottom strip (a part number block, a 4 x 2 grid of connector modules, two 400A fuse blocks); one plain sans in mint and grey at 10-20 px; mirror symmetry about the centre for the middle rows; a still.",
+    "what": "A flat fictional control board (1500 x 844) in mint and mauve on dark navy: four Link cards in a left rail, eight CIRCUT breakers, three LOCK / UNLOCK toggles, A / B mode buttons, round ports and knobs, a strip of eight as- connectors and two 400A fuses.",
+    "proposal": "switchboard: a fictional machine's control board drawn flat (breakers, toggles, lock switches, knobs, ports, fuses) in two or three muted inks on a dark plate; calm, tactile, every control labelled"
+  }
+}

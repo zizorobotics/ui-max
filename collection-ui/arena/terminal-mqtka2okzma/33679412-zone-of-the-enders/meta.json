@@ -1,0 +1,76 @@
+{
+  "id": "arena-33679412",
+  "source": "arena",
+  "kind": "image",
+  "title": "Zone of the Enders",
+  "description": "Zone of the Enders",
+  "author": "no Analog",
+  "url": "https://www.are.na/block/33679412",
+  "source_url": "https://pcgw-community.sfo2.digitaloceanspaces.com/monthly_2023_02/2093516168_TheWitcher3Screenshot2023_02.01-14_04_39_56.png.6369013c4cbee63bb8fc451f8c3b640b.png",
+  "provider": "https://pcgw-community.sfo2.digitaloceanspaces.com",
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/33679412-zone-of-the-enders",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 5160,
+  "height": 2160,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#111d1a",
+    "#233932",
+    "#5c8c74"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "8d0d35272d2f0f2b",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 33679412,
+    "class": "Image",
+    "connected_at": "2025-01-14T20:42:38.702Z",
+    "created_at": "2025-01-14T20:42:38.682Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid"
+  ],
+  "elements": [
+    "menu",
+    "grid",
+    "card",
+    "thumbnail",
+    "label",
+    "readout",
+    "button",
+    "table",
+    "box"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "partly",
+    "expected": 52,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 5160 × 2160 capture with the menu in a centred 16 : 9 area framed by long teal rules: three columns (player card ~245 × 480 px at display scale, the centre panel with a filled title bar CHARACTER over a 2 × 5 slot grid, the COMPUTER card), centred captions (LEVEL, TIME, STAGE) in a vertical stack under the grid, translucent bands across the lower third holding the record tables (left and right) and the stage thumbnail (centre); a faint 1 px grid of ~95 px cells behind everything; a performance overlay of tiny orange and blue text in the top-left corner; static.",
+    "what": "Zone of the Enders' VERSUS character select (an ultrawide screenshot): teal outlines on black over a faint grid, a tall card with the Jehuty mech render, a CHARACTER grid of ten slots with 1P and COM selection frames, LEVEL pips, TIME 120 SEC., STAGE BATTLE ARENA with a stage thumbnail, START, and WIN/LOSE/DRAW records, all in a constructed squared typeface.",
+    "proposal": null
+  }
+}

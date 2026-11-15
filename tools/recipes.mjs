@@ -27,6 +27,14 @@ export function vibeNames() {
   const names = [...md.matchAll(/^\| \*\*([^*]+)\*\* \|/gm)].map((m) => m[1].trim());
   return [...new Set(names)];
 }
+// Section B's vibes (the UI reference set), read the same way from docs/vibes-b.md; a recipe or plugin with
+// "section": "B" is checked against these, everything else against the thirteen
+export function vibeNamesB() {
+  const f = join(ROOT, 'docs', 'vibes-b.md');
+  if (!existsSync(f)) return [];
+  const names = [...readFileSync(f, 'utf8').matchAll(/^\| \*\*([^*]+)\*\* \|/gm)].map((m) => m[1].trim());
+  return [...new Set(names)];
+}
 export function loadRecipes(dir = RECIPES) {
   const out = [];
   // a folder next to a recipe of the same name holds that recipe's files, not recipes
@@ -60,8 +68,12 @@ export function checkRecipe(r, vibes = vibeNames()) {
     else if (!existsSync(join(dirname(r.file), a))) p.push(`"${a}" is missing (named relative to ${r.rel})`);
   }
   if (!meta || typeof meta !== 'object') return ['no "recipe" block'];
-  if (!Array.isArray(meta.vibe) || !meta.vibe.length) p.push('"recipe.vibe" must list one or more of the 13 vibes');
-  else for (const v of meta.vibe) if (!vibes.includes(v)) p.push(`unknown vibe "${v}" (known: ${vibes.join(', ')})`);
+  if (meta.section !== undefined && !['A', 'B', 'other'].includes(meta.section)) p.push('"recipe.section" must be "A" (the art collection, the default), "B" (the UI reference set) or "other" (a project outside both, named in "recipe.project")');
+  if (meta.section === 'other' && !meta.project) p.push('"recipe.project" is missing (a Section other recipe names its project, e.g. "yescuts-marketplace")');
+  const known = meta.section === 'B' ? vibeNamesB() : meta.section === 'other' ? [...vibes, ...vibeNamesB()] : vibes;
+  const which = meta.section === 'B' ? 'Section B vibes (docs/vibes-b.md)' : meta.section === 'other' ? 'Section A or Section B vibes' : '13 vibes';
+  if (!Array.isArray(meta.vibe) || !meta.vibe.length) p.push(`"recipe.vibe" must list one or more of the ${which}`);
+  else for (const v of meta.vibe) if (!known.includes(v)) p.push(`unknown vibe "${v}" (known: ${known.join(', ')})`);
   if (!meta.family) p.push('"recipe.family" is missing');
   if (!meta.note) p.push('"recipe.note" is missing (what process makes the look)');
   // origin: the foundation's recipes (the build days) or bot-made (a build bot's, with its name): the library colours by it

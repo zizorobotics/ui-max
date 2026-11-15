@@ -1,0 +1,80 @@
+{
+  "id": "arena-10675832",
+  "source": "arena",
+  "kind": "image",
+  "title": "elite-dangerous-shipyard.jpg",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10675832",
+  "source_url": "https://interfaceingame.com/wp-content/uploads/elite-dangerous/elite-dangerous-shipyard.jpg",
+  "provider": "https://interfaceingame.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10675832-elite-dangerous-shipyard-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#090a0d",
+    "#31170d",
+    "#733e1a"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "8bc7a32f2aaea323",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10675832,
+    "class": "Image",
+    "connected_at": "2021-02-09T22:32:12.058Z",
+    "created_at": "2021-02-09T22:32:12.001Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid",
+    "hologram glow"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "table",
+    "label",
+    "readout",
+    "hologram",
+    "reticle",
+    "logo",
+    "rule",
+    "box",
+    "progress",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "partly",
+    "expected": 48,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Two columns inside a frame of two full-width orange hairlines (~100 px from top and bottom): a header row (icon box, EHRLICH TERMINAL in orange and SHIPYARD in white caps ~32 px; BALANCE top right with a logo) over both; left column: two mirrored bracket arcs with tick marks (~550 px tall) framing the rim-lit ship, chevrons at both sides, 5/12 and a dashed pager below; right column (from x ~930): three tabs (the first a filled orange tab), a logo box, the ship name in white caps ~32 px, cost right-aligned, a 6-line orange paragraph at ~17 px, rules, a two-column stat list (dim orange labels, blue values with arrows), a full-width orange PURCHASE OPTIONS bar and EXIT under it; a scrollbar at the panel's right; one squared sans throughout; a still (the ship turns in the game).",
+    "what": "Elite Dangerous' shipyard (1920 x 1080): an orange holographic ship turning between bracketed scanner arcs on the left, a tabbed panel on the right (ship name, maker's logo, cost, a description paragraph, a stat list with blue values, a PURCHASE OPTIONS bar), over the dark blurred cockpit.",
+    "proposal": null
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "arena-35782286",
+  "source": "arena",
+  "kind": "video",
+  "title": "generative-tools-video.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/35782286",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/35782286-generative-tools-video-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 720,
+  "height": 720,
+  "orientation": "square",
+  "palette": [
+    "#000000",
+    "#ffffff",
+    "#1c1f20",
+    "#487f9e",
+    "#3d4c56"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "8070158380010000",
+  "tags": [
+    "video",
+    "square",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 35782286,
+    "class": "Attachment",
+    "connected_at": "2025-04-05T14:31:31.088Z",
+    "created_at": "2025-04-05T14:31:31.078Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "type tool",
+  "elements": [
+    "canvas",
+    "slider",
+    "readout",
+    "label",
+    "menu",
+    "checkbox",
+    "cursor",
+    "grid",
+    "window"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 38,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "a 720 square canvas filled edge to edge; a translucent dark control column (x 550–715, 20 px rows: 9 px labels left, blue slider fills, values right, folder headers, a 'Direction' dropdown, checkboxes) docked top right, shortened in the grid scenes to 11 rows; in the grid tool the frame is split into 2–14 rows and 2–5 columns whose split points ease toward offsets, and each cell holds one word scaled non-uniformly so its ink fills the cell exactly, cells subdividing again into stacked repeats",
+    "what": "a reel of DIA Studio's generative type tools: the Mapping tool (white words projected onto cubes, then a torus, on black) and a stretch-grid tool (words such as DIA, TOOLS, STUDIO, R&D, S M L XL stretched to fill the cells of an eased grid, white on black or in cyan, yellow, blue and red), each with a translucent lil-gui panel top right",
+    "proposal": "type tool"
+  }
+}

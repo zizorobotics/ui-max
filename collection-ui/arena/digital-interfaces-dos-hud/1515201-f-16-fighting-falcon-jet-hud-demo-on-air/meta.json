@@ -1,0 +1,75 @@
+{
+  "id": "arena-1515201",
+  "source": "arena",
+  "kind": "embed",
+  "title": "F-16 Fighting Falcon Jet HUD Demo on Airshow",
+  "description": "Here an interesting HUD Video inside of a F-16. You can \"hear\" the preassure and how much work it is to do such a demo like that.",
+  "author": "Bryant Wells",
+  "url": "https://www.are.na/block/1515201",
+  "source_url": "https://www.youtube.com/watch?v=RjqrfChgijs",
+  "provider": "YouTube",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/1515201-f-16-fighting-falcon-jet-hud-demo-on-air",
+  "file": null,
+  "preview": "preview.jpg",
+  "frames": null,
+  "width": 480,
+  "height": 358,
+  "orientation": "landscape",
+  "palette": [
+    "#616b75",
+    "#000001",
+    "#848f8c",
+    "#232629"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "2f8f174d452b2b07",
+  "tags": [
+    "embed",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "hud-cockpit",
+  "notes": "",
+  "status": "preview-only",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 1515201,
+    "class": "Media",
+    "connected_at": "2019-08-06T16:27:08.113Z",
+    "created_at": "2017-12-18T03:53:56.053Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cockpit readout"
+  ],
+  "elements": [
+    "ladder",
+    "tape",
+    "reticle",
+    "readout",
+    "label",
+    "alert",
+    "box",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "partly",
+    "expected": 38,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "The F-16 HUD in a 480 x 360 letterboxed preview: tapes at x~100 and x~380 (~120 px tall, ticks and numbers inside), pointer boxes outboard at mid-height, the ladder rolled ~20 deg across the centre with numbered rungs at ~45 px pitch, WARN (~20 px) at the centre, readout stacks in the lower left and lower right, the heading arc at the bottom edge; one hue, soft; preview only",
+    "what": "The preview of a YouTube video of an F-16 HUD at an airshow: white-green stroke symbology over grey-blue sky (a rolled pitch ladder 10-20, speed and altitude tapes with pointer boxes 148 and .480, a centred WARN, small readouts 0.22, 8.1 NAV, AL, 8.026, 000:10, 000:01, a heading scale at the bottom) on a low-resolution VHS transfer",
+    "proposal": null
+  }
+}

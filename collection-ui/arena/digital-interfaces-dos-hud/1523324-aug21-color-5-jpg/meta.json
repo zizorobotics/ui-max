@@ -1,0 +1,75 @@
+{
+  "id": "arena-1523324",
+  "source": "arena",
+  "kind": "image",
+  "title": "aug21-color-5.jpg",
+  "description": "",
+  "author": "Hole In One",
+  "url": "https://www.are.na/block/1523324",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/1523324-aug21-color-5-jpg",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1280,
+  "height": 960,
+  "orientation": "landscape",
+  "palette": [
+    "#131d2a",
+    "#4168b2",
+    "#b0bcee",
+    "#87a8d5",
+    "#6f83c6"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "9f9693939ed6dfe6",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "instrument-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 1523324,
+    "class": "Image",
+    "connected_at": "2019-02-11T16:11:32.357Z",
+    "created_at": "2017-12-21T01:34:36.857Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cockpit readout"
+  ],
+  "elements": [
+    "reticle",
+    "ladder",
+    "tape",
+    "readout",
+    "label",
+    "box",
+    "footage",
+    "compass"
+  ],
+  "screen": [
+    "photo-of-screen",
+    "glow"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "not-yet",
+    "expected": 25,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "The combiner (a rounded square ~750 x 650 px) fills the middle of the 1280 x 960 photo, seen at a slight angle; inside it the standard HUD layout: mode annunciators in a row at the top (12 px stroke capitals), the roll arc with ticks under them, speed and altitude readouts left and right at mid-height, the horizon line with heading numbers across the lower middle, ladder rungs above and below the flight-path marker at the centre, small readouts in the bottom quarter; the grey window frame, sky and the glass's bracket round it; a still",
+    "what": "A phone photograph through a business jet's HUD combiner glass in flight: green symbology (A/T SPD HDG AP ALT annunciators, a roll arc, a heading scale on the horizon line, pitch ladder rungs, the flight-path marker, GS245, boxed FL150, 15000 B) over blue sky and a green synthetic-vision terrain, the glass held by its bracket in the window frame",
+    "proposal": null
+  }
+}

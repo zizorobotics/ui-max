@@ -1,0 +1,72 @@
+{
+  "id": "arena-29148398",
+  "source": "arena",
+  "kind": "gif",
+  "title": "https://www.instagram.com/p/C81JTSHSrJe/",
+  "description": "",
+  "author": "Sam Dal Monte",
+  "url": "https://www.are.na/block/29148398",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/29148398-https-www-instagram-com-p-c81jtshsrje",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 1080,
+  "height": 1080,
+  "orientation": "square",
+  "palette": [
+    "#000000",
+    "#343434"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "031b1303070f3f03",
+  "tags": [
+    "gif",
+    "square",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "design-spec",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 29148398,
+    "class": "Image",
+    "connected_at": "2024-12-03T18:44:46.979Z",
+    "created_at": "2024-06-30T13:41:31.906Z"
+  },
+  "section": "B",
+  "vibe": [
+    "spec sheet",
+    "flat editorial"
+  ],
+  "a_vibe": "flat editorial",
+  "elements": [
+    "grid",
+    "rule",
+    "table",
+    "list",
+    "label"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1080 square: one page (~655 × 930 px) centred, its 12-column hairline grid extended faintly off the page in both directions; text in a ~10 px serif hangs from grid lines (labels in the left columns, body from column 8 to the right margin), a contents table of numbered rows with hairline rules and page numbers flush right, the footer in ~10 px mono on four column starts at y ~972; the gif steps through pages, the grid holding still.",
+    "what": "A studio's fee-proposal template shown page by page with its layout grid exposed: white hairline columns and rows on black, a serif contents table, headed paragraphs and bullet lists, a mono running footer (STUDIO.JEF, PROJECT NO., PROJECT NAME, PAGE n).",
+    "proposal": "spec sheet: deadpan product-label typography, mono or bitmap caps on a character grid, pictograms, generous white"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "arena-10821046",
+  "source": "arena",
+  "kind": "embed",
+  "title": "Hawken - Closed beta gameplay footage",
+  "description": "Gameplay from the latest Hawken closed beta event. Read out impressions here: http://www.pcgamer.com/previews/hawken-closed-beta-video-and-impressions/",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10821046",
+  "source_url": "https://www.youtube.com/watch?v=Aq9yTfnpFSg&feature=emb_logo",
+  "provider": "YouTube",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10821046-hawken-closed-beta-gameplay-footage",
+  "file": null,
+  "preview": "preview.jpg",
+  "frames": null,
+  "width": 480,
+  "height": 360,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#948450",
+    "#3c3620",
+    "#cfb578",
+    "#ecda9d"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "3686e767073359cc",
+  "tags": [
+    "embed",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "preview-only",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10821046,
+    "class": "Media",
+    "connected_at": "2021-02-18T21:33:15.348Z",
+    "created_at": "2021-02-18T21:33:15.307Z"
+  },
+  "section": "B",
+  "vibe": [
+    "play hud",
+    "cockpit readout"
+  ],
+  "elements": [
+    "reticle",
+    "map",
+    "readout",
+    "gauge",
+    "label",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "jpeg",
+    "blur"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "not-yet",
+    "expected": 10,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 480 x 360 letterboxed thumbnail (picture band y 45-315): the cockpit frame wraps the picture (struts from the corners, the dashboard across the bottom third with three small screens at x 150-330), the reticle centred (240, 185) between two tall brackets (x 175 and 300), the radar disc top right (390-465 x 60-115), three score tiles bottom left (10-135 x 270-300); HUD text at 4-8 px at this size; a still of a video.",
+    "what": "A YouTube preview of Hawken gameplay: the view from a mech cockpit (canopy struts and a dashboard of small glowing screens) over a sandy ruined city, with a cyan circular reticle and side brackets in the centre, a round radar top right and score panels bottom left.",
+    "proposal": "game hud"
+  }
+}

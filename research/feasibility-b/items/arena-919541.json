@@ -1,0 +1,33 @@
+{
+  "id": "arena-919541",
+  "section": "B",
+  "bot": 9,
+  "channel": "sci-fi-hud",
+  "family": "off-target",
+  "family_new": null,
+  "vibe": ["cockpit readout"],
+  "vibe_new": null,
+  "a_vibe": null,
+  "kind": "image",
+  "what": "A photograph of an 80s concept car's interior: steering wheel with a pad of coloured round buttons, a vacuum-fluorescent instrument cluster (fanned green bar scales, segment digits, warning icons), a Sony radio panel, brown leather",
+  "layout": "The wheel rim fills the 1024 x 768 frame's centre-left; the instrument cluster is a 330 x 130 px black window above the hub (x 220-630, y 145-280) with two fans of green bar lines converging on a pink car icon, 7-segment readouts in cyan along the top, columns of coloured icon squares at both ends; button pods left and right of the wheel; the windscreen shows a street at the top; a still.",
+  "elements": ["readout", "gauge", "icon", "bar", "footage"],
+  "screen": ["photo-of-screen", "lcd"],
+  "people": false,
+  "process": "A studio photograph of a car interior whose dashboard is a backlit vacuum-fluorescent display.",
+  "systems": ["image (a stand-in photograph)", "strokes (the fanned bar scales)", "glyphs (7-segment stand-in)", "shape (icon squares)"],
+  "start_from": [],
+  "level": "foundation",
+  "verdict": "not-yet",
+  "expected_score": 15,
+  "confidence": "high",
+  "missing": [
+    { "need": "the photographed car interior (85 % of the frame)", "tag": "photo-content", "kind": "content", "smallest_addition": "none: a stand-in photograph only", "points": 50 },
+    { "need": "7-segment digits and VFD bar scales", "tag": "segment-display", "kind": "engine", "smallest_addition": "a segment-digit face (7- and 14-segment) for glyphs, lit and unlit segments", "points": 4 }
+  ],
+  "blocker": "a photograph of a car",
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": false,
+  "notes": "A photograph, so off-target. The cluster alone (crop x 220-630, y 145-280) is a fine VFD reference: fanned bar scales, segment digits, icon columns."
+}

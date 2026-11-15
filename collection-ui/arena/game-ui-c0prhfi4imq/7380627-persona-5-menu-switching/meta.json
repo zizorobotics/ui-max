@@ -1,0 +1,77 @@
+{
+  "id": "arena-7380627",
+  "source": "arena",
+  "kind": "gif",
+  "title": "Persona 5: Menu switching",
+  "description": "Snappy change of stacks of information using an ambiguous but confident X-Pos twitch movement",
+  "author": "J T",
+  "url": "https://www.are.na/block/7380627",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/7380627-persona-5-menu-switching",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 960,
+  "height": 540,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#dad9d9",
+    "#807676",
+    "#a93d2d",
+    "#403f3f"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "9ea3acbc3c331e2c",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "people"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 7380627,
+    "class": "Image",
+    "connected_at": "2021-02-09T21:56:33.296Z",
+    "created_at": "2020-05-22T03:32:42.293Z"
+  },
+  "section": "B",
+  "vibe": [
+    "ransom pop",
+    "menu grid"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "card",
+    "label",
+    "diagonal",
+    "portrait",
+    "footage",
+    "box"
+  ],
+  "screen": [
+    "clean-render",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "partly",
+    "expected": 40,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Three diagonal planes split the frame (a black wedge with the drawn protagonist and a star-burst field top left, a light grey slab crossing from bottom left to top right, the red-tinted blurred street on the right); a column of nine grey italic names (~18 px) steps left down the slab's edge with the chosen name in white on a white triangular pointer; five equipment slots stack on the right of centre, each a slightly turned white header strip (condensed bold caps ~20 px with a star) over a black value row (white sans ~18 px), the last slot red with a cyan offset edge; jagged COMMAND lettering and a help line bottom left, button prompts bottom right; switching members moves the pointer and swaps the values with a short flash.",
+    "what": "Persona 5's equipment menu switching between party members (960 x 540, 116 frames at 25 fps): a grey italic name list with a white pointer, five slanted equipment slots (white header strip, black value row, the last one red), the drawn protagonist cropped top left over a red-tinted street.",
+    "proposal": "ransom pop: loud red, black and white; ransom-note words of mixed faces each letter in its own box and turn, jagged slanted panels, halftone dots, drawn character art, every change animated (Persona 5)"
+  }
+}

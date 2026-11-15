@@ -1,0 +1,33 @@
+{
+  "id": "arena-1104661",
+  "section": "B",
+  "bot": 9,
+  "channel": "sci-fi-hud",
+  "family": "a-like",
+  "family_new": null,
+  "vibe": ["hologram glow"],
+  "vibe_new": null,
+  "a_vibe": "scan & relief",
+  "kind": "gif",
+  "what": "An abstract relief of crumpled cells, rim-lit in blue, amber and red on near-black, turning slowly; no interface",
+  "layout": "An all-over field on a 500 x 500 square: cells 40-120 px across with raised, creased ridges, lit by a cool blue light from one side and warm amber and red from the other, deep shadows between; no focal point, no margin; the field rotates over 24 frames of 40 ms.",
+  "elements": [],
+  "screen": ["clean-render", "glow", "grain"],
+  "people": false,
+  "process": "A height field of cells and creases (cellular noise, domain-warped) lit by two coloured raking lights, turned in place.",
+  "systems": ["shader (worley2 cells, warped, as height into a layer)", "post: relief with two lamps (or two relief passes added), grade, silver"],
+  "start_from": ["crater-net", "lace-relief"],
+  "level": "inline",
+  "verdict": "partly",
+  "expected_score": 42,
+  "confidence": "low",
+  "missing": [
+    { "need": "two coloured lamps on one relief", "tag": "relief-lamps", "kind": "engine", "smallest_addition": "relief with a list of lamps (azimuth, elevation, colour)", "points": 6 },
+    { "need": "this particular field of cells", "tag": "texture-kind", "kind": "content", "smallest_addition": "none: the kind of texture, not the picture", "points": 20 }
+  ],
+  "blocker": "the gif's own field is a texture: a rebuild makes the kind, not the picture",
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": true,
+  "notes": "Only one frame sampled; the trace says 'rotate' (24 frames at 40 ms, full palette, grain 0.023). Not an interface: a-like, between scan & relief and colour bloom."
+}

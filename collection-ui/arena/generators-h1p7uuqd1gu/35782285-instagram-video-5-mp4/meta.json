@@ -1,0 +1,81 @@
+{
+  "id": "arena-35782285",
+  "source": "arena",
+  "kind": "video",
+  "title": "instagram-video-5-.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/35782285",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/35782285-instagram-video-5-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 720,
+  "height": 720,
+  "orientation": "square",
+  "palette": [
+    "#fe0000",
+    "#2600bd",
+    "#47121f",
+    "#560294",
+    "#b90440"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "929b8b9b9b8eeb62",
+  "tags": [
+    "video",
+    "square",
+    "high-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 35782285,
+    "class": "Attachment",
+    "connected_at": "2025-04-05T14:31:30.738Z",
+    "created_at": "2025-04-05T14:31:30.705Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "type tool",
+  "elements": [
+    "canvas",
+    "slider",
+    "readout",
+    "label",
+    "menu",
+    "swatch",
+    "checkbox",
+    "textarea",
+    "colour-picker",
+    "cursor",
+    "window"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 42,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "a 720 square: the canvas fills the frame; a 135 px dark-maroon control column is docked top right (x 578–712) with ~35 rows of 16 px each (9–10 px sans labels left, a blue slider bar with a darker track in the middle, a right-aligned value), folder headers with disclosure triangles, a textarea, a dropdown, checkboxes and a colour picker; a 9 px header line ('TOOLS — DIA' left, 'Mapping' centred in teal) and a 7 px copyright line bottom left; the panel closes to an 'Open Controls' tab while the canvas keeps flying",
+    "what": "DIA Studio's 'TOOLS — DIA / Mapping' web tool: blue multiline type ('DIA TOOLS 2024') projected from one camera onto a 10 x 10 field of cubes and seen from another, on flat red, beside a dark lil-gui control panel",
+    "proposal": "type tool"
+  }
+}

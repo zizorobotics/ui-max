@@ -1,0 +1,78 @@
+{
+  "id": "arena-9602123",
+  "source": "arena",
+  "kind": "gif",
+  "title": "Superposition",
+  "description": "By [Superposition Studio](https://superposition.cc/project/design-nonfiction)",
+  "author": "~ yana",
+  "url": "https://www.are.na/block/9602123",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "tools-for-generative-design"
+  ],
+  "dir": "collection-ui/arena/tools-for-generative-design/9602123-superposition",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 720,
+  "height": 720,
+  "orientation": "square",
+  "palette": [
+    "#000000",
+    "#cf70cf",
+    "#373539",
+    "#748fb2",
+    "#c19fc7"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "e6c69995c3c6e6f6",
+  "tags": [
+    "gif",
+    "square",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 9602123,
+    "class": "Image",
+    "connected_at": "2020-11-22T05:20:40.770Z",
+    "created_at": "2020-11-22T05:20:40.754Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "elements": [
+    "canvas",
+    "slider",
+    "label",
+    "menu",
+    "swatch",
+    "checkbox",
+    "readout",
+    "window",
+    "title-bar",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "partly",
+    "expected": 40,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "720 x 720: a macOS window (x 30-690, y 28-690) with traffic lights and a centred 'FPS: 14.2' title; a dark control column at the left (x 35-162) of ~45 rows of 12 px: folder headers (Blocks, Model, Navigation, Pan, Shading, Color, Post-processing, Animation) with a '-' at the right, rows of a 7 px mono label over a grey slider fill and a right-aligned value, checkboxes, colour rows filled with their colour, an HSV wheel with a value strip (y 425-530); the canvas on black to the right shows a cube volume seen corner-on (a hexagon silhouette, x 180-680) of 4 px blocks of thresholded fractal noise, shaded by depth and mapped through colours A-D (pink and violet, later cyan, white and salmon), black holes where the threshold cuts; the cube turns and recolours over 181 frames at 30 ms",
+    "what": "a recording of the 'Superposition' noise-model tool in a macOS window: a dat.GUI-style column of folders, sliders and a colour wheel beside a turning hexagonal cube of blocky noise, coloured by a four-colour gradient that shifts as the user picks colours",
+    "proposal": null
+  }
+}

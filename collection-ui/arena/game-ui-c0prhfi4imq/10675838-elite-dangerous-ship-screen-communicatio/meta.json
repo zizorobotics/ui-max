@@ -1,0 +1,77 @@
+{
+  "id": "arena-10675838",
+  "source": "arena",
+  "kind": "image",
+  "title": "elite-dangerous-ship-screen-communications-and-navigation.jpg",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10675838",
+  "source_url": "https://interfaceingame.com/wp-content/uploads/elite-dangerous/elite-dangerous-ship-screen-communications-and-navigation.jpg",
+  "provider": "https://interfaceingame.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10675838-elite-dangerous-ship-screen-communicatio",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#290b0c",
+    "#552d21",
+    "#a98371"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "007e7e1711053e1d",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10675838,
+    "class": "Image",
+    "connected_at": "2021-02-09T22:32:19.823Z",
+    "created_at": "2021-02-09T22:32:19.688Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid",
+    "hologram glow"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "table",
+    "label",
+    "readout",
+    "icon",
+    "button",
+    "rule",
+    "footage",
+    "starfield"
+  ],
+  "screen": [
+    "film-composite",
+    "glow"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "partly",
+    "expected": 40,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "One panel (~1080 x 650 px) on a holographic surface turned toward the viewer, so its rows rise slightly to the right and its far edge shrinks: a tab bar of four (NAVIGATION a filled amber tab), a route strip (SYSTEM block of three lines, NEXT JUMP / WAYPOINT, JUMPS / DESTINATION) under an orange rule, then a LOCATION / DISTANCE table of 12 visible rows (icon column, name left-aligned in caps, distance right-aligned) with alternate orange and violet row bands, the selected row white near the bottom, a scrollbar at the right, and a column of three square buttons with captions at the left; a second, smaller panel in stronger perspective at the right edge; a dark cockpit frame and a pipe across the bottom, stars above; a squared sans throughout; a still.",
+    "what": "Elite Dangerous' left cockpit panel, Navigation tab (1920 x 1080): a holographic orange list of star systems with distances, alternate rows tinted orange and violet, a white selected row, tabs and route info on top and map buttons at the side, seen in perspective from the pilot's seat over stars and the dark cockpit frame.",
+    "proposal": null
+  }
+}

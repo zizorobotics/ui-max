@@ -1,0 +1,79 @@
+{
+  "id": "arena-4288004",
+  "source": "arena",
+  "kind": "image",
+  "title": "hunterkiller_warroom_territorystudio_04.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4288004",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4288004-hunterkiller-warroom-territorystudio-04",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1600,
+  "height": 900,
+  "orientation": "landscape",
+  "palette": [
+    "#1d1d1b",
+    "#496b7c",
+    "#849aa2"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "bab9bd353637363d",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4288004,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:51:40.597Z",
+    "created_at": "2019-05-16T19:51:40.588Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cockpit readout",
+    "war room"
+  ],
+  "elements": [
+    "footage",
+    "tape",
+    "ladder",
+    "readout",
+    "label",
+    "reticle",
+    "compass",
+    "thumbnail",
+    "wireframe",
+    "box",
+    "rule",
+    "timestamp"
+  ],
+  "screen": [
+    "film-composite",
+    "grain"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "1600 x 900 on #222: the feed as a rounded-corner rect (x 313-1113, y 60-850) with the heading tape across its top (8 ticks, the box at 728, 90), the altitude tape down its left (x 465, y 320-600, 9 ticks, the box at 1017), readouts in a 16 px wide-spaced mono at fixed places, three rows of paired labels with arrows bottom centre; left column: title block (8 px over 14 px khaki), an 80 x 240 px plan drawing on light grey, small tables, a 70 px reticle, thumbnails; right column: a 200 x 200 px thermal frame with a yellow box, tiny text, a 200 x 145 px aerial photo; static.",
+    "what": "The Pentagon's drone FEED PR/42422 from Hunter Killer: grainy blue-grey camera video of the drone's own pod and strut over water, under white HUD symbology (a heading tape with a boxed 152, an altitude tape with a boxed 1017, 019 LVL, MAX ARC, AUX STL, CRFT B, coordinates N21 12 33 E11 32 33, LF DP 120 / CC MT / SW JD with arrows), framed by the war-room chrome: an aircraft plan drawing, a small reticle, thumbnails, a grey thermal frame of an aircraft's shadow with a target box and an aerial photo",
+    "proposal": null
+  }
+}

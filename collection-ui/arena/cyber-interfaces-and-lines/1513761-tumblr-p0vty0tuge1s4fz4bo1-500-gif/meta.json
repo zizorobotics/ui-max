@@ -1,0 +1,69 @@
+{
+  "id": "arena-1513761",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_p0vty0tugE1s4fz4bo1_500.gif",
+  "description": "",
+  "author": "Stephane Elbaz",
+  "url": "https://www.are.na/block/1513761",
+  "source_url": "http://30000fps.com/",
+  "provider": "http://78.media.tumblr.com",
+  "channels": [
+    "cyber-interfaces-and-lines"
+  ],
+  "dir": "collection-ui/arena/cyber-interfaces-and-lines/1513761-tumblr-p0vty0tuge1s4fz4bo1-500-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 500,
+  "height": 500,
+  "orientation": "square",
+  "palette": [
+    "#020404",
+    "#47bdbb",
+    "#164d4c"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "410143451f5f5fa4",
+  "tags": [
+    "gif",
+    "square",
+    "muted-chroma",
+    "dark",
+    "a-like"
+  ],
+  "family": "a-like",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 1513761,
+    "class": "Image",
+    "connected_at": "2024-03-31T14:28:26.404Z",
+    "created_at": "2017-12-17T15:12:45.388Z"
+  },
+  "section": "B",
+  "vibe": [
+    "signal & glitch"
+  ],
+  "a_vibe": "signal & glitch",
+  "elements": [
+    "grid",
+    "label"
+  ],
+  "screen": [
+    "bitmap",
+    "glow"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "close",
+    "expected": 65,
+    "confidence": "medium",
+    "level": "mix",
+    "layout": "On a 500 x 500 square: a lattice of dash cells about 4 x 5 px inside a margin (x 35-465, y 40-465); four bands 50-90 px tall stacked with dark gaps, lit cells solid inside each band and thinning into wavy threads of dashes at the band edges; two tiny marks in the bottom corners; the lit regions slide and the frayed edges reshape over 90 frames of 30 ms; a soft bloom over everything.",
+    "what": "A glowing cyan text-mode texture: four horizontal bands built of tiny dash cells on a fixed grid, their edges fraying into threads and drifting, on black; no interface",
+    "proposal": null
+  }
+}

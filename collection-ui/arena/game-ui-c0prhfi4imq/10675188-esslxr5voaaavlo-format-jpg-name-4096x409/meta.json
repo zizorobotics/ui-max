@@ -1,0 +1,78 @@
+{
+  "id": "arena-10675188",
+  "source": "arena",
+  "kind": "image",
+  "title": "esslxr5voaaavlo?format=jpg-name=4096x4096",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10675188",
+  "source_url": "https://pbs.twimg.com/media/EsSLxR5VoAAavlo?format=jpg&name=4096x4096",
+  "provider": "https://pbs.twimg.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10675188-esslxr5voaaavlo-format-jpg-name-4096x409",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 3840,
+  "height": 2160,
+  "orientation": "landscape",
+  "palette": [
+    "#728da7",
+    "#674c3f",
+    "#3e4348",
+    "#90684e",
+    "#2f2928"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "41494c4c0839d4c5",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10675188,
+    "class": "Image",
+    "connected_at": "2021-02-09T22:00:30.772Z",
+    "created_at": "2021-02-09T22:00:30.754Z"
+  },
+  "section": "B",
+  "vibe": [
+    "play hud",
+    "menu grid"
+  ],
+  "elements": [
+    "bar",
+    "readout",
+    "timestamp",
+    "label",
+    "icon",
+    "gauge",
+    "compass",
+    "portrait",
+    "footage",
+    "diagonal"
+  ],
+  "screen": [
+    "clean-render",
+    "glow"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "not-yet",
+    "expected": 28,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 3D third-person scene fills the frame (horizon at ~35 %, totems left of centre, the shark centre-low); HUD in a safe area ~60 px in: a symmetric top-centre cluster (ROUND 2/5 on a slanted cream tag, a pendant badge with the level number, the 12:34 timer tag) framed by scribbled hatch strokes, a ~230 px circular LEVEL UP! emblem (Greek-key border, centre icon, ribbon, number disc) just above centre, a diamond portrait badge with x5 and a red HEALTH bar bottom left, a 31/150 counter and three diamond ability buttons bottom right, a projected compass ring on the ground at bottom centre; rounded sans 30-50 px in cream and dark brown; a still.",
+    "what": "A gameplay screenshot (3840 x 2160) of a cartoon shark in a sunlit desert arena of carved totems, under a cream-and-orange HUD: a round counter and timer at top centre, a LEVEL UP! emblem in the middle, the shark's portrait and health bar bottom left, counters and ability diamonds bottom right, a compass disc on the ground.",
+    "proposal": "play hud: corner-anchored overlays over a live 3D scene (health and resource bars, minimap, objective line, waypoint markers, a target reticle); the scene under it is content"
+  }
+}

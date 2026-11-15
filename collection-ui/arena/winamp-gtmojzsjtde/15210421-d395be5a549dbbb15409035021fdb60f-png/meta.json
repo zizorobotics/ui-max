@@ -1,0 +1,81 @@
+{
+  "id": "arena-15210421",
+  "source": "arena",
+  "kind": "image",
+  "title": "d395be5a549dbbb15409035021fdb60f.png",
+  "description": "",
+  "author": "splitends 8707",
+  "url": "https://www.are.na/block/15210421",
+  "source_url": "https://mirror.webampskins.org/screenshots/d395be5a549dbbb15409035021fdb60f.png",
+  "provider": "https://mirror.webampskins.org",
+  "channels": [
+    "winamp-gtmojzsjtde"
+  ],
+  "dir": "collection-ui/arena/winamp-gtmojzsjtde/15210421-d395be5a549dbbb15409035021fdb60f-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 275,
+  "height": 348,
+  "orientation": "portrait",
+  "palette": [
+    "#e89aa7",
+    "#dd566c",
+    "#885d52",
+    "#e8bec7",
+    "#4d1706"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "2363e1300d46829c",
+  "tags": [
+    "image",
+    "portrait",
+    "muted-chroma",
+    "light"
+  ],
+  "family": "device-skin",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 15210421,
+    "class": "Image",
+    "connected_at": "2022-02-17T07:34:37.398Z",
+    "created_at": "2022-02-17T07:34:37.368Z"
+  },
+  "section": "B",
+  "vibe": [
+    "skin bitmap"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "readout",
+    "label",
+    "spectrum",
+    "slider",
+    "bar",
+    "button",
+    "icon",
+    "list",
+    "table",
+    "scrollbar",
+    "eq-curve",
+    "skin-art"
+  ],
+  "screen": [
+    "bitmap",
+    "none"
+  ],
+  "judge": {
+    "bot": 8,
+    "verdict": "partly",
+    "expected": 38,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Winamp 2's fixed skin grid at 1 : 1, three 275 x 116 windows stacked: main ('MADE BY YARIMU' small caps in the 14 px bar; white 9 x 13 digits at 48,26 with a vertical OAIDV strip and a visualiser; white marquee at 111,27; kbps/kHz; a pink seek thumb; transport row at y 88 as small white glyphs; the kitten's face centred at about (160, 70)), equalizer (ON/AUTO left and PRESETS right at y 18, a pink curve, a +20db/+0db/-20db scale, eleven white-outlined rounded 14 x 63 columns with pale pink fills, PREAMP and frequency labels), playlist (four 13 px rows of ~9 px Arial in white on #df556d with a #fcd6ee selection, times right over 243 x 58; outlined keys with two-line words Add File, Crop, Sel All, Misc Opts, Load List and a pink time well); static",
+    "what": "'MADE BY YARIMU' Winamp skin: a photograph of a white kitten with blue eyes, tinted rose, fills the main window and the equalizer's ground, under white outlined controls, white digits, rounded white EQ columns with pale pink fills on a +20db/+0db/-20db scale, and a coral playlist in white with a pale pink selection",
+    "proposal": null
+  }
+}

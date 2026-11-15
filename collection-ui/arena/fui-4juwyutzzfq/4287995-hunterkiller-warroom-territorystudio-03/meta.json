@@ -1,0 +1,78 @@
+{
+  "id": "arena-4287995",
+  "source": "arena",
+  "kind": "image",
+  "title": "hunterkiller_warroom_territorystudio_03.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287995",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287995-hunterkiller-warroom-territorystudio-03",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1600,
+  "height": 905,
+  "orientation": "landscape",
+  "palette": [
+    "#1d1d1b",
+    "#404039",
+    "#59584f"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "e1190d9d161a2ed8",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287995,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:51:35.777Z",
+    "created_at": "2019-05-16T19:51:35.750Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room"
+  ],
+  "elements": [
+    "map",
+    "footage",
+    "grid",
+    "graticule",
+    "reticle",
+    "icon",
+    "list",
+    "table",
+    "label",
+    "readout",
+    "menu",
+    "box",
+    "rule"
+  ],
+  "screen": [
+    "clean-render",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "partly",
+    "expected": 33,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "1600 x 905 on #222: tabs along the top, a left rail with tags and readouts, the map viewport (x 115-1210, y 108-745) with a 75 px grid and edge numbers, a 145 px target box with a 95 px ring at upper left of the map, nine ship symbols on the coast, a coordinate block and a 2 x 4 button grid under the map; right column (x 1315-1560): an 8 px khaki title, ten legend rows (symbol + 5 px caps), a deployments block with a 16 px 00 count, a 23-row list with one highlighted row group; round buttons on the far right; type 5-16 px plain sans; static.",
+    "what": "The Pentagon war room's Barents Sea screen from Hunter Killer: a gridded map of northern Norway and the Kola peninsula in khaki satellite imagery on dark sea, ship symbols (yellow, white and red arrowheads), a target ring in a box, a LOCATION BARENTS SEA 010116 header with a small file table, a WARSHIP - TYPE legend of ten symbols, a RECENT DEPLOYMENTS table and a long list of BARENTS SEA rows, on dark grey",
+    "proposal": null
+  }
+}

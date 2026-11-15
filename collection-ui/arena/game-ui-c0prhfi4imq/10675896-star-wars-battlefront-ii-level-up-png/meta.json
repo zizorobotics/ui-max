@@ -1,0 +1,79 @@
+{
+  "id": "arena-10675896",
+  "source": "arena",
+  "kind": "image",
+  "title": "star-wars-battlefront-ii-level-up.png",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10675896",
+  "source_url": "https://interfaceingame.com/wp-content/uploads/star-wars-battlefront-ii/star-wars-battlefront-ii-level-up.png",
+  "provider": "https://interfaceingame.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10675896-star-wars-battlefront-ii-level-up-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#060106",
+    "#2f080d",
+    "#6e484c",
+    "#402736",
+    "#5a1514"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "0f2b2b2b0b0b434b",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "people"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10675896,
+    "class": "Image",
+    "connected_at": "2021-02-09T22:35:44.023Z",
+    "created_at": "2021-02-09T22:35:44.005Z"
+  },
+  "section": "B",
+  "vibe": [
+    "play hud",
+    "menu grid"
+  ],
+  "elements": [
+    "bar",
+    "readout",
+    "label",
+    "map",
+    "compass",
+    "icon",
+    "list",
+    "reticle",
+    "alert",
+    "footage"
+  ],
+  "screen": [
+    "clean-render",
+    "glow"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "not-yet",
+    "expected": 28,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "The 3D scene fills the frame (the trooper lower left of centre, the corridor's vanishing point at centre); HUD in a safe area: a top-centre cluster (two bars with percentages and faction icons, a row of five hexagon letters ~45 px, red or blue, the objective line in condensed caps); a centred level-up badge (HEAVY, a ~110 px blue neon hexagon with 30, LEVEL UP); a right-aligned kill feed of six lines in blue and red names; waypoint hexagons pinned in the world; a ~200 px octagonal minimap with compass letters and markers bottom left beside four squad names with icons; a score caption, a health bar and the battle-points counter bottom centre; four ability hexagons in a cluster bottom right; condensed caps 16-45 px; a still.",
+    "what": "A Star Wars Battlefront II gameplay frame (1920 x 1080): a stormtrooper seen from behind in a red-lit corridor with a wet, sparking floor, under the HUD: team progress bars and five lettered command-post hexagons on top, a glowing blue LEVEL UP 30 hexagon in the middle, a kill feed top right, an octagonal minimap and squad list bottom left, battle points and ability hexagons at the bottom.",
+    "proposal": "play hud: corner-anchored overlays over a live 3D scene (health and resource bars, minimap, objective line, waypoint markers, a target reticle); the scene under it is content"
+  }
+}

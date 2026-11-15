@@ -1,0 +1,33 @@
+{
+  "id": "arena-10515761",
+  "section": "B",
+  "bot": 10,
+  "channel": "anime-interfaces-qnbnimspwp4",
+  "family": "anime-screen",
+  "family_new": null,
+  "vibe": ["drawn console"],
+  "vibe_new": null,
+  "a_vibe": null,
+  "kind": "image",
+  "what": "an anime alert frame: a single orange-red bar reading SIMULATION TERMINATED, with 'Forcibly terminated this program' in tiny type, centred on a near-black field of fine noise",
+  "layout": "1280 x 720, everything centred: one orange-red box (x 432-847, y 336-383, ~415 x 47) on a near-black field; 'SIMULATION TERMINATED' in black bold grotesk caps (cap ~17 px) centred on the box's upper two thirds, 'Forcibly terminated this program' in ~6 px dark type centred under it; the field carries sparse white specks and a faint fine noise, slightly darker toward the corners",
+  "elements": ["alert", "label", "box"],
+  "screen": ["film-composite", "grain"],
+  "people": false,
+  "process": "a flat graphic plate composited over a black frame and given the film's grain and dust, as an anime's digital compositing does",
+  "systems": ["shape (the bar)", "glyphs (Arial Bold caps on the measured box, the small line in Arial, gamma srgb)", "effect/scan-grain or silver mono (the noise) with a sparse speck layer (scatter or a hashed shader)", "lens vignette light"],
+  "start_from": ["kunst-tunnels", "talk-normal"],
+  "level": "values",
+  "verdict": "now",
+  "expected_score": 82,
+  "confidence": "high",
+  "missing": [
+    { "need": "the grotesk of the caps (Helvetica-like)", "tag": "typeface-missing", "kind": "content",
+      "smallest_addition": "Arial Bold fitted per word by box (R and G differ slightly)", "points": 3 }
+  ],
+  "blocker": null,
+  "calibration_candidate": true,
+  "why": "the simplest bold alert plate: one box, one line of caps, measurable grain, no people; a floor for drawn console",
+  "used_trace": false,
+  "notes": "Measure the grain before choosing a pass: sparse bright specks plus a fine even noise, not film silver clumps. The bar's orange is saturated: read it off the PNG, not by eye."
+}

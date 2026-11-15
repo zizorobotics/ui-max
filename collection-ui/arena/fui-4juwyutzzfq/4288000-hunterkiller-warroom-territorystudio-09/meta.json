@@ -1,0 +1,78 @@
+{
+  "id": "arena-4288000",
+  "source": "arena",
+  "kind": "image",
+  "title": "hunterkiller_warroom_territorystudio_09.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4288000",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4288000-hunterkiller-warroom-territorystudio-09",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1600,
+  "height": 900,
+  "orientation": "landscape",
+  "palette": [
+    "#1d1d1b",
+    "#4f4f43",
+    "#79796f"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "c21e1f8ea989898f",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4288000,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:51:38.096Z",
+    "created_at": "2019-05-16T19:51:38.079Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room"
+  ],
+  "elements": [
+    "waveform",
+    "particles",
+    "table",
+    "list",
+    "label",
+    "readout",
+    "slider",
+    "gauge",
+    "footage",
+    "thumbnail",
+    "box",
+    "rule",
+    "menu"
+  ],
+  "screen": [
+    "clean-render",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "partly",
+    "expected": 42,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "1600 x 900 on #222 with generous margins: a title block top left (8 px caps over 16 px khaki caps), a 185 x 190 px outlined empty frame, a 22-row profile table below it; the centre column (x 355-1090): two waveform boxes (730 x 120 and 730 x 65), a SUBJECT RECOGNISED block (14 px caps name), two mirrored knob groups (2 x 5 knobs) around two fader strips, a 10-row table with a highlighted row; right column (x 1175-1520): a location table, a 345 x 295 px photograph with a khaki rule, a row of six thumbnails; document thumbnails low left; type 5-16 px plain sans; static.",
+    "what": "The Pentagon's POLYARNY COMMAND CENTER screen from Hunter Killer: an empty portrait frame over a profile table (ZAKARIN, PRESIDENT RUSSIAN FEDERATION), SNIPER LIVE FEED AUDIO as a sparkling point-cloud waveform in a khaki box over a grey ribbon waveform, SUBJECT RECOGNISED ZAKARIN with rows of knobs and two faders, a results table, a CURRENT LOCATION table, an aerial greyscale photograph of an island, document thumbnails and INTEL_PHOTOGRAPHY thumbs, on dark grey",
+    "proposal": null
+  }
+}

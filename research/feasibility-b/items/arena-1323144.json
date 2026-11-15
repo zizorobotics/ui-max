@@ -1,0 +1,32 @@
+{
+  "id": "arena-1323144",
+  "section": "B",
+  "bot": 9,
+  "channel": "sci-fi-hud",
+  "family": "a-like",
+  "family_new": null,
+  "vibe": ["plot & schematic"],
+  "vibe_new": null,
+  "a_vibe": "paper & ink",
+  "kind": "image",
+  "what": "Four hand-drawn white-on-black diagrams of the same six elements: two nested set (Venn) drawings labelled 1-6 and 123456, 12345, 3456, 345, and two lattice trees with small circle nodes beneath",
+  "layout": "A 545 x 479 sheet in a 2 x 2 arrangement: the set drawings fill the top half (left one x 15-265, right one x 290-525), the two trees the bottom half with their roots at y 305 and six leaves on a baseline at y 445; 8-12 px handwritten digits sit inside regions and at nodes; one even pen about 2 px wide, wobbly closed curves, no frame; a still.",
+  "elements": ["wireframe", "label", "rule"],
+  "screen": ["print", "none"],
+  "people": false,
+  "process": "A pen drawing of set diagrams and lattices by hand (white ink on black, or a dark drawing inverted), the digits written by the same hand.",
+  "systems": ["strokes (tools/trace.py centre lines of every curve and edge)", "strokes dots (the node circles)", "strokes text with a hand captured by tools/hand.py (the digits)", "paper (white ink on black: tone #111, ink #eee)"],
+  "start_from": ["taste-rings-hands", "hundred-patterns"],
+  "level": "values",
+  "verdict": "close",
+  "expected_score": 76,
+  "confidence": "medium",
+  "missing": [
+    { "need": "a hand that writes only digits, few instances each", "tag": "tiny-writing", "kind": "content", "smallest_addition": "capture the digits with hand.py; the base style fills the rest", "points": 4 }
+  ],
+  "blocker": null,
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": false,
+  "notes": "No interface: a Section A paper & ink piece (taste-rings-hands is the template: trace, capture the hand, write). Trace the inverted picture; the overlapping curves of the top-left drawing cross a lot, so check the traced web is curves, not cells."
+}

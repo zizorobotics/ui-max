@@ -1,0 +1,76 @@
+{
+  "id": "arena-740393",
+  "source": "arena",
+  "kind": "gif",
+  "title": "enders_game_messHall_scoreboard_02_gfx_jayse_hansen.gif",
+  "description": "",
+  "author": "Figs Lab",
+  "url": "https://www.are.na/block/740393",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "sci-fi-hud"
+  ],
+  "dir": "collection-ui/arena/sci-fi-hud/740393-enders-game-messhall-scoreboard-02-gfx-j",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 840,
+  "height": 394,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#262424",
+    "#454444"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "d9d7b767f5f5b551",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 740393,
+    "class": "Image",
+    "connected_at": "2018-01-18T18:28:35.269Z",
+    "created_at": "2016-10-18T15:01:21.659Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid"
+  ],
+  "elements": [
+    "table",
+    "list",
+    "readout",
+    "label",
+    "icon",
+    "bar",
+    "gauge",
+    "box",
+    "rule",
+    "title-bar"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Three identical rows (each about 800 x 100 px) stacked with 12 px gaps under a 24 px presentation title bar in an 840 x 394 frame; per row, left to right: a bevelled rank tab with a 60 px thin ordinal and superscript, an 80 px ringed emblem, a 30 px light-sans name above five boxed two-digit stats with 4 px labels and medal icons, a node line chart, a radar chart with five 4 px labels and an orange arc, three stacked figures with 4 px captions, and three labelled bar rows with orange and grey markers; strict column alignment across rows; the panels slide in and every element builds on over the gif.",
+    "what": "Ender's Game mess-hall scoreboard (OddLot): three ranked team rows, each with a big ordinal, a ringed animal emblem, the team name, boxed stat numbers, a node line chart, an orange radar chart, efficiency figures and team-comparison bars; it builds on from black",
+    "proposal": null
+  }
+}

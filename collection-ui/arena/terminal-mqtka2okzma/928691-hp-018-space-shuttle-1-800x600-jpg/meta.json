@@ -1,0 +1,71 @@
+{
+  "id": "arena-928691",
+  "source": "arena",
+  "kind": "image",
+  "title": "hp-018_Space_Shuttle-1-800x600.jpg",
+  "description": "",
+  "author": "mega 3000",
+  "url": "https://www.are.na/block/928691",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/928691-hp-018-space-shuttle-1-800x600-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "palette": [
+    "#030102",
+    "#50666f",
+    "#9aad79",
+    "#bc2e35",
+    "#213040"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "2030980e27231914",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "cyber-wire",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 928691,
+    "class": "Image",
+    "connected_at": "2024-12-04T21:56:19.219Z",
+    "created_at": "2017-03-16T21:30:52.049Z"
+  },
+  "section": "B",
+  "vibe": [
+    "wireframe cyber"
+  ],
+  "elements": [
+    "wireframe",
+    "label",
+    "grid"
+  ],
+  "screen": [
+    "crt",
+    "photo-of-screen",
+    "glow"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "partly",
+    "expected": 40,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "The shuttle fills the upper two thirds diagonally (nose bottom-right at ~680, 450; tail top-left at ~200, 70), the wireframe and shaded halves meeting on a vertical cut at x ~410; the Earth's limb a blue arc low right; a row of soft-key labels in ~11 px bitmap caps on one baseline at y ~520 (NEXT green, FAST/SLOW PLOT two-line, LABEL, TEMPS., DUMP, RETURN in red at the right edge); static.",
+    "what": "A photographed HP graphics demo: the Space Shuttle half as a yellow-green structural wireframe with magenta engines, half as a dithered false-colour shaded solid (red, yellow, violet), over a blue Earth limb and stars, with seven soft-key labels.",
+    "proposal": null
+  }
+}

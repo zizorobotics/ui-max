@@ -1,0 +1,76 @@
+{
+  "id": "arena-4287925",
+  "source": "arena",
+  "kind": "image",
+  "title": "films_avengers_cho_m_005.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287925",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287925-films-avengers-cho-m-005-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1200,
+  "height": 675,
+  "orientation": "landscape",
+  "palette": [
+    "#03042e",
+    "#15234e",
+    "#514796",
+    "#7f70c4",
+    "#3d2e77"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "2b510e071f0f4701",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287925,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:44:39.488Z",
+    "created_at": "2019-05-16T19:44:39.467Z"
+  },
+  "section": "B",
+  "vibe": [
+    "hologram glow"
+  ],
+  "elements": [
+    "hologram",
+    "particles",
+    "label",
+    "readout",
+    "box",
+    "icon",
+    "reticle",
+    "rule"
+  ],
+  "screen": [
+    "clean-render",
+    "glow"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "partly",
+    "expected": 56,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "The mass centred (x 290-940, y 150-520), wider than tall, its cells 20-60 px and larger toward the centre as on a curved sheet; faint rings and a blue tag bar over it; panels hug the four corners with 9-12 px titles and 5 px rows, round buttons (G7/3, NTC / 27), two counters top right (176 / 090 in magenta and blue); long hairlines; static frame.",
+    "what": "Dr Cho's skin-tissue screen from Avengers: Age of Ultron: a wide barrel-shaped mass of particles whose density draws cell walls (a Voronoi web) in violet, white and magenta, with fibres frayed at its edges, inside the same translucent navy label panels (TS_029.23, SKIN_TISSUE_RESAMPLING, SKIN_MESH_SAMPLING)",
+    "proposal": null
+  }
+}

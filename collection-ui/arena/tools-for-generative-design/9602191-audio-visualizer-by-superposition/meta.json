@@ -1,0 +1,72 @@
+{
+  "id": "arena-9602191",
+  "source": "arena",
+  "kind": "gif",
+  "title": "Audio Visualizer by Superposition",
+  "description": "",
+  "author": "~ yana",
+  "url": "https://www.are.na/block/9602191",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "tools-for-generative-design"
+  ],
+  "dir": "collection-ui/arena/tools-for-generative-design/9602191-audio-visualizer-by-superposition",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 720,
+  "height": 720,
+  "orientation": "square",
+  "palette": [
+    "#cc97da",
+    "#444288",
+    "#847bd0",
+    "#21214e",
+    "#aaa5ca"
+  ],
+  "chroma": "high-chroma",
+  "tone": "light",
+  "hash": "899494948a8b919c",
+  "tags": [
+    "gif",
+    "square",
+    "high-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 9602191,
+    "class": "Image",
+    "connected_at": "2020-11-22T05:31:26.762Z",
+    "created_at": "2020-11-22T05:31:26.753Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "elements": [
+    "canvas",
+    "slider",
+    "label",
+    "readout"
+  ],
+  "screen": [
+    "clean-render",
+    "web"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "partly",
+    "expected": 52,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "720 x 720, the field full-bleed: soft embossed lobes and drips in a four-colour palette, running downward; a translucent dark column at the left (x 0-198) holds fifteen rows on a ~51 px pitch, each a slider bar (x 7-188, 10 px tall: a light-grey fill over a near-black track) above a 9 px white mono label with its value ('feedRate: 0.0118', 'c1r: 1.0', 'c1g: 0.4167' ... 'distance: 0.9444'); the lobes flow and swell between frames while the sliders hold",
+    "what": "a recording of Superposition's audio visualizer: a reaction-diffusion field of glossy dripping lobes in pink, lavender, blue and lime, with a translucent column of fifteen labelled sliders (feedRate, c1r ... c4b, distance) at the left",
+    "proposal": null
+  }
+}

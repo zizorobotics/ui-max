@@ -1,0 +1,77 @@
+{
+  "id": "arena-10818715",
+  "source": "arena",
+  "kind": "image",
+  "title": "d7l4f7lxkaechl9?format=jpg-name=large",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10818715",
+  "source_url": "https://pbs.twimg.com/media/D7l4f7LXkAEcHL9?format=jpg&name=large",
+  "provider": "https://pbs.twimg.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10818715-d7l4f7lxkaechl9-format-jpg-name-large",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#460e0b",
+    "#6e3f39"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "17154d0dabdb3b0f",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10818715,
+    "class": "Image",
+    "connected_at": "2021-02-18T19:20:52.047Z",
+    "created_at": "2021-02-18T19:20:52.031Z"
+  },
+  "section": "B",
+  "vibe": [
+    "station terminal"
+  ],
+  "elements": [
+    "map",
+    "wireframe",
+    "reticle",
+    "list",
+    "icon",
+    "label",
+    "logo",
+    "thumbnail",
+    "box",
+    "grid",
+    "footage"
+  ],
+  "screen": [
+    "crt",
+    "glow",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "partly",
+    "expected": 45,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "Letterboxed 1920 x 1080 (band y 100-980): the tab bar at y 130 (RELOCATION MAP active), the wireframe module filling the left two thirds diagonally (0-1370 x 150-980) over a ~25 px grid, waypoints as 40 px double rings with label tags placed on a right-angled route (x 483-915, y 250-745), two action hints under one waypoint; the legend right-aligned at x 1390 with icons at 1412 (14 rows at a 31 px pitch, y 515-890); the info column at x 1460-1780 (emblem, a three-line ~30 px title, a 4-flag strip, a 320 x 190 camera thumbnail, the location name, a boxed button); the legend bar at y 958; a still.",
+    "what": "The same station computer's Relocation Map: a red hidden-line wireframe of a space-station module seen from above at an angle over a faint grid, six camera waypoints (target rings with RUS-01..06 tags) joined by right-angled route lines, a right-aligned legend of fourteen systems with coloured icons, a station emblem and name, a camera thumbnail and a CONNECTION SPHERE button.",
+    "proposal": "game map"
+  }
+}

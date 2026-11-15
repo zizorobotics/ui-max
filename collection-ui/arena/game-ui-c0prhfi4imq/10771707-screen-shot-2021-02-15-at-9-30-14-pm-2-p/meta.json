@@ -1,0 +1,70 @@
+{
+  "id": "arena-10771707",
+  "source": "arena",
+  "kind": "image",
+  "title": "screen-shot-2021-02-15-at-9.30.14-pm-2-.png",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10771707",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10771707-screen-shot-2021-02-15-at-9-30-14-pm-2-p",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#d7d7d7",
+    "#c2b1ad"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "0988e88888a88a03",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "design-spec",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10771707,
+    "class": "Image",
+    "connected_at": "2021-02-16T03:29:41.071Z",
+    "created_at": "2021-02-16T03:29:41.011Z"
+  },
+  "section": "B",
+  "vibe": [
+    "spec sheet"
+  ],
+  "elements": [
+    "grid",
+    "rule",
+    "label",
+    "logo"
+  ],
+  "screen": [
+    "clean-render",
+    "blur",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "now",
+    "expected": 84,
+    "confidence": "medium",
+    "level": "values",
+    "layout": "One rectangle (95-1825 x 52-1027 on 1920 x 1080) ruled by ~16 grey verticals and 6 horizontals at golden-section positions, two red verticals and two red horizontals on the thirds (x 670, 1247; y 375, 702), and about 30 diagonals fanning from the four corners and the edge midpoints to the grid's crossings; the title top left in a ~60 px condensed bold grey sans; the ground behind is vertical light/dark bands (~37 px period); a GDC watermark bottom right; a still frame of a talk video.",
+    "what": "A GDC talk slide, 'Golden Ratio Grid': a construction grid of thin grey rules and corner-to-corner diagonals over a light grey striped ground, with thick red rules on the thirds and a condensed bold title.",
+    "proposal": null
+  }
+}

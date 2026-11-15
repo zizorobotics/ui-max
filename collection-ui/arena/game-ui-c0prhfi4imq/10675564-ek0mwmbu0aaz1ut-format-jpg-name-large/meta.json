@@ -1,0 +1,82 @@
+{
+  "id": "arena-10675564",
+  "source": "arena",
+  "kind": "image",
+  "title": "ek0mwmbu0aaz1ut?format=jpg-name=large",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10675564",
+  "source_url": "https://pbs.twimg.com/media/Ek0MwMBU0AAz1UT?format=jpg&name=large",
+  "provider": "https://pbs.twimg.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10675564-ek0mwmbu0aaz1ut-format-jpg-name-large",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#2a1810",
+    "#02364d",
+    "#0e0a38",
+    "#567d79",
+    "#573225"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "de2632732bb929a1",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10675564,
+    "class": "Image",
+    "connected_at": "2021-02-09T22:22:59.580Z",
+    "created_at": "2021-02-09T22:22:59.559Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid",
+    "hologram glow"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "table",
+    "thumbnail",
+    "reticle",
+    "compass",
+    "readout",
+    "bar",
+    "icon",
+    "logo",
+    "label",
+    "wireframe",
+    "waveform"
+  ],
+  "screen": [
+    "clean-render",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "not-yet",
+    "expected": 22,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "One board receding toward the left and top edges with the far parts out of focus; teal-cyan HUD parts fill the left two thirds (a radar arc top left, a numeral specimen, a vote-for-map card with thumbnail rows and checkboxes, AUTOBOTS and DECEPTICONS score tables with level, name and score columns, objective text, a pause menu list with a highlighted Settings row, faction emblems, button prompts), the right third turns amber and magenta (a wire robot in a scan frame, a row of alien glyphs, PRIMARY WEAPONS header, PHOTON BURST RIFLE title over a line-art blueprint with four stat bars, a currency readout), and the chrome-and-gold logo sits bottom right; italic techno caps 10-50 px with neon glow; a still.",
+    "what": "A Transformers: Fall of Cybertron UI overview (1920 x 1080): a vote list with map thumbnails, two team scoreboards, objective and pause menus, a reticle and compass arc, a magenta wire robot, an amber weapon blueprint with stat bars, a Cybertronian glyph row and the logo, as one board in perspective with focus falloff.",
+    "proposal": null
+  }
+}

@@ -1,10 +1,11 @@
 // Plugins: the scaffold and the gate for bot-made additions (lib/engine/plugins.js has the contract).
 //   node tools/plugins.mjs new <kind>/<name> --summary "…" --vibe "<vibe>" [--vibe …] --by <bot> [--for arena-<id>] [--replaces a,b] [--force]
+//                                            [--section B | --section other --project <name>]   (Section A is the default)
 //        the folder plugins/<kind>/<name>/ with plugin.json, index.js (a stub of that kind), DESIGN.md (the design note to fill
 //        in first), test.mjs, example/ (a piece that uses it). Refuses a name the library already has (extend or compose instead)
 //        and prints what the library has that is close, so the search is never skipped.
 //   node tools/plugins.mjs check <kind>/<name> | --all [--gpu]
-//        the manifest (vibes from the 13, origin, by, since), the design note (every section written, no TODO), the definitions
+//        the manifest (vibes from the section's list: A the 13, B docs/vibes-b.md, other either; origin, by, since), the design note (every section written, no TODO), the definitions
 //        (shape, bounded loops, no clash with the foundation unless "replaces" says so), the plugin's own test, the example
 //        piece; --gpu also captures the example. On success the manifest's status becomes "checked" and the library rebuilds.
 //   node tools/plugins.mjs list
@@ -13,7 +14,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSy
 import { spawnSync } from 'node:child_process';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { vibeNames } from './recipes.mjs';
+import { vibeNames, vibeNamesB } from './recipes.mjs';
 import { ROOT, loadIndex, buildIndex, searchEntries, readAtoms, ORIGINS } from './library.mjs';
 import { validatePlugin, PLUGIN_KINDS, PLUGIN_NAME } from '../lib/engine/plugins.js';
 
@@ -67,7 +68,7 @@ const STUBS = {
 };
 const GROUP = { rule: 'rules', shade: 'shades', effect: 'effects', generator: 'generators', system: 'systems', mixed: 'rules' };
 
-function scaffold(name, { summary, vibe, by, forRef = null, replaces = [], root = join(ROOT, 'plugins') }) {
+function scaffold(name, { summary, vibe, by, forRef = null, replaces = [], root = join(ROOT, 'plugins'), section = 'A', project = null }) {
   const [kind, short] = name.split('/'), id = camel(short), dir = join(root, kind, short);
   const needsPost = kind === 'effect' || kind === 'system';
   const depth = relative(dir, join(ROOT, 'lib', 'engine')).split('\\').join('/');
@@ -85,7 +86,8 @@ ${STUBS[kind === 'mixed' ? 'rule' : kind](id).replace('SUMMARY', summary.replace
   },
 };
 `;
-  const manifest = { name, kind, summary, vibe, origin: 'bot-made', by, since: today(), for: forRef, status: 'proposed', params: {}, seeAlso: [], replaces };
+  const manifest = { name, kind, summary, vibe, origin: 'bot-made', by, since: today(), for: forRef, status: 'proposed', params: {}, seeAlso: [], replaces,
+    ...(section !== 'A' ? { section } : {}), ...(project ? { project } : {}) };
   const design = `# ${name}
 
 Write this note before the code (the gate reads it). Replace every TODO; a section left as TODO fails \`plugins check\`.
@@ -159,11 +161,17 @@ export async function checkPlugin(name, { gpu = false, root = join(ROOT, 'plugin
   // the manifest
   let m = null;
   try { m = JSON.parse(readFileSync(join(dir, 'plugin.json'), 'utf8')); } catch (e) { return [`plugin.json: ${e.message}`]; }
-  const vibes = vibeNames();
+  // the section decides which vibe words are valid: A (the default) the 13 of docs/vibes.md, B the Section B vibes of
+  // docs/vibes-b.md, other (a project outside both, which names its "project") either list
+  const section = m.section ?? 'A';
+  if (!['A', 'B', 'other'].includes(section)) p.push('plugin.json section must be "A" (the default), "B" (the UI reference set) or "other" (a project outside both, with "project")');
+  if (section === 'other' && (typeof m.project !== 'string' || !m.project.trim())) p.push('plugin.json project: a Section other plugin names its project (e.g. "yescuts-marketplace")');
+  const vibes = section === 'B' ? vibeNamesB() : section === 'other' ? [...vibeNames(), ...vibeNamesB()] : vibeNames();
+  const which = section === 'B' ? 'Section B vibes (docs/vibes-b.md)' : section === 'other' ? 'Section A or Section B vibes' : '13 vibes';
   if (m.name !== name) p.push(`plugin.json name "${m.name}" must be "${name}" (the folder)`);
   if (!PLUGIN_KINDS.includes(m.kind)) p.push(`plugin.json kind must be one of ${PLUGIN_KINDS.join(', ')}`);
   if (typeof m.summary !== 'string' || m.summary.trim().length < 20) p.push('plugin.json summary: one plain sentence of at least 20 characters');
-  if (!Array.isArray(m.vibe) || !m.vibe.length) p.push('plugin.json vibe: one or more of the 13 vibes'); else for (const v of m.vibe) if (!vibes.includes(v)) p.push(`plugin.json vibe "${v}" is not one of: ${vibes.join(', ')}`);
+  if (!Array.isArray(m.vibe) || !m.vibe.length) p.push(`plugin.json vibe: one or more of the ${which}`); else for (const v of m.vibe) if (!vibes.includes(v)) p.push(`plugin.json vibe "${v}" is not one of the ${which}: ${vibes.join(', ')}`);
   if (!ORIGINS.includes(m.origin)) p.push('plugin.json origin must be "bot-made" (or "foundation" for the integrator\'s worked examples)');
   if (typeof m.by !== 'string' || !m.by.trim()) p.push('plugin.json by: who made it (the bot\'s name)');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(m.since ?? '')) p.push('plugin.json since: a date YYYY-MM-DD');
@@ -236,7 +244,10 @@ if (isMain) {
     const name = args[1];
     if (!name || !PLUGIN_NAME.test(name)) { console.error(`usage: node tools/plugins.mjs new <kind>/<name> --summary "…" --vibe "<vibe>" --by <bot> [--for arena-<id>]\n  kind: ${PLUGIN_KINDS.join(', ')}; name lowercase with hyphens`); process.exit(1); }
     const summary = opt('summary'), vibe = opts('vibe'), by = opt('by');
-    const vibes = vibeNames();
+    const section = opt('section') ?? 'A', project = opt('project');
+    if (!['A', 'B', 'other'].includes(section)) { console.error('--section must be A (the default), B (the UI reference set) or other (a project outside both, with --project <name>)'); process.exit(1); }
+    if (section === 'other' && !project) { console.error('a Section other plugin needs --project <name> (the project it is made for, e.g. yescuts-marketplace)'); process.exit(1); }
+    const vibes = section === 'B' ? vibeNamesB() : section === 'other' ? [...vibeNames(), ...vibeNamesB()] : vibeNames();
     const bad = vibe.filter((v) => !vibes.includes(v));
     if (!summary || summary.length < 20 || !vibe.length || bad.length || !by) { console.error(`new needs --summary (a sentence), one or more --vibe from [${vibes.join(', ')}]${bad.length ? ` (not: ${bad.join(', ')})` : ''} and --by <bot>`); process.exit(1); }
     const [kind, short] = name.split('/');
@@ -246,7 +257,7 @@ if (isMain) {
     const same = idx.entries.filter((e) => e.name.toLowerCase() === short.toLowerCase() || e.name.toLowerCase() === camel(short).toLowerCase() || e.name.toLowerCase().endsWith('/' + short.toLowerCase()));
     if (same.length && !args.includes('--force')) { console.error(`the library already has ${same.map((e) => e.id).join(', ')}: extend or compose it (node tools/library.mjs show ${same[0].id}); --force only with the reason in DESIGN.md`); process.exit(1); }
     const near = searchEntries(idx.entries, `${short.replace(/-/g, ' ')} ${summary}`, { limit: 6 });
-    const dir = scaffold(name, { summary, vibe, by, forRef: opt('for'), replaces: (opt('replaces') ?? '').split(',').map((s) => s.trim()).filter(Boolean), root });
+    const dir = scaffold(name, { summary, vibe, by, forRef: opt('for'), replaces: (opt('replaces') ?? '').split(',').map((s) => s.trim()).filter(Boolean), root, section, project });
     console.log(`${rel(dir)}/: plugin.json, index.js, DESIGN.md, test.mjs, example/`);
     if (near.length) { console.log('close in the library (read these before writing a line; one of them may be enough):'); for (const e of near) console.log(`  ${e.id.padEnd(34)} ${(e.when ?? e.doc).replace(/\s+/g, ' ').slice(0, 90)}`); }
     console.log(`next: write DESIGN.md (every section), then the code in index.js, then: node tools/plugins.mjs check ${name} --gpu`);

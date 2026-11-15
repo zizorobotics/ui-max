@@ -1,0 +1,74 @@
+{
+  "id": "arena-83691",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_mj1snpQoud1rpqn0wo1_500.gif",
+  "description": "",
+  "author": "Chris Sherrón",
+  "url": "https://www.are.na/block/83691",
+  "source_url": "http://25.media.tumblr.com/d05be1b161612f1be59a62d2ca6c5cba/tumblr_mj1snpQoud1rpqn0wo1_500.gif",
+  "provider": "http://25.media.tumblr.com",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/83691-tumblr-mj1snpqoud1rpqn0wo1-500-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 480,
+  "height": 360,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#395931",
+    "#418e59",
+    "#093413",
+    "#b7fcdf"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "00001e2f63330000",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "instrument-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 83691,
+    "class": "Image",
+    "connected_at": "2019-02-11T16:11:49.738Z",
+    "created_at": "2013-03-05T01:35:43.650Z"
+  },
+  "section": "B",
+  "vibe": [
+    "segment glow"
+  ],
+  "elements": [
+    "gauge",
+    "readout",
+    "bar",
+    "label",
+    "rule",
+    "tape"
+  ],
+  "screen": [
+    "lcd",
+    "glow"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "close",
+    "expected": 68,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Symmetric-ish about the centre of a 480 x 360 frame: the tach outline (a flat top ~250 px long with slanted ends) across the upper middle with scale numbers on it, the speed digits (~40 px seven-segment) centred under it with km/h beside, the odometer (6 digits, 10 px) left of the speed, the slanted segment stack at the outline's left end, two horizontal segment gauges (~120 px each) at the bottom left and right with end letters; 65 frames at 60 ms: black, then the segments sweep up and settle, the speed counts",
+    "what": "An 80s car's green vacuum-fluorescent dashboard powering up on black: a trapezoid tachometer outline with a 1-7 RPM x1000 scale (red at 7), segment bars climbing its left side, a large seven-segment speed, an odometer, and segment-bar temperature (C-H) and fuel (E-F) gauges low left and right",
+    "proposal": null
+  }
+}

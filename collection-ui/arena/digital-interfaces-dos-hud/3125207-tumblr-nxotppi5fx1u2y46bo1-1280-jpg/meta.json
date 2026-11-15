@@ -1,0 +1,76 @@
+{
+  "id": "arena-3125207",
+  "source": "arena",
+  "kind": "image",
+  "title": "tumblr_nxotppi5fx1u2y46bo1_1280.jpg",
+  "description": "",
+  "author": "The Real Steve ?",
+  "url": "https://www.are.na/block/3125207",
+  "source_url": "https://66.media.tumblr.com/08e757d211f76ee25aeb2fb911d6f6d5/tumblr_nxotppI5fX1u2y46bo1_1280.jpg",
+  "provider": "https://66.media.tumblr.com",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/3125207-tumblr-nxotppi5fx1u2y46bo1-1280-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1280,
+  "height": 533,
+  "orientation": "landscape",
+  "palette": [
+    "#1a0b22",
+    "#6a506f"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "687963434d6d7371",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 3125207,
+    "class": "Image",
+    "connected_at": "2019-02-11T16:12:40.104Z",
+    "created_at": "2018-11-30T14:46:54.967Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room"
+  ],
+  "elements": [
+    "grid",
+    "label",
+    "rule",
+    "box",
+    "menu",
+    "progress",
+    "gauge",
+    "graticule",
+    "thumbnail",
+    "footage",
+    "readout"
+  ],
+  "screen": [
+    "clean-render",
+    "glow"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "partly",
+    "expected": 45,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "A 1280 x 533 widescreen with five columns (~220, 120, 230, 230, 220 px) between two full-width orange rules at y~105 and y~415; each column has a header bar (a pink filled bar or an underline with a 10 px title, Japanese and English) and a grid-ruled panel below; the central rings (~200 px) and the eye (~220 px) are the two largest elements; labels are 5-8 px sans, Japanese 10-12 px; one column at the far left is tinted violet as a selection; a still",
+    "what": "A designer's FUI sheet of five biometric panels in a row on dark purple: a fingerprint search with a Japanese search box and dropdown, a verification panel of two small polar plots, a central fingerprint lock of concentric violet-pink-blue arc rings, a security stats panel (fingerprint ovals, a pink gradient area chart, a 1-7 dot progress row) and an eye scan with callouts",
+    "proposal": null
+  }
+}

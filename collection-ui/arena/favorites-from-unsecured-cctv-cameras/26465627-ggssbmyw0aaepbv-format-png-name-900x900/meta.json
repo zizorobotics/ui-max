@@ -1,0 +1,73 @@
+{
+  "id": "arena-26465627",
+  "source": "arena",
+  "kind": "image",
+  "title": "ggssbmyw0aaepbv?format=png-name=900x900",
+  "description": "",
+  "author": "eric couture",
+  "url": "https://www.are.na/block/26465627",
+  "source_url": "https://twitter.com/Unsecured_CCTV",
+  "provider": "https://pbs.twimg.com",
+  "channels": [
+    "favorites-from-unsecured-cctv-cameras"
+  ],
+  "dir": "collection-ui/arena/favorites-from-unsecured-cctv-cameras/26465627-ggssbmyw0aaepbv-format-png-name-900x900",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "palette": [
+    "#fdffff",
+    "#737b8e",
+    "#745c46",
+    "#989ea9",
+    "#343739"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "f3f2f277f6f1f0e1",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "cctv-osd",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 26465627,
+    "class": "Image",
+    "connected_at": "2024-02-20T04:09:45.100Z",
+    "created_at": "2024-02-20T04:09:45.078Z"
+  },
+  "section": "B",
+  "vibe": [
+    "surveillance frame"
+  ],
+  "elements": [
+    "timestamp",
+    "label",
+    "readout",
+    "footage",
+    "box"
+  ],
+  "screen": [
+    "bitmap",
+    "jpeg",
+    "curvature"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "not-yet",
+    "expected": 22,
+    "confidence": "high",
+    "level": "foundation",
+    "layout": "800 x 600: a blown hazy sky with cloud streaks fills the top half, the sea the lower left, a dark lava coast and white buildings across the middle right (y 300-380), a railing, ropes and a lamp post curving down the right edge (barrel distortion); a block of ~8 large pale grey mosaic squares (x 480-605, y 233-300) hides part of a building; two lines of white 8 px OSD at the top: 'The temperature in Catania is +17.5°C, +63.5°F' at the left, the date, zone and time at the right",
+    "what": "a wide-angle coastal webcam in Catania: a hazy sea and sky, black lava rocks and white buildings, a railing and lamp post bowed at the right, a pixelated privacy mosaic over one building, and a temperature line and timestamp along the top",
+    "proposal": null
+  }
+}

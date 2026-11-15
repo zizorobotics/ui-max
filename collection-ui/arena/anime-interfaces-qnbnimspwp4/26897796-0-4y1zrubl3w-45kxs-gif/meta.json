@@ -1,0 +1,75 @@
+{
+  "id": "arena-26897796",
+  "source": "arena",
+  "kind": "gif",
+  "title": "0-4y1zrubl3w-45kxs.gif",
+  "description": "",
+  "author": "Ky Decker",
+  "url": "https://www.are.na/block/26897796",
+  "source_url": "https://medium.com/astromono/the-amazing-ui-design-of-evangelion-de1126a7a85d",
+  "provider": "https://miro.medium.com",
+  "channels": [
+    "anime-interfaces-qnbnimspwp4"
+  ],
+  "dir": "collection-ui/arena/anime-interfaces-qnbnimspwp4/26897796-0-4y1zrubl3w-45kxs-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": null,
+  "width": 500,
+  "height": 281,
+  "orientation": "landscape",
+  "palette": [
+    "#190002",
+    "#ef0506",
+    "#8f060a",
+    "#440408",
+    "#d82024"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "372763e3e1b1bf1b",
+  "tags": [
+    "gif",
+    "landscape",
+    "high-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 26897796,
+    "class": "Image",
+    "connected_at": "2024-03-11T01:12:54.329Z",
+    "created_at": "2024-03-11T01:12:54.308Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board"
+  ],
+  "elements": [
+    "readout",
+    "label",
+    "alert",
+    "hazard-stripe",
+    "box",
+    "diagonal"
+  ],
+  "screen": [
+    "drawn",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "close",
+    "expected": 60,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "500 x 281, red duotone, the whole board seen in perspective (tilted ~15 degrees, receding to the upper right): a row of large segment digits (two groups, cap ~80 px) across the middle left; above them a label line of Japanese plus 'ACTIVE TIME REMAINING' in ~8 px caps; a right column of three stacked plates ('内部 INTERNAL' outlined in bright red, '主電源システム' grey, '外部 EXTERNAL' dimmed) with bold kanji ~30 px over 10 px Latin; a 'DANGER / EMERGENCY' plate at the bottom right; diagonal hazard stripes at the top right; a scatter of square block fragments glitching along the left edge; the camera drifts slightly over 6 frames",
+    "what": "Evangelion's 'ACTIVE TIME REMAINING' board: huge red seven-segment countdown digits on a tilted dark-red panel with INTERNAL / EXTERNAL tags in Japanese, a DANGER EMERGENCY plate and hazard stripes",
+    "proposal": null
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "arena-42287320",
+  "source": "arena",
+  "kind": "video",
+  "title": "@designfamilymarket.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/42287320",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/42287320-designfamilymarket-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 720,
+  "height": 458,
+  "orientation": "landscape",
+  "palette": [
+    "#ffffff",
+    "#2d292d",
+    "#bcbabd"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "91123131b1382063",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "light",
+    "people"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 42287320,
+    "class": "Attachment",
+    "connected_at": "2026-01-03T20:54:19.942Z",
+    "created_at": "2026-01-03T20:54:19.930Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "pattern tool",
+  "a_vibe": "pixel craft",
+  "elements": [
+    "window",
+    "logo",
+    "menu",
+    "label",
+    "slider",
+    "readout",
+    "button",
+    "grid",
+    "canvas",
+    "icon"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "close",
+    "expected": 64,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "a 720 x 458 recording: a browser with a 22 px icon strip down the left edge and a 16 px URL bar; a 145 px left column (x 27–163): a 23 px blocky 'GM' logo and a black 'GRIDMETHOD' box, two tab buttons (the active one black), folder heads with '▪' marks, 9 px mono labels left and values right over 135 px thin slider rules at ~17 px pitch, three-way mode buttons (normal, 45, -45), grey full-width and half-width buttons; the canvas fills x 168–720 with a 20 px grid (1 px light grey), the drawing ~245 x 330 px of black cells whose outer corners are rounded and whose inside still shows the grid faintly",
+    "what": "Design Family Market's GRIDMETHOD drawing tool in a browser: a figure walking a dog painted in black with a 3 x 3-cell rounded brush on a 20 px light-grey grid, beside a white left column in mono type (a blocky GM logo, tools / shortcuts tabs, drawing and grid settings with mode buttons and thin sliders, upload, clear / undo / redo, svg / png, png size, shop / guides / logout)",
+    "proposal": "pattern tool"
+  }
+}

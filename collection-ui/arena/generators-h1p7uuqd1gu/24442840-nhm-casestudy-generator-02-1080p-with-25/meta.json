@@ -1,0 +1,80 @@
+{
+  "id": "arena-24442840",
+  "source": "arena",
+  "kind": "video",
+  "title": "nhm_casestudy_generator_02-1080p-with-25fps-.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/24442840",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/24442840-nhm-casestudy-generator-02-1080p-with-25",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#190027",
+    "#f1eae5",
+    "#978e97",
+    "#97286f",
+    "#490b46"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "e0e4f4fcecececec",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 24442840,
+    "class": "Attachment",
+    "connected_at": "2023-10-30T22:18:57.634Z",
+    "created_at": "2023-10-30T22:18:57.480Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "button",
+    "list",
+    "menu",
+    "readout",
+    "slider",
+    "grid",
+    "swatch",
+    "label",
+    "canvas",
+    "rule",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1598 x 900 rounded card at (161, 90) on #f2e9e4: a 245 px panel with 19 px margins and a dark scrollbar: a two-pill toggle, accordion sections with ~11 px bold headers, a plus or minus at the right and hairline rules, label-over-control rows (~8 px labels, values right-aligned, grey tracks with a black rectangular thumb), a 7 x 3 palette of 26 px squares (29 px pitch) and a 7 x 8 grid of combination tiles; the canvas (a 1:1 or 3:2 frame in the rest of the card, dark or coloured ground) holds rings of one repeated capital per ring (~45 px caps), letters turned to the tangent, ring spacing by Line space, centred on the chosen anchor; values and rings change as the cursor drags.",
+    "what": "The Natural History Museum pattern generator: a white panel (Pattern / Word Rings toggle, a saved-designs list, layout presets, size fields, a 3 x 3 position picker, five block-thumb sliders with values, a 21-colour palette grid and a grid of ~50 two-colour combination tiles) beside a canvas where the letters N, H and M repeat along concentric rings anchored at a corner, from a small starburst to rings filling the frame.",
+    "proposal": null
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "arena-4287992",
+  "source": "arena",
+  "kind": "image",
+  "title": "hunterkiller_arkansas_territorystudio_09.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287992",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287992-hunterkiller-arkansas-territorystudio-09",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 864,
+  "height": 652,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#161557",
+    "#39513f"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "8e060f1f1b3707cc",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287992,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:51:33.796Z",
+    "created_at": "2019-05-16T19:51:33.774Z"
+  },
+  "section": "B",
+  "vibe": [
+    "instrument console",
+    "war room",
+    "cockpit readout"
+  ],
+  "elements": [
+    "map",
+    "compass",
+    "reticle",
+    "readout",
+    "label",
+    "box",
+    "icon",
+    "rule",
+    "alert"
+  ],
+  "screen": [
+    "clean-render"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "close",
+    "expected": 65,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "864 x 652: the disc (centre 432, 325; radius 280) in #12145a with the bearing labels turned along a ring just outside it every 10 degrees; blobs 10-120 px long scattered in the upper left two thirds; a 300 px range circle and a 180 px dashed circle about the own-ship square at (310, 435); symmetric side columns (x 25-200 and 660-840) of readout pairs in 7 px numerals with filled tags, a 16 px letter (A, S-1) and a boxed class label; round buttons low left and right; footer readouts in the corners; static.",
+    "what": "The Arkansas's plan display from Hunter Killer: a navy disc ringed by turned degree labels (000-350), elongated heat blobs ramped green to yellow to red, straight track lines, a range circle and a dashed circle round the own-ship square, red and green readout tags, and side columns of readouts (RANGE, GYRO, HEAD, LOG W), THIS SHIP against S-1 MERCHANT, and round LFT / RGT, TGD / FAS buttons",
+    "proposal": "instrument console: operator screens of real machinery (sonar waterfalls, radar discs with rings and sweeps, filled readout boxes, button grids, bar gauges, audio desks) in one phosphor hue on black, flat and realistic"
+  }
+}

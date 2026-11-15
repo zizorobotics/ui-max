@@ -1,0 +1,78 @@
+{
+  "id": "arena-41392491",
+  "source": "arena",
+  "kind": "video",
+  "title": "sdothaney-1993021342413991987-01.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/41392491",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/41392491-sdothaney-1993021342413991987-01-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1080,
+  "height": 1080,
+  "orientation": "square",
+  "palette": [
+    "#000000",
+    "#c3c3c2",
+    "#9fb1b1",
+    "#ad958b",
+    "#709098"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "002b2b2b2b2b2b00",
+  "tags": [
+    "video",
+    "square",
+    "muted-chroma",
+    "dark",
+    "people"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 41392491,
+    "class": "Attachment",
+    "connected_at": "2025-11-26T14:16:08.257Z",
+    "created_at": "2025-11-26T14:16:08.217Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console"
+  ],
+  "canvas": "image-to-marks",
+  "a_vibe": "toner & grit",
+  "elements": [
+    "slider",
+    "readout",
+    "label",
+    "canvas",
+    "grid",
+    "logo",
+    "portrait"
+  ],
+  "screen": [
+    "print",
+    "clean-render",
+    "grain"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 40,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "a 1080 square on black: a two-page spread (930 x 675, x 76–1004) with a centre fold; type in a grotesk (a 52 px two-line title, 16 px body blocks, 45 px lowercase display lines stacked flush left on the right page, a 12 px caps caption on the stamp); the pictures as full-bleed halftone on a ~11 px square cell grid, dots sized by tone in the picture's own colours with paper grain; a 290 x 215 dark panel centred below the spread (four rows: 11 px label, a 200 px track with a white knob, a value box); the first shot a full-frame close-up of the dot screen",
+    "what": "the launch film of Paper's 'Halftone Dots' shader: printed booklet spreads on black (a Lichtenstein-style comic face and a halftone portrait beside set text, a pear and leaves under 'the halftone dots shader available today', a perforated stamp) whose pictures are screened into coloured dots on grainy paper, with a small dark four-slider panel (Size, Radius, Contrast, Scale) under one spread",
+    "proposal": "image-to-marks"
+  }
+}

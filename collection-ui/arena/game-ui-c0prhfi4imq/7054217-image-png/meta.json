@@ -1,0 +1,80 @@
+{
+  "id": "arena-7054217",
+  "source": "arena",
+  "kind": "image",
+  "title": "image.png",
+  "description": "",
+  "author": "Simon Sweeney",
+  "url": "https://www.are.na/block/7054217",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/7054217-image-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 440,
+  "height": 782,
+  "orientation": "portrait",
+  "palette": [
+    "#280001",
+    "#591b0b",
+    "#805d10"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "ac555553539924aa",
+  "tags": [
+    "image",
+    "portrait",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "device-skin",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 7054217,
+    "class": "Image",
+    "connected_at": "2021-02-09T22:01:08.708Z",
+    "created_at": "2020-04-28T09:26:55.296Z"
+  },
+  "section": "B",
+  "vibe": [
+    "skin bitmap",
+    "alert board"
+  ],
+  "elements": [
+    "box",
+    "rule",
+    "label",
+    "readout",
+    "gauge",
+    "bar",
+    "spectrum",
+    "waveform",
+    "icon",
+    "button",
+    "timestamp",
+    "logo",
+    "grid"
+  ],
+  "screen": [
+    "clean-render",
+    "glow"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A dense two-column widget grid with 1 px orange rules and + ticks at every corner: full-width search row with a mic button; then rows of half- and quarter-width panels, each with a 9 px title at its top left (Clock ring and Calendar; a two-reel Music Player with a title bar and three transport buttons; Battery bars and a stacked phone number in large bold numerals; Weather with kanji and three day columns beside a Unique No. panel; a full-width CPU row with three hexagon readouts and a honeycomb meter whose lit cells rise per column; Memory with two large readouts and a waveform beside a USB panel); a dock of five square icons at the bottom; type is a condensed sans in orange (numbers up to ~30 px) with green accents; faint diagonal lines and a NERV leaf behind; a still.",
+    "what": "The Evangelion NERV phone home-screen theme (SH-06D, 440 x 782): orange and green widgets on dark red-brown (search box, clock ring, calendar, reel-to-reel music player, battery bars, phone number, weather with kanji, CPU honeycomb meter, memory with a waveform, USB) and a row of five app icons.",
+    "proposal": null
+  }
+}

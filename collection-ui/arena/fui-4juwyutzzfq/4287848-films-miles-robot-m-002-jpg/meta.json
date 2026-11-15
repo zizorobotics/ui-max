@@ -1,0 +1,70 @@
+{
+  "id": "arena-4287848",
+  "source": "arena",
+  "kind": "image",
+  "title": "films_miles_robot_m_002.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287848",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287848-films-miles-robot-m-002-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1200,
+  "height": 675,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#142a2f",
+    "#275358",
+    "#307479"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "040406060612830f",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287848,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:37:10.096Z",
+    "created_at": "2019-05-16T19:37:10.084Z"
+  },
+  "section": "B",
+  "vibe": [
+    "hologram glow"
+  ],
+  "elements": [
+    "wireframe",
+    "contour",
+    "particles",
+    "hologram"
+  ],
+  "screen": [
+    "clean-render",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "not-yet",
+    "expected": 28,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "No interface chrome: one subject centred upper middle (about 45 % of the frame high) over a ground plane of cyan slice lines running from bottom left to bottom right in perspective, grey wireframe chunks scattered over both; no text; a still frame.",
+    "what": "The Miles robot as a depth scan on black: cyan stair-stepped contour lines tracing its silhouette and a ground of sliced terrain, grey low-poly wire rocks, a fine warm dust of points",
+    "proposal": "sensor scan: a 3D subject as a depth sensor sees it (point clouds, contour slices with stair-stepped edges, low-poly wire), crisp and unglowing"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "arena-3628092",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_p4gwoklcca1ug2uiho3_500.gif",
+  "description": "",
+  "author": "James Zanoni",
+  "url": "https://www.are.na/block/3628092",
+  "source_url": "https://www.tumblr.com/likes",
+  "provider": "https://66.media.tumblr.com",
+  "channels": [
+    "cyber-interfaces-and-lines"
+  ],
+  "dir": "collection-ui/arena/cyber-interfaces-and-lines/3628092-tumblr-p4gwoklcca1ug2uiho3-500-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 479,
+  "height": 322,
+  "orientation": "landscape",
+  "palette": [
+    "#1e2020",
+    "#3b6251",
+    "#5f9982"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "07323ec60e1a1f1f",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 3628092,
+    "class": "Image",
+    "connected_at": "2024-03-31T12:55:13.463Z",
+    "created_at": "2019-02-12T18:28:55.052Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cel monitor",
+    "war room",
+    "alert board"
+  ],
+  "elements": [
+    "window",
+    "label",
+    "rule",
+    "box",
+    "canvas",
+    "list"
+  ],
+  "screen": [
+    "drawn",
+    "film-composite",
+    "grain"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "partly",
+    "expected": 42,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "Cut one: a red frame (x 40-435, y 30-300) with crosshair lines running out from its edge midpoints; inside, a 'ATCCGTCGACCTGCA' sequence line at the top left, the translation figure as a vertical chain of circles and labels (x 60-160), the helix in a white frame at the centre (x 180-270), a green helix in a green frame at the top right, a formula at the bottom; cut two: a green frame (x 55-320) holding a diagonal helix of net and red cores, five boxed two-line callouts at the right on leaders, two 5 px sequence lines along the bottom; 39 frames of 120 ms, cuts and slow zooms.",
+    "what": "The same Ghost in the Shell genetic display, two cuts: a red-framed screen of textbook figures in white (ribosome translation steps, a framed double helix, a phosphate formula) beside a small green helix; then a green helix rendered as a glowing net with leaders to boxed sequence callouts and two sequence lines below",
+    "proposal": "cel monitor: a 90s anime's computer screen, CG panels composited onto the cel: bevelled teal frames, 3D surface plots and bar charts, dense small text, big digits, a fine dither or scanline texture over all"
+  }
+}

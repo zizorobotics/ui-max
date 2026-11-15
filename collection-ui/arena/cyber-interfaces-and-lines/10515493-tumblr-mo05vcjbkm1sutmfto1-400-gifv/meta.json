@@ -1,0 +1,75 @@
+{
+  "id": "arena-10515493",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_mo05vcjbkm1sutmfto1_400.gifv",
+  "description": "",
+  "author": "Adam Verones Parry",
+  "url": "https://www.are.na/block/10515493",
+  "source_url": "https://animeuserinterface.tumblr.com/",
+  "provider": "https://64.media.tumblr.com",
+  "channels": [
+    "cyber-interfaces-and-lines"
+  ],
+  "dir": "collection-ui/arena/cyber-interfaces-and-lines/10515493-tumblr-mo05vcjbkm1sutmfto1-400-gifv",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 353,
+  "height": 252,
+  "orientation": "landscape",
+  "palette": [
+    "#0e110d",
+    "#62725c",
+    "#3b553e",
+    "#213121",
+    "#99a28b"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "cd77760bcbd3f389",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10515493,
+    "class": "Image",
+    "connected_at": "2024-03-31T12:54:59.768Z",
+    "created_at": "2021-02-01T19:24:46.424Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board",
+    "plot & schematic"
+  ],
+  "elements": [
+    "graticule",
+    "rule",
+    "readout",
+    "label",
+    "waveform"
+  ],
+  "screen": [
+    "drawn",
+    "film-composite",
+    "grain"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "On a 353 x 252 frame: a numbered scale down the left edge (90 to -90 every 10, 6 px digits), about 18 horizontal 1 px rules from it across the frame (green above y 122, white at zero, red below), four white verticals, violet curves weaving between the rules; two 14 px light-sans counters at the top right of centre and one at the bottom right; a two-line white subtitle with a dark outline centred at the bottom; the curves bend and straighten into a vertical pinch and the counters run over 26 frames of 100 ms.",
+    "what": "Evangelion's AT-field phase-space plot: green rules above a zero line and red below against a scale of 90 to -90, white verticals, violet field lines that bend and pinch, three large counters (+ 08296327, - 04697557) and a burned-in fansub subtitle",
+    "proposal": null
+  }
+}

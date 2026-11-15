@@ -1,0 +1,33 @@
+{
+  "id": "arena-97390",
+  "section": "B",
+  "bot": 6,
+  "channel": "digital-interfaces-dos-hud",
+  "family": "anime-screen",
+  "family_new": null,
+  "vibe": ["drawn console"],
+  "vibe_new": null,
+  "a_vibe": null,
+  "kind": "gif",
+  "what": "An 80s anime mecha cockpit: a glowing blue disc with red curved attitude lines pulls back to reveal a round glass screen (red arcs, yellow ticks, a cross over a blue-grey tinted glass with window reflections) set in a dark console of coloured lamps and switches, the pilot's boots at the bottom",
+  "layout": "Starts on the disc centred in a 500 x 330 frame, then the camera pulls back until the round screen (~200 px) sits at the centre of a symmetric console (lamp panels top left and right, bar indicators at mid-height, switch rows at the sides), the boots under it; the screen's graphics are a few red arcs, a horizontal and a vertical rule and yellow tick pairs; 51 frames at 50 ms: a pull-back, the red lines swing",
+  "elements": ["scope", "reticle", "gauge", "button", "footage"],
+  "screen": ["drawn", "glow"],
+  "people": false,
+  "process": "Cel animation: painted console art and a glowing screen cel with drawn red attitude curves, the camera pulling back across the artwork",
+  "systems": ["images (the painted console: content)", "strokes (red arcs with glow, ticks, rules) and shape (the glass disc with a gradient and reflections) for the screen", "a layer scaled by keys for the pull-back", "post: bloom, silver"],
+  "start_from": [],
+  "level": "values",
+  "verdict": "not-yet",
+  "expected_score": 24,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the painted cockpit console round the screen", "tag": "footage-under-ui", "kind": "content",
+      "smallest_addition": "none: painted art is content", "points": 45 }
+  ],
+  "blocker": "painted cockpit art",
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": true,
+  "notes": "Frame 001 (the screen alone) would make a small recipe on its own: a blue glowing disc with red curves. The PostModernFantasy watermark sits bottom right. Boots at the bottom edge are incidental, so people is false."
+}

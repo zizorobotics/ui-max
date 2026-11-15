@@ -1,0 +1,74 @@
+{
+  "id": "arena-740739",
+  "source": "arena",
+  "kind": "image",
+  "title": "THE_MARTIAN_013.jpg",
+  "description": "",
+  "author": "Figs Lab",
+  "url": "https://www.are.na/block/740739",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "sci-fi-hud"
+  ],
+  "dir": "collection-ui/arena/sci-fi-hud/740739-the-martian-013-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1140,
+  "height": 479,
+  "orientation": "landscape",
+  "palette": [
+    "#011901",
+    "#434c05",
+    "#e47705",
+    "#3a1403",
+    "#6b5d06"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "0080303a0e2c8000",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 740739,
+    "class": "Image",
+    "connected_at": "2018-01-18T18:25:57.705Z",
+    "created_at": "2016-10-18T15:17:08.025Z"
+  },
+  "section": "B",
+  "vibe": [
+    "wireframe cyber",
+    "plot & schematic"
+  ],
+  "elements": [
+    "wireframe",
+    "contour",
+    "label",
+    "grid",
+    "map"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "partly",
+    "expected": 52,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "A 1140 x 479 frame split at a horizon on y 318: above it six hill masses filled dark green on a darker green sky, each drawn by horizontal contour slices 6-10 px apart in orange that turn yellow on the near hills; below it orange ground lines that spread apart toward the bottom edge in perspective; the red habitat at x 250-360 on the horizon, a thin yellow mast at x 428; labels of 8-14 px in a rounded techno face float above peaks; a still.",
+    "what": "The Martian's terrain display: dark green hills sliced into orange and yellow contour lines seen from a low camera, an orange horizon and receding ground lines, a red wire habitat, a yellow mast, small labels (P7, P8, P14, A14 621, A12 55%)",
+    "proposal": null
+  }
+}

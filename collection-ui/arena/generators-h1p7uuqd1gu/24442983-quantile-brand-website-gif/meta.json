@@ -1,0 +1,81 @@
+{
+  "id": "arena-24442983",
+  "source": "arena",
+  "kind": "gif",
+  "title": "quantile-brand-website.gif",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/24442983",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/24442983-quantile-brand-website-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 800,
+  "height": 800,
+  "orientation": "square",
+  "palette": [
+    "#e7e7e7",
+    "#000000",
+    "#313139",
+    "#5d5f60",
+    "#425c34"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "03f0e4e8e8e4f003",
+  "tags": [
+    "gif",
+    "square",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 24442983,
+    "class": "Image",
+    "connected_at": "2023-10-30T22:30:10.100Z",
+    "created_at": "2023-10-30T22:30:10.083Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel",
+    "live"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "logo",
+    "button",
+    "menu",
+    "slider",
+    "readout",
+    "label",
+    "canvas",
+    "particles",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "bitmap",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 42,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "An 800 x 800 gif of a 605 x 500 Windows window (title bar with icon, title and min/max/close at y 151) centred on light grey; a 120 px dark grey panel at the left holds the logo, two full-width buttons, then label-over-control rows every ~24 px (a dropdown, filled slider bars with the value inside, three RGB number fields with R G B letters), a gap, three target buttons and two export buttons, all labels in a ~5 px uppercase bitmap face; the black canvas fills the rest with ~300 chevrons (6-10 px) in an annulus centred at (465, 408), outer radius ~170, inner ~80; marks change placement, size, rotation and colour over the 27 s loop while the panel holds still apart from a few values and the logo's colour.",
+    "what": "A Processing desktop app (generative_design_tool, the Quantile Designer) with a grey ControlP5 panel of buttons, filled sliders and RGB fields beside a black canvas where a ring of green-to-yellow chevron marks, placed on a grid then radially, is repainted by a brush that scales and turns the marks.",
+    "proposal": null
+  }
+}

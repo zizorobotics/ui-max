@@ -1,0 +1,78 @@
+{
+  "id": "arena-10676230",
+  "source": "arena",
+  "kind": "image",
+  "title": "screen-shot-2021-02-09-at-5.50.53-pm.png",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10676230",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10676230-screen-shot-2021-02-09-at-5-50-53-pm-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1268,
+  "height": 1604,
+  "orientation": "portrait",
+  "palette": [
+    "#f0f0f0",
+    "#84837f",
+    "#575a51",
+    "#3d3f3d",
+    "#c9c8bf"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "fe8e94b08e9ed4f4",
+  "tags": [
+    "image",
+    "portrait",
+    "muted-chroma",
+    "dark",
+    "people"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10676230,
+    "class": "Image",
+    "connected_at": "2021-02-09T22:51:02.025Z",
+    "created_at": "2021-02-09T22:51:01.990Z"
+  },
+  "section": "B",
+  "vibe": [
+    "play hud",
+    "menu grid"
+  ],
+  "elements": [
+    "bar",
+    "label",
+    "readout",
+    "window",
+    "map",
+    "icon",
+    "list",
+    "reticle",
+    "footage"
+  ],
+  "screen": [
+    "clean-render",
+    "web"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "not-yet",
+    "expected": 22,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A blog column: two 16:9 screenshots (~1200 px wide) stacked with a centred one-line caption under each in a light tracked sans on #e8e8e8; inside each frame the HUD sits in the corners (bars and level lines top left, readouts top right, a beige action list and a square beige minimap at the bottom corners, message windows and an enemy bar centred, LEVEL UP centred low in the second), set in a Japanese gothic and a light latin sans 12-30 px in beige, dark grey and a red accent; stills.",
+    "what": "A page from a write-up on NieR:Automata's HUD (1268 x 1604): two captioned gameplay screenshots on pale grey, the early high-contrast prototype (beige message windows, Japanese labels, a black-and-beige minimap, LOADING) and the finished softer HUD (thin bars, tracked LEVEL UP, small beige panels), both over 2B in rendered scenes.",
+    "proposal": "play hud: corner-anchored overlays over a live 3D scene (health and resource bars, minimap, objective line, waypoint markers, a target reticle); the scene under it is content"
+  }
+}

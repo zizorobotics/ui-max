@@ -1,0 +1,71 @@
+{
+  "id": "arena-2460808",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_nh057xbstt1r3u7cro1_500.gif",
+  "description": "",
+  "author": "Jonas Luebbers",
+  "url": "https://www.are.na/block/2460808",
+  "source_url": "https://78.media.tumblr.com/fcc60b448068bc90c0122d65039b1627/tumblr_nh057xbstT1r3u7cro1_500.gif",
+  "provider": "https://78.media.tumblr.com",
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/2460808-tumblr-nh057xbstt1r3u7cro1-500-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 500,
+  "height": 700,
+  "orientation": "portrait",
+  "palette": [
+    "#1631c8",
+    "#5a73da",
+    "#3752d1"
+  ],
+  "chroma": "high-chroma",
+  "tone": "dark",
+  "hash": "4c082e072c050501",
+  "tags": [
+    "gif",
+    "portrait",
+    "high-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "plot-schematic",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 2460808,
+    "class": "Image",
+    "connected_at": "2024-12-12T14:02:44.590Z",
+    "created_at": "2018-07-23T04:00:07.183Z"
+  },
+  "section": "B",
+  "vibe": [
+    "plot & schematic"
+  ],
+  "elements": [
+    "readout",
+    "label",
+    "table",
+    "map",
+    "rule"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "close",
+    "expected": 76,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 500 × 700 portrait: the graph in the upper 60 % (about nine nodes, radii 2–21 px, 1 px white outlines and lines, labels in ~7 px grotesk set up-right of each node); the legend from y ~455: a column of circles centred at x ~305 at a ~20 px pitch with a value left of the first and two right-aligned value columns at x ~385 and ~450; nodes and numbers move and change between frames.",
+    "what": "A generative node diagram in white on royal blue: circles of different radii joined by thin lines, each tagged with a three-decimal value, a plus and a minus mark, and below a legend table of eight circles with two columns of values.",
+    "proposal": null
+  }
+}

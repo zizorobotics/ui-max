@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section B · UI Max</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg: #0b0b0b; --card: #121212; --line: #3a3a3a; --soft: #222; --green: #7dff8a; --grey: #9a9a9a; --dim: #565656; --white: #f0f0f0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--white); font: 12px/1.45 Consolas, "SF Mono", Menlo, monospace; }
+  body { padding-bottom: 90px; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--soft); padding: 0 24px; height: 58px; display: flex; align-items: stretch; gap: 30px; }
+  .tabs { display: flex; gap: 30px; }
+  .tab { font-size: 17px; letter-spacing: .02em; color: var(--dim); cursor: pointer; padding-top: 19px; border-bottom: 2px solid transparent; user-select: none; white-space: nowrap; }
+  @media (max-width: 1200px) { .sub { display: none; } .counts { font-size: 11px; } }
+  .tab:hover { color: var(--grey); }
+  .tab.on { color: var(--green); border-bottom-color: var(--green); }
+  .sub { align-self: center; color: var(--grey); }
+  .counts { margin-left: auto; align-self: center; color: var(--grey); text-align: right; white-space: nowrap; }
+  .counts b { color: var(--white); font-weight: normal; }
+  main { padding: 0 24px; }
+  /* two levels follow the scroll: the section title sticks under the top bar, each family label sticks under the title
+     while its own rows pass, then its group's end pushes it away for the next one */
+  h2 { position: sticky; top: 58px; z-index: 4; background: var(--bg); margin: 0; padding: 16px 0 10px; height: 46px; font-size: 15px; letter-spacing: .08em; color: var(--green); font-weight: normal; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  h2 span { color: var(--dim); }
+  .group { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0 18px; margin: 6px 0 22px; align-items: start; }
+  .label { position: sticky; top: 110px; z-index: 3; color: var(--green); font-size: 13px; text-transform: uppercase; padding: 6px 0 8px; line-height: 1.35; letter-spacing: .04em; }
+  .label small { display: block; color: var(--dim); font-size: 11px; letter-spacing: 0; text-transform: none; margin-top: 4px; }
+  .group.off .label { color: var(--grey); }
+  .cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 1100px) { .cards { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); } }
+  .card { background: var(--card); border: 1px solid var(--line); cursor: pointer; display: flex; flex-direction: column; min-width: 0; }
+  .card:hover { border-color: #6a6a6a; }
+  .pic { aspect-ratio: 300 / 230; display: grid; place-items: center; overflow: hidden; padding: 8px; position: relative; }
+  .pic img { max-width: 100%; max-height: 100%; display: block; }
+  .pic .none { color: var(--dim); font-size: 11px; }
+  .body { padding: 4px 10px 10px; }
+  .ttl { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .ttl b { font-weight: normal; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ttl i { font-style: normal; color: var(--green); font-size: 10.5px; flex: none; text-transform: uppercase; }
+  .kind, .tags { color: var(--grey); font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 3px; text-transform: uppercase; }
+  /* every card has the same skeleton and the same heights in both sets, so switching moves nothing but the pictures and words:
+     picture (fixed ratio) · title line · kind line · a two-line slot (the tags of an authentic piece, the key of a code version) · swatches · source line */
+  .key { color: var(--white); font-size: 11px; line-height: 1.4; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 2.8em; }
+  .key .tagline { color: var(--grey); font-size: 10.5px; text-transform: uppercase; }
+  .ttl { height: 1.5em; } .kind { height: 1.4em; } .src { height: 1.4em; }
+  .pal { display: flex; gap: 4px; margin: 8px 0 6px; height: 16px; }
+  .pal span { width: 26px; height: 16px; border: 1px solid #444; }
+  .src { color: var(--green); font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .src.up { text-transform: uppercase; }
+  /* the digitised set's empty slots keep the layout: the authentic piece as a ghost, "not yet" over it */
+  .card.empty { border-style: dashed; border-color: #2c2c2c; }
+  .card.empty .pic img { opacity: .14; filter: grayscale(1); }
+  .card.empty .pic::after { content: 'not yet'; position: absolute; color: var(--dim); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+  .card.empty .ttl b, .card.empty .kind, .card.empty .tags, .card.empty .key { color: var(--dim); }
+  .card.empty .pal span { opacity: .25; filter: grayscale(1); }
+  .card.empty .src { color: var(--dim); }
+  .group.off .card { opacity: .78; }
+  footer { color: var(--dim); padding: 36px 24px 0; font-size: 11px; }
+  footer code { color: var(--grey); }
+  /* the view: one piece large, the authentic one and its code version side by side */
+  #view { position: fixed; inset: 0; z-index: 10; background: rgba(5, 5, 5, .94); display: none; overflow: auto; padding: 28px 32px 48px; }
+  #view.open { display: block; }
+  #view .close { position: fixed; right: 22px; top: 16px; color: var(--grey); border: 1px solid var(--line); padding: 2px 9px; cursor: pointer; background: var(--bg); z-index: 1; }
+  #view .media { display: flex; gap: 24px; align-items: flex-start; justify-content: center; }
+  #view figure { margin: 0; flex: 1 1 0; min-width: 0; max-width: 50%; }
+  #view figure.one { max-width: 70%; }
+  #view figcaption { color: var(--green); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 12px; }
+  #view figcaption span { color: var(--grey); letter-spacing: 0; text-transform: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #view .frame { background: var(--card); border: 1px solid var(--line); display: grid; place-items: center; min-height: 240px; max-height: 68vh; overflow: hidden; }
+  #view .frame img, #view .frame video { max-width: 100%; max-height: 68vh; display: block; }
+  #view .frame .none { color: var(--dim); padding: 80px 0; text-align: center; }
+  #view .meta { max-width: 1180px; margin: 22px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+  #view .meta.one { grid-template-columns: minmax(0, 720px); justify-content: center; }
+  #view h3 { color: var(--green); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: normal; margin: 0 0 8px; }
+  #view table { border-collapse: collapse; width: 100%; }
+  #view td { padding: 2px 12px 2px 0; vertical-align: top; color: var(--grey); }
+  #view td:first-child { color: var(--dim); white-space: nowrap; width: 92px; }
+  #view a { color: var(--green); text-decoration: none; }
+  #view a:hover { text-decoration: underline; }
+  #view .keyline { color: var(--white); margin: 0 0 10px; line-height: 1.5; }
+  #view .versions a { display: block; color: var(--grey); cursor: pointer; }
+  #view .versions a.on { color: var(--white); }
+  #view .pal span { width: 22px; height: 14px; }
+  #view .muted { color: var(--dim); }
+  /* new captures since this build: a nudge at the bottom right, and the rebuild button that refreshes the sets */
+  #news { position: fixed; right: 22px; bottom: 22px; z-index: 6; background: var(--card); border: 1px solid var(--green); padding: 10px 14px; display: flex; gap: 14px; align-items: center; color: var(--grey); }
+  #news[hidden] { display: none; }
+  #news b { color: var(--green); font-weight: normal; }
+  button.act { background: transparent; color: var(--green); border: 1px solid var(--green); font: inherit; padding: 3px 10px; cursor: pointer; }
+  button.act:hover { background: #163a1a; }
+  button.act:disabled { color: var(--dim); border-color: var(--dim); cursor: default; }
+  .counts button.act { margin-left: 14px; padding: 1px 8px; font-size: 11px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="tabs">
+    <div class="tab on" data-set="calibration">Calibration Set</div>
+    <div class="tab" data-set="digitised">Digitised Set</div>
+  </div>
+  <div class="sub" id="sub"></div>
+  <div class="counts" id="counts"></div>
+</header>
+<main id="main"></main>
+<footer>Built <span id="built"></span> by <code>node tools/app.mjs build --section B</code>. The sets read <code>collection-ui/manifest.json</code>, every <code>sketches-b/*/*/piece.json</code> with its renders, and <code>research/build-b/results</code>. Click a card to see it large, with its code version when one exists.</footer>
+<div id="view"><div class="close" id="close">esc</div><div id="viewBody"></div></div>
+<div id="news" hidden><span><b id="newsN"></b> new capture(s) since this build</span><button class="act" id="rebuild">rebuild the sets</button></div>
+<script src="index.data.js"></script>
+<script>
+const A = window.APP, items = A.items, byId = new Map(items.map((i) => [i.id, i])), D = A.digitised;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ROLE = { trio: 0, easy: 1, medium: 2, hard: 3 };
+const fam = (f) => esc(f).toUpperCase();
+let set = location.hash === '#digitised' ? 'digitised' : 'calibration';
+
+// the sections, the same in both sets: the calibration rows, the bonus pack, everything else by family (off-target last)
+const calRows = A.families.map((f) => [f, items.filter((i) => i.family === f && i.role).sort((a, b) => ROLE[a.role] - ROLE[b.role])]).filter(([, es]) => es.length);
+const bonus = items.filter((i) => i.bonus && !i.role);
+const restRows = [...A.families, ...A.otherFamilies].map((f) => [f, items.filter((i) => i.family === f && !i.role && !i.bonus)]).filter(([, es]) => es.length);
+const restCount = restRows.reduce((n, [, es]) => n + es.length, 0);
+const dig = (es) => es.filter((i) => D[i.id]).length;
+
+const swatches = (pal) => `<div class="pal">${(pal || []).slice(0, 5).map((c) => `<span style="background:${esc(c)}"></span>`).join('')}</div>`;
+const pic = (src, alt) => (src ? `<img loading="lazy" src="${esc(src)}" alt="${esc(alt)}">` : '<span class="none">no picture on disk</span>');
+
+function cardAuthentic(i) {
+  return `<div class="card" data-id="${esc(i.id)}">
+    <div class="pic">${pic(i.thumb, i.title)}</div>
+    <div class="body">
+      <div class="ttl"><b title="${esc(i.title)}">${esc(i.title)}</b>${i.role ? `<i>${esc(i.role)}</i>` : i.fav ? '<i>fav</i>' : ''}</div>
+      <div class="kind">${esc(i.kind)} · ${fam(i.family)}</div>
+      <div class="key"><span class="tagline">${esc(i.tags.join(' '))}</span></div>
+      ${swatches(i.palette)}
+      <div class="src up">${esc(i.source)} · ${esc(i.provider)}</div>
+    </div></div>`;
+}
+function cardDigitised(i) {
+  const vs = D[i.id], v = vs?.[0];
+  if (!v) return `<div class="card empty" data-id="${esc(i.id)}">
+    <div class="pic">${pic(i.thumb, i.title)}</div>
+    <div class="body">
+      <div class="ttl"><b title="${esc(i.title)}">${esc(i.title)}</b>${i.role ? `<i>${esc(i.role)}</i>` : ''}</div>
+      <div class="kind">not yet · ${fam(i.family)}</div>
+      <div class="key"></div>
+      ${swatches(i.palette)}
+      <div class="src">no code version</div>
+    </div></div>`;
+  const score = v.overall != null ? v.overall.toFixed(3) : v.byEye != null ? `${v.byEye} by eye` : '';
+  return `<div class="card" data-id="${esc(i.id)}">
+    <div class="pic">${pic(v.thumb, v.name)}</div>
+    <div class="body">
+      <div class="ttl"><b title="${esc(v.path)}">${esc(v.name)}</b>${score ? `<i>${esc(score)}</i>` : ''}</div>
+      <div class="kind">code · ${fam(i.family)}${v.vibe.length ? ` · ${esc(v.vibe.join(' · '))}` : ''}</div>
+      <div class="key" title="${esc(v.label || '')}">${esc(v.label || '')}</div>
+      ${swatches(v.palette)}
+      <div class="src">${v.by ? `by ${esc(v.by)} · ` : ''}${vs.length} version${vs.length > 1 ? 's' : ''}${v.minutes ? ` · ${v.minutes} min` : ''}</div>
+    </div></div>`;
+}
+const card = (i) => (set === 'digitised' ? cardDigitised(i) : cardAuthentic(i));
+const label = (f, es) => `<div class="label">${esc(f).toUpperCase().replace('-', '-<br>')}<small>${es.length} piece${es.length === 1 ? '' : 's'}${set === 'digitised' ? ` · ${dig(es)} digitised` : ''}</small></div>`;
+const group = (f, es, cls = '') => `<div class="group ${cls}">${label(f, es)}<div class="cards">${es.map(card).join('')}</div></div>`;
+
+function render() {
+  const y = window.scrollY, d = set === 'digitised', c = A.counts;
+  document.title = `${d ? 'Digitised Set' : 'Calibration Set'} · Section B · UI Max`;
+  for (const t of document.querySelectorAll('.tab')) t.classList.toggle('on', t.dataset.set === set);
+  $('#sub').textContent = 'Section B, the UI reference set · ' + (d ? 'the code versions, as far as they go' : 'the authentic pieces, as collected');
+  $('#counts').innerHTML = (d
+    ? `<b>${c.digitisedCalibration}</b> of ${c.calibration} calibration pieces digitised · <b>${c.digitised}</b> of ${c.onTarget} on-target · ${c.versions} versions`
+    : `<b>${c.calibration}</b> calibration · <b>${c.bonus}</b> bonus · <b>${restCount}</b> more · ${c.pieces} pieces in the stash`)
+    + '<button class="act rebuild" title="node tools/app.mjs build: pick up new pieces and captures">↻</button>';
+  let h = `<h2>Calibration set <span>· ${c.calibration} pieces · ${calRows.length} families${d ? ` · ${c.digitisedCalibration} digitised` : ''}</span></h2>`;
+  h += calRows.map(([f, es]) => group(f, es)).join('');
+  h += `<h2>Bonus <span>· ${bonus.length} standouts outside the calibration set${d ? ` · ${dig(bonus)} digitised` : ''}</span></h2>`;
+  h += group('bonus', bonus);
+  const restDig = restRows.reduce((n, [, es]) => n + dig(es), 0);
+  h += `<h2>Everything else <span>· ${restCount} pieces · by family, off-target last${d ? ` · ${restDig} digitised` : ''}</span></h2>`;
+  h += restRows.map(([f, es]) => group(f, es, f === 'off-target' ? 'off' : '')).join('');
+  $('#main').innerHTML = h;
+  window.scrollTo(0, y);
+}
+
+const media = (src, thumb) => {
+  if (src) return /\.(mp4|webm)$/i.test(src) ? `<video src="../${esc(src)}" autoplay loop muted playsinline></video>` : `<img src="../${esc(src)}" alt="">`;
+  return thumb ? `<img src="${esc(thumb)}" alt="">` : '<div class="none">no picture on disk</div>';
+};
+function view(id, which = 0) {
+  const i = byId.get(id); if (!i) return;
+  const vs = D[id] || [], v = vs[which] || null;
+  const row = (k, val) => (val ? `<tr><td>${k}</td><td>${val}</td></tr>` : '');
+  let h = `<div class="media">
+    <figure class="${v ? '' : 'one'}"><figcaption>authentic <span>${esc(i.title)}</span></figcaption><div class="frame">${media(i.media, i.thumb)}</div></figure>
+    ${v ? `<figure><figcaption>code${v.overall != null ? ` · ${v.overall.toFixed(3)}` : ''}${v.byEye != null ? ` · ${v.byEye} by eye` : ''} <span>${esc(v.path)}</span></figcaption><div class="frame">${media(v.render, v.thumb)}</div></figure>` : ''}
+  </div>`;
+  h += `<div class="meta ${v ? '' : 'one'}"><div><h3>the piece</h3><table>
+    ${row('id', esc(i.id))}${row('family', esc(i.family))}${row('role', i.role ? `${esc(i.role)} of the calibration set` : i.bonus ? 'bonus' : '')}
+    ${row('kind', `${esc(i.kind)}${i.w ? ` · ${i.w} × ${i.h}` : ''}`)}${row('tags', esc(i.tags.join(' · ')))}
+    ${row('palette', swatches(i.palette))}${row('channel', esc(i.channel))}${row('by', esc(i.author))}
+    ${row('source', i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.source)} · ${esc(i.provider)}</a>` : esc(i.source))}
+    ${row('file', i.media ? `<a href="../${esc(i.media)}" target="_blank">${esc(i.media)}</a>` : '')}
+  </table></div>`;
+  if (v) {
+    const made = v.made ? [...(v.made.templates || []).map((t) => `template ${t}`), ...(v.made.plugins || []).map((p) => `plugin ${p}`)].join(', ') : '';
+    h += `<div><h3>the code</h3>${v.label ? `<p class="keyline">${esc(v.label)}${v.labelFrom ? ` <span class="muted">· from ${esc(v.labelFrom)}</span>` : ''}</p>` : ''}<table>
+      ${row('piece', `<a href="../${esc(v.live)}" target="_blank" rel="noopener">${esc(v.path)}</a> <span class="muted">(opens live, on the GPU)</span>`)}
+      ${row('score', `${v.overall != null ? `compare ${v.overall.toFixed(3)}` : ''}${v.byEye != null ? ` · ${v.byEye} by eye` : ''}${v.predicted != null ? ` · ${v.predicted} predicted` : ''}`.replace(/^ · /, ''))}
+      ${row('by', `${esc(v.by || v.origin || '')}${v.minutes ? ` · ${v.minutes} minutes` : ''}`.replace(/^ · /, ''))}
+      ${row('vibe', esc(v.vibe.join(' · ')))}
+      ${row('made', esc(made))}
+      ${row('compare', v.compare ? `<a href="../${esc(v.compare)}" target="_blank">the compare sheet</a>` : '')}
+      ${row('palette', swatches(v.palette))}
+      ${vs.length > 1 ? row('versions', `<div class="versions">${vs.map((x, n) => `<a data-v="${n}" class="${n === which ? 'on' : ''}">${esc(x.name)}${x.overall != null ? ` · ${x.overall.toFixed(3)}` : ''}${x.by ? ` · ${esc(x.by)}` : ''}</a>`).join('')}</div>`) : ''}
+    </table></div>`;
+  } else h += '<div><h3>the code</h3><p class="keyline muted">no code version yet</p></div>';
+  h += '</div>';
+  $('#viewBody').innerHTML = h;
+  $('#view').dataset.id = id;
+  $('#view').classList.add('open'); $('#view').scrollTop = 0;
+}
+const close = () => { $('#view').classList.remove('open'); $('#viewBody').innerHTML = ''; };
+
+$('.tabs').addEventListener('click', (e) => { const t = e.target.closest('.tab'); if (!t || t.dataset.set === set) return; set = t.dataset.set; history.replaceState(null, '', set === 'digitised' ? '#digitised' : location.pathname); render(); });
+$('#main').addEventListener('click', (e) => { const c = e.target.closest('.card'); if (c) view(c.dataset.id); });
+$('#viewBody').addEventListener('click', (e) => { const a = e.target.closest('a[data-v]'); if (a) view($('#view').dataset.id, +a.dataset.v); });
+$('#close').addEventListener('click', close);
+$('#view').addEventListener('click', (e) => { if (e.target === $('#view')) close(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+window.addEventListener('hashchange', () => { const s = location.hash === '#digitised' ? 'digitised' : 'calibration'; if (s !== set) { set = s; render(); } });
+$('#built').textContent = A.built.slice(0, 16).replace('T', ' ');
+render();
+
+// new bot work: the server counts the captures on disk; newer than this build means the sets are behind
+async function rebuild(btn) {
+  const all = document.querySelectorAll('button.act');
+  for (const b of all) { b.disabled = true; }
+  btn.textContent = 'rebuilding…';
+  try {
+    const r = await fetch('/__build-app?section=B', { method: 'POST' });
+    const text = await r.text();
+    if (!r.ok) throw new Error(text);
+    location.reload();
+  } catch (err) {
+    console.error(err);
+    btn.textContent = 'rebuild failed · run app.cmd';
+    for (const b of all) { b.disabled = false; }
+  }
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('button.act'); if (b) rebuild(b); });
+async function checkNews() {
+  try {
+    const s = await (await fetch(`/__app-stamp?since=${Date.parse(A.built) + 2000}`)).json();
+    $('#news').hidden = !(s.newer > 0);
+    if (s.newer > 0) $('#newsN').textContent = s.newer;
+  } catch { /* no server stamp: an older serve.mjs, or the page opened as a file */ }
+}
+checkNews(); setInterval(checkNews, 20000);
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "id": "arena-2935320",
+  "section": "B",
+  "bot": 6,
+  "channel": "digital-interfaces-dos-hud",
+  "family": "off-target",
+  "family_new": "hardware-panel: a photograph of a real control panel, dashboard or cockpit where the screen is one part of the hardware",
+  "vibe": ["cockpit readout"],
+  "vibe_new": null,
+  "a_vibe": null,
+  "kind": "image",
+  "what": "A studio photograph of an 80s Japanese concept car's interior in beige leather and purple trim: a blue fluorescent cluster (arc speedometer and tachometer, segment digits, a P R N D 2 1 column, a clock) behind the steering wheel and a centre touch-screen CRT of blue and green buttons for the air suspension (HEIGHT, SPRING, S-ABS, HIGH/NORM/LOW, HARD/SOFT, SPORTY/NORMAL)",
+  "layout": "A 1280 x 960 photograph: the wheel centre right, the cluster (~420 x 140 px) seen through its top, the touch screen (~270 x 190 px) in the purple centre stack left, the gear lever bottom left; inside the screen a 4 x 6 grid of labelled buttons with a car icon, green boxes for the active choices; a still",
+  "elements": ["gauge", "readout", "button", "menu", "grid", "label", "icon"],
+  "screen": ["photo-of-screen", "crt", "lcd"],
+  "people": false,
+  "process": "A press photograph of a car interior with its fluorescent cluster and CRT touch screen lit",
+  "systems": ["images (the photograph: content)", "for the two screens only: shape (button grid, arcs), glyphs, strokes"],
+  "start_from": [],
+  "level": "values",
+  "verdict": "not-yet",
+  "expected_score": 12,
+  "confidence": "high",
+  "missing": [
+    { "need": "the photographed car interior (nearly all of the frame)", "tag": "photo-content", "kind": "content",
+      "smallest_addition": "none: a photograph", "points": 70 }
+  ],
+  "blocker": "a photograph of a car interior",
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": false,
+  "notes": "The two screens are small but lovely references (the touch-screen button grid and the blue VFD arcs); as a piece it is a car photograph."
+}

@@ -1,0 +1,33 @@
+{
+  "id": "arena-26911932",
+  "section": "B",
+  "bot": 9,
+  "channel": "cyber-interfaces-and-lines",
+  "family": "anime-screen",
+  "family_new": null,
+  "vibe": ["drawn console"],
+  "vibe_new": null,
+  "a_vibe": null,
+  "kind": "gif",
+  "what": "Cowboy Bebop: a drawn fighter cockpit, its round grey bezel holding a green CRT with a red 'EMPTY' fuel alert and drop icon, a wireframe tunnel, button rows, scale ticks and '281'; a stick and a keypad below, side pods with red knobs",
+  "layout": "The cockpit cel fills the 701 x 522 frame symmetrically about x 350: a round bezel (x 165-520, y 0-315) framing a green screen (x 240-445, y 80-230) with a vertical tick scale at its left, 'EMPTY' in 40 px red condensed caps at the lower left beside a drop, a wireframe box tunnel in a square at the right, two rows of small buttons along its foot and a digit readout at the top right; the stick below the screen, a 6 x 5 keypad at the bottom centre, side pods at both edges; the alert blinks over 32 frames of 30 ms.",
+  "elements": ["readout", "alert", "wireframe", "rule", "icon", "footage"],
+  "screen": ["drawn", "crt", "glow"],
+  "people": false,
+  "process": "A cel-painted cockpit with flat greys and ink outlines, its screen a drawn green CRT graphic with a blinking red alert.",
+  "systems": ["shape (the cel's flat colour regions)", "strokes (ink outlines; the screen's tunnel wireframe and ticks)", "glyphs (EMPTY in Bahnschrift condensed, digits)", "drivers (visible blink)", "post: bloom on the screen"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "partly",
+  "expected_score": 38,
+  "confidence": "low",
+  "missing": [
+    { "need": "the drawn cockpit around the screen (70 % of the frame) as flat regions and outlines", "tag": "cel-trace", "kind": "tool", "smallest_addition": "a tool that segments a flat-colour cel into colour regions as shape polygons and its ink lines as strokes (trace.py for the lines, k-means regions for the fills)", "points": 20 },
+    { "need": "the screen's small labels and readout", "tag": "tiny-writing", "kind": "content", "smallest_addition": "stand-ins at measured boxes", "points": 3 }
+  ],
+  "blocker": "the drawn cockpit is content until a cel can be traced into regions",
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": true,
+  "notes": "Only one frame was sampled (the trace: 32 frames at 30 ms, full palette, edges 2.3 px). A cel of flat greys and ink lines is the engine's strength once it can be traced; the screen itself is easy."
+}

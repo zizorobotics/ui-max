@@ -1,0 +1,32 @@
+{
+  "id": "arena-4340703",
+  "section": "B",
+  "bot": 9,
+  "channel": "cyber-interfaces-and-lines",
+  "family": "a-like",
+  "family_new": null,
+  "vibe": ["wireframe cyber"],
+  "vibe_new": null,
+  "a_vibe": "pixel craft",
+  "kind": "gif",
+  "what": "A coarse pixel rendering of Michelangelo's David turning on black: green cells with white highlights and loose green specks, enlarged by nearest neighbour; no interface",
+  "layout": "A 60 x 60 cell grid shown at 20 px a cell on a 1200 x 1200 square: the figure about 14 cells wide and 40 tall centred at x 28, y 30 of the grid, a scatter of single-cell specks round it; three exact colours (black, #00ff66, white); the figure turns about its vertical axis and thins to a sliver over 30 frames of 100 ms.",
+  "elements": ["particles", "portrait"],
+  "screen": ["bitmap", "none"],
+  "people": true,
+  "process": "A 3D scan of a statue turned on a turntable, sampled to a 60 x 60 grid of three colours (lit, highlight, empty) with stray points, upscaled by nearest neighbour.",
+  "systems": ["pixels (one sprite at scale 20 with 30 frames read off the gif by tools/pixelgrid.py, a frame driver)", "display flat"],
+  "start_from": ["house-props-doc", "bayer-torus"],
+  "level": "values",
+  "verdict": "now",
+  "expected_score": 90,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the statue as a process (a turning model sampled to cells)", "tag": "mesh-content", "kind": "content", "smallest_addition": "none needed for a facsimile: transcribe the 30 frames' cells", "points": 0 }
+  ],
+  "blocker": null,
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": true,
+  "notes": "Trace: 1-bit-hard edges, 3 exact colours, 30 frames at 100 ms, 'pulse' (the silhouette narrows as it turns). Extract every gif frame and transcribe its 60 x 60 cells: pure data, exact. People true for the statue's figure; not an interface (a-like)."
+}

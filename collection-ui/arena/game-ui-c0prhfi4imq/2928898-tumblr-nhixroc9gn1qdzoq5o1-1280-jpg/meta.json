@@ -1,0 +1,77 @@
+{
+  "id": "arena-2928898",
+  "source": "arena",
+  "kind": "image",
+  "title": "tumblr_nhixroc9gn1qdzoq5o1_1280.jpg",
+  "description": "",
+  "author": "Lauren Gallagher",
+  "url": "https://www.are.na/block/2928898",
+  "source_url": "https://vividplanet.tumblr.com/post/149570983783",
+  "provider": "https://66.media.tumblr.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/2928898-tumblr-nhixroc9gn1qdzoq5o1-1280-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 853,
+  "height": 1280,
+  "orientation": "portrait",
+  "palette": [
+    "#a7a2a0",
+    "#0b2523",
+    "#414246",
+    "#615759",
+    "#8d8482"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "fd7f5b8999933b3f",
+  "tags": [
+    "image",
+    "portrait",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "vector-y2k",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 2928898,
+    "class": "Image",
+    "connected_at": "2021-02-09T22:04:56.815Z",
+    "created_at": "2018-10-24T22:31:16.828Z"
+  },
+  "section": "B",
+  "vibe": [
+    "vector flash"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "label",
+    "cursor",
+    "rule"
+  ],
+  "screen": [
+    "photo-of-screen",
+    "crt",
+    "scanlines",
+    "curvature",
+    "blur",
+    "glow"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "partly",
+    "expected": 40,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "A left-aligned stack of six lowercase words (cap height ~60 px on the photo, line pitch ~110 px) from ~20 % to ~65 % height, the first word white with a glow on a dark band, the rest near-black; under them a small product tag at left, a vertical rule and two lines of help text, and at the bottom a white tab bar with MAIN MENU and THREE; the screen is seen slightly from below and the left, so lines converge and the top third is out of focus, with the bezel's dark corner at bottom right; horizontal scanlines run through everything; a still.",
+    "what": "A photograph of a CRT showing Wipeout 3's main menu (853 x 1280): six menu words in the squared Designers Republic face, black on pale grey with the selected single race glowing white, a help line and MAIN MENU tab at the bottom, scanlines, curvature and a soft focus falloff.",
+    "proposal": null
+  }
+}

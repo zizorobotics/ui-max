@@ -1,0 +1,77 @@
+{
+  "id": "arena-4288007",
+  "source": "arena",
+  "kind": "image",
+  "title": "hunterkiller_volk_territorystudio_01.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4288007",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4288007-hunterkiller-volk-territorystudio-01-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1280,
+  "height": 1024,
+  "orientation": "landscape",
+  "palette": [
+    "#0a0a0a",
+    "#123513"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "e5a6a2aa1d9db9b1",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4288007,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:51:42.453Z",
+    "created_at": "2019-05-16T19:51:42.442Z"
+  },
+  "section": "B",
+  "vibe": [
+    "instrument console",
+    "war room",
+    "phosphor text"
+  ],
+  "elements": [
+    "readout",
+    "label",
+    "box",
+    "menu",
+    "gauge",
+    "tape",
+    "compass",
+    "list",
+    "rule",
+    "icon",
+    "alert"
+  ],
+  "screen": [
+    "clean-render",
+    "glow"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "partly",
+    "expected": 52,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "1280 x 1024 on black: two header bars (515 x 25 px) at y 60 with 22 px segment numerals, a left half with two tube drawings (370 x 50 px) and caption pairs, a centre column with a 120 x 120 firing box, a ringed value and a 190 px half dial over a strip, a right block with MK 48 (22 px) and a five-row status list; bearing strips at y 495 left and right under tab rows; a rule at y 575; four column captions at y 610; the toggle chain (190 x 25 px buttons in four columns, joined by 1 px lines), two LAT / LON blocks, two 110 px ring gauges bottom right; type a squarish segment-like Cyrillic and Latin face 6-22 px; static.",
+    "what": "The Russian torpedo console from Hunter Killer: two header readouts (15.AX) in a segment face on dark green bars, the title ТОРПЕДА, two torpedo tubes as line drawings with valve labels, a firing-solution box, MK 48 with a status list (GOOD), a half dial with a compass strip, tab rows over bearing strips (N 90 S 270 N), a chain of toggle buttons joined by lines (BGK CAP, TUBE, РАКЕТА, СТРЕЛЬБА, ТОР СТОП) with green on/off squares, and two ring gauges; bright green on black with a soft glow",
+    "proposal": "instrument console: operator screens of real machinery (sonar waterfalls, radar discs with rings and sweeps, filled readout boxes, button grids, bar gauges, audio desks) in one phosphor hue on black, flat and realistic"
+  }
+}

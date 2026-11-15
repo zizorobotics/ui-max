@@ -9,7 +9,7 @@
 //   node tools/library.mjs build                         → library/index.json + index.data.js (the page reads the latter)
 //   node tools/library.mjs search <words…> [--kind k] [--vibe v] [--limit n]   the deep check before building anything
 //   node tools/library.mjs list [--kind rules|emitters|shades|generators|passes|fields|systems|patterns|sdf|templates|plugins]
-//                                [--vibe "paper & ink"] [--origin foundation|bot-made]
+//                                [--vibe "paper & ink"] [--origin foundation|bot-made] [--section A|B|other]
 //   node tools/library.mjs show <id | name>              everything about one entry, code included
 //   node tools/library.mjs check                         every entry has a doc, an origin and vibes; stale curated keys; notes
 //   node tools/library.mjs previews [name…] [--force]   small pictures of templates and plugin examples (GPU, one at a time)
@@ -19,7 +19,12 @@ import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSy
 import { spawnSync } from 'node:child_process';
 import { join, relative, resolve, dirname, basename } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { loadRecipes, vibeNames, derivePiece } from './recipes.mjs';
+import { loadRecipes, vibeNames, vibeNamesB, derivePiece } from './recipes.mjs';
+
+// Sections: A the art collection (the default, every entry without a section), B the UI reference set, other a project
+// outside both (a website, a game, a product UI: the entry also names its "project"). The library is shared by all three.
+export const SECTIONS = ['A', 'B', 'other'];
+export const sectionOf = (m) => (SECTIONS.includes(m?.section) ? m.section : 'A');
 
 export const ROOT = resolve(fileURLToPath(import.meta.url), '..', '..');
 const LIB = join(ROOT, 'lib', 'engine');
@@ -231,7 +236,7 @@ export function readTemplates() {
   return loadRecipes().filter((r) => r.doc?.recipe).map((r) => {
     const m = r.doc.recipe;
     const preview = join(OUT, 'previews', `${r.key}.png`);
-    return { id: `templates/${r.key}`, kind: 'templates', group: 'templates', name: r.key, title: r.doc.name ?? r.key, doc: m.note ?? '', vibes: m.vibe ?? [], family: m.family ?? null,
+    return { id: `templates/${r.key}`, kind: 'templates', group: 'templates', name: r.key, title: r.doc.name ?? r.key, doc: m.note ?? '', vibes: m.vibe ?? [], family: m.family ?? null, section: sectionOf(m), project: m.project ?? null,
       reference: m.reference ?? null, score: typeof m.metrics?.overall === 'number' ? m.metrics.overall : null, region: typeof m.metrics?.region === 'number' ? m.metrics.region : null,
       verified: m.verified ?? null, rounds: m.rounds ?? null, derivedFrom: m.derivedFrom ?? null, code: m.code ?? null, origin: ORIGINS.includes(m.origin) ? m.origin : 'foundation', by: m.by ?? null, since: m.verified ?? null,
       file: r.rel, image: existsSync(preview) ? `previews/${r.key}.png` : null, doc_: r.doc };
@@ -257,7 +262,7 @@ export function readPlugins() {
       }
       const preview = join(OUT, 'previews', 'plugins', `${kind}-${name}.png`);
       out.push({ id: `plugins/${kind}/${name}`, kind: 'plugins', group: 'plugins', name: `${kind}/${name}`, title: m.name ?? `${kind}/${name}`, doc: m.summary ?? '', vibes: Array.isArray(m.vibe) ? m.vibe : [],
-        pluginKind: m.kind ?? kind, origin: ORIGINS.includes(m.origin) ? m.origin : 'bot-made', by: m.by ?? null, since: m.since ?? null, status: m.status ?? 'proposed', for: m.for ?? null,
+        pluginKind: m.kind ?? kind, origin: ORIGINS.includes(m.origin) ? m.origin : 'bot-made', by: m.by ?? null, since: m.since ?? null, status: m.status ?? 'proposed', for: m.for ?? null, section: sectionOf(m), project: m.project ?? null,
         params: m.params ?? {}, seeAlso: m.seeAlso ?? [], defines, file: rel(mf), dir: rel(dir), image: existsSync(preview) ? `previews/plugins/${kind}-${name}.png` : null,
         design: existsSync(join(dir, 'DESIGN.md')) ? readFileSync(join(dir, 'DESIGN.md'), 'utf8').slice(0, 1500) : null, error });
     }
@@ -332,24 +337,30 @@ export async function buildIndex({ write = true } = {}) {
   // curated vibes, importance, when
   const curatedPath = join(OUT, 'curated.json');
   const curated = existsSync(curatedPath) ? JSON.parse(readFileSync(curatedPath, 'utf8')) : {};
-  const vibes = vibeNames();
+  const vibes = vibeNames(), vibesB = vibeNamesB();
   const entries = [];
   for (const e of [...atoms, ...templates, ...plugins]) {
     const u = usage.get(e.id) ?? { by: [], vibes: {} };
     const c = curated[e.id] ?? null;
     const usageVibes = Object.entries(u.vibes).sort((a, b) => b[1] - a[1]).map(([v]) => v);
     const own = e.vibes ?? [];
-    const merged = [...new Set([...(own.length ? own : []), ...(c?.vibes ?? []), ...usageVibes])].filter((v) => vibes.includes(v));
+    // Section A entries (the atoms and everything without a section) carry the 13 vibes of docs/vibes.md; Section B
+    // entries (recipes and plugins made for the UI reference set, "section": "B") carry the vibes of docs/vibes-b.md;
+    // a Section other entry (a project outside both) may carry either list's words
+    const section = sectionOf(e);
+    const known = section === 'B' ? vibesB : section === 'other' ? [...vibes, ...vibesB] : vibes;
+    const merged = [...new Set([...(own.length ? own : []), ...(c?.vibes ?? []), ...usageVibes])].filter((v) => known.includes(v));
     const uses = u.by.length;
     const importance = e.group !== 'atoms' ? (e.score != null ? (e.score >= 0.9 ? 'core' : e.score >= 0.8 ? 'common' : 'niche') : 'niche') : (c?.importance ?? (uses >= 6 ? 'core' : uses >= 2 ? 'common' : 'niche'));
     const notePath = join(OUT, 'notes', `${e.id}.md`);
     const { doc_, ...rest } = e;
-    entries.push({ ...rest, vibes: merged, vibesFrom: own.length ? 'own' : c?.vibes?.length && usageVibes.length ? 'curated + usage' : c?.vibes?.length ? 'curated' : usageVibes.length ? 'usage' : 'none',
+    entries.push({ ...rest, section, vibes: merged, vibesFrom: own.length ? 'own' : c?.vibes?.length && usageVibes.length ? 'curated + usage' : c?.vibes?.length ? 'curated' : usageVibes.length ? 'usage' : 'none',
       importance, importanceFrom: e.group !== 'atoms' ? 'score' : c?.importance ? 'curated' : 'usage', when: c?.when ?? null, uses, usedBy: u.by.slice(0, 40), usageVibes: u.vibes,
       notes: existsSync(notePath) ? readFileSync(notePath, 'utf8') : null });
   }
-  const index = { built: new Date().toISOString(), vibes, colours: COLOURS, kinds: [...ATOM_KINDS, 'templates', 'plugins'],
-    counts: { atoms: atoms.length, templates: templates.length, plugins: plugins.length, 'bot-made': entries.filter((e) => e.origin === 'bot-made').length }, entries };
+  const index = { built: new Date().toISOString(), vibes, vibesB, colours: COLOURS, kinds: [...ATOM_KINDS, 'templates', 'plugins'],
+    counts: { atoms: atoms.length, templates: templates.length, plugins: plugins.length, 'bot-made': entries.filter((e) => e.origin === 'bot-made').length,
+      'section B': entries.filter((e) => e.section === 'B').length, 'section other': entries.filter((e) => e.section === 'other').length }, entries };
   if (write) {
     mkdirSync(OUT, { recursive: true });
     writeFileSync(join(OUT, 'index.json'), JSON.stringify(index, null, 1) + '\n');
@@ -463,6 +474,7 @@ if (isMain) {
     let rows = idx.entries;
     if (opt('kind')) rows = rows.filter((e) => e.kind === opt('kind'));
     if (opt('vibe')) rows = rows.filter((e) => e.vibes.includes(opt('vibe')));
+    if (opt('section')) rows = rows.filter((e) => String(e.section ?? 'A').toLowerCase() === opt('section').toLowerCase());
     if (opt('origin')) rows = rows.filter((e) => e.origin === opt('origin'));
     if (opt('group')) rows = rows.filter((e) => e.group === opt('group'));
     console.log('id                                 o i  vibes                      uses  when / doc      (o: F foundation, B bot-made; i: C core, c common, n niche)');

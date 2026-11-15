@@ -1,0 +1,81 @@
+{
+  "id": "arena-10675893",
+  "source": "arena",
+  "kind": "image",
+  "title": "valorant-timeline.png",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10675893",
+  "source_url": "https://interfaceingame.com/wp-content/uploads/valorant/valorant-timeline.png",
+  "provider": "https://interfaceingame.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10675893-valorant-timeline-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#935d61",
+    "#617079",
+    "#4d4f5f",
+    "#353944",
+    "#8fa5a0"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "4f033f3d7575470f",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10675893,
+    "class": "Image",
+    "connected_at": "2021-02-09T22:35:31.694Z",
+    "created_at": "2021-02-09T22:35:31.674Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid",
+    "war room"
+  ],
+  "elements": [
+    "table",
+    "list",
+    "menu",
+    "readout",
+    "label",
+    "portrait",
+    "icon",
+    "map",
+    "bar",
+    "timestamp",
+    "button",
+    "footage"
+  ],
+  "screen": [
+    "clean-render",
+    "blur"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "partly",
+    "expected": 42,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Top: a full-width nav bar (five tracked caps, PLAY in a lighter trapezoid at centre) and a right rail of square party icons; centred 13 VICTORY 11 (60 px, teal, pale yellow, red) over five tracked-caps tabs with the active one underlined; a full-width strip of 24 equal cells (~55 px pitch, a gap and a swap icon after 12), each with a round number, two thin vertical bars and an icon; below, three columns: a scoreboard table (10 rows of ~40 px: portrait, name over agent, score, K, A, econ, equip; five teal rows, a gap, five red rows), an event log (11 rows: killer portrait, time, weapon silhouette, distance, victim portrait; row tint by side), and the map (a traced grey plan ~350 px with coloured markers); a faded PLAY AGAIN button bottom centre; a still.",
+    "what": "Valorant's match timeline (1920 x 1080): a 13 VICTORY 11 header with tabs, a strip of 24 round cells with twin teal and red bars and outcome icons (round 7 selected), a ten-row scoreboard in teal and red, a kill-feed event log with portraits and weapon silhouettes, a grey floor-plan map with markers, over a blurred backdrop.",
+    "proposal": null
+  }
+}

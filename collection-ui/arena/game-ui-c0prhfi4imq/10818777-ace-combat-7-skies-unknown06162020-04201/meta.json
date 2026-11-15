@@ -1,0 +1,75 @@
+{
+  "id": "arena-10818777",
+  "source": "arena",
+  "kind": "image",
+  "title": "ace-combat-7-skies-unknown06162020-042013-12964.jpg",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10818777",
+  "source_url": "https://gameuidatabase.com/uploads/Ace-Combat-7-Skies-Unknown06162020-042013-12964.jpg",
+  "provider": "https://gameuidatabase.com",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10818777-ace-combat-7-skies-unknown06162020-04201",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#112d59",
+    "#040a15",
+    "#2c558c"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "7e7e7e7fbe373f5f",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10818777,
+    "class": "Image",
+    "connected_at": "2021-02-18T19:23:35.668Z",
+    "created_at": "2021-02-18T19:23:35.628Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid",
+    "hologram glow"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "label",
+    "rule",
+    "icon",
+    "diagonal",
+    "grid"
+  ],
+  "screen": [
+    "clean-render",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "close",
+    "expected": 74,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Left column on 1920 x 1080: a double rule at x 188-195 running the full height, the ~36 px title at (202, 105-140), eight items at x 230 with a 40 px pitch (y 218-525, ~26 px caps), the submenu (~17 px) at x 498, y 340-410 joined by an elbow bracket, the selection glow at (190, 230) with a horizontal streak to x ~760, two thin diagonal lines converging from the left edge through the list (a frustum), the description at y 828 and the prompt at y 1007; the right two thirds are only the blurred backdrop: soft blue blocks and a darker ring on a dot grid of ~40 px; a still.",
+    "what": "Ace Combat 7's main menu: a left-aligned list of eight items in light cyan caps with a three-item submenu bracketed off STEAM STORE, the selected item marked by an orange glowing tick and a light streak along its row, thin perspective lines and a double vertical rule, a description line and an OK prompt, over a defocused deep-blue backdrop of blurred screens and a faint dot grid.",
+    "proposal": null
+  }
+}

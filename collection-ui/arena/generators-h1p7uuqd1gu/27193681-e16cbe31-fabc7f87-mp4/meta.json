@@ -1,0 +1,79 @@
+{
+  "id": "arena-27193681",
+  "source": "arena",
+  "kind": "video",
+  "title": "e16cbe31-fabc7f87.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/27193681",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/27193681-e16cbe31-fabc7f87-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#dfdfdf",
+    "#272b2a",
+    "#b15887",
+    "#4f545b"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "cccacacecacecccc",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 27193681,
+    "class": "Attachment",
+    "connected_at": "2024-03-26T11:24:26.162Z",
+    "created_at": "2024-03-26T11:24:26.150Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "menu",
+    "button",
+    "slider",
+    "label",
+    "readout",
+    "swatch",
+    "progress",
+    "canvas",
+    "cursor",
+    "footage"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 42,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "A 1444 x 1013 app at (238, 33) on light grey, the same panel and bottom bar as its sibling (outlined pills and sliders on black, uppercase section labels, four colour stripes, S M L XL links; size fields, play button and scrubber, Record, start and duration, Export .jpg); the canvas square (782 x 782 at (720, 52)) is filled by bands ~11-15 px thick (horizontal in one state, vertical in the other), each band a sequence of letters whose widths or heights stretch to the length of a run of equal tone, so the clip's shapes show as patches of one letter and colour; it plays continuously.",
+    "what": "The same black-and-white tool in Video mode: a clip's tones are cut into four levels and each row or column of the canvas is rebuilt from runs of the letters S, M, L and XL, each letter stretched to fill its run, in four colours (pink, blue, salmon, green); the panel adds Select File and a two-thumb Levels slider.",
+    "proposal": null
+  }
+}

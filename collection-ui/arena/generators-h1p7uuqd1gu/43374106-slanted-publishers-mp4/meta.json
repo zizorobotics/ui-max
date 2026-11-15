@@ -1,0 +1,78 @@
+{
+  "id": "arena-43374106",
+  "source": "arena",
+  "kind": "video",
+  "title": "@slanted_publishers.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/43374106",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/43374106-slanted-publishers-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1180,
+  "height": 720,
+  "orientation": "landscape",
+  "palette": [
+    "#fbfbfb",
+    "#000000",
+    "#af0201",
+    "#c8c9c9",
+    "#7f6768"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "2609393938786106",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "light"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 43374106,
+    "class": "Attachment",
+    "connected_at": "2026-02-06T16:00:21.831Z",
+    "created_at": "2026-02-06T16:00:21.815Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "image-to-marks",
+  "a_vibe": "pixel craft",
+  "elements": [
+    "canvas",
+    "grid",
+    "label",
+    "checkbox",
+    "button",
+    "slider",
+    "swatch",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 50,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "a 1180 x 720 recording: a 158 px light-grey sidebar (x 0–158): a 24 px two-line light sans title, a 10 px intro paragraph (eleven lines), small labels over native checkboxes, three outlined pill buttons (save image, clear drawing, new flower), a 'flower' checkbox, plain range sliders (resolution, outline; light pixels brightness / offset; dark pixels brightness / offset) at ~27 px pitch with bold group heads, a 'brush color' label over a 6 x 4 grid of 19 px rounded swatches; the canvas on #f8f8f8 with the pixel flower centred, ~600 px across on a 16 px cell grid",
+    "what": "'Coding Hydraulic Tiles' (shared by Slanted): a flower photograph pixelated into ~16 px cells, its light and dark pixels pushed toward white and black by sliders, an outline of a chosen brush colour grown round it, and cells painted by hand, beside a light-grey p5 sidebar of a title, an intro paragraph, checkboxes, outlined buttons, plain sliders and a 6 x 4 swatch grid",
+    "proposal": "image-to-marks"
+  }
+}

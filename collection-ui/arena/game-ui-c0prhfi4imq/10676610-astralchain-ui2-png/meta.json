@@ -1,0 +1,83 @@
+{
+  "id": "arena-10676610",
+  "source": "arena",
+  "kind": "image",
+  "title": "astralchain_ui2.png",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10676610",
+  "source_url": "https://tcrf.net/images/e/ee/AstralChain_UI2.png",
+  "provider": "https://tcrf.net",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10676610-astralchain-ui2-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 2048,
+  "height": 2048,
+  "orientation": "square",
+  "palette": [
+    "#000000",
+    "#3c3644",
+    "#6583a6",
+    "#626167",
+    "#386096"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "a0c929692fe3efe6",
+  "tags": [
+    "image",
+    "square",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10676610,
+    "class": "Image",
+    "connected_at": "2021-02-09T23:01:53.034Z",
+    "created_at": "2021-02-09T23:01:52.970Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid"
+  ],
+  "elements": [
+    "menu",
+    "list",
+    "card",
+    "table",
+    "bar",
+    "gauge",
+    "readout",
+    "label",
+    "icon",
+    "window",
+    "map",
+    "button",
+    "thumbnail",
+    "hazard-stripe",
+    "reticle"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "partly",
+    "expected": 45,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A packed sheet in two bands: the upper third holds HUD parts on black (top-left health cluster with hatched buff bars and percentage labels, pick-up notices with bracket corners, a d-pad cluster, a dialogue box with a name tab and three lines, a reticle line to a pink target, a centred AUTO SAVING box, a minimap, a blue mission panel of 11 rows with checkboxes and a highlighted row, tilted close prompts); the lower two thirds hold menu cards (~330-400 px wide slate panels, each with a // TITLE tab above, micro-labels ITEM INFO and STATE ALLGREEN, rows of label and right-aligned 9999 values, dotted rules, and a hatched footer with // INFORMATION), a stack of nine blue category buttons with one selected, a Legion card with an emblem row and a SWORD C4+ bar, two cards holding screenshots, a ring of five Legion emblems with LEGIONS' STATUS; Japanese gothic and a rounded geometric latin face, 12-36 px; a still.",
+    "what": "The Astral Chain UI parts sheet (2048 x 2048): about thirty HUD and menu parts on a dark or transparent ground (health and buff bars, an auto-save box, a minimap, a pinned mission list, a dialogue box, profile, equipment, Legion, information and file cards, a category list, a colour-set list, a Legion status ring), in slate panels with blue, mint and pink accents and Japanese placeholder text.",
+    "proposal": null
+  }
+}

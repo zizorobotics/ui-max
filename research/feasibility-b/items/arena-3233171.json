@@ -1,0 +1,33 @@
+{
+  "id": "arena-3233171",
+  "section": "B",
+  "bot": 6,
+  "channel": "digital-interfaces-dos-hud",
+  "family": "hud-cockpit",
+  "family_new": null,
+  "vibe": ["cockpit readout", "surveillance frame"],
+  "vibe_new": null,
+  "a_vibe": null,
+  "kind": "gif",
+  "what": "A plain white-on-black targeting readout in Latin-Cyrillic capitals (CYCTEMA PHK 90, PTE ^56.001, KYPC: BOCTOK, C1 860.443; X, Z, Y, C2 905.009, OX: 22_67_BZ) round a centred crosshair in four corner brackets, the numbers ticking and TARGET LOCKED blinking in at the top right",
+  "layout": "A 400 x 417 black frame: a four-line block top left (14 px Arial-like capitals, 24 px leading, values tabbed to x~85), TARGET LOCKED right-aligned on the first line, a four-line block bottom left with C2's value tabbed and the OX code right-aligned on the last line, the crosshair (~90 px, 1 px lines) and its brackets (~90 px box, 20 px arms) at the centre; 18 frames at 100 ms (24-frame loop with holds): values change every frame, the brackets tighten, the lock label blinks",
+  "elements": ["reticle", "readout", "label", "alert"],
+  "screen": ["clean-render", "none"],
+  "people": false,
+  "process": "A designed OSD: a few lines of set type whose numbers a script ticks, a crosshair and brackets drawn as 1 px lines, rendered clean",
+  "systems": ["glyphs (Arial on measured boxes; one glyphs item per changing value, text per frame by visible keys or a small shader)", "strokes (crosshair, bracket corners with a scale driver)", "display flat"],
+  "start_from": ["kunst-tunnels", "talk-normal"],
+  "level": "foundation",
+  "verdict": "now",
+  "expected_score": 80,
+  "confidence": "medium",
+  "missing": [
+    { "need": "numbers that change every frame with a format (860.443, ^56.001)", "tag": "readout-numbers", "kind": "engine",
+      "smallest_addition": "a readout element: a value from keys or a noise walk, formatted (decimals, leading zeros, prefix) into glyphs every frame", "points": 8 }
+  ],
+  "blocker": null,
+  "calibration_candidate": true,
+  "why": "the simplest OSD in the slice: Arial-like white type, a crosshair and brackets on black, ticking numbers; exact and measurable, no people",
+  "used_trace": true,
+  "notes": "The trace has holds (24 loop frames over 18 gif frames): read each frame's values from the gif's own frames. The Cyrillic is faked with Latin capitals (KYPC, BOCTOK): type it as written."
+}

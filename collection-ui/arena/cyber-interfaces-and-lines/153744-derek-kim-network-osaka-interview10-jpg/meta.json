@@ -1,0 +1,79 @@
+{
+  "id": "arena-153744",
+  "source": "arena",
+  "kind": "image",
+  "title": "derek_kim_network_osaka_interview10.jpg",
+  "description": "",
+  "author": "James Chae",
+  "url": "https://www.are.na/block/153744",
+  "source_url": "http://www.designboom.com/weblog/images/images_2/andy/derek_kim/derek_kim_network_osaka_interview10.jpg",
+  "provider": "http://www.designboom.com",
+  "channels": [
+    "cyber-interfaces-and-lines",
+    "sci-fi-hud"
+  ],
+  "dir": "collection-ui/arena/cyber-interfaces-and-lines/153744-derek-kim-network-osaka-interview10-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 650,
+  "height": 918,
+  "orientation": "portrait",
+  "palette": [
+    "#0f0f0f",
+    "#1d1d7b",
+    "#574d46",
+    "#312b4d"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "000c334d2d4d4c08",
+  "tags": [
+    "image",
+    "portrait",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "hud-cockpit",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 153744,
+    "class": "Image",
+    "connected_at": "2024-03-31T14:25:51.555Z",
+    "created_at": "2013-09-23T14:31:47.965Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cockpit readout",
+    "vector flash"
+  ],
+  "elements": [
+    "gauge",
+    "reticle",
+    "compass",
+    "tape",
+    "readout",
+    "label",
+    "box",
+    "hazard-stripe",
+    "menu",
+    "icon"
+  ],
+  "screen": [
+    "clean-render",
+    "none"
+  ],
+  "judge": {
+    "bot": 9,
+    "verdict": "partly",
+    "expected": 45,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 650 x 918 portrait, symmetric about x 325 like the cockpit itself: the HUD block at the top (x 250-400, y 125-235: heading scale, pitch marks, readout boxes), the main panel below (y 280-470) with two square orange MFDs either side of a 4 x 6 keypad, a row of knobs, the blue MFD (x 265-385, y 500-620) with a compass rose, flanked by caution blocks left and a horizon ball, radar rose and three round gauges right, a lower console of two clocks and a boxed stick panel (y 650-790); everything outlined 1 px in orange, white or yellow with 4-5 px squared labels; hazard stripes as yellow and black diagonals; a still.",
+    "what": "Derek Kim's flat vector map of a fighter cockpit's panels on charcoal: the HUD symbology at the top, two orange MFDs, a keypad, a blue compass MFD, round gauges, an attitude ball, a radar rose, hazard-striped FIRE and caution switches, dozens of tiny labels",
+    "proposal": null
+  }
+}

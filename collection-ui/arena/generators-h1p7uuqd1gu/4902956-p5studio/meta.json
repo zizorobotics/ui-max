@@ -1,0 +1,79 @@
+{
+  "id": "arena-4902956",
+  "source": "arena",
+  "kind": "link",
+  "title": "p5studio",
+  "description": "",
+  "author": "U-Zor Media",
+  "url": "https://www.are.na/block/4902956",
+  "source_url": "https://p5studio.timrodenbroeker.now.sh/",
+  "provider": "Timrodenbroeker",
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/4902956-p5studio",
+  "file": null,
+  "preview": "preview.png",
+  "frames": null,
+  "width": 1280,
+  "height": 1280,
+  "orientation": "square",
+  "palette": [
+    "#131313",
+    "#e8e9e9",
+    "#867b7b",
+    "#ac4949",
+    "#a49e9e"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "6196969696868661",
+  "tags": [
+    "link",
+    "square",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "preview-only",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4902956,
+    "class": "Link",
+    "connected_at": "2023-11-10T11:54:54.039Z",
+    "created_at": "2019-08-27T08:47:01.493Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "elements": [
+    "logo",
+    "list",
+    "label",
+    "slider",
+    "swatch",
+    "button",
+    "icon",
+    "menu",
+    "canvas",
+    "grid",
+    "footage"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 55,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1280 x 1280 page: a 330 px left panel on #141414 (the bold red logo ~32 px, a 300 x 210 bordered list of six 35 px rows with name left and HIDE right, the first highlighted light grey; then label-left rows every ~45 px: a text box, two sliders with red knobs on hairlines, four 28 px colour circles, a font name, an outlined red-text button, three align icons); a black middle column with the poster (586 x 810 at (347, 234)); a 330 px right panel (two section titles, two sliders, four label/outlined-button rows); the poster: a grid of ~1 px grey vertical rules every ~11 px and a few horizontal rules, the photograph clipped to a parallelogram slanting up to the right, three lines of red thin capitals (~205 px cap height, tight leading) running off the right edge, a red 'Subline' centred at the foot; static.",
+    "what": "The link preview of p5studio: a dark poster tool with a red logo, a layer list with HIDE toggles, text, size, line-height, colour, font and align controls on the left, view and output controls on the right, and in the middle a poster of 'NAM JUNE PAIK' in huge thin red capitals over a grey fossil-stone photograph cut into a slanted band on a light grid of rules.",
+    "proposal": null
+  }
+}

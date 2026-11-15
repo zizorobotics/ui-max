@@ -1,0 +1,33 @@
+{
+  "id": "arena-182175",
+  "section": "B",
+  "bot": 9,
+  "channel": "cyber-interfaces-and-lines",
+  "family": "anime-screen",
+  "family_new": null,
+  "vibe": ["cockpit readout", "drawn console"],
+  "vibe_new": null,
+  "a_vibe": null,
+  "kind": "gif",
+  "what": "An 80s mecha anime gun-sight: a slanted slate-blue HUD frame over a drawn tunnel where green robots advance, white target brackets and lock lines on them, a red bar on top, a blue bar at the right, coloured pills below, three lines of stylised code",
+  "layout": "On a 500 x 375 frame of black: a wide polygonal frame (x 15-470, y 40-320) with a chamfered outline and inner panel lines, its window onto a cel of a round tunnel with three robots; a white vertical sight line at x 245 from top to bottom, small bracket marks and two linked target boxes on the near robot, a stepped leader at the top left, three lines of 9 px angular glyphs at the lower left; a red slab at the top centre, a blue bar down the right edge, a pink wedge and a teal pill at the bottom, a teal dot at the left; the robots move and the marks follow over 13 frames of 40 ms.",
+  "elements": ["reticle", "box", "bar", "label", "footage", "rule"],
+  "screen": ["drawn", "film-composite"],
+  "people": false,
+  "process": "A cel animation of a cockpit view: a painted tunnel and robots seen through a flat-colour HUD frame with white symbology on an overlay cel.",
+  "systems": ["shape (the HUD frame as polygons, bars, pills)", "strokes (sight line, brackets, target boxes, leaders)", "image (a stand-in tunnel and robots)", "glyphs (stand-in glyphs for the code)"],
+  "start_from": ["kunst-tunnels"],
+  "level": "foundation",
+  "verdict": "not-yet",
+  "expected_score": 30,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the drawn tunnel and robots inside the frame", "tag": "cel-trace", "kind": "tool", "smallest_addition": "a tool that segments a flat-colour cel into regions as shape polygons and its ink lines as strokes", "points": 20 },
+    { "need": "target brackets that follow moving objects", "tag": "reticle-ladder", "kind": "engine", "smallest_addition": "a hud generator: target boxes and brackets placed from a list of tracked points per frame", "points": 4 }
+  ],
+  "blocker": "the drawn scene behind the HUD",
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": true,
+  "notes": "Trace: 13 frames at 40 ms, full palette, clean flats. The frame and symbology are flat and quick; the cel inside is the work."
+}

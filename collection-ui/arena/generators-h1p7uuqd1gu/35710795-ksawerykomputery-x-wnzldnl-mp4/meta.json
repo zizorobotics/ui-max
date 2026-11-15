@@ -1,0 +1,76 @@
+{
+  "id": "arena-35710795",
+  "source": "arena",
+  "kind": "video",
+  "title": "ksawerykomputery-x-wnzldnl.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/35710795",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/35710795-ksawerykomputery-x-wnzldnl-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1080,
+  "height": 1350,
+  "orientation": "portrait",
+  "palette": [
+    "#000000",
+    "#1a1a1a",
+    "#777777",
+    "#575757",
+    "#353535"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "6991c5a59212166d",
+  "tags": [
+    "video",
+    "portrait",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 35710795,
+    "class": "Attachment",
+    "connected_at": "2025-04-02T18:04:58.459Z",
+    "created_at": "2025-04-02T18:04:58.449Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel",
+    "live"
+  ],
+  "a_vibe": "type as matter",
+  "elements": [
+    "canvas",
+    "label",
+    "slider",
+    "button",
+    "menu",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 42,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "A 1080 x 1350 vertical frame on white: two lines of large lowercase letters (~300 px x-height) set left to right and cropped by the frame edges, each letter a pile of 6-20 outlines (1-2 px, black to light grey) shifted up and down and slightly rescaled, some copies broken into wobbly blobs; a 236 x 503 translucent grey panel at (830, 14): a bordered text area with centred ~12 px text, nine bold ~12 px labels over hairline tracks with 4 px square knobs (41 px pitch), two plain buttons; letters morph and drift continuously.",
+    "what": "A Ksawery Komputery type toy: on white, words of a quote ('I am tired of surviving. I want to live...') are drawn as stacks of hairline outline copies of their letters, each copy a morph between fonts or shapes, offset and wobbling vertically in greys and black, with a grey p5 panel (a text box, nine labelled sliders with tiny square knobs, two buttons) at the top right.",
+    "proposal": null
+  }
+}

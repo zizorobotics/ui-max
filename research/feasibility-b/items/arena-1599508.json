@@ -1,0 +1,33 @@
+{
+  "id": "arena-1599508",
+  "section": "B",
+  "bot": 9,
+  "channel": "cyber-interfaces-and-lines",
+  "family": "cyber-wire",
+  "family_new": null,
+  "vibe": ["wireframe cyber"],
+  "vibe_new": null,
+  "a_vibe": null,
+  "kind": "gif",
+  "what": "An early-80s computer animation off videotape: flat-shaded blue block buildings on a horizon line, a pink wireframe fence and gate, a green flat slab, two grey road lines running to the viewer, the camera gliding forward",
+  "layout": "On a near-black 500 x 370 frame: the horizon at y 190-205, eight blue boxes of 40-80 px standing on it from x 95 to x 390, the pink wire structure and green slab right of centre, a small wire gate at x 235; two 1 px grey lines from the gate fan down to the bottom edge at x 70 and x 345; everything grows and spreads as the camera dollies in over 24 frames of 90 ms; tape softness and chroma bleed over all.",
+  "elements": ["wireframe", "grid", "rule", "box"],
+  "screen": ["crt", "blur", "grain"],
+  "people": false,
+  "process": "A vector or flat-shaded 3D scene rendered by an early graphics system, flown through by a camera on a straight path, recorded to videotape.",
+  "systems": ["raymarch or instances (unlit blue boxes as flat emissive solids)", "strokes in world space (the pink wire fence and gate, the road lines)", "shape or raymarch (the green slab)", "camera dolly with keys", "post: vhs (chroma bleed, a little line wobble), blur 0.5"],
+  "start_from": ["folded-walls"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 60,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the boxes' places and the camera's path, read off the frames", "tag": "camera-solve", "kind": "analysis", "smallest_addition": "an analyzer step that solves a pinhole camera and box corners from tracked corners across frames", "points": 10 },
+    { "need": "flat unlit solids as one document item", "tag": "flat-solids", "kind": "engine", "smallest_addition": "instances with a flat 'unlit' material (one colour per face group), no tone map", "points": 4 }
+  ],
+  "blocker": "solving the scene's layout and camera by hand",
+  "calibration_candidate": true,
+  "why": "an archetypal early CG flythrough: few flat colours, straight camera, measurable horizon and box sizes, the tape finish the engine already has; no people",
+  "used_trace": true,
+  "notes": "Trace: limited palette, 24 frames at 90 ms, edges 2.4 px (tape). The blue faces are unlit (one value per box), so do not light them."
+}

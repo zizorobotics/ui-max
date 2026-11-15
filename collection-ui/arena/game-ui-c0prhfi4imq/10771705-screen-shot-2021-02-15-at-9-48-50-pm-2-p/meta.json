@@ -1,0 +1,78 @@
+{
+  "id": "arena-10771705",
+  "source": "arena",
+  "kind": "image",
+  "title": "screen-shot-2021-02-15-at-9.48.50-pm-2-.png",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10771705",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10771705-screen-shot-2021-02-15-at-9-48-50-pm-2-p",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#484a47",
+    "#262825",
+    "#9aa29b",
+    "#737974"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "4363636763717526",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10771705,
+    "class": "Image",
+    "connected_at": "2021-02-16T03:29:39.249Z",
+    "created_at": "2021-02-16T03:29:39.229Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid"
+  ],
+  "elements": [
+    "table",
+    "bar",
+    "list",
+    "readout",
+    "icon",
+    "label",
+    "progress",
+    "box",
+    "rule",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "blur",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "close",
+    "expected": 60,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "On 1920 x 1080 with a ~185 px left margin: the title (~36 px caps) at y 180 over a header band (182-1740 x 205-232) split into MATCH DETAILS, TEAM, OVERALL and PLAYER; the left table (182-955 x 243-805) has 13 rows at a 43.6 px pitch, each a translucent bar from x 182 to a value-dependent length with an icon and a ~26 px label inside, the value right-aligned at x 620, the team fraction (teal) right-aligned at 783 and the overall at 952, thin rules under each cell; the right panel (975-1740) stacks the XP number in a bracketed box, a rank bar with ticks and a yellow chevron chip, and a row of four unlock cells with three icons; a four-item legend at y 968; a still frame of a talk video.",
+    "what": "Metal Gear Online's mission results: a table of thirteen stats where each label sits on a grey bar whose length is its value, with team and overall fractions in two columns, a player panel with experience points, a rank progress bar with a yellow rank chip and three unlock icons, over a blurred grey backdrop.",
+    "proposal": null
+  }
+}

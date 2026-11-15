@@ -1,0 +1,75 @@
+{
+  "id": "arena-740481",
+  "source": "arena",
+  "kind": "gif",
+  "title": "EVANGELION-UI_03.gif",
+  "description": "",
+  "author": "Figs Lab",
+  "url": "https://www.are.na/block/740481",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/740481-evangelion-ui-03-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 500,
+  "height": 278,
+  "orientation": "landscape",
+  "palette": [
+    "#020201",
+    "#461c16",
+    "#495e3b"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "14aaaa5555aaaae3",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 740481,
+    "class": "Image",
+    "connected_at": "2024-12-04T16:51:36.655Z",
+    "created_at": "2016-10-18T15:02:27.599Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board"
+  ],
+  "elements": [
+    "label",
+    "box",
+    "grid",
+    "reticle",
+    "rule",
+    "readout",
+    "alert"
+  ],
+  "screen": [
+    "drawn",
+    "film-composite",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "close",
+    "expected": 72,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 500 × 281 frame: four tabs (~120 × 20 px, outlined, ~12 px condensed caps) across the top edge and four across the bottom, each over a green ruler with ticks every ~5 px; the crosses (~45 px, 2 px outlines) on a ~110 × 65 px lattice with small labels at their upper right (α−02, β+01, γ±00 …); the centre cell replaced by an outlined EVA-13 box; a dotted circular scan glows faintly behind it; tabs and labels flicker between frames.",
+    "what": "Evangelion's A.T. FIELD STATUS board: a row of orange boxed tabs (EVA-05 … EVA-11) top and bottom, green tick rulers under and over them, a 5 × 3 grid of orange outlined crosses labelled α, β, γ with offsets, and EVA-13 boxed at the centre over a faint radial scan.",
+    "proposal": null
+  }
+}

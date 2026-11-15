@@ -1,0 +1,82 @@
+{
+  "id": "arena-15210425",
+  "source": "arena",
+  "kind": "image",
+  "title": "4dd68c4d8fe7aede0a3f279cf266e1dd.png",
+  "description": "",
+  "author": "splitends 8707",
+  "url": "https://www.are.na/block/15210425",
+  "source_url": "https://mirror.webampskins.org/screenshots/4dd68c4d8fe7aede0a3f279cf266e1dd.png",
+  "provider": "https://mirror.webampskins.org",
+  "channels": [
+    "winamp-gtmojzsjtde"
+  ],
+  "dir": "collection-ui/arena/winamp-gtmojzsjtde/15210425-4dd68c4d8fe7aede0a3f279cf266e1dd-png",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 275,
+  "height": 348,
+  "orientation": "portrait",
+  "palette": [
+    "#ffc68c",
+    "#d99957",
+    "#ae8860",
+    "#a66837",
+    "#694c2e"
+  ],
+  "chroma": "high-chroma",
+  "tone": "light",
+  "hash": "b3b7c3d2e2b38292",
+  "tags": [
+    "image",
+    "portrait",
+    "high-chroma",
+    "light"
+  ],
+  "family": "device-skin",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 15210425,
+    "class": "Image",
+    "connected_at": "2022-02-17T07:35:16.728Z",
+    "created_at": "2022-02-17T07:35:16.680Z"
+  },
+  "section": "B",
+  "vibe": [
+    "fan-art skin",
+    "skin bitmap"
+  ],
+  "elements": [
+    "window",
+    "title-bar",
+    "readout",
+    "label",
+    "spectrum",
+    "slider",
+    "bar",
+    "button",
+    "icon",
+    "list",
+    "table",
+    "scrollbar",
+    "eq-curve",
+    "skin-art"
+  ],
+  "screen": [
+    "bitmap",
+    "none"
+  ],
+  "judge": {
+    "bot": 8,
+    "verdict": "partly",
+    "expected": 44,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Winamp 2's fixed skin grid at 1 : 1, three 275 x 116 windows stacked on flat peach: main (a cartoon-serif 'Garfield' centred in the 14 px bar; dark 9 x 13 digits in an outlined well at 48,26 with a visualiser; marquee at 111,27; kbps/kHz; a red volume bar; bold italic EQ and PL; transport row at y 88 as dark glyphs; characters at the top left, centre and right), equalizer (cartoon italic 'Equalizer' centred, bold italic ON and PRESETS at y 18, a dark curve, eleven tan 14 x 63 columns with notched thumbs, a reclining cat at the foot and the owner at the right), playlist (cartoon italic 'Playlist', four 13 px rows of ~9 px Arial in dark brown on #d89551 with a #ffc68c selection, times right over 243 x 58; outlined keys +FILE -FILE SEL ALL MISC OPTS LOAD LIST); static",
+    "what": "'Garfield' Winamp skin in flat peach and brown: the comic strip's cat, dog and owner as flat cartoon cels around the controls of the main and equalizer windows, cartoon italic titles ('Garfield', 'Equalizer', 'Playlist', 'ON', 'PRESETS', 'EQ PL'), tan EQ columns with notched thumbs, and a brown playlist with a peach selection",
+    "proposal": "fan-art skin: a character or franchise illustration fills one or more windows and the controls are a thin overlay in its colours; the art carries it, not the scheme"
+  }
+}

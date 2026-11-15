@@ -1,0 +1,81 @@
+{
+  "id": "arena-4288006",
+  "source": "arena",
+  "kind": "image",
+  "title": "hunterkiller_yevchenko_territorystudio_01.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4288006",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4288006-hunterkiller-yevchenko-territorystudio-0",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1280,
+  "height": 1024,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#1d3a50",
+    "#0a1926",
+    "#31637f"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "74941c1d0fc7544d",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4288006,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:51:42.411Z",
+    "created_at": "2019-05-16T19:51:42.402Z"
+  },
+  "section": "B",
+  "vibe": [
+    "instrument console",
+    "cockpit readout",
+    "war room"
+  ],
+  "elements": [
+    "scope",
+    "map",
+    "compass",
+    "reticle",
+    "icon",
+    "menu",
+    "slider",
+    "readout",
+    "label",
+    "table",
+    "box",
+    "rule"
+  ],
+  "screen": [
+    "lcd",
+    "glow"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "close",
+    "expected": 62,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "1280 x 1024 on black: the disc (centre 635, 505; radius 405) with a 190 px dark inner ring, degree labels turned upright on a ring 40 px outside it every 10 degrees; six ship symbols in a column at x 690-720; left column (x 75-230): a tab row, a slider row, three buttons, a gap, five buttons, slider rows (ET, GAIN, SEA, RAIN) with blue fills; right column (x 970-1205): a tab row, a RANGE box, three toggle buttons, a CURSOR button, a four-row readout table, VRM and EBL rows; buttons 75 x 34 px with 1.5 px light outlines and glow, selected ones filled; type a plain condensed sans 10-12 px; static.",
+    "what": "A marine radar from Hunter Killer (Yevchenko's ship): a blue disc of blotchy land clutter seen through an LCD pixel grid, degree labels round it (000-350), a column of ship symbols (white diamonds with cyan heading arrows and wakes), a dashed bearing line, and glowing outlined buttons and sliders on both sides (TCVR, TUNE 8.5, PULSE: LP, MUTE_OFF, IR_ON, GAIN 8.5, SEA 0.0, RAIN 0.0, N-UP, RANGE 12NM, CHART_OFF), with cursor readouts (RNG 18.8 NM, BRG 102.2) and VRM / EBL boxes",
+    "proposal": "instrument console: operator screens of real machinery (sonar waterfalls, radar discs with rings and sweeps, filled readout boxes, button grids, bar gauges, audio desks) in one phosphor hue on black, flat and realistic"
+  }
+}

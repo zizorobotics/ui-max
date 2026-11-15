@@ -1,0 +1,76 @@
+{
+  "id": "arena-183344",
+  "source": "arena",
+  "kind": "gif",
+  "title": "tumblr_mym6um3LAf1spjmjdo1_r1_400.gif",
+  "description": "",
+  "author": "James Chae",
+  "url": "https://www.are.na/block/183344",
+  "source_url": "https://24.media.tumblr.com/129470502dbfd48e3fbf0889932ae9d5/tumblr_mym6um3LAf1spjmjdo1_r1_400.gif",
+  "provider": "https://24.media.tumblr.com",
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/183344-tumblr-mym6um3laf1spjmjdo1-r1-400-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 313,
+  "height": 569,
+  "orientation": "portrait",
+  "palette": [
+    "#020602",
+    "#3d3b0b",
+    "#526415",
+    "#99c033"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "939303e7d1d10913",
+  "tags": [
+    "gif",
+    "portrait",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 183344,
+    "class": "Image",
+    "connected_at": "2024-12-04T16:48:17.951Z",
+    "created_at": "2013-12-30T18:02:03.172Z"
+  },
+  "section": "B",
+  "vibe": [
+    "hologram glow"
+  ],
+  "elements": [
+    "hologram",
+    "wireframe",
+    "bar",
+    "gauge",
+    "readout",
+    "label",
+    "table",
+    "rule",
+    "waveform",
+    "spectrum"
+  ],
+  "screen": [
+    "clean-render",
+    "glow"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "partly",
+    "expected": 36,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "The whole screen is rotated 90° into a 313 × 569 portrait: a long green rule runs the height at x ~70–120 with the noisy green band beside it and a stepped chevron marker; the ship sits top-right (~110 × 230 px) flanked by four green capsule gauges; a framed panel of four horizontal cells bottom-right with a stair-step bar chart under it; tiny orange text blocks top-left and bottom; two four-digit readouts (3170 → 8173) on a dotted leader; the digits count, the green band scrolls, a dashed yellow track draws in.",
+    "what": "A ship-status FUI turned on its side: a glowing translucent orange top view of a fighter with green system bars, a green signal band scrolling along a rule, an orange missile flare, small orange tables, a bar chart and counting digits.",
+    "proposal": null
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "arena-10771692",
+  "source": "arena",
+  "kind": "image",
+  "title": "screen-shot-2021-02-15-at-9.36.37-pm-2-.png",
+  "description": "",
+  "author": "A. Cook",
+  "url": "https://www.are.na/block/10771692",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/10771692-screen-shot-2021-02-15-at-9-36-37-pm-2-p",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#111111",
+    "#373c37",
+    "#555d55"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "6561313567674d48",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 10771692,
+    "class": "Image",
+    "connected_at": "2021-02-16T03:29:37.608Z",
+    "created_at": "2021-02-16T03:29:37.585Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid"
+  ],
+  "elements": [
+    "menu",
+    "card",
+    "thumbnail",
+    "bar",
+    "readout",
+    "label",
+    "table",
+    "icon",
+    "logo",
+    "footage"
+  ],
+  "screen": [
+    "film-composite",
+    "jpeg",
+    "glow"
+  ],
+  "judge": {
+    "bot": 4,
+    "verdict": "partly",
+    "expected": 40,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1920 x 1080 frame inside a thin rule frame (120-1790 x 75-1045): the title with a logo top left (~32 px condensed caps), the weapon name and an italic description below, a level strip top right (1000-1770 x 115-165); the gun spans the middle (380-1300 x 350-610); five dashed meters right-aligned to their labels (1325-1760 x 205-365) and a 5-row two-column stats table under them; the carousel (205-1745 x 735-920, five 305 px tiles with a category label top left, a number bottom left and the name centred; the third outlined white, its name yellow; the fifth locked) with arrows either side and a scroll bar; two chamfered buttons bottom left and right; the type is a condensed DIN-like sans in grey-white with yellow accents; a still frame of a talk video.",
+    "what": "Crysis 3's weapon select (Spanish): a big rendered gun centred under its name and description, segmented stat meters and a stats table on the right, a carousel of five weapon tiles along the bottom with the selected one outlined, chamfered back and finish buttons, over a dark map texture.",
+    "proposal": null
+  }
+}

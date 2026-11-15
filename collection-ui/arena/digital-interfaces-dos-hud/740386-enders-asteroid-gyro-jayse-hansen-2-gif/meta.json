@@ -1,0 +1,73 @@
+{
+  "id": "arena-740386",
+  "source": "arena",
+  "kind": "gif",
+  "title": "enders_asteroid_gyro_jayse_hansen-2.gif",
+  "description": "",
+  "author": "Figs Lab",
+  "url": "https://www.are.na/block/740386",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "digital-interfaces-dos-hud",
+    "sci-fi-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/740386-enders-asteroid-gyro-jayse-hansen-2-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 840,
+  "height": 618,
+  "orientation": "landscape",
+  "palette": [
+    "#1a1a1a",
+    "#3b3b3b",
+    "#565656"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "a103169c191c3820",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 740386,
+    "class": "Image",
+    "connected_at": "2019-07-30T21:33:24.725Z",
+    "created_at": "2016-10-18T15:01:20.316Z"
+  },
+  "section": "B",
+  "vibe": [
+    "hologram glow"
+  ],
+  "elements": [
+    "hologram",
+    "wireframe",
+    "label",
+    "readout",
+    "graticule",
+    "rule"
+  ],
+  "screen": [
+    "clean-render",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "partly",
+    "expected": 48,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "An 840 x 618 frame with a 25 px title bar (bold and regular sans) and corner credits; the gyro (~250 px) left of centre, two long leader lines running from it up-right to small text blocks (a square node, a 7 px title, 6-8 lines of 4 px text), the big readouts (16-24 px light sans with small units) floating on tilted planes round it; white and greys only on #1a1a1a; 70 frames at 30 ms: the camera swings in and the rings turn, focus pulls from blur to sharp",
+    "what": "Jayse Hansen's Ender's Game 'Formic Ship-Gyro' hologram (a portfolio gif with a title bar and credits): a white glowing gyroscope of tilted rings, tick arcs and a polyhedral wire sphere floating in grey space, with labels set on planes in 3D (MASS 87.2, AXIAL TILT = 60°, DENSITY 2.76 ± 1.7, GRAVIMETRY, LOCK POINT) on leader lines, seen through a moving camera with shallow focus",
+    "proposal": null
+  }
+}

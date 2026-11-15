@@ -1,0 +1,76 @@
+{
+  "id": "arena-740487",
+  "source": "arena",
+  "kind": "gif",
+  "title": "EVANGELION-UI_05.gif",
+  "description": "",
+  "author": "Figs Lab",
+  "url": "https://www.are.na/block/740487",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/740487-evangelion-ui-05-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 500,
+  "height": 281,
+  "orientation": "landscape",
+  "palette": [
+    "#c15218",
+    "#476c40",
+    "#0d0103",
+    "#439c65",
+    "#252a16"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "b178c8ecc4d8e8b1",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "anime-screen",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 740487,
+    "class": "Image",
+    "connected_at": "2024-12-04T16:51:03.614Z",
+    "created_at": "2016-10-18T15:02:29.087Z"
+  },
+  "section": "B",
+  "vibe": [
+    "alert board"
+  ],
+  "elements": [
+    "readout",
+    "label",
+    "box",
+    "scope",
+    "alert",
+    "grid"
+  ],
+  "screen": [
+    "drawn",
+    "film-composite",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "close",
+    "expected": 62,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 500 × 281 frame: rings centred at (250, 150), about 12 green rings from r ~30 to beyond the frame, slots as rounded capsules in rings and radial rows; the wedge's three arms at 120° hold rows of ~8 px condensed caps in slanted boxes; the corner boxes (~130 × 45 px, orange outline, ~20 px condensed caps and big digits) pinned to the four corners with ~8 px margins; rings flow and the readouts tick between frames.",
+    "what": "Evangelion's MAGI defence screen: green concentric rings of capsule-shaped slots behind an orange three-armed wedge of labels (MELCHIOR-1, BALTHASAR, CASPER around MAGI 01), with four orange corner boxes: the screen's name, PROTECT NO. 666 and two running time readouts (223,231 sec., 000.007 sec.).",
+    "proposal": null
+  }
+}

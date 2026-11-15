@@ -1,0 +1,80 @@
+{
+  "id": "arena-24656042",
+  "source": "arena",
+  "kind": "video",
+  "title": "ibm_techxchange_generator.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/24656042",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/24656042-ibm-techxchange-generator-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#ebebeb",
+    "#1d1e21",
+    "#9dbfc6",
+    "#544146"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "1f1737373737171f",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 24656042,
+    "class": "Attachment",
+    "connected_at": "2023-11-11T07:13:01.004Z",
+    "created_at": "2023-11-11T07:13:00.992Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel",
+    "live"
+  ],
+  "elements": [
+    "window",
+    "list",
+    "icon",
+    "label",
+    "readout",
+    "swatch",
+    "slider",
+    "button",
+    "grid",
+    "canvas",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 52,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1372 x 951 Storybook window at (274, 65) on black: a 204 px dark sidebar (title, search pill, a blue selected row), a 31 px icon toolbar over a light grey canvas, a 318 px Controls panel (tab header, a Name/Control header, three folding groups with letterspaced uppercase headers, rows every 33-43 px: label left in ~11 px bold sans, colour swatch plus hex field with a code icon, or a hairline slider with min, knob and value 'x / max', or a two-state pill toggle); in the canvas a 566 x 566 artboard at (620, 247) holding a 4 x 4 grid of 141 px cells, each empty or one tile (a flat shape filling the cell or a line pictogram with ~5 px strokes and dot terminals), and a grey 'Download Generated SVG' button under it; re-seeding swaps tiles, darkMode flips the ground.",
+    "what": "The IBM TechXchange 'Interactive Grid' generator inside Storybook: a dark sidebar with a search field and one selected story, a toolbar of small icons, a Controls (21) panel of colour fields with hex values, ratio and layout sliders and False/True toggles, and a canvas of a 4 x 4 tile grid filled with flat geometric tiles (half discs, triangles, quarter shapes) and IBM pictograms (rocket, bee, eye, spiral, arrow, starburst) in six brand colours, light or dark.",
+    "proposal": null
+  }
+}

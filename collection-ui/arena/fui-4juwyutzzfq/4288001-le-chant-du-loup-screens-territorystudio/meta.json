@@ -1,0 +1,79 @@
+{
+  "id": "arena-4288001",
+  "source": "arena",
+  "kind": "image",
+  "title": "le_chant_du_loup_screens_territorystudio_003a.png",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4288001",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4288001-le-chant-du-loup-screens-territorystudio",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 1600,
+  "height": 900,
+  "orientation": "landscape",
+  "palette": [
+    "#000914",
+    "#2b2f36",
+    "#555658"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "0f0f0f333b33171f",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4288001,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:51:38.265Z",
+    "created_at": "2019-05-16T19:51:38.250Z"
+  },
+  "section": "B",
+  "vibe": [
+    "instrument console",
+    "war room"
+  ],
+  "elements": [
+    "waveform",
+    "spectrum",
+    "tape",
+    "label",
+    "menu",
+    "list",
+    "slider",
+    "gauge",
+    "box",
+    "icon",
+    "rule",
+    "grid"
+  ],
+  "screen": [
+    "clean-render",
+    "grain"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "close",
+    "expected": 64,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "1600 x 900 inside an 1100 px frame: the top bar (two rows of tab cells), a ruler of ticks along y 72, the three waterfalls stacked in the centre column (x 365-1233; y 85-270, 290-658, 675-878) separated by thin gutters, the middle one with a scale row of rotated numbers and faint grid labels (40, 60, 80 ... 120); a 95 px left column of white-filled status bars (6 px caps), a 4 x 4 checkbox grid, three 25 px knobs with orange KHz tags; a 95 px right column with a white title bar, four radio rows and four ringed dial buttons with orange tags; static.",
+    "what": "The sonar listening console from Le Chant du Loup: three stacked grey speckle waterfalls (a dense one in a red dashed frame, one with four wavy white contact tracks under a bearing scale, a faint one with thin vertical lines), a left column of status buttons (VOIE 2 - DECONNECTE, ENREGISTREMENT URGENT), a checkbox grid with one orange cell and three knobs with KHz tags, a right column of a CHOIX - ECOUTE radio list and four dial buttons, under the same top bar of tabs (CAP 215, VITESSE 15 ND, PROFONDEUR 1000 M)",
+    "proposal": "instrument console: operator screens of real machinery (sonar waterfalls, radar discs with rings and sweeps, filled readout boxes, button grids, bar gauges, audio desks) in one phosphor hue on black, flat and realistic"
+  }
+}

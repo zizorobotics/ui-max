@@ -1,0 +1,77 @@
+{
+  "id": "arena-4188254",
+  "source": "arena",
+  "kind": "link",
+  "title": "DANIEL BARAGWANATH",
+  "description": "DANIEL BARAGWANATH [B.92*] is a London based Designer, Art Director and Front End Developer.",
+  "author": "Olly Brooks",
+  "url": "https://www.are.na/block/4188254",
+  "source_url": "http://baragwan.earth/",
+  "provider": "Baragwan",
+  "channels": [
+    "digital-interfaces-dos-hud"
+  ],
+  "dir": "collection-ui/arena/digital-interfaces-dos-hud/4188254-daniel-baragwanath",
+  "file": null,
+  "preview": "preview.png",
+  "frames": null,
+  "width": 1280,
+  "height": 1280,
+  "orientation": "square",
+  "palette": [
+    "#bbac9b",
+    "#030302",
+    "#9c8f83",
+    "#3e5869",
+    "#85b670"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "ffdfebe3b3b37169",
+  "tags": [
+    "link",
+    "square",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "hud-cockpit",
+  "notes": "",
+  "status": "preview-only",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4188254,
+    "class": "Link",
+    "connected_at": "2019-07-10T19:31:35.709Z",
+    "created_at": "2019-05-01T15:32:54.710Z"
+  },
+  "section": "B",
+  "vibe": [
+    "cockpit readout"
+  ],
+  "elements": [
+    "tape",
+    "ladder",
+    "reticle",
+    "compass",
+    "readout",
+    "label",
+    "box",
+    "footage",
+    "menu"
+  ],
+  "screen": [
+    "web",
+    "film-composite"
+  ],
+  "judge": {
+    "bot": 6,
+    "verdict": "partly",
+    "expected": 45,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Symmetric about the vertical centre of a 1280 x 1280 square: two tapes (~30 x 1075 px, ticks every ~10 px, major ones longer) at x~300 and x~950 each topped and footed by a 115 x 55 px labelled box, pointer boxes at mid-height outside each tape, the ladder (rungs ~80 px each side, 130 px pitch, numbers at both ends in ~14 px Courier) between them, the waterline and velocity vector at the centre, a compass arc (~200 px, NW N NE, dense ticks) top centre and another (~260 px, N to E and W) bottom centre over the aircraft's nose; 2 px green strokes; a still",
+    "what": "The link preview of Daniel Baragwanath's portfolio site: a bright green vector fighter HUD over a cockpit video of a jet nose climbing through cloud, its navigation set as HUD boxes (INFO, CONTACT, INSTA, a clock): two tall tick-ruler tapes, a pitch ladder of bent dashed rungs (±5 to ±15), a waterline with a velocity vector, compass arcs top and bottom, pointer boxes with values",
+    "proposal": null
+  }
+}

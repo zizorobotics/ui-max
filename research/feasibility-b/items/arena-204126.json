@@ -1,0 +1,33 @@
+{
+  "id": "arena-204126",
+  "section": "B",
+  "bot": 9,
+  "channel": "cyber-interfaces-and-lines",
+  "family": "anime-screen",
+  "family_new": null,
+  "vibe": ["phosphor text", "wireframe cyber"],
+  "vibe_new": "cel monitor: a 90s anime's computer screen, CG panels composited onto the cel: bevelled teal frames, 3D surface plots and bar charts, dense small text, big digits, a fine dither or scanline texture over all",
+  "a_vibe": null,
+  "kind": "image",
+  "what": "Ghost in the Shell's wall of digits: sixteen rows of green bold serif digits, each glyph filled with a fine dot screen, rows alternating large and small, cut at both edges, between black letterbox bars",
+  "layout": "A 1440 x 900 frame: letterbox bars above y 60 and below y 840; between them about 16 rows of digits with no gaps between characters, cap heights alternating near 40 px and 25 px, baselines every 45-55 px, all running off the left and right edges (about 35 digits a row); each glyph a bold serif filled by a dot lattice of about 4 px pitch, bright green on black; a still.",
+  "elements": ["readout", "list", "grid"],
+  "screen": ["drawn", "film-composite", "bitmap"],
+  "people": false,
+  "process": "Rows of random digits typeset in a bold serif and screened through a dot matrix (an LED or a dot-printer's look), composited as a monitor shot.",
+  "systems": ["glyphs (one item per row, seeded random digits, Times New Roman bold or Georgia bold as the stand-in) into a layer", "shader or pattern dots (the dot screen inside the glyphs) or post pixelate with round dots", "shape (letterbox bars)", "display flat"],
+  "start_from": ["line-printer-map", "dash-alphabet"],
+  "level": "foundation",
+  "verdict": "close",
+  "expected_score": 65,
+  "confidence": "medium",
+  "missing": [
+    { "need": "the dot-screened bold serif face of the digits", "tag": "typeface-missing", "kind": "content", "smallest_addition": "pick the stand-in serif by per-glyph pixel error, then screen it with a dot pattern at the measured pitch", "points": 8 },
+    { "need": "five hundred specific digits", "tag": "text-content", "kind": "content", "smallest_addition": "transcribe the rows (they are legible) or accept seeded digits", "points": 6 }
+  ],
+  "blocker": null,
+  "calibration_candidate": true,
+  "why": "one hue on black, a measurable row pitch, glyph size and dot-screen pitch; the GITS digit wall is the archetype of digit screens; no people",
+  "used_trace": false,
+  "notes": "Rows 2 and 8 repeat the same string (866250872577...): the source tiled its rows, so transcribe once and repeat. Check the dot lattice's pitch and phase per glyph: it may be one screen over the whole frame."
+}

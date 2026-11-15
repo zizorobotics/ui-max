@@ -1,0 +1,79 @@
+{
+  "id": "arena-4287884",
+  "source": "arena",
+  "kind": "image",
+  "title": "films_guardians_milano_m_005.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287884",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287884-films-guardians-milano-m-005-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1200,
+  "height": 675,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#602e10",
+    "#2c1d10",
+    "#854b1b"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "a1b179690d667171",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287884,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:40:59.342Z",
+    "created_at": "2019-05-16T19:40:59.330Z"
+  },
+  "section": "B",
+  "vibe": [
+    "dial cluster",
+    "cockpit readout",
+    "hologram glow"
+  ],
+  "elements": [
+    "wireframe",
+    "hologram",
+    "gauge",
+    "spectrum",
+    "readout",
+    "label",
+    "table",
+    "rule",
+    "particles",
+    "grid"
+  ],
+  "screen": [
+    "clean-render",
+    "glow",
+    "blur"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "partly",
+    "expected": 34,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Three columns divided by full-height hairlines (about 33 / 34 / 33 %), each with a header row of tiny readouts (07556 02 TR 23 0.3 UTUE); left column split in two panes (mirrored lobes above, dot dome below), middle column a ladder of seven numbered dials down its left edge and the wireframe ship at its centre, right column a 330 px radial spectrum of concentric bar rings above a header strip and two 150 px dials; type 6-16 px squarish; dense tiny tables in the corners; static frame.",
+    "what": "A Milano engineering display from Guardians of the Galaxy in three columns: mirrored 3D engine lobes in ellipse rings and a radial dome of dots with rays on the left, the ship's wireframe face-on with a ladder of numbered dial icons (721-727) in the middle, a large radial spectrum ring and two dials with readouts on the right; orange, red and yellow on black",
+    "proposal": "dial cluster: flat concentric gauges (rings, arc segments, tick rings, nested polygons) with tagged readouts in two or three hues on black; the designed-instrument look of film cockpits"
+  }
+}

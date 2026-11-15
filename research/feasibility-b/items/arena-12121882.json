@@ -1,0 +1,33 @@
+{
+  "id": "arena-12121882",
+  "section": "B",
+  "bot": 10,
+  "channel": "vectorheart-eqxlv27j7xo",
+  "family": "vector-y2k",
+  "family_new": null,
+  "vibe": ["vector flash"],
+  "vibe_new": null,
+  "a_vibe": null,
+  "kind": "embed",
+  "what": "a 125 x 100 thumbnail of Funkstorung's 'Grammy Winners' video: one yellow cut-corner card on black with two lines of tiny type",
+  "layout": "a 125 x 100 poster: black ground, one saturated yellow panel (about x 18-108, y 15-82) with rounded corners and a diagonal cut across its lower-left corner; at its top edge a line of ~2 px caps and under it 'On behalf of the' in ~4 px dark sans, left aligned with a small inset; the rest of the card empty",
+  "elements": ["card", "label", "diagonal"],
+  "screen": ["clean-render", "jpeg", "blur"],
+  "people": false,
+  "process": "a flat vector card with set type, keyed in a motion-graphics tool and shrunk to a thumbnail",
+  "systems": ["shape (the card as a rounded polygon with a cut corner)", "glyphs (two lines, Arial stand-in, gamma srgb)", "post blur ~0.3 for the shrink"],
+  "start_from": ["kunst-tunnels"],
+  "level": "values",
+  "verdict": "close",
+  "expected_score": 68,
+  "confidence": "low",
+  "missing": [
+    { "need": "the video itself: only a 125 x 100 thumbnail is stored", "tag": "preview-only", "kind": "tool",
+      "smallest_addition": "sample the embed's video into frames/", "points": 0 }
+  ],
+  "blocker": null,
+  "calibration_candidate": false,
+  "why": null,
+  "used_trace": false,
+  "notes": "Too small to be a useful reference by itself (the type is 2-4 px). The score is high only because the thumbnail is one card on black."
+}

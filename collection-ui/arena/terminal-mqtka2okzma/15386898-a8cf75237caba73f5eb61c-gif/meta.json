@@ -1,0 +1,74 @@
+{
+  "id": "arena-15386898",
+  "source": "arena",
+  "kind": "gif",
+  "title": "a8cf75237caba73f5eb61c.gif",
+  "description": "",
+  "author": "Alex Tan",
+  "url": "https://www.are.na/block/15386898",
+  "source_url": "https://savee.it/i/IaPCPkB/",
+  "provider": "https://dr.savee-cdn.com",
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/15386898-a8cf75237caba73f5eb61c-gif",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 2400,
+  "height": 1600,
+  "orientation": "landscape",
+  "palette": [
+    "#fcfcfc",
+    "#b4b4b4",
+    "#cfcfd0",
+    "#7f7f7f"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "0000087030080000",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "design-spec",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 15386898,
+    "class": "Image",
+    "connected_at": "2024-12-03T18:44:40.650Z",
+    "created_at": "2022-03-01T16:24:41.653Z"
+  },
+  "section": "B",
+  "vibe": [
+    "spec sheet",
+    "flat editorial"
+  ],
+  "a_vibe": "flat editorial",
+  "elements": [
+    "label",
+    "icon",
+    "box",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "bitmap",
+    "none"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "partly",
+    "expected": 55,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "One block about 660 of 2400 px wide centred in a wide empty field, five left-aligned lines on a monospace character grid (cap height ~26 px, line pitch ~52 px), the first line's three words pushed to fixed columns across the measure, two 1-bit pictograms set as a 3-line-high inset before lines 4–5, a copyright line after a one-line gap; only the pill's text moves (a marquee wrapping left inside the stroked pill), everything else holds.",
+    "what": "A brand colophon for the OKOK-METER: five lines of black pixel-mono caps on paper white with a pixel recycling sign and a checker swatch, the company name scrolling inside a rounded pill.",
+    "proposal": "spec sheet: deadpan product-label typography, mono or bitmap caps on a character grid, pictograms, generous white"
+  }
+}

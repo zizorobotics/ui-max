@@ -1,0 +1,77 @@
+{
+  "id": "arena-35710798",
+  "source": "arena",
+  "kind": "video",
+  "title": "qimr-berghofer-logo-video.mp4",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/35710798",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/35710798-qimr-berghofer-logo-video-mp4",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1920,
+  "height": 1080,
+  "orientation": "landscape",
+  "palette": [
+    "#b8c5c5",
+    "#ffffff",
+    "#606f6f",
+    "#99a7a7",
+    "#7c8a8a"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "787575739537351c",
+  "tags": [
+    "video",
+    "landscape",
+    "muted-chroma",
+    "light",
+    "candidate"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 35710798,
+    "class": "Attachment",
+    "connected_at": "2025-04-02T18:05:06.804Z",
+    "created_at": "2025-04-02T18:05:06.794Z"
+  },
+  "section": "B",
+  "vibe": [
+    "brand console",
+    "live"
+  ],
+  "elements": [
+    "card",
+    "label",
+    "slider",
+    "readout",
+    "button",
+    "canvas",
+    "logo"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "close",
+    "expected": 74,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 1920 x 1080 frame on sage (#b8c5c4): a 410 x 375 white card with ~22 px radius and a soft shadow at (80, 68): a ~9 px letterspaced uppercase title, three 60 px rows (a ~20 px grotesk label at x 111, a 150 x 16 sage track with an 18 px dark knob at x 294, a right-aligned value) over hairline rules, a 111 x 42 dark slate button with a white label; at the right a 926 x 932 slate (#5f7070) rounded square at (914, 68) whose interior is divided into N Voronoi cells drawn in the ground colour, each cell's polygon rounded by the smooth amount and inset by half the gap; the cells re-throw when Generate is pressed and the count or gap changes.",
+    "what": "The QIMR Berghofer 'Voronoi cells' logo tool: a white rounded card with a small uppercase title, three label/slider/value rows (cell count, cell gap, cell smooth) split by hairlines and a dark Generate button, beside a rounded slate square cut into rounded Voronoi cells (4, then 8) of the pale sage ground, separated by even gaps.",
+    "proposal": null
+  }
+}

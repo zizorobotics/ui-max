@@ -1,0 +1,73 @@
+{
+  "id": "arena-26013351",
+  "source": "arena",
+  "kind": "image",
+  "title": "ge-ypbwxsaa0yra?format=png-name=900x900",
+  "description": "",
+  "author": "eric couture",
+  "url": "https://www.are.na/block/26013351",
+  "source_url": "https://twitter.com/Unsecured_CCTV",
+  "provider": "https://pbs.twimg.com",
+  "channels": [
+    "favorites-from-unsecured-cctv-cameras"
+  ],
+  "dir": "collection-ui/arena/favorites-from-unsecured-cctv-cameras/26013351-ge-ypbwxsaa0yra-format-png-name-900x900",
+  "file": "original.png",
+  "preview": null,
+  "frames": null,
+  "width": 800,
+  "height": 600,
+  "orientation": "landscape",
+  "palette": [
+    "#090e11",
+    "#49bffb",
+    "#7fa6a3",
+    "#1f5288",
+    "#2476c9"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "c00f0707070fcccd",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "cctv-osd",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 26013351,
+    "class": "Image",
+    "connected_at": "2024-01-30T04:04:27.152Z",
+    "created_at": "2024-01-30T04:04:27.144Z"
+  },
+  "section": "B",
+  "vibe": [
+    "surveillance frame"
+  ],
+  "elements": [
+    "timestamp",
+    "label",
+    "footage",
+    "logo"
+  ],
+  "screen": [
+    "photo-of-screen",
+    "glow",
+    "curvature",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 10,
+    "verdict": "partly",
+    "expected": 55,
+    "confidence": "medium",
+    "level": "inline",
+    "layout": "800 x 600, black night: the LED board (x 0-790, y 105-415) is a blue rectangle bent into a barrel by the lens, brighter at its centre; on it four centred lines: 'CONGRATS MAX CREDIT UNION' in pinkish-white heavy caps (~35 px), two lines of yellow-green heavy italic upper and lower case (~45 px), 'AMERICAN BANKER 2023' in white condensed caps (~30 px); the LED pixel grid shows through as a fine texture; a lit cream oval sign 'TierOne' at the bottom centre (x 335-500, y 452-490) on a pole; the OSD in 8 px white mono at the top left ('WWW.FORMETCO.COM') and top right (date, zone, time)",
+    "what": "a night webcam frame of a blue LED billboard bowed by a wide lens, four lines of bold congratulation text in pink-white, yellow-green and white, a lit oval sign under it, a small OSD url and timestamp along the top",
+    "proposal": null
+  }
+}

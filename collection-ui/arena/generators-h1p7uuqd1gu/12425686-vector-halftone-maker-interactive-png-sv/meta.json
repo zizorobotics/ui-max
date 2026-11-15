@@ -1,0 +1,78 @@
+{
+  "id": "arena-12425686",
+  "source": "arena",
+  "kind": "link",
+  "title": "Vector Halftone Maker - Interactive PNG/SVG halftone pattern generator",
+  "description": "Create Hexagonal, Square and Radial grid dotted/pixelated patterns for free. PNG and SVG export available.",
+  "author": "Cole Mitchell Johnson",
+  "url": "https://www.are.na/block/12425686",
+  "source_url": "https://xoihazard.com/tools/halftone/",
+  "provider": "xoihazard.com",
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/12425686-vector-halftone-maker-interactive-png-sv",
+  "file": null,
+  "preview": "preview.png",
+  "frames": null,
+  "width": 1800,
+  "height": 1800,
+  "orientation": "square",
+  "palette": [
+    "#ffffff",
+    "#191919",
+    "#000000",
+    "#9e9d9e",
+    "#383d3f"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "71faf6eacacaa726",
+  "tags": [
+    "link",
+    "square",
+    "muted-chroma",
+    "light"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "preview-only",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 12425686,
+    "class": "Link",
+    "connected_at": "2023-11-10T11:43:45.791Z",
+    "created_at": "2021-07-02T18:38:17.606Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "elements": [
+    "label",
+    "button",
+    "icon",
+    "swatch",
+    "slider",
+    "readout",
+    "menu",
+    "canvas",
+    "grid",
+    "footage"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "none"
+  ],
+  "judge": {
+    "bot": 1,
+    "verdict": "partly",
+    "expected": 38,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "An 1800 x 1800 page capture: a 50 px header (title left in a light condensed grotesk, a centred hint, a link right), a 140 px toolbar of icon-over-label buttons in groups split by thin vertical rules, the canvas (1406 x 1406 at (42, 235)) of dots on a 20 px hexagonal lattice whose radii follow the image's darkness, and a 422 px dat.GUI panel at the right: a preset row, then 40 px rows (label left, a blue fill bar, a value field right; coloured left borders by folder), folder headers with triangles, dropdowns, checkboxes, two colour fields, 'Close Controls' at the foot; a page footer with a button and a paragraph is cut off.",
+    "what": "The link preview of Vector Halftone Maker (xoihazard.com): a web tool with a light header, a toolbar of labelled icon buttons (open, crop, reset; square, hexagonal and radial grids; three cell shapes; 26 two-colour swatch circles; PNG and SVG downloads), a dat.GUI panel of folders, blue slider fills, number fields, dropdowns and checkboxes, and a canvas holding a stone head halftoned into black dots on a hexagonal grid.",
+    "proposal": null
+  }
+}

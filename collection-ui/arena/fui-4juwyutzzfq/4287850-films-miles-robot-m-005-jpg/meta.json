@@ -1,0 +1,69 @@
+{
+  "id": "arena-4287850",
+  "source": "arena",
+  "kind": "image",
+  "title": "films_miles_robot_m_005.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287850",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287850-films-miles-robot-m-005-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1200,
+  "height": 675,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#392a28",
+    "#62504d"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "c63696272767e723",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287850,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:37:10.893Z",
+    "created_at": "2019-05-16T19:37:10.883Z"
+  },
+  "section": "B",
+  "vibe": [
+    "hologram glow"
+  ],
+  "elements": [
+    "particles",
+    "wireframe",
+    "label",
+    "hologram"
+  ],
+  "screen": [
+    "clean-render",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "not-yet",
+    "expected": 30,
+    "confidence": "low",
+    "level": "inline",
+    "layout": "No panels: a horizon at about 45 % height with red points thinning toward the top left (a building block of points), the subject right of centre filling the frame's height, its wire mesh about 40 % of the width, labels of 4-5 px at the mesh vertices; a still frame.",
+    "what": "A LIDAR-style point cloud: a red dotted ground and a dotted building behind, a figure on the right in dense white points under a grey triangulated wire mesh with tiny index labels at its vertices",
+    "proposal": "sensor scan: a 3D subject as a depth sensor sees it (point clouds, contour slices with stair-stepped edges, low-poly wire), crisp and unglowing"
+  }
+}

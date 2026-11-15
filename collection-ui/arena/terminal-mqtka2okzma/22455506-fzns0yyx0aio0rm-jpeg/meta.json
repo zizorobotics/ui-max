@@ -1,0 +1,77 @@
+{
+  "id": "arena-22455506",
+  "source": "arena",
+  "kind": "image",
+  "title": "fzns0yyx0aio0rm.jpeg",
+  "description": "duplicate of this wonderful block: https://www.are.na/block/20286412",
+  "author": "ms. information",
+  "url": "https://www.are.na/block/22455506",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "terminal-mqtka2okzma"
+  ],
+  "dir": "collection-ui/arena/terminal-mqtka2okzma/22455506-fzns0yyx0aio0rm-jpeg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 749,
+  "height": 753,
+  "orientation": "square",
+  "palette": [
+    "#050609",
+    "#fdfdfc",
+    "#444a4a",
+    "#252a2b",
+    "#9aa09e"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "f4f41ab2e496fccc",
+  "tags": [
+    "image",
+    "square",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "design-spec",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 22455506,
+    "class": "Image",
+    "connected_at": "2024-12-03T19:01:05.411Z",
+    "created_at": "2023-06-28T23:28:19.043Z"
+  },
+  "section": "B",
+  "vibe": [
+    "spec sheet",
+    "flat editorial"
+  ],
+  "a_vibe": "flat editorial",
+  "elements": [
+    "label",
+    "table",
+    "box",
+    "icon",
+    "logo",
+    "alert",
+    "rule"
+  ],
+  "screen": [
+    "print",
+    "grain"
+  ],
+  "judge": {
+    "bot": 7,
+    "verdict": "partly",
+    "expected": 52,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "A 749 × 753 label with ~10 px rounded corners: a left column (~470 px) of stacked ruled boxes (logo and AC ADAPTOR 12V in ~40 px grotesk, a silver-filled spec box with black text, two bordered spec boxes, the CAUTION panel with two triangles, a maker's box) and a right column of certification marks centred one under another with captions; two lines of compliance text along the bottom; static.",
+    "what": "A scanned rating label of a 12 V AC adaptor: silver ink on a black rounded square, the maker's logo, boxed INPUT/OUTPUT specs, a CAUTION panel with warning triangles, and a dozen certification marks (UL, CE, GS/TÜV, PCT, CCC, double insulation, the crossed-out bin).",
+    "proposal": "spec sheet: deadpan product-label typography, mono or bitmap caps on a character grid, pictograms, generous white"
+  }
+}

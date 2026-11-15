@@ -1,0 +1,79 @@
+{
+  "id": "arena-5152155",
+  "source": "arena",
+  "kind": "image",
+  "title": "upload-c2e2c2e1-f317-4968-98f1-ae9b977266e9..jpg",
+  "description": "http://nadiatzuo.com/",
+  "author": "Simon Sweeney",
+  "url": "https://www.are.na/block/5152155",
+  "source_url": "https://d3n32ilufxuvd1.cloudfront.net/5628796ac8d212500e828b38/705167/upload-c2e2c2e1-f317-4968-98f1-ae9b977266e9..jpg",
+  "provider": "https://d3n32ilufxuvd1.cloudfront.net",
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/5152155-upload-c2e2c2e1-f317-4968-98f1-ae9b97726",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1280,
+  "height": 720,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#34484a",
+    "#0c181f",
+    "#607371"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "6d0d194b6d0f1933",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "candidate"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 5152155,
+    "class": "Image",
+    "connected_at": "2021-02-09T22:01:51.290Z",
+    "created_at": "2019-10-02T09:59:22.271Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room",
+    "hologram glow"
+  ],
+  "elements": [
+    "map",
+    "table",
+    "list",
+    "label",
+    "readout",
+    "icon",
+    "hologram",
+    "particles",
+    "box",
+    "rule",
+    "logo"
+  ],
+  "screen": [
+    "clean-render",
+    "glow"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "partly",
+    "expected": 45,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Centre-weighted: a ~420 px dotted globe with continents in brighter dots and four diamond pins sits top centre, a COMBAT DEPLOYMENT tab with a bracketed frame to its upper left, a three-row stat block (place, time, level, currency with small icons) top right over a faint dog emblem, a details box with a heading and three lines of Japanese right of centre; the lower third is a 7-row table (columns Assign with icons and bars, Mission Title left-aligned, GMP right-aligned, a count column; hairline row rules, the selected row a lighter band) with a header TOTAL MISSION / 12 and a footer line, a scrollbar at its right; smoke tendrils and circuit traces fill the left edge; one condensed sans and a Japanese gothic at 12-16 px, pale grey-green; a still.",
+    "what": "Metal Gear Solid V's Combat Deployment screen (1280 x 720): a dot-matrix holographic globe with mission pins, wisps of pale green smoke on the left, a mission table with a selected row, a details box in Japanese and stat readouts, in grey-green on black.",
+    "proposal": null
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "arena-4287900",
+  "source": "arena",
+  "kind": "image",
+  "title": "films_aa_other_l_003.jpg",
+  "description": "",
+  "author": "Kyuri Shin",
+  "url": "https://www.are.na/block/4287900",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "fui-4juwyutzzfq"
+  ],
+  "dir": "collection-ui/arena/fui-4juwyutzzfq/4287900-films-aa-other-l-003-jpg",
+  "file": "original.jpg",
+  "preview": null,
+  "frames": null,
+  "width": 1600,
+  "height": 900,
+  "orientation": "landscape",
+  "palette": [
+    "#282928",
+    "#4b4644",
+    "#0c0c0c",
+    "#736c66"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "a0b0989dcfe7ecc4",
+  "tags": [
+    "image",
+    "landscape",
+    "muted-chroma",
+    "dark"
+  ],
+  "family": "film-fui",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 4287900,
+    "class": "Image",
+    "connected_at": "2019-05-16T19:42:12.067Z",
+    "created_at": "2019-05-16T19:42:12.059Z"
+  },
+  "section": "B",
+  "vibe": [
+    "war room",
+    "surveillance frame"
+  ],
+  "elements": [
+    "footage",
+    "label",
+    "readout",
+    "list",
+    "table",
+    "grid",
+    "reticle",
+    "icon",
+    "box",
+    "rule"
+  ],
+  "screen": [
+    "film-composite",
+    "blur"
+  ],
+  "judge": {
+    "bot": 5,
+    "verdict": "partly",
+    "expected": 38,
+    "confidence": "low",
+    "level": "foundation",
+    "layout": "A left sidebar 35 px wide with tabs A, B, C and pale green fills; header at top left with 11 px caps labels over 26 px caps titles; three trace readout groups stacked down the left (9 px caps, two columns); two 120 px gridded boxes with ringed letters top right; a faint 60 px grid over the whole feed with tiny coloured corner marks; footer row of three groups (globe icon, three coordinate columns of 5 px text) separated by short bars; a two-column status table bottom right (11 px); everything static; the footage centre-left diagonal.",
+    "what": "A drone surveillance feed of a boat seen from above in blurred grey thermal footage with red engine heat and two small figures, under a clean teal-and-pale-green UI: SESSION ONLINE / LIVE FEED header, a left tab bar A/B/C with trace readouts, two gridded target boxes A and B, a footer of coordinate groups with globe icons and a trace status table",
+    "proposal": null
+  }
+}

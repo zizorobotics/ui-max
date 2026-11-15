@@ -1,0 +1,78 @@
+{
+  "id": "arena-7359469",
+  "source": "arena",
+  "kind": "gif",
+  "title": "The Division 2: Menus",
+  "description": "https://interfaceingame.com/screenshots/tom-clancys-the-division-2-main-missions/",
+  "author": "J T",
+  "url": "https://www.are.na/block/7359469",
+  "source_url": null,
+  "provider": null,
+  "channels": [
+    "game-ui-c0prhfi4imq"
+  ],
+  "dir": "collection-ui/arena/game-ui-c0prhfi4imq/7359469-the-division-2-menus",
+  "file": "original.gif",
+  "preview": null,
+  "frames": "frames",
+  "width": 600,
+  "height": 338,
+  "orientation": "landscape",
+  "palette": [
+    "#000000",
+    "#695942",
+    "#463822",
+    "#251b0c",
+    "#967c4f"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "dark",
+  "hash": "361e54767070f0f0",
+  "tags": [
+    "gif",
+    "landscape",
+    "muted-chroma",
+    "dark",
+    "people"
+  ],
+  "family": "game-menu",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 7359469,
+    "class": "Image",
+    "connected_at": "2021-02-09T21:56:28.216Z",
+    "created_at": "2020-05-20T16:50:42.458Z"
+  },
+  "section": "B",
+  "vibe": [
+    "menu grid"
+  ],
+  "elements": [
+    "menu",
+    "card",
+    "icon",
+    "label",
+    "gauge",
+    "progress",
+    "list",
+    "grid",
+    "box",
+    "footage"
+  ],
+  "screen": [
+    "clean-render",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 3,
+    "verdict": "partly",
+    "expected": 38,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "Left 45 %: the rendered agent from the waist up in warm side light on near-black; right 55 %: a tab bar of six small icon-and-label tabs (the active one an orange box) with shoulder-button letters at both ends, under it a 3 x 2 grid of square cards (dark grey or orange fill, a 12 px title, a ~70 px ring holding a line icon, an orange ! tag at the corner) or, on the other tab, a stack of list rows with an orange priority row and one mission card with a ring progress gauge; faint x marks on a dot grid fill the empty field, button prompts sit bottom right; the cards fade and slide between tabs.",
+    "what": "The Division 2's progression menus (600 x 338, 151 frames at 25 fps): the agent stands lit on the left while a tabbed card grid on the right (Collectibles: five round-icon cards, the selected one orange) switches to the Progression tab's mission list.",
+    "proposal": null
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "arena-41245786",
+  "source": "arena",
+  "kind": "video",
+  "title": "The Folded World",
+  "description": "",
+  "author": "Ertekin Erdin",
+  "url": "https://www.are.na/block/41245786",
+  "source_url": "https://zehfernandes.com/posts/the-folded-world",
+  "provider": "https://zehfernandes.com",
+  "channels": [
+    "generators-h1p7uuqd1gu"
+  ],
+  "dir": "collection-ui/arena/generators-h1p7uuqd1gu/41245786-the-folded-world",
+  "file": "original.mp4",
+  "preview": null,
+  "frames": "frames",
+  "width": 1000,
+  "height": 1250,
+  "orientation": "portrait",
+  "palette": [
+    "#ffffff",
+    "#d7d2d0",
+    "#363133",
+    "#b4ad98",
+    "#979175"
+  ],
+  "chroma": "muted-chroma",
+  "tone": "light",
+  "hash": "06f6cec6b6f6c8c4",
+  "tags": [
+    "video",
+    "portrait",
+    "muted-chroma",
+    "light",
+    "people"
+  ],
+  "family": "generator-panel",
+  "notes": "",
+  "status": "collected",
+  "added": "2026-11-09",
+  "arena": {
+    "block_id": 41245786,
+    "class": "Attachment",
+    "connected_at": "2025-11-20T09:48:07.501Z",
+    "created_at": "2025-11-20T09:48:07.486Z"
+  },
+  "section": "B",
+  "vibe": [
+    "sketch panel"
+  ],
+  "canvas": "pattern tool",
+  "elements": [
+    "canvas",
+    "grid",
+    "slider",
+    "readout",
+    "label",
+    "checkbox",
+    "button",
+    "thumbnail",
+    "list",
+    "window",
+    "cursor"
+  ],
+  "screen": [
+    "clean-render",
+    "web",
+    "jpeg"
+  ],
+  "judge": {
+    "bot": 2,
+    "verdict": "partly",
+    "expected": 35,
+    "confidence": "medium",
+    "level": "foundation",
+    "layout": "a 1000 x 1250 portrait on white: a 58 px thumbnail column at x 38 (stacked previews, a bold 'Upload' label under them); the collage at x 163–839, y 166–1103 on a grid of ~97 x 107 px cells, each cell a crop of one picture or blank paper, some cells spanning 2 x 2; 9 px mono labels (three letters and a number) placed per cell; a 214 px dark dat.GUI panel at x 750–964 overlapping the collage: folders with disclosure arrows, label + slider bar + blue value rows at 21 px pitch, a checkbox, four action rows with icons and four preset buttons",
+    "what": "'The Folded World', a collage generator: uploaded pictures (landscape paintings, a Renaissance portrait, old computers, a COMPUTE magazine cover) cut into the cells of a 9 x 7 grid with some double cells, tiny mono codes with numbers ('HHC 0.316') scattered over a cream paper with an ASCII dot pattern, a thumbnail column with an Upload link at left and a dark dat.GUI panel at right; a macOS open dialog picks a new batch",
+    "proposal": "pattern tool"
+  }
+}
