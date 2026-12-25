@@ -10,6 +10,18 @@
         "8417"
       ],
       "port": 8417
+    },
+    {
+      "name": "yascuts-pole",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["projects/yascuts-pole/serve.mjs", "--port", "8418"],
+      "port": 8418
+    },
+    {
+      "name": "yas-portfolio",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "sites/yas-portfolio", "run", "dev", "--", "--port", "3100"],
+      "port": 3100
     }
   ]
 }
