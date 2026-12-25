@@ -1,0 +1,61 @@
+/* Sketch sheets for the YAS Marketplace ideas round (2026-12-22). Not pages of the site: each .frame is a 1600 x 920
+   picture of one idea in the look the site could take (a deep teal room under the pole's lights), drawn in CSS and
+   SVG. Nothing here is rendered by the engine, and the typefaces are stand-ins until the family's face is picked.
+   Notes in orange (.note, .nt, .nl) are remarks on the sketch, never part of the design. */
+:root {
+  --sheet: #0a0c0c;
+  --ink: #eef4ef; --dim: #eef4ef94; --line: #eef4ef2b;
+  --mint: #9be7d6; --teal: #1d6f6c; --gold: #e7b94c; --red: #c8402f; --note: #f2a65a;
+  --paper: #ece4d0; --paper-ink: #0b2322; --paper-teal: #0f4a47;
+  --head: "League Gothic", "Bahnschrift Condensed", Impact, sans-serif;
+  --text: Archivo, "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+  --ar: "Noto Kufi Arabic", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--sheet); color: var(--ink); font-family: var(--text); -webkit-font-smoothing: antialiased; }
+body { width: 1680px; padding: 8px 40px 60px; }
+
+/* one idea: a caption line, then its picture */
+.idea { padding-top: 30px; }
+.cap { display: flex; align-items: baseline; gap: 18px; padding: 0 0 16px; }
+.cap .k { font: 400 66px/0.8 var(--head); color: var(--mint); min-width: 50px; white-space: nowrap; }
+.cap .n { font: 700 25px/1.1 var(--text); white-space: nowrap; }
+.cap .d { font: 400 18px/1.35 var(--text); color: var(--dim); max-width: 900px; }
+.cap .s { margin-left: auto; font: 500 12.5px/1 var(--text); letter-spacing: .09em; text-transform: uppercase; color: #eef4ef52; white-space: nowrap; }
+
+.frame { position: relative; width: 1600px; height: 920px; overflow: hidden; color: var(--ink);
+  background: radial-gradient(115% 95% at 84% 38%, #114240 0%, #0a2b2a 34%, #071a1a 62%, #051010 100%); }
+.frame > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.frame .t { position: absolute; }
+
+.bar { position: absolute; left: 56px; right: 56px; top: 0; height: 78px; display: flex; align-items: center; justify-content: space-between; font: 500 17px/1 var(--text); }
+.bar .mark { font: 400 34px/1 var(--head); letter-spacing: .02em; }
+.bar .mark span { color: var(--dim); }
+.bar .links { display: flex; gap: 34px; color: var(--dim); }
+.bar .links .ar { font-family: var(--ar); }
+
+.h { font: 400 190px/0.86 var(--head); text-transform: uppercase; letter-spacing: .004em; white-space: nowrap; }
+.kick { font: 700 15px/1 var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--mint); white-space: nowrap; }
+.sub { font: 500 25px/1.35 var(--text); color: var(--dim); white-space: nowrap; }
+.sub b { color: var(--ink); font-weight: 600; }
+
+/* the family's word buttons: two open corner marks, top right and bottom left; .on is the hovered state */
+.doors { display: flex; gap: 58px; }
+.door { position: relative; font: 600 36px/1 var(--text); padding: .13em .31em; white-space: nowrap; }
+.door::before, .door::after { content: ""; position: absolute; width: .44em; height: .44em; border: 0 solid currentColor; }
+.door::before { top: -.03em; right: -.05em; border-top-width: 3px; border-right-width: 3px; }
+.door::after { bottom: -.03em; left: -.05em; border-bottom-width: 3px; border-left-width: 3px; }
+.door.on { color: var(--mint); }
+.door.on::before { top: -.24em; right: -.3em; width: .62em; height: .62em; }
+.door.on::after { bottom: -.24em; left: -.3em; width: .62em; height: .62em; }
+
+/* a price: the dinars large, the fils small and raised */
+.price { font: 400 64px/0.8 var(--head); white-space: nowrap; }
+.price sup { font-size: .5em; vertical-align: baseline; position: relative; top: -.66em; }
+.price small { font-size: .34em; margin-left: .3em; letter-spacing: .05em; }
+
+/* remarks on the sketch */
+.note { position: absolute; font: italic 500 16px/1.25 var(--text); color: var(--note); white-space: nowrap; }
+svg .nt { font: italic 500 16px var(--text); fill: var(--note); }
+svg .nl { stroke: var(--note); stroke-width: 1.5; fill: none; }

@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>YAS Marketplace ideas: the five objects</title>
+<link rel="icon" href="data:,">
+<!--
+  Sketches of the five creative directions (A to E) from the ideas round, one picture each. They show layout, what
+  the object is and what moves; the gloss is drawn by hand here and stands in for a path-traced render. The words,
+  items and prices are samples. capture.mjs turns each section into a PNG.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rakkas&display=swap">
+<link rel="stylesheet" href="ideas.css">
+<style>
+  /* A: print on the tickets */
+  svg .tk-head { font: 700 11.5px var(--text); letter-spacing: .16em; fill: #e9e1cc; }
+  svg .tk-no { font: 600 19px var(--mono); letter-spacing: .04em; fill: #0f2b2a; }
+  svg .tk-kick { font: 700 13px var(--text); letter-spacing: .14em; fill: var(--paper-teal); }
+  svg .tk-big { font: 400 124px var(--head); fill: var(--paper-ink); }
+  svg .tk-fils { font-size: 64px; }
+  svg .tk-unit { font-size: 42px; fill: var(--paper-teal); }
+  svg .tk-small { font: 500 15.5px var(--text); fill: #24403e; }
+  svg .tk-seal { font: 400 19px var(--head); letter-spacing: .04em; fill: var(--paper-teal); }
+  svg .perf { stroke: #6f6a59; stroke-width: 2.6; stroke-dasharray: .1 7.5; stroke-linecap: round; fill: none; }
+  svg .tear { stroke: var(--paper-teal); stroke-width: 1.4; stroke-dasharray: 3 5; fill: none; }
+
+  /* B: numerals painted on the drums */
+  svg .dg { font: 400 286px var(--head); fill: #efe7d3; }
+  svg .dg.iv { fill: #0b1f1e; }
+  svg .kd { font: 400 120px var(--head); fill: #efe7d3; }
+
+  /* C: the sign painted across the slats */
+  .paint { color: #efe7d3; opacity: .93; overflow: hidden; }
+  .paint span { position: absolute; white-space: nowrap; }
+  .paint .p1 { left: 62px; top: 92px; font: 400 372px/0.86 var(--head); }
+  .paint .p2 { left: 540px; top: 118px; font: 400 150px/0.86 var(--head); text-transform: uppercase; letter-spacing: .02em; }
+  .paint .p3 { left: 540px; top: 252px; font: 400 156px/1 Rakkas, var(--ar); }
+
+  /* E: the printed sheet */
+  .paper { background: #e6decb; color: #131f1e; }
+  .paper .mast { position: absolute; left: 56px; right: 56px; top: 34px; display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 5px double #131f1e; padding-bottom: 12px; }
+  .paper .mh { font: 400 132px/0.8 var(--head); text-transform: uppercase; letter-spacing: .01em; white-space: nowrap; }
+  .paper .md { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; font: 600 15px/1 var(--text); letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+  .paper .md .ar { font: 600 19px/1 "Noto Naskh Arabic", var(--ar); letter-spacing: 0; }
+  .paper .pn { position: absolute; left: 56px; right: 56px; top: 178px; display: flex; align-items: center; gap: 46px; padding: 0 0 16px 6px; border-bottom: 1.5px solid #131f1e; }
+  .paper .pn .door { font-size: 30px; }
+  .paper .pn .door.on { color: #0f5753; }
+  .paper .pn .pnr { margin-left: auto; font: 500 15px/1 var(--text); letter-spacing: .05em; white-space: nowrap; }
+  .paper .cols { position: absolute; left: 56px; right: 56px; top: 252px; height: 700px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .paper .col { padding: 0 22px; border-left: 1px solid #131f1e66; }
+  .paper .col:first-child { padding-left: 0; border-left: 0; }
+  .paper .col:last-child { padding-right: 0; }
+  .paper h4 { display: flex; justify-content: space-between; align-items: baseline; font: 700 13px/1 var(--text); letter-spacing: .2em; text-transform: uppercase; padding-bottom: 9px; border-bottom: 1px solid #131f1e; white-space: nowrap; }
+  .paper h4 .ar { font: 700 18px/0.8 "Noto Naskh Arabic", var(--ar); letter-spacing: 0; }
+  .paper .ad { position: relative; padding: 13px 0 13px; border-bottom: 1px solid #131f1e4d; }
+  .paper .ad .c { font: 700 11.5px/1 var(--text); letter-spacing: .16em; text-transform: uppercase; color: #0f5753; white-space: nowrap; }
+  .paper .ad .ti { font: 700 23px/1.1 var(--text); font-stretch: 76%; margin-top: 7px; }
+  .paper .ad .tx { font: 400 15px/1.3 var(--text); font-stretch: 88%; margin-top: 4px; color: #131f1ed0; }
+  .paper .ad .pr { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 9px; }
+  .paper .ad .w { font: 600 12.5px/1 var(--text); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+  .paper .price { font-size: 56px; }
+  .paper .ph { float: right; width: 84px; height: 84px; margin: 0 0 6px 12px;
+    background: radial-gradient(#131f1e 38%, transparent 42%) 0 0 / 4.6px 4.6px, linear-gradient(140deg, #cfc8b4 10%, #8f8a77 90%); }
+  .paper .ph.b { background: radial-gradient(#131f1e 50%, transparent 54%) 0 0 / 4.6px 4.6px, linear-gradient(40deg, #b7b09c 0%, #e0d9c5 100%); }
+  .paper .stamp { position: absolute; right: 104px; top: 60px; transform: rotate(-9deg); display: flex; align-items: center; gap: 12px; border: 3.5px solid var(--red); color: var(--red); padding: 5px 13px 3px; font: 400 40px/1 var(--head); letter-spacing: .07em; mix-blend-mode: multiply; filter: url(#rough); }
+  .paper .stamp .ar { font: 400 36px/1 Rakkas, var(--ar); letter-spacing: 0; }
+  .paper .stamp.two { transform: rotate(6deg); top: 40px; right: 18px; }
+  .paper .bids { margin-top: 10px; font: 500 14.5px/1.5 var(--text); font-stretch: 88%; }
+  .paper .bids div { display: flex; justify-content: space-between; border-bottom: 1px dotted #131f1e70; }
+  .paper .bids div:first-child { font-weight: 800; }
+  .paper .clock { margin-top: 12px; height: 7px; background: #131f1e2b; position: relative; }
+  .paper .clock i { position: absolute; left: 0; top: 0; bottom: 0; width: 38%; background: #131f1e; }
+  .paper .clockl { display: flex; justify-content: space-between; margin-top: 6px; font: 600 12.5px/1 var(--text); letter-spacing: .06em; text-transform: uppercase; }
+  .paper .coupon { position: relative; margin-top: 16px; border: 2px dashed #131f1e; padding: 14px 14px 13px; }
+  .paper .coupon .sc { position: absolute; left: 14px; top: -15px; background: #e6decb; padding: 0 5px; font-size: 21px; line-height: 1; }
+  .paper .coupon .big { font: 400 74px/0.82 var(--head); margin-top: 8px; white-space: nowrap; }
+  .paper .coupon .no { display: inline-block; border: 2px solid #131f1e; padding: 5px 9px 3px; font: 600 20px/1 var(--mono); letter-spacing: .08em; margin-top: 9px; }
+  .paper .split { display: flex; height: 16px; margin-top: 12px; }
+  .paper .split i { display: block; background: #131f1e; }
+  .paper .split i + i { background: #0f5753; margin-left: 2px; }
+  .paper .split i + i + i { background: #131f1e66; }
+  .paper .splitl { display: flex; margin-top: 5px; font: 600 11.5px/1.25 var(--text); font-stretch: 84%; letter-spacing: .03em; }
+  .paper .grain { mix-blend-mode: multiply; pointer-events: none; }
+</style>
+</head>
+<body>
+
+<!-- shared by every picture -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f2a65a"/></marker>
+    <filter id="b2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
+    <filter id="b5" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="b9" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+    <!-- a rubber stamp: a wobbly edge, and ink that did not take everywhere -->
+    <filter id="rough" x="-10%" y="-20%" width="120%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="9" result="s"/>
+      <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 5.9" result="holes"/>
+      <feComposite in="d" in2="holes" operator="in"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="2"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .08  0 0 0 0 .1  0 0 0 0 .1  0 0 0 .55 -.14"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- ───────────────────────── A: the ticket roll ───────────────────────── -->
+<section class="idea" id="A">
+  <div class="cap"><span class="k">A</span><span class="n">The ticket roll</span><span class="d">A roll of numbered tickets turns and pays a strip out across the page. One slip of card is a price tag, a lot ticket and a raffle ticket.</span><span class="s">Sketch · sample words and prices</span></div>
+  <div class="frame">
+    <div class="bar"><span class="mark">YAS <span>Marketplace</span></span><span class="links"><span class="ar" lang="ar">العربية</span><span>Sell</span><span>Bag · 0</span></span></div>
+    <div class="t h" style="left:54px;top:108px;font-size:186px">Take a ticket.</div>
+    <svg viewBox="0 0 1600 920" aria-hidden="true">
+      <defs>
+        <linearGradient id="aPaper" x1="-60" x2="1330" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#b3ad9a"/><stop offset=".42" stop-color="#e2dac6"/><stop offset="1" stop-color="#f4eddb"/>
+        </linearGradient>
+        <linearGradient id="aRoll" x1="1330" x2="1520" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#fff"/><stop offset=".36" stop-color="#fff"/><stop offset=".62" stop-color="#c6c1b3"/><stop offset=".86" stop-color="#5b625b"/><stop offset="1" stop-color="#232f2c"/>
+        </linearGradient>
+        <linearGradient id="aRim" x1="1330" x2="1520" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset=".9" stop-color="#7fe0cf" stop-opacity="0"/><stop offset="1" stop-color="#7fe0cf" stop-opacity=".75"/>
+        </linearGradient>
+        <linearGradient id="aStreak" x1="1366" x2="1420" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="aTop" x1="1140" x2="1520" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#7d7968"/><stop offset=".55" stop-color="#d3cbb6"/><stop offset="1" stop-color="#f1ead7"/>
+        </linearGradient>
+        <linearGradient id="aLeft" x1="1140" x2="1330" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#232f2c"/><stop offset=".5" stop-color="#8d8876"/><stop offset="1" stop-color="#d8d0bc"/>
+        </linearGradient>
+        <linearGradient id="aSheen" x1="230" y1="380" x2="640" y2="620" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <mask id="aCut" maskUnits="userSpaceOnUse" x="-80" y="360" width="1420" height="280">
+          <rect x="-80" y="380" width="1412" height="240" fill="#fff"/>
+          <g fill="#000"><circle cx="130" cy="380" r="11"/><circle cx="130" cy="620" r="11"/><circle cx="530" cy="380" r="11"/><circle cx="530" cy="620" r="11"/><circle cx="930" cy="380" r="11"/><circle cx="930" cy="620" r="11"/></g>
+        </mask>
+        <clipPath id="aBody"><path d="M1330 380 A190 38 0 0 0 1520 342 L1520 582 A190 38 0 0 1 1330 620 Z"/></clipPath>
+      </defs>
+
+      <!-- the top of the roll: wound paper around a card core -->
+      <ellipse cx="1330" cy="342" rx="190" ry="38" fill="url(#aTop)"/>
+      <g fill="none" stroke="#6f6a59" stroke-opacity=".5" stroke-width="1.1">
+        <ellipse cx="1330" cy="342" rx="174" ry="34.8"/><ellipse cx="1330" cy="342" rx="158" ry="31.6"/><ellipse cx="1330" cy="342" rx="142" ry="28.4"/>
+        <ellipse cx="1330" cy="342" rx="126" ry="25.2"/><ellipse cx="1330" cy="342" rx="110" ry="22"/><ellipse cx="1330" cy="342" rx="94" ry="18.8"/><ellipse cx="1330" cy="342" rx="80" ry="16"/>
+      </g>
+      <ellipse cx="1330" cy="342" rx="68" ry="13.6" fill="#a8885b"/>
+      <ellipse cx="1330" cy="343" rx="52" ry="10.4" fill="#081111"/>
+
+      <!-- what shows of the body above the strip, left of where the strip leaves it -->
+      <path d="M1140 342 A190 38 0 0 0 1330 380 L1140 380 Z" fill="url(#aLeft)"/>
+
+      <!-- the body right of that line: the next ticket, still wound -->
+      <g clip-path="url(#aBody)">
+        <rect x="1330" y="330" width="200" height="300" fill="#f1ead7"/>
+        <path d="M1330 380 A190 38 0 0 0 1520 342 L1520 372 A190 38 0 0 1 1330 410 Z" fill="#0f4a47"/>
+        <g transform="translate(1346 552) scale(.55 1)"><text class="tk-big">45<tspan class="tk-fils" dy="-42">.000</tspan></text></g>
+        <path d="M1479 366 V606" class="perf"/>
+        <rect x="1330" y="330" width="200" height="300" fill="url(#aRoll)" style="mix-blend-mode:multiply"/>
+        <rect x="1330" y="330" width="200" height="300" fill="url(#aStreak)"/>
+        <rect x="1330" y="330" width="200" height="300" fill="url(#aRim)"/>
+      </g>
+
+      <!-- the strip: flat, leaving the roll at its nearest line and running off the left edge -->
+      <g mask="url(#aCut)">
+        <rect x="-80" y="380" width="1412" height="240" fill="url(#aPaper)"/>
+        <g id="aTickets"></g>
+        <rect x="-80" y="380" width="1412" height="240" fill="url(#aSheen)"/>
+        <rect x="-80" y="380" width="1412" height="1.4" fill="#fff" opacity=".55"/>
+      </g>
+
+      <!-- remarks -->
+      <path d="M1462 352 A142 28 0 0 1 1198 352" class="nl" marker-end="url(#ah)"/>
+      <text x="1162" y="286" class="nt">it turns, and pays the strip out</text>
+      <path d="M156 628 V642 M556 628 V642 M956 628 V642" class="nl"/>
+      <text x="150" y="662" class="nt">a price tag</text>
+      <text x="550" y="662" class="nt">a lot ticket: the number climbs with every bid</text>
+      <text x="950" y="662" class="nt">a raffle ticket: tear the stub to enter</text>
+      <text x="1348" y="662" class="nt">printed live, from real data</text>
+    </svg>
+    <div class="t sub" style="left:58px;top:714px">Buy it, bid for it or win it. One market, and all of it is in Kuwait.</div>
+    <div class="t doors" style="left:58px;top:796px"><span class="door on">Buy</span><span class="door">Bid</span><span class="door">Win</span></div>
+  </div>
+</section>
+
+<!-- ───────────────────────── B: the counter ───────────────────────── -->
+<section class="idea" id="B">
+  <div class="cap"><span class="k">B</span><span class="n">The counter</span><span class="d">Six lacquer drums read a price to the fils. They roll to today's price, climb with each bid, and in a draw stop one by one on the winning ticket.</span><span class="s">Sketch · sample words and prices</span></div>
+  <div class="frame">
+    <div class="bar"><span class="mark">YAS <span>Marketplace</span></span><span class="links"><span class="ar" lang="ar">العربية</span><span>Sell</span><span>Bag · 0</span></span></div>
+    <div class="t kick" style="left:58px;top:110px">On the block now · Lot 27 · Canon AE-1 camera</div>
+    <div class="t h" style="left:54px;top:136px;font-size:152px">Name your price.</div>
+    <svg viewBox="0 0 1600 920" aria-hidden="true">
+      <defs>
+        <clipPath id="bClip"><rect width="216" height="340" rx="7"/></clipPath>
+        <linearGradient id="bMul" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#232323"/><stop offset=".14" stop-color="#868686"/><stop offset=".32" stop-color="#fff"/><stop offset=".6" stop-color="#fff"/><stop offset=".84" stop-color="#868686"/><stop offset="1" stop-color="#1c1c1c"/>
+        </linearGradient>
+        <linearGradient id="bScr" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#000"/><stop offset=".09" stop-color="#04201f"/><stop offset=".185" stop-color="#1d6f6c"/><stop offset=".24" stop-color="#0c3836"/><stop offset=".42" stop-color="#031313"/><stop offset="1" stop-color="#000"/>
+        </linearGradient>
+        <radialGradient id="bBead" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fffdf4"/><stop offset=".45" stop-color="#e9e1cc"/><stop offset="1" stop-color="#6c6858"/></radialGradient>
+      </defs>
+      <g id="bDrums"></g>
+      <circle cx="747" cy="556" r="15" fill="url(#bBead)"/>
+      <text x="1464" y="570" class="kd">KD</text>
+      <path d="M616 648 V660 M880 648 V660" class="nl"/>
+      <text x="512" y="680" class="nt">mid-roll: a bid has just come in</text>
+      <text x="776" y="680" class="nt">black drums are dinars, ivory drums are fils</text>
+      <text x="610" y="836" class="nt">in a draw, the drums stop one by one on the winning ticket</text>
+    </svg>
+    <div class="t sub" style="left:58px;top:712px"><b>Jabriya</b> bid 41.500 · 12 seconds ago</div>
+    <div class="t sub" style="right:58px;top:712px">0:42 left</div>
+    <div class="t doors" style="left:58px;top:802px"><span class="door">Buy</span><span class="door on">Bid</span><span class="door">Win</span></div>
+  </div>
+</section>
+
+<!-- ───────────────────────── C: the shutter ───────────────────────── -->
+<section class="idea" id="C">
+  <div class="cap"><span class="k">C</span><span class="n">The shutter</span><span class="d">The site opens like a shop in the souq. A painted roller shutter rolls up and the page is behind it, cut by a hard edge.</span><span class="s">Sketch · sample words</span></div>
+  <div class="frame">
+    <!-- the page behind -->
+    <div class="t h" style="left:54px;top:476px;font-size:176px">The market is open.</div>
+    <div class="t sub" style="left:58px;top:712px">Buy it, bid for it or win it. One market, and all of it is in Kuwait.</div>
+    <div class="t doors" style="left:58px;top:802px"><span class="door on">Buy</span><span class="door">Bid</span><span class="door">Win</span></div>
+    <!-- the shutter, half way up -->
+    <svg viewBox="0 0 1600 920" aria-hidden="true">
+      <defs>
+        <linearGradient id="cSlat" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#0f3f3d"/><stop offset=".11" stop-color="#2c938c"/><stop offset=".2" stop-color="#124a47"/><stop offset=".56" stop-color="#082827"/><stop offset=".88" stop-color="#020c0c"/><stop offset="1" stop-color="#000404"/>
+        </linearGradient>
+        <pattern id="cSlats" width="1600" height="36" patternUnits="userSpaceOnUse"><rect width="1600" height="36" fill="url(#cSlat)"/></pattern>
+        <radialGradient id="cLight" cx="1240" cy="150" r="760" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#bff3e8" stop-opacity=".2"/><stop offset=".55" stop-color="#bff3e8" stop-opacity=".04"/><stop offset="1" stop-color="#bff3e8" stop-opacity="0"/></radialGradient>
+        <linearGradient id="cDark" x1="18" x2="1000" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+      </defs>
+      <rect x="18" y="0" width="1564" height="500" fill="url(#cSlats)"/>
+      <rect x="18" y="0" width="1564" height="500" fill="url(#cDark)"/>
+      <rect x="18" y="0" width="1564" height="500" fill="url(#cLight)"/>
+    </svg>
+    <div class="t paint" style="left:18px;top:0;width:1564px;height:500px"><span class="p1">YAS</span><span class="p2">Marketplace</span><span class="p3" lang="ar" dir="rtl">السوق</span></div>
+    <svg viewBox="0 0 1600 920" aria-hidden="true">
+      <defs>
+        <pattern id="cSeams" width="1600" height="36" patternUnits="userSpaceOnUse">
+          <rect y="0" width="1600" height="1.2" fill="#cdeee8" opacity=".3"/>
+          <rect y="14" width="1600" height="19" fill="#000" opacity=".2"/>
+          <rect y="32.2" width="1600" height="3.8" fill="#000" opacity=".72"/>
+        </pattern>
+        <linearGradient id="cBar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3aa39b"/><stop offset=".14" stop-color="#17605c"/><stop offset=".6" stop-color="#0a2f2e"/><stop offset="1" stop-color="#020a0a"/></linearGradient>
+        <linearGradient id="cRail" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#010505"/><stop offset=".55" stop-color="#0c3331"/><stop offset=".7" stop-color="#3aa39b"/><stop offset="1" stop-color="#020a0a"/></linearGradient>
+      </defs>
+      <rect x="18" y="0" width="1564" height="500" fill="url(#cSeams)"/>
+      <rect x="18" y="500" width="1564" height="28" fill="url(#cBar)"/>
+      <rect x="752" y="507" width="96" height="14" rx="7" fill="#020a0a"/><rect x="756" y="508.5" width="88" height="2" rx="1" fill="#59c9b8" opacity=".6"/>
+      <rect x="0" y="0" width="18" height="920" fill="url(#cRail)"/><rect x="1582" y="0" width="18" height="920" fill="url(#cRail)"/>
+      <!-- remarks -->
+      <path d="M1180 470 V404" class="nl" marker-end="url(#ah)"/>
+      <text x="1198" y="444" class="nt">rolls up once, in under a second</text>
+      <path d="M1336 590 L1300 536" class="nl"/>
+      <text x="1344" y="606" class="nt">a hard edge: nothing fades</text>
+      <text x="610" y="838" class="nt">a seller who is away has their own shutter down</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ───────────────────────── D: the unveiling ───────────────────────── -->
+<section class="idea" id="D">
+  <div class="cap"><span class="k">D</span><span class="n">The unveiling</span><span class="d">One lot under silk on a plinth. You pull the cloth off to see it. The heaviest of the five on a phone.</span><span class="s">Sketch · sample words and prices</span></div>
+  <div class="frame">
+    <div class="bar"><span class="mark">YAS <span>Marketplace</span></span><span class="links"><span class="ar" lang="ar">العربية</span><span>Sell</span><span>Bag · 0</span></span></div>
+    <div class="t kick" style="left:58px;top:178px">Tonight · 8:00 PM · starts at 5.000 KD</div>
+    <div class="t h" style="left:54px;top:206px;font-size:290px">Lot 27.</div>
+    <div class="t sub" style="left:58px;top:500px">Tonight's lot is under the cloth. Pull it off.</div>
+    <svg viewBox="0 0 1600 920" aria-hidden="true">
+      <defs>
+        <linearGradient id="dPlinth" x1="965" x2="1395" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#010606"/><stop offset=".1" stop-color="#06201f"/><stop offset=".19" stop-color="#0d403d"/><stop offset=".27" stop-color="#041414"/><stop offset=".6" stop-color="#020a0a"/><stop offset=".74" stop-color="#0f4a47"/><stop offset=".8" stop-color="#1d6f6c"/><stop offset=".86" stop-color="#082a29"/><stop offset="1" stop-color="#010707"/>
+        </linearGradient>
+        <linearGradient id="dTop" x1="965" x2="1395" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#041a1a"/><stop offset="1" stop-color="#17605c"/></linearGradient>
+        <linearGradient id="dSilk" x1="970" x2="1390" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#052423"/><stop offset=".4" stop-color="#0c4643"/><stop offset=".74" stop-color="#1a7d77"/><stop offset=".92" stop-color="#2a9d95"/><stop offset="1" stop-color="#0c4441"/>
+        </linearGradient>
+        <linearGradient id="dFall" x1="0" x2="0" y1="296" y2="770" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+        <!-- two things hold the cloth up: a lower one on the left and the tall one, with a sag between them -->
+        <clipPath id="dCloth"><path id="dShape" d="M1066 378 C1070 348 1086 326 1108 326 C1130 326 1142 352 1162 348 C1182 344 1190 300 1216 298 C1244 296 1264 322 1284 348 C1298 366 1296 392 1300 422 C1310 502 1332 572 1366 632 C1382 662 1394 700 1378 724 C1358 746 1340 708 1316 724 C1292 742 1278 766 1248 752 C1222 740 1208 770 1178 762 C1150 754 1138 732 1110 746 C1082 760 1064 730 1038 736 C1010 742 988 750 974 724 C962 700 986 664 1002 630 C1040 548 1060 452 1066 378 Z"/></clipPath>
+      </defs>
+      <!-- the plinth, cut by the bottom of the page -->
+      <path d="M965 650 L965 940 L1395 940 L1395 650 A215 36 0 0 1 965 650 Z" fill="url(#dPlinth)"/>
+      <rect x="1318" y="660" width="3" height="280" fill="#cdeee8" opacity=".7" filter="url(#b2)"/>
+      <ellipse cx="1180" cy="650" rx="215" ry="36" fill="url(#dTop)"/>
+      <ellipse cx="1180" cy="650" rx="215" ry="36" fill="none" stroke="#59c9b8" stroke-opacity=".45" stroke-width="1.4"/>
+      <!-- the cloth -->
+      <use href="#dShape" fill="url(#dSilk)"/>
+      <g clip-path="url(#dCloth)">
+        <!-- valleys: the sag between the two, and the hollows of the hanging folds -->
+        <g fill="none" stroke="#010d0d" stroke-linecap="round" filter="url(#b9)">
+          <path d="M1160 352 C1156 470 1150 620 1140 760" stroke-width="30" opacity=".78"/>
+          <path d="M1090 352 C1078 470 1052 600 1012 740" stroke-width="20" opacity=".6"/>
+          <path d="M1236 322 C1238 470 1228 620 1214 770" stroke-width="20" opacity=".55"/>
+          <path d="M1282 372 C1292 470 1308 610 1306 760" stroke-width="18" opacity=".5"/>
+        </g>
+        <!-- ridges: they fan down from the two things that hold the cloth up -->
+        <g fill="none" stroke="#c8f4ea" stroke-linecap="round" filter="url(#b5)">
+          <path d="M1104 332 C1090 450 1058 580 1020 716" stroke-width="7" opacity=".34"/>
+          <path d="M1114 332 C1118 470 1112 620 1100 748" stroke-width="9" opacity=".46"/>
+          <path d="M1208 304 C1200 470 1190 620 1178 762" stroke-width="11" opacity=".5"/>
+          <path d="M1224 302 C1252 460 1270 610 1262 754" stroke-width="12" opacity=".7"/>
+          <path d="M1262 330 C1300 450 1334 580 1356 716" stroke-width="10" opacity=".9"/>
+          <path d="M1110 334 C1130 362 1172 364 1206 312" stroke-width="5" opacity=".5"/>
+        </g>
+        <ellipse cx="1220" cy="306" rx="34" ry="7" fill="#e6fbf5" opacity=".7" filter="url(#b5)"/>
+        <ellipse cx="1108" cy="333" rx="20" ry="5" fill="#e6fbf5" opacity=".38" filter="url(#b5)"/>
+        <rect x="950" y="296" width="460" height="480" fill="url(#dFall)"/>
+      </g>
+      <path d="M1284 348 C1298 366 1296 392 1300 422 C1310 502 1332 572 1366 632 C1382 662 1394 700 1378 724" fill="none" stroke="#9be7d6" stroke-opacity=".6" stroke-width="1.6"/>
+      <!-- the pull -->
+      <circle cx="984" cy="716" r="17" fill="none" stroke="#9be7d6" stroke-width="2.2"/><circle cx="984" cy="716" r="4" fill="#9be7d6"/>
+      <path d="M962 708 C892 690 850 650 826 596" class="nl" stroke-dasharray="5 6" marker-end="url(#ah)"/>
+      <text x="676" y="584" class="nt">pull: the cloth slides off</text>
+      <text x="1048" y="872" class="nt" fill-opacity=".95">a scrubbed film, not moving paint</text>
+    </svg>
+    <div class="t doors" style="left:58px;top:796px"><span class="door">Buy</span><span class="door on">Bid</span><span class="door">Win</span></div>
+  </div>
+</section>
+
+<!-- ───────────────────────── E: the printed sheet ───────────────────────── -->
+<section class="idea" id="E">
+  <div class="cap"><span class="k">E</span><span class="n">The printed sheet</span><span class="d">No 3D. The whole market set like a classifieds paper: ruled columns, big prices, a red stamp on what is sold, and a coupon you cut out to enter the draw.</span><span class="s">Sketch · sample items and prices</span></div>
+  <div class="frame paper">
+    <header class="mast">
+      <div class="mh">YAS Marketplace</div>
+      <div class="md"><span class="ar" lang="ar" dir="rtl">الثلاثاء ٢٢ ديسمبر ٢٠٢٦</span><span>Tuesday 22 December 2026 · Kuwait</span></div>
+    </header>
+    <nav class="pn"><span class="door on">Buy</span><span class="door">Bid</span><span class="door">Win</span><span class="pnr">412 things for sale · 3 lots on the block · 1 draw open</span></nav>
+    <div class="cols">
+      <div class="col">
+        <h4><span>For sale</span><span class="ar" lang="ar">للبيع</span></h4>
+        <div class="ad"><div class="c">Camping</div><div class="ti">Tent, 6 by 4 metres</div><div class="tx">Two seasons old, poles and pegs complete. Carpet goes with it.</div><div class="pr"><span class="w">Jahra · today</span><span class="price">45<sup>.000</sup><small>KD</small></span></div></div>
+        <div class="ad"><div class="ph"></div><div class="c">Cameras</div><div class="ti">Canon AE-1 with 50 mm lens</div><div class="tx">Meter works. Light seals changed this year.</div><div class="pr"><span class="w">Rumaithiya</span><span class="price">38<sup>.000</sup><small>KD</small></span></div><div class="stamp"><span>Sold</span><span class="ar" lang="ar">مباع</span></div></div>
+        <div class="ad"><div class="c">Home</div><div class="ti">Brass dallah and twelve cups</div><div class="tx">Polished, no dents. The tray is not included.</div><div class="pr"><span class="w">Qadsiya · today</span><span class="price">9<sup>.500</sup><small>KD</small></span></div></div>
+        <div class="ad"><div class="c">Furniture</div><div class="ti">Office desk, white, 160 cm</div><div class="tx">Two drawers. Taken apart and ready to carry.</div><div class="pr"><span class="w">Salmiya · today</span><span class="price">12<sup>.000</sup><small>KD</small></span></div></div>
+      </div>
+      <div class="col">
+        <h4><span>For sale</span><span class="ar" lang="ar">للبيع</span></h4>
+        <div class="ad"><div class="ph b"></div><div class="c">Games</div><div class="ti">PlayStation 5, two controllers</div><div class="tx">Boxed. Bought in March, hardly used.</div><div class="pr"><span class="w">Hawalli</span><span class="price">120<sup>.000</sup><small>KD</small></span></div></div>
+        <div class="ad"><div class="c">Camping</div><div class="ti">Generator, 5 kVA</div><div class="tx">Starts first pull. Serviced before the season.</div><div class="pr"><span class="w">Fahaheel · today</span><span class="price">110<sup>.000</sup><small>KD</small></span></div></div>
+        <div class="ad"><div class="c">Music</div><div class="ti">Oud with a hard case</div><div class="tx">Walnut back, new strings. Plays clean up the neck.</div><div class="pr"><span class="w">Mishref</span><span class="price">85<sup>.000</sup><small>KD</small></span></div><div class="stamp two"><span>Sold</span><span class="ar" lang="ar">مباع</span></div></div>
+        <div class="ad"><div class="c">Children</div><div class="ti">Stroller, folded once</div><div class="tx">A gift we never used. The receipt is in the box.</div><div class="pr"><span class="w">Jabriya · today</span><span class="price">18<sup>.000</sup><small>KD</small></span></div></div>
+      </div>
+      <div class="col">
+        <h4><span>On the block</span><span class="ar" lang="ar">المزاد</span></h4>
+        <div class="ad"><div class="c">Lot 27 · the bid now</div><div class="ti">Canon AE-1, the black body</div><div class="pr"><span class="w">Jabriya leads</span><span class="price" style="font-size:86px">41<sup>.500</sup><small>KD</small></span></div>
+          <div class="bids"><div><span>Jabriya</span><span>41.500</span></div><div><span>Salmiya</span><span>40.000</span></div><div><span>Qortuba</span><span>38.500</span></div><div><span>Fahaheel</span><span>36.000</span></div></div>
+          <div class="clock"><i></i></div><div class="clockl"><span>0:42 left</span><span>A late bid adds 0:30</span></div></div>
+        <div class="ad"><div class="c">Lot 28 · 8:15 PM</div><div class="ti">Seiko diver's watch, 1984</div><div class="tx">Serviced, original dial. Starts at 20.000 KD.</div></div>
+        <div class="ad"><div class="c">Lot 29 · 8:30 PM</div><div class="ti">Falcon perch, carved</div><div class="tx">Old wood, brass cap. Starts at 6.000 KD.</div></div>
+        <div class="ad"><div class="c">Lot 30 · 8:45 PM</div><div class="ti">Dhow model, teak, 60 cm</div><div class="tx">Rigged by hand. Starts at 15.000 KD.</div></div>
+      </div>
+      <div class="col">
+        <h4><span>The draw</span><span class="ar" lang="ar">السحب</span></h4>
+        <div class="coupon"><span class="sc">✂</span>
+          <div class="c" style="font:700 11.5px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:#0f5753">Draw 12 · Friday 8 PM</div>
+          <div class="big">1 in 100</div>
+          <div class="tx" style="font:400 15px/1.3 var(--text);margin-top:6px">One hundred tickets and no more. Every number is listed, and the draw can be played back.</div>
+          <div class="no">No 0731</div>
+          <div class="split"><i style="width:60%"></i><i style="width:30%"></i><i style="width:10%"></i></div>
+          <div class="splitl"><span style="width:60%">Winner<br>150.000 KD</span><span style="width:28%">Entrants<br>75.000</span><span style="width:12%;white-space:nowrap">YAS<br>25.000</span></div>
+        </div>
+        <div class="ad" style="margin-top:8px"><div class="c">Ticket</div><div class="pr" style="margin-top:4px"><span class="w">63 of 100 sold</span><span class="price">2<sup>.500</sup><small>KD</small></span></div></div>
+        <div class="ad"><div class="c">Draw 11 · last Friday</div><div class="ti">Ticket 0418 won</div><div class="tx">Sabah Al-Salem. Play the draw back.</div></div>
+        <div class="ad"><div class="c">Sell</div><div class="ti">Got something to sell?</div><div class="tx">List it in two minutes: at a fixed price, on the block, or as a draw.</div></div>
+      </div>
+    </div>
+    <svg class="grain" viewBox="0 0 1600 920" aria-hidden="true"><rect width="1600" height="920" filter="url(#grain)"/></svg>
+  </div>
+</section>
+
+<script>
+  window.wanted = ['League Gothic', 'Archivo', 'IBM Plex Mono', 'Noto Kufi Arabic', 'Noto Naskh Arabic', 'Rakkas'];
+
+  // A: the tickets on the strip, newest at the roll
+  const ticket = (x, t) => `
+    <g transform="translate(${x} 380)">
+      <rect width="400" height="30" fill="#0f4a47"/>
+      <text x="92" y="20" class="tk-head">YAS MARKETPLACE</text>
+      <text x="384" y="20" class="tk-head" text-anchor="end">${t.type}</text>
+      <path d="M76 30 V240" class="tear"/>
+      <text transform="translate(45 136) rotate(-90)" class="tk-no" text-anchor="middle">No ${t.no}</text>
+      <text x="96" y="62" class="tk-kick">${t.kick}</text>
+      <circle cx="358" cy="66" r="21" fill="none" stroke="#0f4a47" stroke-width="1.5"/><text x="358" y="73" class="tk-seal" text-anchor="middle">YAS</text>
+      <text x="92" y="176" class="tk-big">${t.big}${t.fils ? `<tspan class="tk-fils" dy="-42">${t.fils}</tspan><tspan class="tk-unit" dy="42"> KD</tspan>` : ''}</text>
+      <text x="96" y="212" class="tk-small">${t.small}</text>
+      <path d="M400 12 V228" class="perf"/>
+    </g>`;
+  document.getElementById('aTickets').innerHTML = [
+    [930, { type: 'DRAW', no: '004734', kick: 'DRAW 12 · YOUR TICKET', big: '0731', small: '1 in 100 · drawn Friday, 8 PM' }],
+    [530, { type: 'LOT', no: '004733', kick: 'LOT 27 · THE BID NOW', big: '41', fils: '.500', small: 'Canon AE-1 camera · Jabriya leads' }],
+    [130, { type: 'PRICE', no: '004732', kick: 'PRICE · BUY IT NOW', big: '12', fils: '.000', small: 'Office desk · Salmiya · today' }],
+    [-270, { type: 'PRICE', no: '004731', kick: 'PRICE · BUY IT NOW', big: '9', fils: '.500', small: 'Brass dallah · Qadsiya' }],
+  ].map(([x, t]) => ticket(x, t)).join('');
+
+  // B: a drum is a cylinder seen from the front; a numeral k places from the one in front sits at an angle of 36° a
+  // place, so it moves by R sin a on the picture and is squashed by cos a. `ph` is how far the drum has rolled on.
+  const drum = (x, d, ph, ivory) => {
+    const W = 216, H = 340, R = 366;
+    let s = `<svg x="${x}" y="300" width="${W}" height="${H}"><g clip-path="url(#bClip)"><rect width="${W}" height="${H}" fill="${ivory ? '#e9e1cc' : '#050b0b'}"/>`;
+    for (let k = -2; k <= 2; k++) {
+      const a = (k * 36 - ph) * Math.PI / 180;
+      if (Math.abs(a) > 1.45) continue;
+      const n = ((d + k) % 10 + 10) % 10;
+      s += `<g transform="translate(${W / 2} ${(H / 2 + R * Math.sin(a)).toFixed(1)}) scale(1 ${Math.cos(a).toFixed(3)})"><text class="dg${ivory ? ' iv' : ''}" text-anchor="middle" dominant-baseline="central">${n}</text></g>`;
+    }
+    return s + `<rect width="${W}" height="${H}" fill="url(#bMul)" style="mix-blend-mode:multiply"/><rect width="${W}" height="${H}" fill="url(#bScr)" style="mix-blend-mode:screen"/><rect y="66" width="${W}" height="3.4" fill="#cdeee8" opacity=".85"/><rect y="270" width="${W}" height="2" fill="#59c9b8" opacity=".35"/></g></svg>`;
+  };
+  document.getElementById('bDrums').innerHTML = [[56, 0, 0], [282, 4, 0], [508, 1, 14], [770, 5, 0, 1], [996, 0, 0, 1], [1222, 0, 0, 1]].map((a) => drum(...a)).join('');
+</script>
+</body>
+</html>
