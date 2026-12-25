@@ -1,0 +1,24 @@
+{
+  "project": "yascuts-v1",
+  "vibes": [
+    {
+      "name": "sketch panel",
+      "section": "B",
+      "feel": "tool-like, unglamorous, live"
+    },
+    {
+      "name": "chrome & bevel",
+      "section": "A",
+      "feel": "90s render, shiny, loud, plastic"
+    },
+    {
+      "name": "colour bloom",
+      "section": "A",
+      "feel": "dreamy, smooth, saturated-but-soft"
+    }
+  ],
+  "picked_by": "user",
+  "at": "2026-11-15T14:45:42.958Z",
+  "note": "I will send a huge voice message with my ideas",
+  "how_to_use": "read each vibe's row (docs/vibes.md for A, docs/vibes-b.md for B), then node tools/library.mjs list --vibe \"<vibe>\" and search; build in this folder; tag anything new section other + project"
+}

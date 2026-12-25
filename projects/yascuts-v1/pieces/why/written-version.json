@@ -1,0 +1,32 @@
+{"name":"yascuts-why",
+"note":"WHY? in the user's own hand as 90s gold chrome. The strokes are transcribed from the user's marker sketch (tilted, rising to the right, a fat round nib), written on one after another (trim, stagger), and the ink layer is extruded every frame by text3d with a deep round bevel, so the letters are chrome tubes with the horizon line in them. Frames 0 to 23 write the word (the page scrubs them by scroll), frames 24 to 59 are the idle sway. 20 fps, the site's colours, 2 px cells; magenta is the key colour for transparency.",
+"source":["the user's sketch of WHY? (a chat attachment, 2026-11-15): stroke paths read off it by eye and scaled to this picture"],
+"width":640,"height":400,"fps":20,"loop":60,"seed":1,"pixelated":true,
+"background":"#ff00ff",
+"camera":{"fov":30,"keys":[{"t":0,"position":[0,0,3.732],"target":[0,0,0]}]},
+"systems":{
+"pen":{"type":"strokes","into":"ink","color":"#ffffff","blend":"max","width":44,"cap":"round","join":"round",
+"trim":[0,{"driver":"keys","interp":"linear","keys":[[0,0.02],[0.39,1],[1,1]]}],"stagger":1,"pace":"length",
+"paths":[
+{"points":[[70,183],[119,243],[159,281],[153,231],[147,189],[199,227],[241,255],[223,187],[199,129]],"smooth":"corners"},
+{"points":[[239,107],[279,159],[308,209]],"smooth":"smooth"},
+{"points":[[297,159],[330,161]]},
+{"points":[[326,107],[350,151],[372,186]],"smooth":"smooth"},
+{"points":[[350,60],[382,82],[414,100]],"smooth":"smooth"},
+{"points":[[432,42],[422,72],[414,111],[414,143],[420,179]],"smooth":"smooth"},
+{"points":[[494,62],[517,52],[545,54],[557,74],[541,92],[517,104],[533,129]],"smooth":"smooth"},
+{"points":[[535,194],[536,195]]}
+]},
+"word":{"type":"text3d","mask":"@ink","size":2,"smooth":2,"position":[0,0,0],
+"rotate":[5,{"driver":"keys","interp":"smooth","keys":[[0,-16],[0.4,-16],[0.55,-10],[0.7,-16],[0.85,-22],[1,-16]]},0],
+"depth":0.3,"bevel":0.085,"bevelShape":"round",
+"material":{"albedo":"#FFC033","metallic":1,"roughness":0.05},
+"side":{"albedo":"#B8860B","metallic":1,"roughness":0.3},
+"env":{"preset":"black","stops":[[-90,"#1c1402"],[-25,"#8B6508"],[-0.01,"#FFD066"],[0,"#2b2b2b"],[7,"#b0b0b0"],[22,"#f5f5f5"],[60,"#fff9eb"],[90,"#ffffff"]],"sharp":1,"horizon":0},
+"lights":[{"pos":[-4,5,6],"color":[1,0.96,0.88],"intensity":240,"radius":0.5}],
+"ambient":[0.02,0.018,0.012],"reflections":1,"ao":true,"shadows":"none","background":"transparent"}
+},
+"post":[["amiga",{"colors":["#000000","#0d0d0d","#111315","#1a1a1a","#2b2b2b","#3d3d3d","#4f4f4f","#6d6d6d","#888888","#b0b0b0","#d1d1d1","#e8e8e8","#f5f5f5","#ffffff","#1c1402","#312303","#463304","#5e4405","#745407","#8b6508","#a1750a","#b8860b","#d4a012","#e9b022","#ffc033","#ffd066","#f1c37a","#ffe099","#fff0cc","#fff9eb","#ff00ff"],"dither":"bayer4","spread":0.45,"cell":2}]],
+"display":{"tonemap":"none","exposure":1,"dither":0},
+"derivedFrom":{"recipe":"letters-possessed","file":"recipes/chrome-logo/letters-possessed.json"},
+"project":"yascuts-v1","vibes":["chrome & bevel"]}
