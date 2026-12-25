@@ -1,0 +1,19 @@
+{
+  "project": "yas-y-background",
+  "vibes": [
+    {
+      "name": "chrome & bevel",
+      "section": "A",
+      "feel": "90s render, shiny, loud, plastic"
+    },
+    {
+      "name": "type as matter",
+      "section": "A",
+      "feel": "letters as stuff, not words"
+    }
+  ],
+  "picked_by": "ai",
+  "at": "2026-12-13T15:30:55.031Z",
+  "note": "A glossy black lacquer Y built like the reference star: bevelled square bars, violet studio light, a letter treated as a physical object that crumples and softens",
+  "how_to_use": "read each vibe's row (docs/vibes.md for A, docs/vibes-b.md for B), then node tools/library.mjs list --vibe \"<vibe>\" and search; build in this folder; tag anything new section other + project"
+}
