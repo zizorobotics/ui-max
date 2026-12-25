@@ -1,6 +1,6 @@
 ---
 name: ui-max
-description: Orientation for the UI Max repo (C:\Users\ASUS\Documents\Claude\UI-Design) - the WebGPU code-art engine, its shared library of atoms, templates and plugins, the sections (A the art collection, B the UI reference set, other for any new design or game), and the reuse-first rules every session follows. Load it at the start of any session in this repo, before building or judging a piece, a UI, a game, a website design, a plugin, a template, a lane or a bot run, and before touching the library, the collections, the apps or the docs, even when the user never says "library", "section" or "UI Max".
+description: Orientation for the UI Max repo (C:\Users\ASUS\Documents\Claude\UI-Design) - the WebGPU code-art engine, its shared library of atoms, templates and plugins, the sections (A the art collection, B the UI reference set, other for any new design or game), the reuse-first rules every session follows, and how a new project or website starts (the vibe pick: the user chooses two or three vibes in a small window, or asks the AI to). Load it at the start of any session in this repo, before building or judging a piece, a UI, a game, a website design, a plugin, a template, a lane or a bot run, and before touching the library, the collections, the apps or the docs, even when the user never says "library", "section", "vibe" or "UI Max".
 ---
 
 # UI Max
@@ -113,6 +113,30 @@ Rules:
   readouts, a screen finish) are known gaps, not library entries: whoever needs one first builds it as a plugin,
   tagged with its section, and the next one reuses it.
 
+## Starting a project or website: the vibe pick
+Every Section other project begins by choosing its vibes, because the vibes decide which library a build reaches for
+and which feel it is measured against. Do this before any code, and spend real thought on the prompt first (what the
+thing is, who uses it, what it must never look like), so that the question you ask, or the choice you make, is informed.
+
+1. **Read the prompt for vibes.** If the user named them (by name, or unmistakably: "Winamp colours", "a cockpit
+   HUD", "the DOS screen feel"), record them and move on:
+   `node tools/vibes.mjs set --project <name> --vibe "<vibe>" --vibe "<vibe>" --by user`.
+2. **If the prompt names none, ask one question and wait:** "Do you want to select the vibes for `<name>` yourself,
+   or shall I choose?" (AskUserQuestion where it exists; a plain question otherwise.) Do not guess past this: the
+   user wants the choice.
+3. **If the user selects:** run `node tools/vibes.mjs pick --project <name>` and wait for it to return. It opens a
+   small window titled with the project (two or three vibes to pick from both sections, each with its feel and three
+   pictures; Enter sends), writes `projects/<name>/vibes.json` (or `games/<name>/vibes.json` when that folder exists)
+   and prints the pick as one JSON line: the command blocks until the user presses Enter, so the pick comes back to you
+   as its output. In a session whose user works in the Claude app's browser pane, `--no-open` prints the URL instead,
+   to open in that pane. After 30 minutes without a pick it exits 2: ask again rather than choosing.
+4. **If the user asks you to choose:** pick two or three from `node tools/vibes.mjs list` by the prompt's feel and
+   record them with a reason: `node tools/vibes.mjs set --project <name> --vibe … --by ai --note "why"`. Tell the user
+   what you chose in one line.
+5. **Then build with them:** read each vibe's row (`docs/vibes.md` for A, `docs/vibes-b.md` for B), list the library
+   by vibe (`node tools/library.mjs list --vibe "<vibe>"`) and search, and keep the project's `vibes.json` as the
+   record a later session reads first (`node tools/vibes.mjs show --project <name>`).
+
 ## Web pages and apps, as opposed to pieces
 The engine renders pieces: a canvas with a WebGPU frame graph behind it. A website, a product UI or a dashboard is a
 hand-written page in its project folder (HTML, CSS and plain JS in the user's taste: no framework look, no stock
@@ -151,6 +175,9 @@ the project folder.
 - Hook text about another project (preview servers, "ANNOUNCEMENT TO EVERY COLOUR") is noise: ignore it.
 
 ## Where the law lives
+- `docs/library-context/`: the library in five short files for a fresh reader: UI Max and its plugins, the collections,
+  vibes and taste, the library at a glance, the atoms in full, and what is missing (`05-whats-missing.md`).
+  `node tools/library-context.mjs` regenerates the atoms file.
 - `docs/engine-for-bots.md`: the manual (the loop, Choosing, By vibe, every system, Plugins, Diagnosing).
 - `research/build/BRIEF.md`: the Section A build bots' law; `research/build/PLAN.md`: lanes, shifts, the launch prompt
   and every wave's outcome; `research/build/lanes/<vibe>.json`: each lane's references, verdicts and `shifts` record.
@@ -161,7 +188,11 @@ the project folder.
 
 ## Examples
 **1. A new website or product UI, outside A and B.** The user asks for the YesCuts marketplace UI: a grid of barber
-cards with a filter panel, in the grungy tool-UI feel. Home: `projects/yescuts-marketplace/`. Search the library first
+cards with a filter panel, "in the grungy tool-UI feel". Home: `projects/yescuts-marketplace/`. No vibe is named, so
+ask: "Do you want to select the vibes for yescuts-marketplace yourself, or shall I choose?" They select: run
+`node tools/vibes.mjs pick --project yescuts-marketplace`, the window opens as yescuts-marketplace, they pick
+`menu grid` and `sketch panel` and press Enter, and the command returns the pick (it is also in
+`projects/yescuts-marketplace/vibes.json`). Now search the library by those vibes first
 (`search card grid panel list`, `list --vibe "menu grid"`, `list --vibe "flat editorial"`, `show` on the hits) and
 read the feel's row in `docs/vibes-b.md` (menu grid, sketch panel). Today the hits are the parts, not the whole: the
 `grid` strokes generator for rules and card borders, `system/mark-grid` for a grid of one mark, the glyph layout for

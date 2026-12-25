@@ -50,6 +50,9 @@ runs, the pieces and the apps apart, so a bot working on one never confuses or e
   kebab-case (`yescuts-marketplace`, `ice-board`). The project keeps its own brief, pieces, pages and renders there.
   A piece folder has the same shape as a sketch (a document or a code piece with `index.html`), so `capture.mjs`,
   `inspect.mjs` and the preview work on it; `compare.py` only if the brief gives a reference image.
+- The vibes come first: the project's `vibes.json` (written by `node tools/vibes.mjs pick` when the user chooses in
+  the picker window, or `set` when the user named them or asked the AI to choose) records two or three vibes with
+  who picked them, when, and a note; every later session reads it before building (`vibes.mjs show`).
 - The library: use it exactly as A and B do (search three ways, the order of moves). What the project **adds**
   carries `"section": "other"` and `"project": "<project>"` on the recipe or plugin, with vibes from either section's
   list (a UI's feel is usually a Section B word, a texture's a Section A word). If the project only reuses, nothing is

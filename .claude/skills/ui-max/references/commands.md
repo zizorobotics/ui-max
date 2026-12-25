@@ -56,6 +56,18 @@ node tools/evalpiece.mjs …              a piece's budget and timing
 `arena-<id>` resolves in `collection/` (Section A) only; a Section B item is passed as a path. A capture fails on a
 shader or GPU error; `--frames a:b` is end-exclusive; a stepped capture serves statistics, not the comparer's motion.
 
+## The vibe pick (Section other projects)
+```
+node tools/vibes.mjs pick --project <name> [--min 2] [--max 3] [--timeout 30] [--no-open] [--dir <folder>]
+                                            opens the picker as "<name>" in an app window (or prints the URL with --no-open),
+                                            waits for Enter, writes <home>/vibes.json, prints the pick as one JSON line
+node tools/vibes.mjs set --project <name> --vibe "<vibe>" [--vibe …] [--by ai|user] [--note "…"]   record a pick without the page
+node tools/vibes.mjs show --project <name>                                                       the recorded pick
+node tools/vibes.mjs list [--section A|B]                                                        every vibe with its feel
+```
+`<home>` is `games/<name>/` when that folder exists, else `projects/<name>/`. The page is `tools/picker/index.html`; its
+pictures are the library's template previews (A) and the B app's thumbnails (B), both regenerable.
+
 ## Apps, pages, server
 ```
 app.cmd  /  node tools/app.mjs [build | open]            Section A: Calibration Set and Digitised Set
