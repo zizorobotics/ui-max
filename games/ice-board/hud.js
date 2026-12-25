@@ -25,7 +25,7 @@ export function createHud({ canvas, tuning, modes, sound = null, readout = () =>
   const modeList = Object.entries(modes).map(([key, m]) => ({ key, label: m.label ?? key.toUpperCase(), set: m.set ?? {} }));
   const st = {
     open: state.open ?? true, page: Math.min(pages.length - 1, Math.max(0, state.page ?? 1)), row: 0,
-    scale: 2, dpr: 1, lw: 0, lh: 0, drag: null, paused: false, message: null, queued: false, readTimer: 0, chips: [],
+    scale: 2, dpr: 1, lw: 0, lh: 0, drag: null, paused: false, message: null, note: null, noteTimer: 0, queued: false, readTimer: 0, chips: [],
   };
 
   // the mesh that dims what is behind the panel: every other pixel black, as a 16-bit machine would
@@ -116,6 +116,7 @@ export function createHud({ canvas, tuning, modes, sound = null, readout = () =>
     }
     if (st.message) drawBanner(st.message, 1);
     else if (st.paused) drawBanner(['PAUSED'], 2);
+    else if (st.note) drawBanner([st.note], 1);
   }
   const redraw = () => { if (!st.queued) { st.queued = true; requestAnimationFrame(draw); } };
 
@@ -204,5 +205,7 @@ export function createHud({ canvas, tuning, modes, sound = null, readout = () =>
     tick(dt) { st.readTimer += dt; if (st.open && st.readTimer >= 0.25) { st.readTimer = 0; redraw(); } },
     setPaused(p) { st.paused = p; redraw(); },
     message(lines) { st.message = lines; redraw(); },
+    // a line that shows for a few seconds and goes
+    note(text, seconds = 3) { st.note = text; clearTimeout(st.noteTimer); st.noteTimer = setTimeout(() => { st.note = null; redraw(); }, seconds * 1000); redraw(); },
   };
 }

@@ -39,6 +39,8 @@ export const METRICS = [
   { key: 'fps', label: 'FRAME RATE', group: 'FEEL', min: 10, max: 60, step: 5, value: 20 },
   { key: 'snap', label: 'SNAP GRID', group: 'FEEL', min: 0, max: 0.25, step: 0.01, value: 0.06 },
   { key: 'turnSteps', label: 'TURN STEPS', group: 'FEEL', min: 0, max: 64, step: 4, value: 32 },
+  // the size of the picture: 1 is 320 x 240, 3 is the same picture at 480 x 360 (there is no 2). Changing it reloads the page.
+  { key: 'version', label: 'VERSION', group: 'FEEL', min: 1, max: 3, step: 2, value: 3 },
 
   { key: 'shake', label: 'SHAKE', group: 'FEEDBACK', min: 0, max: 2, step: 0.1, value: 1 },
   { key: 'freeze', label: 'FREEZE FRAME', group: 'FEEDBACK', min: 0, max: 2, step: 0.1, value: 1 },

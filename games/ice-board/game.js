@@ -3,7 +3,10 @@
 // (physics.js), answers what happened with feedback and sound (feel.js, sound.js), places the chase camera, writes the
 // frame's values into the document's "$" params and lets the document draw. Nothing in the engine is changed: the
 // document's own frame() is wrapped, and the engine's playback keys are stopped before they reach it.
+// The picture comes in two sizes, switched with V or the VERSION row of the HUD (the page reloads): version 1 is the
+// document as written (320 x 240), version 3 is the same document drawn at 480 x 360. Nothing else differs.
 //   ?seed=K   another layout of blocks        ?demo   a scripted run instead of the keyboard (captures use it too)
+//   ?v=1|3    the version, whatever the browser remembers
 
 import { loadDocument, pieceFromDocument } from '../../lib/engine/document.js';
 import { runPiece } from '../../lib/engine/sketch.js';
@@ -14,6 +17,7 @@ import { createSound } from './sound.js';
 import { createHud } from './hud.js';
 
 const BOARD = 8;                              // tiles along a side (the picture's board is 5)
+const SIZES = { 1: [320, 240], 3: [480, 360] };   // the picture's size by version (there is no version 2)
 const STORE_KEY = 'ice-board:v1';
 const CAM_TURN = 2.4;                         // the fastest the camera swings round, radians a second
 const LEG_SWING = 0.66, ARM_SWING = 0.5;      // the walk's held poses, radians
@@ -35,12 +39,20 @@ const saved = demo ? null : store.read();     // a scripted run always starts fr
 const tuning = createTuning(saved?.values);
 if (saved?.mode) tuning.mode = saved.mode;
 const M = tuning.values;
+const version = +(query.get('v') ?? M.version) === 1 ? 1 : 3;
+M.version = version;                          // the address wins over what the browser remembers
 
 const [doc, modes] = await Promise.all([
   loadDocument(new URL('piece.json', import.meta.url)),
   fetch(new URL('modes.json', import.meta.url)).then((r) => r.json()),
 ]);
 doc.systems.board.params.board = BOARD;
+// The version only changes how many pixels the document is drawn with. The sky has two things measured in pixels (the
+// star grid and the glint's arms): they grow with the size, so the sky keeps its density and the glint its size.
+const [W, H] = SIZES[version], grow = W / doc.width;
+doc.systems.sky.params.stars[0] = Math.round(doc.systems.sky.params.stars[0] * grow);
+doc.systems.sky.params.glint[2] *= grow;
+doc.width = W; doc.height = H;
 const def = pieceFromDocument(doc);
 def.fps = M.fps;
 
@@ -58,13 +70,25 @@ function readout() {
     j ? `AIR ${j.air.toFixed(2)}S  LANDED ${j.speed.toFixed(1)}` : 'AIR -',
     `CLEARED ${world.stats.cleared}  FALLS ${world.stats.falls}`,
     `SPEED ${Math.hypot(player.vx, player.vz).toFixed(1)}  BLOCKS ${world.blocks.length}`,
-    `GPU ${(api?.engine?.profiler?.gpuAvg ?? 0).toFixed(2)}MS  ${M.fps}FPS`,
+    `GPU ${(api?.engine?.profiler?.gpuAvg ?? 0).toFixed(2)}MS ${M.fps}FPS V${version}`,
   ];
 }
 let saveTimer = 0;
-const save = () => { if (demo) return; clearTimeout(saveTimer); saveTimer = setTimeout(() => store.write({ values: tuning.changed(), mode: tuning.mode, hud: { open: hud.open, page: hud.page } }), 250); };
+const kept = () => ({ values: tuning.changed(), mode: tuning.mode, hud: { open: hud.open, page: hud.page } });
+const save = () => { if (demo) return; clearTimeout(saveTimer); saveTimer = setTimeout(() => store.write(kept()), 250); };
 const hud = createHud({ canvas: hudCanvas, tuning, modes, sound, readout, onState: save, state: capture ? { open: false } : (saved?.hud ?? {}) });
-tuning.onChange(() => { def.fps = M.fps; sound.setVolume(); save(); });
+// the other version is the picture at another size, and the engine fixes the size when it starts: keep the choice and
+// load the page again
+function switchVersion() {
+  if (!demo) { clearTimeout(saveTimer); store.write(kept()); }
+  const u = new URL(location.href);
+  u.searchParams.set('v', M.version);
+  location.replace(u.href);
+}
+tuning.onChange((key) => {
+  if (key === 'version' && M.version !== version) { switchVersion(); return; }
+  def.fps = M.fps; sound.setVolume(); save();
+});
 
 // ---- the keyboard -------------------------------------------------------------------------------------------------
 // One listener on the window, in the capture phase: the game's keys stop here, so the engine runner's own playback keys
@@ -72,7 +96,7 @@ tuning.onChange(() => { def.fps = M.fps; sound.setVolume(); save(); });
 const keys = new Set();
 let jumpPressed = false;
 const GAME_KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'KeyQ', 'KeyE', 'KeyB', 'KeyR', 'KeyN',
-  'KeyP', 'KeyM', 'KeyF', 'Tab', 'Digit1', 'Digit2', 'Digit3', 'BracketLeft', 'BracketRight', 'PageUp', 'PageDown', 'Delete', 'Backspace', 'Enter']);
+  'KeyP', 'KeyM', 'KeyF', 'KeyV', 'Tab', 'Digit1', 'Digit2', 'Digit3', 'BracketLeft', 'BracketRight', 'PageUp', 'PageDown', 'Delete', 'Backspace', 'Enter']);
 const cam = { yaw: player.spawn.yaw, groundY: 0, hold: null, last: [0, 0, 0], eye: [0, 1, 0], target: [0, 0, 0], up: [0, 1, 0] };
 
 function setPaused(p) { paused = p; if (api) { if (p) api.pause(); else api.play(); } hud.setPaused(p); }
@@ -92,6 +116,7 @@ function keyDown(e) {
     case 'KeyN': reshuffle(world); break;
     case 'KeyP': setPaused(!paused); break;
     case 'KeyM': tuning.set('mute', M.mute ? 0 : 1); break;
+    case 'KeyV': tuning.set('version', version === 1 ? 3 : 1); break;
     case 'KeyF': if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); break;
     case 'Tab': hud.toggle(); break;
     case 'Digit1': case 'Digit2': case 'Digit3': hud.loadMode(hud.modeAt(+e.code.slice(5) - 1)); break;
@@ -212,14 +237,14 @@ def.frame = (graph, ctx, t, state) => {
 def.reset = () => { reshuffle(world, world.seed); };
 
 // ---- the window ---------------------------------------------------------------------------------------------------
-// Whole-number scaling in the display's own pixels, so every game pixel is the same size; the HUD's pixels are about half
-// a game pixel.
+// Whole-number scaling in the display's own pixels, so every game pixel is the same size. The HUD's pixel is sized from
+// the window alone (about 800 x 450 of them), so the panel is the same in both versions of the look.
 function fit() {
-  const dpr = window.devicePixelRatio || 1, W = def.width, H = def.height;
-  const k = Math.max(1, Math.floor(Math.min((innerWidth * dpr) / W, (innerHeight * dpr) / H)));
+  const dpr = window.devicePixelRatio || 1, W = def.width, H = def.height, dw = innerWidth * dpr, dh = innerHeight * dpr;
+  const k = Math.max(1, Math.floor(Math.min(dw / W, dh / H)));
   const w = (W * k) / dpr, h = (H * k) / dpr;
   gameCanvas.style.cssText = `display:block;position:absolute;left:${Math.floor((innerWidth - w) / 2)}px;top:${Math.floor((innerHeight - h) / 2)}px;width:${w}px;height:${h}px;image-rendering:pixelated`;
-  hud.layout({ scale: +(query.get('hud') ?? 0) || Math.max(1, Math.round(k / 2)), dpr });
+  hud.layout({ scale: +(query.get('hud') ?? 0) || Math.max(1, Math.round(Math.min(dw / 800, dh / 450))), dpr });
 }
 
 if (!navigator.gpu) {
@@ -230,7 +255,8 @@ if (!navigator.gpu) {
     api = await runPiece(def, { canvas: gameCanvas });
     addEventListener('resize', fit);                         // after the runner's own listener, so this one has the last word
     fit();
-    window.__game = { world, player, tuning, M, feel, sound, hud, cam, api, keys, press: (code, down = true) => (down ? keys.add(code) : keys.delete(code)), jump: () => { jumpPressed = true; } };
+    if (!capture) hud.note(`VERSION ${version}   V SWITCHES`, 3.5);
+    window.__game = { world, player, tuning, M, feel, sound, hud, cam, api, keys, version, press: (code, down = true) => (down ? keys.add(code) : keys.delete(code)), jump: () => { jumpPressed = true; } };
   } catch (err) {
     console.error(err);
     fit();

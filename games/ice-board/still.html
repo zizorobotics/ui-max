@@ -6,7 +6,7 @@
 <title>Ice Board: the picture on its own</title>
 </head>
 <body>
-<!-- the game's document without the game: piece.json as the engine runs any piece (for tuning the look) -->
+<!-- the game's document without the game: piece.json as the engine runs any piece, at the size it is written (for tuning the look) -->
 <script type="module">
 import { runDocumentAt } from '../../lib/engine/document.js';
 runDocumentAt(new URL('piece.json', import.meta.url));

@@ -26,6 +26,7 @@ Then open `http://127.0.0.1:8417/games/ice-board/` in Chrome or Edge (it needs W
 | `P` | pause |
 | `M` | mute |
 | `F` | full screen |
+| `V` | switch between the two versions of the look (the page reloads) |
 | `Tab` | show or hide the admin HUD |
 | `1` `2` `3` | the modes: normal, slow-mo, fast |
 
@@ -33,12 +34,28 @@ With the HUD open the arrows belong to it: up and down pick a row (the title is 
 right change it or turn the page, shift for big steps, `Delete` puts a row back to its default. The mouse drags a bar,
 the wheel takes single steps, a right click restores the default. What you change is kept in the browser.
 
+## Two sizes of the same picture
+
+`V`, the VERSION row on the HUD's FEEL page, or `?v=1` / `?v=3` in the address picks one; the browser remembers it.
+
+| | version 1 | version 3 (the default) |
+|---|---|---|
+| size | 320 x 240 | 480 x 360 |
+| the look | `piece.json` as written | the same `piece.json`, drawn with more pixels |
+
+Nothing else differs: the same shaders, materials, palette and dither. `game.js` sets the size when it loads the
+document, and scales the sky's star grid and the glint's arms with it. Version 1 is what was committed as 91a5420.
+
+There is no version 2. It restyled the character (solid, flat tones) and outlined the ice, and it was dropped: it
+looked like plastic and lost the picture's feel. The look is the reference piece's; changes to it are asked for, not
+added.
+
 ## The files
 
 | file | what it is |
 |---|---|
 | `piece.json` | the picture as an engine document: sky, board (raymarch), ramp dither. `still.html` shows it alone |
-| `scene.wgsl`, `material.wgsl`, `sky.wgsl` | the distance field, the stones and ice, space by view direction |
+| `scene.wgsl`, `stones.wgsl`, `material.wgsl`, `sky.wgsl` | the distance field, the two stones, the ice and the character, space by view direction |
 | `metrics.js` | every tunable number, declared once |
 | `modes.json` | presets over the physics metrics |
 | `physics.js` | the physics engine (pure JS) |

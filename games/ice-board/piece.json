@@ -58,6 +58,7 @@
   },
   "board": {
    "type": "raymarch",
+   "extra": "file:stones.wgsl",
    "scene": "file:scene.wgsl",
    "material": "file:material.wgsl",
    "params": {
