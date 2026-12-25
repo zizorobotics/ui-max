@@ -1,0 +1,68 @@
+{
+  "aspect": 0.6,
+  "drum": 0.0772148442945285,
+  "reach": 0.08918314516018042,
+  "height": 0.8212763417576955,
+  "drumLength": 0.600559900068555,
+  "zoom": 3,
+  "wall": "#211c16",
+  "close": 3,
+  "pose": 12,
+  "live": {
+    "camera": {
+      "distance": 4.35,
+      "tan": 0.2679491924311227
+    },
+    "pole": {
+      "radius": 0.18,
+      "length": 1.4,
+      "starts": 2,
+      "period": 0.4418066132259844,
+      "gold": 0.27,
+      "line": [
+        0.335,
+        0.035
+      ],
+      "stitches": 32,
+      "stitch": 0.625,
+      "lean": 0.0416775205635488
+    },
+    "shares": [
+      0.708125,
+      0.27,
+      0.021875000000000002
+    ]
+  },
+  "sizes": {
+    "1080": {
+      "height": 1080,
+      "width": 648,
+      "black": "pole-black-1080.jpg",
+      "gold": "pole-gold-1080.jpg",
+      "ivory": "pole-ivory-1080.jpg",
+      "mask": "pole-mask-1080.png",
+      "still": "pole-still-1080.png",
+      "close": {
+        "black": "pole-black-1080-close.jpg",
+        "gold": "pole-gold-1080-close.jpg",
+        "ivory": "pole-ivory-1080-close.jpg",
+        "mask": "pole-mask-1080-close.png"
+      }
+    },
+    "2160": {
+      "height": 2160,
+      "width": 1296,
+      "black": "pole-black-2160.jpg",
+      "gold": "pole-gold-2160.jpg",
+      "ivory": "pole-ivory-2160.jpg",
+      "mask": "pole-mask-2160.png",
+      "still": "pole-still-2160.png",
+      "close": {
+        "black": "pole-black-2160-close.jpg",
+        "gold": "pole-gold-2160-close.jpg",
+        "ivory": "pole-ivory-2160-close.jpg",
+        "mask": "pole-mask-2160-close.png"
+      }
+    }
+  }
+}

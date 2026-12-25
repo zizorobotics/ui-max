@@ -1,0 +1,8 @@
+{
+  "project": "yascuts-pole",
+  "vibes": [],
+  "picked_by": "user",
+  "at": "2026-12-20T12:00:00.000Z",
+  "note": "The YASCuts hero test: a glossy barber pole (black lacquer, a gold ribbon, an ivory pinstripe, gold caps). No vibe in either list covers it: the user asked for a clean, lustrous gloss (flat saturated colour, coloured shadows, white highlights with clean edges; the reference was a glossy food-brand mockup), and every look in the library carries grit. The look was set by the user in words and by that reference, so nothing was picked from the lists. Built from first principles on the heroes' path tracer: a modelled pole, and a gloss material added to the tracer's shader (gloss.wgsl.js), which is the layer the library lacked. Written by hand: tools/vibes.mjs is not in this worktree.",
+  "how_to_use": "the gloss layer is gloss.wgsl.js (a clear coat over a coloured body, for tracer.js gloss: N) with finish.js (the clean tone curve); a new glossy piece reuses both. Not yet a library plugin: the plugin gate is not in this worktree."
+}

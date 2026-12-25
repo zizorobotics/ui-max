@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YASCuts: type options</title>
+<link rel="icon" href="data:,">
+<!--
+  A sheet to choose the page's typeface from, not a page of the site. Every card sets the same words: the headline in
+  the candidate, the small lines in its companion, and an Arabic partner beside them. The headline is sized to fill the
+  same share of its column in every card, since on the page it is the column that limits it.
+  The candidates come from Google Fonts (open licences, so the chosen one can be served from the site's own folder).
+  One link a family: a family that fails to load takes no other with it, and its card says so.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Beiruti:wght@200..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rakkas&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap">
+<style>
+  @font-face { font-family: Manrope; src: url('assets/manrope.woff2') format('woff2'); font-weight: 200 800; font-style: normal; font-display: swap; }
+  :root { --page: #1c1815; --ink: #f3ede2; --dim: #f3ede29e; --line: #f3ede224; --gold: #e2a93a; }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--page); color: var(--ink); font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { padding: 26px 40px 30px; }
+
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-bottom: 16px; font-size: 13px; letter-spacing: .03em; color: var(--dim); }
+  .top b { color: var(--ink); font-weight: 600; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 48px; }
+  .card { min-width: 0; overflow: hidden; border-top: 1px solid var(--line); padding: 13px 0 38px; }
+
+  /* the card's own label is in the system face, so it is the same in every card */
+  .tag { display: flex; align-items: baseline; gap: 10px; font-size: 12.5px; color: var(--dim); white-space: nowrap; }
+  .tag .k { width: 1.05em; font-size: 21px; font-weight: 700; color: var(--gold); }
+  .tag .n { color: var(--ink); font-weight: 600; }
+  .tag .ar { margin-inline-start: auto; }
+
+  .head { margin-top: 22px; white-space: nowrap; font-size: 100px; }
+  .head span { display: block; width: max-content; }
+  .lede { margin-top: 20px; font-size: 19px; line-height: 1.45; color: var(--dim); }
+  .label { margin-top: 22px; font-size: 11.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+
+  /* the page's own marks, as they stand at rest */
+  .names { margin-top: 13px; padding-inline-start: .31em; display: flex; gap: 1.9em; font-size: 16.5px; font-weight: 600; line-height: 1; }
+  .names span { position: relative; }
+  .names span::before, .names span::after { content: ""; position: absolute; width: .44em; height: .44em; border: 0 solid var(--ink); opacity: .5; }
+  .names span::after { top: -.13em; right: -.31em; border-width: max(1px, .094em) max(1px, .094em) 0 0; }
+  .names span::before { bottom: -.13em; left: -.31em; border-width: 0 0 max(1px, .094em) max(1px, .094em); }
+
+  .arabic { margin-top: 24px; display: flex; align-items: baseline; gap: 20px; direction: rtl; white-space: nowrap; }
+  .arabic .big { font-size: 40px; line-height: 1.25; }
+  .arabic .small { font-size: 17px; color: var(--dim); }
+  .miss { margin-top: 10px; font-size: 12px; color: #ff8d7c; }
+
+  @media (max-width: 1250px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 780px) { body { padding: 20px; } .grid { grid-template-columns: minmax(0, 1fr); } .top { display: block; } }
+</style>
+</head>
+<body>
+<p class="top"><span><b>YASCuts type options.</b> The same words in twelve faces: pick a letter.</span><span>Headline face, then the small-text face; the Arabic partner on the right.</span></p>
+<main class="grid" id="grid"></main>
+
+<script>
+// d: the headline face, t: the small lines, a: the Arabic partner.
+// up: set in capitals; ls: letter spacing; lh: line height; vs: variable-font settings; wide: font-stretch;
+// tilt: the last word in italic.
+const OPTIONS = [
+  { k: 'A', name: 'Manrope', say: 'as it is now',
+    d: { f: 'Manrope', w: 700, ls: '-0.05em', lh: .9 }, t: { f: 'Manrope', w: 500 }, a: { f: 'Noto Kufi Arabic', w: 600 } },
+  { k: 'B', name: 'League Gothic', say: 'signwriter\u2019s gothic, in capitals',
+    d: { f: 'League Gothic', w: 400, up: true, ls: '0.004em', lh: .88 }, t: { f: 'Archivo', w: 500 }, a: { f: 'Noto Kufi Arabic', w: 700 } },
+  { k: 'C', name: 'Big Shoulders', say: 'street-sign condensed, in capitals',
+    d: { f: 'Big Shoulders Display', w: 800, up: true, ls: '0', lh: .9 }, t: { f: 'Archivo', w: 500 }, a: { f: 'Kufam', w: 700 } },
+  { k: 'D', name: 'Archivo, wide', say: 'wide and heavy',
+    d: { f: 'Archivo', w: 800, wide: '125%', ls: '-0.035em', lh: .93 }, t: { f: 'Archivo', w: 500 }, a: { f: 'Alexandria', w: 700 } },
+  { k: 'E', name: 'Bricolage Grotesque', say: 'a grotesque with a hand in it',
+    d: { f: 'Bricolage Grotesque', w: 700, ls: '-0.015em', lh: .92, vs: '"opsz" 96, "wdth" 100' }, t: { f: 'Bricolage Grotesque', w: 500, vs: '"opsz" 14, "wdth" 100' }, a: { f: 'Beiruti', w: 700 } },
+  { k: 'F', name: 'Abril Fatface', say: 'fat face, the old handbill',
+    d: { f: 'Abril Fatface', w: 400, ls: '-0.012em', lh: .96 }, t: { f: 'Archivo', w: 500 }, a: { f: 'Rakkas', w: 400 } },
+  { k: 'G', name: 'Bodoni Moda', say: 'fashion serif, one word in italic',
+    d: { f: 'Bodoni Moda', w: 600, ls: '-0.025em', lh: .96, vs: '"opsz" 96', tilt: true }, t: { f: 'Archivo', w: 500 }, a: { f: 'Amiri', w: 700 } },
+  { k: 'H', name: 'Fraunces', say: 'soft old-style serif',
+    d: { f: 'Fraunces', w: 600, ls: '-0.035em', lh: .93, vs: '"opsz" 144, "SOFT" 100, "WONK" 0' }, t: { f: 'Fraunces', w: 400, vs: '"opsz" 14, "SOFT" 50, "WONK" 0' }, a: { f: 'El Messiri', w: 600 } },
+  { k: 'I', name: 'Young Serif', say: 'sturdy sign serif',
+    d: { f: 'Young Serif', w: 400, ls: '-0.03em', lh: .96 }, t: { f: 'Archivo', w: 500 }, a: { f: 'Noto Naskh Arabic', w: 700 } },
+  { k: 'J', name: 'Josefin Sans', say: 'deco geometric, in capitals',
+    d: { f: 'Josefin Sans', w: 700, up: true, ls: '0.01em', lh: 1 }, t: { f: 'Josefin Sans', w: 500 }, a: { f: 'Reem Kufi', w: 600 } },
+  { k: 'K', name: 'IBM Plex Sans Condensed', say: 'one family for both scripts',
+    d: { f: 'IBM Plex Sans Condensed', w: 600, ls: '-0.03em', lh: .93 }, t: { f: 'IBM Plex Sans', w: 400 }, a: { f: 'IBM Plex Sans Arabic', w: 600 } },
+  { k: 'L', name: 'Marcellus', say: 'engraved capitals',
+    d: { f: 'Marcellus', w: 400, up: true, ls: '0.03em', lh: 1.04 }, t: { f: 'Archivo', w: 500 }, a: { f: 'Aref Ruqaa', w: 700 } },
+];
+const HEAD = ['Your barber,', 'booked.'], LEDE = 'Pick your area and see who\u2019s free today.';
+const NAMES = ['Capital', 'Hawalli', 'Farwaniya'];
+const AR_BIG = 'الكويت', AR_SMALL = 'العاصمة · حولي · الفروانية · الأحمدي';
+const FILL = 0.84, TALLEST = 172;   // the headline's share of the column, and the size it may not pass (px)
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const face = (e, s) => { e.style.fontFamily = `"${s.f}", "Segoe UI", sans-serif`; e.style.fontWeight = s.w; if (s.vs) e.style.fontVariationSettings = s.vs; if (s.wide) e.style.fontStretch = s.wide; };
+
+const grid = document.getElementById('grid');
+OPTIONS.forEach((o, i) => {
+  const card = el('section', 'card'); card.dataset.i = i;
+  const tag = el('p', 'tag');
+  tag.append(el('span', 'k', o.k), el('span', 'n', o.name), el('span', '', o.say), el('span', 'ar', o.a.f));
+  const head = el('h2', 'head'); face(head, o.d);
+  head.style.letterSpacing = o.d.ls; head.style.lineHeight = o.d.lh; if (o.d.up) head.style.textTransform = 'uppercase';
+  HEAD.forEach((line, n) => { const s = el('span', '', line); if (o.d.tilt && n === HEAD.length - 1) s.style.fontStyle = 'italic'; head.append(s); });
+  const lede = el('p', 'lede', LEDE), label = el('p', 'label', 'Where are you?'), names = el('p', 'names');
+  NAMES.forEach((n) => names.append(el('span', '', n)));
+  [lede, label, names].forEach((e) => face(e, o.t)); label.style.fontWeight = 700; names.style.fontWeight = Math.max(600, o.t.w);
+  const ar = el('p', 'arabic'); ar.lang = 'ar';
+  const big = el('span', 'big', AR_BIG), small = el('span', 'small', AR_SMALL);
+  face(big, o.a); face(small, { f: o.a.f, w: Math.min(o.a.w, 500) }); ar.append(big, small);
+  card.append(tag, head, lede, label, names, ar);
+  grid.append(card);
+});
+
+// Size every headline to the same share of its column.
+function fit() {
+  for (const card of document.querySelectorAll('.card')) {
+    const head = card.querySelector('.head');
+    head.style.fontSize = '100px';
+    const widest = Math.max(...[...head.children].map((s) => s.getBoundingClientRect().width));
+    head.style.fontSize = Math.min(TALLEST, 100 * card.clientWidth * FILL / widest).toFixed(1) + 'px';
+  }
+}
+// A family counts as there when one of its files has arrived (the others are scripts this sheet does not set).
+const arrived = (family) => [...document.fonts].some((f) => f.family.replace(/["']/g, '') === family && f.status === 'loaded');
+function report() {
+  const missing = [];
+  document.querySelectorAll('.card').forEach((card) => {
+    const o = OPTIONS[card.dataset.i], gone = [...new Set([o.d.f, o.t.f, o.a.f])].filter((f) => !arrived(f));
+    card.querySelector('.miss')?.remove();
+    if (gone.length) { card.append(el('p', 'miss', 'did not load: ' + gone.join(', '))); missing.push(...gone); }
+  });
+  window.sheet = { ready: true, missing: [...new Set(missing)], sizes: [...document.querySelectorAll('.head')].map((h) => Math.round(parseFloat(h.style.fontSize))) };
+}
+fit();
+document.fonts.ready.then(() => { fit(); report(); });
+document.fonts.addEventListener('loadingdone', () => { fit(); report(); });
+addEventListener('resize', fit);
+</script>
+</body>
+</html>

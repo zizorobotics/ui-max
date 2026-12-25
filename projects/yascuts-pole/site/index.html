@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YASCuts: your barber, booked.</title>
+<meta name="description" content="Choose your area, pick a barber, pick a time. Barber booking for Kuwait.">
+<meta name="theme-color" content="#1c1815">
+<link rel="icon" href="data:,">
+<script>
+  // Before the first paint: whether the intro will play (the page then starts behind its matte). The same rule as
+  // pole.js. If pole.js never arrives, the page shows itself after six seconds.
+  (function () {
+    var r = document.documentElement, q = new URLSearchParams(location.search), seen = null;
+    try { seen = sessionStorage.getItem('yc-intro'); } catch (e) {}
+    r.classList.add(q.get('intro') === '1' || (q.get('intro') !== '0' && !seen) ? 'intro' : 'revealed');
+    setTimeout(function () { if (!window.pole && !r.classList.contains('no-gl')) { r.classList.remove('intro'); r.classList.add('revealed'); } }, 6000);
+  })();
+</script>
+<link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/pole.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="pole" aria-hidden="true"></canvas>
+
+<div class="page">
+  <header class="bar">
+    <a class="mark" href="./">YASCuts</a>
+    <nav class="bar-links" aria-label="Site">
+      <a href="#salons">For salons</a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <h1>Your barber,<br>booked.</h1>
+    <p class="lede">Choose your area, pick a barber, pick a time. That is the whole booking.</p>
+    <nav class="areas" aria-label="Choose your area">
+      <p class="areas-label">Where are you?</p>
+      <ul>
+        <li><a data-spin href="#kuwait-city"><span class="name">Kuwait City</span></a></li>
+        <li><a data-spin href="#hawalli"><span class="name">Hawalli</span></a></li>
+        <li><a data-spin href="#farwaniya"><span class="name">Farwaniya</span></a></li>
+        <li><a data-spin href="#mubarak-al-kabeer"><span class="name">Mubarak Al-Kabeer</span></a></li>
+        <li><a data-spin href="#ahmadi"><span class="name">Ahmadi</span></a></li>
+        <li><a data-spin href="#jahra"><span class="name">Jahra</span></a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <footer class="foot">
+    <span>Kuwait</span>
+    <button type="button" data-replay>Replay the intro</button>
+  </footer>
+</div>
+
+<div id="matte" aria-hidden="true"></div>
+
+<noscript><style>html.intro #matte { display: none; }</style></noscript>
+<script type="module" src="pole.js"></script>
+</body>
+</html>

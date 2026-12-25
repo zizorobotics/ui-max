@@ -1,0 +1,102 @@
+/* YASCuts, the pole test: one screen. A headline, one sentence, six areas, and the pole: the modelled pole, path
+   traced, turned live on the page by pole.js from the light the path tracer baked. The page is the render's wall:
+   its colour (--page) is the wall's, set from the bake itself, so the pole stands on the page as it stands in the
+   render. */
+
+@font-face { font-family: Manrope; src: url('assets/manrope.woff2') format('woff2'); font-weight: 200 800; font-style: normal; font-display: swap; }
+
+:root {
+  --page: #1c1815; --ink: #f3ede2; --dim: #f3ede29e; --line: #f3ede238; --gold: #e2a93a; --on-gold: #15110e;   /* the pole's own gold and black */
+  --col: 22vw;                                           /* the column the pole takes at the right (pole.js sets it, px) */
+  --pad: clamp(20px, 6vw, 116px);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { background: var(--page); color: var(--ink); font-family: Manrope, "Segoe UI", system-ui, -apple-system, Arial, sans-serif; -webkit-text-size-adjust: 100%; }
+html, body { height: 100%; overflow-x: clip; }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+/* the pole: the canvas is the pole's own frame, sized and moved by the script (pole.js); over the drum lies a handle
+   to take hold of it by; a browser without WebGL 2 gets a still picture instead */
+#pole { position: fixed; left: 0; top: 0; z-index: 2; pointer-events: none; will-change: transform; }
+html.no-gl #pole { display: none; }
+.pole-still { position: fixed; top: 0; z-index: 2; pointer-events: none; object-fit: fill; }
+#pole-grab { position: fixed; z-index: 3; cursor: grab; touch-action: pan-y; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }   /* a finger turns it sideways; up and down still scrolls the page */
+#pole-grab.held { cursor: grabbing; }
+#pole-grab[hidden] { display: none; }
+
+.page { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto;
+  padding-inline: var(--pad) calc(var(--col) + clamp(4px, 2vw, 40px)); }
+/* The matte: a hard edge that rides under the pole, the page shown to its left only (no feather: a mask, not a fade).
+   It is a sheet of the page's own colour lying OVER the page from that edge rightwards, moved by the script; solid,
+   so nothing shows through it, and under the pole, so its edge is never seen. (It was first a clip on the page
+   itself: a browser does not draw what is clipped away, so the text was drawn for the first time at the very moment
+   it was uncovered, and that one frame took 80 ms. Under a sheet the text is drawn before the intro starts.) While
+   it lies there it also takes the clicks: a link that cannot be seen cannot be pressed. */
+#matte { position: fixed; inset: 0; z-index: 1; display: none; background: var(--page); will-change: transform; }
+html.intro #matte { display: block; }
+
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: clamp(16px, 3.4vh, 36px); }
+.mark { font-weight: 800; font-size: clamp(1.05rem, 1.25vw, 1.4rem); letter-spacing: -0.035em; }
+.bar-links { display: flex; align-items: center; gap: clamp(14px, 1.6vw, 28px); font-size: clamp(.86rem, .95vw, 1rem); font-weight: 600; }
+.bar-links a { color: var(--dim); transition: color .18s; }
+.bar-links a:hover, .bar-links a:focus-visible { color: var(--ink); outline: none; }
+
+.hero { align-self: end; container-type: inline-size; padding-block-end: clamp(22px, 7vh, 88px); }
+h1 { font-weight: 700; font-size: clamp(1.7rem, min(17cqi, 19.5vh), 13rem); line-height: .9; letter-spacing: -0.05em; margin-inline-start: -0.04em; }
+.lede { margin-block-start: clamp(16px, 3vh, 34px); max-width: 27em; font-size: clamp(1rem, 1.3vw, 1.45rem); line-height: 1.45; font-weight: 500; color: var(--dim); }
+
+/* The areas: six names, each held by two corner marks. The user's design (2026-12-21): "without these outlines", a
+   mark on the "top right" and one on the "bottom left" corner, the open kind: two short strokes meeting on the
+   corner. (An outlined pill is what everybody's page has.) And the SPACE is designed, not defaulted ("everybody uses
+   the same gaps ... make it tighter"): at rest the marks sit tight on the name. Under the pointer the name "shines
+   for a second" (a glint crosses it and leaves it gold), then the marks open out to a wide gap, "within a second ...
+   nice, little smooth"; on leaving they come back. The proportions and the timings are those of the prototype the
+   user hovered and passed, in ems of the names' own size (it was drawn at 16px: 5px is .31em).
+     --gx --gy   how far outside the name's line the marks stand at rest, across and up / down (the prototype's 5px
+                 and 2px). What is seen is the clear space to the LETTERS, and that is not the same thing: in a
+                 line as tall as the type Manrope's capitals stop about .14em short of the top and its baseline
+                 lies about .14em off the bottom (a browser rounds this to the screen's pixels, so it is .11 to
+                 .16), and a letter keeps a little room at its own side. So the marks stand about a fifth of an
+                 em off the letters above and below and a quarter at the ends: measure/areas.mjs prints it
+     --wx --wy   the same, opened out. It is also each name's padding, so opening out moves nothing else on the page
+     --leg       the length of a mark's strokes, at rest; --leg-open, opened out; --stroke, their thickness */
+.areas { margin-block-start: clamp(24px, 5.2vh, 60px);
+  --gx: .31em; --gy: .13em; --wx: .94em; --wy: .62em; --leg: .44em; --leg-open: .62em; --stroke: max(1px, .094em); }
+.areas-label { font-size: clamp(.68rem, .72vw, .8rem); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+/* (the left margin stands each row's first name on the column's own left edge, its mark hanging out into the margin
+   as a quotation mark would; the bottom one ends the block on the names, not on the padding they open out into) */
+.areas ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .125em; font-size: clamp(.9rem, 1.02vw, 1.12rem);
+  margin: .2em 0 calc(-1 * var(--wy)) calc(-1 * var(--wx)); }
+.areas a { position: relative; display: block; padding: var(--wy) var(--wx); font-weight: 600; line-height: 1; white-space: nowrap; outline: none; -webkit-tap-highlight-color: transparent; }
+.areas a::before, .areas a::after { content: ""; position: absolute; width: var(--leg); height: var(--leg); border: 0 solid var(--ink); opacity: .5; pointer-events: none;
+  transition: transform .32s cubic-bezier(.3, .7, .2, 1), width .32s cubic-bezier(.3, .7, .2, 1), height .32s cubic-bezier(.3, .7, .2, 1), opacity .25s, border-color .25s; }
+.areas a::after { top: 0; right: 0; border-width: var(--stroke) var(--stroke) 0 0; transform: translate(calc(var(--gx) - var(--wx)), calc(var(--wy) - var(--gy))); }
+.areas a::before { bottom: 0; left: 0; border-width: 0 0 var(--stroke) var(--stroke); transform: translate(calc(var(--wx) - var(--gx)), calc(var(--gy) - var(--wy))); }
+/* opened out: a beat after the glint has started across the name, so the name shines first and then the marks go */
+.areas a:is(:hover, :focus-visible, :active)::before, .areas a:is(:hover, :focus-visible, :active)::after { transform: none; width: var(--leg-open); height: var(--leg-open); opacity: 1; border-color: var(--gold);
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1) .12s, width .5s cubic-bezier(.2, .8, .2, 1) .12s, height .5s cubic-bezier(.2, .8, .2, 1) .12s, opacity .2s, border-color .2s; }
+.areas .name { color: var(--ink); transition: color .3s ease-out; }
+.areas a:is(:hover, :focus-visible, :active) .name { color: var(--gold); }
+/* The glint. The name is painted by its background, cut to the letters: a picture three names wide, gold, then a
+   bright edge, then the page's ink, on a slant. At rest the ink end lies over the name. Under the pointer the picture
+   is drawn across, so the bright edge crosses the name and leaves gold behind it; on leaving it is drawn back, from
+   wherever it had got to (a pointer only passing over leaves no jump). shine: a short gold glow as the edge crosses. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .areas .name { background: linear-gradient(38deg, var(--gold) 0 45%, #fff6dc 50%, var(--ink) 55% 100%) 100% 0 / 300% 100% no-repeat;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; transition: background-position .3s ease-out; }
+  .areas a:is(:hover, :focus-visible, :active) .name { background-position: 0 0; transition: background-position .55s cubic-bezier(.3, .7, .2, 1); animation: shine .7s ease-out; }
+}
+@keyframes shine { 0% { filter: drop-shadow(0 0 0 rgb(226 169 58 / 0)); } 35% { filter: drop-shadow(0 0 .5em rgb(226 169 58 / .65)); } 100% { filter: drop-shadow(0 0 0 rgb(226 169 58 / 0)); } }
+/* a finger needs a taller target than a pointer: the rows further apart, and each name answering a little above and
+   below itself (the same look: the marks stand where they did) */
+@media (pointer: coarse) {
+  .areas ul { row-gap: .5em; }
+  .areas .name::after { content: ""; position: absolute; inset: -.25em 0; }
+}
+
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px clamp(14px, 3vh, 30px); font-size: clamp(.72rem, .78vw, .84rem); font-weight: 600; color: var(--dim); }
+.foot button { color: var(--dim); transition: color .18s; }
+.foot button:hover, .foot button:focus-visible { color: var(--ink); outline: none; }

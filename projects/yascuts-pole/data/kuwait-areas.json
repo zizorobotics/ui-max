@@ -1,0 +1,2045 @@
+{
+  "source": {
+    "authority": "Public Authority for Civil Information (PACI), الهيئة العامة للمعلومات المدنية",
+    "where": "https://kuwaitstat.paci.gov.kw/webapi/ (Statistical Designer), datasets \"السكان وقوة العمل\" and \"Population and Labor Force\"",
+    "field": "منطقة السكن حسب المحافظة",
+    "dataAsOf": "2026-06-30",
+    "read": "2026-12-21"
+  },
+  "about": "Every residence area PACI registers, under the governorate PACI groups it with, in PACI's order. \"en\" is the spelling the site uses, \"paci\" is PACI's own English label. \"population\" is all residents and \"kuwaiti\" the Kuwaitis among them. \"kind\" is read from the name: area, industrial, farms, chalets, island, desert or facility.",
+  "country": {
+    "kuwaiti": 1567730,
+    "population": 5310948,
+    "notStated": {
+      "kuwaiti": 157,
+      "population": 5366
+    }
+  },
+  "governorates": [
+    {
+      "id": "capital",
+      "ar": "العاصمة",
+      "en": "Capital",
+      "population": 618017,
+      "kuwaiti": 287465,
+      "areas": [
+        {
+          "ar": "دسمان",
+          "en": "Dasman",
+          "paci": "Dasman",
+          "population": 1930,
+          "kuwaiti": 499,
+          "kind": "area"
+        },
+        {
+          "ar": "الشرق",
+          "en": "Sharq",
+          "paci": "Al Sharq",
+          "population": 30437,
+          "kuwaiti": 235,
+          "kind": "area"
+        },
+        {
+          "ar": "المرقاب",
+          "en": "Mirqab",
+          "paci": "Mirqab",
+          "population": 4817,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "حدائق السور",
+          "en": "Al-Soor Gardens",
+          "paci": "Soor Gardens",
+          "population": 5,
+          "kuwaiti": 0,
+          "kind": "facility"
+        },
+        {
+          "ar": "القبلة",
+          "en": "Qibla",
+          "paci": "Qibla",
+          "population": 10485,
+          "kuwaiti": 73,
+          "kind": "area"
+        },
+        {
+          "ar": "الواجهة البحرية العاصمة",
+          "en": "Capital Waterfront",
+          "paci": "Coastal strip Capital",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "facility"
+        },
+        {
+          "ar": "بنيد القار",
+          "en": "Bneid Al-Gar",
+          "paci": "Bneid Al - Gar",
+          "population": 33263,
+          "kuwaiti": 713,
+          "kind": "area"
+        },
+        {
+          "ar": "الدسمة",
+          "en": "Dasma",
+          "paci": "Dasma",
+          "population": 18564,
+          "kuwaiti": 10161,
+          "kind": "area"
+        },
+        {
+          "ar": "المنصورية",
+          "en": "Mansouriya",
+          "paci": "Mansoriya",
+          "population": 8634,
+          "kuwaiti": 4718,
+          "kind": "area"
+        },
+        {
+          "ar": "ضاحية عبدالله السالم",
+          "en": "Abdullah Al-Salem",
+          "paci": "Abdalla-Alsalim",
+          "population": 21802,
+          "kuwaiti": 10812,
+          "kind": "area"
+        },
+        {
+          "ar": "الشامية",
+          "en": "Shamiya",
+          "paci": "Shamiya",
+          "population": 18246,
+          "kuwaiti": 9545,
+          "kind": "area"
+        },
+        {
+          "ar": "الدعية",
+          "en": "Daiya",
+          "paci": "Diya",
+          "population": 19585,
+          "kuwaiti": 9357,
+          "kind": "area"
+        },
+        {
+          "ar": "القادسية",
+          "en": "Qadsiya",
+          "paci": "Qadisiya",
+          "population": 24252,
+          "kuwaiti": 13321,
+          "kind": "area"
+        },
+        {
+          "ar": "النزهة",
+          "en": "Nuzha",
+          "paci": "Nuzha",
+          "population": 14468,
+          "kuwaiti": 7632,
+          "kind": "area"
+        },
+        {
+          "ar": "الفيحاء",
+          "en": "Faiha",
+          "paci": "Faiha",
+          "population": 22718,
+          "kuwaiti": 12572,
+          "kind": "area"
+        },
+        {
+          "ar": "كيفان",
+          "en": "Kaifan",
+          "paci": "Kifan",
+          "population": 28416,
+          "kuwaiti": 15540,
+          "kind": "area"
+        },
+        {
+          "ar": "الروضة",
+          "en": "Rawda",
+          "paci": "Rawda",
+          "population": 39783,
+          "kuwaiti": 22782,
+          "kind": "area"
+        },
+        {
+          "ar": "العديلية",
+          "en": "Adailiya",
+          "paci": "Idailiya",
+          "population": 22077,
+          "kuwaiti": 12202,
+          "kind": "area"
+        },
+        {
+          "ar": "الخالدية",
+          "en": "Khaldiya",
+          "paci": "Khaldiya",
+          "population": 19480,
+          "kuwaiti": 10959,
+          "kind": "area"
+        },
+        {
+          "ar": "السرة",
+          "en": "Surra",
+          "paci": "Surra",
+          "population": 38847,
+          "kuwaiti": 21197,
+          "kind": "area"
+        },
+        {
+          "ar": "قرطبة",
+          "en": "Qortuba",
+          "paci": "Qurtuba",
+          "population": 36668,
+          "kuwaiti": 20879,
+          "kind": "area"
+        },
+        {
+          "ar": "اليرموك",
+          "en": "Yarmouk",
+          "paci": "Al.yamouk",
+          "population": 25887,
+          "kuwaiti": 13943,
+          "kind": "area"
+        },
+        {
+          "ar": "الشويخ",
+          "en": "Shuwaikh",
+          "paci": "Shuwaikh",
+          "population": 5282,
+          "kuwaiti": 2070,
+          "kind": "area"
+        },
+        {
+          "ar": "الشويخ الصناعية",
+          "en": "Shuwaikh Industrial",
+          "paci": "Shuaikh - Ind",
+          "population": 1931,
+          "kuwaiti": 62,
+          "kind": "industrial"
+        },
+        {
+          "ar": "غرناطة",
+          "en": "Granada",
+          "paci": "Garnada",
+          "population": 10851,
+          "kuwaiti": 5946,
+          "kind": "area"
+        },
+        {
+          "ar": "معسكرات المباركية",
+          "en": "Mubarakiya Camps",
+          "paci": "Mubarakiya Comp",
+          "population": 2713,
+          "kuwaiti": 0,
+          "kind": "facility"
+        },
+        {
+          "ar": "الشويخ الصحية",
+          "en": "Shuwaikh Health",
+          "paci": "Al Shuwaikh Sanitary",
+          "population": 602,
+          "kuwaiti": 102,
+          "kind": "facility"
+        },
+        {
+          "ar": "الصليبيخات",
+          "en": "Sulaibikhat",
+          "paci": "Sulaibekhat",
+          "population": 34041,
+          "kuwaiti": 15606,
+          "kind": "area"
+        },
+        {
+          "ar": "الدوحة السكنية",
+          "en": "Doha",
+          "paci": "Doha Residential",
+          "population": 30333,
+          "kuwaiti": 14165,
+          "kind": "area"
+        },
+        {
+          "ar": "ميناء الدوحة",
+          "en": "Doha Port",
+          "paci": "Doha port",
+          "population": 414,
+          "kuwaiti": 0,
+          "kind": "facility"
+        },
+        {
+          "ar": "جزيرة فيلكا",
+          "en": "Failaka Island",
+          "paci": "Failka Isl",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "island"
+        },
+        {
+          "ar": "جزيرة مسكان",
+          "en": "Miskan Island",
+          "paci": "Miskan Isl",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "island"
+        },
+        {
+          "ar": "جزيرة عوهه",
+          "en": "Auhah Island",
+          "paci": "Oha Isl",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "island"
+        },
+        {
+          "ar": "جزيرة كبر",
+          "en": "Kubbar Island",
+          "paci": "Kubar Isl",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "island"
+        },
+        {
+          "ar": "جزيرة قاروه",
+          "en": "Qaruh Island",
+          "paci": "Qarowa Isl",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "island"
+        },
+        {
+          "ar": "جزيرة أم المرادم",
+          "en": "Umm Al-Maradim Island",
+          "paci": "Aum - Almaradim Isl",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "island"
+        },
+        {
+          "ar": "جزيرة أم النمل",
+          "en": "Umm Al-Namil Island",
+          "paci": "Aum - Alnamil Isl",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "island"
+        },
+        {
+          "ar": "شاليهات الدوحة",
+          "en": "Doha Chalets",
+          "paci": "Doha Resort",
+          "population": 8,
+          "kuwaiti": 0,
+          "kind": "chalets"
+        },
+        {
+          "ar": "المنطقة الحرة",
+          "en": "Free Zone",
+          "paci": "Free Zone",
+          "population": 2,
+          "kuwaiti": 0,
+          "kind": "facility"
+        },
+        {
+          "ar": "شمال غرب الصليبيخات",
+          "en": "North West Sulaibikhat",
+          "paci": "North West Sulaibekhat",
+          "population": 17695,
+          "kuwaiti": 10176,
+          "kind": "area"
+        },
+        {
+          "ar": "مدينة جابر الأحمد",
+          "en": "Jaber Al-Ahmad City",
+          "paci": "Jaber Al Ahmad City",
+          "population": 73781,
+          "kuwaiti": 42198,
+          "kind": "area"
+        },
+        {
+          "ar": "الشويخ التعليمية",
+          "en": "Shuwaikh Educational",
+          "paci": "Shuwaikh Education",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "facility"
+        },
+        {
+          "ar": "جزيرة صناعية شمالية",
+          "en": "Northern Artificial Island",
+          "paci": "Northern Artificial Island",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "island"
+        },
+        {
+          "ar": "جزيرة صناعية جنوبية",
+          "en": "Southern Artificial Island",
+          "paci": "Southern Artificial Island",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "island"
+        }
+      ]
+    },
+    {
+      "id": "hawalli",
+      "ar": "حولي",
+      "en": "Hawalli",
+      "population": 1096225,
+      "kuwaiti": 240609,
+      "areas": [
+        {
+          "ar": "حولي",
+          "en": "Hawalli",
+          "paci": "Hawalli",
+          "population": 257817,
+          "kuwaiti": 1614,
+          "kind": "area"
+        },
+        {
+          "ar": "السالمية",
+          "en": "Salmiya",
+          "paci": "Salmiya",
+          "population": 358825,
+          "kuwaiti": 6320,
+          "kind": "area"
+        },
+        {
+          "ar": "الشعب",
+          "en": "Shaab",
+          "paci": "Shaab",
+          "population": 17548,
+          "kuwaiti": 5834,
+          "kind": "area"
+        },
+        {
+          "ar": "الرميثية",
+          "en": "Rumaithiya",
+          "paci": "Rumaythiya",
+          "population": 56842,
+          "kuwaiti": 31233,
+          "kind": "area"
+        },
+        {
+          "ar": "سلوى",
+          "en": "Salwa",
+          "paci": "Salwa",
+          "population": 80013,
+          "kuwaiti": 25930,
+          "kind": "area"
+        },
+        {
+          "ar": "البدع",
+          "en": "Bidaa",
+          "paci": "Bedi",
+          "population": 733,
+          "kuwaiti": 152,
+          "kind": "area"
+        },
+        {
+          "ar": "مشرف",
+          "en": "Mishref",
+          "paci": "Mushaif",
+          "population": 48811,
+          "kuwaiti": 28611,
+          "kind": "area"
+        },
+        {
+          "ar": "مبارك العبدالله",
+          "en": "Mubarak Al-Abdullah",
+          "paci": "Mubarak Al-Abdel-Allah",
+          "population": 15991,
+          "kuwaiti": 9772,
+          "kind": "area"
+        },
+        {
+          "ar": "بيان",
+          "en": "Bayan",
+          "paci": "Bayan",
+          "population": 50808,
+          "kuwaiti": 29299,
+          "kind": "area"
+        },
+        {
+          "ar": "المباركية",
+          "en": "Mubarakiya",
+          "paci": "Mubarakiya",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "الجابرية",
+          "en": "Jabriya",
+          "paci": "Jabriya",
+          "population": 76636,
+          "kuwaiti": 21423,
+          "kind": "area"
+        },
+        {
+          "ar": "منطقة وزارات",
+          "en": "Ministries Area",
+          "paci": "Wizarat area",
+          "population": 570,
+          "kuwaiti": 0,
+          "kind": "facility"
+        },
+        {
+          "ar": "الشهداء",
+          "en": "Shuhada",
+          "paci": "Al-Shohadaa",
+          "population": 20065,
+          "kuwaiti": 12545,
+          "kind": "area"
+        },
+        {
+          "ar": "الزهراء",
+          "en": "Zahra",
+          "paci": "Al-Zahraa",
+          "population": 41096,
+          "kuwaiti": 25361,
+          "kind": "area"
+        },
+        {
+          "ar": "حطين",
+          "en": "Hitteen",
+          "paci": "Hetteen",
+          "population": 27569,
+          "kuwaiti": 17221,
+          "kind": "area"
+        },
+        {
+          "ar": "الصديق",
+          "en": "Siddiq",
+          "paci": "Al-Siddeek",
+          "population": 8228,
+          "kuwaiti": 4619,
+          "kind": "area"
+        },
+        {
+          "ar": "السلام",
+          "en": "Salam",
+          "paci": "Al-Salam",
+          "population": 34119,
+          "kuwaiti": 20609,
+          "kind": "area"
+        },
+        {
+          "ar": "أنجفة",
+          "en": "Anjafa",
+          "paci": "Anjafa",
+          "population": 419,
+          "kuwaiti": 66,
+          "kind": "area"
+        },
+        {
+          "ar": "الواجهة البحرية حولي",
+          "en": "Hawalli Waterfront",
+          "paci": "Coastal strip Hawalli",
+          "population": 6,
+          "kuwaiti": 0,
+          "kind": "facility"
+        },
+        {
+          "ar": "الضاحية الدبلوماسية",
+          "en": "Diplomatic Area",
+          "paci": "Diplomatic District",
+          "population": 129,
+          "kuwaiti": 0,
+          "kind": "facility"
+        }
+      ]
+    },
+    {
+      "id": "farwaniya",
+      "ar": "الفروانية",
+      "en": "Farwaniya",
+      "population": 1312612,
+      "kuwaiti": 268244,
+      "areas": [
+        {
+          "ar": "الفروانية",
+          "en": "Farwaniya",
+          "paci": "Farwaniya",
+          "population": 310630,
+          "kuwaiti": 3430,
+          "kind": "area"
+        },
+        {
+          "ar": "منتزه السرة",
+          "en": "Surra Park",
+          "paci": "Surra Park",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "facility"
+        },
+        {
+          "ar": "خيطان",
+          "en": "Khaitan",
+          "paci": "Kheitan",
+          "population": 202857,
+          "kuwaiti": 11642,
+          "kind": "area"
+        },
+        {
+          "ar": "الري",
+          "en": "Al-Rai",
+          "paci": "AlRaay",
+          "population": 519,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "العمرية",
+          "en": "Omariya",
+          "paci": "Omarya",
+          "population": 20276,
+          "kuwaiti": 10057,
+          "kind": "area"
+        },
+        {
+          "ar": "الرابية",
+          "en": "Rabiya",
+          "paci": "Rabiya",
+          "population": 23119,
+          "kuwaiti": 11312,
+          "kind": "area"
+        },
+        {
+          "ar": "الرحاب",
+          "en": "Rehab",
+          "paci": "Rihab",
+          "population": 22741,
+          "kuwaiti": 13556,
+          "kind": "area"
+        },
+        {
+          "ar": "جليب الشيوخ",
+          "en": "Jleeb Al-Shuyoukh",
+          "paci": "Jleeb Al - Shuyoukh",
+          "population": 285471,
+          "kuwaiti": 4098,
+          "kind": "area"
+        },
+        {
+          "ar": "الرقعي",
+          "en": "Riggae",
+          "paci": "Reggae",
+          "population": 42903,
+          "kuwaiti": 194,
+          "kind": "area"
+        },
+        {
+          "ar": "الأندلس",
+          "en": "Andalous",
+          "paci": "Andalus",
+          "population": 50901,
+          "kuwaiti": 21338,
+          "kind": "area"
+        },
+        {
+          "ar": "العارضية",
+          "en": "Ardiya",
+          "paci": "Ardiya",
+          "population": 65353,
+          "kuwaiti": 35340,
+          "kind": "area"
+        },
+        {
+          "ar": "صباح الناصر",
+          "en": "Sabah Al-Nasser",
+          "paci": "Sabah Alnasir",
+          "population": 52133,
+          "kuwaiti": 28957,
+          "kind": "area"
+        },
+        {
+          "ar": "العارضية استعمال الحكومة",
+          "en": "Ardiya Government Use",
+          "paci": "Ardiya Gov Uses",
+          "population": 261,
+          "kuwaiti": 0,
+          "kind": "facility"
+        },
+        {
+          "ar": "اشبيلية",
+          "en": "Ishbiliya",
+          "paci": "Ishbiliya",
+          "population": 40812,
+          "kuwaiti": 20376,
+          "kind": "area"
+        },
+        {
+          "ar": "العارضية مخازن",
+          "en": "Ardiya Storage",
+          "paci": "Ardiya Stores",
+          "population": 34,
+          "kuwaiti": 0,
+          "kind": "industrial"
+        },
+        {
+          "ar": "الفردوس",
+          "en": "Firdous",
+          "paci": "Fordus",
+          "population": 72391,
+          "kuwaiti": 37007,
+          "kind": "area"
+        },
+        {
+          "ar": "الضجيج",
+          "en": "Dajeej",
+          "paci": "Al Dajeej",
+          "population": 13,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "المطار",
+          "en": "Airport",
+          "paci": "Air Port",
+          "population": 1956,
+          "kuwaiti": 0,
+          "kind": "facility"
+        },
+        {
+          "ar": "عبدالله المبارك",
+          "en": "Abdullah Al-Mubarak",
+          "paci": "Abdulla Al Mubarak",
+          "population": 70478,
+          "kuwaiti": 40419,
+          "kind": "area"
+        },
+        {
+          "ar": "العارضية الحرفية",
+          "en": "Ardiya Crafts",
+          "paci": "Ardiya craft",
+          "population": 20,
+          "kuwaiti": 0,
+          "kind": "industrial"
+        },
+        {
+          "ar": "غرب عبدالله المبارك",
+          "en": "West Abdullah Al-Mubarak",
+          "paci": "Abdel-Allah Al-Mubarak-West",
+          "population": 41877,
+          "kuwaiti": 25936,
+          "kind": "area",
+          "note": "Farwaniya in PACI (2026). The Interior Ministry's 2022 reply, as Al-Rai printed it, gives Ahmadi."
+        },
+        {
+          "ar": "صباح السالم الجامعية",
+          "en": "Sabah Al-Salem University City",
+          "paci": "Subah Al Salim University",
+          "population": 298,
+          "kuwaiti": 0,
+          "kind": "facility"
+        },
+        {
+          "ar": "جنوب عبدالله المبارك",
+          "en": "South Abdullah Al-Mubarak",
+          "paci": "South Abdullah Al-Mubarak",
+          "population": 7569,
+          "kuwaiti": 4582,
+          "kind": "area"
+        },
+        {
+          "ar": "منطقة معارض ج خيطان",
+          "en": "South Khaitan Exhibition Area",
+          "paci": "Exhibition District S. Kheitan",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "facility"
+        },
+        {
+          "ar": "الشدادية",
+          "en": "Shadadiya",
+          "paci": "Al Shaddadeyah",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "صيهد العوازم",
+          "en": "Saihad Al-Awazem",
+          "paci": "Syhad Al-Awazim",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area"
+        }
+      ]
+    },
+    {
+      "id": "mubarak-al-kabeer",
+      "ar": "مبارك الكبير",
+      "en": "Mubarak Al-Kabeer",
+      "population": 360658,
+      "kuwaiti": 196808,
+      "areas": [
+        {
+          "ar": "مبارك الكبير",
+          "en": "Mubarak Al-Kabeer",
+          "paci": "Mubarak Kabeer",
+          "population": 58875,
+          "kuwaiti": 36350,
+          "kind": "area"
+        },
+        {
+          "ar": "القرين",
+          "en": "Qurain",
+          "paci": "Qurain",
+          "population": 40902,
+          "kuwaiti": 25005,
+          "kind": "area"
+        },
+        {
+          "ar": "العدان",
+          "en": "Adan",
+          "paci": "Al - Adan",
+          "population": 48974,
+          "kuwaiti": 29930,
+          "kind": "area"
+        },
+        {
+          "ar": "القصور",
+          "en": "Qusour",
+          "paci": "Qosoor",
+          "population": 47269,
+          "kuwaiti": 28982,
+          "kind": "area"
+        },
+        {
+          "ar": "المسيلة",
+          "en": "Messila",
+          "paci": "Misila",
+          "population": 1473,
+          "kuwaiti": 357,
+          "kind": "area"
+        },
+        {
+          "ar": "المسايل",
+          "en": "Masayel",
+          "paci": "Masayel",
+          "population": 9573,
+          "kuwaiti": 5578,
+          "kind": "area"
+        },
+        {
+          "ar": "صباح السالم",
+          "en": "Sabah Al-Salem",
+          "paci": "Subah Al Salem",
+          "population": 109021,
+          "kuwaiti": 51888,
+          "kind": "area"
+        },
+        {
+          "ar": "الفنيطيس",
+          "en": "Funaitees",
+          "paci": "Fanatees",
+          "population": 10237,
+          "kuwaiti": 5624,
+          "kind": "area"
+        },
+        {
+          "ar": "صبحان الصناعية",
+          "en": "Sabhan Industrial",
+          "paci": "Sabhan Ind",
+          "population": 8017,
+          "kuwaiti": 0,
+          "kind": "industrial"
+        },
+        {
+          "ar": "أبو فطيرة",
+          "en": "Abu Fatira",
+          "paci": "Abu - Fatira",
+          "population": 21858,
+          "kuwaiti": 12548,
+          "kind": "area"
+        },
+        {
+          "ar": "المنطقة الوسطى",
+          "en": "Wista",
+          "paci": "Mid - Reg",
+          "population": 3175,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "غرب أبو فطيرة",
+          "en": "West Abu Fatira Crafts",
+          "paci": "West Abu Fateera Ind",
+          "population": 19,
+          "kuwaiti": 0,
+          "kind": "industrial"
+        },
+        {
+          "ar": "أبو الحصانية",
+          "en": "Abu Al-Hasaniya",
+          "paci": "Abu- Alhasniya",
+          "population": 1265,
+          "kuwaiti": 546,
+          "kind": "area"
+        }
+      ]
+    },
+    {
+      "id": "ahmadi",
+      "ar": "الأحمدي",
+      "en": "Ahmadi",
+      "population": 1234877,
+      "kuwaiti": 341822,
+      "areas": [
+        {
+          "ar": "مدينة الأحمدي",
+          "en": "Ahmadi",
+          "paci": "Ahmadi city",
+          "population": 23629,
+          "kuwaiti": 9390,
+          "kind": "area"
+        },
+        {
+          "ar": "الفحيحيل",
+          "en": "Fahaheel",
+          "paci": "Fahaheel",
+          "population": 110180,
+          "kuwaiti": 16354,
+          "kind": "area"
+        },
+        {
+          "ar": "الصباحية",
+          "en": "Sabahiya",
+          "paci": "Sabahiya",
+          "population": 81634,
+          "kuwaiti": 42782,
+          "kind": "area"
+        },
+        {
+          "ar": "جنوب الصباحية",
+          "en": "South Sabahiya",
+          "paci": "South - Sabahiya",
+          "population": 1,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "الرقة",
+          "en": "Riqqa",
+          "paci": "Rikka",
+          "population": 50695,
+          "kuwaiti": 28077,
+          "kind": "area"
+        },
+        {
+          "ar": "هدية",
+          "en": "Hadiya",
+          "paci": "Hadiya",
+          "population": 29155,
+          "kuwaiti": 16570,
+          "kind": "area"
+        },
+        {
+          "ar": "الفنطاس",
+          "en": "Fintas",
+          "paci": "Fintas",
+          "population": 55860,
+          "kuwaiti": 7496,
+          "kind": "area"
+        },
+        {
+          "ar": "جابر العلي",
+          "en": "Jaber Al-Ali",
+          "paci": "Jaber Al-Ali",
+          "population": 62100,
+          "kuwaiti": 37616,
+          "kind": "area"
+        },
+        {
+          "ar": "العقيلة",
+          "en": "Egaila",
+          "paci": "Auqqila",
+          "population": 17781,
+          "kuwaiti": 9391,
+          "kind": "area"
+        },
+        {
+          "ar": "المهبولة",
+          "en": "Mahboula",
+          "paci": "Mahbula",
+          "population": 257243,
+          "kuwaiti": 1855,
+          "kind": "area"
+        },
+        {
+          "ar": "الأدعمي",
+          "en": "Adami",
+          "paci": "Al- Adami",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "أبو حليفة",
+          "en": "Abu Halifa",
+          "paci": "Abu-Halifa",
+          "population": 60675,
+          "kuwaiti": 4053,
+          "kind": "area"
+        },
+        {
+          "ar": "المنقف",
+          "en": "Mangaf",
+          "paci": "Munkaf",
+          "population": 146842,
+          "kuwaiti": 16257,
+          "kind": "area"
+        },
+        {
+          "ar": "الظهر",
+          "en": "Dhaher",
+          "paci": "Thaher",
+          "population": 43612,
+          "kuwaiti": 24576,
+          "kind": "area"
+        },
+        {
+          "ar": "الشعيبة",
+          "en": "Shuaiba",
+          "paci": "Shuaiba",
+          "population": 342,
+          "kuwaiti": 0,
+          "kind": "industrial"
+        },
+        {
+          "ar": "الشعيبة الصناعية غ",
+          "en": "West Shuaiba Industrial",
+          "paci": "Shuaiba-ind W",
+          "population": 24460,
+          "kuwaiti": 0,
+          "kind": "industrial"
+        },
+        {
+          "ar": "ميناء عبدالله صناعية",
+          "en": "Mina Abdullah Industrial",
+          "paci": "Mina Abdullah Indust",
+          "population": 1489,
+          "kuwaiti": 0,
+          "kind": "industrial"
+        },
+        {
+          "ar": "شاليهات ميناء عبدالله",
+          "en": "Mina Abdullah Chalets",
+          "paci": "Abdulla Port-Resort",
+          "population": 458,
+          "kuwaiti": 0,
+          "kind": "chalets"
+        },
+        {
+          "ar": "شاليهات النويصيب",
+          "en": "Nuwaiseeb Chalets",
+          "paci": "Nwaiseeb resort",
+          "population": 5,
+          "kuwaiti": 0,
+          "kind": "chalets"
+        },
+        {
+          "ar": "شاليهات الخيران",
+          "en": "Khairan Chalets",
+          "paci": "Al-Kayron resorts",
+          "population": 1713,
+          "kuwaiti": 0,
+          "kind": "chalets"
+        },
+        {
+          "ar": "شاليهات الزور",
+          "en": "Zour Chalets",
+          "paci": "Zoor Resort",
+          "population": 23,
+          "kuwaiti": 0,
+          "kind": "chalets"
+        },
+        {
+          "ar": "شاليهات الجليعة",
+          "en": "Julaia Chalets",
+          "paci": "Jlaiaa Resort",
+          "population": 395,
+          "kuwaiti": 0,
+          "kind": "chalets"
+        },
+        {
+          "ar": "شاليهات بنيدر",
+          "en": "Bnaider Chalets",
+          "paci": "Bedier Resort",
+          "population": 48,
+          "kuwaiti": 0,
+          "kind": "chalets"
+        },
+        {
+          "ar": "شاليهات الضباعية",
+          "en": "Dubaiya Chalets",
+          "paci": "Dubaeeiya Resort",
+          "population": 9,
+          "kuwaiti": 0,
+          "kind": "chalets"
+        },
+        {
+          "ar": "الزور",
+          "en": "Zour",
+          "paci": "Zoor",
+          "population": 1158,
+          "kuwaiti": 1,
+          "kind": "area"
+        },
+        {
+          "ar": "النويصيب",
+          "en": "Nuwaiseeb",
+          "paci": "Nwaiseeb",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "الصبيحية",
+          "en": "Subaihiya",
+          "paci": "Sbaihiya",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "الوفرة",
+          "en": "Wafra",
+          "paci": "Wafra",
+          "population": 428,
+          "kuwaiti": 1,
+          "kind": "area"
+        },
+        {
+          "ar": "الوفرة السكنية",
+          "en": "Wafra Residential",
+          "paci": "Al Wafra Residential",
+          "population": 15152,
+          "kuwaiti": 7117,
+          "kind": "area"
+        },
+        {
+          "ar": "مزارع الوفرة",
+          "en": "Wafra Farms",
+          "paci": "Wafra -Agriculture",
+          "population": 20494,
+          "kuwaiti": 0,
+          "kind": "farms"
+        },
+        {
+          "ar": "واره",
+          "en": "Wara",
+          "paci": "Wara",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "المقوع",
+          "en": "Magwa",
+          "paci": "Muqwaa",
+          "population": 2,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "بر محافظة الأحمدي",
+          "en": "Ahmadi Desert",
+          "paci": "Ahmadi- Desert",
+          "population": 6123,
+          "kuwaiti": 0,
+          "kind": "desert"
+        },
+        {
+          "ar": "الجواخير الجنوبية",
+          "en": "Southern Stables",
+          "paci": "Gawakheer-South",
+          "population": 63,
+          "kuwaiti": 0,
+          "kind": "farms"
+        },
+        {
+          "ar": "فهد الأحمد الجابر",
+          "en": "Fahad Al-Ahmad",
+          "paci": "Fahd Al - Ahmad",
+          "population": 32730,
+          "kuwaiti": 20013,
+          "kind": "area"
+        },
+        {
+          "ar": "علي صباح السالم",
+          "en": "Ali Sabah Al-Salem",
+          "paci": "Ali Sabah Alsalem",
+          "population": 67151,
+          "kuwaiti": 36677,
+          "kind": "area"
+        },
+        {
+          "ar": "رجم خشمان",
+          "en": "Rajm Khashman",
+          "paci": "Rajm Khashman",
+          "population": 298,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "صباح الأحمد البحرية",
+          "en": "Sabah Al-Ahmad Sea City",
+          "paci": "Sabah Al-Ahmad Al-Marine",
+          "population": 1856,
+          "kuwaiti": 343,
+          "kind": "area"
+        },
+        {
+          "ar": "صباح الأحمد 1",
+          "en": "Sabah Al-Ahmad 1",
+          "paci": "Sabah Al-Ahmad 1",
+          "population": 23778,
+          "kuwaiti": 13603,
+          "kind": "area",
+          "group": {
+            "ar": "مدينة صباح الأحمد",
+            "en": "Sabah Al-Ahmad City"
+          }
+        },
+        {
+          "ar": "صباح الأحمد 2",
+          "en": "Sabah Al-Ahmad 2",
+          "paci": "Sabah Al-Ahmad 2",
+          "population": 20896,
+          "kuwaiti": 12240,
+          "kind": "area",
+          "group": {
+            "ar": "مدينة صباح الأحمد",
+            "en": "Sabah Al-Ahmad City"
+          }
+        },
+        {
+          "ar": "صباح الأحمد 3",
+          "en": "Sabah Al-Ahmad 3",
+          "paci": "Sabah Al-Ahmad 3",
+          "population": 17582,
+          "kuwaiti": 9971,
+          "kind": "area",
+          "group": {
+            "ar": "مدينة صباح الأحمد",
+            "en": "Sabah Al-Ahmad City"
+          }
+        },
+        {
+          "ar": "صباح الأحمد 4",
+          "en": "Sabah Al-Ahmad 4",
+          "paci": "Sabah Al-Ahmad 4",
+          "population": 24267,
+          "kuwaiti": 14018,
+          "kind": "area",
+          "group": {
+            "ar": "مدينة صباح الأحمد",
+            "en": "Sabah Al-Ahmad City"
+          }
+        },
+        {
+          "ar": "صباح الأحمد 5",
+          "en": "Sabah Al-Ahmad 5",
+          "paci": "Sabah Al-Ahmad 5",
+          "population": 20842,
+          "kuwaiti": 12378,
+          "kind": "area",
+          "group": {
+            "ar": "مدينة صباح الأحمد",
+            "en": "Sabah Al-Ahmad City"
+          }
+        },
+        {
+          "ar": "كبد الزراعية",
+          "en": "Kabd Farms",
+          "paci": "Kabad Agricultural",
+          "population": 992,
+          "kuwaiti": 0,
+          "kind": "farms"
+        },
+        {
+          "ar": "الخيران السكنية",
+          "en": "Khairan Residential",
+          "paci": "Al-Kayron residential",
+          "population": 2021,
+          "kuwaiti": 1043,
+          "kind": "area"
+        },
+        {
+          "ar": "صباح الأحمد الخدمية",
+          "en": "Sabah Al-Ahmad Services",
+          "paci": "Sabah Al-Ahmad Service",
+          "population": 6,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "صباح الأحمد الأستثمارية",
+          "en": "Sabah Al-Ahmad Investment",
+          "paci": "Sabah Al-Ahmad Investment",
+          "population": 2,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "جنوب صباح الأحمد",
+          "en": "South Sabah Al-Ahmad",
+          "paci": "Sabah Al-Ahmad South",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area",
+          "group": {
+            "ar": "جنوب صباح الأحمد",
+            "en": "South Sabah Al-Ahmad"
+          }
+        },
+        {
+          "ar": "مصفاة ميناء عبدالله",
+          "en": "Mina Abdullah Refinery",
+          "paci": "Refinery Abdullah Port",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "industrial"
+        },
+        {
+          "ar": "مصفاة ميناء الأحمدي",
+          "en": "Mina Al-Ahmadi Refinery",
+          "paci": "Refinery Ahmadi Port",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "industrial"
+        },
+        {
+          "ar": "صباح الأحمد 6",
+          "en": "Sabah Al-Ahmad 6",
+          "paci": "Sabah Al-Ahmad 6",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area",
+          "group": {
+            "ar": "مدينة صباح الأحمد",
+            "en": "Sabah Al-Ahmad City"
+          }
+        },
+        {
+          "ar": "الشدادية الصناعية",
+          "en": "Shadadiya Industrial",
+          "paci": "Alshdadiya - Indust",
+          "population": 5982,
+          "kuwaiti": 0,
+          "kind": "industrial"
+        },
+        {
+          "ar": "جنوب صباح الأحمد 1",
+          "en": "South Sabah Al-Ahmad 1",
+          "paci": "Sabah Al-Ahmad South 1",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area",
+          "group": {
+            "ar": "جنوب صباح الأحمد",
+            "en": "South Sabah Al-Ahmad"
+          }
+        },
+        {
+          "ar": "جنوب صباح الأحمد 2",
+          "en": "South Sabah Al-Ahmad 2",
+          "paci": "Sabah Al-Ahmad South 2",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area",
+          "group": {
+            "ar": "جنوب صباح الأحمد",
+            "en": "South Sabah Al-Ahmad"
+          }
+        },
+        {
+          "ar": "جنوب صباح الأحمد 3",
+          "en": "South Sabah Al-Ahmad 3",
+          "paci": "Sabah Al-Ahmad South 3",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area",
+          "group": {
+            "ar": "جنوب صباح الأحمد",
+            "en": "South Sabah Al-Ahmad"
+          }
+        },
+        {
+          "ar": "جنوب صباح الأحمد 4",
+          "en": "South Sabah Al-Ahmad 4",
+          "paci": "Sabah Al-Ahmad South 4",
+          "population": 1050,
+          "kuwaiti": 0,
+          "kind": "area",
+          "group": {
+            "ar": "جنوب صباح الأحمد",
+            "en": "South Sabah Al-Ahmad"
+          }
+        },
+        {
+          "ar": "جنوب صباح الأحمد 5",
+          "en": "South Sabah Al-Ahmad 5",
+          "paci": "Sabah Al-Ahmad South 5",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area",
+          "group": {
+            "ar": "جنوب صباح الأحمد",
+            "en": "South Sabah Al-Ahmad"
+          }
+        },
+        {
+          "ar": "جنوب صباح الأحمد 6",
+          "en": "South Sabah Al-Ahmad 6",
+          "paci": "Sabah Al-Ahmad South 6",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area",
+          "group": {
+            "ar": "جنوب صباح الأحمد",
+            "en": "South Sabah Al-Ahmad"
+          }
+        },
+        {
+          "ar": "جنوب صباح الأحمد 7",
+          "en": "South Sabah Al-Ahmad 7",
+          "paci": "Sabah Al-Ahmad South 7",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area",
+          "group": {
+            "ar": "جنوب صباح الأحمد",
+            "en": "South Sabah Al-Ahmad"
+          }
+        },
+        {
+          "ar": "جنوب صباح الأحمد 8",
+          "en": "South Sabah Al-Ahmad 8",
+          "paci": "Sabah Al-Ahmad South 8",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area",
+          "group": {
+            "ar": "جنوب صباح الأحمد",
+            "en": "South Sabah Al-Ahmad"
+          }
+        },
+        {
+          "ar": "جنوب صباح الأحمد 9",
+          "en": "South Sabah Al-Ahmad 9",
+          "paci": "Sabah Al-Ahmad South 9",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area",
+          "group": {
+            "ar": "جنوب صباح الأحمد",
+            "en": "South Sabah Al-Ahmad"
+          }
+        },
+        {
+          "ar": "جنوب صباح الأحمد 10",
+          "en": "South Sabah Al-Ahmad 10",
+          "paci": "Sabah Al-Ahmad South 10",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area",
+          "group": {
+            "ar": "جنوب صباح الأحمد",
+            "en": "South Sabah Al-Ahmad"
+          }
+        },
+        {
+          "ar": "جنوب صباح الأحمد 11",
+          "en": "South Sabah Al-Ahmad 11",
+          "paci": "Sabah Al-Ahmad South 11",
+          "population": 1682,
+          "kuwaiti": 0,
+          "kind": "area",
+          "group": {
+            "ar": "جنوب صباح الأحمد",
+            "en": "South Sabah Al-Ahmad"
+          }
+        },
+        {
+          "ar": "شرق صباح الأحمد",
+          "en": "East Sabah Al-Ahmad",
+          "paci": "Sabah Al-Ahmad East",
+          "population": 1973,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "أم حجول",
+          "en": "Umm Hujul",
+          "paci": "Um Hjol",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "ضليع الزنيف",
+          "en": "Dhulai Al-Zunaif",
+          "paci": "Dulay al-Zneef",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area"
+        }
+      ]
+    },
+    {
+      "id": "jahra",
+      "ar": "الجهراء",
+      "en": "Jahra",
+      "population": 683193,
+      "kuwaiti": 232625,
+      "areas": [
+        {
+          "ar": "الجهراء",
+          "en": "Jahra",
+          "paci": "Jahra",
+          "population": 73827,
+          "kuwaiti": 8133,
+          "kind": "area"
+        },
+        {
+          "ar": "القصر",
+          "en": "Qasr",
+          "paci": "Al-Kasser",
+          "population": 59808,
+          "kuwaiti": 22878,
+          "kind": "area"
+        },
+        {
+          "ar": "النعيم",
+          "en": "Naeem",
+          "paci": "Al -Naim",
+          "population": 23459,
+          "kuwaiti": 12228,
+          "kind": "area"
+        },
+        {
+          "ar": "النسيم",
+          "en": "Naseem",
+          "paci": "Al -Naseem",
+          "population": 39532,
+          "kuwaiti": 21016,
+          "kind": "area"
+        },
+        {
+          "ar": "تيماء",
+          "en": "Taima",
+          "paci": "Taimaa",
+          "population": 68112,
+          "kuwaiti": 3850,
+          "kind": "area"
+        },
+        {
+          "ar": "الواحة",
+          "en": "Waha",
+          "paci": "Waha",
+          "population": 43203,
+          "kuwaiti": 18585,
+          "kind": "area"
+        },
+        {
+          "ar": "العيون",
+          "en": "Oyoun",
+          "paci": "Al -Auyon",
+          "population": 51759,
+          "kuwaiti": 24648,
+          "kind": "area"
+        },
+        {
+          "ar": "منطقة السكراب",
+          "en": "Scrap Yard Area",
+          "paci": "Sekrab -Reg",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "industrial"
+        },
+        {
+          "ar": "الجهراء الصناعية الحرفية 1",
+          "en": "Jahra Industrial 1",
+          "paci": "Jahraa Indust 1",
+          "population": 287,
+          "kuwaiti": 0,
+          "kind": "industrial"
+        },
+        {
+          "ar": "الصليبية السكنية",
+          "en": "Sulaibiya",
+          "paci": "Sulaibiya Residential",
+          "population": 55753,
+          "kuwaiti": 3086,
+          "kind": "area"
+        },
+        {
+          "ar": "الصليبية الصناعية 1",
+          "en": "Sulaibiya Industrial 1",
+          "paci": "Sulaibiya - Ind 1",
+          "population": 2487,
+          "kuwaiti": 0,
+          "kind": "industrial"
+        },
+        {
+          "ar": "الصليبية الصناعية 2",
+          "en": "Sulaibiya Industrial 2",
+          "paci": "Sulaibiya - Ind 2",
+          "population": 608,
+          "kuwaiti": 2,
+          "kind": "industrial"
+        },
+        {
+          "ar": "الصليبية الصناعية 3",
+          "en": "Sulaibiya Industrial 3",
+          "paci": "Sulaibiya - Ind 3",
+          "population": 4152,
+          "kuwaiti": 0,
+          "kind": "industrial"
+        },
+        {
+          "ar": "الصليبية الزراعية",
+          "en": "Sulaibiya Farms",
+          "paci": "Sulaibiya - Agriculture",
+          "population": 3820,
+          "kuwaiti": 0,
+          "kind": "farms"
+        },
+        {
+          "ar": "العبدلي",
+          "en": "Abdali",
+          "paci": "Abdelli",
+          "population": 18754,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "أمغرة الصناعية",
+          "en": "Amghara Industrial",
+          "paci": "Amgara - Ind",
+          "population": 11813,
+          "kuwaiti": 0,
+          "kind": "industrial"
+        },
+        {
+          "ar": "المطلاع",
+          "en": "Mutlaa",
+          "paci": "Mitlaa",
+          "population": 139,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "كاظمة",
+          "en": "Kazma",
+          "paci": "Kathma",
+          "population": 969,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "الروضتين",
+          "en": "Rawdatain",
+          "paci": "Al - Rawadatain",
+          "population": 1185,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "أم العيش",
+          "en": "Umm Al-Aish",
+          "paci": "Aum - Al -Ash",
+          "population": 366,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "السالمي",
+          "en": "Salmi",
+          "paci": "Al - Salmi",
+          "population": 1131,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "كبد",
+          "en": "Kabd",
+          "paci": "Kabad",
+          "population": 723,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "الشقايا",
+          "en": "Shagaya",
+          "paci": "Shegaya",
+          "population": 342,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "الصبية",
+          "en": "Subiya",
+          "paci": "Al - Sebiya",
+          "population": 181,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "معسكرات الجهراء",
+          "en": "Jahra Camps",
+          "paci": "Jahra - Camp",
+          "population": 245,
+          "kuwaiti": 0,
+          "kind": "facility"
+        },
+        {
+          "ar": "الأطراف",
+          "en": "Atraf",
+          "paci": "Al - Atraaf",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "جزيرة وربة",
+          "en": "Warbah Island",
+          "paci": "Warba Isl",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "island"
+        },
+        {
+          "ar": "جزيرة بوبيان",
+          "en": "Bubiyan Island",
+          "paci": "Bubyan Isl",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "island"
+        },
+        {
+          "ar": "بر محافظة الجهراء",
+          "en": "Jahra Desert",
+          "paci": "Jahara - Desert",
+          "population": 709,
+          "kuwaiti": 0,
+          "kind": "desert"
+        },
+        {
+          "ar": "سعد العبدالله",
+          "en": "Saad Al-Abdullah",
+          "paci": "Saad Al Abdullah",
+          "population": 132343,
+          "kuwaiti": 68180,
+          "kind": "area"
+        },
+        {
+          "ar": "القيروان",
+          "en": "Qairawan",
+          "paci": "Qayrawan",
+          "population": 30008,
+          "kuwaiti": 16602,
+          "kind": "area",
+          "note": "Jahra in PACI (2026) and in the Interior Ministry's 2022 reply. Wikipedia shows it under the Capital, and residents have asked for years to be moved there; no such move shows in the register."
+        },
+        {
+          "ar": "جواخير الجهراء",
+          "en": "Jahra Stables",
+          "paci": "Jahraa - Gawakheer",
+          "population": 16,
+          "kuwaiti": 0,
+          "kind": "farms"
+        },
+        {
+          "ar": "شاليهات كاظمة",
+          "en": "Kazma Chalets",
+          "paci": "Kazma Resort",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "chalets"
+        },
+        {
+          "ar": "شاليهات الصبية",
+          "en": "Subiya Chalets",
+          "paci": "AlSubbiya Resort",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "chalets"
+        },
+        {
+          "ar": "البحيث",
+          "en": "Bahaith",
+          "paci": "Al - Behaith",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "شمال غرب الجهراء",
+          "en": "North West Jahra",
+          "paci": "Northwest Al_Jahra",
+          "population": 62,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "النعايم الصناعية",
+          "en": "Naayem Industrial",
+          "paci": "Al Neayem Indust",
+          "population": 103,
+          "kuwaiti": 0,
+          "kind": "industrial"
+        },
+        {
+          "ar": "مقبرة الصليبيخات",
+          "en": "Sulaibikhat Cemetery",
+          "paci": "Sulaibekhat Cemetery",
+          "population": 1,
+          "kuwaiti": 0,
+          "kind": "facility"
+        },
+        {
+          "ar": "جنوب أمغرة",
+          "en": "South Amghara",
+          "paci": "Amgara-South",
+          "population": 1091,
+          "kuwaiti": 0,
+          "kind": "industrial"
+        },
+        {
+          "ar": "النهضة",
+          "en": "Nahda",
+          "paci": "Al - Nahda",
+          "population": 10689,
+          "kuwaiti": 6128,
+          "kind": "area",
+          "note": "Jahra in PACI (2026) and in the Interior Ministry's 2022 reply. Wikipedia shows it under the Capital (it was East Sulaibikhat), and a move has been asked for; none shows in the register."
+        },
+        {
+          "ar": "المطلاع السكنية 1",
+          "en": "Mutlaa Residential 1",
+          "paci": "Al Mutlaa Residence 1",
+          "population": 537,
+          "kuwaiti": 370,
+          "kind": "area",
+          "group": {
+            "ar": "مدينة المطلاع",
+            "en": "Mutlaa City"
+          }
+        },
+        {
+          "ar": "المطلاع السكنية 2",
+          "en": "Mutlaa Residential 2",
+          "paci": "Al Mutlaa Residence 2",
+          "population": 521,
+          "kuwaiti": 351,
+          "kind": "area",
+          "group": {
+            "ar": "مدينة المطلاع",
+            "en": "Mutlaa City"
+          }
+        },
+        {
+          "ar": "المطلاع السكنية 3",
+          "en": "Mutlaa Residential 3",
+          "paci": "Al Mutlaa Residence 3",
+          "population": 584,
+          "kuwaiti": 410,
+          "kind": "area",
+          "group": {
+            "ar": "مدينة المطلاع",
+            "en": "Mutlaa City"
+          }
+        },
+        {
+          "ar": "المطلاع السكنية 4",
+          "en": "Mutlaa Residential 4",
+          "paci": "Al Mutlaa Residence 4",
+          "population": 1344,
+          "kuwaiti": 849,
+          "kind": "area",
+          "group": {
+            "ar": "مدينة المطلاع",
+            "en": "Mutlaa City"
+          }
+        },
+        {
+          "ar": "المطلاع السكنية 5",
+          "en": "Mutlaa Residential 5",
+          "paci": "Al Mutlaa Residence 5",
+          "population": 1706,
+          "kuwaiti": 1169,
+          "kind": "area",
+          "group": {
+            "ar": "مدينة المطلاع",
+            "en": "Mutlaa City"
+          }
+        },
+        {
+          "ar": "المطلاع السكنية 6",
+          "en": "Mutlaa Residential 6",
+          "paci": "Al Mutlaa Residence 6",
+          "population": 3354,
+          "kuwaiti": 2131,
+          "kind": "area",
+          "group": {
+            "ar": "مدينة المطلاع",
+            "en": "Mutlaa City"
+          }
+        },
+        {
+          "ar": "المطلاع السكنية 7",
+          "en": "Mutlaa Residential 7",
+          "paci": "Al Mutlaa Residence 7",
+          "population": 4623,
+          "kuwaiti": 2897,
+          "kind": "area",
+          "group": {
+            "ar": "مدينة المطلاع",
+            "en": "Mutlaa City"
+          }
+        },
+        {
+          "ar": "المطلاع السكنية 8",
+          "en": "Mutlaa Residential 8",
+          "paci": "Al Mutlaa Residence 8",
+          "population": 6102,
+          "kuwaiti": 3813,
+          "kind": "area",
+          "group": {
+            "ar": "مدينة المطلاع",
+            "en": "Mutlaa City"
+          }
+        },
+        {
+          "ar": "المطلاع السكنية 9",
+          "en": "Mutlaa Residential 9",
+          "paci": "Al Mutlaa Residence 9",
+          "population": 7610,
+          "kuwaiti": 4744,
+          "kind": "area",
+          "group": {
+            "ar": "مدينة المطلاع",
+            "en": "Mutlaa City"
+          }
+        },
+        {
+          "ar": "المطلاع السكنية 10",
+          "en": "Mutlaa Residential 10",
+          "paci": "Al Mutlaa Residence 10",
+          "population": 6254,
+          "kuwaiti": 3792,
+          "kind": "area",
+          "group": {
+            "ar": "مدينة المطلاع",
+            "en": "Mutlaa City"
+          }
+        },
+        {
+          "ar": "المطلاع السكنية 11",
+          "en": "Mutlaa Residential 11",
+          "paci": "Al Mutlaa Residence 11",
+          "population": 8283,
+          "kuwaiti": 5207,
+          "kind": "area",
+          "group": {
+            "ar": "مدينة المطلاع",
+            "en": "Mutlaa City"
+          }
+        },
+        {
+          "ar": "المطلاع السكنية 12",
+          "en": "Mutlaa Residential 12",
+          "paci": "Al Mutlaa Residence 12",
+          "population": 2407,
+          "kuwaiti": 1556,
+          "kind": "area",
+          "group": {
+            "ar": "مدينة المطلاع",
+            "en": "Mutlaa City"
+          }
+        },
+        {
+          "ar": "منطقة منخفضة التكاليف",
+          "en": "Low-Cost Housing Area",
+          "paci": "Low Cost Area",
+          "population": 1294,
+          "kuwaiti": 0,
+          "kind": "area"
+        },
+        {
+          "ar": "جنوب سعدالعبدالله 1",
+          "en": "South Saad Al-Abdullah 1",
+          "paci": "Saad Al Abdullah-South 1",
+          "population": 237,
+          "kuwaiti": 0,
+          "kind": "area",
+          "group": {
+            "ar": "جنوب سعد العبدالله",
+            "en": "South Saad Al-Abdullah"
+          }
+        },
+        {
+          "ar": "جنوب سعدالعبدالله 2",
+          "en": "South Saad Al-Abdullah 2",
+          "paci": "Saad Al Abdullah-South 2",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area",
+          "group": {
+            "ar": "جنوب سعد العبدالله",
+            "en": "South Saad Al-Abdullah"
+          }
+        },
+        {
+          "ar": "جنوب سعدالعبدالله 3",
+          "en": "South Saad Al-Abdullah 3",
+          "paci": "Saad Al Abdullah-South 3",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area",
+          "group": {
+            "ar": "جنوب سعد العبدالله",
+            "en": "South Saad Al-Abdullah"
+          }
+        },
+        {
+          "ar": "جنوب سعدالعبدالله 4",
+          "en": "South Saad Al-Abdullah 4",
+          "paci": "Saad Al Abdullah-South 4",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area",
+          "group": {
+            "ar": "جنوب سعد العبدالله",
+            "en": "South Saad Al-Abdullah"
+          }
+        },
+        {
+          "ar": "جنوب سعدالعبدالله 5",
+          "en": "South Saad Al-Abdullah 5",
+          "paci": "Saad Al Abdullah-South 5",
+          "population": 0,
+          "kuwaiti": 0,
+          "kind": "area",
+          "group": {
+            "ar": "جنوب سعد العبدالله",
+            "en": "South Saad Al-Abdullah"
+          }
+        },
+        {
+          "ar": "جنوب سعدالعبدالله 6",
+          "en": "South Saad Al-Abdullah 6",
+          "paci": "Saad Al Abdullah-South 6",
+          "population": 660,
+          "kuwaiti": 0,
+          "kind": "area",
+          "group": {
+            "ar": "جنوب سعد العبدالله",
+            "en": "South Saad Al-Abdullah"
+          }
+        }
+      ]
+    }
+  ]
+}
